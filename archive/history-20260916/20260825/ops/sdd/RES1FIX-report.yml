@@ -1,0 +1,586 @@
+# RES1FIX — the RES1 review's blocker, three majors and two minors
+# Implementer report, 15 August 2026. Fresh implementer; I did not write RES1 and I checked its
+# claims rather than reading them.
+
+files_touched:
+  - path: repo/assets/js/app.js
+    what: >
+      visibleResources + visibleResource (NEW, the one accessor for `hidden`) · findResults ·
+      renderFinder (the strip's count, and `items` deliberately no longer read) · dpRrrCard ·
+      dpFeatured · paintHomeStickies · findMoreOpen · resItems / resUrgentHTML / resOursHTML
+      (the dead Resources page) · findSetHidden (NEW, hidden + hiddenBy + hiddenAt in one place) ·
+      findEditOpen's submit() rewritten to settle on every path, plus saveBusy/saveFailed ·
+      the Mock's recordVersion gains a byte budget (RES_VER_BYTES_M) ·
+      mapKeyRows (NEW) replaces the MAP_KEY_ROWS table so four copy keys are literals again
+    anchors:
+      visibleResources: "app.js:16901"
+      visibleResource: "app.js:16908"
+      findResults: "app.js:17263"
+      renderFinder_total: "app.js:19260"
+      dpRrrCard: "app.js:13085"
+      dpFeatured: "app.js:13111"
+      paintHomeStickies_urgent: "app.js:19781"
+      findMoreOpen: "app.js:17774"
+      resItems: "app.js:16745"
+      resUrgentHTML: "app.js:16816"
+      resOursHTML: "app.js:16837"
+      findSetHidden: "app.js:17890"
+      saveBusy_saveFailed: "app.js:18069-18080"
+      submit: "app.js:18081"
+      RES_VER_BYTES_M: "app.js:6153"
+      mock_recordVersion_budget: "app.js:6289-6305"
+      mapKeyRows: "app.js:19531"
+  - path: repo/assets/css/intranet.css
+    what: >
+      ROUND 2, one declaration: `.rs-card .rs-hidflag` became `.rs-card .rs-hidflag,
+      .rs-dlg .rs-hidflag` (intranet.css:6957) with a margin adjustment for the dialog, so the
+      hidden sentence is styled on both surfaces without a second copy of the style.
+  - path: preview/Badger_Supports_Intranet_PREVIEW.html
+    what: "generated; refolded after every edit, never batched. 8,885,884 bytes, 80 images, 21 data files, 11 extra scripts, 8 fonts."
+  - path: repo/assets/js/copy-index.js
+    what: "REWRITTEN BY THE FOLD, not by me. 1706 -> 1710 entries: the four find:mapKey rows."
+  - path: repo/assets/js/img-manifest.js · repo/modules/resources.json
+    what: "rewritten by the fold, byte-identical to before (md5 of resources.json restored and verified after the falsification passes)."
+  - path: ops/sdd/res1/editmode.mjs
+    what: "REWRITTEN — task 4. 12 assertions became 62, and it now carries EDITMODE_FAULT fault injection so it proves itself."
+  - path: ops/sdd/res1/res1fix.mjs
+    what: "NEW — 46 assertions for tasks 1, 2, 3, 5. The RES1 suites are left exactly as they were so their numbers stay comparable."
+  - path: ops/sdd/res1/*.log
+    what: "res1fix.log · editmode.log · the fault logs (editmode-fault-*.log, res1fix-fault-*.log) · check-res1fix.log"
+  - path: netlify/actions/content.mjs
+    what: >
+      NOT TOUCHED. Nothing in these tasks needed it: the server stores the resources document
+      verbatim (content.mjs:1465 `kvSet("resources", d)`) and checkResources() only reads, so
+      hiddenBy/hiddenAt reach the real database with no server change, and the CSV import merges
+      onto the existing row (content.mjs:2215) so they survive a round trip. Read to confirm all
+      three; changed nowhere.
+
+check_verdict: |
+  1 check(s) failed — nothing should be deployed
+
+check_verdict_detail: >
+  ops/sdd/res1/check-res1fix.log against ops/sdd/res1/check-baseline.log. The one failure is the
+  same one the baseline has — `the session-start reading budget`, "P1 bootstrap file missing:
+  CLAUDE.md" — and it is the coordinator's: CLAUDE.md was left out of the tarball. Diffing the
+  two logs line by line leaves exactly TWO differences and no others:
+    · the build size, 3610 KB -> 2091 KB became 3682 KB -> 2120 KB (comments);
+    · gates/coverage went 125 P1 -> 124 P1, i.e. ONE FEWER unkeyed string, which is the map key
+      fix. Measured both ways: reverting mapKeyRows to the old table put it back to 125 and the
+      copy index back to 1706 entries (/tmp falsification pass A).
+  Everything else is identical — parity clean, drift 13 P1, placeholders 1 P1, inplace clean,
+  portready clean, render clean, and all twelve database suites unchanged, including "the
+  resource file round trip and its history — 38 passed, 0 failed".
+
+# =====================================================================================
+# 1 · BLOCKER — `hidden` was honoured on the finder and nowhere else
+# =====================================================================================
+
+the_fix:
+  shape: >
+    ONE accessor, visibleResources(opts) at app.js:16901, plus visibleResource(id, opts) for the
+    by-id case. `!r.hidden` is now written down exactly once in the whole client.
+    The one judgement call, and it is in the code as a comment: `flagged` is a property of the
+    SURFACE, not of the person. A super admin sees a hidden record only where the markup can SAY
+    it is hidden — the finder's card carries `rs-hidden` and the `find:card:hiddenflag`
+    paragraph. Home's sticky note, an area page's Featured Resources and the counts beside them
+    carry no such flag, so a hidden record is gone from those for everybody, super admin
+    included: a record that reads as live while it is hidden is worse than one that is absent.
+    THREE callers pass { flagged: true }, not two: findResults() (app.js:17272), the finder's own
+    count (19260) and findMoreOpen() (17779) — the Additional Details dialog that opens over a
+    card. Round 1 of this batch said two, because I counted the finder's two and did not re-run
+    the grep after routing the dialog; the reviewer's grep returned three. Corrected here and in
+    the code, and the third one now DRAWS THE FLAG, which is what passing the option is supposed
+    to mean.
+
+the_exhaustive_grep:
+  how: >
+    Not "find the four". Three sweeps, each run to exhaustion:
+      1. `grep -n "DATA\.modules\.resources\|findData()\|resItems()" repo/assets/js/app.js`
+         — 26 hits before the change, every one opened and classified below.
+      2. `grep -rn "resources" repo/assets/js/ repo/index.html` for anything outside app.js —
+         three hits, all non-readers: ui/shell.js:189 (the nav entry), ui/router.js:32,62 (the
+         route list), and the generated copy-index.js.
+      3. a `\.items\b` sweep over app.js for INDIRECT readers — every hit above line 13000 read
+         and attributed; the ones that are not resources are initiatives (13043, 14153),
+         training (16198), links (24853) and the quiz/skills renderers.
+    And two readers that no grep for "resources" would have found, both read end to end:
+      · buildSearchIndex() (app.js:10391) — the site-wide search. It indexes areas, modules,
+        account, announcements, events and links. It does NOT index resources, so there is
+        nothing to fix and nothing to leak. Stated because "the search box" is the first place
+        anyone will ask about.
+      · mapSVG()'s pin counts and findApply()'s "{n} at {name} listed first" — both already
+        derive from findResults(), so they were fixed by fixing findResults and are asserted
+        anyway (the SAC pin goes 37 -> 36).
+  readers_found: 21
+  list:
+    - reader: "findResults() — app.js:17263"
+      surface: "the finder's results, the search, the topic address, the group headings"
+      did: "routed through visibleResources({ flagged: true }); its own copy of the predicate deleted"
+    - reader: "renderFinder()'s strip count — app.js:19260"
+      surface: '"304 listed"'
+      did: "routed; it had a SECOND copy of the hidden rule (isSuper() ? items.length : filter) — now one call"
+    - reader: "renderFinder()'s `items` local — app.js:19173"
+      surface: "—"
+      did: "DELETED. Nothing else in the function used it; a raw list in scope is how this happened once."
+    - reader: "paintHomeStickies() — app.js:19781"
+      surface: "Home's Urgent Support strip — THE ONE THE REVIEWER REPRODUCED"
+      did: "routed, unflagged. Hiding crisis-text-line now removes it from Home as well as from Resources."
+    - reader: "dpFeatured() — app.js:13111"
+      surface: "an area page's Featured Resources AND its \"All 304 Resources\" count"
+      did: "routed, unflagged; the count and the grid now come from the same list"
+    - reader: "dpRrrCard() — app.js:13085"
+      surface: "Wellness & Support's Recognize, Respond, Refer card"
+      did: "routed through visibleResource(); hiding that record removes the card rather than leaving a dead one"
+    - reader: "dpFeaturedIds() — app.js:13106"
+      surface: "the area's featured id list"
+      did: "unchanged — it reads `featured`, a list of ids; the RECORDS are resolved in dpFeatured, which is filtered"
+    - reader: "findMoreOpen() — app.js:17779"
+      surface: "the Additional Details dialog — THE THIRD `flagged` CALLER"
+      did: >
+        routed ({ flagged: true }) AND it now prints the flag. Round 1 passed the option and drew
+        nothing, so a super admin opened the details of a record they had just hidden and read a
+        dialog that said nothing while the card behind it did — the "reads as live while it is
+        hidden" state the flag exists to prevent. It prints the CARD's paragraph under the CARD's
+        key (find:card:hiddenflag), and intranet.css:6957 now names both selectors on one
+        declaration rather than carrying a second copy of the style.
+    - reader: "resItems() — app.js:16745"
+      surface: "the DEAD legacy Resources page (no module has type `resources`; #/module/resources redirects to #/resources)"
+      did: "routed. Dead, but member-facing the day anyone revives it."
+    - reader: "resUrgentHTML() — app.js:16816"
+      surface: "same dead page's urgent note"
+      did: "routed"
+    - reader: "resOursHTML() — app.js:16837"
+      surface: "same dead page's Badger Supports list"
+      did: "routed"
+    - reader: "renderResources() — app.js:19700 (resItems().filter(resMatch))"
+      surface: "same dead page"
+      did: "covered through resItems()"
+    - reader: "resCountFor() / resMatch() — app.js:16770"
+      surface: "same dead page's need counts"
+      did: "covered through resItems()"
+    - reader: "mapSVG() pins — app.js:18487"
+      surface: "the map's dot sizes and their \"{name}, {n} resources\" labels"
+      did: "unchanged — already reads findResults(); asserted (37 -> 36)"
+    - reader: "findApply()'s selection note — app.js:18333"
+      surface: '"{n} at {name} listed first."'
+      did: "unchanged — already reads findResults()"
+    - reader: "findGroups() — app.js:17322"
+      surface: "the At-<building> / Everywhere-Else split"
+      did: "unchanged — operates on rows findResults() already filtered"
+    - reader: "resNeedLabel() / resCritLabel() / findData().needs — 16764, 16769, 17546, 18127"
+      surface: "topic and criterion VOCABULARIES"
+      did: "unchanged — these are label lists, not records"
+    - reader: "findEditOpen() — app.js:17903"
+      surface: "the super-admin edit pop-up"
+      did: "DELIBERATELY RAW. It is isSuper()-gated and it has to edit the record it was opened on."
+    - reader: "submit()'s document clone — app.js:18096"
+      surface: "the save"
+      did: "DELIBERATELY RAW. It posts the WHOLE document; filtering it would delete every hidden record on save."
+    - reader: "adminResources pane — app.js:25871 and its save/import/rollback paths"
+      surface: "Admin → Resources"
+      did: "DELIBERATELY RAW, same reason, and directors maintain the library there — see the comment at visibleResources."
+    - reader: "the Mock (app.js:6292, 4865, 4951) and netlify/actions/content.mjs"
+      surface: "the store"
+      did: "DELIBERATELY RAW. Hiding is a display rule applied when the library is drawn, never a rule about what is kept."
+  boot_presence_checks_not_readers: "app.js:8519, 8534, 8545, 8551 (`if (!DATA.modules.resources) want(...)`) and 8973 (the bootstrap assignment) test presence and read no item."
+
+  honesty: >
+    IT IS PRESENTATION, NOT ENFORCEMENT, and this must not be described as anything else. The
+    whole library still reaches the browser, and modules/resources.json is deliberately PUBLIC
+    (ops/publish.mjs:54 says why: it is crisis phone numbers). Hiding takes a resource off the
+    screens members read. It is not a privacy control.
+
+# =====================================================================================
+# acceptance — evidence, not restatement. Logs are ops/sdd/res1/.
+# =====================================================================================
+
+acceptance:
+
+  - task: "1 · hidden is honoured on every member-facing surface"
+    evidence: >
+      ops/sdd/res1/res1fix.log, one browser context, three sign-ins, both records hidden through
+      the REAL pop-up (not poked into a store). Measured before and after:
+        HOME     Urgent Support strip listed "Crisis Text Line" before and does not after; the
+                 strip is still five lines and its "N More Urgent Items" counter went 12 -> 11,
+                 which is what proves exactly one urgent record left the library rather than the
+                 strip being re-sliced.
+        FINDER   "304 listed" -> "302 listed"; neither id in #find-list; 0 hidden flags.
+        DEEP LINK #/resources/c/safety_survivor_support went "Showing 12 of 24 Resources" ->
+                 "Showing 12 of 23 Resources" and never shows the card — counted as well as
+                 looked at, because a topic page shows twelve and absence from the first screen
+                 is not absence.
+        SEARCH   "Crisis Text Line" typed exactly returns 6 cards and not that one; the relax
+                 ladder does not bring it back. "Student Mental Health Hub" likewise.
+        AREA     "All 304 Resources" -> "All 302 Resources"; Featured Resources went from four
+                 to three and the other three are untouched.
+        MAP      the SAC pin's own label went "the SAC, 37 resources" -> "36 resources".
+        SUPER    searching finds both, both cards carry rs-hidden AND a .rs-hidflag with
+                 data-edit="find:card:hiddenflag" AND their pencil; the strip still says 304.
+                 Home and the area page drop them for the super admin too — the surface rule.
+        BACK     un-hiding through the pop-up puts the crisis line back on Home and the count
+                 back to 303.
+    status: done
+
+  - task: "2 · the save-failure branch fires and the dialog no longer hangs"
+    evidence: >
+      THE MECHANISM, diagnosed rather than guessed: api() (app.js:8001) calls Mock(action,
+      payload) SYNCHRONOUSLY, the Mock persists through put() -> localStorage.setItem
+      (app.js:4025), and setItem throws QuotaExceededError. The throw therefore leaves submit()
+      before api() has returned anything to attach a handler to — neither branch of
+      `.then(ok, fail)` could ever run. That is the hang.
+      FORCED: res1fix.log — Storage.prototype.setItem patched to throw for "bsi_mock_v5", then
+      Save pressed. .form-error reads exactly "Unable to Save. Try Again." (find:edit:err:save,
+      failed-action-then-recovery), role="alert", the Save button has no aria-busy and is not
+      disabled, the dialog is still open, no toast claims a save, the dialog then closes on
+      Cancel with zero <dialog class="rf-edit-dlg"> left behind, and the NEXT save works.
+      ORGANIC: fourteen consecutive saves of the 304-record library now all complete. With the
+      byte budget removed (falsification pass C) the tenth save fails at 5,063,427 characters
+      stored — the reviewer's "about the eleventh" — and, because of this same fix, it fails
+      CLEANLY with the sentence rather than hanging.
+    status: done
+
+  - task: "2b · the Mock cannot fill storage, and what the real server does"
+    evidence: >
+      THE COUNT IS THE SAME IN BOTH HALVES AND IS NOT A DIVERGENCE: twelve versions.
+      netlify/lib/versions.mjs:26 `export const VER_KEEP = 12`, content.mjs:2277
+      `const RES_VER_KEEP = VER_KEEP`, and the Mock's RES_VER_KEEP_M = 12 (app.js:6147).
+      WHAT DIFFERS IS THE SHELF, not the retention: the server keeps its snapshots in Postgres,
+      which has no per-origin ceiling; the Mock keeps them in localStorage, which has about 5 MB
+      for everything the demo owns. The shipped library serialises to 414,000 characters, so
+      twelve of them is 4.97 MB and the quota filled mid-demo.
+      SO the Mock gained a SECOND bound, in bytes: RES_VER_BYTES_M = 1,600,000 characters
+      (app.js:6153), pruned oldest-first in the same loop and reported through the `pruned`
+      field the response already carries. Measured after fourteen saves: 3 whole versions,
+      1,242,523 characters of version payload, 1,765,689 characters of store — about a third of
+      the ceiling that broke it. THE COST, stated: on a 400 KB library the demo keeps three
+      restorable versions where the server keeps twelve. A demo that keeps three is a demo; one
+      that cannot save is not.
+    status: done
+
+  - task: "3 · Save is disabled while submitting"
+    evidence: >
+      res1fix.log: the pencil is opened and the Save button is clicked three times in ONE
+      synchronous evaluate. Immediately after the first click the button reports disabled=true
+      and aria-busy="true"; the store goes from 1 version to 2 — EXACTLY ONE new version.
+      With the guard removed (falsification pass B) the same three clicks mint three versions
+      (1 -> 3), which is the defect as reported.
+      Both halves of the guard are deliberate: `disabled` stops a click reaching a handler at
+      all, and the `saving` flag covers the keyboard and any programmatic caller.
+    status: done
+
+  - task: "4 · the 'nothing occluded' assertion can fail now"
+    evidence: >
+      THE OLD ONE: `!v || v.onTop === true || v.onTop === "offscreen"` — a control MISSING from
+      the DOM (`!v`) passed, and a control pushed OFF SCREEN passed. It also computed
+      `const bar = document.querySelector(".el-savebar, .el-bar, [class*=save]")` and never
+      looked at it.
+      THE NEW ONE: three questions per control per width, each its own named assertion —
+      PRESENT, ON SCREEN, and TOPMOST at its own centre (a failure names what is on top). Plus
+      the save bar: it exists, it is fixed, it has a real height, it publishes --el-bar-h at
+      least as large as itself, it covers none of the finder's own controls, and — scrolled to
+      the very end — no page content is left under it.
+      THE REAL NUMBER: 62 passed, 0 failed at 390 and 1280 (it was 12 passed). Nothing on this
+      screen was actually occluded, so the rewrite did not turn up a defect; it turned up a
+      check that could not have told us either way.
+      TWO THINGS THE REWRITE ITSELF HAD TO SURVIVE, both recorded because they are the same
+      class of mistake:
+        · my first save-bar rule intersected the bar with EVERY control and failed on the first
+          card, which is 413px tall and reaches the bottom of the viewport at both widths. That
+          is not occlusion, it is a page that scrolls — so the rule is now "none of the finder's
+          own chrome" plus the clearance check below.
+        · my first clearance rule read "the last card is clear of the bar" and PASSED with the
+          clearance deleted (the last card ends 480px above the bar either way). It measures the
+          lowest piece of page content instead, excluding fixed/sticky subtrees — the floating
+          Edit button is fixed and its <span> children are not, and reading those made the
+          site's own button look like content stranded under the bar.
+      IT PROVES ITSELF: EDITMODE_FAULT=drop-control | offscreen-control | cover-control |
+      drop-savebar | bar-over-control | no-clearance each makes the intended assertion fail and
+      the others pass. Logs: ops/sdd/res1/editmode-fault-*.log.
+    status: done
+
+  - task: "5a · hidden carries WHO and WHEN"
+    evidence: >
+      findSetHidden(item, on, before) at app.js:17890 — one place, so no editor can write the
+      flag without the other two. Stored shape, read back out of the Mock's own store:
+      hidden: 1 · hiddenBy: "director@wisc.edu" · hiddenAt: "2026-08-15T22:31:10.148Z", the
+      timestamp inside the window of the press. Un-hiding deletes all three, asserted.
+      STAMPED ON THE TRANSITION ONLY: re-saving a record that was already hidden keeps the
+      original pair, so correcting a phone number does not re-date somebody else's decision and
+      put your name on it — and a record hidden before this shipped honestly carries nothing
+      rather than a fact this code invented.
+      IT REACHES THE REAL SERVER WITH NO SERVER CHANGE, checked rather than assumed:
+      adminSaveResources stores the document verbatim (content.mjs:1465) and checkResources()
+      only reads; the CSV import starts from the existing row (content.mjs:2215, and the Mock's
+      twin at app.js:6369), so the two fields survive a Download → Upload even though they are
+      not columns.
+      WHAT IT IS NOT: the browser says who it is, and the browser can be told to say anything.
+      This is a record for people, like an event's `by`. The edit log is what witnesses the save.
+    status: done
+    filed_not_built: "the recoverable-list SCREEN — see not_in_scope below."
+
+  - task: "5b · the four find:mapKey strings are scannable"
+    evidence: >
+      WHY THEY WERE INVISIBLE: repo/scripts/scan_app_strings.mjs parses app.js and keeps a call
+      only when its key argument is a LITERAL (`if (!k || k.type !== 'Literal') return`), and
+      the four rows were emitted as edb(r[1], r[2]) off a table. So they were stamped on the
+      page, editable if you already knew the key, and absent from the index that is the only way
+      to discover one.
+      FIXED by writing the calls where they are used (mapKeyRows(), app.js:19531). Measured:
+      copy-index.js went 1706 -> 1710 entries; all four are in window.__COPY_INDEX__.list() and
+      in .onRoute(["resources"]) — which is the list the edit layer's Hidden-text panel draws —
+      and they carry their words. gates/coverage went 125 P1 -> 124 P1.
+    status: done
+
+# =====================================================================================
+# falsification — every assertion, the change that breaks it, and the run that watched it break
+# =====================================================================================
+
+  - task: "ROUND 2 · FIX 1 — the third flagged surface says so"
+    evidence: >
+      res1fix.log, as a super admin with crisis-text-line hidden: pressing Additional Details on
+      its card opens #rs-dlg with a .rs-hidflag carrying data-edit="find:card:hiddenflag", whose
+      text is "Hidden — only admins see this" — compared character for character against the
+      CARD's own flag in the same measurement, so the two cannot drift — and computed font-weight
+      700, i.e. the shared declaration reaches it rather than the sentence falling back to plain
+      body text. And the half that keeps the assertion able to fail: opening a record that is NOT
+      hidden (uhs-24-7-medical-advice) gives a dialog with no flag at all.
+      The dialog is NOT dimmed the way the card is. A card is dimmed to say "this is not in the
+      list"; a dialog you deliberately opened is the thing you are reading, and the sentence
+      carries the state.
+    status: done
+
+  - task: "ROUND 2 · FIX 2 — the one assertion that carried over"
+    evidence: >
+      ops/sdd/res1/editmode.mjs had `ok("the new keys light up", m.newKeys.length >= 4)`,
+      transcribed verbatim from the file I replaced — a floor, on the same screen, in the same
+      file, as the unfailable assertion I was sent to fix. It now asserts the exact set by name:
+      find:chips:lead · find:filter:clearall · find:filter:close · find:map:strip · find:total,
+      sorted and compared whole, so a key that disappears fails AND a key that appears fails
+      until somebody edits the line deliberately.
+      Falsified: EDITMODE_FAULT=drop-key takes data-edit off the map strip and the assertion
+      fails at both widths, naming the missing key
+      (ops/sdd/res1/editmode-fault-drop-key.log — 60 passed, 2 failed).
+      Why five and not fourteen, stated so the number is not mistaken for a shortfall: the other
+      RES1 keys belong to surfaces that are not on this screen — the map header arrives with the
+      map, the eleven form rows with the pop-up, find:card:hiddenflag needs a hidden record.
+    status: done
+
+falsification:
+  method: >
+    Each pass edits repo/assets/js/app.js (or modules/resources.json) by exact string
+    replacement, refolds, runs the suite, and reverts. app.js was restored from a byte snapshot
+    at the end and its md5 verified: 3398bbff8fbc360370d14be6aa207c7c.
+  passes:
+    - id: "A — visibleResources stops filtering; findResults and the count get their own copies back (the RES1 state, exactly)"
+      log: "ops/sdd/res1/res1fix-fault-A.log — 34 passed, 12 failed"
+      failed: >
+        Home's strip for a member AND for a super · the strip counter · the area count (All 304)
+        · the featured grid · hidden carries WHO · hidden carries WHEN · all three copy-index
+        assertions. The finder's own assertions PASSED, which is the point: that is precisely
+        the shipped defect — the finder was right and everything else was wrong.
+    - id: "A2 — visibleResources stops filtering at all (the finder included)"
+      log: "ops/sdd/res1/res1fix-fault-A2.log — 31 passed, 15 failed"
+      failed: >
+        the finder list, its count, the flag count for a member, the deep-link count, both
+        searches, the SAC pin, the area count and grid, and Home. i.e. every surface assertion
+        in section 1 can fail.
+    - id: "B — the save loses its try/catch and its thenable check, and Save is not disabled"
+      log: "ops/sdd/res1/res1fix-fault-B.log — 42 passed, 4 failed"
+      failed: >
+        "the failure is SAID" (message empty — the hang) · "Save comes back" (aria-busy still
+        "true" — the hang) · "Save is disabled and busy" · "three rapid presses mint EXACTLY ONE
+        version" (1 -> 3). This is the reviewer's report reproduced twice over.
+    - id: "C — the Mock's byte budget removed (RES_VER_BYTES_M = 1e12)"
+      log: "ops/sdd/res1/res1fix-fault-C.log — 43 passed, 3 failed"
+      failed: >
+        "fourteen consecutive saves all complete" — the TENTH save fails, with the store at
+        5,063,427 characters and 4,564,961 of them version payload; and the two byte bounds.
+        The organic reproduction, and note that the failure is now a sentence rather than a hang.
+    - id: "D — the two fixtures ship ALREADY hidden in repo/modules/resources.json"
+      log: "ops/sdd/res1/res1fix-fault-D.log — 22 passed, 24 failed"
+      failed: >
+        all five BASELINE assertions (they are fixture guards and they do guard) · "both records
+        are stored hidden" (the pop-up's switch starts ON, so the run un-hides them) · WHO · WHEN
+        · "both cards SAY they are hidden" · and every after-state assertion, inverted.
+        It also proves the shipped FILE is honoured end to end: 302 listed with no Mock write.
+    - id: "R7 — `flagged` ignored, so a super admin is filtered too"
+      log: "ops/sdd/res1/res1fix-fault-R7.log — 39 passed, 8 failed"
+      failed: >
+        "the super admin can still find both hidden records" · "both cards SAY they are hidden" ·
+        "with the pencil that brings them back" · "the count still counts them" · and the
+        un-hide chain, because the record can no longer be reached to bring it back — which is
+        exactly what Hidden-never-deleted is not allowed to mean.
+    - id: "R8 — saveFailed forgets to release the guard"
+      log: "ops/sdd/res1/res1fix-fault-R8.log — 45 passed, 1 failed"
+      failed: >
+        "Save comes back — not busy, not disabled" (aria-busy still true, still disabled) — the
+        latched-guard failure my own fix could have introduced, watched to fail.
+        AND A FACT IT TAUGHT ME, which is why it is worth keeping: "the next save works normally"
+        did NOT fail under it. The guard cannot outlive its dialog — every pencil press builds a
+        fresh findEditOpen closure with its own `saving` — so a latch strands the CURRENT dialog
+        and nothing after it. That is the honest scope of that assertion.
+    - id: "editmode faults — seven, one per assertion family, re-run against the final artefact"
+      log: "ops/sdd/res1/editmode-fault-{drop-control,offscreen-control,cover-control,drop-savebar,bar-over-control,no-clearance}.log"
+      failed: >
+        drop-control 56 passed / 2 failed -> "Filter is present", both widths ·
+        offscreen-control 58/2 -> "search is on screen" ·
+        cover-control 60/2 -> "Filter is the topmost element at its own centre", naming the div
+        that covers it ·
+        drop-savebar 52/2 -> "the edit-mode save bar exists" ·
+        bar-over-control 50/12 -> "the save bar covers none of the finder's own controls", plus
+        every control the moved bar now sits on, each by name ·
+        no-clearance 58/4 -> "publishes its own clearance" and "no page content is left under the
+        save bar" ·
+        drop-key 60/2 -> "the new keys that light up are exactly the five this view carries",
+        naming the key that went missing.
+        Seven faults, seven intended failures, nothing else moving: that is the difference
+        between this file and the one it replaced.
+  when_the_logs_were_taken: >
+    The seven res1fix-fault-*.log files were taken against the ROUND-1 suite, which had 46
+    assertions; round 2 added four (the Additional Details dialog), so those logs total 46 rather
+    than 50. They are dated evidence of specific mutations and were not re-run for the extra
+    four, which none of those mutations touches. The eight editmode-fault-*.log files ARE current
+    — all of them were re-taken against the round-2 file, which is the one that asserts the key
+    set by name.
+  asserted_but_not_falsified:
+    - "the message is announced (role=alert) — falsifier: drop role from findEditError's node (app.js:18130). Not run; the attribute predates this batch."
+    - "nothing claims it saved — falsifier: call toast() on the failure path. Not run."
+    - "the dialog can still be closed after a failed save — falsifier: make Cancel not close. Not run; it did survive pass B, where the dialog was left hung and Cancel still worked."
+    - "the library is intact after all of it (304 items) — falsifier: drop an item in submit(). Not run."
+
+# =====================================================================================
+# the suites — real numbers, against the final artefact
+# =====================================================================================
+
+suites:
+  runs:
+    - name: "behave.mjs (RES1's, unchanged)"
+      result: "70 passed, 0 failed — same as RES1 reported. No regression from any of this."
+    - name: "editmode.mjs (REWRITTEN, task 4; round 2 replaced the >= 4 key floor with the exact set)"
+      result: "62 passed, 0 failed at 390 and 1280 (was 12 passed, of which two could not fail)"
+    - name: "split.mjs (RES1's, unchanged)"
+      result: "42 passed, 0 failed"
+    - name: "round2.mjs (RES1's, unchanged)"
+      result: "36 passed, 0 failed"
+    - name: "server-hidden.mjs (RES1's, unchanged — driven against a fresh local database)"
+      result: "24 passed, 0 failed"
+    - name: "res1fix.mjs (NEW; round 2 added the four Additional Details assertions)"
+      result: "50 passed, 0 failed"
+    - name: "ops/check.mjs"
+      result: "1 check(s) failed — the pre-existing CLAUDE.md line, identical to the baseline"
+  console_errors: "none, in every suite, at both widths"
+  when: >
+    EVERY NUMBER ABOVE IS FROM ONE FINAL RUN, in order, against the artefact as it stands after
+    the last fold — not carried forward from the run that first went green.
+    repo/assets/js/app.js md5 3398bbff8fbc360370d14be6aa207c7c and repo/modules/resources.json
+    md5 f3ad6e953f5d11d17a666601c2985e29 (unchanged from before this batch) at the end of it.
+
+# =====================================================================================
+# NOT IN SCOPE — confirmed filed, not fixed
+# =====================================================================================
+
+not_in_scope:
+  - id: "last-write-wins on the whole-document save"
+    smallest_correct_fix: >
+      Send the version number the page loaded with alongside the document and refuse the save in
+      both halves when the stored version has moved on — one extra field on the request, one
+      comparison in adminSaveResources in netlify/actions/content.mjs and its Mock twin, and one
+      refusal sentence telling the director to reopen the record and redo the edit.
+    note: "Predates RES1 — the Admin pane posts the same whole document the same way. Untouched."
+  - id: "the recoverable-list screen"
+    what: >
+      The design system's rule is that everything hidden goes to a recoverable list carrying who
+      hid it and when. The DATA is now there (hidden + hiddenBy + hiddenAt) and the SCREEN is
+      not. Today the only way to find a hidden record is to be a super admin and search for it,
+      where the card is flagged and its pencil brings it back. Filed.
+  - id: "Admin → Resources has the same save-hang shape"
+    what: >
+      app.js:26073 and the CSV apply at :26135 and :26230 are `api(...).then(...)` with no try
+      around the call, so a synchronous Mock throw hangs those buttons exactly as it hung the
+      pop-up. Same class, different screen; not this batch. The pop-up is the one the review
+      named and the one that is fixed.
+  - id: "ops/build_resources.mjs still un-hides everything"
+    what: >
+      RES1 filed this and it is still true: the workbook rebuild (ops/build_resources.mjs:140)
+      reconstructs every record field by field and carries no `hidden` — and now no `hiddenBy` or
+      `hiddenAt` either. A regeneration of repo/modules/resources.json un-hides the library. It
+      needs a hidden column in the workbook or a merge-forward at build time. Outside repo/.
+  - id: "un-hiding from the workbook leaves the two stamps behind"
+    what: >
+      Setting the `hidden` cell to "" clears the flag and leaves hiddenBy/hiddenAt on a visible
+      record. The fix belongs in csvToResources in BOTH halves, and netlify/actions/content.mjs
+      is not mine to edit in this batch — a Mock-only fix would be worse than the defect, because
+      an asymmetric Mock is a second product. Filed rather than half-done.
+
+# =====================================================================================
+# found while in here, not asked for
+# =====================================================================================
+
+found_not_asked:
+  - id: "the map key is not the only copy key the scanner cannot see"
+    what: >
+      Scanning app.js's AST for ed/edt/edb/edf/edfb/fmt calls whose KEY is not a literal returns
+      102 call sites. Nearly all are per-record keys ("area:<id>:title", "module:<id>:title")
+      which the fold derives from modules/*.json, so they ARE in the index. But the same class as
+      the map key — a FIXED key assembled at the call site — exists at several more, and I
+      checked each against the decoded index: ds:placement:ex<i>:h, ds:state<i>:note,
+      ds:empty<i>:h, ds:gov<i>:h, area:business:comp:<row> and home:quicknav:<id> are all absent
+      from copy-index.js while being stamped on the page. Same one-line shape of fix, three other
+      screens. Its own batch.
+  - id: "\"All 304 Resources\" freezes if anybody edits it"
+    what: >
+      app.js:13134 builds the words as edt(key, "All " + items.length + " Resources") — the
+      count is inside the DEFAULT string, so the moment a director rewords that link the number
+      stops moving and the area page will say 304 forever. It wants edf/edfb with an {n}
+      placeholder, which is what the finder's own "{n} listed" already does. Not fixed: it is a
+      copy-key change on a shared area component and gates/placeholders would want checking.
+  - id: "the Mock's other version stores have the same shelf problem"
+    what: >
+      recordVersion for the site and events stores whole documents too (app.js:6472, 6676) with
+      a count cap and no byte bound. Those documents are far smaller today, so nothing is broken;
+      it is the same failure waiting on a bigger file.
+  - id: "the site-wide search does not index resources at all"
+    what: >
+      buildSearchIndex() covers areas, modules, account, announcements, events and links. A
+      member searching the header box for "crisis" finds nothing from the resource library. Not a
+      leak and not this batch — but it is a real gap in a different direction, and somebody will
+      report it as one.
+
+unverified:
+  - claim: "the edit dialog at 320px"
+    why: "RES1 left it unmeasured and I did not measure it either — nothing in these five tasks touches the dialog's layout. Still owed."
+  - claim: "hiddenBy/hiddenAt through a real rollback"
+    why: >
+      A rollback to a version minted BEFORE this shipped restores records with no stamps, which
+      is correct and honest. I did not drive adminRollbackResources to prove it; the version
+      payload is the whole document, so it follows from the shape rather than from a measurement.
+  - claim: "the byte budget under a browser other than Chromium 1194"
+    why: "The 5 MB figure is Chromium's. Safari and Firefox differ; the budget is conservative enough that it should hold, and it is a demo store."
+
+notes_for_next:
+  - id: "the accessor's `flagged` option is the thing to keep honest"
+    what: >
+      If a new surface ever shows a hidden record, it must draw the flag — that is the whole
+      contract, and it is written at app.js:16880. A caller that passes { flagged: true } without
+      drawing rs-hidflag is the next version of this defect.
+  - id: "one process deviation, said rather than hidden"
+    what: >
+      The fold rule is after every edit, never batched. I batched the first five edits — the
+      accessor and the five readers it replaced — into one fold, because they are one change to
+      one rule and a half-routed accessor is not a state worth building. Every edit after that
+      was folded on its own, the falsification passes each folded twice, and the artefact was
+      refolded and fully re-run at the end. Recorded so the next reader does not have to infer it.
+  - id: "what was regenerated and is byte-identical"
+    what: >
+      Recorded because the next person will diff the tree and wonder. The fold rewrites
+      repo/modules/resources.json on every run and it comes out identical (md5
+      f3ad6e953f5d11d17a666601c2985e29, the same value RES1 recorded); it leaves
+      repo/assets/js/img-manifest.js alone unless the manifest changes, and it did not;
+      ops/check.mjs rewrites ops/fixtures/demo-account.json with the same fixed constants; and
+      behave/round2/split/server-hidden re-ran byte-for-byte identically (cmp against a copy
+      taken before I started), screenshots included. Only editmode's log and its two screenshots
+      moved, because that suite is the one I rewrote.
+  - id: "res1fix.mjs is where a hidden-record assertion goes"
+    what: >
+      It hides through the real pop-up and measures Home, the finder, the deep link, the search,
+      the area page and the map in one pass. Adding a surface means adding one line to survey().

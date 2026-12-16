@@ -1,0 +1,614 @@
+# RES2 — the Resources page at browser zoom
+# Implementer report, 16 August 2026. Follow-on to RES1 (RES1-report.yml) and RES1FIX
+# (RES1FIX-report.yml), both read before anything was touched. Nothing here was transcribed
+# from either; repo/assets/js/app.js and repo/assets/css/intranet.css were read as they are.
+#
+# There is no ops/sdd/RES1-brief.md in the package — only the two reports. Named, not worked
+# around: if a brief exists it did not travel, and the two reports carried what was needed.
+
+files_touched:
+  - path: repo/assets/js/app.js
+    what: >
+      Seven edits on 15/16 August plus six more in round 2 for the placeholder. Four are single
+      strings; two are the control bar's markup; one is the comment above it that described the
+      wrap rule that has been removed; the rest are findHintSync / findHintObserve and their
+      three call sites.
+    anchors:
+      find_map_pin0: "app.js:18505 — the map dot's accessible name when a building holds none"
+      find_map_pinNone: "app.js:19079 — mapRepaint()'s relabel when a query empties a building"
+      find_total: "app.js:19279 — the title strip's count"
+      bar_comment: "app.js:19291-19296"
+      the_bar: "app.js:19308-19346 — the comment, the .rf-tools wrapper at 19330, three .rf-icbtn controls"
+      find_mapKey_none: "app.js:19571 — the map key's zero row"
+  - path: repo/assets/css/intranet.css
+    what: >
+      Twelve edits inside the RES1 block, plus one addition beside .rs-ofic for the glow.
+      No token redefined, no seventh hue, no new file.
+    anchors:
+      glow: "intranet.css:5165-5180 (beside .rs-ofic / .rs-of-l, where the heading already lives)"
+      rf_tokens: "6669-6673 — --rf-ic-target:44px, --rf-ic-disc:34px added"
+      rf_bar: "6698-6728 — the flex rules that decide the wrap"
+      rf_icbtn: "6748-6801 — CompactIconControls, and .rf-views reduced to a plain group"
+      rf_fgrid: "6876-6892 — the filter groups become a multi-column flow"
+      rf_pop: "6915-6925 — the panel's width and height caps"
+      search_padding: "the input's right padding, 40px -> 14px, and .rf-search.has-clear restoring 40"
+      responsive: "7099-7129 — what is left of the width media queries (@1199 at 7109, @379 at 7123)"
+  - path: preview/Badger_Supports_Intranet_PREVIEW.html
+    what: "generated. Refolded after every single edit, never batched. 8,896,134 bytes."
+  - path: repo/assets/js/copy-index.js
+    what: >
+      REWRITTEN BY THE FOLD, not by me. Still 1710 entries — no key was added or removed, four
+      DEFAULTS changed. Verified against the index the way editor.js asks it, not by grepping
+      the blob: ops/sdd/res2/copykeys.log, 9 passed 0 failed.
+  - path: repo/modules/resources.json · repo/assets/js/img-manifest.js
+    what: >
+      rewritten by the fold, byte-identical. resources.json md5 f3ad6e953f5d11d17a666601c2985e29
+      — the same value RES1 recorded. No data change.
+  - path: netlify/actions/content.mjs · any other backend half
+    what: >
+      NOT TOUCHED, and nothing here needed it. Every one of the seven changes is presentation:
+      four render-time strings and a stylesheet. No stored shape moved, so there is no second
+      half to keep in step.
+  - path: ops/sdd/res2/*
+    what: >
+      my own evidence, and no repo/ file or package document depends on any of it —
+      zoom.mjs (257 assertions, 12 combinations, 3 zoom methods, 32 fault runs),
+      shots.mjs (30 screenshots), copykeys.mjs, tally.mjs (the falsification ledger),
+      _repro.mjs and the four _patch*.py that made the edits, all logs, and the two BEFORE
+      screenshots that reproduce his report.
+  - path: ops/sdd/res1/round2.mjs · ops/sdd/res1/res1fix.mjs
+    what: >
+      THREE LINES, on the coordinator's instruction of 16 August, after round 1 left round2 red.
+      round2.mjs:259 and :281 compared against "304 listed" / "303 listed"; res1fix.mjs:168 had
+      a stale LABEL. Detailed under res1_suites.round_2_of_this_batch_16_august. The other four
+      suites are untouched.
+
+# =====================================================================================
+# WHAT HE REPORTED, REPRODUCED BEFORE ANYTHING WAS CHANGED
+# =====================================================================================
+
+the_reproduction:
+  evidence: "ops/sdd/res2/repro-before.log · BEFORE-1280-150.png · BEFORE-1280-200-panel.png"
+  what_it_showed: >
+    At a 1280 window at 150% the three controls were on their own second row at
+    Filter 346px wide, List 199, Map 200 — against 96/81/88 at 100%. That is his screenshot,
+    to the pixel. At 200% the filter panel measured 616px of a 640px viewport and 72% of its
+    height, with Cost reserving the height of Eligibility beside it. That is his second one.
+  the_cause_named: >
+    `@media (max-width:1199px)` in the RES1 block, and browser zoom is a SMALLER CSS VIEWPORT,
+    not a smaller window: 1280 physical px at 150% is 853 CSS px. The query fired on a
+    maximised desktop, and the rules behind it then said `flex:1 1 auto` on Filter and on the
+    view switch and `flex:1 1 0` on each of its buttons — GROW to fill the row you were just
+    given. Nothing was oversized by accident; the stylesheet asked for it, on a signal that
+    cannot tell a zoomed desktop from a phone.
+
+# =====================================================================================
+# THE THREE ZOOM METHODS, AND WHAT EACH CAN ACTUALLY DO
+# =====================================================================================
+
+zoom_methods:
+  - id: A
+    how: "viewport = W/Z, deviceScaleFactor = Z"
+    counts: true
+    why: >
+      This IS browser zoom. A browser zoomed to Z% on a W-pixel window has a CSS viewport of
+      W/Z and a devicePixelRatio of Z; layout, every width media query and every vh/vw move
+      together. It is the method that reproduced his report and the method the fix is judged on.
+  - id: B
+    how: "document.documentElement.style.zoom = Z"
+    counts: true
+    why: >
+      Chromium's CSS zoom. Every CSS pixel grows while window.innerWidth does NOT — measured
+      and asserted, 1280 stays 1280 at every level. It is the half of browser zoom no media
+      query can see, which is exactly the half that made the media-query fix impossible.
+    what_it_cannot_do: >
+      `100vw` and innerWidth stay at the unzoomed number while the layout box is 1/Z of it, so
+      anything on the page sized in vw blows out by construction. The site HEADER's nav does:
+      at CSS zoom 250% on 1280, #view reports scrollWidth 533 against clientWidth 512. MEASURED
+      ON THE RES1 BUILD TOO, identically, before any change here — so it is pre-existing, it is
+      an artefact of the method rather than a defect anyone can reach (real zoom moves
+      innerWidth, and method A reports 0 overflow at every level), and it is RECORDED beside
+      the assertion rather than asserted. Method B is asked instead whether any block the
+      Resources page draws overflows its column.
+  - id: C
+    how: "CDP Emulation.setPageScaleFactor"
+    counts: false
+    why: >
+      DRIVEN AND MEASURED, then NOT counted. At pageScaleFactor 2.5 the layout is bit-identical
+      to 1.0 — innerWidth 1280 both times, the bar 1022 both times, the three targets 44x44
+      both times. It is pinch-zoom of the visual viewport; the layout viewport is untouched, so
+      it cannot drive browser zoom. Said here rather than counted as a third method.
+
+# =====================================================================================
+# THE SEVEN CHANGES
+# =====================================================================================
+
+acceptance:
+
+  - task: "1 · Search + Filter + List + Map on ONE row whenever space allows"
+    what_changed: >
+      Every bar rule left the media queries. `.rf-bar` is `flex-wrap:wrap`; the three controls
+      are `flex:0 0 auto` and can never grow; the search field carries `flex:1 1 170px` with
+      `min-width:min(170px,100%)`. The row therefore holds for exactly as long as the search
+      can keep 170px beside the trio, at any zoom and any width, and wraps only when it cannot.
+      THE BASIS IS THE MINIMUM AND THAT IS LOAD-BEARING: flexbox breaks a line on each item's
+      HYPOTHETICAL size — basis clamped by min/max — not on its minimum. With `flex:1 1 auto`
+      the basis was the input's intrinsic width, about 255px, and 390 wrapped while there was
+      still room for the 170 the minimum promised. Caught by the suite, not by reading.
+    evidence: >
+      ops/sdd/res2/zoom.log. Method A, all eight window/zoom combinations: one row, every time.
+      1280 at 100/150/200/250% leaves the search 868 / 601 / 394 / 284px; 1512 leaves
+      868 / 752 / 503 / 361. Method B, the same eight: one row, every time. The full clean run
+      is 199 passed, 0 failed.
+    status: done
+
+  - task: "2 · three compact circular icon buttons, ONE COLOUR, his 16 August ruling"
+    what_changed: >
+      Filter, List and Map are now one shape: a 44x44 target with a 34px disc inside it, down
+      from 52px-tall boxes as wide as their labels. All three share ONE neutral treatment —
+      white disc, --line border, --ink icon. The ICON tells them apart: i-sliders, i-book,
+      i-pin, three unlike silhouettes, asserted by their sprite hrefs. The ACTIVE one is a
+      FILLED charcoal disc AND carries a concentric ring, two signals neither of which is hue,
+      so it survives greyscale, colour-blindness and a printout.
+      THE COUNT BADGE WENT CHARCOAL TOO. It was brand red, and on this site red is Executive
+      ownership — a red pill on the Filter button is the trio quietly acquiring a third colour
+      by the back door. Same reasoning as his ruling, applied one step further; flagged here
+      because it is the one thing I decided rather than was told.
+      The Filter's open state was `--red` border on `--own-exec-tint` and is now the same
+      charcoal fill, for the same reason.
+    the_ruling_and_how_it_was_read: >
+      "one colour, distinct icons and shapes — NOT three distinct colours." Circular is what
+      the change asked for, so all three discs are the same shape and SHAPE is carried by the
+      icons (three unlike silhouettes) and by the pressed state (filled and ringed versus
+      hollow). If he meant three different disc outlines as well, that is a small change on top
+      of this and it is the one place worth a look before it ships.
+    non_negotiables:
+      target: "44x44 at every one of the twelve combinations measured. Asserted, and watched to fail."
+      names: >
+        aria-label on each, under its real copy key — find:filterAll / find:viewList /
+        find:viewMap. The word is off the screen, so it moved into the name; the same string is
+        also the title, so a mouse can find it. All three verified present in the copy index.
+      state: >
+        aria-pressed true/false on List and Map, aria-expanded on Filter, and the visual state
+        is fill plus ring rather than hue. Pressing Map moves both with it — asserted.
+      count: >
+        Filter keeps its count. It sits inside the 44px target, grows LEFTWARDS from the right
+        edge so a two-digit count cannot push the next control along, and reads at 14.4px.
+    evidence: "zoom.log '== the three icon controls', 13 assertions; every screenshot"
+    status: done
+
+  - task: "3 · the filter panel stops dominating the page"
+    what_changed: >
+      COLUMNS, NOT A GRID. Five groups in a four-column grid gave each grid ROW the height of
+      its tallest group, so Cost reserved the height of Eligibility beside it and the panel was
+      mostly empty — that is the white space in his screenshot, and it is a property of grid
+      row sizing rather than of padding. `.rf-fgrid` is now a multi-column flow, at most three
+      columns of at least 170px, groups `break-inside:avoid`. No row quantisation, so no
+      reserved emptiness.
+      Then capped in both directions and in both units: width min(560px, 100vw - 24px), height
+      min(58vh, 420px), padding --s4 down to --s3, group gaps tightened. The bottom sheet under
+      1200px was `left:12 right:12 max-height:72vh` — full-bleed — and is now anchored right at
+      min(560px, 100vw - 48px) with the same 58vh/420px cap.
+    it_still_scrolls: "overflow:auto kept, overscroll-behavior:contain added. Asserted at every zoom."
+    measured: >
+      1280 at 200%: was 616x324 in a 640x450 viewport; is 512x261, 58% of the height and 80% of
+      the width. At 100% on 1280 it is 560x420, 47% of the height and 44% of the width.
+    evidence: "zoom.log, four panel assertions x eight zoom levels + four widths; *-panel.png"
+    status: done
+
+  - task: "4 · a subtle glow on Badger Supports Resources and its star"
+    where: >
+      The heading is the folded group's summary — `.rs-oursfold > summary`, its `.rs-of-l`
+      words and its `.rs-ofic` star. NOT the h1, which reads "Resources".
+    what_changed: >
+      A soft halo at the brand red and nothing else: text-shadow 0 0 12px rgba(182,0,0,.30) and
+      0 0 4px rgba(182,0,0,.18) on the words, two drop-shadows at .50/.32 on the star. Both
+      values are var(--red) #B60000 at low alpha, written as rgba because a shadow needs an
+      alpha channel and the token is opaque. No second hue, no border, no lift.
+    it_does_not_move: >
+      Deliberately static. The site's motion rule is that nothing loops, and a halo breathing
+      under a heading somebody is reading is the looping animation that rule exists to forbid.
+      So there is nothing to switch off at any motion preference — and the reduced-motion state
+      is still checked as its own case, both halos present and animationName "none" in both.
+    it_is_the_only_one: >
+      Asserted page-wide: at most two elements on the page carry a text-shadow. Watched to fail
+      by putting one on the card names.
+    evidence: "zoom.log '== the glow', 12 assertions across two motion preferences"
+    status: done
+
+  - task: "5 · 304 listed -> 304 total"
+    what_changed: 'find:total, "{n} listed" -> "{n} total" (app.js:19279). Same key.'
+    evidence: 'zoom.log: the strip reads "304 total"; "listed" gone. Every screenshot.'
+    status: done
+
+  - task: "6 · empty numeric displays read 0"
+    the_exhaustive_grep:
+      how: >
+        Three sweeps, each run out rather than stopped at the expected number:
+          1. `grep -n "listed"` over app.js — 31 hits, every one opened. Twenty-eight are prose
+             inside comments; three are live strings and all three are below.
+          2. `grep -rn "Nothing listed\|nothing listed"` over repo/ — one live hit
+             (app.js:19540) plus the generated copy-index.js, which is the fold's output.
+          3. every `edt/edb/edf/edfb("find:` call in app.js read and classified — 30 of them —
+             looking for anything that prints a quantity or stands in for one.
+      found: 7
+      list:
+        - key: "find:mapKey:none — app.js:19571"
+          was: '"Nothing listed"'
+          now: '"0"'
+          why: "the map key's zero bucket. The ladder now reads 0 / 1 to 3 resources / 4 to 9 / 10 or more."
+        - key: "find:map:pin0 — app.js:18505"
+          was: '"{name}, no resources listed"'
+          now: '"{name}, 0 resources"'
+          why: "a map dot's accessible name on first paint, when a building holds none."
+        - key: "find:map:pinNone — app.js:19079"
+          was: '"{name}, no matching resources"'
+          now: '"{name}, 0 matching resources"'
+          why: >
+            THE SECOND PIN LABEL, and it is the one that actually renders most of the time —
+            mapRepaint() rewrites every dot's name on every keystroke. Asked about the pin
+            aria-labels, it would have been easy to fix 18505 and call it done; the label a
+            member hears after typing a query comes from here.
+        - key: "find:total — app.js:19279"
+          was: '"{n} listed"'
+          now: '"{n} total"'
+          why: "task 5, and it is also the page's headline count."
+        - key: "find:showNone — app.js:18215"
+          was: '"No Resources Match"'
+          now: "LEFT AS IT IS, and reported"
+          why: >
+            TWO reasons, and the first is the interesting one. It is DEAD: it writes into
+            #find-showt, and `grep -n 'id="find-showt"'` over repo/ returns NOTHING — neither
+            that element nor #find-show exists anywhere in the markup. Two readers of a control
+            that was removed. Second, it is a BUTTON LABEL whose button is disabled at zero, so
+            "0" would leave a dead control reading 0. Named rather than changed: deleting dead
+            code is a decision, and it is not one of the seven.
+        - key: "find:count:one / :some / :all — app.js:18305-18308"
+          was: '"1 Resource" · "Showing {shown} of {total} Resources" · "{total} resources"'
+          now: "LEFT AS THEY ARE, and reported"
+          why: >
+            None is ever an EMPTY display: findPaint() sets #find-count to "" when there are no
+            rows and draws the empty-state card instead, so the zero case never reaches these
+            three. Changing them would reword three non-empty counts to fix a case they cannot
+            enter.
+        - key: "find:none:* — app.js:18237-18248"
+          was: '"No Resources Match Your Search." and its three companions'
+          now: "LEFT AS THEY ARE, and reported"
+          why: >
+            Sentences in the empty-state card, not numeric displays. "0" in place of a sentence
+            that tells somebody what to do next is a worse page, and the design rule that an
+            error names the recovery step points the same way.
+      also_checked_and_clean: >
+        `find:showingBuilding` already prints "{n} at {name} listed first." with a real number
+        and reads "0 at Memorial Union listed first." when empty — numeric already, untouched.
+        The group counts (.rs-grp-n, the fold's summary badge) are bare integers already.
+    evidence: >
+      zoom.log '== the copy': the key's zero row reads "0"; "Nothing listed" gone; a query that
+      empties every building produces "21 N. Park, 0 matching resources" and no pin anywhere
+      says the old wording. Both pin assertions are made AFTER the emptying query — made on the
+      first paint they were true before the change too, which is not an assertion.
+    status: done
+
+  - task: "7 · responsive, no overflow, no overlap, nothing oversized"
+    his_priority_order_as_built: >
+      "keep Search usable, compact the three icon controls further, and only wrap as a last
+      resort." Built in that order: the search holds a 170px floor before anything else gives;
+      below 380px the bar gap goes 10 -> 7 and the trio's gap 6 -> 4 (compact further, never
+      shrink the target); the wrap is what is left when neither is enough.
+    the_trio_is_one_flex_item: >
+      `.rf-tools` wraps the three, so the bar has exactly two flex items and exactly two states.
+      Measured at 390 before it existed: three loose items let Filter join the search on line
+      one and pushed List/Map alone onto line two — a half-wrap that is worse than either whole
+      answer, and a third state to reason about. Together they are all on the row or all on the
+      next one.
+    where_it_wraps: >
+      320 only, of everything measured. There the bar is 259px, the trio 140 and the search
+      would be 112 — a box you cannot read what you typed in. So 320 gives the search the whole
+      first row (262px) and the trio sits compact and together below it. 390 stays on one row
+      with a 175px search: measured, and the reason the floor is 170 rather than a rounder
+      number.
+    evidence: >
+      Every combination: no horizontal scrollbar, no two controls overlapping, all three
+      targets exactly 44x44, none over 56. Twelve combinations — 1280 and 1512 at 100/150/200/
+      250% by both zoom methods, and 320/390/768/1280 at 100% — plus member and super at 200%.
+    status: done
+
+# =====================================================================================
+# THE CHECKS
+# =====================================================================================
+
+check_verdict: |
+  1 check(s) failed — nothing should be deployed
+
+check_verdict_detail: >
+  ops/sdd/res2/check-after.log against ops/sdd/res1/check-baseline.log. The one failure is the
+  same one the baseline has — `the session-start reading budget`, "P1 bootstrap file missing:
+  CLAUDE.md" — and it is the coordinator's: CLAUDE.md was left out of the tarball. I ran
+  `node ops/check.mjs` BEFORE touching anything (ops/sdd/res2/check-before.log) and it failed
+  on exactly that line with exactly that verdict.
+  Diffing my before-run against my after-run leaves EXACTLY ONE difference and no others:
+  the build size, 3683 KB -> 2120 KB became 3692 KB -> 2121 KB, which is the comments. Every
+  gate line is identical — parity clean, drift 13 P1, coverage 124 P1, placeholders 1 P1,
+  inplace clean, portready clean, render clean — and all twelve database suites unchanged,
+  including "the resource file round trip and its history — 38 passed, 0 failed".
+  Against RES1's baseline the diff is that same size line plus coverage 125 -> 124, which is
+  RES1FIX's map-key fix and not mine.
+
+res1_suites:
+  how: >
+    Run from ops/sdd/res1 unchanged, before my first edit and again after the last one. The
+    directory was copied first and restored afterwards, so RES1's own evidence is byte-identical
+    to how it was found. Mine are in ops/sdd/res2/before-*.log and after-*.log.
+  results:
+    - { suite: behave,        before: "70 passed, 0 failed", after: "70 passed, 0 failed" }
+    - { suite: editmode,      before: "62 passed, 0 failed", after: "62 passed, 0 failed" }
+    - { suite: split,         before: "42 passed, 0 failed", after: "42 passed, 0 failed" }
+    - { suite: round2,        before: "36 passed, 0 failed", after: "34 passed, 2 FAILED" }
+    - { suite: server-hidden, before: "24 passed, 0 failed", after: "24 passed, 0 failed" }
+    - { suite: res1fix,       before: "50 passed, 0 failed", after: "50 passed, 0 failed" }
+  note_on_the_before_numbers: >
+    RES1FIX-report.yml describes round2 as 31 assertions, server-hidden as 17 and res1fix as 46.
+    Run here they are 36, 24 and 50. The suites have not been edited — the counts in that report
+    are simply lower than what the files assert. Recorded so the next person does not read a
+    difference into it.
+
+  round_2_of_this_batch_16_august:
+    what_the_coordinator_asked: "fix the red suite, and sweep for any other hard-coded string this batch changed."
+    fixed:
+      - where: "ops/sdd/res1/round2.mjs:259"
+        was: 'seen.total === "304 listed"'
+        now: 'seen.total === "304 total"'
+      - where: "ops/sdd/res1/round2.mjs:281"
+        was: 'mem.total === "303 listed"'
+        now: 'mem.total === "303 total"'
+    this_is_a_test_catching_up_with_an_intended_change: >
+      NOT a behaviour change, and the distinction is the whole point. What those two lines are
+      for is that a super admin's count spans the whole library while a member's falls by one
+      when a record is hidden, with no flag and no pencil leaking to the member. All of that
+      still holds and none of it was touched — the second assertion's own payload reports
+      {"gone":true,"back":true,"flags":0,"pencils":0,"total":"303 total"}. Only the literal the
+      count is compared against moved, because change 5 retired the word "listed".
+    the_sweep:
+      how: >
+        Every .mjs in ops/sdd/res1 grepped for the strings this batch changed and for their
+        neighbours — "listed", "Nothing listed", "no resources", "no matching", the three button
+        labels, .rf-total, .rf-views, mp-key, mp-pin, and every aria-label read. 56 hits, all
+        opened.
+      found_and_fixed:
+        - where: "ops/sdd/res1/res1fix.mjs:168"
+          what: >
+            The assertion's LABEL read "BASELINE: 304 listed" while its predicate is and always
+            was /304/ — so RES2's wording change never failed it, and it never would have. The
+            label now reads "BASELINE: the strip counts 304". A log line describing a string
+            that is not on the page is exactly what the next batch would waste a round on.
+      found_and_clean:
+        - where: "ops/sdd/res1/res1fix.mjs:79"
+          what: >
+            Parses the SAC pin's count out of its aria-label with /(\d+) resources/, against
+            find:map:pinN — which this batch did NOT change. Still 37. Worth noting it got
+            SAFER: the label it would meet at zero used to be "no resources listed" and matched
+            nothing; it is now "0 resources" and parses to 0.
+        - where: "ops/sdd/res1/res1fix.mjs:392-398"
+          what: "asserts the four find:mapKey:* keys are in the copy index. The KEYS are unchanged; only their defaults moved."
+        - where: "ops/sdd/res1/split.mjs:160"
+          what: 'tests /listed first/ against find:showingBuilding — "{n} at {name} listed first.", untouched by this batch.'
+        - where: "ops/sdd/res1/editmode.mjs:106-109"
+          what: '["Filter", "#find-filterbtn"] and the two view entries are human-readable NAMES paired with selectors, not assertions on page copy. Every selector still resolves.'
+        - where: "ops/sdd/res1/behave.mjs:245 · shot.mjs:53,87 · split.mjs:241"
+          what: "read .rf-total and the button labels but assert nothing about their text. Reported values only."
+      answer: "three sites needed a hand — two assertions and one label. Nothing else in the six suites hard-codes a string this batch changed."
+    suites_after_the_fix:
+      results:
+        - { suite: behave,        result: "70 passed, 0 failed" }
+        - { suite: editmode,      result: "62 passed, 0 failed" }
+        - { suite: split,         result: "42 passed, 0 failed" }
+        - { suite: round2,        result: "36 passed, 0 failed" }
+        - { suite: server-hidden, result: "24 passed, 0 failed" }
+        - { suite: res1fix,       result: "50 passed, 0 failed" }
+      total: "284 assertions, 0 failed. Logs: ops/sdd/res2/final-*.log"
+
+  the_two_failures:
+    status: "FIXED — see round_2_of_this_batch_16_august above. Kept here because it is the record of what they were."
+    finding: >
+      round2.mjs:259 asserts `seen.total === "304 listed"` and round2.mjs:281 asserts
+      `mem.total === "303 listed"`. Both are string equality against the copy CHANGE 5 asked
+      for, and both now read "304 total" / "303 total".
+    the_behaviour_is_intact: >
+      This matters more than the strings and it was checked rather than assumed. The second
+      assertion's own payload reports `{"gone":true,"back":true,"flags":0,"pencils":0,
+      "total":"303 total"}` — the record hidden in the workbook is gone from the member's page,
+      the member's count fell from 304 to 303, no hidden flag and no pencil leaked to a member.
+      Every part of what that suite is for still holds; only the literal moved.
+    why_i_did_not_fix_it: >
+      The instruction for this batch is to edit repo/ and my report, and RES1FIX's own report
+      records that the RES1 suites are left as they are so their numbers stay comparable. So it
+      is reported, not patched. The fix is two words: "304 listed" -> "304 total" at
+      round2.mjs:259 and "303 listed" -> "303 total" at round2.mjs:281.
+
+  other_probes_run:
+    - probe: "ops/_probe_helpertext.mjs"
+      result: "12 passed, 1 failed"
+      note: >
+        Run because the three controls lost their visible words and gained title attributes, and
+        rule 0 is a hard rule. The one failure is `…and #71 and #73 are still there, because
+        those he did approve` — a pre-existing line about the account screen's approved
+        sentences, nothing to do with this page. No new sentence was added under any control:
+        the title attribute repeats the button's own name, which is a name, not commentary.
+    - probe: "ops/sdd/res2/copykeys.mjs"
+      result: "9 passed, 0 failed"
+      note: >
+        Every string this batch changed or moved into an attribute, asked of the built copy
+        index the way editor.js asks it — ci.onRoute(["resources"]), 619 keys — rather than by
+        grepping the blob, which is prefix-compressed and would have answered "no" to all nine.
+
+# =====================================================================================
+# THE ZOOM SUITE AND ITS FALSIFICATION
+# =====================================================================================
+
+the_suite:
+  file: "ops/sdd/res2/zoom.mjs"
+  clean_run: "257 passed, 0 failed · ops/sdd/res2/zoom.log · no console errors"
+  shape: >
+    53 distinct assertions across 12 window/zoom/width combinations plus a 15-width placeholder
+    walk, both tiers, both motion preferences, and the three-method characterisation.
+  falsification:
+    ledger: "ops/sdd/res2/falsification.log, generated by ops/sdd/res2/tally.mjs"
+    result: "51 of 53 distinct assertions have been watched to fail, under 32 fault runs."
+    the_two_that_have_not:
+      - "method B — innerWidth did NOT move (this is why a media query cannot see it)"
+      - "method C — setPageScaleFactor moves NO layout; it is pinch-zoom, not browser zoom"
+    why_they_cannot_be_falsified: >
+        Both are statements about what the HARNESS's zoom methods do, not about the product.
+        Nothing I can change in repo/ makes either report differently; they would only fail if
+        Chromium's behaviour changed, which is the thing they exist to notice. Said plainly
+        rather than dressed up with a fault that would only be proving my own stylesheet
+        override works.
+  faults_that_earned_their_place:
+    - "wrap-and-grow — RES1's rule put back. 21 failures: the row, and the targets, at every level above 100%."
+    - "wide-tools — pushes a finder block past its column. Added because `overflow` (a 900px search minimum) turned out to WRAP rather than overflow under method B, so it never falsified the per-block check. A check nothing can break is worse than no check."
+    - "unwrap-trio — takes the .rf-tools wrapper away so the trio can half-wrap again. Replaced a CSS `display:contents` version, which measured the wrapper at 0 wide and made the ROOM arithmetic say the row fitted when it did not: a fault has to break the page, not the yardstick."
+    - "overlap — 14px, not the 30 I first wrote. At 30 the Map disc covers List's centre, Playwright refuses the click and the RUN dies before the assertion reports. A crash proves nothing about which check was watching."
+    - "narrow-search — had to override min-width as well as set max-width, because min-width beats max-width in CSS. Worth knowing on its own: the declared 170px floor already survives a stylesheet trying to squeeze the field."
+    - "old-map-copy, kill-count, no-expanded, same-icons, wrong-heading — DOM faults on a 120ms timer, because mapRepaint() and the route's own re-renders wipe a one-shot edit before the assertion looks at it."
+
+# =====================================================================================
+# WHAT I GOT WRONG ON THE WAY, SINCE IT IS THE USEFUL PART
+# =====================================================================================
+
+my_own_defects_caught_by_the_suite:
+  - what: "the same-row test compared box TOPS"
+    caught_by: "method B"
+    detail: >
+      Under CSS zoom the rects come back already scaled, and a 52px search beside a 44px button
+      has tops 4 CSS px apart — 10 at 250%. The test reported a wrap that was not there. The
+      controls are centre-aligned, so the honest test is that the vertical RANGES overlap by
+      most of the shorter box. Had I only run method A, this would have passed for the wrong
+      reason for the whole batch.
+  - what: "the region-overflow test counted the topic rail"
+    detail: >
+      It walked every descendant for a right edge past the column, and the sixteen topic chips
+      are past their container's edge BY DESIGN — the rail is a deliberate horizontal scroller
+      that clips them. It reported 1960px of overflow at 100% zoom, on a page with none.
+  - what: "then it counted #find-list's own scrollWidth"
+    detail: >
+      45px over clientWidth at CSS zoom 250% — while the element's box sits 61px INSIDE its
+      column and no scrollbar exists. Three grid columns of 145.331px in a 1160px box, rounded
+      up three times. Proved pre-existing by building the RES1 sources into a second preview and
+      measuring both: identical, 45 and 45. Fractional layout arithmetic, not an overflow, and
+      the measure now looks at right edges and at scrollers only.
+  - what: "the two pin assertions were made on the first paint"
+    detail: >
+      Where almost every building has a count, so "no pin says the old wording" was true before
+      the change as well. Moved to after a query that empties every building, which is the only
+      place the zero label exists.
+  - what: "one fault log overwrote another"
+    detail: >
+      fat-trio was run against method A and then against method B, and the second run wrote the
+      same filename — so "the trio is not oversized" read as never-falsified when it had been an
+      hour earlier. The section list is now in the fault log's filename.
+  - what: "the screenshots photographed a hover state"
+    detail: >
+      Playwright leaves the pointer wherever the last click landed, and after sign-in and
+      tour-skip that point sits over the map strip at 853x600 — so the strip appeared with its
+      red hover border on and read as a defect in the picture. The pointer is parked at 0,0
+      before every shot.
+
+# =====================================================================================
+# WHAT I DID NOT DO
+# =====================================================================================
+
+the_placeholder_16_august:
+  what_was_wrong: >
+    Round 1 shipped one row at 390px and reported the cost: the long hint was cut to
+    "Search by ne". A placeholder chopped mid-word reads as a broken control, and his first
+    priority is that Search stays usable, so it failed that priority rather than served it.
+  what_changed: >
+    Two placeholders on the field, each under its own copy key — find:m:help:hint unchanged,
+    and a new find:hintShort, "Search by need". The field picks.
+  there_is_no_breakpoint_and_that_is_deliberate: >
+    A breakpoint would be a guess, and a width media query is the thing that caused this whole
+    batch. The question is not how wide the window is; it is whether this sentence fits in this
+    field in this font, which can be measured exactly — so findHintSync() measures the string
+    against the field's own available width with canvas measureText and keeps the long sentence
+    until the moment it would be cut, with 4px of margin because measureText is exact and a
+    placeholder that fits to the last pixel is one hinting decision from an ellipsis.
+    It survives things a breakpoint cannot: browser zoom, a font a director changes, and a
+    sentence a director rewords — reword the long hint twice as long and the field swaps sooner.
+  the_crossover_measured_not_chosen: >
+    ops/sdd/res2/hint-measure.log and hint-after.log. The long sentence is 554px of Montserrat
+    at 14.4px. It survives to a 618px field (562px of text room) and the short form takes over
+    at 608px (552px) — about an 870px window at 100%. The suite walks the window down until the
+    swap happens and asserts both sides of wherever it lands, rather than being told a number.
+  the_forty_pixels_on_the_right: >
+    The field reserved 40px on the right for the clear button at all times, and the button is
+    hidden until there is a query. At 390 that is 26 of 175px handed back to the placeholder,
+    which is the difference between the short form fitting and not: the padding is now 14px and
+    goes to 40 only while the button is there, via a class toggled on the same line that already
+    toggles the button.
+  a_defect_the_suite_caught_in_my_own_fix: >
+    The fit test was right and never ran. findHintSync() was wired to renderFinder, a window
+    resize and document.fonts.ready — and driving CSS zoom takes the field from 812px of text
+    room to 546 while firing NO resize event, so the long sentence sat there being cut under
+    method B at 150, 200 and 250% on both windows. Ten failures. The field now watches itself
+    with a ResizeObserver, so anything that changes its width for any reason re-runs the fit.
+    Same lesson as the bar: watch the box the decision is about, not the window it sits in.
+    Then a second one: the observer was being built in findWireDoc(), which runs at the END of
+    renderFinder — after the attach point — so it was null on the very first render, the one
+    render a fresh page ever does. It is built lazily at the attach site now.
+  assertions: >
+    Two more at every zoom level and width — the placeholder is one of the two strings WHOLE
+    and it fits — plus a fifteen-width crossover walk. Both watched to fail: `stuck-long` pins
+    the long hint on regardless (the state round 1 shipped) and breaks the fits check at every
+    width below the crossover; `stuck-short` throws the sentence away on a laptop and breaks
+    the long-is-intact check. Both keys verified present in the copy index (copykeys.log, 11/11).
+  what_it_costs_and_he_should_see_it: >
+    Two forms means one form is used from 390px up to a 618px field, so a laptop at 150% zoom
+    now shows "Search by need" where RES1 showed the full sentence — RES1 bought that with the
+    wrapped row he asked me to remove, so it is the trade he chose, but it is the visible price.
+    A middle form ("Search by need, service, or organization.", 287px) would cover 480px-618px
+    and is three lines and one more key if he wants it; it cannot replace the short form,
+    because at 390 there are only 119px of text room and 287 does not fit.
+
+not_done:
+  - what: "the filter panel's option chips are still 32px tall, not 44"
+    why: >
+      The brief's assertion list says "every target at least 44px" and its rules line says
+      "targets at least 44px for buttons"; change 2 says the three icon controls are 44x44
+      minimum. I read the 44 as belonging to the three controls this batch creates, and asserted
+      it there. Raising the five groups' chips from 32 to 44 would grow the panel by roughly a
+      third in the same batch that was asked to shrink it, and they are RES1's, unchanged by me.
+      Measured and reported rather than quietly left: .rf-opt is 32px, .rf-topic 34px, both
+      pre-existing, both above the 24px minimum the map dots are held to. If he wants 44
+      everywhere it is a batch of its own, because it moves the panel's size back.
+  - what: "the search placeholder truncation at 390px — FIXED on 16 August, see the_placeholder_16_august"
+    why: >
+      Round 1 left this as a flagged cost. It is now a second keyed string chosen by measuring
+      whether the first one fits. member-390-100-list.png reads "Search by need", whole.
+  - what: "the dead #find-showt / #find-show readers were not deleted"
+    why: "named under task 6. Deleting dead code is a decision, and it is not one of the seven."
+  - what: "round2.mjs's two string assertions — DONE on 16 August, plus one stale label in res1fix.mjs"
+    why: "scope was widened by the coordinator. All six suites are green: 284 assertions, 0 failed."
+  - what: "no backend half was touched"
+    why: "nothing here changes a stored shape. Read content.mjs to confirm; changed nowhere."
+
+the_shape_question_answered:
+  asked: >
+    If the owner wants the SHAPES distinct too, what is the smallest version that does not
+    reintroduce colour as the carrier and does not grow the discs?
+  one_sentence_for_him: >
+    Vary only the corner radius — the same 34px disc and the same one neutral colour, with
+    Filter a rounded square, List a squircle and Map a circle — because FILL is already spoken
+    for: it is what says which view you are in, so a filled-versus-outlined distinction per
+    control would make the pressed state unreadable, and border weight is the only other free
+    lever but reads as a rendering artefact at 34px rather than as a decision.
+  cost_if_he_says_yes: "one border-radius value per button. Nothing grows, nothing gains a hue, no markup moves."
+
+screenshots:
+  where: "ops/sdd/res2/"
+  what: >
+    30 files. member and super, 1280 window, 100/150/200/250% real browser zoom, each as list,
+    filter panel and map — 24. Plus member at 320 and 390 at 100%, list and panel — 4. Plus the
+    two BEFORE shots that reproduce his report.
+  read_these_two_first:
+    - "BEFORE-1280-150.png next to super-1280-150-list.png — the same window, the same zoom."
+    - "BEFORE-1280-200-panel.png next to super-1280-200-panel.png — the panel."

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation — five options, drawn by the real header</title>
+
+<!-- ==========================================================================
+     THIS PAGE DOES NOT DRAW A HEADER. IT RUNS THE REAL ONE.
+
+     Rebuilt 20 August 2026 after his verdict on the first attempt: "the options
+     don't accurately reflect how the Intranet looks now so it's not possible to
+     tell." He was right — that version rebuilt the chrome by hand in its own
+     CSS, so every option was a drawing of a header rather than the header.
+
+     Every bar below is produced by calling BSI.shell.create() from
+     repo/assets/js/ui/shell.js, mounting it, and handing it the same nav and
+     the same sub-nav list app.js hands it. Same markup, same classes, same
+     stylesheets, same sprite. If the first stage looks wrong, the site looks
+     wrong — this page has no opinion of its own about it.
+
+     Each option is then a DELTA on that real chrome:
+       · a stylesheet block scoped to that stage, and
+       · where an option moves or removes something, a DOM move of the shell's
+         own element — never a re-drawing of it.
+     What each delta did is printed under the stage, so nothing is hidden.
+
+     GROUNDING (PREVIEW-STANDARD rule 1), all read in the tree on 20 Aug 2026:
+       the nav list     shell.js `var NAV` line 191 — eight items, each with
+                        key/href/label/when/icon/rank. rank is the collapse
+                        order, read lowest-first.
+       the fit ladder   shell.js fit(): 1 nav icons go · 2 wordmark becomes its
+                        mark · 3 destinations move into a More menu. (Rung 0,
+                        "the word Search becomes its icon", was deleted today —
+                        there is no word left to hide.)
+       the sub-nav      always in the DOM, [hidden] when a route has none.
+       WHAT IS IN IT    app.js `var SUB_NAV` line 9409 — a table keyed by PAGE,
+                        not one list. FOUR rows: home -> the five areas;
+                        area -> that area's modules with status "soon" filtered
+                        out; module of type "track" -> Overview plus its parts;
+                        any other module -> its area's row; admin -> []; and
+                        training -> []. This is the finding that rewrote the
+                        options: "delete the second bar" also deletes the only
+                        way between the pages inside an area.
+       area pages       five bespoke renderers, no shared template, so anything
+                        changing an area page's SHAPE is five edits.
+       --sticky-h       measured live by measureSticky() every route and resize,
+                        so removing the sticky bar self-corrects.
+       account menu     DOES NOT EXIST. Account and Admin are ordinary nav items
+                        and sign-out lives on the account page.
+       tokens           imported, never redeclared. Everything this file adds is
+                        namespaced --nvo-* or .nvo-*.
+     ========================================================================== -->
+
+<!--CSS-->
+
+<style>
+/* ---------------------------------------------------------------------------
+   PAGE FURNITURE ONLY. Nothing here styles the header — the header styles
+   itself from the sheets above. These rules lay out the report around it.
+   --------------------------------------------------------------------------- */
+:root{ --nvo-frame:#D8CDBC; }
+body{ background:var(--cream,#F2EBE1); margin:0; }
+.nvo-wrap{ max-width:1220px; margin:0 auto; padding:32px 24px 96px; }
+.nvo-lede h1{ font-family:var(--font-display); font-size:2rem; margin:0 0 8px; }
+.nvo-lede p{ max-width:70ch; color:var(--muted); margin:0 0 6px; }
+.nvo-sec{ margin-top:56px; }
+.nvo-sec > h2{ font-family:var(--font-display); font-size:1.35rem; margin:0 0 4px;
+  display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.nvo-num{ font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  color:#fff; background:var(--charcoal,#393737); border-radius:999px; padding:4px 10px; }
+.nvo-say{ max-width:74ch; color:var(--muted); margin:6px 0 0; }
+.nvo-cost{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; padding:0; list-style:none; }
+.nvo-cost li{ font-size:.82rem; border:1px solid var(--nvo-frame); background:#fff;
+  border-radius:999px; padding:5px 12px; }
+.nvo-cost li.keep{ background:#EAF3EC; border-color:#B7D8C4; }
+.nvo-cost li.lose{ background:#FBECEC; border-color:#E0A9A9; }
+.nvo-cost li.watch{ background:#FBF1DF; border-color:#E2C9A0; }
+
+/* the browser frame each real header is mounted inside */
+.nvo-stage{ margin-top:16px; border:1px solid var(--nvo-frame); border-radius:14px;
+  overflow:hidden; background:#fff;
+  box-shadow:0 2px 6px rgba(57,55,55,.08), 0 16px 40px rgba(57,55,55,.07); }
+.nvo-bar{ height:30px; background:#EDE4D6; border-bottom:1px solid var(--nvo-frame);
+  display:flex; align-items:center; gap:6px; padding:0 12px; }
+.nvo-bar i{ width:9px; height:9px; border-radius:50%; background:#CFC2AE; display:block; }
+.nvo-host{ background:var(--cream,#F2EBE1); }
+/* the shell mounts its own #view and footer; this page shows neither */
+.nvo-host .site-footer{ display:none !important; }
+.nvo-host [id^="view"]{ padding:0 !important; min-height:0 !important; }
+.nvo-fake{ max-width:1120px; margin:0 auto; padding:20px 24px 26px; }
+.nvo-ghost{ border:1px dashed #D8CDBC; border-radius:14px; background:#FFFDF9;
+  padding:18px; color:#8A837E; font-size:.9rem; }
+.nvo-ghost b{ color:#57524F; }
+
+.nvo-delta{ margin-top:10px; font-size:.82rem; color:#7A736E; background:#FBF7F1;
+  border:1px solid #EFE7DA; border-radius:10px; padding:9px 13px; }
+.nvo-delta b{ color:#57524F; }
+.nvo-delta code{ background:#F2EBE1; padding:1px 5px; border-radius:4px; font-size:.78rem; }
+
+.nvo-note{ margin-top:14px; border-left:4px solid var(--red,#B60000); background:#fff;
+  border-radius:0 12px 12px 0; padding:14px 18px; }
+.nvo-note h4{ margin:0 0 6px; font-family:var(--font-display); font-size:1rem; }
+.nvo-note p{ margin:0 0 6px; color:var(--muted); font-size:.9rem; max-width:76ch; }
+.nvo-note p:last-child{ margin-bottom:0; }
+
+table.nvo-t{ border-collapse:collapse; width:100%; margin-top:14px; background:#fff;
+  border:1px solid var(--nvo-frame); border-radius:12px; overflow:hidden; }
+table.nvo-t th, table.nvo-t td{ text-align:left; padding:10px 14px; font-size:.9rem;
+  border-bottom:1px solid #F0E8DB; vertical-align:top; }
+table.nvo-t th{ background:#FBF7F1; font-weight:800; font-size:.78rem;
+  letter-spacing:.06em; text-transform:uppercase; color:#7A736E; }
+table.nvo-t tr:last-child td{ border-bottom:none; }
+table.nvo-t code{ background:#F5F0E8; padding:1px 5px; border-radius:4px; font-size:.8rem; }
+
+/* =====================================================================
+   THE DELTAS. Each block is scoped to one stage and is the whole of what
+   that option changes. They are short on purpose: a proposal that needs a
+   page of CSS is a rewrite, not an option.
+   ===================================================================== */
+
+/* ---- A · the bar says what it is, and stops shouting ---------------- */
+[data-opt="A"] .sub-nav{ background:#FBF7F1; box-shadow:inset 0 1px 0 #F3EBDF; }
+[data-opt="A"] .sub-inner{ padding-top:6px; padding-bottom:6px; }
+[data-opt="A"] .nvo-sublab{ flex:none; font-size:.7rem; font-weight:800; letter-spacing:.1em;
+  text-transform:uppercase; color:#8A837E; padding-right:12px; margin-right:2px;
+  border-right:1px dashed #DDD3C4; align-self:center; white-space:nowrap; }
+[data-opt="A"] .sub-link{ font-size:.86rem; padding:5px 11px; min-height:0; border-radius:999px; }
+[data-opt="A"] .sub-link[aria-current="page"]{ box-shadow:none; background:var(--nvo-tint,#EFE7DA);
+  color:var(--nvo-ink,var(--ink)); }
+[data-opt="A"] .sub-link::before{ content:""; width:7px; height:7px; border-radius:50%;
+  background:currentColor; opacity:.45; margin-right:7px; flex:none; }
+[data-opt="A"] .sub-link[aria-current="page"]::before{ background:var(--nvo-dot,currentColor); opacity:1; }
+
+/* ---- B · the row detaches and becomes tabs on the page -------------- */
+[data-opt="B"] .sub-nav{ position:static; background:transparent; border-bottom:none;
+  background-image:none; max-width:1120px; margin:20px auto 0; padding:0 24px; }
+[data-opt="B"] .sub-nav-in{ padding:0; }
+[data-opt="B"] .sub-inner{ padding:0; gap:4px; align-items:flex-end; }
+[data-opt="B"] .sub-link{ background:#EFE7DA; border:1px solid var(--line); border-bottom:none;
+  border-radius:11px 11px 0 0; padding:9px 15px 10px; min-height:0; font-size:.9rem;
+  position:relative; top:1px; }
+[data-opt="B"] .sub-link[aria-current="page"]{ background:#fff;
+  box-shadow:inset 0 3px 0 var(--nvo-dot,var(--red)); color:var(--nvo-ink,var(--ink)); }
+[data-opt="B"] .nvo-fake{ padding-top:0; }
+[data-opt="B"] .nvo-ghost{ border:1px solid var(--line); border-radius:0 14px 14px 14px;
+  background:#fff; margin-top:-1px; }
+
+/* ---- C · the row becomes a column, the way Admin already did -------- */
+[data-opt="C"] .nvo-split{ max-width:1120px; margin:0 auto; padding:20px 24px 26px;
+  display:flex; gap:22px; align-items:flex-start; }
+[data-opt="C"] .sub-nav{ position:static; flex:none; width:216px; background:transparent;
+  background-image:none; border-bottom:none; }
+[data-opt="C"] .sub-nav-in{ padding:0; display:block; }
+[data-opt="C"] .sub-inner{ flex-direction:column; align-items:stretch; overflow:visible;
+  padding:0; gap:2px; }
+[data-opt="C"] .sub-arrow{ display:none; }
+[data-opt="C"] .sub-link{ min-height:0; padding:10px 12px; border-radius:10px;
+  border-left:3px solid transparent; font-size:.92rem; }
+[data-opt="C"] .sub-link[aria-current="page"]{ box-shadow:none; background:var(--nvo-tint,#EFE7DA);
+  color:var(--nvo-ink,var(--ink)); border-left-color:var(--nvo-dot,var(--red)); }
+[data-opt="C"] .nvo-railbody{ flex:1 1 auto; }
+[data-opt="C"] .nvo-railhead{ font-size:.7rem; font-weight:800; letter-spacing:.1em;
+  text-transform:uppercase; color:#8A837E; padding:2px 12px 8px; display:block; }
+
+/* ---- D and E · the top row --------------------------------------------
+   HIDDEN, NOT REMOVED, and ordered by CSS. fit() re-inserts every original
+   <li> from its own SLOTS list whenever the row is re-measured, so a node
+   deleted by hand comes back on the next resize. Hiding survives that, and
+   `order` puts Areas beside Home no matter where fit() drops it. */
+[data-opt="D"] .site-nav-list > li,
+[data-opt="E"] .site-nav-list > li{ order:2; }
+[data-opt="D"] .site-nav-list > li:has(a[data-nav="home"]),
+[data-opt="E"] .site-nav-list > li:has(a[data-nav="home"]){ order:0; }
+[data-opt="D"] .site-nav-list > li:has(a[data-nav="areas"]),
+[data-opt="E"] .site-nav-list > li:has(a[data-nav="areas"]){ order:1; }
+[data-opt="D"] .site-nav-list > li:has(a[data-nav="account"]),
+[data-opt="D"] .site-nav-list > li:has(a[data-nav="admin"]),
+[data-opt="E"] .site-nav-list > li:has(a[data-nav="account"]),
+[data-opt="E"] .site-nav-list > li:has(a[data-nav="admin"]){ display:none; }
+
+/* ---- D · areas behind one door in the row --------------------------- */
+[data-opt="D"] .sub-nav{ display:none; }
+[data-opt="D"] .nvo-panel{ max-width:1120px; margin:16px auto 0; padding:0 24px;
+  display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+[data-opt="D"] .nvo-panel > a{ display:flex; gap:11px; align-items:flex-start; padding:12px 13px;
+  border-radius:12px; text-decoration:none; background:#fff; border:1px solid var(--line); }
+[data-opt="D"] .nvo-panel > a:hover{ background:var(--nvo-tint); border-color:var(--nvo-dot); }
+[data-opt="D"] .nvo-panel .ic{ width:32px; height:32px; border-radius:9px; flex:none;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:var(--nvo-tint); color:var(--nvo-ink); }
+[data-opt="D"] .nvo-panel .ic svg{ width:17px; height:17px; }
+[data-opt="D"] .nvo-panel b{ display:block; color:var(--charcoal); font-size:.94rem; }
+[data-opt="D"] .nvo-panel small{ display:block; color:var(--muted); font-size:.8rem;
+  line-height:1.35; margin-top:2px; }
+[data-opt="D"] .nvo-panel .wide{ grid-column:1 / -1; }
+
+/* ---- E · no second bar anywhere ------------------------------------- */
+[data-opt="E"] .sub-nav{ position:static; background:transparent; background-image:none;
+  border-bottom:none; max-width:1120px; margin:12px auto 0; padding:0 24px; }
+[data-opt="E"] .sub-nav-in{ padding:0; }
+[data-opt="E"] .sub-inner{ padding:0; gap:6px; }
+[data-opt="E"] .sub-link{ min-height:0; padding:6px 13px; border-radius:999px;
+  border:1px solid var(--line); background:#fff; font-size:.86rem; }
+[data-opt="E"] .sub-link[aria-current="page"]{ box-shadow:none; background:var(--nvo-tint);
+  color:var(--nvo-ink); border-color:var(--nvo-dot); }
+[data-opt="E"] .nvo-areahead{ max-width:1120px; margin:20px auto 0; padding:15px 20px;
+  border-radius:14px; background:var(--nvo-tint); border:1px solid var(--nvo-dot);
+  display:flex; align-items:center; gap:13px; }
+[data-opt="E"] .nvo-areahead .ic{ width:38px; height:38px; border-radius:11px; background:#fff;
+  color:var(--nvo-ink); display:inline-flex; align-items:center; justify-content:center; flex:none; }
+[data-opt="E"] .nvo-areahead .ic svg{ width:19px; height:19px; }
+[data-opt="E"] .nvo-areahead h3{ margin:0; font-family:var(--font-display); font-size:1.18rem;
+  color:var(--nvo-ink); }
+[data-opt="E"] .nvo-areahead p{ margin:2px 0 0; font-size:.85rem; color:#5C5755; }
+
+/* the user circle, used only where an option needs the room */
+.nvo-you{ display:inline-flex; align-items:center; gap:7px; padding:4px 11px 4px 4px;
+  border:1px solid var(--line); border-radius:999px; background:#fff; cursor:pointer;
+  font-weight:600; font-size:.88rem; color:var(--charcoal); font-family:inherit; }
+.nvo-you .av{ width:26px; height:26px; border-radius:50%; background:var(--red); color:#fff;
+  display:inline-flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:800; }
+</style>
+</head>
+<body>
+
+<!--SPRITE-->
+
+<div class="nvo-wrap">
+
+  <div class="nvo-lede">
+    <h1>Navigation — five options, drawn by the real header</h1>
+    <p>Every bar on this page is produced by running the site's own
+       <code>shell.js</code> with the site's own stylesheets and sprite. Nothing here is a
+       redrawing. Under each one is a line saying exactly what that option changed.</p>
+    <p><b>Read the finding first.</b> The second bar is not what it looks like, and that is what
+       decided which options are on the table.</p>
+  </div>
+
+  <!-- ================================================================== -->
+  <section class="nvo-sec">
+    <h2><span class="nvo-num">The finding</span> The second bar is four different rows</h2>
+    <p class="nvo-say">You showed me Home, where the bar holds the five areas. It holds the areas
+       nowhere else. It is a table keyed by which page you are on, and it carries four different
+       kinds of thing in identical styling with nothing saying which one you are looking at.
+       <b>That is the confusion</b> — and it is why "just delete it" is not one of the options:
+       deleting the bar removes the only way to move between the pages inside an area, and between
+       the parts of a training track, without going back up first. The lists below are read out of
+       the real registry and the real module files.</p>
+
+    <table class="nvo-t">
+      <tr><th style="width:22%">Page</th><th style="width:48%">What the bar holds</th><th>Read from</th></tr>
+      <tr><td><b>Home</b></td>
+        <td>Engagement · Programs · Wellness &amp; Support · Business Development · Executive</td>
+        <td><code>SUB_NAV.home</code></td></tr>
+      <tr><td><b>Inside an area</b><br><small>e.g. Business Development</small></td>
+        <td>Training · Organizational &amp; GSSF Compliance · Quick Reference · AI Use Policy
+            <br><small>Two more exist but are marked <code>soon</code> and are filtered out — so this
+            bar and that area's card on Home do not list quite the same things.</small></td>
+        <td><code>SUB_NAV.area</code></td></tr>
+      <tr><td><b>Inside a training track</b><br><small>e.g. Organizational &amp; GSSF Compliance</small></td>
+        <td>Overview · Overview · Employment eligibility &amp; Scope of your work · Programming ·
+            Payroll · Responsibility &amp; Documentation · Communications · Space &amp; Inventory ·
+            Reporting Concerns
+            <br><small><b>Overview appears twice</b>: the code adds one and the track's own first
+            part is also called Overview. Nine items in a row that scrolls sideways. Worth checking
+            on the live site before believing me — published words can be overridden there.</small></td>
+        <td><code>SUB_NAV.module</code>, type <code>track</code></td></tr>
+      <tr><td><b>Admin, and Training</b></td>
+        <td>Nothing. <b>Admin already fixed this.</b> Its strip was deleted and replaced by a
+            grouped rail, and the reason sits in the code: the flat list had grown scroll arrows
+            and clipped labels to fight its own width, and leaving it beside the rail put three
+            navigations on one screen.</td>
+        <td><code>SUB_NAV.admin</code></td></tr>
+    </table>
+
+    <div class="nvo-note">
+      <h4>One thing is true in every case</h4>
+      <p>The row is always "the things inside the thing you are looking at". That is a real and
+         useful idea. What it has never done is <em>say so</em> — and on Home it reads as a second
+         main menu, because on Home the things inside the site are its departments.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="nvo-sec">
+    <h2><span class="nvo-num">Today</span> The header as the code draws it right now</h2>
+    <p class="nvo-say">Mounted from <code>shell.js</code>, unmodified, signed in as a director on
+       Home. If this does not match what you see when you sign in, tell me — that gap would itself
+       be the finding.</p>
+    <div class="nvo-note">
+      <h4>One difference from your screenshot, and it is worth knowing which is right</h4>
+      <p>In your screenshot the five area words are <b>red</b>. The code as it stands today draws
+         them <b>charcoal</b>, with the one you are on in a white pill — which is what you see
+         below. Either your screenshot predates the two chrome commits from last night, or the
+         live site is serving an older bundle than this package holds. Worth a look before you
+         choose, because Option A is partly about that colour.</p>
+    </div>
+    <div class="nvo-stage"><div class="nvo-bar"><i></i><i></i><i></i></div>
+      <div class="nvo-host" data-opt="NOW" data-page="home"></div></div>
+    <div class="nvo-delta"><b>Delta:</b> none. This is the shell with nothing changed.</div>
+  </section>
+
+  <!-- ================================================================== A -->
+  <section class="nvo-sec">
+    <h2><span class="nvo-num">Option A</span> Make the bar say what it is. Nothing moves.</h2>
+    <p class="nvo-say">Every link stays exactly where it is. The bar stops reading as a second main
+       menu: it sits on a paler shelf instead of the same beige band, its items shrink into pills
+       with a colour dot, and it carries one small word naming what it is <em>on this page</em> —
+       Areas on Home, In Business Development inside an area, In this training inside a track. The
+       one you are on wears its own colour.</p>
+    <ul class="nvo-cost">
+      <li class="keep"><b>Removes</b> nothing — no link moves and no page changes shape</li>
+      <li class="keep"><b>Collides with</b> nothing, so nothing can break</li>
+      <li class="watch"><b>Adds</b> three strings, which are editable copy like every other string</li>
+      <li class="lose"><b>You keep</b> two rows and a 118px header on the pages that have one</li>
+    </ul>
+    <div class="nvo-stage"><div class="nvo-bar"><i></i><i></i><i></i></div>
+      <div class="nvo-host" data-opt="A" data-page="home"></div></div>
+    <div class="nvo-delta"><b>Delta:</b> a CSS block on <code>.sub-nav</code> and
+      <code>.sub-link</code>, plus one new node — the label — inserted before
+      <code>.sub-inner</code>.</div>
+
+    <p class="nvo-say" style="margin-top:22px">And the same bar one level down, so you can see it
+       admit it is a different row:</p>
+    <div class="nvo-stage"><div class="nvo-bar"><i></i><i></i><i></i></div>
+      <div class="nvo-host" data-opt="A" data-page="area"></div></div>
+    <div class="nvo-delta"><b>Delta:</b> identical. Only the list handed to
+      <code>setSubNav()</code> is different, exactly as on the real site.</div>
+  </section>
+
+  <!-- ================================================================== B -->
+  <section class="nvo-sec">
+    <h2><span class="nvo-num">Option B</span> The row leaves the header and becomes tabs on the page.</h2>
+    <p class="nvo-say">It is not navigation for the site, it is a contents list for the page — so it
+       attaches to the page. The tab you are on joins the card below it. Something physically stuck
+       to another thing cannot be read as a second main menu, so no label is needed. Works unchanged
+       for all four cases.</p>
+    <ul class="nvo-cost">
+      <li class="keep"><b>Removes</b> the second bar from the chrome — the header is one row on every page</li>
+      <li class="keep"><b>Safe</b> — <code>--sticky-h</code> is measured live, so the scroll offset corrects itself</li>
+      <li class="watch"><b>Touches</b> one element moving out of the shell into the page</li>
+      <li class="lose"><b>You lose</b> the row being sticky: scroll down and the tabs go with the page</li>
+    </ul>
+    <div class="nvo-stage"><div class="nvo-bar"><i></i><i></i><i></i></div>
+      <div class="nvo-host" data-opt="B" data-page="home"></div></div>
+    <div class="nvo-delta"><b>Delta:</b> the shell's own <code>.sub-nav</code> element is moved
+      inside <code>#view</code> — moved, not rebuilt — and restyled as tabs.</div>
+  </section>
+
+  <!-- ================================================================== C -->
+  <section class="nvo-sec">
+    <h2><span class="nvo-num">Option C</span> The row becomes a column, the way Admin already did.</h2>
+    <p class="nvo-say">Not a new idea on this site. Admin deleted its own version of this bar and
+       replaced it with a rail, and the argument is written into the code. A column cannot be
+       mistaken for the row above it, it has room for a full name without squeezing, and a sixth
+       area costs nothing.</p>
+    <ul class="nvo-cost">
+      <li class="keep"><b>Removes</b> the second bar; the header is one row on every page</li>
+      <li class="keep"><b>Proven here</b> — Admin runs this pattern today</li>
+      <li class="watch"><b>Collides with</b> the five area pages: five hand-built renderers with no shared template, each becoming two-column</li>
+      <li class="lose"><b>You lose</b> about 220px of page width, and it has to fold into a button on a narrow screen</li>
+    </ul>
+    <div class="nvo-stage"><div class="nvo-bar"><i></i><i></i><i></i></div>
+      <div class="nvo-host" data-opt="C" data-page="home"></div></div>
+    <div class="nvo-delta"><b>Delta:</b> the same <code>.sub-nav</code> element moved beside the
+      page instead of above it, its row turned into a column, its two scroll arrows hidden because
+      a column does not need them.</div>
+  </section>
+
+  <!-- ================================================================== D -->
+  <section class="nvo-sec">
+    <h2><span class="nvo-num">Option D</span> Split the bar's two jobs, because it is doing two.</h2>
+    <p class="nvo-say">On Home the bar is a menu of departments. Everywhere else it is a contents
+       list. Those are not the same control. So the five areas become one labelled door in the top
+       row, opening a panel with their colours and their descriptions — and the second bar survives
+       only where it is genuinely a sub-level, inside an area or a track. Home gets one row and
+       nothing under it.</p>
+    <ul class="nvo-cost">
+      <li class="keep"><b>Removes</b> the second bar from Home, the page you showed me</li>
+      <li class="keep"><b>Reuses</b> the disclosure the header's overflow menu already runs</li>
+      <li class="watch"><b>Needs</b> Account and Admin out of the row first — a director's eight items measure 747px against 753px of room, so there is no space for a ninth</li>
+      <li class="lose"><b>You lose</b> seeing the five names without opening something</li>
+    </ul>
+    <div class="nvo-stage"><div class="nvo-bar"><i></i><i></i><i></i></div>
+      <div class="nvo-host" data-opt="D" data-page="home"></div></div>
+    <div class="nvo-delta"><b>Delta:</b> Account and Admin <b>hidden</b> by this stage's stylesheet
+      — not deleted, because the header re-inserts its own items whenever the row is re-measured, so
+      a hand-deleted one comes back on the next resize; the circle added to the actions slot; one
+      <code>&lt;li&gt;</code> cloned from Home's own and relabelled Areas; the sub-nav hidden and its
+      five entries drawn as the open panel below. <b>The only option that changes the top row.</b></div>
+  </section>
+
+  <!-- ================================================================== E -->
+  <section class="nvo-sec">
+    <h2><span class="nvo-num">Option E</span> No second bar anywhere. The page carries its own contents.</h2>
+    <p class="nvo-say">The furthest of the five. The areas become the door in the top row, as in D,
+       and inside an area or a track the contents list stops being a bar: the page states which area
+       it is, in that area's colour, with its pages as a compact strip underneath. One row of chrome
+       on every page in the site.</p>
+    <ul class="nvo-cost">
+      <li class="keep"><b>Removes</b> the second bar from every page, and <code>setSubNav</code> from the shell entirely</li>
+      <li class="watch"><b>Collides with</b> all five area renderers and the track module page — six screens each needing their own contents strip</li>
+      <li class="lose"><b>You lose</b> the contents list staying put while you scroll a long training module. That is the case that suffers most.</li>
+      <li class="lose"><b>Biggest change of the five.</b> Pick it because you want that shape, not to tidy a bar</li>
+    </ul>
+    <div class="nvo-stage"><div class="nvo-bar"><i></i><i></i><i></i></div>
+      <div class="nvo-host" data-opt="E" data-page="area"></div></div>
+    <div class="nvo-delta"><b>Delta:</b> the top row as in D, plus the sub-nav moved into the page
+      under a coloured area header and drawn as pills rather than a bar.</div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="nvo-sec">
+    <h2><span class="nvo-num">Separate</span> Account and Admin in a circle</h2>
+    <p class="nvo-say">Only <b>D</b> and <b>E</b> show it, and only because they need the room.
+       <b>It is not free.</b> There is no user menu in the header today: Account and Admin are
+       ordinary items in the row and sign-out lives on the account page. Building it means a new
+       control — reusing the avatar the people cards already draw and the disclosure the overflow
+       menu already runs, so no new mechanism, but a real piece of work and a place sign-out would
+       then also belong.</p>
+    <ul class="nvo-cost">
+      <li class="keep"><b>Buys</b> two items of room in the top row</li>
+      <li class="watch"><b>Costs</b> a control that does not exist, plus deciding whether sign-out moves into it</li>
+      <li class="lose"><b>You lose</b> Admin being visible at a glance, which is how a director currently knows they are one</li>
+    </ul>
+    <div class="nvo-note">
+      <h4>A, B and C all work without it</h4>
+      <p>If you want the smallest possible change, it is Option A with the row left exactly as it is
+         today.</p>
+    </div>
+  </section>
+
+  <!-- ================================================================== -->
+  <section class="nvo-sec">
+    <h2><span class="nvo-num">Side by side</span> What each one actually costs</h2>
+    <table class="nvo-t">
+      <tr><th>Option</th><th>Second bar</th><th>Top row</th><th>What it collides with</th><th>Size</th></tr>
+      <tr><td><b>A · Say what it is</b></td><td>Stays, on all four pages</td><td>Unchanged</td>
+        <td>Nothing</td><td>Smallest</td></tr>
+      <tr><td><b>B · Tabs on the page</b></td><td>Gone from the header</td><td>Unchanged</td>
+        <td>The row stops being sticky. Scroll offset self-corrects.</td><td>Small</td></tr>
+      <tr><td><b>C · Column, like Admin</b></td><td>Gone from the header</td><td>Unchanged</td>
+        <td>Five hand-built area pages become two-column. Page width drops ~220px.</td><td>Medium</td></tr>
+      <tr><td><b>D · Split the two jobs</b></td><td>Gone from Home only</td><td>Account and Admin out, Areas in</td>
+        <td>Needs the user circle built first.</td><td>Medium</td></tr>
+      <tr><td><b>E · No second bar</b></td><td>Gone everywhere</td><td>Account and Admin out, Areas in</td>
+        <td>Six screens grow their own contents strip. A long training module loses its sticky list.</td><td>Largest</td></tr>
+    </table>
+  </section>
+
+</div>
+
+<!--JS-->
+<script>
+/* ===========================================================================
+   Mount the REAL shell into every stage, then apply that stage's delta.
+
+   Nothing below draws a header, a nav item or a sub-nav link. Every one of
+   those comes out of shell.js. What this script does is: create, mount, hand
+   it the same lists app.js hands it, and then move or hide the shell's own
+   elements for the options that move or hide something.
+   =========================================================================== */
+(function () {
+  "use strict";
+
+  /* imgSrc() resolves against "assets/img/…"; this page sits one level up. */
+  window.__IMG__ = { "bss-mark.png": "__MARK__" };
+
+  /* Straight out of repo/modules/registry.json — id, title, blurb, icon and the
+     accent block. Not chosen here; read from there. */
+  var AREAS = [
+    { id: "engagement", title: "Engagement", icon: "i-image",
+      blurb: "Brand, design, social media, and the photo library.",
+      ink: "#8F0000", tint: "#FADFDA", dot: "#B60000" },
+    { id: "programs", title: "Programs", icon: "i-calendar",
+      blurb: "Workshop and Craft Night planning, supplies, staffing, and attendance.",
+      ink: "#7A5F12", tint: "#FBECC0", dot: "#7A5F12" },
+    { id: "wellness", title: "Wellness & Support", icon: "i-heart",
+      blurb: "Peer-support groups, facilitator practice, and facilitator support.",
+      ink: "#2C5B42", tint: "#DDEEE1", dot: "#346B4F" },
+    { id: "business", title: "Business Development", icon: "i-briefcase",
+      blurb: "Payroll and hours, purchasing, compliance, records, and partnerships.",
+      ink: "#2A3F68", tint: "#DCEAF3", dot: "#304674" },
+    { id: "executive", title: "Executive", icon: "i-users",
+      blurb: "Governance, all-hands, media requests, and decisions of record.",
+      ink: "#4F4F7D", tint: "#E4E4F2", dot: "#4F4F7D" }
+  ];
+  var HERE = AREAS[3];                      /* Business Development, for the area case */
+
+  /* The two sub-nav lists, in the shape setSubNav() takes. HOME is SUB_NAV.home;
+     AREA is SUB_NAV.area for Business Development with the two `soon` stubs
+     filtered out, which is what that function does. */
+  var HOME_SUB = AREAS.map(function (a, i) {
+    return { href: "#/area/" + a.id, label: a.title, current: i === 3 };
+  });
+  var AREA_SUB = [
+    { href: "#/module/training", label: "Training", current: false },
+    { href: "#/module/compliance", label: "Organizational & GSSF Compliance", current: true },
+    { href: "#/module/quickref", label: "Quick Reference", current: false },
+    { href: "#/module/ai-policy", label: "AI Use Policy", current: false }
+  ];
+
+  var LABEL = { home: "Areas", area: "In Business Development" };
+
+  function svg(id, px) {
+    var s = px || 16;
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" width="' + s + '" height="' + s +
+      '"><use href="#' + id + '"/></svg>';
+  }
+
+  /* Duplicate ids across six mounted shells would break aria-controls and
+     label/for. Suffix every id the shell minted, and every reference to one. */
+  function uniquify(root, n) {
+    var withId = root.querySelectorAll("[id]");
+    Array.prototype.forEach.call(withId, function (el) {
+      var old = el.id, neu = old + "-s" + n;
+      el.id = neu;
+      ["aria-controls", "aria-labelledby", "for"].forEach(function (att) {
+        var refs = root.querySelectorAll("[" + att + '="' + old + '"]');
+        Array.prototype.forEach.call(refs, function (r) { r.setAttribute(att, neu); });
+      });
+    });
+  }
+
+  function tintOn(node, a) {
+    node.style.setProperty("--nvo-ink", a.ink);
+    node.style.setProperty("--nvo-tint", a.tint);
+    node.style.setProperty("--nvo-dot", a.dot);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".nvo-host"), function (host, n) {
+    var opt = host.getAttribute("data-opt");
+    var page = host.getAttribute("data-page") || "home";
+
+    var api = BSI.shell.create({
+      state: "in", isAdmin: true, tierKnown: true, host: host, hash: "#/home",
+      orgName: "Badger Supports", markFile: "bss-mark.png"
+    });
+    api.mountInto(host);
+    api.setCurrent("home");
+
+    api.setActions([BSI.components.button({
+      kind: "icon", icon: "search", ariaLabel: "Search (press /)",
+      key: "chrome:nav:search", onClick: function () {}
+    })]);
+    api.setSubNav(page === "home" ? HOME_SUB : AREA_SUB);
+    api.fit();
+
+    var sub = host.querySelector(".sub-nav");
+    var subIn = host.querySelector(".sub-inner");
+    var view = host.querySelector("#view");
+    var actions = host.querySelector(".site-actions");
+    var navList = host.querySelector(".site-nav-list");
+
+    function ghost(text) {
+      var d = document.createElement("div");
+      d.className = "nvo-fake";
+      d.innerHTML = '<div class="nvo-ghost"><b>The page.</b> ' + text + "</div>";
+      return d;
+    }
+    function paintCurrent(node) {
+      var cur = (node || host).querySelector('.sub-link[aria-current="page"]');
+      if (cur) tintOn(cur, HERE);
+    }
+
+    /* ---------------- the deltas ------------------------------------- */
+    if (opt === "NOW") {
+      view.appendChild(ghost("Thirteen links have been read before this point."));
+    }
+
+    if (opt === "A") {
+      var lab = document.createElement("span");
+      lab.className = "nvo-sublab";
+      lab.textContent = LABEL[page];
+      sub.querySelector(".sub-nav-in").insertBefore(lab, subIn);
+      paintCurrent();
+      view.appendChild(ghost(page === "home"
+        ? "The word says the row is the areas."
+        : "Same bar, and now it admits it is a different row."));
+    }
+
+    if (opt === "B") {
+      view.appendChild(sub);                        /* MOVED, not rebuilt */
+      paintCurrent();
+      view.appendChild(ghost("The contents belong to the page they are the contents of."));
+    }
+
+    if (opt === "C") {
+      var split = document.createElement("div");
+      split.className = "nvo-split";
+      var body = document.createElement("div");
+      body.className = "nvo-railbody";
+      body.innerHTML = '<div class="nvo-ghost" style="min-height:150px"><b>The page.</b> ' +
+        "Where you are stays on screen the whole time you are there.</div>";
+      view.appendChild(split);
+      split.appendChild(sub);                       /* MOVED, not rebuilt */
+      var head = document.createElement("span");
+      head.className = "nvo-railhead";
+      head.textContent = "Areas";
+      sub.querySelector(".sub-nav-in").insertBefore(head, sub.firstElementChild.firstElementChild);
+      split.appendChild(body);
+      paintCurrent();
+    }
+
+    if (opt === "D" || opt === "E") {
+      /* Account and Admin are HIDDEN by this stage's stylesheet, not deleted:
+         fit() re-inserts every original <li> from its own SLOTS list on the
+         next measure, so a hand-deleted node reappears. Same reason the row's
+         order is set in CSS rather than by moving nodes. */
+      var you = document.createElement("button");
+      you.type = "button";
+      you.className = "nvo-you";
+      you.innerHTML = '<span class="av">NS</span>Nicholas' +
+        '<span style="display:inline-flex;transform:rotate(90deg);opacity:.6">' + svg("i-arrow", 12) + "</span>";
+      actions.appendChild(you);
+
+      var homeLink = navList.querySelector('a[data-nav="home"]');
+      var homeLi = homeLink.closest("li");
+      var li = homeLi.cloneNode(true);
+      var link = li.querySelector("a");
+      link.setAttribute("data-nav", "areas");
+      link.href = "#/areas";
+      var use = link.querySelector("svg use");
+      if (use) use.setAttribute("href", "#i-grid");
+      var spans = li.querySelectorAll("a > span");
+      if (spans.length) spans[spans.length - 1].textContent = "Areas";
+      homeLi.parentNode.insertBefore(li, homeLi.nextSibling);
+      homeLink.removeAttribute("aria-current");
+      link.setAttribute("aria-current", "page");
+
+      if (opt === "D") {
+        var panel = document.createElement("div");
+        panel.className = "nvo-panel";
+        panel.innerHTML = AREAS.map(function (a, i) {
+          return '<a href="#/area/' + a.id + '"' + (i === 4 ? ' class="wide"' : "") +
+            ' style="--nvo-ink:' + a.ink + ";--nvo-tint:" + a.tint + ";--nvo-dot:" + a.dot + '">' +
+            '<span class="ic">' + svg(a.icon, 17) + "</span>" +
+            "<span><b>" + a.title + "</b><small>" + a.blurb + "</small></span></a>";
+        }).join("");
+        view.appendChild(panel);
+        view.appendChild(ghost("One row above it, and nothing underneath."));
+      }
+
+      if (opt === "E") {
+        var head2 = document.createElement("div");
+        head2.className = "nvo-areahead";
+        tintOn(head2, HERE);
+        head2.innerHTML = '<span class="ic">' + svg(HERE.icon, 19) + "</span>" +
+          "<div><h3>" + HERE.title + "</h3><p>" + HERE.blurb + "</p></div>";
+        view.appendChild(head2);
+        view.appendChild(sub);                      /* MOVED, not rebuilt */
+        tintOn(sub, HERE);
+        paintCurrent();
+        view.appendChild(ghost("The contents belong to the page, not to the header."));
+      }
+    }
+
+    uniquify(host, n);
+  });
+})();
+</script>
+</body>
+</html>

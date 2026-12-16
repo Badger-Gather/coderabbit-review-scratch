@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One look across the tabs — six options, drawn by the real stylesheets</title>
+
+<!-- ==========================================================================
+     GROUNDING (PREVIEW-STANDARD rule 1), all read in the tree on 20 Aug 2026.
+
+     WHAT IS ACTUALLY INCONSISTENT — FOUR components do one job, counted in
+     the tree rather than remembered:
+       .page-head.is-band   app.js pageHead() line 15495 — Links, People,
+                            Training and every other module page. 5px cap,
+                            158deg gradient, joined to the block below.
+       .rf-strip            app.js renderFinder() line 20854 — Resources only.
+                            4px cap, 90deg gradient, all four corners rounded,
+                            a 14px margin so it does NOT join, no crumb, and
+                            its colour is typed as --red / --own-exec-tint,
+                            which is the last hard-coded page colour left.
+       .ev-head             events.js line 3319 — Events only. No band at all,
+                            no crumb, and its intro paragraph lives INSIDE the
+                            head where every other page puts it underneath.
+       .find-top            intranet.css line 3868 — ZERO CALL SITES. Grepped
+                            across repo/assets/js, repo/index.html and
+                            repo/modules: nothing emits it. It is a second copy
+                            of the band's rule block left behind when the
+                            Resources strip replaced it, and deleting it is
+                            part of every option below.
+
+     WHY EVERY BAND IS RED TODAY. intranet.css line 2374 colours the band from
+     `body[data-page]`, and app.js line 10312 sets that attribute to
+     `parts[0]` — the FIRST segment of the address. #/resources gives
+     "resources" and #/events gives "events", so those two resolve. Links,
+     People and Training live at #/module/links, #/module/people and
+     #/module/training, so all three set data-page="module", match no rule and
+     keep the default red. Three of the five pages he ruled colours for on
+     20 August cannot receive one.
+
+     DECISIONS, classified:
+       the one component        Refactor — pageHead() gains a page key; .find-top
+                                and .ev-head are deleted and both call sites move
+                                to pageHead(). Client only, no action changes.
+       the colour resolving     Direct — the five-line block moves from
+                                body[data-page] onto the head's own attribute,
+                                written by the call site that already knows.
+       the top bar's colour     Direct — three declarations in components.css.
+       .page-head-meta          Adapter — the counts already exist on each page;
+                                they move into the actions slot.
+     No action, no tier, no stored data and no route is touched by any option
+     on this page.
+
+     TOKENS: imported, never copied. Every rule below adds --pl-* names only.
+     ========================================================================== -->
+
+<!--CSS-->
+
+<style>
+/* ==========================================================================
+   PREVIEW CHROME ONLY — everything here is namespaced --pl-/.pl- and none of
+   it ports. The options themselves are further down and use the product's own
+   class names.
+   ========================================================================== */
+:root{ --pl-bar-h:auto; }
+body{ margin:0; }
+.pl-wrap{ max-width:1180px; margin:0 auto; padding:0 var(--gutter) var(--s7); }
+
+.pl-bar{ position:sticky; top:0; z-index:200; background:var(--charcoal); color:var(--white);
+  padding:var(--s2) var(--s3); display:flex; flex-wrap:wrap; gap:var(--s3) var(--s5);
+  align-items:center; box-shadow:var(--shadow-lift); }
+.pl-grp{ display:flex; align-items:center; gap:var(--s1); flex-wrap:wrap; }
+.pl-grp > b{ font:700 var(--fs-2)/1 var(--font-body); letter-spacing:var(--track-caps);
+  text-transform:uppercase; opacity:.72; margin-right:var(--s1); }
+.pl-bar button{ appearance:none; border:1px solid rgba(255,255,255,.34); background:transparent;
+  color:var(--white); font:600 var(--fs-4)/1 var(--font-body); padding:9px 12px; border-radius:var(--radius-btn);
+  cursor:pointer; min-height:38px; }
+.pl-bar button:hover{ background:rgba(255,255,255,.14); }
+.pl-bar button[aria-pressed="true"]{ background:var(--white); color:var(--charcoal); border-color:var(--white); }
+.pl-bar button:focus-visible{ outline:var(--focus-w) solid var(--focus-inverse); outline-offset:var(--focus-offset); }
+
+.pl-sec{ margin-top:var(--s7); }
+.pl-h1{ font-family:var(--font-display); font-size:var(--fs-h1); margin:var(--s6) 0 var(--s2); }
+.pl-chev{ display:inline-flex; transform:rotate(90deg); opacity:.6; }
+.pl-mb{ margin:0 0 14px; }
+.pl-mt{ margin-top:14px; }
+.pl-grow{ flex:1 1 200px; width:auto; }
+.pl-strong{ margin:0; font-weight:var(--fw-bold); font-size:var(--fs-6); }
+.pl-m0{ margin:0; }
+.pl-sec > h2{ font-family:var(--font-display); font-size:var(--fs-h2); margin:0 0 var(--s2); }
+.pl-lede{ max-width:var(--maxw-read); color:var(--ink-strong); margin:0 0 var(--s5); }
+.pl-note{ font:var(--fs-4)/1.55 var(--font-body); color:var(--ink-muted); max-width:var(--maxw-read); }
+.pl-hand{ font-family:var(--font-note); font-size:var(--fs-note); color:var(--red-dark); margin:0 0 var(--s0); }
+
+/* the five-up cohesion strip */
+.pl-strip{ display:flex; gap:var(--s4); overflow-x:auto; padding-bottom:var(--s4); scroll-snap-type:x proximity; }
+.pl-col{ flex:0 0 348px; scroll-snap-align:start; }
+.pl-col > .pl-cap{ font:700 var(--fs-2)/1 var(--font-body); letter-spacing:var(--track-caps);
+  text-transform:uppercase; color:var(--ink-muted); margin:0 0 var(--s1); }
+.pl-block{ background:transparent; }
+
+/* the one-page stage */
+.pl-frame{ border:0; width:100%; display:block; background:var(--cream);
+  border-radius:var(--radius); box-shadow:var(--shadow); }
+.pl-device{ margin:0 auto; transition:max-width var(--dur-3) var(--ease-out); }
+
+.pl-tbl{ width:100%; border-collapse:collapse; font-size:var(--fs-4); }
+.pl-tbl th,.pl-tbl td{ text-align:left; vertical-align:top; padding:10px 12px; border-bottom:var(--border); }
+.pl-tbl th{ font-weight:var(--fw-bold); background:var(--surface-shelf); }
+.pl-tbl tr td:first-child{ white-space:nowrap; font-weight:var(--fw-bold); }
+
+/* ==========================================================================
+   WHERE YOU ARE — the same five-line block that lives on `body[data-page]` in
+   intranet.css, keyed on the HEAD'S OWN attribute instead. That move is the
+   whole of the colour fix: a page at #/module/links can then be yellow, which
+   it cannot be today. Values byte-identical to intranet.css line 2374.
+   ========================================================================== */
+[data-pagecol="resources"]{ --page-accent:var(--own-ws);        --page-tint:var(--own-ws-tint);       --page-ink:#245B3F; }
+[data-pagecol="links"]    { --page-accent:var(--own-eng);       --page-tint:var(--own-eng-tint);      --page-ink:#6E4D00; }
+[data-pagecol="events"]   { --page-accent:var(--red);           --page-tint:var(--tone-rose);                  --page-ink:var(--red-dark); }
+[data-pagecol="people"]   { --page-accent:var(--own-biz);       --page-tint:var(--own-biz-tint);      --page-ink:#59327A; }
+[data-pagecol="training"] { --page-accent:var(--tile-log-edge); --page-tint:var(--tile-log-tint);     --page-ink:#0B5451; }
+
+/* OPTION F reads the AREA the page belongs to instead, so the site keeps one
+   colour system rather than two. Same seven hues as everywhere else. */
+[data-opt="F"] [data-areacol="ws"]   { --page-accent:var(--own-ws);   --page-tint:var(--own-ws-tint);   --page-ink:#245B3F; }
+[data-opt="F"] [data-areacol="eng"]  { --page-accent:var(--own-eng);  --page-tint:var(--own-eng-tint);  --page-ink:#6E4D00; }
+[data-opt="F"] [data-areacol="exec"] { --page-accent:var(--own-exec); --page-tint:var(--own-exec-tint); --page-ink:var(--red-dark); }
+[data-opt="F"] [data-areacol="biz"]  { --page-accent:var(--own-biz);  --page-tint:var(--own-biz-tint);  --page-ink:#59327A; }
+
+/* ==========================================================================
+   THE TWO TOP-LEVEL PAGES. Resources and Events are reached straight from the
+   bar, so they have nothing to point back at and no crumb — which makes their
+   head 32px shorter than the other three. Measured: 69.8px against 101.8px.
+   `[data-crumb="all"]` gives them a crumb to Home so every head is one height.
+   It is an ADDITION, so it is off by default and the trade is stated on screen.
+   ========================================================================== */
+.pl-block .crumb.pl-tophome{ display:none; }
+[data-crumb="all"] .pl-block .crumb.pl-tophome{ display:inline-flex; }
+
+/* ==========================================================================
+   THE META SLOT. Every page already computes a count; today Resources prints
+   it in its band, Links prints it above the board, People prints it on chips
+   and Training and Events do not print one at all. One shape, one place.
+   ========================================================================== */
+.page-head-meta{ font:var(--fw-medium) var(--fs-grid)/1 var(--font-body);
+  color:var(--page-ink); background:rgba(255,255,255,.62); border:1px solid var(--line);
+  padding:7px 11px; border-radius:var(--radius-pill); white-space:nowrap; }
+
+/* the round pencil, the design system's own — Links already carries one. */
+.pl-pencil{ width:var(--target-min); height:var(--target-min); display:grid; place-items:center;
+  border-radius:var(--radius-round); border:1px solid var(--line); background:var(--white);
+  box-shadow:var(--shadow-ink); cursor:pointer; }
+.pl-pencil svg{ width:16px; height:16px; }
+
+/* ==========================================================================
+   OPTION NOW — the three components as they render TODAY, reproduced so the
+   comparison is against the site and not against a memory of it. Resources
+   gets .find-top's rule, Events gets .ev-head's, the other three get the band,
+   and Links/People/Training keep the DEFAULT RED because data-page is
+   "module" on all three. Nothing is drawn kindly here and nothing is drawn
+   unkindly; this is what the code produces.
+   ========================================================================== */
+[data-opt="NOW"] .pl-block[data-pagecol="links"],
+[data-opt="NOW"] .pl-block[data-pagecol="people"],
+[data-opt="NOW"] .pl-block[data-pagecol="training"]{ --page-accent:var(--red); --page-tint:var(--tone-rose); --page-ink:var(--red-dark); }
+/* Only Resources prints a count today, and it prints it as plain muted text
+   at the end of its strip rather than as anything shaped. */
+[data-opt="NOW"] .pl-block[data-pagecol="links"] .page-head-meta,
+[data-opt="NOW"] .pl-block[data-pagecol="people"] .page-head-meta,
+[data-opt="NOW"] .pl-block[data-pagecol="training"] .page-head-meta,
+[data-opt="NOW"] .pl-block[data-pagecol="events"] .page-head-meta{ display:none; }
+
+/* RESOURCES TODAY is .rf-strip, transcribed from intranet.css line 6901: a 4px
+   cap not 5, a 90deg gradient not 158, all four corners rounded, a 14px margin
+   under it so it does NOT join the card, and a colour typed in the rule rather
+   than read from the page. */
+[data-opt="NOW"] .pl-block[data-pagecol="resources"] .page-head.is-band{
+  border:0; border-top:4px solid var(--red); border-radius:var(--radius);
+  background:linear-gradient(90deg, var(--own-exec-tint) 0%, rgba(251, 236, 236, 0) 78%);
+  padding:var(--s2) var(--s4); margin-bottom:var(--s3); }
+[data-opt="NOW"] .pl-block[data-pagecol="resources"] .page-head.is-band h1{ color:var(--ink); }
+[data-opt="NOW"] .pl-block[data-pagecol="resources"] .page-head-meta{
+  background:none; border:0; padding:0; color:var(--ink-muted); font-size:var(--fs-4); font-weight:400; }
+[data-opt="NOW"] .pl-block[data-pagecol="resources"] .pl-below{
+  border-radius:var(--radius) !important; border-top:1px solid var(--line); }
+[data-opt="NOW"] .pl-block[data-pagecol="events"] .page-head.is-band{
+  background:none; border:0; border-radius:0; padding-inline:0; padding-block:0 var(--s2); }
+[data-opt="NOW"] .pl-block[data-pagecol="events"] .page-head.is-band h1{ color:var(--ink); }
+[data-opt="NOW"] .pl-block[data-pagecol="events"] .page-head.is-band + .pl-below{
+  border-radius:var(--radius) !important; margin-top:var(--s3) !important; border-top:1px solid var(--line); }
+[data-opt="NOW"] .pl-block[data-pagecol="resources"] .page-head-title{ order:0; }
+[data-opt="NOW"] .pl-lede-now{ display:block; }
+
+/* Today, the element after the band is whatever the page renders next — on
+   People and Resources that is a bare paragraph, which the join rule then
+   gives two rounded bottom corners and no background to put them on. */
+[data-opt="NOW"] .pl-block[data-pagecol="people"] .pl-below,
+[data-opt="NOW"] .pl-block[data-pagecol="links"] .pl-below{ background:none; border:0; }
+[data-opt="NOW"] .pl-block[data-pagecol="training"] .page-head.is-band{ padding-bottom:0; }
+
+/* ==========================================================================
+   OPTION A — the band that is already there, made to work everywhere. One
+   component, the colour resolving on all five, and three fixed slots: the
+   crumb, the title, and one count. Nothing new is invented.
+   ========================================================================== */
+/* (no delta — the imported .page-head.is-band rule IS option A) */
+
+/* ==========================================================================
+   OPTION B — a solid cap. The band becomes the page's colour at full strength
+   with the words reversed out of it. White on all five accents measures
+   6.09 / 5.54 / 7.03 / 7.38 / 6.14 — every one clears 4.5:1, measured, not
+   assumed.
+   ========================================================================== */
+[data-opt="B"] .page-head.is-band{
+  background:var(--page-accent); border-color:var(--page-accent); border-top-width:1px;
+  padding-block:var(--s4); }
+[data-opt="B"] .page-head.is-band h1,
+[data-opt="B"] .page-head.is-band .crumb{ color:var(--white); }
+[data-opt="B"] .page-head.is-band .crumb svg{ color:var(--white); }
+[data-opt="B"] .page-head-meta{ color:var(--white); background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.46); }
+[data-opt="B"] .pl-pencil{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.5); color:var(--white); }
+
+/* ==========================================================================
+   OPTION C — no band at all. The page's colour is one rule under the title
+   and nothing else; the head sits on the paper like every other block. This
+   is the option that REMOVES rather than adds: no gradient, no tint, no
+   joined edge, no second surface treatment on the first screen.
+   ========================================================================== */
+[data-opt="C"] .page-head.is-band{
+  background:none; border:0; border-bottom:3px solid var(--page-accent);
+  border-radius:0; padding-inline:0; padding-block:0 var(--s3); }
+[data-opt="C"] .page-head.is-band h1{ color:var(--page-ink); }
+[data-opt="C"] .page-head.is-band + .pl-below{ border-radius:var(--radius) !important; margin-top:var(--s4) !important; border-top:1px solid var(--line); }
+[data-opt="C"] .page-head-meta{ background:none; border-color:transparent; padding-inline:0; }
+
+/* ==========================================================================
+   OPTION D — a spine down the left. The colour leaves the top edge entirely
+   and becomes a bar that runs the whole height of the head and the block
+   under it, so the two read as one object without a tint doing the joining.
+   ========================================================================== */
+[data-opt="D"] .page-head.is-band{
+  background:var(--surface-card); border:1px solid var(--line);
+  border-left:6px solid var(--page-accent); border-bottom:0;
+  border-radius:var(--radius) var(--radius) 0 0; }
+[data-opt="D"] .page-head.is-band h1{ color:var(--page-ink); }
+[data-opt="D"] .page-head.is-band + .pl-below{ border-left:6px solid var(--page-accent); }
+[data-opt="D"] .page-head-meta{ background:var(--surface-quiet); }
+
+/* ==========================================================================
+   OPTION E — a marker, not a band. A rounded square of the page's colour
+   beside the title, at --radius-marker, which is his 20 August ruling for
+   every small square of colour that says whose thing this is. The head is
+   white and the only coloured thing on it is 14 pixels wide.
+   ========================================================================== */
+[data-opt="E"] .page-head.is-band{
+  background:var(--surface-card); border:1px solid var(--line); border-bottom:var(--border);
+  border-radius:var(--radius) var(--radius) 0 0; }
+[data-opt="E"] .page-head.is-band h1{ color:var(--ink); display:flex; align-items:center; gap:var(--s2); }
+[data-opt="E"] .page-head.is-band h1::before{
+  content:""; flex:none; width:14px; height:14px; border-radius:var(--radius-marker);
+  background:var(--page-accent); }
+[data-opt="E"] .page-head-meta{ background:var(--surface-quiet); color:var(--ink-strong); }
+
+/* ==========================================================================
+   OPTION F — option A's shape, but the colour is the AREA the page belongs
+   to, so the site has ONE colour system instead of two. Links is Engagement
+   yellow because Links belongs to Engagement. The cost is stated on the page:
+   People and Events both become Executive red.
+   ========================================================================== */
+/* (colour delta only — see the [data-opt="F"] block above) */
+
+/* ==========================================================================
+   THE TOP BAR. Three behaviours for the marked tab, switched independently of
+   the option, because he named the bar separately.
+
+   READ THIS BEFORE RULING ON "match the page": his own ruling of 20 August
+   fenced the page colour to the banded head "and nowhere else". Letting the
+   marked tab take it is a change to that fence, not an application of it. It
+   is offered because he asked about the bar; it is not assumed.
+   ========================================================================== */
+[data-top="page"] .site-nav-link[aria-current="page"]{ color:var(--page-ink); background:var(--page-tint); }
+[data-top="page"] .site-nav-link[aria-current="page"]:hover{ background:var(--page-tint); }
+[data-top="page"] .site-nav-link[aria-current="page"]::after{ background:var(--page-accent); }
+[data-top="page"] .site-actions a.you-pill[aria-current="page"]{ border-color:var(--page-accent); background:var(--page-tint); }
+
+[data-top="quiet"] .site-nav-link[aria-current="page"]{ color:var(--ink); background:var(--cream-deep); }
+[data-top="quiet"] .site-nav-link[aria-current="page"]:hover{ background:var(--cream-deep); }
+[data-top="quiet"] .site-nav-link[aria-current="page"]::after{ background:var(--charcoal); }
+
+/* ==========================================================================
+   THE BAR'S OWN SURFACE. The header is pure white (--surface-card) on a cream,
+   grained page, which is the other half of "the top bar feels inconsistent":
+   it is the one full-width white object on the site. Three grounds, switched
+   independently of everything else.
+
+   Measured on charcoal: white ink 11.83:1, and every page tint 9.37–10.52:1,
+   so the marker bar stays visible in the dark state whichever page it is on.
+   The paper state's rule is --rule-strong, the hairline darkened, which is the
+   only second rule colour this system allows.
+
+   On charcoal the mark is bss-hand-cream.png — the cream hand that KEEPS the
+   red heart. bss-hand-white.png, which the design note names for a dark ground,
+   was measured on 20 August to have no heart in it at all.
+   ========================================================================== */
+[data-bar="paper"] .site-header{ background:var(--cream); border-bottom:1px solid var(--rule-strong); }
+
+[data-bar="dark"] .site-header{ background:var(--charcoal); border-bottom-color:var(--ink-strong); }
+[data-bar="dark"] .wordmark,
+[data-bar="dark"] .site-nav-link,
+[data-bar="dark"] .btn-icon{ color:var(--white); }
+[data-bar="dark"] .site-nav-link:hover{ background:rgba(255,255,255,.12); color:var(--white); }
+[data-bar="dark"] .btn-icon{ border-color:rgba(255,255,255,.34); background:transparent; }
+[data-bar="dark"] .site-nav-link[aria-current="page"]{ background:rgba(255,255,255,.14); color:var(--white); }
+[data-bar="dark"] .site-nav-link[aria-current="page"]:hover{ background:rgba(255,255,255,.14); }
+[data-bar="dark"] .site-nav-link[aria-current="page"]::after{ background:var(--white); }
+[data-bar="dark"][data-top="page"] .site-nav-link[aria-current="page"]{ color:var(--page-tint); }
+[data-bar="dark"][data-top="page"] .site-nav-link[aria-current="page"]::after{ background:var(--page-tint); }
+[data-bar="dark"][data-top="red"] .site-nav-link[aria-current="page"]::after{ background:var(--tone-rose); }
+[data-bar="dark"] .site-actions a.you-pill,
+[data-bar="dark"] .site-actions a.you-pill:link,
+[data-bar="dark"] .site-actions a.you-pill:hover{ background:rgba(255,255,255,.10);
+  border-color:rgba(255,255,255,.34); color:var(--white); }
+[data-bar="dark"] .skip-link{ color:var(--white); }
+
+/* ==========================================================================
+   THE BLOCK UNDER THE HEAD. Preview furniture standing in for whatever the
+   page renders next — the scope he set is colour and the title block, so
+   nothing below this line is being proposed.
+   ========================================================================== */
+.pl-below{ background:var(--surface-card); border:1px solid var(--line); border-top:0;
+  border-radius:0 0 var(--radius) var(--radius); padding:var(--s4); }
+.pl-below .search-row input{ width:100%; }
+.pl-row{ display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center; }
+.pl-chip{ border:1px solid var(--line); background:var(--white); border-radius:var(--radius-pill);
+  padding:8px 14px; font:var(--fw-medium) var(--fs-4)/1 var(--font-body); color:var(--ink);
+  display:inline-flex; align-items:center; gap:var(--s1); }
+.pl-dot{ width:10px; height:10px; border-radius:var(--radius-marker); flex:none; }
+.pl-input{ width:100%; min-height:var(--target-min); border:var(--border-input);
+  border-radius:var(--radius-btn); padding:0 var(--s3); font:var(--fs-sentence) var(--font-body);
+  background:var(--white); color:var(--ink); box-sizing:border-box; }
+.pl-seg{ display:inline-flex; border:1px solid var(--line); border-radius:var(--radius-pill);
+  background:var(--cream-deep); padding:3px; }
+.pl-seg span{ padding:7px 16px; border-radius:var(--radius-pill); font:600 var(--fs-4) var(--font-body); }
+.pl-seg span.on{ background:var(--white); box-shadow:var(--shadow-ink); }
+.pl-done{ display:flex; align-items:center; gap:var(--s4); }
+.pl-ring{ width:56px; height:56px; border-radius:var(--radius-round); border:5px solid var(--status-ok);
+  display:grid; place-items:center; flex:none; color:var(--status-ok); font-weight:var(--fw-heavy); }
+
+/* embedded stage: the toolbar and the prose are for the outer document only */
+body.pl-embed .pl-bar, body.pl-embed .pl-sec, body.pl-embed .pl-wrap > h1, body.pl-embed .pl-intro{ display:none; }
+body.pl-embed #pl-one{ display:block; margin:0; }
+body.pl-embed .pl-wrap{ padding:0; max-width:none; }
+body.pl-embed{ background:var(--surface-page); }
+body.pl-embed #pl-one > h2, body.pl-embed #pl-one > .pl-lede{ display:none; }
+
+@media (prefers-reduced-motion: reduce){ .pl-device{ transition:none; } }
+</style>
+</head>
+
+<body class="paper">
+<!--SPRITE-->
+
+<div class="pl-bar" role="group" aria-label="Preview controls">
+  <div class="pl-grp"><b>Look</b>
+    <button type="button" data-set="opt" data-val="NOW">Now</button>
+    <button type="button" data-set="opt" data-val="A">A Band</button>
+    <button type="button" data-set="opt" data-val="B">B Solid</button>
+    <button type="button" data-set="opt" data-val="C">C Rule</button>
+    <button type="button" data-set="opt" data-val="D">D Spine</button>
+    <button type="button" data-set="opt" data-val="E">E Marker</button>
+    <button type="button" data-set="opt" data-val="F">F By area</button>
+  </div>
+  <div class="pl-grp"><b>Top bar</b>
+    <button type="button" data-set="top" data-val="red">Red always</button>
+    <button type="button" data-set="top" data-val="page">Matches page</button>
+    <button type="button" data-set="top" data-val="quiet">No colour</button>
+  </div>
+  <div class="pl-grp"><b>Page</b>
+    <button type="button" data-set="page" data-val="resources">Resources</button>
+    <button type="button" data-set="page" data-val="links">Links</button>
+    <button type="button" data-set="page" data-val="people">People</button>
+    <button type="button" data-set="page" data-val="training">Training</button>
+    <button type="button" data-set="page" data-val="events">Events</button>
+  </div>
+  <div class="pl-grp"><b>Bar</b>
+    <button type="button" data-set="bar" data-val="white">White</button>
+    <button type="button" data-set="bar" data-val="paper">Paper</button>
+    <button type="button" data-set="bar" data-val="dark">Dark</button>
+  </div>
+  <div class="pl-grp"><b>Top-level pages</b>
+    <button type="button" data-set="crumb" data-val="off">No crumb</button>
+    <button type="button" data-set="crumb" data-val="all">Crumb to Home</button>
+  </div>
+  <div class="pl-grp"><b>Width</b>
+    <button type="button" data-set="w" data-val="320">320</button>
+    <button type="button" data-set="w" data-val="390">390</button>
+    <button type="button" data-set="w" data-val="768">768</button>
+    <button type="button" data-set="w" data-val="1280">1280</button>
+  </div>
+</div>
+
+<div class="pl-wrap">
+
+  <h1 class="pl-h1">One look across the tabs</h1>
+  <p class="pl-intro pl-lede">Six looks for the coloured strip at the top of a page, and three
+    for the highlighted tab in the bar above it. Everything is drawn by the site's own
+    stylesheets and the bar at the bottom of this page is the site's real one, not a picture of
+    it. Pick with the buttons; the two choices are independent.</p>
+
+  <section class="pl-sec" id="pl-five">
+    <p class="pl-hand">The reason they feel like different sites.</p>
+    <h2>All five, side by side</h2>
+    <p class="pl-lede">Start on <b>Now</b>. Three separate pieces of code draw these five tops —
+      one for Resources, one for Events, one for the rest — so the crumb, the title, the count
+      and the first white edge land somewhere different on nearly every page. Three of the five
+      are also red no matter what colour they were given, because of how the page's name is
+      read from the address.</p>
+    <div class="pl-strip" id="pl-strip"></div>
+    <p class="pl-note" id="pl-optnote"></p>
+  </section>
+
+  <section class="pl-sec" id="pl-one">
+    <h2>One page, with the real bar</h2>
+    <p class="pl-lede">The bar below is produced by the site's own header code, so if it looks
+      wrong here it looks wrong on the site. Use the <b>Top bar</b> buttons to change what the
+      highlighted tab does, and the width buttons to check it small.</p>
+    <div class="pl-device" id="pl-device"><iframe class="pl-frame" id="pl-frame" title="Page preview"></iframe></div>
+  </section>
+
+  <section class="pl-sec" id="pl-cost">
+    <h2>What each one costs</h2>
+    <table class="pl-tbl">
+      <tr><th>Look</th><th>What changes on screen</th><th>What it takes to build</th><th>What it gives up</th></tr>
+      <tr><td>A · Band</td><td>Same coloured strip you have, on all five pages, in one colour each.</td>
+        <td>One piece of code replaces three. The two odd pages move onto it.</td>
+        <td>Nothing new. The first screen still carries a tinted surface.</td></tr>
+      <tr><td>B · Solid</td><td>The strip fills with the page's colour and the words go white.</td>
+        <td>Same as A plus three colour lines.</td>
+        <td>The loudest option. Colour is doing a lot of talking on every page.</td></tr>
+      <tr><td>C · Rule</td><td>No strip. A coloured line under the title and the page starts.</td>
+        <td>Same as A, then deleting the strip.</td>
+        <td>The title and the search box stop being one joined object.</td></tr>
+      <tr><td>D · Spine</td><td>The colour runs down the left edge of the whole top block.</td>
+        <td>Same as A plus a border on two elements.</td>
+        <td>A left edge that has to survive being narrow.</td></tr>
+      <tr><td>E · Marker</td><td>A small coloured square beside the title. Everything else white.</td>
+        <td>Same as A. Reuses the rounded-square marker you ruled on this morning.</td>
+        <td>The quietest. Colour is nearly gone from the top of the page.</td></tr>
+      <tr><td>F · By area</td><td>A's shape, but each page wears the colour of the team it belongs to.</td>
+        <td>Same as A. Deletes the second colour list entirely.</td>
+        <td>People and Events both become red, because both belong to Executive.</td></tr>
+    </table>
+  </section>
+
+</div>
+
+<!--JS-->
+<script>
+/* ===========================================================================
+   The driver. It draws page heads with the product's own class names, and it
+   mounts the product's own header into the embedded stage — nothing here
+   re-draws chrome.
+   =========================================================================== */
+(function () {
+  "use strict";
+
+  window.__IMG__ = { "bss-mark.png": "__MARK__" };
+
+  /* d.icon() gives every glyph the class `ic`; .crumb .ic is what turns the
+     arrow round. Drawing one without it points the back-link forwards. */
+  function svg(id, px, cls) {
+    var s = px || 16;
+    return '<svg class="ic ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true" width="' + s + '" height="' + s + '"><use href="#' + id + '"/></svg>';
+  }
+
+  /* Five pages. Titles, crumbs and counts are the strings the site already
+     renders; the area key is the directorate each module is registered under
+     in repo/modules/registry.json. */
+  var PAGES = {
+    resources: { key:"resources", area:"ws",   title:"Resources", crumb:null,
+                 meta:"304 resources",
+                 below:'<div class="search-row"><input class="pl-input" type="text" placeholder="Search by need, service, or organization, such as food, housing, or counseling." aria-label="Search resources"></div>' +
+                       '<div class="pl-row" class="pl-mt">' +
+                       '<span class="pl-chip"><i class="pl-dot" style="background:#6E4194"></i>Mental Health &amp; Wellbeing</span>' +
+                       '<span class="pl-chip"><i class="pl-dot" style="background:#2C6E4E"></i>Basic Needs</span>' +
+                       '<span class="pl-chip"><i class="pl-dot" style="background:#8A6100"></i>Housing</span></div>' },
+    links:     { key:"links", area:"eng", title:"Links", crumb:"Engagement",
+                 meta:"9 links", pencil:true,
+                 below:'<p class="lk-hint" class="pl-mb">Find all links at links.badgersupports.org</p>' +
+                       '<div class="pl-row"><input class="pl-input" class="pl-grow" type="text" placeholder="Search every link" aria-label="Search every link">' +
+                       '<span class="pl-seg"><span class="on">Board</span><span>List</span></span></div>' },
+    people:    { key:"people", area:"exec", title:"People", crumb:"Executive",
+                 meta:"38 people",
+                 below:'<p class="muted" class="pl-mb">Everyone on the team this year.</p>' +
+                       '<div class="search-row"><input class="pl-input" type="text" placeholder="Search by name, role, or directorate" aria-label="Search people"></div>' +
+                       '<div class="pl-row" class="pl-mt"><span class="pl-chip">Executive Leadership 10</span>' +
+                       '<span class="pl-chip">Staff 17</span><span class="pl-chip">Volunteers 11</span></div>' },
+    training:  { key:"training", area:"biz", title:"Training", crumb:"Business Development",
+                 meta:"6 of 6 done",
+                 below:'<div class="pl-done"><span class="pl-ring">' + '✓' + '</span><div>' +
+                       '<p class="pl-hand" class="pl-m0">You did it!</p>' +
+                       '<p class="pl-strong">Your 2026–27 training is done.</p></div></div>' },
+    events:    { key:"events", area:"exec", title:"Events", crumb:null,
+                 meta:"12 coming up",
+                 below:'<p class="muted" class="pl-mb">Upcoming events and the Badger Supports calendar. Central Time Zone.</p>' +
+                       '<div class="pl-row"><span class="pl-chip">This Month</span><span class="pl-chip">Weekly Meetings</span><span class="pl-chip">Past Events</span></div>' }
+  };
+  var ORDER = ["resources", "links", "people", "training", "events"];
+
+  var NOTES = {
+    NOW: "Now — three pieces of code, three shapes. Resources puts its count in the strip; Links and People put their first sentence outside it, on the paper, with the strip's rounded bottom corners drawn under nothing; Training's strip has no bottom edge at all; Events has no strip. Links, People and Training are red because the colour is looked up from the first word of the address, and theirs is the word “module”.",
+    A:  "A · Band — the strip you already have, on every page, with the colour reaching all five. Crumb, title and count always in the same three places, and the white block always joins the strip.",
+    B:  "B · Solid — the same strip filled with the page's colour. The strongest answer to “where am I” and the loudest; white on all five colours was measured and every one clears the standard.",
+    C:  "C · Rule — the strip is deleted. One coloured line under the title, then the page. This is the option that takes something away rather than adding one.",
+    D:  "D · Spine — the colour leaves the top edge and runs down the left of the whole block, so the title and the search box are one object without a tint holding them together.",
+    E:  "E · Marker — a small coloured square beside the title, the same rounded square you ruled on for events and links this morning. The quietest of the six.",
+    F:  "F · By area — A's shape, but each page wears the colour of the team it belongs to, which deletes the second colour list. The cost is on screen: People and Events are both red, because both belong to Executive."
+  };
+
+  function headHTML(p) {
+    var crumb = p.crumb
+      ? '<a class="crumb" href="#" onclick="return false">' + svg("i-arrow", 14) + p.crumb + "</a>"
+      : '<a class="crumb pl-tophome" href="#" onclick="return false">' + svg("i-arrow", 14) + "Home</a>";
+    var acts = '<span class="page-head-meta">' + p.meta + "</span>" +
+               (p.pencil ? '<button type="button" class="pl-pencil" aria-label="Edit which links appear">' + svg("i-pencil", 16) + "</button>" : "");
+    return '<div class="page-head is-band"><div class="page-head-title">' + crumb +
+           "<h1>" + p.title + "</h1></div>" +
+           '<div class="page-head-actions">' + acts + "</div></div>";
+  }
+
+  function blockHTML(p) {
+    return '<div class="pl-block" data-pagecol="' + p.key + '" data-areacol="' + p.area + '">' +
+           headHTML(p) + '<div class="pl-below">' + p.below + "</div></div>";
+  }
+
+  /* ---------------------------------------------------------------- state -- */
+  var S = { opt: "NOW", top: "red", page: "links", w: "1280", crumb: "off", bar: "white" };
+
+  function readHash() {
+    var h = String(location.hash || "").replace(/^#/, "");
+    h.split("&").forEach(function (kv) {
+      var i = kv.indexOf("="); if (i < 0) return;
+      var k = kv.slice(0, i), v = kv.slice(i + 1);
+      if (S.hasOwnProperty(k)) S[k] = v;
+      if (k === "embed") S.embed = v === "1";
+    });
+  }
+  function writeHash() {
+    location.replace("#opt=" + S.opt + "&top=" + S.top + "&page=" + S.page + "&w=" + S.w + "&crumb=" + S.crumb + "&bar=" + S.bar);
+  }
+
+  readHash();
+  var EMBED = !!S.embed || window.top !== window.self;
+
+  function applyAttrs() {
+    document.body.setAttribute("data-opt", S.opt);
+    document.body.setAttribute("data-crumb", S.crumb);
+    document.body.setAttribute("data-bar", S.bar);
+    document.body.setAttribute("data-top", S.top);
+    /* the real block reads body[data-page]; the stage sets it so the bar's
+       "matches the page" state resolves from the same place the site does. */
+    document.body.setAttribute("data-page", S.page);
+    document.body.setAttribute("data-pagecol", S.page);
+    document.body.setAttribute("data-areacol", PAGES[S.page].area);
+  }
+
+  /* ------------------------------------------------------------- embedded -- */
+  if (EMBED) {
+    document.body.classList.add("pl-embed");
+    applyAttrs();
+    var host = document.getElementById("pl-one");
+    host.innerHTML = "";
+    var api = BSI.shell.create({
+      state: "in", isAdmin: true, tierKnown: true, host: host, hash: "#/home",
+      orgName: "Badger Supports", markFile: "bss-mark.png"
+    });
+    api.mountInto(host);
+    api.setCurrent(S.page === "links" || S.page === "people" || S.page === "training"
+      ? S.page : S.page);
+    /* THE PROFILE PILL. app.js's youPill() builds this on the live site and
+       app.js is not inlined here, so the markup is transcribed from the
+       .you-pill block in components.css — same classes, same order, the
+       initials underneath the picture rather than instead of it. */
+    var pill = document.createElement("a");
+    pill.className = "you-pill";
+    pill.href = "#/account";
+    pill.innerHTML = '<span class="you-face"><span class="you-ini">NS</span></span>' +
+                     '<span class="you-name">Nicholas</span>';
+    pill.addEventListener("click", function (e) { e.preventDefault(); });
+    api.setActions([BSI.components.button({
+      kind: "icon", icon: "search", ariaLabel: "Search (press /)", key: "chrome:nav:search", onClick: function () {}
+    }), pill]);
+    api.fit();
+    var view = host.querySelector("#view");
+    if (view) {
+      view.innerHTML = blockHTML(PAGES[S.page]);
+      view.style.paddingTop = "18px";
+      view.style.paddingBottom = "34px";
+    }
+    window.addEventListener("resize", function () { try { api.fit(); } catch (e) {} });
+
+    /* A hash-only change does NOT reload a frame, so the stage listens for one
+       and re-applies. Without this the top-bar buttons appear to do nothing —
+       measured, all three states painted identically. */
+    window.addEventListener("hashchange", function () {
+      readHash(); applyAttrs();
+      api.setCurrent(S.page);
+      var v = host.querySelector("#view");
+      if (v) v.innerHTML = blockHTML(PAGES[S.page]);
+      try { api.fit(); } catch (e) {}
+      report();
+    });
+    function report() {
+      try {
+        var last = document.querySelector("#view .pl-below") || document.body;
+        var h = Math.ceil(last.getBoundingClientRect().bottom + window.scrollY + 28);
+        parent.postMessage({ pl: 1, h: h }, "*");
+      } catch (e) {}
+    }
+    report();
+    setTimeout(report, 200);
+    return;
+  }
+
+  /* ------------------------------------------------------------- outer doc -- */
+  var strip = document.getElementById("pl-strip");
+  var frame = document.getElementById("pl-frame");
+  var device = document.getElementById("pl-device");
+  var note = document.getElementById("pl-optnote");
+
+  function paint() {
+    applyAttrs();
+    strip.innerHTML = ORDER.map(function (k) {
+      var p = PAGES[k];
+      return '<div class="pl-col"><p class="pl-cap">' + p.title + "</p>" + blockHTML(p) + "</div>";
+    }).join("");
+    note.textContent = NOTES[S.opt] || "";
+
+    device.style.maxWidth = S.w + "px";
+    var base = location.href.split("#")[0];
+    var want = base + "#embed=1&opt=" + S.opt + "&top=" + S.top + "&page=" + S.page + "&w=" + S.w + "&crumb=" + S.crumb + "&bar=" + S.bar;
+    if (frame.src.split("#")[0] === want.split("#")[0] && frame.src.indexOf("#") > -1) {
+      /* same document, so change its address and let its hashchange redraw it */
+      try { frame.contentWindow.location.hash = want.split("#")[1]; }
+      catch (e) { frame.src = want; }
+    } else { frame.src = want; }
+
+    Array.prototype.forEach.call(document.querySelectorAll(".pl-bar button"), function (b) {
+      b.setAttribute("aria-pressed", S[b.getAttribute("data-set")] === b.getAttribute("data-val") ? "true" : "false");
+    });
+    writeHash();
+  }
+
+  window.addEventListener("message", function (e) {
+    if (e.data && e.data.pl) frame.style.height = Math.max(380, e.data.h + 8) + "px";
+  });
+
+  document.querySelector(".pl-bar").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-set]"); if (!b) return;
+    S[b.getAttribute("data-set")] = b.getAttribute("data-val");
+    paint();
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+{
+ "taken": "2026-08-28T03:11:16.147Z",
+ "key": "quizov",
+ "updated_at": "2026-08-21T15:45:08.172Z",
+ "value": {
+  "compliance:eligibility": [
+   {
+    "q": "You need a workplace accommodation for a disability. Who does the training recommend you contact first? ",
+    "id": "q1",
+    "src": "This module · Disability Accommodations",
+    "why": "Lists three routes, starting with the Executive or Managing Director, then the Employee Disability Resources office at 608-263-2407, then the Divisional Disability Representative. McBurney handles student academic accommodations, which is a different process from an employee accommodation.",
+    "answer": 0,
+    "options": [
+     "The Executive or Managing Director of Badger Supports",
+     "The McBurney Disability Resource Center",
+     "Your own directorate's Director",
+     "University Health Services"
+    ],
+    "whyWrong": "Incorrect. Employee disability accommodations follow a different process from student academic accommodations. Start with the Executive or Managing Director, then use the listed University routes."
+   },
+   {
+    "q": "A religious observance falls on your assigned Peer Support Group. What does the training ask?",
+    "id": "q2",
+    "src": "This module · Religious Accommodations",
+    "why": "Contact the Director in charge of that meeting or program. Badger Supports will accommodate the time off, and early notice is what makes coverage possible. Workday is for hours, not for absence requests.",
+    "answer": 0,
+    "options": [
+     "Contact the Director in charge of that meeting or program",
+     "Swap with another facilitator without notifying the Director",
+     "Mark yourself unavailable on the sign-up sheet",
+     "Submit a request through Workday"
+    ],
+    "whyWrong": "Incorrect. Contact the Director responsible for the meeting or program early enough to arrange coverage. Workday records hours; it does not process absence requests."
+   },
+   {
+    "q": "Which of these on its own puts good standing at risk?",
+    "id": "q3",
+    "src": "This module · Good Standing Requirements and Attendance & Communication",
+    "why": "Repeated missed commitments or poor communication may affect good standing. One absence handled with prompt notice is exactly what the same section asks for, the hour range is guidance rather than a floor, and optional development is optional.",
+    "answer": 0,
+    "options": [
+     "Repeated missed commitments with no communication",
+     "Working the low end of your allocated hours",
+     "Missing one shift and telling the Director the day before",
+     "Not attending an optional professional development session"
+    ],
+    "whyWrong": "Incorrect. One absence with prompt notice follows the expected process; repeated missed commitments or poor communication may affect good standing."
+   },
+   {
+    "q": "You turn your ankle carrying supplies into a Craft Night. What does the training ask of you?",
+    "id": "q4",
+    "src": "This module · Work-Related Injuries & Worker's Compensation",
+    "why": "All work-related injuries and illnesses must be reported within 24 hours of the occurrence. Inside that window the Employee's Work Injury and Illness Report goes to the listed supervisor for Badger Supports. The duty does not depend on how badly it turned out, and Workday handles hours rather than injuries.",
+    "answer": 0,
+    "options": [
+     "Report it within 24 hours and send the Work Injury and Illness Report to the listed supervisor",
+     "Mention it to your Director at the next team meeting",
+     "Report it only if you end up missing a shift",
+     "Log it in Workday alongside your hours for that day"
+    ],
+    "whyWrong": "Incorrect. Report work-related injuries within 24 hours and submit the required form to the listed supervisor."
+   }
+  ],
+  "compliance:communications": [
+   {
+    "q": "A student journalist asks about the Student Mental Health Hub. What should you do?",
+    "id": "q1",
+    "src": "This module · Media Requests and Official Statements",
+    "why": "Media requests must be forwarded to the Executive Director, Managing Director, or directors@badgersupports.org. Only authorized representatives may respond on behalf of Badger Supports.",
+    "answer": 0,
+    "options": [
+     "Forward it to an authorized representative",
+     "Respond only to the factual questions",
+     "Send the public mission statement",
+     "Refer the journalist to UHS"
+    ],
+    "whyWrong": "Incorrect. Responding to any part of a media request is still an organizational response. Forward the request to an authorized representative."
+   },
+   {
+    "q": "Where may a Craft Night poster go?",
+    "id": "q2",
+    "src": "This module · Postering Policies",
+    "why": "Posters go only on designated, clearly-marked bulletin boards, and posting in residence halls, Memorial Union or Union South goes through a separate process with University Housing or the Wisconsin Union.",
+    "answer": 0,
+    "options": [
+     "A designated, clearly-marked bulletin board",
+     "A residence hall noticeboard, if a resident puts it up",
+     "Inside Memorial Union, on any public board",
+     "A light pole on a busy path"
+    ],
+    "whyWrong": "Incorrect. Residence halls and Wisconsin Union spaces require separate approval, and posters may not be placed on light poles. Review Postering Policies."
+   },
+   {
+    "q": "You want to chalk a sidewalk for Stress Awareness Month. What is allowed?",
+    "id": "q3",
+    "src": "This module · Chalking Policy",
+    "why": "Water-soluble materials only, and nothing under an overhang or covering, on planters, steps, or any surface where precipitation cannot wash it away. Spray chalk is named as prohibited.",
+    "answer": 0,
+    "options": [
+     "Water-soluble chalk on a university sidewalk in the open",
+     "Spray chalk, since it washes off in the rain",
+     "Chalk under an arch so it survives the weather",
+     "Chalk on the planters outside the SAC"
+    ],
+    "whyWrong": "Incorrect. Only water-soluble chalk on uncovered, rain-exposed pavement is allowed; spray chalk and covered or non-pavement surfaces are prohibited."
+   },
+   {
+    "q": "Which of these still needs the ASM logo and disclaimer?",
+    "id": "q4",
+    "src": "This module · ASM Logo & Disclaimer",
+    "why": "ASM resources include printing costs, development costs and paid employee time, so a post made on the clock carries the logo and disclaimer like anything printed. Business cards and stickers under 2 by 5 inches are the named exceptions, and any other exemption needs SSFC approval in writing before the order.",
+    "answer": 0,
+    "options": [
+     "An Instagram post designed on paid employee time",
+     "A business card",
+     "A sticker smaller than 2 by 5 inches",
+     "Nothing digital, only print"
+    ],
+    "whyWrong": "Incorrect. ASM resources include paid employee time. Business cards and stickers under 2 by 5 inches are exceptions; other exemptions require written SSFC approval."
+   },
+   {
+    "q": "Which of these does the AI policy rule out completely?",
+    "id": "q5",
+    "src": "This module · AI Generated Imagery and Text",
+    "why": "AI must never be used to generate photographs or representations of Badger Supports events, peer-support groups, or people associated with the organisation — visual documentation has to reflect real, lived experiences. Outlining, brainstorming and technical adjustments to a real image are permitted, with your own revision and judgment applied.",
+    "answer": 0,
+    "options": [
+     "Generating an image of a peer support group for a promotional post",
+     "Using AI to outline a meeting agenda that you then rewrite",
+     "Using AI to remove the background from a real event photo",
+     "Asking AI for Craft Night ideas that you assess before using"
+    ],
+    "whyWrong": "Incorrect. AI may support brainstorming, outlining, and technical edits to real images, but it may not generate representations of events, peer-support groups, or associated people."
+   }
+  ]
+ }
+}

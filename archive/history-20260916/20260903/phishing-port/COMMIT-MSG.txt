@@ -1,0 +1,15 @@
+The phishing training rewritten as Avoid Phishing, and every training gets a Shown/Hidden switch in Admin
+
+PH-1: the owner's rewritten sheet applied — 231 strings changed, every answer
+letter and every id unchanged; the registry entry renamed, its coming-soon mark
+removed, hidden kept; the scenario's fictional known address declared in the
+pii gate. PH-2: module_visibility in kv (the file flag is the default, the
+stored flip is the fact), a super-only Training Pages card beside Training
+Items and Training Records, boot carries the map, search honours hidden for
+the six governed pages only, every flip edit-logged; Listening and Leadership
+homed under Wellness & Support. Reviewed at the phase boundary; the review's
+P0 and both P1s fixed and re-verified (SHIP). Run records and this message in
+docs/history/20260903/phishing-port/.
+
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HVrcCEg5SekKveFx6oB8eQ
