@@ -1,0 +1,198 @@
+From 7fa3f94f7151f2690bf67fb42d0145eca592eb4f Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:21:08 +0000
+Subject: [PATCH 85/92] The runbook's restore section now describes the restore
+ that exists, so somebody following it on the day they need it is not reading
+ last week's plan.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Every factual sentence in "Taking a copy of the intranet, and putting one back" was checked
+against the file that implements it, and the ones that were no longer true were rewritten rather
+than annotated.
+
+What was false and is now right:
+  · "holding … the sign-in history" — it is not in the file any more, and the reason is stated.
+  · "You get one .json file" with no mention of how — the copy comes down in parts and the
+    screen counts them, and a person who navigates away mid-download would otherwise get
+    nothing and not know why. The section says to let it finish.
+  · "Nothing is written yet: the screen reads the file" — choosing a file now uploads it first.
+  · The table said nothing about sessions, about remembered devices, or about the site's own
+    restore points, all three of which a restore now has a definite and different behaviour
+    towards. Each has a row.
+  · "If it refuses" listed three refusals; there are now five, including two that used to be a
+    Postgres error raised part way through the writing.
+
+What is new because the behaviour is new: it runs in ten named steps and says which one it is
+on; the order — everything written before anything is removed — is stated as the reason an
+interrupted restore is never a database missing something; it resumes from where it stopped and
+the place it got to is on the site, not in the browser; a file that changes your own account
+signs you out last; and a restore that stops names the part of the site it was writing.
+
+The pane's own comment in repo/assets/js/app.js carried the same two stale claims and is fixed
+in the same commit, since a reader who opens the code to check the document should not find the
+document's old sentences there.
+
+Evidence
+  Each claim read against its implementation: the four actions' declared tiers (all `super`),
+  PART_CHARS and PART_MAX, BODY_MAX_BYTES, VER_KEEP = 12, RESTORE_PHASES (ten steps before
+  "done"), the reader's and the sweep's shared skip list, and the Sign-In Activity pane's own
+  label. python3 tools/docs_budget.py — 0 P1; its one P2 is a queue item, not this file.
+  gates/coverage.mjs 268 P1 and gates/placeholders.mjs 2 P1, level with the baseline.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ docs/RUNBOOK-backend.md | 95 +++++++++++++++++++++++++++++++----------
+ repo/assets/js/app.js   | 12 ++++--
+ 2 files changed, 81 insertions(+), 26 deletions(-)
+
+diff --git a/docs/RUNBOOK-backend.md b/docs/RUNBOOK-backend.md
+index 4c9189d..b6cdc5a 100644
+--- a/docs/RUNBOOK-backend.md
++++ b/docs/RUNBOOK-backend.md
+@@ -265,22 +265,35 @@ reads as nothing done yet.
+ 
+ ## Taking a copy of the intranet, and putting one back
+ 
+-Written 3 September 2026 with the feature (B-06). The **restore points** further down this
+-screen are not a backup: they live in the same database they protect and they cover the site's
+-content only. This is the whole thing as a file you can keep.
++Written 3 September 2026 with the feature (B-06); rewritten 4 September 2026 after his preflight
++review, against the code rather than against the previous version of this section. The **restore
++points** further down this screen are not a backup: they live in the same database they protect
++and they cover the site's content only. This is the whole thing as a file you can keep.
+ 
+-**Admin → Restore Points → A Copy of the Whole Intranet.** Super admin only, both halves of it.
++**Admin → Restore Points → A Copy of the Whole Intranet.** Super admin only, both halves of it,
++and all four actions it uses are `super`.
+ 
+ **To take a copy.** Press *Download a Copy*. You get one `.json` file named for today, holding
+-every stored row, every person, the old addresses, everyone's preferences, all training
+-progress, the sign-in history and every event. **No password is in it, in any form** — not a
+-hash, not a reset code. The people in it carry exactly the columns the roster export carries,
+-out of the same field registry, plus their directorate. Keep it somewhere that is not the
+-intranet: a copy inside the thing it protects is not a copy.
+-
+-**To put one back.** Press *Choose a Saved File* and pick it. Nothing is written yet: the screen
+-reads the file and prints, per part of the site, how many rows would be **added, changed and
+-removed**. Read that list. Then press *Restore the Intranet*, and only then does anything move.
++every stored row, every person, the old addresses, everyone's preferences, all training progress
++and every event. **No password is in it, in any form** — not a hash, not a reset code. The people
++in it carry exactly the columns the roster export carries, out of the same field registry, plus
++their directorate. Keep it somewhere that is not the intranet: a copy inside the thing it
++protects is not a copy.
++
++**It arrives in parts, and the screen counts them.** A real copy of this site is several
++megabytes — the resource list alone is about half a megabyte and the site keeps twelve stored
++versions of it — and neither a request nor a reply may be that big: the site refuses a request
++body over 1 MB and the host refuses a reply over 6 MB, with an error page nothing here wrote. So
++the site takes the copy in one read, holds it, and hands it over 300,000 characters at a time.
++Up to 240 parts, which is far more than this intranet can fill. **Let it finish**: the file is
++only written to your downloads once the last part is in, and the message tells you which part it
++is on until then.
++
++**To put one back.** Press *Choose a Saved File* and pick it. The file goes UP in parts the same
++way, and then nothing is written: the screen reads it and prints, per part of the site, how many
++rows would be **added, changed and removed**. Every line on that list is a thing that will
++happen — there is no part of the file a restore does not write. Read it. Then press *Restore the
++Intranet*, and only then does anything move.
+ 
+ **What a restore does, exactly.**
+ 
+@@ -289,22 +302,58 @@ removed**. Read that list. Then press *Restore the Intranet*, and only then does
+ | Site content, announcements, images | replaced to match the file |
+ | Old addresses, preferences, training progress, events | replaced to match the file |
+ | People | added and updated, **never removed** |
+-| Sign-in history | **not written** — it travels in the file, and is not restored |
+-| Password, live sessions, agreements to the privacy notice, the edit log | **never in the file at all** |
++| Anyone whose permission or account access the file changes | **signed out**, in the same statement as their row, so the change takes effect at once |
++| Remembered devices | **left exactly as they are** — not in the file, not restored, not signed out |
++| Sign-in history, the edit log, agreements to the privacy notice | **not in the file at all**, and a restore does not touch them |
++| Passwords and live sessions | **never in the file at all** |
++| The intranet's own restore points, below this on the same screen | left alone — a restore must not delete the safety net it is standing on |
+ 
+ People are never removed because deleting a person takes their password and their training
+ record with them, and nothing else on this site deletes a person — accounts are *paused*. The
+ preview says how many people are in the site but not in the file, under "left alone", so the
+-number is on the screen rather than hidden. The sign-in history is a record of what happened;
+-writing one is falsifying it.
++number is on the screen rather than hidden.
+ 
+-**Before it writes anything, it saves the intranet as it is now** — into the database under one
+-key, and to your downloads as a second `.json` named `…-before-restore-…`. If the restore was
+-the wrong file, that download is the way back: pick it and restore again.
++The sign-in history is not in the file because a restore was never going to write one: a sign-in
++log is a record of what happened, and writing one is falsifying it. It used to travel in the file
++anyway, which made every copy bigger for a store nothing could put back. The log itself is
++unchanged and is still on Admin → Sign-In Activity.
+ 
+-**If it refuses.** A file from a different version of the site, a file with a part missing, or a
+-file with nobody in it is refused by name and nothing is written. That is deliberate: a restore
+-that gets half way through a file it cannot read is the worst outcome available.
++Remembered devices are not in the file either, and that cuts both ways on purpose. A restore
++cannot sign a shared machine back in weeks after somebody signed out of it, and a restore is not
++a mass sign-out of every device that is still trusted. Whoever was remembered before a restore is
++remembered after it, and nobody else.
++
++**Before it writes anything, it saves the intranet as it is now** — into the database under one
++key, and to your downloads as a second `.json` named `…-before-restore-…`, taken through the same
++download as the button above. If the restore was the wrong file, that download is the way back:
++pick it and restore again.
++
++**It runs in steps, and it says which step it is on.** One request cannot write a whole database
++— there is no transaction available here at all, and the host stops a function after a few
++seconds — so the restore walks ten named steps and the screen reports each one and how many rows
++it has written. **The order is the safety**: every row the file carries is written *first*, and
++only then is anything that is not in the file removed. So a restore that is interrupted — a
++closed laptop, a dropped connection — leaves a database holding everything in the file plus some
++rows that should have gone. It is never a database missing something. Pressing *Restore the
++Intranet* again carries on from where it stopped; the place it got to is stored on the site, not
++in the browser, so a reload loses nothing.
++
++**If the file changes your own account**, that step is done last, once there is nothing left to
++abandon, and you are signed out when the restore finishes. The screen says so before it happens
++and again when it does.
++
++**If it refuses.** Each of these is refused by name, before anything is written:
++
++* a file from a different version of the site, or one with a part missing;
++* a file with nobody in it — restoring it would leave the intranet with no accounts;
++* a file with the same row twice in one part of the site;
++* a file with a preference, an old address or a training record for somebody the file does not
++  carry and the roster does not have — that account is named in the message;
++* a file too big to carry back in 240 parts, or one whose parts did not all arrive.
++
++**If it stops part way**, the message names the part of the site it was writing and how far
++through it got, and says that nothing was rolled back. Nothing here can roll back, and a restore
++that quietly reported success would be worse. Press the button again to carry on.
+ 
+ ## The build key, and switching it off
+ 
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 5dbd470..b16f056 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -35876,9 +35876,15 @@
+          The restore points below live in the same database they protect and cover the site's
+          content only. This is the whole intranet as a file: every stored row, the people
+          through the roster export's own field registry, the aliases, the preferences, the
+-         training progress, the sign-in history and the events. Never a password.
+-         THE FILE IS CHECKED BEFORE IT IS APPLIED, always: the middle button reports what would
+-         change, per part of the site, and only then is there anything to press. */
++         training progress and the events. Never a password; never a sign-in row, a remembered
++         device or a live session (F1-3 and F1-5, and netlify/actions/content.mjs's header above
++         readBackup says why each of those is a decision).
++         THE FILE IS CHECKED BEFORE IT IS APPLIED, always: choosing a file uploads it and
++         reports what would change, per part of the site, and only then is there anything to
++         press.
++         IT TRAVELS IN PARTS IN BOTH DIRECTIONS. A real copy of this site is megabytes and the
++         router refuses a body over one; the reasoning is in one place, above PART_CHARS in
++         netlify/actions/content.mjs, and bkFullFetch/bkFullSend below are this end of it. */
+       '<section class="card"><h2>' + icon("i-download") +
+       edbh("app:backup:full-title", "A Copy of the Whole Intranet") + "</h2>" +
+       '<p class="muted">' + edb("app:backup:full-note",
+-- 
+2.43.0
+

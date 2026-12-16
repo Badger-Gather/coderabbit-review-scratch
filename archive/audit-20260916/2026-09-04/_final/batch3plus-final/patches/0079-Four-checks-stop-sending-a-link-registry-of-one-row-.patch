@@ -1,0 +1,148 @@
+From 8b3fd20fded23c9d8e79f6841189ddd2fa891f51 Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:20:00 +0000
+Subject: [PATCH 79/92] Four checks stop sending a link registry of one row,
+ which is the save the new floor refuses.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A consequence of item 3, in the checks rather than in the site, and it is worth stating rather
+than folding into that commit: the floor found four of this repo's own probes doing on purpose
+what finding 6 describes.
+
+ops/p5_editlog.mjs, ops/p9_grants.mjs, ops/p11_sixfeatures.mjs and ops/p12_localfirst.mjs each
+called adminSaveLinks with a registry of a single made-up row. Under DATA-002 that is not "save
+one link" — it is "take the other seventy-five off the site", stored as seventy-five hides, and
+every one of those probes was passing while doing it. Since the floor went in the same call is
+refused by name and by count, which is the right answer and which is why four checks went red.
+
+Each now sends what a director's pane sends: the shipped registry, from
+netlify/lib/builtin-lists.mjs, plus its own row. Nothing else about any of the four changed, and
+each passes against a fresh database — 88, 22, 38 and 27 assertions, 0 failed.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ ops/p11_sixfeatures.mjs | 11 +++++++++--
+ ops/p12_localfirst.mjs  | 10 +++++++++-
+ ops/p5_editlog.mjs      | 10 +++++++++-
+ ops/p9_grants.mjs       | 10 +++++++++-
+ 4 files changed, 36 insertions(+), 5 deletions(-)
+
+diff --git a/ops/p11_sixfeatures.mjs b/ops/p11_sixfeatures.mjs
+index 11ec3df..fd5c448 100644
+--- a/ops/p11_sixfeatures.mjs
++++ b/ops/p11_sixfeatures.mjs
+@@ -7,6 +7,14 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import url from "node:url";
++/* DATA-002 + the floor, 4 September 2026 — A LINKS SAVE CARRIES THE LIST IT IS SHOWING.
++   `adminSaveLinks` stores DIFFERENCES: a shipped row the save leaves out is a row the director
++   took off the site. This probe used to send a registry of one row, which on the live site
++   would have hidden the other seventy-five — silently, until finding 6 of the 4 September
++   review; and since the floor went in it is refused by name and by count instead. So the probe
++   sends what a director's pane sends: the shipped registry, plus its own row. */
++import { shippedList as __shippedList } from "../netlify/lib/builtin-lists.mjs";
++const probeRegistry = (row) => ({ entries: __shippedList("links").concat([row]) });
+ 
+ const HERE = path.dirname(url.fileURLToPath(import.meta.url));
+ const SITE = process.env.SITE || "https://badger-supports-intranet.netlify.app";
+@@ -120,8 +128,7 @@ check("every status is one of three words",
+ /* ---- 3. rolling back the whole site ---- */
+ const v1 = await api("adminSnapshotSite", { note: "before the test" });
+ check("a restore point saves", v1.ok === true && Number(v1.version) > 0, v1.error || "");
+-await api("adminSaveLinks", { registry: { entries: [
+-  { id: "l1", label: "A Test Link", url: "https://example.org/" }] } });
++await api("adminSaveLinks", { registry: probeRegistry({ id: "l1", label: "A Test Link", url: "https://example.org/" }) });
+ const pv = await api("adminRollbackSite", { v: v1.version, apply: false });
+ check("the preview names WHICH parts of the site would move",
+       pv.ok === true && (pv.preview.changed || []).some((c) => /links/i.test(c.label)),
+diff --git a/ops/p12_localfirst.mjs b/ops/p12_localfirst.mjs
+index 0e3b7c4..728d33d 100644
+--- a/ops/p12_localfirst.mjs
++++ b/ops/p12_localfirst.mjs
+@@ -16,6 +16,14 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import url from "node:url";
++/* DATA-002 + the floor, 4 September 2026 — A LINKS SAVE CARRIES THE LIST IT IS SHOWING.
++   `adminSaveLinks` stores DIFFERENCES: a shipped row the save leaves out is a row the director
++   took off the site. This probe used to send a registry of one row, which on the live site
++   would have hidden the other seventy-five — silently, until finding 6 of the 4 September
++   review; and since the floor went in it is refused by name and by count instead. So the probe
++   sends what a director's pane sends: the shipped registry, plus its own row. */
++import { shippedList as __shippedList } from "../netlify/lib/builtin-lists.mjs";
++const probeRegistry = (row) => ({ entries: __shippedList("links").concat([row]) });
+ 
+ const HERE = path.dirname(url.fileURLToPath(import.meta.url));
+ const SITE = process.env.SITE || "https://badger-supports-intranet.netlify.app";
+@@ -110,7 +118,7 @@ check("a client holding no stamps at all is sent everything",
+    next boot must send the new copy. A cache keyed on "have we loaded this" instead of on the
+    stamp would serve the old one, and the director would conclude the save did not work — rule
+    16, already paid for once on this project. */
+-const saved = await call("adminSaveLinks", { registry: { entries: [{ id: "l1", label: "Probe link", url: "https://example.org" }] } });
++const saved = await call("adminSaveLinks", { registry: probeRegistry({ id: "l1", label: "Probe link", url: "https://example.org" }) });
+ if (saved.ok) {
+   const b3 = await call("boot", { stamps: b1.stamps });
+   check("an edited dataset comes back with a new stamp", b3.stamps.linkRegistry !== b1.stamps.linkRegistry,
+diff --git a/ops/p5_editlog.mjs b/ops/p5_editlog.mjs
+index cf31493..7747255 100644
+--- a/ops/p5_editlog.mjs
++++ b/ops/p5_editlog.mjs
+@@ -37,6 +37,14 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import url from "node:url";
++/* DATA-002 + the floor, 4 September 2026 — A LINKS SAVE CARRIES THE LIST IT IS SHOWING.
++   `adminSaveLinks` stores DIFFERENCES: a shipped row the save leaves out is a row the director
++   took off the site. This probe used to send a registry of one row, which on the live site
++   would have hidden the other seventy-five — silently, until finding 6 of the 4 September
++   review; and since the floor went in it is refused by name and by count instead. So the probe
++   sends what a director's pane sends: the shipped registry, plus its own row. */
++import { shippedList as __shippedList } from "../netlify/lib/builtin-lists.mjs";
++const probeRegistry = (row) => ({ entries: __shippedList("links").concat([row]) });
+ 
+ const HERE = path.dirname(url.fileURLToPath(import.meta.url));
+ const SITE = process.env.SITE || "https://badger-supports-intranet.netlify.app";
+@@ -182,7 +190,7 @@ const count = async (q = {}) => {
+ 
+ /* --- a write is recorded --- */
+ const before = await count();
+-const LINKS = { entries: [{ id: "probe-link", label: "A test link", url: "https://example.org/one" }], categories: [] };
++const LINKS = Object.assign(probeRegistry({ id: "probe-link", label: "A test link", url: "https://example.org/one" }), { categories: [] });
+ const saved = await api("adminSaveLinks", { registry: LINKS }, S);
+ check("a director's save succeeds", saved.body.ok === true, JSON.stringify(saved.body).slice(0, 160));
+ const afterWrite = await count();
+diff --git a/ops/p9_grants.mjs b/ops/p9_grants.mjs
+index 20b2c6a..cba33d5 100644
+--- a/ops/p9_grants.mjs
++++ b/ops/p9_grants.mjs
+@@ -17,6 +17,14 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import url from "node:url";
++/* DATA-002 + the floor, 4 September 2026 — A LINKS SAVE CARRIES THE LIST IT IS SHOWING.
++   `adminSaveLinks` stores DIFFERENCES: a shipped row the save leaves out is a row the director
++   took off the site. This probe used to send a registry of one row, which on the live site
++   would have hidden the other seventy-five — silently, until finding 6 of the 4 September
++   review; and since the floor went in it is refused by name and by count instead. So the probe
++   sends what a director's pane sends: the shipped registry, plus its own row. */
++import { shippedList as __shippedList } from "../netlify/lib/builtin-lists.mjs";
++const probeRegistry = (row) => ({ entries: __shippedList("links").concat([row]) });
+ 
+ const HERE = path.dirname(url.fileURLToPath(import.meta.url));
+ const ROOT = path.resolve(HERE, "..");
+@@ -189,7 +197,7 @@ check("a permission the site does not have is dropped, not stored",
+ /* What the grant actually bought. */
+ forget();
+ await api("login", { username: MEMBER, password: MEMBER_PW });
+-const now = await api("adminSaveLinks", { registry: { entries: [{ id: "x", label: "X", url: "https://example.org" }] } });
++const now = await api("adminSaveLinks", { registry: probeRegistry({ id: "x", label: "X", url: "https://example.org" }) });
+ check("the granted action now works for them", now.ok === true, JSON.stringify(now).slice(0, 200));
+ 
+ /* AND NOT ONE MORE. Every admin action the grant does NOT name must still refuse.
+-- 
+2.43.0
+

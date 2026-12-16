@@ -1,0 +1,911 @@
+From bd8e17c5618bb6487240a1c547f96ba59cc05454 Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:19:17 +0000
+Subject: [PATCH 74/92] A director's edits to the links, contacts and workshops
+ lists, and to a training requirement's reason, now survive this release being
+ backed out.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Item 1 of the F2 brief — the decisive blocker in the 4 September preflight review, and
+shared-contract rules 1 and 2.
+
+WHAT WAS WRONG. content.mjs's listOverrides() converted a wholesale copy of one of the three
+editable lists and then DELETED the key it converted, on whichever request arrived first —
+including an ordinary member's page load. training.mjs's readPlan() did the same to every
+`req:<id>:note` wording override. Reverting the 54 commits therefore left the Links list, the
+Who-to-Ask cards and the Workshops list reading the shipped defaults with every director edit
+invisible, and one Save in that state wrote the defaults back over them for good.
+
+WHAT IT DOES NOW, in both halves.
+  · listOverrides() reads the override map first and a wholesale copy second, converts the copy
+    IN MEMORY, stores nothing and removes nothing. A read is a read.
+  · saveListOverrides() — a director's write — stores the map AND, beside it, a compatibility
+    copy of the list under the old key, in the shape a build published before 3 September
+    reads. That is what makes the release reversible: the old reader reads the current list.
+  · training.mjs folds a `req:<id>:note` override over the plan on read, writing nothing. The
+    only thing that ever removes one is a director rewriting that same sentence in the training
+    pane, where the words land in the plan — which is what both builds fall back to.
+  · the Mock keeps two slots per list (`links_ov` beside `linkRegistry`, and so on), reads them
+    in the same order, and its site restore point carries both. It also stops rewriting the
+    demo store on a member's read.
+
+EVIDENCE (out/f2/evidence/, not committed)
+  01-repro-server.txt   the deletes reproduced on the server, both migrations
+  03-repro-mock.txt     the same two reproduced in the browser, on the demo store
+  04-suite-lists...txt  ops/suite_lists.mjs — 135 passed, 0 failed, including a new leg B2
+                        that edits as a director and reads back through the pre-batch reader
+  05-mutations-item1..  three mutations, each reddening under its own name:
+                        the migration deleting the old key again (8 failed), a save no longer
+                        writing the compatibility copy (6 failed), the note fold deleting the
+                        override again (3 failed)
+  06-mock-after-item1   the demo store keeps its wholesale copy and its override
+  07-roundtrip...txt    apply, edit as a director, revert the reading code, look: 10 of 12,
+                        the two remaining being items 2 and 4 of this brief
+  gates/parity.mjs      clean (0 P0, 0 P1)
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/content.mjs  | 118 ++++++++++++++-------
+ netlify/actions/training.mjs |  99 ++++++++++++------
+ ops/suite_lists.mjs          | 131 ++++++++++++++++++-----
+ repo/assets/js/app.js        | 197 ++++++++++++++++++++++++-----------
+ 4 files changed, 386 insertions(+), 159 deletions(-)
+
+diff --git a/netlify/actions/content.mjs b/netlify/actions/content.mjs
+index 1603d33..8ca63bf 100644
+--- a/netlify/actions/content.mjs
++++ b/netlify/actions/content.mjs
+@@ -6,7 +6,7 @@
+  * re-done server-side because a check in the browser is a deterrent and this is the gate.
+  */
+ 
+-import { sql, asMaintenance } from "../lib/db.mjs";
++import { sql } from "../lib/db.mjs";
+ import {
+   kvGet, kvSet, kvDel, kvPrefix, acadYear, shownName, rosterNameOf, nameKey,
+   spillRoleOf,
+@@ -313,10 +313,13 @@ const MODULE_VIS_STATES = ["shown", "hidden"];
+ 
+ /* The kv key each override map lives under, and the OLD key each list used to be stored whole
+    in. The two are deliberately different names: a half-migrated database has to be readable,
+-   and a wholesale copy left under its own name is something the migration below can still
+-   recognise, convert and remove. */
++   and BOTH have to be able to exist at once, because the old one is what a build published
++   before 3 September 2026 reads and it is never taken away. */
+ const LIST_OV_KEY = { contacts: "contacts_ov", links: "links_ov", workshops: "workshops_ov" };
+ const LIST_WHOLE_KEY = { contacts: "contacts_list", links: "linkRegistry", workshops: "workshops" };
++/* Where the rows sit inside a wholesale copy. "" is the contacts list, which was stored as a
++   bare array; the other two wore an object with the rows under their page's own name. */
++const LIST_WHOLE_ROWS = { contacts: "", links: "entries", workshops: "items" };
+ 
+ /* The rows inside a WHOLESALE copy, whatever shape that list was stored in. Each of the three
+    wore its page's own shape — a bare array, `{entries:[…]}`, `{items:[…]}` — which is exactly
+@@ -330,38 +333,42 @@ function wholesaleRows(kind, v) {
+   return Array.isArray(v && v.items) ? v.items : [];
+ }
+ 
+-/* THE OVERRIDE MAP FOR ONE LIST, MIGRATING AN OLD WHOLESALE COPY ON THE WAY PAST.
++/* THE OVERRIDE MAP FOR ONE LIST — READ NEW-THEN-OLD, AND NEVER WRITTEN FROM A READ.
+  *
+- * Every read and every write of these lists goes through here, so the conversion happens once,
+- * on whichever request arrives first, and the wholesale key is gone afterwards. It is diffed
+- * against the shipped rows rather than kept: a copy that says "these 12 contacts" cannot be
+- * told apart from the file until it is, and the whole point is that the file wins from now on.
++ * REBUILT 4 September 2026, and this is the one that held the batch. It used to convert a
++ * wholesale copy and then DELETE it, on whichever request arrived first — including an
++ * ordinary member's page load. Reverting the release then left the Links list, the Who-to-Ask
++ * cards and the Workshops list reading the shipped files with every director edit gone, and
++ * one Save in that state wrote the shipped defaults back over them for good. A push that
++ * cannot be backed out of has to be right the first time, and this one was not.
+  *
+- * A WHOLESALE COPY WINS OVER AN OVERRIDE MAP WHEN BOTH EXIST, and that is deliberate. Nothing
+- * writes the old key any more, so the only way both are present is a restore of a snapshot
+- * taken before today — in which case the wholesale copy IS the state that was asked for.
++ * SO: the old key is never deleted and never converted in place. The map is read first; if
++ * there is none, a wholesale copy is converted IN MEMORY and handed back, exactly as before,
++ * but nothing is stored and nothing is removed. The conversion becomes durable the first time
++ * a DIRECTOR SAVES — saveListOverrides() below writes the map — which is the shared contract's
++ * rule 2: a migration converts on a write, never on a read. Removing the old key is a separate,
++ * later, deliberate step that nobody takes today.
+  *
+- * INSIDE asMaintenance(), because two of the three readers are tier `user`: a member opening a
+- * page must not put a row in the edit log. Same declaration readEvents() makes for its own
+- * image sweep, and the reason netlify/lib/db.mjs gives for having it. */
++ * THE MAP WINS WHEN BOTH EXIST, which is the contract's "read new-then-old" and is the reverse
++ * of what this said yesterday. It is safe in both directions because saveListOverrides() writes
++ * BOTH shapes: after any save the two hold the same list, so which one is read cannot matter.
++ * They can only differ if something wrote the wholesale key alone — a restore of a snapshot
++ * taken before 3 September (which carries no map, so the map is absent and the copy is read),
++ * or a Save made while this release is rolled back (whose edits the map then does not carry;
++ * clearing the map key is what adopts them, and it is a deliberate act, not an automatic one).
++ *
++ * NO WRITE AT ALL, so no asMaintenance() and no edit-log row: a read is a read.
++ * Twin in the Mock (repo/assets/js/app.js, mockListOv). */
+ async function listOverrides(kind) {
+-  const whole = await kvGet(LIST_WHOLE_KEY[kind], null);
+-  const rows = wholesaleRows(kind, whole);
+-  if (rows) {
+-    /* listMigrate, NOT listDiff. A copy is not a save: it states the rows it carries and
+-       nothing at all about the rows it does not, because the file has gained rows since it was
+-       written. listDiff would read those absences as deliberate hides and take every such row
+-       off every member's page on the first read after a deploy — see listMigrate's own header
+-       in netlify/lib/merge.mjs for the full reasoning and for the price of the other direction.
+-       Twin in the Mock (repo/assets/js/app.js, listOvMigrate). */
+-    const ov = listMigrate(shippedList(kind), rows);
+-    await asMaintenance(async () => {
+-      await kvSet(LIST_OV_KEY[kind], ov);
+-      await kvDel(LIST_WHOLE_KEY[kind]);
+-    });
+-    return ov;
+-  }
+-  return kvGet(LIST_OV_KEY[kind], null);
++  const ov = await kvGet(LIST_OV_KEY[kind], null);
++  if (ov) return ov;
++  /* listMigrate, NOT listDiff. A copy is not a save: it states the rows it carries and
++     nothing at all about the rows it does not, because the file has gained rows since it was
++     written. listDiff would read those absences as deliberate hides and take every such row
++     off every member's page — see listMigrate's own header in netlify/lib/merge.mjs for the
++     full reasoning and for the price of the other direction. */
++  const rows = wholesaleRows(kind, await kvGet(LIST_WHOLE_KEY[kind], null));
++  return rows ? listMigrate(shippedList(kind), rows) : null;
+ }
+ 
+ /* The list as it actually stands — the shipped rows with the stored differences written over
+@@ -371,13 +378,45 @@ async function listNow(kind) {
+   return mergeList(shippedList(kind), await listOverrides(kind));
+ }
+ 
+-/* Store one saved list as differences. `keepHidden` is for the two lists whose save action is
+-   forbidden to change what is hidden — adminSaveLinks cannot hide or un-hide, by ruling — and
+-   carries the previous map's hidden set through untouched. */
++/* THE COMPATIBILITY COPY — the same list, in the shape a build published before 3 September
++ * 2026 reads, written beside the map on every save.
++ *
++ * IT IS WHAT MAKES THIS RELEASE REVERSIBLE, and that is the only thing it is for. The old code
++ * reads ONLY this key; without it, backing the release out would leave every director's edit
++ * invisible behind the shipped defaults. With it, the old code reads the current list, and a
++ * Save under the old code stores the same list back rather than the shipped defaults.
++ *
++ * WHAT GOES IN IT, per list, because the three were stored differently and the old readers
++ * differ with them: links and workshops carry every row, hidden ones flagged, because both of
++ * those editors had a Hide and their pages filtered on the flag. Contacts carry only the rows
++ * that show: that list had no hidden flag before DATA-002 — its Remove deleted the row — so a
++ * flag would mean nothing to the reader this copy exists for.
++ *
++ * ANY OTHER FIELD THE OLD VALUE CARRIED IS KEPT (`entries` and `items` sat inside an object
++ * that also held the file's own heading and note). Nothing is taken from the request body:
++ * this is derived from what is stored, so a save cannot put unvetted client JSON in the kv
++ * store through a key nothing validates. A database that never held a pre-3-September copy
++ * gets the rows alone, and the two fields the workshops page reads off that object
++ * (`publicEntry`, `requestEntry`) both have shipped defaults. */
++async function writeCompatCopy(kind, ov) {
++  const rows = mergeList(shippedList(kind), ov);
++  const keep = kind === "contacts" ? rows.filter((r) => !r.hidden) : rows;
++  if (!LIST_WHOLE_ROWS[kind]) { await kvSet(LIST_WHOLE_KEY[kind], keep); return; }
++  const prev = await kvGet(LIST_WHOLE_KEY[kind], null);
++  const out = (prev && typeof prev === "object" && !Array.isArray(prev)) ? { ...prev } : {};
++  out[LIST_WHOLE_ROWS[kind]] = keep;
++  await kvSet(LIST_WHOLE_KEY[kind], out);
++}
++
++/* Store one saved list as differences — and, beside it, the compatibility copy above.
++   `keepHidden` is for the two lists whose save action is forbidden to change what is hidden —
++   adminSaveLinks cannot hide or un-hide, by ruling — and carries the previous map's hidden set
++   through untouched. */
+ async function saveListOverrides(kind, list, keepHidden) {
+   const ov = listDiff(shippedList(kind), list);
+   if (keepHidden) ov.hidden = keepHidden;
+   await kvSet(LIST_OV_KEY[kind], ov);
++  await writeCompatCopy(kind, ov);
+   return ov;
+ }
+ 
+@@ -3408,11 +3447,12 @@ const resVerKey = (n) => "resver:" + String(n).padStart(4, "0");
+    has paid for four times; adding an admin action that writes a new key means adding it here in
+    the same edit, and `ops/p11_siteroll.mjs` fails if a key an action writes is not covered. */
+ /* DATA-002, 3 September 2026 — THE THREE OVERRIDE MAPS ARE IN, AND THE THREE OLD WHOLESALE
+-   KEYS STAY LISTED BESIDE THEM. Nothing writes the old keys any more, but a snapshot taken
+-   before today holds one, and a restore has to be able to put it back: listOverrides() then
+-   converts it on the next read, which is the migration doing its job on a restored database
+-   rather than a special case anybody has to remember. A key that no longer exists reads as
+-   null on both sides of the diff and costs a restore nothing. */
++   KEYS ARE LISTED BESIDE THEM. Both are live keys: every save writes the map and, beside it,
++   the compatibility copy a build published before 3 September reads (writeCompatCopy above), so
++   a snapshot has to carry the pair or a restore would put the site back half-converted. A
++   snapshot taken before today holds only the old key, and listOverrides() reads it new-then-old
++   without writing anything. A key that no longer exists reads as null on both sides of the diff
++   and costs a restore nothing. */
+ const SITE_STORES = [
+   "overrides", "linkRegistry", "links_ov", "resources", "quizov",
+   "contacts_list", "contacts_ov", "workshops", "workshops_ov",
+diff --git a/netlify/actions/training.mjs b/netlify/actions/training.mjs
+index cb77376..e287277 100644
+--- a/netlify/actions/training.mjs
++++ b/netlify/actions/training.mjs
+@@ -380,53 +380,76 @@ async function ensureBuiltInTraining() {
+   if (changed) await asMaintenance(() => kvSet("training_plan", plan));
+ }
+ 
+-/* IA-L30, 3 September 2026 — A REQUIREMENT'S NOTE LIVED IN TWO LAYERS AND NOW LIVES IN ONE.
++/* IA-L30, 3 September 2026 — A REQUIREMENT'S NOTE LIVED IN TWO LAYERS AND NOW READS AS ONE.
+  *
+- * The plan row carried a `note` and repo/assets/js/app.js drew it through
++ * The plan row carries a `note` and repo/assets/js/app.js draws it through
+  * ed("req:<id>:note", …), which is a page WORDING OVERRIDE stored in the `overrides` bucket
+- * and preferred over whatever the plan said. The training pane reads the plan and cannot see
+- * that layer at all, so a director editing the note there changed a sentence no member was
+- * reading — and neither screen said a word about the other. THE PLAN IS THE SOURCE.
++ * and preferred over whatever the plan says. The training pane reads the plan and could not
++ * see that layer at all, so a director editing the note there changed a sentence no member
++ * was reading — and neither screen said a word about the other.
+  *
+- * Any override that already exists is COPIED INTO THE PLAN ONCE and the override key removed.
+- * The override WINS on the way in, deliberately: it is the sentence that was actually on
+- * screen, so copying it forward is what keeps the page reading the same words tomorrow.
+- * Exactly the shape DATA-002's wholesale-copy migration takes, and for the same reason —
+- * a second layer nobody can see is worse than either layer on its own.
++ * REBUILT 4 September 2026, because the first fix COPIED the override into the plan and then
++ * DELETED the key, on an ordinary member's read. Both halves of that broke the shared
++ * contract: a migration may not delete what it migrated from (backing the release out then
++ * leaves a bucket nothing can put back), and a migration may not run on a member's page load.
+  *
+- * INSIDE asMaintenance(), and CALLED FROM readPlan(), which is on an ordinary member's read:
+- * a write on a read must not put a row in the edit log (netlify/lib/db.mjs's own header).
+- * Idempotent by construction — once the keys are gone there is nothing to move. */
+-async function adoptReqNoteOverrides(plan) {
++ * SO IT IS A FOLD, NOT A MIGRATION. Nothing is written and nothing is removed here. The
++ * override is laid over the plan IN MEMORY on the way past, so the pane and the page resolve a
++ * requirement's reason to the same string — the override when there is one, because that is
++ * the sentence actually on screen, and the plan's own note when there is not. Pure, so it is
++ * safe on the read path every member takes.
++ *
++ * IT BECOMES DURABLE ON A DIRECTOR'S WRITE, which is where a migration belongs: every action
++ * that saves the plan reads it through here and stores what it read, so the folded words land
++ * in the plan the first time anybody saves. And when a director REWRITES the reason in the
++ * pane, adminSaveTrainingPlan drops that one override key — see dropReqNoteOverrides() — so
++ * the sentence stops living in two places at the moment somebody states which one they meant. */
++async function foldReqNoteOverrides(plan) {
+   const ov = await kvGet("overrides", null);
+   const text = ov && ov.text;
+-  if (!text || typeof text !== "object") return false;
+-  const keys = Object.keys(text).filter((k) => /^req:.+:note$/.test(k));
+-  if (!keys.length) return false;
+-  let changed = false;
+-  for (const k of keys) {
+-    const id = k.slice(4, -5);
++  if (!text || typeof text !== "object") return plan;
++  for (const k of Object.keys(text)) {
++    const m = /^req:(.+):note$/.exec(k);
++    if (!m) continue;
+     const body = text[k];
+     /* isSafeKey for the same reason mergeBucket() has it: this id comes out of a stored map
+        and is about to become a property name on the plan. */
+-    if (isSafeKey(id) && body != null && String(body).trim()) {
+-      plan[id] = Object.assign({}, plan[id] || {}, { note: String(body) });
+-      changed = true;
+-    }
+-    delete text[k];
++    if (!isSafeKey(m[1]) || body == null || !String(body).trim()) continue;
++    plan[m[1]] = Object.assign({}, plan[m[1]] || {}, { note: String(body) });
+   }
+-  await asMaintenance(async () => {
+-    await kvSet("overrides", ov);
+-    if (changed) await kvSet("training_plan", plan);
+-  });
+-  return changed;
++  return plan;
++}
++
++/* THE ONE PLACE A `req:<id>:note` KEY IS EVER REMOVED, and it is a director rewriting that
++   exact sentence in the training pane — never a migration, never a read.
++ *
++ * WHY REMOVING IT IS SAFE HERE when rule 1 forbids it anywhere else: the words the director
++ * just typed are stored in `plan[id].note` in the same request, and the plan's note is what
++ * BOTH builds fall back to when the override is absent — this one, and the one published
++ * before 3 September, whose renderer passes the plan's note to ed() as its default. So the
++ * sentence survives the removal in a place either build reads. Leaving the key would mean the
++ * old override kept winning over what the director had just written, which is the two-layer
++ * bug itself.
++ *
++ * Only the ids whose note this save actually carried, so nothing else in the wording store is
++ * touched. Twin in the Mock (repo/assets/js/app.js, mockDropReqNote). */
++async function dropReqNoteOverrides(ids) {
++  if (!ids || !ids.length) return;
++  const ov = await kvGet("overrides", null);
++  const text = ov && ov.text;
++  if (!text || typeof text !== "object") return;
++  let changed = false;
++  for (const id of ids) {
++    const k = "req:" + id + ":note";
++    if (Object.prototype.hasOwnProperty.call(text, k)) { delete text[k]; changed = true; }
++  }
++  if (changed) await kvSet("overrides", ov);
+ }
+ 
+ const readPlan = async () => {
+   await ensureBuiltInTraining();
+   const plan = (await kvGet("training_plan", {})) || {};
+-  await adoptReqNoteOverrides(plan);
+-  return plan;
++  return foldReqNoteOverrides(plan);
+ };
+ const readCustom = () => kvGet("training_custom", []);
+ 
+@@ -863,13 +886,17 @@ export const trainingRoutes = {
+       const badKey = firstUnsafeKey(body.plan);
+       if (badKey) return no(unsafeKeyMessage(badKey));
+       const plan = (await readPlan()) || {};
++      /* IA-L30 — the requirements whose reason this save rewrote. The page's own wording
++         override for each of them is dropped afterwards, so what a director types in the pane
++         is what a member reads. See dropReqNoteOverrides(). */
++      const noteIds = [];
+       for (const [id, v] of Object.entries(body.plan || {})) {
+         const cur = plan[id] || {};
+         if (v.assign !== undefined) cur.assign = v.assign;
+         if (v.due !== undefined) cur.due = String(v.due || "");
+         if (v.off !== undefined) cur.off = !!v.off;
+         if (v.title !== undefined && v.title) cur.title = plain(v.title, 160);
+-        if (v.note !== undefined) cur.note = sanitizeHTML(String(v.note)).slice(0, 2000);
++        if (v.note !== undefined) { cur.note = sanitizeHTML(String(v.note)).slice(0, 2000); noteIds.push(id); }
+         /* B1.1 — the eight, written by THIS operation as well as by adminAddRequirement, so the
+            full form and the step-by-step that is coming write the same record through the same
+            door. Blank handling is stated once, above applyTrainFields(). */
+@@ -877,6 +904,12 @@ export const trainingRoutes = {
+         plan[id] = cur;
+       }
+       await kvSet("training_plan", plan);
++      /* AFTER the plan is stored, never before: the safety net goes only once the thing it
++         protects has landed (the shared contract's rule 7). */
++      await dropReqNoteOverrides(noteIds);
++      /* `plan` is already what a read would fold: readPlan() laid every override over it on the
++         way in, this loop wrote the rewritten notes over that, and the keys just dropped are the
++         ones this loop wrote. So the pane gets back exactly what the page will render. */
+       return ok({ plan });
+     },
+   },
+diff --git a/ops/suite_lists.mjs b/ops/suite_lists.mjs
+index f4e383d..aee3384 100644
+--- a/ops/suite_lists.mjs
++++ b/ops/suite_lists.mjs
+@@ -18,9 +18,11 @@
+  *       client runs shows it.
+  *
+  *   B · IN THIS PROCESS, on a second throwaway database of its own — because the migration
+- *       needs a wholesale copy to already BE in the store, and no action on this site can
+- *       write one any more. It seeds one directly through the same kvSet the old code used,
+- *       then calls the real route and watches it convert and delete.
++ *       needs a wholesale copy to already BE in the store. It seeds one directly through the
++ *       same kvSet the old code used, then calls the real route and watches it convert on the
++ *       way past WITHOUT storing anything and WITHOUT removing the copy — and then watches a
++ *       director's save make the conversion durable and write the copy back in the old shape,
++ *       which is what makes this release reversible.
+  *
+  * The two databases are deliberately separate: leg B imports netlify/lib/db.mjs with
+  * BSI_LOCAL_DB=1, which compiles a database into THIS process, while leg A talks to the one
+@@ -329,8 +331,13 @@ for (const [kind, oldKey, field, wrap] of SEEDS) {
+         Object.keys(ov.hidden || {}).length === 0, JSON.stringify(ov.hidden));
+   check(`  every other shipped row is back to the file's words`,
+         Object.keys(ov.rows || {}).length === 1, JSON.stringify(Object.keys(ov.rows || {})));
+-  check(`  the old ${oldKey} key is removed`, (await kvGet(oldKey, null)) === null,
++  /* THE DECISIVE ONE, 4 September 2026. A migration may not delete what it migrated from and
++     may not run on a member's read: the copy is still there afterwards, and no map has been
++     stored — the conversion happened in memory and nothing was written at all. */
++  check(`  the old ${oldKey} key is LEFT WHERE IT IS`, (await kvGet(oldKey, null)) !== null,
+         JSON.stringify(await kvGet(oldKey, null)).slice(0, 120));
++  check(`  and the read stored no override map`, (await kvGet(kind === "links" ? "links_ov" : kind + "_ov", null)) === null,
++        JSON.stringify(await kvGet(kind === "links" ? "links_ov" : kind + "_ov", null)).slice(0, 120));
+ 
+   const again = await contentRoutes[ACTION[kind]].run({ body: {}, session: { u: USER } });
+   check(`  reading it a second time converts nothing and changes nothing`,
+@@ -405,7 +412,8 @@ async function listOverrides_hideOne(kind, field, id) {
+    opening a page runs it — and a write on a read is how an edit log quietly becomes a record
+    of who looked at what (iron rule 9). It is declared maintenance in both halves. */
+ {
+-  const { trackWrites, writesSeen } = await import("../netlify/lib/db.mjs");
++  const { trackWrites, writesSeen, writeVerbs } = await import("../netlify/lib/db.mjs");
++  await kvSet("contacts_ov", null);
+   await kvSet("contacts_list", clone(SHIPPED.contacts));
+   const seen = await trackWrites(async () => {
+     await contentRoutes.contacts.run({ body: {}, session: { u: USER } });
+@@ -413,25 +421,73 @@ async function listOverrides_hideOne(kind, field, id) {
+   });
+   check("converting on a read leaves no row in the edit log", seen === 0,
+         `${seen} write(s) were counted, so a member opening a page would be logged as editing`);
++  check("  and converting on a read writes NOTHING AT ALL, not even quietly",
++        (await kvGet("contacts_ov", null)) === null && (await kvGet("contacts_list", null)) !== null,
++        `contacts_ov ${JSON.stringify(await kvGet("contacts_ov", null))}, ` +
++        `contacts_list ${(await kvGet("contacts_list", null)) === null ? "DELETED" : "still there"}`);
++  void writeVerbs;
++}
++
++/* ============== THE ROUND TRIP · CAN THIS RELEASE BE BACKED OUT AGAIN ====================
++ *
++ * The one the preflight review stopped the batch on. A director edits under this release; the
++ * release is rolled back; the OLD reader — which knows nothing of the override map and reads
++ * only the wholesale key — has to see every one of those edits. It is driven here as the old
++ * reader actually behaves: read the one key, take the rows out of it, and look. */
++{
++  console.log("\n  B2 · a director edits, the release is rolled back, and the old reader still sees it");
++  const oldReaderRows = async (kind) => {
++    const v = await kvGet(SEEDS.find(([k]) => k === kind)[1], null);
++    if (v == null) return null;
++    if (kind === "contacts") return Array.isArray(v) ? v : (v.contacts || null);
++    return kind === "links" ? (v.entries || null) : (v.items || null);
++  };
++  for (const [kind, oldKey, field] of SEEDS) {
++    await kvSet(oldKey, null);
++    await kvSet(kind === "links" ? "links_ov" : kind + "_ov", null);
++    const titleField = kind === "contacts" ? "need" : kind === "links" ? "label" : "title";
++    const rows = clone(SHIPPED[kind]);
++    const editedId = String(rows[1].id);
++    rows[1][titleField] = "EDITED UNDER THE NEW RELEASE";
++    const r = kind === "contacts"
++      ? await contentRoutes.adminSaveContacts.run({ body: { contacts: rows }, session: { u: USER } })
++      : kind === "links"
++      ? await contentRoutes.adminSaveLinks.run({ body: { registry: { entries: rows } }, session: { u: USER } })
++      : await contentRoutes.adminSaveWorkshops.run({ body: { workshops: { items: rows } }, session: { u: USER } });
++    check(`a director's ${kind} save is accepted`, r.ok === true, r.error || "");
++    check(`  it stores the override map`, !!(r[field] && r[field].v === 2), JSON.stringify(r[field]).slice(0, 120));
++    const back = await oldReaderRows(kind);
++    check(`  and the PRE-RELEASE reader, reading only ${oldKey}, sees the edit`,
++          !!back && String((back.find((x) => String(x.id) === editedId) || {})[titleField]) === "EDITED UNDER THE NEW RELEASE",
++          back ? `${back.length} rows, ${JSON.stringify((back.find((x) => String(x.id) === editedId) || {})[titleField])}` : "the key is not there at all");
++    check(`  and it sees the whole list, not just the difference`,
++          !!back && back.length >= SHIPPED[kind].length, back ? `${back.length} rows` : "null");
++    await kvSet(oldKey, null);
++    await kvSet(kind === "links" ? "links_ov" : kind + "_ov", null);
++  }
+ }
+ 
+-/* ============= C · IA-L30 · A REQUIREMENT'S NOTE, IN ONE LAYER INSTEAD OF TWO =============
++/* ========= C · IA-L30 · A REQUIREMENT'S NOTE, IN TWO LAYERS THAT READ AS ONE =============
+  *
+- * The plan row carried a `note` and the page drew it through a `req:<id>:note` WORDING
+- * OVERRIDE stored in the `overrides` bucket, which won. The training pane reads the plan and
+- * cannot see that layer, so a director editing the note there changed a sentence no member was
+- * reading. The plan is the source now; an override that exists is copied into it once and the
+- * key removed. Same database as leg B, and for the same reason: the override has to already BE
+- * in the store, and nothing on this site writes one there any more. */
+-console.log("\n  C · a requirement's note, copied out of the page layer into the plan");
++ * The plan row carries a `note` and the page draws it through a `req:<id>:note` WORDING
++ * OVERRIDE stored in the `overrides` bucket, which wins. The training pane reads the plan and
++ * could not see that layer, so a director editing the note there changed a sentence no member
++ * was reading.
++ *
++ * The first fix copied the override into the plan and DELETED the key, on a member's read.
++ * That is the shape the preflight review stopped the batch over, and this is what fails if it
++ * comes back: the fold writes nothing, removes nothing, and makes the two screens agree; and
++ * the ONE thing allowed to remove a key is a director rewriting that sentence in the pane. */
++console.log("\n  C · a requirement's reason, folded on read and settled by a director's write");
+ {
+   const { trainingRoutes } = await import("../netlify/actions/training.mjs");
+   const { trackWrites, writesSeen } = await import("../netlify/lib/db.mjs");
+   const ID = "compliance";
+   const WORDS = "The words only the page could see.";
++  const KEY = "req:" + ID + ":note";
+ 
+   await kvSet("training_plan", { [ID]: { note: "the plan's own note", assign: {} } });
+-  await kvSet("overrides", { text: { ["req:" + ID + ":note"]: WORDS, "app:home:title": "Home" },
++  await kvSet("overrides", { text: { [KEY]: WORDS, "app:home:title": "Home" },
+                              links: {}, icons: {}, styles: {}, blocks: {} });
+   /* A person to read a plan for. `trainingPlan` resolves one, and the route is tier user. */
+   const { sql } = await import("../netlify/lib/db.mjs");
+@@ -443,32 +499,53 @@ console.log("\n  C · a requirement's note, copied out of the page layer into th
+     await trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
+     return writesSeen();
+   });
+-  const plan = await kvGet("training_plan", {});
++  const read = await trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
++  const stored = await kvGet("training_plan", {});
+   const ov = await kvGet("overrides", {});
+-  check("the page's note is now the plan's note", (plan[ID] || {}).note === WORDS,
+-        JSON.stringify(plan[ID]));
+-  check("the page override is gone", !((ov.text || {})["req:" + ID + ":note"]),
++  check("what the pane is handed is the sentence the page shows", ((read.plan || {})[ID] || {}).note === WORDS,
++        JSON.stringify((read.plan || {})[ID]));
++  check("  the page override is STILL THERE — a read removes nothing", (ov.text || {})[KEY] === WORDS,
+         JSON.stringify(Object.keys(ov.text || {})));
+-  check("nothing else in the wording store was touched", (ov.text || {})["app:home:title"] === "Home",
++  check("  and the read stored nothing: the plan on disk is untouched",
++        (stored[ID] || {}).note === "the plan's own note", JSON.stringify(stored[ID]));
++  check("  nothing else in the wording store was touched", (ov.text || {})["app:home:title"] === "Home",
+         JSON.stringify(ov.text));
+-  check("copying it left no row in the edit log", seen === 0,
++  check("  folding it left no row in the edit log", seen === 0,
+         `${seen} write(s) were counted, so a member opening the training page would be logged`);
+ 
+-  await trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
+-  const plan2 = await kvGet("training_plan", {});
++  const read2 = await trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
+   check("a second read moves nothing and changes nothing",
+-        sameValue(plan2, plan), JSON.stringify(plan2).slice(0, 240));
++        sameValue(read2.plan, read.plan), JSON.stringify(read2.plan).slice(0, 240));
+ 
+-  /* AND THE PANE CAN NOW SEE IT. That is the whole point: adminSaveTrainingPlan writes the
+-     same field the page reads, so the two screens are looking at one sentence. */
++  /* AND THE PANE CAN NOW SEE IT — that is the whole point. A director rewriting the reason in
++     the pane is the one gesture that settles which layer meant it, so it is the one gesture
++     that removes the key. The words survive the removal in the plan, which is what the
++     pre-3-September renderer hands ed() as its default. */
+   await trainingRoutes.adminSaveTrainingPlan.run({
+     body: { plan: { [ID]: { note: "reworded in the pane" } } }, session: { u: USER, a: true } });
+   const after = await trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
+   check("what the pane saves is what the page will render",
+         ((after.plan || {})[ID] || {}).note === "reworded in the pane",
+         JSON.stringify((after.plan || {})[ID]));
+-  check("and it did not resurrect the page override",
+-        !(((await kvGet("overrides", {})).text || {})["req:" + ID + ":note"]));
++  check("  the page's own override for that one requirement is gone",
++        !(((await kvGet("overrides", {})).text || {})[KEY]));
++  check("  and the words are in the plan, where the PRE-RELEASE renderer falls back to them",
++        ((await kvGet("training_plan", {}))[ID] || {}).note === "reworded in the pane",
++        JSON.stringify((await kvGet("training_plan", {}))[ID]));
++  check("  nothing else in the wording store was touched by the removal",
++        ((await kvGet("overrides", {})).text || {})["app:home:title"] === "Home");
++
++  /* THE OTHER DIRECTION. A director rewrites the reason ON THE PAGE, which writes the wording
++     override; the pane has to read back the same string, or the two layers have drifted again. */
++  await trainingRoutes.adminSaveTrainingPlan.run({
++    body: { plan: { [ID]: { note: "the plan's note again" } } }, session: { u: USER, a: true } });
++  const ovNow = await kvGet("overrides", {});
++  ovNow.text[KEY] = "rewritten on the page";
++  await kvSet("overrides", ovNow);
++  const both = await trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
++  check("a rewrite on the PAGE is what the pane reads back",
++        ((both.plan || {})[ID] || {}).note === "rewritten on the page",
++        JSON.stringify((both.plan || {})[ID]));
+ }
+ 
+ /* ================= D · B-06 · A WHOLE-SITE BACKUP A STUDENT CAN RESTORE ==================
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index ba4e3a8..4bacdb0 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -3038,6 +3038,63 @@
+     if (kind === "links") return (v && v.entries) || [];
+     return (v && v.items) || [];
+   }
++
++  /* ---- THE MOCK'S HALF OF THE SEAM: TWO SLOTS PER LIST, READ NEW-THEN-OLD --------------
++     4 September 2026, and it is netlify/actions/content.mjs's listOverrides() and
++     writeCompatCopy() in this half's words.
++
++     WHAT WAS HERE UNTIL TODAY converted a wholesale copy IN PLACE, over the top of the slot it
++     came out of, on the first action of any kind — an ordinary member's page load included. So
++     backing this release out left a demo browser holding a shape yesterday's build cannot read,
++     with no copy of the list to fall back to. Both halves broke the same two rules for the same
++     reason, and both are rebuilt the same way.
++
++     NOW THERE ARE TWO SLOTS PER LIST. The override map lives in its own — `links_ov` and its
++     two siblings, the same names the server's kv store uses — and the slot the list used to be
++     stored whole in keeps a COMPATIBILITY COPY of the list as it stands, in the shape a build
++     published before 3 September reads. The map is read first and the copy second, nothing is
++     converted on a read, and nothing is ever deleted. A store written by yesterday's build has
++     a MAP in the old slot; that is recognised and used, so nobody loses their demo edits. */
++  var MOCK_LIST_OV = { contacts: "contacts_ov", links: "links_ov", workshops: "workshops_ov" };
++  var MOCK_LIST_WHOLE = { contacts: "contacts", links: "linkRegistry", workshops: "workshops" };
++  /* Where the rows sit inside a compatibility copy. "" is the contacts list, which was stored
++     as a bare array; the other two wore an object with the rows under their page's own name. */
++  var MOCK_LIST_ROWS = { contacts: "", links: "entries", workshops: "items" };
++
++  function mockListOv(s, kind) {
++    var ov = s[MOCK_LIST_OV[kind]];
++    if (listOvIsMap(ov)) return ov;
++    var held = s[MOCK_LIST_WHOLE[kind]];
++    if (held == null) return null;
++    /* A store yesterday's build converted in place. */
++    if (listOvIsMap(held)) return held;
++    var shipped = listShipped(kind);
++    if (!shipped) return null;          /* the file is not in hand — leave it, answer later */
++    /* listOvMigrate, NOT listOvDiff: a copy is not a save, and a shipped row it does not
++       mention is a row it PREDATES, never a row somebody removed. */
++    return listOvMigrate(shipped, listOvWholesaleRows(kind, held));
++  }
++
++  /* The override map, and beside it the compatibility copy the old build reads. Links and
++     workshops carry every row with the hidden ones flagged, because both of those editors had
++     a Hide and their pages filtered on the flag; contacts carry only the rows that show,
++     because that list had no hidden flag before DATA-002 — its Remove deleted the row. Any
++     other field the old value carried is kept. Twin of writeCompatCopy(). */
++  function mockListSetOv(s, kind, ov) {
++    s[MOCK_LIST_OV[kind]] = ov;
++    var rows = listOvMerge(listShipped(kind) || [], ov);
++    var keep = kind === "contacts"
++      ? rows.filter(function (r) { return !r.hidden; }) : rows;
++    if (!MOCK_LIST_ROWS[kind]) { s[MOCK_LIST_WHOLE[kind]] = keep; return ov; }
++    var prev = s[MOCK_LIST_WHOLE[kind]], out = {}, k;
++    if (prev && typeof prev === "object" && !listOvIsMap(prev) &&
++        Object.prototype.toString.call(prev) !== "[object Array]") {
++      for (k in prev) if (Object.prototype.hasOwnProperty.call(prev, k)) out[k] = prev[k];
++    }
++    out[MOCK_LIST_ROWS[kind]] = keep;
++    s[MOCK_LIST_WHOLE[kind]] = out;
++    return ov;
++  }
+   function ovEmptyBlocks() { return { hidden: [], order: {}, clones: [], nseq: 0 }; }
+   /* DATA-001, the rows that were already wrong — the twin of styleMapsOnly() in
+      netlify/actions/content.mjs, and the reasoning is there in full. A style is a map of CSS
+@@ -5139,31 +5196,33 @@
+       Object.keys(s.plan).forEach(function (id) {
+         if (s.plan[id] && s.plan[id].fromRoster) delete s.plan[id];
+       });
+-      /* IA-L30, 3 September 2026 — A REQUIREMENT'S NOTE LIVED IN TWO LAYERS AND NOW LIVES IN
+-         ONE. The training plan carried a `note` and the page carried a `req:<id>:note` wording
+-         override on top of it; the page preferred the override, and the admin pane could not
+-         see it, so a director editing the note in the pane changed a sentence no member was
+-         reading. The PLAN is the source. Any override that exists is copied into the plan once
+-         — it is what was on screen, so it wins — and the override key is removed, exactly the
+-         shape DATA-002's wholesale migration takes. Twin in netlify/actions/training.mjs.
+-         quietPut, not put: this runs on an ordinary read and must not put a row in the edit
+-         log for the crime of opening a page. */
++      /* IA-L30 — A REQUIREMENT'S NOTE LIVES IN TWO LAYERS AND READS AS ONE, 4 September 2026.
++         The plan row carries a `note` and the page carries a `req:<id>:note` wording override
++         on top of it; the page prefers the override, and the admin pane could not see it, so a
++         director editing the note in the pane changed a sentence no member was reading.
++
++         WHAT WAS HERE UNTIL TODAY copied the override into the plan and then DELETED the key,
++         on an ordinary read. Both halves of that broke the shared contract — a migration may
++         not delete what it migrated from, and may not run on a member's page load — and the
++         demo store is where it showed plainly: a browser that had opened the site once could
++         not be put back. So this is a FOLD now. The override is laid over the plan in memory,
++         nothing is written and nothing is removed, and the pane and the page therefore resolve
++         a reason to the same string. It becomes durable the next time a director saves, because
++         put() stores the object this laid it over — a migration converting on a write, which is
++         where one belongs. The only thing that ever REMOVES one of these keys is a director
++         rewriting that same sentence in the training pane; see adminSaveTrainingPlan below.
++         Twin of foldReqNoteOverrides() in netlify/actions/training.mjs. */
+       (function () {
+         var ovText = (s.overrides && s.overrides.text) || null;
+         if (!ovText) return;
+-        var moved = 0;
+         Object.keys(ovText).forEach(function (k) {
+           var m = /^req:(.+):note$/.exec(k);
+           if (!m || !isSafeKey(m[1])) return;
+           var body = ovText[k];
+-          if (body != null && String(body).trim()) {
+-            s.plan[m[1]] = s.plan[m[1]] || {};
+-            s.plan[m[1]].note = String(body);
+-          }
+-          delete ovText[k];
+-          moved++;
++          if (body == null || !String(body).trim()) return;
++          s.plan[m[1]] = s.plan[m[1]] || {};
++          s.plan[m[1]].note = String(body);
+         });
+-        if (moved) quietPut(s);
+       })();
+       s.customReqs = s.customReqs || [];
+       if (!s.events) s.events = seedEvents();
+@@ -5965,24 +6024,12 @@
+     }
+     function mockDispatch(action, payload) {
+       var s = store(), p = payload || {}, u, rec;
+-      /* DATA-002 — THE WHOLESALE COPIES, CONVERTED ONCE, BEFORE ANY HANDLER RUNS.
+-         Here rather than inside the three read handlers so those lines stay exactly what they
+-         are (gates/cal_parity.mjs breaks this file by quoting one of them verbatim, and a
+-         calibration that can no longer find its own target is a calibration that stops
+-         calibrating). quietPut, never put: a member opening a page must not put a row in the
+-         edit log, which is what asMaintenance() is for on the other side. */
+-      ["contacts", "links", "workshops"].forEach(function (kind) {
+-        var slot = kind === "links" ? "linkRegistry" : kind;
+-        var held = s[slot];
+-        if (held == null || listOvIsMap(held)) return;
+-        var shipped = listShipped(kind);
+-        if (!shipped) return;                 /* the file is not in hand — leave it, try later */
+-        /* listOvMigrate, NOT listOvDiff: a copy is not a save, and a shipped row it does not
+-           mention is a row it PREDATES, never a row somebody removed. Same rule, same reason,
+-           as netlify/actions/content.mjs's listOverrides(). */
+-        s[slot] = listOvMigrate(shipped, listOvWholesaleRows(kind, held));
+-        quietPut(s);
+-      });
++      /* DATA-002 — AND NOTHING IS CONVERTED HERE ANY MORE. A block on this line used to
++         rewrite each of the three wholesale copies in place, on the first action of any kind,
++         which meant an ordinary member's page load; see mockListOv() above for what replaced it
++         and why. The three read handlers below answer THROUGH that function, so the conversion
++         is a read that writes nothing, and mockListSetOv() makes it durable when a director
++         saves. */
+       var putsAtStart = PUTS;
+       /* Did somebody's stored password change during this action?
+          The backend answers the same question by watching which TABLE it wrote; the Mock has
+@@ -6214,11 +6261,11 @@
+         return done({ ok: true, year: msY, done: msD, total: YEAR_SHEETS.length,
+                       remaining: YEAR_SHEETS.filter(function (x) { return !msD[x.id]; }).length });
+       }
+-      if (action === "linkRegistry") return done({ ok: true, registry: s.linkRegistry || null });
++      if (action === "linkRegistry") return done({ ok: true, registry: mockListOv(s, "links") });
+       /* TIER user, and it has to SIT here to be read as one: gates/parity.mjs infers a Mock
+          handler's tier from its position between the two refusals, not from a declaration.
+          Written beside adminSaveWorkshops it read as admin, and the two halves disagreed. */
+-      if (action === "workshops") return done({ ok: true, workshops: s.workshops || null });
++      if (action === "workshops") return done({ ok: true, workshops: mockListOv(s, "workshops") });
+       /* THE WALL, IN THE MOCK. Same shape and same tier. Fictional notes, and it never
+          reaches outside: a demo rig should not be making requests to a real spreadsheet,
+          and the rule that keeps real people out of repo/ is the rule that keeps real notes
+@@ -6229,7 +6276,7 @@
+          demo mode and finds it back to normal on the next click has been told the feature does
+          not work. Same shapes, same validation, same refusals as Code.gs. */
+       if (action === "quiz") return done({ ok: true, quiz: s.quizov || {} });
+-      if (action === "contacts") return done({ ok: true, contacts: s.contacts || null });
++      if (action === "contacts") return done({ ok: true, contacts: mockListOv(s, "contacts") });
+       /* Coming Up's settings, the READ half — tier `user`, which in this
+          dispatcher means position: above the shared `if (!rec.admin)` line far
+          below. The write half is adminSaveHomeEvents and sits under it. */
+@@ -6309,10 +6356,10 @@
+       if (action === "boot") return (function () {
+         var want = (p && p.stamps) || {};
+         var SETS = [
+-          ["linkRegistry", s.linkRegistry || null, "registry"],
++          ["linkRegistry", mockListOv(s, "links"), "registry"],
+           ["resources",    s.resources || null,    "resources"],
+           ["quiz",         s.quizov || {},         "quiz"],
+-          ["contacts",     s.contacts || null,     "contacts"]
++          ["contacts",     mockListOv(s, "contacts"), "contacts"]
+         ];
+         var stamps = {}, changed = {};
+         SETS.forEach(function (row) {
+@@ -7552,6 +7599,9 @@
+            browser too, and `cur.off = true` would blank every requirement in the demo. */
+         var incBad = firstUnsafeKey(inc);
+         if (incBad) return done({ ok: false, error: unsafeKeyMessage(incBad) });
++        /* IA-L30 — the requirements whose reason this save rewrote; their page-wording
++           override is dropped after the plan is stored. */
++        var noteIds = [];
+         Object.keys(inc).forEach(function (rid) {
+           var v = inc[rid] || {};
+           var cur = s.plan[rid] || {};
+@@ -7559,7 +7609,7 @@
+           if (v.due !== undefined) cur.due = String(v.due || "");
+           if (v.off !== undefined) cur.off = !!v.off;
+           if (v.title !== undefined && v.title) cur.title = String(v.title);
+-          if (v.note !== undefined) cur.note = String(v.note);
++          if (v.note !== undefined) { cur.note = String(v.note); noteIds.push(rid); }
+           /* B1.1 — the eight, written by this operation as well as by adminAddRequirement, so
+              the full form and the step-by-step that is coming write one record through one
+              door. There is no field only one of them can set. */
+@@ -7567,6 +7617,24 @@
+           s.plan[rid] = cur;
+         });
+         put(s);
++        /* IA-L30 — THE ONE PLACE A `req:<id>:note` KEY IS EVER REMOVED, and it is a director
++           rewriting that exact sentence in the pane. AFTER put(), never before: the safety net
++           goes only once the thing it protects has landed. Removing it is safe here and nowhere
++           else, because the words the director just typed are in the plan in the same action,
++           and the plan's note is what BOTH builds fall back to when there is no override —
++           this one, and the one published before 3 September, whose renderer hands the plan's
++           note to ed() as its default. Twin of dropReqNoteOverrides() in
++           netlify/actions/training.mjs. */
++        if (noteIds.length && s.overrides && s.overrides.text) {
++          var dropped = 0;
++          noteIds.forEach(function (rid2) {
++            var k2 = "req:" + rid2 + ":note";
++            if (Object.prototype.hasOwnProperty.call(s.overrides.text, k2)) {
++              delete s.overrides.text[k2]; dropped++;
++            }
++          });
++          if (dropped) put(s);
++        }
+         return done({ ok: true, plan: s.plan });
+       }
+       if (action === "adminAssignTraining") {
+@@ -7603,7 +7671,7 @@
+         if (!want || typeof want !== "object") return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
+         /* DATA-002 — the known ids are the SHIPPED registry plus whatever a director added. */
+         var hdShip = listShipped("links");
+-        var lreg = { entries: hdShip ? listOvMerge(hdShip, s.linkRegistry) : [] };
++        var lreg = { entries: hdShip ? listOvMerge(hdShip, mockListOv(s, "links")) : [] };
+         if (!lreg.entries || !lreg.entries.length) return done({ ok: false, error: fmt("srv:links:no-links-yet", "There are no links to change yet.") });
+         var known = {};
+         lreg.entries.forEach(function (e) { known[e.id] = 1; });
+@@ -7614,8 +7682,8 @@
+         lreg.entries.forEach(function (e) { if (want[e.id]) e.hidden = true; else delete e.hidden; });
+         /* THE MAP IS ABSOLUTE and this is the one action allowed to write it, so the hidden set
+            is taken off these rows rather than carried through. */
+-        s.linkRegistry = listOvDiff(hdShip, lreg.entries); put(s);
+-        return done({ ok: true, registry: s.linkRegistry });
++        var lkHid = mockListSetOv(s, "links", listOvDiff(hdShip, lreg.entries)); put(s);
++        return done({ ok: true, registry: lkHid });
+       })();
+       if (action === "adminSaveWorkshops") {
+         /* THE SAME THREE REFUSALS THE SERVER MAKES, in the same words. A person must never meet
+@@ -7649,8 +7717,8 @@
+            saveListOverrides() in netlify/actions/content.mjs. */
+         var wsShip = listShipped("workshops");
+         if (!wsShip) return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
+-        s.workshops = listOvDiff(wsShip, wits); put(s);
+-        return done({ ok: true, workshops: s.workshops });
++        var wsOv = mockListSetOv(s, "workshops", listOvDiff(wsShip, wits)); put(s);
++        return done({ ok: true, workshops: wsOv });
+       }
+       if (action === "adminSaveLinks") {
+         var lr = p.registry || {};
+@@ -7691,15 +7759,16 @@
+         var lkShip = listShipped("links");
+         if (!lkShip) return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
+         var wasHidden = {};
+-        listOvMerge(lkShip, s.linkRegistry).forEach(function (e) { wasHidden[e.id] = !!e.hidden; });
++        var lkPrev = mockListOv(s, "links");
++        listOvMerge(lkShip, lkPrev).forEach(function (e) { wasHidden[e.id] = !!e.hidden; });
+         lr.entries.forEach(function (e) {
+           if (wasHidden[e.id]) e.hidden = true; else delete e.hidden;
+         });
+         /* The hidden set is carried through UNTOUCHED — this action may not hide or un-hide,
+            and listOvDiff would otherwise read a row it was not sent as a hide. */
+         var lkOv = listOvDiff(lkShip, lr.entries);
+-        lkOv.hidden = (s.linkRegistry && s.linkRegistry.hidden) || {};
+-        s.linkRegistry = lkOv; put(s);
++        lkOv.hidden = (lkPrev && lkPrev.hidden) || {};
++        mockListSetOv(s, "links", lkOv); put(s);
+         return done({ ok: true, registry: lkOv });
+       }
+       /* ---------- resources: the same rules as Code.gs, in the same shapes ----------
+@@ -8487,12 +8556,20 @@
+            it, exactly as it joins SITE_STORES in netlify/actions/content.mjs — a store an action
+            writes and a restore point does not carry is a change nobody can undo. Appended after
+            `training_custom`, which is the end of this list since the workbook store came out. */
+-        var STORES = ["overrides", "linkRegistry", "resources", "quizov", "contacts_list",
++        /* DATA-002, 4 September 2026 — THE THREE LISTS NOW HAVE TWO SLOTS EACH and a restore
++           point has to carry BOTH, or rolling the site back would put one shape back and leave
++           the other winning over it. The old names are this half's own slot names: `contacts`
++           and `workshops` were never called `contacts_list` here, so the entry that said so
++           read as null every time and neither list was ever in a restore point at all. */
++        var STORES = ["overrides", "linkRegistry", "links_ov", "resources", "quizov",
++                      "contacts", "contacts_ov", "workshops", "workshops_ov",
+                       "events", "event_types", "event_tags", "area_content",
+                       "training_plan", "training_custom", "module_visibility"];
+         var LABELS = { overrides: "Page wording and images", linkRegistry: "The links list",
+-          resources: "The resource list", quizov: "Quick check questions",
+-          contacts_list: "Who to reach out to", events: "Events", event_types: "Event types",
++          links_ov: "The links list", resources: "The resource list", quizov: "Quick check questions",
++          contacts: "Who to reach out to", contacts_ov: "Who to reach out to",
++          workshops: "Workshops", workshops_ov: "Workshops",
++          events: "Events", event_types: "Event types",
+           event_tags: "Event roles", area_content: "Directorate pages",
+           training_plan: "The training plan", training_custom: "Added training",
+           module_visibility: "Training page visibility" };
+@@ -8823,15 +8900,15 @@
+           var iId = at("id"), iNeed = at("need");
+           if (iId < 0 || iNeed < 0) return done({ ok: false, error: fmt("srv:soy:contacts-header",
+             "Unable to Read the Contacts Sheet. Download the spreadsheet again.") });
+-          /* FIX 5 - same as the server half: s.contacts IS the array, set by the Mock's own
+-             adminSaveContacts. Reading `.contacts` off it gave undefined and `removed` was
+-             always nought.
++          /* FIX 5 - same as the server half: the store held the contacts ARRAY, set by the
++             Mock's own adminSaveContacts. Reading `.contacts` off it gave undefined and
++             `removed` was always nought.
+              DATA-002, 3 September 2026 - AND IT IS NEITHER SHAPE NOW. What a sheet is compared
+              against is the list AS IT STANDS: the shipped contacts with the stored differences
+              over them, which is what the director downloaded. Counting a shipped row as
+              `created` because the store had never heard of it was the same mistake the other
+-             way round. */
+-          var cur = listOvMerge(listShipped("contacts") || [], s.contacts)
++             way round. mockListOv() is where the differences come from. */
++          var cur = listOvMerge(listShipped("contacts") || [], mockListOv(s, "contacts"))
+                       .filter(function (c) { return !c.hidden; });
+           var before = {}; cur.forEach(function (c) { before[String(c.id || "")] = c; });
+           var contacts = [], problems = [], created = 0, updated = 0, unchanged = 0;
+@@ -8888,7 +8965,7 @@
+           /* DATA-002 - the registry AS IT STANDS, shipped rows included. Reading a stored whole
+              copy meant a shipped row the store had never been told about counted as `created`
+              and could have its id minted a second time. */
+-          var stored = { entries: listOvMerge(listShipped("links") || [], s.linkRegistry) };
++          var stored = { entries: listOvMerge(listShipped("links") || [], mockListOv(s, "links")) };
+           var before = {}, used = {};
+           (stored.entries || []).forEach(function (e) { before[String(e.id || "")] = e; used[String(e.id || "")] = true; });
+           var slug = function (label) {
+@@ -8991,8 +9068,8 @@
+            puts it back. Same rule and the same shape as the server half. */
+         var ctShip = listShipped("contacts");
+         if (!ctShip) return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
+-        s.contacts = listOvDiff(ctShip, clean); put(s);
+-        return done({ ok: true, contacts: s.contacts });
++        var ctOv = mockListSetOv(s, "contacts", listOvDiff(ctShip, clean)); put(s);
++        return done({ ok: true, contacts: ctOv });
+       }
+       if (action === "adminAddRequirement") {
+         var rt = String(p.title || "").trim();
+-- 
+2.43.0
+

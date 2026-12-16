@@ -1,0 +1,627 @@
+From bdc2dd559cd0896ba5aa376e34e62182423563b0 Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:19:35 +0000
+Subject: [PATCH 76/92] A short or empty save can no longer hide a list: a row
+ comes off the site only when the save names it, and every list keeps at least
+ one row showing.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Item 3 of the F2 brief — finding 6 of the preflight review, and the shared contract's rule 3.
+
+WHAT WAS WRONG. ensureData("contacts") resolves FALSE rather than rejecting when
+modules/contacts.json fails to fetch, and route() paints anyway, so #/admin/contacts rendered an
+empty pane with a live "Save the list" button. adminSaveContacts had no length check and no
+leave-one-showing rule, so one press hid all twelve shipped contacts site-wide — the SPILL desk,
+the work-injury row, and every Who-to-Ask card on Home, People and all six directorate pages —
+with no path back through any screen. Links refused an empty list with "Nothing to save."; a
+short one hid the difference just the same.
+
+WHAT IT DOES NOW, on all three lists and in both halves. A new listFloor() runs before every
+save of contacts, links and workshops:
+  · a row that is showing today, is missing from the save, and is named by nobody is the
+    empty-pane case. The save is refused, and the refusal says how many rows it would have
+    taken off and names one of them.
+  · a row comes off the site by being NAMED — `remove: [id]`, which is what the panes' Remove
+    and Hide buttons now send, and what the two CSV importers send for the rows their sheet
+    dropped. A named id is hidden whether or not the save also carries the row.
+  · at least one row shows afterwards, on all three lists. Contacts never had that rule.
+  · only a SHIPPED id is ever flagged hidden: a row a director added and then removed only ever
+    existed in the override map, so it goes rather than leaving a stray key behind.
+  · an empty list is answered by the floor rather than by "Nothing to save.", so a director
+    meets one sentence for one mistake. "Nothing to save." now means a body carrying no list.
+
+EVIDENCE (out/f2/evidence/, not committed)
+  01-repro-server.txt      reproduced: adminSaveContacts([]) → ok, 12 hidden, 0 of 12 showing,
+                           c12 and c14 both hidden; a 1-row save hides 11
+  11-suite-lists-item3.txt ops/suite_lists.mjs — 173 passed, 0 failed, with a new leg B4 that
+                           runs the whole rule over all three lists
+  12-pane-contacts-after   the pane in a browser: one Remove takes one row off, and emptying
+                           the list is refused with "Leave at least one contact showing."
+  13-mutation-item3.txt    taking the floor back out of adminSaveContacts: 8 failed
+  gates/parity.mjs clean · coverage 266 P1 (baseline 268) · placeholders 2 P1 (unchanged)
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/content.mjs | 124 +++++++++++++++++++++++++++++-------
+ ops/suite_lists.mjs         |  94 ++++++++++++++++++++++++---
+ repo/assets/js/app.js       | 106 +++++++++++++++++++++++++-----
+ 3 files changed, 276 insertions(+), 48 deletions(-)
+
+diff --git a/netlify/actions/content.mjs b/netlify/actions/content.mjs
+index 65fcfa6..fc4d55b 100644
+--- a/netlify/actions/content.mjs
++++ b/netlify/actions/content.mjs
+@@ -408,13 +408,67 @@ async function writeCompatCopy(kind, ov) {
+   await kvSet(LIST_WHOLE_KEY[kind], out);
+ }
+ 
++/* THE FLOOR UNDER A SAVE THAT STORES DIFFERENCES. The shared contract's rule 3, and finding 6.
++ *
++ * A save states a complete intent, so listDiff reads a row it does not carry as a row somebody
++ * removed. That is right when the pane was showing the list and wrong when the pane was showing
++ * NOTHING — and adminSaveContacts had no floor at all, so `ensureData("contacts")` failing left
++ * #/admin/contacts painting an empty pane with a live Save button, and one press hid all twelve
++ * shipped contacts site-wide: the SPILL desk, the injury row, every Who-to-Ask card on Home,
++ * People and all six directorate pages, with no way back through any screen.
++ *
++ * SO AN ABSENCE IS NOT ENOUGH ANY MORE. A save may take a row off the site only by NAMING it —
++ * `remove: ["c3", …]`, which is what a pane's Remove button now sends. A row that is showing
++ * today, is missing from the save, and is named by nobody is the empty-pane case: the save is
++ * refused, and the refusal says how many rows it would have taken off and names one of them.
++ * The named ids are hidden whether or not the save also carries them, so a pane may either
++ * leave the row out or keep it on screen marked hidden, whichever suits it.
++ *
++ * AND AT LEAST ONE ROW SHOWS AFTERWARDS, on all three lists, which links and workshops have
++ * always demanded and contacts never did.
++ *
++ * Returns a sentence to refuse with, or "" to go ahead. Twin in the Mock (mockListFloor). */
++async function listFloor(kind, list, remove) {
++  const showing = (await listNow(kind)).filter((r) => !r.hidden);
++  const sent = new Set((Array.isArray(list) ? list : []).map((r) => String((r && r.id) || "")));
++  const named = new Set((Array.isArray(remove) ? remove : []).map((v) => String(v)));
++  const label = { contacts: "need", links: "label", workshops: "title" }[kind];
++  const orphan = showing.filter((r) => !sent.has(String(r.id)) && !named.has(String(r.id)));
++  if (orphan.length) {
++    /* ONE LITERAL, NOT TWO JOINED WITH `+`. gates/coverage.mjs reads the default out of the
++       call site, and a sentence assembled from two halves is a sentence that exists nowhere as
++       a string — which is the thing this repo keys copy to avoid. */
++    return fmt("srv:lists:absent-with-no-remove",
++      'Unable to Save. That would have taken {n} row{s} off the site that nothing asked to remove, starting with "{name}". Press Remove on a row to take that row off.',
++      { n: orphan.length, s: orphan.length === 1 ? "" : "s",
++        name: String(orphan[0][label] || orphan[0].label || orphan[0].id || "") });
++  }
++  const left = (Array.isArray(list) ? list : [])
++    .filter((r) => r && !r.hidden && !named.has(String(r.id || "")));
++  if (!left.length) {
++    return kind === "contacts"
++      ? fmt("srv:contacts:leave-one-showing", "Unable to Save. Leave at least one contact showing.")
++      : kind === "links"
++      ? fmt("srv:links:leave-one-showing", "Unable to Save. Leave at least one link showing.")
++      : fmt("srv:workshops:leave-one-showing", "Unable to Save. Leave at least one workshop showing.");
++  }
++  return "";
++}
++
+ /* Store one saved list as differences — and, beside it, the compatibility copy above.
+-   THE HIDDEN SET COMES OFF THE SAVE, always: a row the save carries with its `hidden` flag, or
+-   a shipped row the save does not carry at all. There used to be a `keepHidden` argument that
+-   REPLACED it, and it is gone — see adminSaveLinks, whose caller was the only one, and finding
+-   5 of the preflight review for what it cost. */
+-async function saveListOverrides(kind, list) {
++   THE HIDDEN SET COMES OFF THE SAVE: a row the save carries with its `hidden` flag, a shipped
++   row the save does not carry at all, and every shipped row `hide` NAMES (listFloor above).
++   There used to be a `keepHidden` argument that REPLACED the set, and it is gone — see
++   adminSaveLinks, whose caller was the only one, and finding 5 for what it cost.
++   Only a SHIPPED id can be hidden: a row a director added and then removed only ever existed
++   in this map, so it is gone rather than flagged, and a stray key is not left behind for it. */
++async function saveListOverrides(kind, list, hide) {
+   const ov = listDiff(shippedList(kind), list);
++  const shippedIds = new Set(shippedList(kind).map((r) => String((r && r.id) || "")));
++  for (const id of Array.isArray(hide) ? hide : []) {
++    const k = String(id);
++    if (shippedIds.has(k) && isSafeKey(k)) ov.hidden[k] = true;
++  }
+   await kvSet(LIST_OV_KEY[kind], ov);
+   await writeCompatCopy(kind, ov);
+   return ov;
+@@ -1838,7 +1892,12 @@ export const contentRoutes = {
+     async run({ body }) {
+       const ws = body.workshops || {};
+       const items = Array.isArray(ws.items) ? ws.items : null;
+-      if (!items || !items.length) return no(fmt("srv:general:nothing-to-save", "Nothing to save."));
++      /* NOT `|| !items.length` any more. An EMPTY list is a real save with a real consequence —
++         it would take every workshop off the site — and the floor below says so by count and by
++         name. "Nothing to save." is for a body that carries no list at all, which is a request
++         this site does not understand rather than an instruction it will not obey. One mistake,
++         one sentence, and the more useful one wins. */
++      if (!items) return no(fmt("srv:general:nothing-to-save", "Nothing to save."));
+       /* THE SERVER RE-CHECKS WHAT THE FORM CHECKED. A client-side check is a deterrent; this is
+          the gate — the same three rules, enforced where they cannot be skipped, and worded the
+          same way in both places so a person never meets two sentences for one mistake. */
+@@ -1858,16 +1917,15 @@ export const contentRoutes = {
+         }
+         seen.add(id);
+       }
+-      /* AT LEAST ONE SHOWING. Hiding every workshop would leave a heading over nothing, which is
+-         the same refusal the links list makes for the same reason. */
+-      if (!items.filter((w) => !w.hidden).length) {
+-        return no(fmt("srv:workshops:leave-one-showing",
+-          "Unable to Save. Leave at least one workshop showing."));
+-      }
++      /* THE FLOOR, and the at-least-one-showing rule it now carries for all three lists.
++         Hiding every workshop would leave a heading over nothing; and a save that drops a
++         workshop nobody pressed Remove on is a pane that failed to load, not an instruction. */
++      const wsBad = await listFloor("workshops", items, body.remove);
++      if (wsBad) return no(wsBad);
+       /* DATA-002 — the differences, never the catalogue. The title, the note and the intro
+          stay in repo/modules/workshops.json, where they always were and where no control on
+          this site can reach them; what a director changes is the four records. */
+-      return ok({ workshops: await saveListOverrides("workshops", items) });
++      return ok({ workshops: await saveListOverrides("workshops", items, body.remove) });
+     },
+   },
+ 
+@@ -2070,14 +2128,20 @@ export const contentRoutes = {
+           && (was.match || []).join("|") === one.match.join("|");
+         same ? unchanged++ : updated++;
+       });
+-      const removed = curList
+-        .filter((c) => !contacts.some((x) => x.id && x.id === String(c.id || ""))).length;
++      /* THE IDS, NOT JUST THE COUNT — 4 September 2026. A row the sheet leaves out is taken off
++         the site, and the floor under adminSaveContacts now requires the caller to SAY SO by
++         name rather than leaving it to be inferred from an absence. The director has already
++         seen this same set as `removed` in the preview and pressed apply. */
++      const goneIds = curList
++        .filter((c) => !contacts.some((x) => x.id && x.id === String(c.id || "")))
++        .map((c) => String(c.id || ""));
++      const removed = goneIds.length;
+       const counted = { created, updated, unchanged, rejected: problems.length, problems,
+                         preview: { added: new Array(created), changed: new Array(updated),
+                                    removed: new Array(removed) } };
+       if (!body.apply) return ok({ applied: false, ...counted });
+       if (!contacts.length) return no(fmt("srv:general:nothing-to-save", "Nothing to save."));
+-      const saved = await contentRoutes.adminSaveContacts.run({ body: { contacts }, session });
++      const saved = await contentRoutes.adminSaveContacts.run({ body: { contacts, remove: goneIds }, session });
+       if (!saved.ok) return saved;
+       return ok({ applied: true, ...counted });
+     },
+@@ -2172,7 +2236,7 @@ export const contentRoutes = {
+       if (!body.apply) return ok({ applied: false, ...counted });
+       if (!entries.length) return no(fmt("srv:general:nothing-to-save", "Nothing to save."));
+       const saved = await contentRoutes.adminSaveLinks.run({
+-        body: { registry: { ...stored, entries } }, session });
++        body: { registry: { ...stored, entries }, remove: gone.map((e) => String(e.id || "")) }, session });
+       if (!saved.ok) return saved;
+       /* ONE call, the whole map, after the save. Its refusals are the caller's to surface. */
+       const hid = await contentRoutes.adminSetLinkHidden.run({ body: { hidden }, session });
+@@ -2198,7 +2262,9 @@ export const contentRoutes = {
+       if (!showing) return no(fmt("srv:links:leave-one-showing", "Unable to Save. Leave at least one link showing."));
+       reg.entries.forEach((e) => { if (want[e.id]) e.hidden = true; else delete e.hidden; });
+       /* THE MAP IS ABSOLUTE and this is the one action allowed to write it, so the hidden set
+-         comes off these rows rather than being carried through. */
++         comes off these rows rather than being carried through. NO FLOOR HERE, deliberately:
++         this action IS the explicit per-row Hide the floor sends a director to, it carries
++         every row, and it has refused a map that leaves nothing showing four lines above. */
+       return ok({ registry: await saveListOverrides("links", reg.entries) });
+     },
+   },
+@@ -2207,7 +2273,9 @@ export const contentRoutes = {
+     tier: "admin",
+     async run({ body }) {
+       const reg = body.registry || {};
+-      if (!reg.entries || !reg.entries.length) return no("Nothing to save.");
++      /* NOT `|| !reg.entries.length` any more — see adminSaveWorkshops above for why an empty
++         list is answered by the floor and not by this sentence. */
++      if (!Array.isArray(reg.entries)) return no("Nothing to save.");
+       /* DATA-002 — the list AS IT STANDS, which is the shipped registry with the stored
+          differences over it, not a copy of the whole thing out of the database. */
+       const stored = { entries: await listNow("links") };
+@@ -2254,8 +2322,12 @@ export const contentRoutes = {
+          carries has its `hidden` flag restored from what is stored, so this action still cannot
+          UN-hide one — that is adminSetLinkHidden, declared super. What it can do, and now does,
+          is record the hide a director made by pressing Remove: an absence is a hide, which is
+-         listDiff's own rule and the same rule the contacts pane has always relied on. */
+-      return ok({ registry: await saveListOverrides("links", reg.entries) });
++         listDiff's own rule and the same rule the contacts pane has always relied on. AND IT
++         MUST BE NAMED: `remove` is the ids the pane's Hide was actually pressed on, and an
++         absence nobody named is refused rather than obeyed (listFloor, finding 6). */
++      const lkBad = await listFloor("links", reg.entries, body.remove);
++      if (lkBad) return no(lkBad);
++      return ok({ registry: await saveListOverrides("links", reg.entries, body.remove) });
+     },
+   },
+ 
+@@ -2312,8 +2384,14 @@ export const contentRoutes = {
+          the fix. Twin in the Mock. */
+       /* DATA-002 — the differences, never the list. A shipped contact this save left out is
+          HIDDEN rather than deleted (listDiff's own rule), so the Remove button on the pane
+-         still removes it from every page and a single key puts it back. */
+-      return ok({ contacts: await saveListOverrides("contacts", clean) });
++         still removes it from every page and a single key puts it back.
++         AND THE FLOOR, 4 September 2026 — finding 6. This action had no length check and no
++         leave-one-showing rule, so an empty pane and one press hid all twelve shipped contacts
++         site-wide. A row is taken off only when the save NAMES it in `remove`; an absence
++         nobody named is refused, by name and by count. */
++      const ctBad = await listFloor("contacts", clean, body.remove);
++      if (ctBad) return no(ctBad);
++      return ok({ contacts: await saveListOverrides("contacts", clean, body.remove) });
+     },
+   },
+ 
+diff --git a/ops/suite_lists.mjs b/ops/suite_lists.mjs
+index 6f7c59d..bf8bbcc 100644
+--- a/ops/suite_lists.mjs
++++ b/ops/suite_lists.mjs
+@@ -234,7 +234,9 @@ const goneId = String(ctRows[1].id), keptId = String(ctRows[2].id);
+ ctRows[2].need = "Report a Concern, reworded by suite_lists";
+ const ctSend = ctRows.filter((c) => String(c.id) !== goneId)
+   .concat([{ need: "Borrow the Projector", match: ["operations"], tone: "help", area: "", url: "", urlLabel: "", kind: "", label: "", role: "the Operations Lead", note: "" }]);
+-const savedCt = await api("adminSaveContacts", { contacts: ctSend });
++/* NAMED, not merely absent — the pane's Remove sends the id, and the floor refuses an absence
++   nobody asked for. See listFloor() in netlify/actions/content.mjs. */
++const savedCt = await api("adminSaveContacts", { contacts: ctSend, remove: [goneId] });
+ check("the contacts save is accepted", savedCt.ok === true, savedCt.error || "");
+ const ctOv = savedCt.contacts || {};
+ check("the removed shipped contact is hidden rather than gone", !!(ctOv.hidden || {})[goneId],
+@@ -286,7 +288,7 @@ check("the catalogue's own words are not copied into the database",
+       `looked for "${SHIPPED.workshops[0].title}"`);
+ 
+ /* ================== LEG B · THE MIGRATION, ON A DATABASE OF ITS OWN ==================== */
+-console.log("\n  B · an old wholesale copy, converted once and removed");
++console.log("\n  B · an old wholesale copy, converted on the way past and left where it is");
+ const { kvGet, kvSet } = await import("../netlify/lib/store.mjs");
+ const { contentRoutes } = await import("../netlify/actions/content.mjs");
+ 
+@@ -312,7 +314,12 @@ for (const [kind, oldKey, field, wrap] of SEEDS) {
+   const droppedId = String(rows[0].id);
+   const titleField = kind === "contacts" ? "need" : kind === "links" ? "label" : "title";
+   rows[1][titleField] = "changed before the migration";
+-  const wholesale = rows.slice(1).concat([Object.assign(clone(rows[1]), { id: "w6-old-added", [titleField]: "added before the migration" })]);
++  /* THE ADDED ROW WEARS AN ID ITS OWN LIST COULD ACTUALLY HOLD. adminSaveContacts mints
++     `c<n>` and re-mints anything else, so a contacts row called "w6-old-added" would come back
++     from a save under a different id — which the floor correctly reads as that row being taken
++     off the site. That is the action's rule, not this suite's subject. */
++  const addedId = kind === "contacts" ? "c99" : "w6-old-added";
++  const wholesale = rows.slice(1).concat([Object.assign(clone(rows[1]), { id: addedId, [titleField]: "added before the migration" })]);
+   await kvSet(oldKey, wrap(wholesale));
+ 
+   const r = await contentRoutes[ACTION[kind]].run({ body: {}, session: { u: USER } });
+@@ -323,7 +330,7 @@ for (const [kind, oldKey, field, wrap] of SEEDS) {
+         ((ov.rows || {})[changedId] || {})[titleField] === "changed before the migration",
+         JSON.stringify((ov.rows || {})[changedId]));
+   check(`  it keeps the row that had been added`,
+-        (ov.added || []).some((x) => String(x.id) === "w6-old-added"),
++        (ov.added || []).some((x) => String(x.id) === addedId),
+         JSON.stringify(ov.added).slice(0, 200));
+   check(`  the shipped row the old copy does not carry is LEFT ALONE, not hidden`,
+         !(ov.hidden || {})[droppedId], JSON.stringify(ov.hidden));
+@@ -402,9 +409,11 @@ async function listOverrides_hideOne(kind, field, id) {
+   }
+   const cur = mergeList(SHIPPED[kind], (await contentRoutes[ACTION[kind]].run({ body: {}, session: { u: USER } }))[field]);
+   const left = cur.filter((x) => String(x.id) !== id).map((x) => { const c = clone(x); delete c.hidden; return c; });
++  /* NAMED, not merely absent — the floor under both actions refuses an absence nobody asked
++     for, which is what an empty pane looks like. This is the pane's Remove, in one call. */
+   const r = kind === "contacts"
+-    ? await contentRoutes.adminSaveContacts.run({ body: { contacts: left }, session: { u: USER } })
+-    : await contentRoutes.adminSaveWorkshops.run({ body: { workshops: { items: left } }, session: { u: USER } });
++    ? await contentRoutes.adminSaveContacts.run({ body: { contacts: left, remove: [id] }, session: { u: USER } })
++    : await contentRoutes.adminSaveWorkshops.run({ body: { workshops: { items: left }, remove: [id] }, session: { u: USER } });
+   return r[field];
+ }
+ 
+@@ -467,6 +476,73 @@ async function listOverrides_hideOne(kind, field, id) {
+   }
+ }
+ 
++/* ================ B4 · A SAVE THAT STORES DIFFERENCES HAS A FLOOR =======================
++ *
++ * Finding 6 of the preflight review, and the shared contract's rule 3. `ensureData("contacts")`
++ * resolves FALSE rather than rejecting when modules/contacts.json fails to fetch, and route()
++ * paints anyway — so #/admin/contacts rendered an empty pane with a live "Save the list"
++ * button, and one press hid all twelve shipped contacts site-wide: the SPILL desk, the
++ * work-injury row, and every Who-to-Ask card on Home, People and all six directorate pages,
++ * with no path back through any screen. adminSaveContacts had no length check and no
++ * leave-one-showing rule; the other two had one of the two.
++ *
++ * The rule now: a save takes a row off the site only by NAMING it. An absence nobody asked for
++ * is refused, by count and by name. Asserted on all three lists — same rule, same sentence. */
++{
++  console.log("\n  B4 · an empty or short save cannot hide a list");
++  for (const kind of ["contacts", "links", "workshops"]) {
++    await kvSet(kind === "links" ? "links_ov" : kind + "_ov", null);
++    await kvSet(SEEDS.find(([k]) => k === kind)[1], null);
++    const call = async (list, remove) => (
++      kind === "contacts" ? contentRoutes.adminSaveContacts.run({ body: { contacts: list, remove }, session: { u: USER } })
++      : kind === "links" ? contentRoutes.adminSaveLinks.run({ body: { registry: { entries: list } , remove }, session: { u: USER } })
++      : contentRoutes.adminSaveWorkshops.run({ body: { workshops: { items: list }, remove }, session: { u: USER } }));
++
++    const empty = await call([]);
++    check(`an EMPTY ${kind} save is refused`, empty.ok === false, JSON.stringify(empty).slice(0, 200));
++    check(`  and the refusal says how many rows it would have taken off`,
++          /\b\d+ rows?\b/.test(String(empty.error || "")), JSON.stringify(empty.error));
++    check(`  and names one of them`, /starting with "/.test(String(empty.error || "")),
++          JSON.stringify(empty.error));
++
++    const all = mergeList(SHIPPED[kind], null);
++    const short = all.slice(0, 1);
++    const shortSave = await call(short);
++    check(`  a SHORT ${kind} save is refused too`, shortSave.ok === false, JSON.stringify(shortSave).slice(0, 200));
++
++    const stored = await kvGet(kind === "links" ? "links_ov" : kind + "_ov", null);
++    check(`  and neither refusal wrote anything`, stored === null, JSON.stringify(stored).slice(0, 160));
++    const stillShowing = mergeList(SHIPPED[kind], stored).filter((r) => !r.hidden).length;
++    check(`  so every shipped ${kind} row is still on the site`, stillShowing === SHIPPED[kind].length,
++          `${stillShowing} of ${SHIPPED[kind].length}`);
++
++    /* AND THE EXPLICIT PER-ROW REMOVE THE REFUSAL SENDS THEM TO STILL WORKS. */
++    const one = String(all[1].id);
++    const okSave = await call(all.filter((r) => String(r.id) !== one), [one]);
++    check(`  a director naming ONE ${kind} row still takes that row off`, okSave.ok === true, okSave.error || "");
++    const field = kind === "links" ? "registry" : kind;
++    check(`    and only that one`,
++          Object.keys((okSave[field] || {}).hidden || {}).join(",") === one,
++          JSON.stringify((okSave[field] || {}).hidden));
++
++    /* AND ONE ROW ALWAYS SHOWS AFTERWARDS. */
++    const nowRows = mergeList(SHIPPED[kind], okSave[field]).filter((r) => !r.hidden);
++    const wipe = await call(nowRows, nowRows.map((r) => String(r.id)));
++    check(`  naming every remaining ${kind} row at once is still refused`, wipe.ok === false,
++          JSON.stringify(wipe).slice(0, 160));
++    check(`    with the leave-one-showing sentence`, /at least one/.test(String(wipe.error || "")),
++          JSON.stringify(wipe.error));
++    await kvSet(kind === "links" ? "links_ov" : kind + "_ov", null);
++    await kvSet(SEEDS.find(([k]) => k === kind)[1], null);
++  }
++
++  /* THE TWO ROWS THE REVIEW NAMED, ON THE SITE, AFTER ALL OF THAT. */
++  const ct = mergeList(SHIPPED.contacts, await kvGet("contacts_ov", null));
++  check("the SPILL desk and the work-injury row are showing",
++        !!ct.find((c) => String(c.id) === "c14" && !c.hidden) &&
++        !!ct.find((c) => String(c.id) === "c12" && !c.hidden), JSON.stringify(ct.map((c) => [c.id, !!c.hidden])));
++}
++
+ /* ============ B3 · A CONTROL THAT REPORTS SUCCESS HAS DONE THE THING ====================
+  *
+  * Finding 5 of the preflight review, and the shared contract's rule 5. A director presses
+@@ -482,7 +558,8 @@ async function listOverrides_hideOne(kind, field, id) {
+   const all = mergeList(SHIPPED.links, null);
+   const goneId = String(all[5].id);
+   const left = all.filter((e) => String(e.id) !== goneId);
+-  const r = await contentRoutes.adminSaveLinks.run({ body: { registry: { entries: left } }, session: { u: USER } });
++  const r = await contentRoutes.adminSaveLinks.run(
++    { body: { registry: { entries: left }, remove: [goneId] }, session: { u: USER } });
+   check("the save is accepted", r.ok === true, r.error || "");
+   check("  and it records the hide the Remove made", !!((r.registry || {}).hidden || {})[goneId],
+         JSON.stringify((r.registry || {}).hidden));
+@@ -511,7 +588,8 @@ async function listOverrides_hideOne(kind, field, id) {
+   const withNew = mergeList(SHIPPED.links, null)
+     .concat([{ id: "director-added", label: "Added By A Director", url: "https://added.example.org", short: "x", owner: "everyone" }]);
+   await contentRoutes.adminSaveLinks.run({ body: { registry: { entries: withNew } }, session: { u: USER } });
+-  const r4 = await contentRoutes.adminSaveLinks.run({ body: { registry: { entries: mergeList(SHIPPED.links, null) } }, session: { u: USER } });
++  const r4 = await contentRoutes.adminSaveLinks.run(
++    { body: { registry: { entries: mergeList(SHIPPED.links, null) }, remove: ["director-added"] }, session: { u: USER } });
+   const back4 = mergeList(SHIPPED.links, r4.registry).find((e) => String(e.id) === "director-added");
+   check("  a row a director ADDED and then removed is gone, not hidden", !back4,
+         JSON.stringify(back4));
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index f2f2680..114cb0e 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -3080,7 +3080,47 @@
+      a Hide and their pages filtered on the flag; contacts carry only the rows that show,
+      because that list had no hidden flag before DATA-002 — its Remove deleted the row. Any
+      other field the old value carried is kept. Twin of writeCompatCopy(). */
+-  function mockListSetOv(s, kind, ov) {
++  /* THE FLOOR UNDER A SAVE THAT STORES DIFFERENCES — the twin of listFloor() in
++     netlify/actions/content.mjs, same rules, same sentences. A save may take a row off the site
++     only by NAMING it in `remove`; a row that is showing, is missing from the save and is named
++     by nobody is the empty-pane case (finding 6, where one press hid all twelve shipped
++     contacts) and the save is refused by count and by name. And at least one row shows
++     afterwards, on all three lists. Returns a sentence to refuse with, or "". */
++  function mockListFloor(s, kind, list, remove) {
++    var showing = listOvMerge(listShipped(kind) || [], mockListOv(s, kind))
++      .filter(function (r) { return !r.hidden; });
++    var sent = {}, named = {};
++    (list || []).forEach(function (r) { sent[String((r && r.id) || "")] = 1; });
++    (remove || []).forEach(function (v) { named[String(v)] = 1; });
++    var label = { contacts: "need", links: "label", workshops: "title" }[kind];
++    var orphan = showing.filter(function (r) { return !sent[String(r.id)] && !named[String(r.id)]; });
++    if (orphan.length) {
++      /* ONE LITERAL, NOT TWO JOINED WITH `+` — see the same note in the server half. */
++      return fmt("srv:lists:absent-with-no-remove",
++        "Unable to Save. That would have taken {n} row{s} off the site that nothing asked to remove, starting with \"{name}\". Press Remove on a row to take that row off.",
++        { n: orphan.length, s: orphan.length === 1 ? "" : "s",
++          name: String(orphan[0][label] || orphan[0].label || orphan[0].id || "") });
++    }
++    var left = (list || []).filter(function (r) { return r && !r.hidden && !named[String(r.id || "")]; });
++    if (!left.length) {
++      return kind === "contacts"
++        ? fmt("srv:contacts:leave-one-showing", "Unable to Save. Leave at least one contact showing.")
++        : kind === "links"
++        ? fmt("srv:links:leave-one-showing", "Unable to Save. Leave at least one link showing.")
++        : fmt("srv:workshops:leave-one-showing", "Unable to Save. Leave at least one workshop showing.");
++    }
++    return "";
++  }
++
++  /* `hide` is the ids the save NAMED. Only a SHIPPED id can be hidden: a row a director added
++     and then removed only ever existed in this map, so it is gone rather than flagged. */
++  function mockListSetOv(s, kind, ov, hide) {
++    var ship = {};
++    (listShipped(kind) || []).forEach(function (r) { ship[String((r && r.id) || "")] = 1; });
++    (hide || []).forEach(function (id) {
++      var k = String(id);
++      if (ship[k] && isSafeKey(k)) ov.hidden[k] = true;
++    });
+     s[MOCK_LIST_OV[kind]] = ov;
+     var rows = listOvMerge(listShipped(kind) || [], ov);
+     var keep = kind === "contacts"
+@@ -7689,7 +7729,10 @@
+         /* THE SAME THREE REFUSALS THE SERVER MAKES, in the same words. A person must never meet
+            two sentences for one mistake, and gates/parity.mjs compares these halves. */
+         var wsx = p.workshops || {};
+-        var wits = (wsx.items && wsx.items.length) ? wsx.items : null;
++        /* NOT `&& wsx.items.length` any more: an EMPTY list is a real save with a real
++           consequence and the floor answers it by count and by name. Same line, same reason, as
++           the server half. */
++        var wits = Object.prototype.toString.call(wsx.items) === "[object Array]" ? wsx.items : null;
+         if (!wits) return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
+         var seenW = {}, bad = null;
+         wits.forEach(function (w) {
+@@ -7708,21 +7751,24 @@
+           seenW[wid] = 1;
+         });
+         if (bad) return done({ ok: false, error: bad });
+-        if (!wits.filter(function (w) { return !w.hidden; }).length) {
+-          return done({ ok: false, error: fmt("srv:workshops:leave-one-showing", "Unable to Save. Leave at least one workshop showing.") });
+-        }
++        /* THE FLOOR — the twin of listFloor()'s call in netlify/actions/content.mjs. It
++           carries the at-least-one-showing rule that used to sit on this line, and refuses a
++           save that drops a workshop nobody pressed Remove on. */
++        var wsShipF = listShipped("workshops");
++        if (!wsShipF) return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
++        var wsBad = mockListFloor(s, "workshops", wits, p.remove);
++        if (wsBad) return done({ ok: false, error: wsBad });
+         /* DATA-002 — the DIFFERENCES, never the catalogue. The title, note and intro stay in
+            repo/modules/workshops.json where no control on this site can reach them; what a
+            director changes is the four records. Same rule and the same shape as
+            saveListOverrides() in netlify/actions/content.mjs. */
+-        var wsShip = listShipped("workshops");
+-        if (!wsShip) return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
+-        var wsOv = mockListSetOv(s, "workshops", listOvDiff(wsShip, wits)); put(s);
++        var wsOv = mockListSetOv(s, "workshops", listOvDiff(wsShipF, wits), p.remove); put(s);
+         return done({ ok: true, workshops: wsOv });
+       }
+       if (action === "adminSaveLinks") {
+         var lr = p.registry || {};
+-        if (!lr.entries || !lr.entries.length) return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
++        /* NOT `|| !lr.entries.length` — see adminSaveWorkshops above. */
++        if (Object.prototype.toString.call(lr.entries) !== "[object Array]") return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
+         /* WHAT A LINK-REGISTRY ADDRESS MAY BE — this half's words for LINK_ADDR_RE in
+            netlify/lib/weburl.mjs, which this file cannot import. https:// because these are the
+            organisation's own addresses, and mailto: because one of them is a person to write to:
+@@ -7770,8 +7816,12 @@
+            and the row came back. The loop above is what still stops this action UN-hiding:
+            every row it carries has its flag restored from what is stored. Same change, same
+            reasoning, as netlify/actions/content.mjs's adminSaveLinks. */
++        /* AND THE HIDE MUST BE NAMED: `remove` is the ids the pane's Hide was pressed on, and
++           an absence nobody named is refused rather than obeyed (finding 6). */
++        var lkBad = mockListFloor(s, "links", lr.entries, p.remove);
++        if (lkBad) return done({ ok: false, error: lkBad });
+         var lkOv = listOvDiff(lkShip, lr.entries);
+-        mockListSetOv(s, "links", lkOv); put(s);
++        mockListSetOv(s, "links", lkOv, p.remove); put(s);
+         return done({ ok: true, registry: lkOv });
+       }
+       /* ---------- resources: the same rules as Code.gs, in the same shapes ----------
+@@ -8943,15 +8993,20 @@
+               && (was.match || []).join("|") === one.match.join("|");
+             if (same) unchanged++; else updated++;
+           });
+-          var removed = cur.filter(function (c) {
+-            return !contacts.some(function (x) { return x.id && x.id === String(c.id || ""); }); }).length;
++          /* THE IDS, NOT JUST THE COUNT — the floor under adminSaveContacts now wants the
++             caller to SAY which rows go, rather than infer it from an absence. Same change,
++             same reason, as the server half. */
++          var goneIds = cur.filter(function (c) {
++            return !contacts.some(function (x) { return x.id && x.id === String(c.id || ""); });
++          }).map(function (c) { return String(c.id || ""); });
++          var removed = goneIds.length;
+           var counted = { created: created, updated: updated, unchanged: unchanged,
+                           rejected: problems.length, problems: problems,
+                           preview: { added: new Array(created), changed: new Array(updated),
+                                      removed: new Array(removed) } };
+           if (!p.apply) return done(Object.assign({ ok: true, applied: false }, counted));
+           if (!contacts.length) return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
+-          return Mock("adminSaveContacts", { contacts: contacts }).then(function (r) {
++          return Mock("adminSaveContacts", { contacts: contacts, remove: goneIds }).then(function (r) {
+             if (!r.ok) return r;
+             return Object.assign({ ok: true, applied: true }, counted);
+           });
+@@ -9020,7 +9075,8 @@
+           if (!entries.length) return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
+           /* Save first, then ONE hidden call with the complete map - the same order and the same
+              reason as the server half. */
+-          return Mock("adminSaveLinks", { registry: { entries: entries } }).then(function (r) {
++          return Mock("adminSaveLinks", { registry: { entries: entries },
++                                          remove: gone.map(function (e) { return String(e.id || ""); }) }).then(function (r) {
+             if (!r.ok) return r;
+             return Mock("adminSetLinkHidden", { hidden: hidden }).then(function (h) {
+               if (!h.ok) return h;
+@@ -9078,7 +9134,11 @@
+            puts it back. Same rule and the same shape as the server half. */
+         var ctShip = listShipped("contacts");
+         if (!ctShip) return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
+-        var ctOv = mockListSetOv(s, "contacts", listOvDiff(ctShip, clean)); put(s);
++        /* THE FLOOR — finding 6. This half had no length check either, so the same empty pane
++           and the same one press hid all twelve shipped contacts in the demo. */
++        var ctBad = mockListFloor(s, "contacts", clean, p.remove);
++        if (ctBad) return done({ ok: false, error: ctBad });
++        var ctOv = mockListSetOv(s, "contacts", listOvDiff(ctShip, clean), p.remove); put(s);
+         return done({ ok: true, contacts: ctOv });
+       }
+       if (action === "adminAddRequirement") {
+@@ -34526,6 +34586,10 @@
+     var reg = JSON.parse(JSON.stringify(DATA.linkRegistry || { entries: [] }));
+     var links = DATA.modules.links || { items: [] };
+     var open = {};
++    /* THE ROWS THIS DIRECTOR TOOK OFF THE SITE IN THIS SITTING, named for the server rather
++       than left to be inferred from an absence — the floor under adminSaveLinks refuses an
++       absence nobody asked for, because that is what an empty pane looks like (finding 6). */
++    var lkOff = {};
+     /* Does the SITE ship this row, or did a director add it? It decides one word on a button
+        and what pressing it does: a shipped row is hidden and never deleted, an added row only
+        ever existed in the database. Read off the same shipped rows the merge seam uses. */
+@@ -34653,6 +34717,7 @@
+              this list, marked, so a director can see what they took off the site; the save
+              leaves it out, which is how the server records the hide. A row a director added
+              exists only here and is genuinely spliced out. */
++          lkOff[String(e.id)] = true;
+           if (lkShippedRow(e.id)) e.hidden = true; else reg.entries.splice(i, 1);
+           paint();
+         });
+@@ -34725,7 +34790,7 @@
+       }
+       var moved = sending.filter(function (e) { return usedBy(e.id).length; }).length;
+       msg(edf("app:adminLinks:saving", "Saving… {shown} of {total} entries appear on at least one page.", { shown: moved, total: sending.length }));
+-      api("adminSaveLinks", { registry: { entries: sending } }).then(function (r) {
++      api("adminSaveLinks", { registry: { entries: sending }, remove: Object.keys(lkOff) }).then(function (r) {
+         if (!r.ok) return msg(r.error || edt("app:adminLinks:that-did-not-save", "Unable to Save. Try Again."));
+         setListOv("links", r.registry);
+         /* AND THE PANE REPAINTS FROM WHAT THE SERVER STORED, 4 September 2026 — finding 7. It
+@@ -36297,6 +36362,11 @@
+     skelWatch(document.getElementById("ct-rows"), "lines", 10);
+ 
+     var rows = JSON.parse(JSON.stringify((DATA.contacts && DATA.contacts.contacts) || []));
++    /* THE ROWS THIS DIRECTOR REMOVED IN THIS SITTING, named for the server rather than left to
++       be inferred from an absence. The floor under adminSaveContacts refuses an absence nobody
++       asked for — an empty pane and one press used to hide all twelve shipped contacts, the
++       SPILL desk and the injury row among them (finding 6). */
++    var ctOff = {};
+     var people = [];
+     api("directory", {}).then(function (res) { if (res.ok) { people = res.people || []; paint(); } });
+ 
+@@ -36405,6 +36475,8 @@
+           if (del !== null) {
+             twoStep(b, edt("app:paint:confirm-4", "Confirm"), function () {
+               readRows();
++              var goneRow = rows[Number(del)];
++              if (goneRow && goneRow.id) ctOff[String(goneRow.id)] = true;
+               rows.splice(Number(del), 1);
+               paint();
+             });
+@@ -36456,7 +36528,7 @@
+       /* AND IT NAMES THEM. The count used to go into a fixed plural — a director met "for 1
+          rows" — and a number with no row attached could not be acted on anyway. */
+       if (bad.length) { msg.textContent = edf("app:adminContacts:incomplete", "Unable to Save. Complete the description and identification fields for row{s} {rows}, then try again.", { s: bad.length === 1 ? "" : "s", rows: bad.join(", ") }); return; }
+-      api("adminSaveContacts", { contacts: rows }).then(function (r) {
++      api("adminSaveContacts", { contacts: rows, remove: Object.keys(ctOff) }).then(function (r) {
+         if (!r.ok) { msg.textContent = r.error; return; }
+         /* Take back what the SERVER stored, not what was sent. It mints an id for a new row,
+            and keeping the client's copy would leave that row with no id until a reload — which
+-- 
+2.43.0
+

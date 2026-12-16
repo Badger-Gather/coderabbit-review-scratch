@@ -1,0 +1,177 @@
+From 6e74b83e2e288c7a580e7f9ae6b20f0107b040e0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Sep 2026 10:29:21 +0000
+Subject: [PATCH 90/92] A director who clears a requirement's reason on the
+ training page now sees it stay cleared, instead of the old sentence
+ repainting on the next visit as though they had never touched it.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+IA-L30b, ported from his uncommitted tree. The fold's guard read `body != null &&
+String(body).trim()`, so an emptied box was thrown away. The pane means the opposite by the
+same gesture — adminSaveTrainingPlan stores a blank note AS WRITTEN, because a blank note is
+a director's deliberate deletion and refilling it would silently undo them. Two doors into
+one stored sentence cannot mean different things by an empty box. `body == null` stays: null
+is "no value stored under this key", not "a director cleared the box".
+
+WHAT IT STILL DOES NOT REACH, in the code comment and asserted in the suite rather than left
+to be discovered: allDefs() and resolveFor() resolve a note as `entry.note || def.note`, so a
+cleared sentence falls back to the SHIPPED definition's words for a built-in that has some —
+`brand` does, `compliance` does not. That is now true through EITHER door, which is the sense
+in which the two agree. Making a blank stick needs adminImportTrainingPlan's "an absent cell
+is unmentioned, not blank" rule first, or the next spreadsheet upload blanks every note on
+the site.
+
+BOTH HALVES: the same one-line guard in the Mock's fold inside repo/assets/js/app.js.
+
+REPRODUCED first, against the tree with item 2 already in it: 4 failed, "clearing the reason
+on the page clears it, instead of repainting the old words" printing "the plan's own note".
+After: 189 passed, 0 failed on a fresh rig.
+
+MUTATION: restoring the refusal as `|| body === ""` reddens that line and the two that read
+the requirement back off the resolved list.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/training.mjs | 24 ++++++++++++-
+ ops/suite_lists.mjs          | 66 ++++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js        |  9 ++++-
+ 3 files changed, 97 insertions(+), 2 deletions(-)
+
+diff --git a/netlify/actions/training.mjs b/netlify/actions/training.mjs
+index 331d926..2a7194f 100644
+--- a/netlify/actions/training.mjs
++++ b/netlify/actions/training.mjs
+@@ -511,7 +511,29 @@ async function foldReqNoteOverrides(plan) {
+     const body = text[k];
+     /* isSafeKey for the same reason mergeBucket() has it: this id comes out of a stored map
+        and is about to become a property name on the plan. */
+-    if (!isSafeKey(m[1]) || body == null || !String(body).trim()) continue;
++    /* `body == null` AND NOTHING ELSE — IA-L30b, 4 September 2026. This read
++       `|| !String(body).trim()` as well, so clearing the reason ON THE PAGE threw the clearing
++       away and the old words repainted on the next read. The pane means the opposite by the
++       same gesture: adminSaveTrainingPlan stores a blank note AS WRITTEN, and the blank-handling
++       note above it says why — a blank note is a director's deliberate deletion, and refilling
++       it would silently undo them. Two doors into one stored sentence cannot mean different
++       things by an empty box. `body == null` stays, because that is a different question: null
++       is "no value stored under this key", not "a director cleared the box".
++
++       WHAT THIS STILL DOES NOT REACH, written down because it makes the deletion less complete
++       than it reads: allDefs() and resolveFor() both resolve a note as `entry.note || def.note
++       || ""`, so a stored blank falls through to the SHIPPED definition's sentence for a
++       built-in that has one — `brand` and `skills-guide` do, `compliance` does not. A director
++       who clears the box therefore watches the definition's words come back rather than
++       nothing, through EITHER door, which is the sense in which the two now agree. Making a
++       blank STICK means reading `entry.note !== undefined ? entry.note : def.note`, and that is
++       deliberately not done here: adminImportTrainingPlan sends `note: ""` for every row of a
++       sheet whose Note column is empty (`if (iNote >= 0) want.note = cell(iNote)`), so the same
++       change would blank every note on the site the next time a director uploads the training
++       spreadsheet — on a live database that cannot be rolled back. It needs the importer's own
++       "an absent cell is unmentioned, not blank" rule first, and that is a separate change with
++       its own evidence. */
++    if (!isSafeKey(m[1]) || body == null) continue;
+     /* noteFromPage(), not String(body): what the page hands back is the innerHTML of an escaped
+        render, and a requirement's note is plain text. See its header immediately above. */
+     plan[m[1]] = Object.assign({}, plan[m[1]] || {}, { note: noteFromPage(body) });
+diff --git a/ops/suite_lists.mjs b/ops/suite_lists.mjs
+index 5eed1b0..c3a7e46 100644
+--- a/ops/suite_lists.mjs
++++ b/ops/suite_lists.mjs
+@@ -883,6 +883,72 @@ console.log("\n  C · a requirement's reason, folded on read and settled by a di
+   }
+ }
+ 
++/* ===== C · IA-L30b · AN EMPTIED SENTENCE IS A DELETION, THE SAME AS IT IS IN THE PANE =====
++ *
++ * The fold's guard read `body != null && String(body).trim()`, so clearing the reason ON THE
++ * PAGE threw the clearing away and the old words came back on the next read. The pane means
++ * the opposite by the same gesture: adminSaveTrainingPlan stores a blank note AS WRITTEN,
++ * because a blank note is a director's deliberate deletion and refilling it would silently
++ * undo them. Two doors into one stored sentence cannot mean different things by an empty box.
++ *
++ * `body != null` stays, because that is a different question: null is "no value stored under
++ * this key", not "a director cleared the box". */
++{
++  console.log("\n  C · an emptied sentence is a deletion, the same as it is in the pane");
++  const { trainingRoutes } = await import("../netlify/actions/training.mjs");
++  const ID = "compliance";
++  const KEY = "req:" + ID + ":note";
++  const PLAIN = "the plan's own note";
++  const read = async (body) => {
++    await kvSet("training_plan", { [ID]: { note: PLAIN, assign: { everyone: true } } });
++    await kvSet("overrides", { text: { [KEY]: body }, links: {}, icons: {}, styles: {}, blocks: {} });
++    return trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
++  };
++  const noteOf = (r) => ((r.plan || {})[ID] || {}).note;
++
++  const cleared = await read("");
++  check("clearing the reason on the page clears it, instead of repainting the old words",
++        noteOf(cleared) === "", JSON.stringify(noteOf(cleared)));
++  check("  a box left with nothing but spaces in it means the same thing",
++        noteOf(await read("   ")) === "", JSON.stringify(noteOf(await read("   "))));
++  check("  and so does a paragraph a director emptied down to a line break",
++        noteOf(await read("<br>")) === "", JSON.stringify(noteOf(await read("<br>"))));
++  check("  the requirement itself is not deleted with the sentence",
++        JSON.stringify(((cleared.plan || {})[ID] || {}).assign) === JSON.stringify({ everyone: true }),
++        JSON.stringify((cleared.plan || {})[ID]));
++
++  /* AND THE OTHER DOOR ALREADY MEANT THIS. The pane stores a blank note as written, so after
++     this the two gestures land on one stored value rather than two. */
++  await trainingRoutes.adminSaveTrainingPlan.run({
++    body: { plan: { [ID]: { note: "" } } }, session: { u: USER, a: true } });
++  check("  the pane's own empty box still stores a blank, which is what it always did",
++        (((await kvGet("training_plan", {}))[ID]) || {}).note === "",
++        JSON.stringify((await kvGet("training_plan", {}))[ID]));
++
++  /* WHAT THIS STILL DOES NOT REACH, asserted rather than described, because it makes the
++     deletion less complete than it reads. allDefs() and resolveFor() resolve a note as
++     `entry.note || def.note || ""`, so a cleared sentence falls through to the SHIPPED
++     definition's words for a built-in that has some — `brand` does, `compliance` does not.
++     A director who clears the box on `brand` therefore watches the definition's sentence come
++     back, through EITHER door, which is the sense in which the two now agree. Making a blank
++     STICK means reading `entry.note !== undefined ? entry.note : def.note`, and that is
++     deliberately not done: adminImportTrainingPlan sends `note: ""` for every row of a sheet
++     whose Note column is empty, so the same change would blank every note on the site the next
++     time a director uploads the training spreadsheet, on a database that cannot be rolled back.
++     It needs the importer's "an absent cell is unmentioned, not blank" rule first. */
++  const reqOf = (r, id) => (r.requirements || []).find((d) => d.id === id) || {};
++  check("  a cleared reason on a requirement whose SHIPPED definition has none reads as nothing",
++        reqOf(cleared, ID).note === "", JSON.stringify(reqOf(cleared, ID).note));
++  await kvSet("training_plan", { brand: { note: "the plan's own note" } });
++  await kvSet("overrides", { text: { "req:brand:note": "" }, links: {}, icons: {}, styles: {}, blocks: {} });
++  const brand = await trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
++  check("  and one whose definition DOES have a sentence falls back to it, by design",
++        ((brand.plan || {}).brand || {}).note === "" &&
++        reqOf(brand, "brand").note === "Review Badger Supports Brand & Style Basics",
++        `${JSON.stringify(((brand.plan || {}).brand || {}).note)} on the plan, ` +
++        `${JSON.stringify(reqOf(brand, "brand").note)} on the list`);
++}
++
+ /* ---- and the key the page draws that reason through, read out of the source ----
+  *
+  * Finding 16. IA-L30 replaced ed("req:<id>:note", …) with a bare <p class="step-reason"> and
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index b36a128..f2776ea 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -5365,7 +5365,14 @@
+           var m = /^req:(.+):note$/.exec(k);
+           if (!m || !isSafeKey(m[1])) return;
+           var body = ovText[k];
+-          if (body == null || !String(body).trim()) return;
++          /* `body == null` AND NOTHING ELSE — IA-L30b. This also refused an empty string, so
++             clearing the reason on the page threw the clearing away and the old words
++             repainted; the pane stores a blank note as written, and two doors into one stored
++             sentence cannot mean different things by an empty box. Twin of the same line in
++             netlify/actions/training.mjs, whose header carries what a blank still does not
++             reach — `entry.note || def.note` means a built-in with a shipped sentence falls
++             back to it, through either door. */
++          if (body == null) return;
+           s.plan[m[1]] = s.plan[m[1]] || {};
+           /* mockNoteFromPage(), not String(body) — IA-L30b, above. What the page hands back is
+              the innerHTML of an escaped render, and a note is plain text. */
+-- 
+2.43.0
+

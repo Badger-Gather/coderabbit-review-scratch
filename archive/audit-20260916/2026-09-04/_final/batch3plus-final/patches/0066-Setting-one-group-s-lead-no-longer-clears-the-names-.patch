@@ -1,0 +1,69 @@
+From ce64e059792d71a465b131bd62c6ae44c74cbefb Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:18:11 +0000
+Subject: [PATCH 66/92] Setting one group's lead no longer clears the names a
+ director chose for the other peer support groups.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/app.js | 34 ++++++++++++++++++++++++++++++++--
+ 1 file changed, 32 insertions(+), 2 deletions(-)
+
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 97e5fe0..5d55450 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -16562,6 +16562,18 @@
+   }
+ 
+   /* ═══ WHO HOLDS THE TWO SLOTS. ONE FUNCTION, AND IT IS THE ONLY ONE. ═══
++     GREPPED BEFORE THAT SENTENCE WAS WRITTEN, 4 September 2026, over repo/, netlify/, gates/
++     and ops/, for every place this site works out a lead or a Wellness & Support contact:
++     `titleRank(` has eight callers and only these two rank a group; `psgResolved`/`psgIsOverride`
++     were a second reading of the same store and are gone; nothing on the server derives either
++     name. The tile, the pop-up's two panels and the editor's two pickers all come through here.
++     WHAT THE GREP DID FIND, and it is not a copy of this rule: a weekly meeting row carries its
++     own `lead`, TYPED by a director on Admin › Events (repo/assets/js/pages/events.js, the "Lead
++     Contact" button) and stored on the meeting, and five of those rows are these same peer
++     support groups. Two answers to one question, kept in step by nobody. It is not derived, so
++     pointing it here would mean changing what that pane stores rather than where it reads; it is
++     named in the report instead of altered from this lane.
++
+      HIS REPORT, 4 September 2026: "When there is a conflict, there should be an automatic
+      placement, it should never be blank." What stood here returned `null` the moment two
+      people tied at the top rank, and the panel printed "Not Set" beside a count of how many
+@@ -17009,10 +17021,28 @@
+   function psgOverrides() {
+     return ((AREA_CONTENT.wellness || {}).psg) || {};
+   }
++  /* THE BASE OF THE WRITE IS RE-READ, NEVER THE COPY IN MEMORY. `adminSaveArea` replaces the
++     whole `psg` map, so this posts every group's row, not just the one being edited — and the
++     copy in memory is `{}` whenever the read that fills it failed. One save of the Wednesday
++     group would then have posted a map holding Wednesday alone and taken the other four groups'
++     names off the site, silently, under a panel that repainted as if it had done one thing.
++     A CONTRACT RULE 3 SHAPE: a save that stores differences needs a floor, and the floor here is
++     that the map it is differencing against was actually read. If the re-read fails, nothing is
++     written and the person is told. */
+   function psgSaveOverride(slot, vals, after) {
+-    var cur = JSON.parse(JSON.stringify(psgOverrides()));
+     var want = (vals && (vals.lead || vals.contact)) ? vals : null;
+-    if (want) cur[slot] = want; else delete cur[slot];
++    api("areaContent", {}).then(function (base) {
++      if (!base.ok || !base.areas) {
++        toast(base.error || edt("app:area:psg-not-saved", "Unable to Save. Try again."));
++        return;
++      }
++      AREA_CONTENT = base.areas;
++      var cur = JSON.parse(JSON.stringify(psgOverrides()));
++      if (want) cur[slot] = want; else delete cur[slot];
++      psgWriteOverrides(slot, want, cur, after);
++    });
++  }
++  function psgWriteOverrides(slot, want, cur, after) {
+     api("adminSaveArea", { area: "wellness", psg: cur }).then(function (r) {
+       /* CONTRACT RULE 5 — a control that reports success must have done the thing. A reply with
+          no `areas` in it is not a save this page can show, and taking `|| AREA_CONTENT` for it
+-- 
+2.43.0
+

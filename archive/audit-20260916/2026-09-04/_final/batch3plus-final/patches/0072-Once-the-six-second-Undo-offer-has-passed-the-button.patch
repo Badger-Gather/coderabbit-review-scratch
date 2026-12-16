@@ -1,0 +1,98 @@
+From a6da4a17089828935146866a82e2f34dbbb3562b Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:19:01 +0000
+Subject: [PATCH 72/92] Once the six-second Undo offer has passed, the button
+ is gone from the page instead of sitting invisible at the end of the
+ document, still reachable by keyboard and still able to put a bulk change
+ back.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Findings 11 and 18, contract rule 8. toastUndo() appended a real <button> to #toast and its
+timer removed two classes and nothing else. `.toast` hides with opacity:0 and
+pointer-events:none, and neither takes an element out of the tab order or the accessibility
+tree, so an expired Undo stayed at the end of the document — #toast sits after everything —
+holding the closure that re-issues adminSavePerson or adminAssignTraining for every row of the
+last bulk. toastHide() now removes the button, the six-second timer IS toastHide, and the
+button's own handler is guarded so one press ends the offer before the write runs — a second
+press cannot reach the same closure.
+
+REPRODUCED and measured with out/f3/probes/p5_toastundo.mjs at 390/768/1024/1280, as a super and
+as a plain director. The probe runs the real bulk Set Directorate on two roster rows, waits 7.5s
+— past the 6s offer — and then asks the three questions:
+
+                                        BEFORE            AFTER
+  the button is still in the document    true              false
+  buttons still inside #toast            1                 0
+  the keyboard can still focus it        true              false
+  pressing it still re-runs the write    true              false
+  (measured directorates)                "Business Development, Business Development"
+                                         -> "Advisor, Badger SPILL"   ->  unchanged
+  toast computed style at that moment: opacity=0 display=block visibility=visible
+  pointer-events=none — which is exactly why opacity was never enough.
+  All four widths, both accounts. evidence: out/f3/evidence/05-toastundo-{BEFORE,AFTER}-*.txt
+
+AND THE OFFER ITSELF STILL WORKS, which is the same defect pointing the other way. The probe's
+second measurement runs the bulk again and presses Undo INSIDE the six seconds: offered = true,
+and the two rows go back to what they were, before and after the change, at every width.
+
+MUTATION (out/f3/evidence/05-toastundo-MUTATION.txt): the timer put back to removing the two
+classes. The probe reddens under its own name, "P1 TOAST-UNDO-STALE  an expired Undo stays in
+the document, in the tab order, and still writes", with all three original verdicts back.
+
+gates/render.mjs: no findings (out/f3/evidence/05-render.txt). gates/placeholders.mjs 2 P1 and
+gates/coverage.mjs 502 uncovered / 268 P1, unchanged. Client-only; no server half to match.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/app.js | 23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
+
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index b674ae7..a9c58d6 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -1181,6 +1181,14 @@
+     var t = document.getElementById("toast");
+     clearTimeout(t._h);
+     t.classList.remove("show", "toast-act");
++    /* CONTRACT RULE 8 — A CONTROL THAT HAS EXPIRED LEAVES THE DOM. `.toast` hides with
++       opacity:0 and pointer-events:none and nothing else, and neither of those takes an
++       element out of the tab order or out of the accessibility tree. So an Undo that had
++       merely been faded stayed at the end of the document — #toast sits after everything —
++       announced, reachable by Tab with no visible focus ring, and still holding the closure
++       that re-issues the write. Removing the node is the only thing that ends the offer. */
++    var b = t.querySelector(".toast-undo");
++    if (b) t.removeChild(b);
+   }
+   /* ------------------------------------------------------------- B-02 · UNDO, NOT A SECOND CLICK
+      A confirmation is charged on every press, including the ninety-nine that were right; an
+@@ -1204,10 +1212,21 @@
+     b.type = "button";
+     b.className = "toast-undo";
+     b.textContent = edt("app:toast:undo", "Undo");
+-    b.addEventListener("click", function () { toastHide(); undoFn(); });
++    /* ONE PRESS, AND THE OFFER IS OVER. toastHide() takes the button out of the document
++       before the write runs, so a second press — a double click, a queued keypress — cannot
++       reach the same closure twice. */
++    var spent = false;
++    b.addEventListener("click", function () {
++      if (spent) return;
++      spent = true;
++      toastHide();
++      undoFn();
++    });
+     t.appendChild(b);
+     t.classList.add("show", "toast-act");
+-    t._h = setTimeout(function () { t.classList.remove("show", "toast-act"); }, 6000);
++    /* SIX SECONDS AND THE CONTROL IS GONE, not merely invisible — rule 8, and findings 11 and
++       18. This used to remove two classes and leave the button where it was. */
++    t._h = setTimeout(toastHide, 6000);
+     return b;
+   }
+   function copyText(text, doneMsg) {
+-- 
+2.43.0
+

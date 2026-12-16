@@ -1,0 +1,195 @@
+From 0cb63afcdf3ab64b17263da5a8a6d40912cf47eb Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:18:53 +0000
+Subject: [PATCH 71/92] A director coming back to a long unfinished
+ announcement is told that the end of it was too long to save, instead of
+ being told the answers are back over text that stops mid-sentence.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Finding 15, and the contract's field-cap row. wizDraftPlain() caps every string at 2,000
+characters on the way into the draft and savePrefObject caps it again at the same 2,000 in both
+halves, while adminPostAnnouncement takes 6,000 characters of HTML — so the wizard's own write
+allows three times what its draft can hold. Raising the client cap alone would buy nothing: the
+server and the Mock cap it again, and the whole row still has to fit WIZ_DRAFT_MAX. So this
+takes the other option the contract offers and says what was cut.
+
+wizDraftPlain(state, cut) records one entry per field it had to shorten — the field's key
+against how long it was — for strings and for lists, against declared WIZ_FIELD_MAX /
+WIZ_LIST_MAX / WIZ_LIST_ITEM_MAX rather than numbers typed at the slice. BSI.drafts.set stores
+that beside the draft, and only when there is one, so a draft that fitted costs the row nothing.
+BSI.drafts.cut(key) hands it back. components.wizard() reads it once on restore through an
+OPTIONAL draftCut() — a store that cannot answer simply has nothing to report — and the resume
+banner becomes .msg-warn with "…but one of them was too long to save and is missing its ending.
+Check it before you finish." (singular and plural are two sentences, not one with an s). It is
+inside the same live region the wizard already announces, so it is read out too. Discard Draft
+clears the note with the draft. Nothing here records what anybody looked at.
+
+REPRODUCED and measured with out/f3/probes/p4_drafttrunc.mjs at 390/768/1024/1280, as a super
+and as a plain director, driving the real announce wizard: 3,107 characters of body typed into
+step 3, Next (which is what writes the draft), the dialog closed, the wizard reopened.
+
+  every width, both accounts, before and after: typed 3,107 · draft kept 2,000 · lost 1,107
+  banner BEFORE: "Your unfinished answers are back. Discard Draft starts again."   (msg msg-ok)
+  banner AFTER:  "Your unfinished answers are back, but one of them was too long to save and is
+                  missing its ending. Check it before you finish."                (msg msg-warn)
+  and a draft that FITTED still reads the plain confirmation, msg-ok, before and after — the
+  probe's third measurement, so the warning cannot creep onto drafts that lost nothing.
+  evidence: out/f3/evidence/04-drafttrunc-{BEFORE,AFTER}-{super,director}.txt
+
+MUTATION (out/f3/evidence/04-drafttrunc-MUTATION.txt): the one line that records the cut removed
+from wizDraftPlain. The probe reddens under its own name, "P1 WIZ-DRAFT-SILENT-CUT  a resumed
+draft says the answers are back over answers that were cut".
+
+No cap was changed, so nothing is appended to CONTRACT.md. gates/render.mjs: no findings
+(out/f3/evidence/04-render.txt). gates/placeholders.mjs 2 P1 and gates/coverage.mjs 502
+uncovered / 268 P1, both unchanged. Client-only; no server half to match.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/app.js           | 37 +++++++++++++++++++++++++++++----
+ repo/assets/js/ui/components.js | 30 +++++++++++++++++++++++---
+ 2 files changed, 60 insertions(+), 7 deletions(-)
+
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index ff96f03..b674ae7 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -87,19 +87,37 @@
+      the moment the thing is made or the draft is discarded. */
+   var WIZ_DRAFTS = "wizardDraft";
+   var WIZ_DRAFT_MAX = 3600;                /* under savePrefObject's 4096, with room for the row */
++  /* THE PER-FIELD CAP, AND IT IS DECLARED RATHER THAN TYPED AT THE SLICE. savePrefObject caps
++     every string at the same 2,000 in both halves (netlify/actions/content.mjs, and the Mock
++     below), so raising it here alone would buy nothing — and the whole row still has to fit
++     WIZ_DRAFT_MAX. What CAN be fixed is the silence: a cut is recorded with the draft and the
++     wizard says so on resume, which is the contract's field-cap row ("either raise the specific
++     cap with a reason or tell the person what was cut"). A long announcement — the write itself
++     takes 6,000 characters of HTML — used to come back cut mid-tag under a banner claiming the
++     answers were back. */
++  var WIZ_FIELD_MAX = 2000;
++  var WIZ_LIST_MAX = 40, WIZ_LIST_ITEM_MAX = 200;
+   function wizDraftAll() {
+     var all = (PREFS && PREFS[WIZ_DRAFTS]) || {};
+     return (all && typeof all === "object") ? all : {};
+   }
+-  function wizDraftPlain(state) {
++  /* `cut` is filled in with one entry per field this had to shorten — the field's key against
++     how many characters it had before. It is what the wizard's resume banner reads; nothing
++     else is recorded, and it is a fact about the DRAFT, not about the person. */
++  function wizDraftPlain(state, cut) {
+     var out = {}, k, v;
+     for (k in state) {
+       if (!Object.prototype.hasOwnProperty.call(state, k)) continue;
+       v = state[k];
+-      if (typeof v === "string") out[k] = v.slice(0, 2000);
++      if (typeof v === "string") {
++        out[k] = v.slice(0, WIZ_FIELD_MAX);
++        if (cut && v.length > WIZ_FIELD_MAX) cut[k] = v.length;
++      }
+       else if (typeof v === "number" || typeof v === "boolean") out[k] = v;
+       else if (Object.prototype.toString.call(v) === "[object Array]") {
+-        out[k] = v.slice(0, 40).map(function (x) { return String(x).slice(0, 200); });
++        out[k] = v.slice(0, WIZ_LIST_MAX).map(function (x) { return String(x).slice(0, WIZ_LIST_ITEM_MAX); });
++        if (cut && (v.length > WIZ_LIST_MAX ||
++                    v.some(function (x) { return String(x).length > WIZ_LIST_ITEM_MAX; }))) cut[k] = v.length;
+       }
+       /* anything else is not a form field's value, and a draft is a copy of a form */
+     }
+@@ -125,9 +143,20 @@
+     },
+     set: function (key, state) {
+       var all = JSON.parse(JSON.stringify(wizDraftAll()));
+-      all[key] = { at: new Date().toISOString(), state: wizDraftPlain(state) };
++      var cut = {};
++      var plain = wizDraftPlain(state, cut);
++      all[key] = { at: new Date().toISOString(), state: plain };
++      /* Written only when there IS one, so a draft that fitted costs the row nothing extra. */
++      if (Object.keys(cut).length) all[key].cut = cut;
+       wizDraftWrite(all);
+     },
++    /* WHAT THIS DRAFT COULD NOT HOLD. Read by components.wizard() when it restores, so the
++       sentence over a resumed draft is the truth about it rather than a reassurance. */
++    cut: function (key) {
++      var one = wizDraftAll()[key];
++      var c = one && one.cut;
++      return (c && typeof c === "object" && Object.keys(c).length) ? c : null;
++    },
+     clear: function (key) {
+       var all = JSON.parse(JSON.stringify(wizDraftAll()));
+       if (!Object.prototype.hasOwnProperty.call(all, key)) return;
+diff --git a/repo/assets/js/ui/components.js b/repo/assets/js/ui/components.js
+index d0d0a92..5f5c217 100644
+--- a/repo/assets/js/ui/components.js
++++ b/repo/assets/js/ui/components.js
+@@ -895,6 +895,16 @@
+     var s = BSI.drafts;
+     return (s && typeof s.get === "function" && typeof s.set === "function") ? s : null;
+   }
++  /* WHAT THE STORE HAD TO LEAVE OUT, when it can say. `cut()` is optional — a store that does
++     not offer it simply has nothing to report — and it answers with one entry per field that
++     was shortened. The wizard reads it so that the sentence over a resumed draft describes the
++     draft it is actually sitting on. */
++  function draftCut(key) {
++    var s = draftStore();
++    if (!s || typeof s.cut !== "function") return null;
++    var c = s.cut(key);
++    return (c && typeof c === "object" && Object.keys(c).length) ? c : null;
++  }
+   function wizard(opts) {
+     var o = opts || {}, d = D();
+     var steps = o.steps || [];
+@@ -915,7 +925,7 @@
+     var blank = {}, dk;
+     for (dk in state) if (Object.prototype.hasOwnProperty.call(state, dk)) blank[dk] = state[dk];
+     var draftKey = o.draft || "";
+-    var restored = false;
++    var restored = false, shortened = null;
+     if (draftKey && draftStore()) {
+       var saved = draftStore().get(draftKey);
+       if (saved && typeof saved === "object") {
+@@ -925,6 +935,12 @@
+           state[dk] = saved[dk]; any = true;
+         }
+         restored = any;
++        /* FINDING 15 — THE BANNER HAS TO KNOW. savePrefObject caps every string at 2,000
++           characters in both halves, and the announcement wizard's own write takes 6,000, so a
++           long body comes back cut mid-tag. It used to come back under "Your unfinished answers
++           are back", which is a positive claim of completeness over exactly the text that is
++           missing. Read once, on restore: what is on screen from here on is the shortened copy. */
++        if (restored) shortened = draftCut(draftKey);
+       }
+     }
+     function keepDraft() {
+@@ -977,7 +993,7 @@
+           dropDraft();
+           for (var k in state) if (Object.prototype.hasOwnProperty.call(state, k)) delete state[k];
+           for (k in blank) if (Object.prototype.hasOwnProperty.call(blank, k)) state[k] = blank[k];
+-          restored = false;
++          restored = false; shortened = null;
+           if (discard && discard.parentNode) discard.parentNode.removeChild(discard);
+           go(0);
+         } })
+@@ -1015,8 +1031,16 @@
+       drawRail();
+       /* The restored draft says so, once, on the step somebody lands on — and it is a state
+          of the screen rather than helper text under a control. */
++      var nCut = shortened ? Object.keys(shortened).length : 0;
+       var back_ = restored && i === 0
+-        ? d.h("p", { class: "msg msg-ok", text: o.draftSay || "Your unfinished answers are back. Discard Draft starts again." })
++        ? (nCut
++            /* A WARNING, NOT A CONFIRMATION, and it says which way the loss runs so nobody
++               posts a paragraph that stops mid-sentence. */
++            ? d.h("p", { class: "msg msg-warn", text: nCut === 1
++                ? (o.draftCutSayOne || "Your unfinished answers are back, but one of them was too long to save and is missing its ending. Check it before you finish.")
++                : (o.draftCutSay || "Your unfinished answers are back, but {n} of them were too long to save and are missing their endings. Check them before you finish.")
++                    .replace("{n}", String(nCut)) })
++            : d.h("p", { class: "msg msg-ok", text: o.draftSay || "Your unfinished answers are back. Discard Draft starts again." }))
+         : null;
+       d.mount(body, d.frag(
+         back_,
+-- 
+2.43.0
+

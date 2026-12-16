@@ -1,0 +1,84 @@
+From 0be893f845f41755ae7637ce7d61cf45e98ec36b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Sep 2026 08:57:20 +0000
+Subject: [PATCH 87/92] A super admin can take a copy of the whole intranet,
+ and start putting one back, instead of meeting "Something went wrong. Try
+ again."
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+netlify/actions/content.mjs lost `asMaintenance` from its db.mjs import while gaining ten
+calls to it, and the two halves of that came from different lanes.
+
+  · lane f2, commit bd8e17c, made listOverrides() stop writing on a member's read. That was
+    the file's only caller of asMaintenance(), so the name came off line 9 with it.
+  · lane f1, commits f21ce2e..9469ac6, made the backup travel in parts and put every one of
+    those carrying writes — stageParts, dropParts, adminRestoreBegin's head row,
+    adminRestorePart, and the restore's own cursor — through asMaintenance(), because a
+    download must leave one edit-log row saying a copy was taken and not twenty saying a
+    part arrived. In f1's own tree the import was already there, so nothing had to be added
+    to line 9.
+
+Two edits to the same file, on different lines, so git merged them without a word. The
+result throws a ReferenceError at the first carrying write, and the router turns that into
+"Something went wrong. Try again." — which is what a super admin got from Download and from
+choosing a file to restore. NEITHER LANE GIVES: the import is restored with a comment above
+it saying it is as load-bearing as `sql` and why the next person to remove the last caller
+must run the backup before tidying the line.
+
+REPRODUCED (out/fix2/evidence/01-repro.txt) on ops/dev.mjs at 8910, driven with `secret` set
+so the router hands back the stack it swallows:
+  adminSiteBackup    ReferenceError: asMaintenance is not defined
+                       at stageParts (netlify/actions/content.mjs:1122:3)
+  adminRestoreBegin  ReferenceError: asMaintenance is not defined
+                       at Object.run (netlify/actions/content.mjs:3191:7)
+and answering ok:true on the same rig after the fix.
+
+GREEN (out/fix2/evidence/02-check-green.txt), node ops/check.mjs:
+  ok   the edit log — and that reads leave no trace          88 passed, 0 failed  (was 83/5)
+  ok   every action, every tier of caller                  1190 passed, 0 failed  (was 1188/2)
+  ok   a copy of the whole intranet, taken and put back       57 passed, 0 failed  (was 4/2)
+  ok   parity — clean.  everything passed — this is worth a deploy.
+
+MUTATION (out/fix2/evidence/03-mutation.txt): the name taken off the import again. All three
+suites redden under their own names, and the last thirty lines of that run are byte-identical
+to out/check-final86.txt — the failure this fix was handed.
+
+No limit in out/fix2/CONTRACT.md is changed or newly hit: the 1 MB body ceiling stands, the
+300,000-character part and 240-part limits f1 appended stand, and f2's compatibility copies
+still travel in the file. Both halves: the Mock in repo/assets/js/app.js has no import to
+lose and is untouched.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/content.mjs | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/netlify/actions/content.mjs b/netlify/actions/content.mjs
+index 4762d9e..a329e3e 100644
+--- a/netlify/actions/content.mjs
++++ b/netlify/actions/content.mjs
+@@ -6,7 +6,17 @@
+  * re-done server-side because a check in the browser is a deterrent and this is the gate.
+  */
+ 
+-import { sql } from "../lib/db.mjs";
++/* `asMaintenance` IS AS LOAD-BEARING HERE AS `sql`. Every write that CARRIES the site rather
++   than editing it goes through it — staging and sweeping the parts of a backup on its way out,
++   the parts of a file on its way in, and the restore's own cursor row — so the edit log keeps
++   the one row that says a copy was taken instead of twenty rows that say a part arrived. See
++   THE FILE TRAVELS IN PARTS below. It is named on this line and nowhere else: the last edit to
++   drop the last caller of it also dropped it from here, and the next edit to add one back could
++   not tell, because a missing import is not a syntax error — it is a ReferenceError thrown at
++   the moment a super admin presses Download, swallowed by the router into "Something went
++   wrong. Try again." If you remove the last use of it, run the backup once before you tidy
++   this line. */
++import { sql, asMaintenance } from "../lib/db.mjs";
+ import {
+   kvGet, kvSet, kvDel, kvPrefix, acadYear, shownName, rosterNameOf, nameKey,
+   spillRoleOf, randomId,
+-- 
+2.43.0
+

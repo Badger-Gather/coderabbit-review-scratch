@@ -1,0 +1,81 @@
+From bb5cf71e0ed98483e13e2539bbb28b82150c61e6 Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:19:09 +0000
+Subject: [PATCH 73/92] A director pressing Ctrl-K anywhere outside the admin
+ panel no longer sees a blank line under each of the three shortcuts.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Finding 17, the 0028 blank-control class recurred. paletteFor() builds each action row with
+sub: tcHead(p.title), and p comes from navPanes() -> adminPanesBuild(), which sits INSIDE the
+ADMIN-TEXT region — so ops/publish.mjs rewrites every one of those titles to A("<key>") in the
+published bundle. A() answers "" until ensureAdminText() has run, and the only thing that runs
+it is arriving at an admin address (adminRouteWantsText: page === "admin"), while the Ctrl-K
+handler fires on every route. paintSearch()'s rowHTML then drew <span class="muted"></span> with
+nothing in it. The guard is on rowHTML rather than on the palette, because a page hit whose
+passage comes back empty has exactly the same shape: no subtitle text, no subtitle element, and
+the <br> before it goes too.
+
+THIS ONE CANNOT BE PROVED AGAINST THE FOLDED PREVIEW and the finding says why: repo/ keeps the
+real literal as edt()'s second argument, so the preview renders the subtitle correctly and
+always has. out/f3/probes/p6_palette.mjs therefore serves the real public/ build over http on
+127.0.0.1:8903 and drives that. Its /api answers exactly one action — adminText, from
+netlify/lib/builtin-admintext.mjs — and ok:false for everything else, which is what makes the
+admin route a CONTROL rather than a coincidence: it is the one route where the titles exist.
+
+  four widths (390/768/1024/1280) x four addresses, signed in as a super:
+                    BEFORE                                   AFTER
+    #/home          3 x EMPTY <span class="muted"></span>    3 x no subtitle element at all
+    #/account       3 x EMPTY, 0px tall                      3 x none rendered
+    #/people        3 x EMPTY, 0px tall                      3 x none rendered
+    #/admin/people  "Announcements" / "Add an Account" /     unchanged — the control, and the
+                    "People"                                 subtitle still renders when there
+                                                             is one
+  12 empty elements before at each width, 0 after; the three row titles are unchanged
+  everywhere. evidence: out/f3/evidence/06-palette-{BEFORE,AFTER}.txt
+
+MUTATION (out/f3/evidence/06-palette-MUTATION.txt): the guard removed, public/ rebuilt. The
+probe reddens under its own name, "P1 PALETTE-BLANK-SUB  the palette paints an empty element
+where a subtitle would go", listing all twelve route-and-width combinations again.
+
+gates/render.mjs: no findings (out/f3/evidence/06-render.txt) — the preview is unchanged by
+this, which is the point. gates/placeholders.mjs 2 P1 and gates/coverage.mjs 502 uncovered /
+268 P1, unchanged. Client-only; no server half to match, and no new copy key.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/app.js | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index a9c58d6..ba4e3a8 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -14140,9 +14140,20 @@
+        close-on-click below reaches either. */
+     function rowHTML(h) {
+       var t = h.url ? 'href="' + esc(h.url) + '" target="_blank" rel="noopener"' : 'href="' + esc(h.hash) + '"';
++      /* THE BLANK-CONTROL CLASS (0028), AND FINDING 17: NOTHING RATHER THAN AN EMPTY ELEMENT.
++         An action row's subtitle is the PANE's title, and in the published bundle every pane
++         title inside the ADMIN-TEXT region is A("<key>"), which answers "" until
++         ensureAdminText() has run — and the only thing that runs it is arriving at an admin
++         address, while ⌘K fires on every route. So on #/home, #/account and every other
++         non-admin address this drew three <span class="muted"></span> with nothing in them:
++         0px tall, announced as a blank line, and a gap under each row where a line of text
++         belongs. The row's own title is the actionable text and is unaffected. Written as a
++         general guard rather than a special case for the palette, because a page hit whose
++         passage comes back empty has exactly the same shape. */
++      var sub = searchSnip(h.sub, words);
+       return '<a class="search-hit" ' + t + '><span class="search-kind">' + esc(h.kind) + '</span><br><strong>' +
+-        searchSnip(h.title, words) + "</strong><br>" +
+-        '<span class="muted">' + searchSnip(h.sub, words) + "</span></a>";
++        searchSnip(h.title, words) + "</strong>" +
++        (String(h.sub == null ? "" : h.sub).trim() ? '<br><span class="muted">' + sub + "</span>" : "") + "</a>";
+     }
+     function draw(rows, tail) {
+       box.innerHTML = rows.map(rowHTML).join("") + (tail || "");
+-- 
+2.43.0
+

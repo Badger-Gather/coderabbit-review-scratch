@@ -1,0 +1,91 @@
+From f8bac550178124807b2af68de4e50978f38387d9 Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:17:34 +0000
+Subject: [PATCH 62/92] A member sees nothing change: four comments beside
+ width rules named a value or a line the code does not have, and now name the
+ ones it does.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Every one of these is a comment. No declaration moved, and the rendered result is identical
+before and after — proven below by re-measuring the two that state a number.
+
+  intranet.css:7358  said the SPILL area intro is "52ch"; the rule under it says 46ch.
+                     MEASURED at 1280 on the folded preview: the intro renders at 511.02px,
+                     which is exactly 46ch (1ch = 11.109px there), and its right edge lands
+                     535px into the 1072px frame — inside the scrim's dark end at 557px,
+                     which is the reason the comment gives for the cap existing. 52ch would
+                     be 577.69px and would end at 601px, past it. The code was right and the
+                     sentence was wrong.
+  intranet.css:1094  cited "base.css:117" for `p { max-width: var(--maxw-read) }`.
+                     base.css:117 is `input, button, textarea, select { font: inherit }`.
+                     The rule is base.css:138.
+  intranet.css:2319  cited "components.css:1740" for the 340px cap on every text input.
+                     components.css:1740 is a comment above .ev-toolbar. The cap is
+                     components.css:2128, `max-width:var(--maxw-field,340px)`.
+  intranet.css:2350  cited "components.css:657-658" for .card-dated's 84/94 widths.
+                     657-658 is prose about opacity and contrast. The widths are
+                     components.css:700-701. MEASURED: .home-ev .date-block renders 84px at
+                     390 and 94px at 1280, which is what the comment claims.
+
+README: "Where a document and the code disagree, the code is the fact. Fix the document in
+the same session you find it wrong."
+
+node ops/check.mjs ends "everything passed — this is worth a deploy"; render clean, coverage
+268 P1 and placeholders 2 P1, both unchanged from the base.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/css/intranet.css | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/repo/assets/css/intranet.css b/repo/assets/css/intranet.css
+index 1fceec6..831140a 100644
+--- a/repo/assets/css/intranet.css
++++ b/repo/assets/css/intranet.css
+@@ -1147,7 +1147,7 @@ select{width:100%;max-width:420px}
+    flush with the corners instead of squaring them off; on the compact list `.item-row` has no
+    radius to match and the same declaration is invisible there. */
+ .item-row.is-optional,.step-card.is-optional{flex-wrap:wrap}
+-/* `max-width:none` IS LOAD-BEARING AND WAS MEASURED, not added for tidiness. base.css:117 puts
++/* `max-width:none` IS LOAD-BEARING AND WAS MEASURED, not added for tidiness. base.css:138 puts
+    the reading measure on every <p> (`max-width:var(--maxw-read)`), which a flex item's
+    hypothetical size is clamped to BEFORE the line is broken — so `flex:0 0 100%` resolved to
+    600px, the band never wrapped onto a line of its own, and it sat as a fourth column beside
+@@ -2374,7 +2374,7 @@ button.findbar{width:100%;text-align:left;cursor:pointer;font:inherit;color:var(
+ }
+ .findbar:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:var(--focus-offset)}
+ /* THE FIELD RULE WAS DELETED HERE, 21 August 2026, with the field. It existed to beat
+-   components.css:1740's 340px cap on every text input, which is worth keeping written down:
++   components.css:2128's 340px cap on every text input, which is worth keeping written down:
+    a bare `input` selector there is (0,1,1) and loads after this sheet, so any single-class
+    rule in this file loses the tie. Nothing in the bar is an input any more. */
+ .findhint{display:flex;gap:var(--s1);flex-wrap:wrap;margin-top:var(--s2);align-items:center}
+@@ -2405,7 +2405,7 @@ button.findbar{width:100%;text-align:left;cursor:pointer;font:inherit;color:var(
+   border-radius:var(--radius-sm);overflow:hidden;border-left:5px solid var(--acc);
+   color:inherit;text-decoration:none}
+ /* (0,2,0) — out-ranks components.css's own `.date-block` at (0,1,0). 84/94 at the named sm
+-   breakpoint are `.card-dated`'s measured widths (components.css:657-658),NOT the preview's
++   breakpoint are `.card-dated`'s measured widths (components.css:700-701),NOT the preview's
+    94-then-78-at-380: 380 is not one of the four breakpoints tokens.css §12 allows. */
+ .home-ev .date-block{flex:0 0 auto;width:84px;justify-content:center}
+ @media(min-width:480px){.home-ev .date-block{width:94px}}
+@@ -7418,8 +7418,11 @@ dialog.psg-dlg .psg-edit-acts{display:flex;gap:var(--s2);flex-wrap:wrap;margin-t
+ .dp-area.own-spill .dp-head .dp-scrim{
+   background:linear-gradient(96deg,rgba(20,18,18,.88) 0%,rgba(20,18,18,.78) 30%,
+     rgba(20,18,18,.28) 52%,rgba(20,18,18,.04) 74%)}
+-/* The intro is held to the dark end of that gradient. It is 52ch here rather than the shared
+-   --maxw-read because the shared value ran the last line under the mark. */
++/* The intro is held to the dark end of that gradient. It is 46ch here rather than the shared
++   --maxw-read because the shared value ran the last line under the mark. Measured at 1280 on
++   the folded preview: 46ch is 511px and its right edge lands 535px into a 1072px frame, inside
++   the scrim's dark end at 557px; 52ch would be 578px and would end at 601px, past it. The
++   number in this sentence said 52ch until 4 September 2026 while the rule below said 46ch. */
+ .dp-area.own-spill .dp-head p{max-width:46ch}
+ @media (max-width:760px){
+   /* Below this the frame is too narrow to hold both, so the mark gives way: the scrim goes
+-- 
+2.43.0
+

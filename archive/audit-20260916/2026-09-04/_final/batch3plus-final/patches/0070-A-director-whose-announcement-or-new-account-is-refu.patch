@@ -1,0 +1,200 @@
+From a663e2b473c3e3ed2173c2ba2998815f8a736cdc Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:18:44 +0000
+Subject: [PATCH 70/92] A director whose announcement or new account is refused
+ by the server still has everything they typed, because the saved draft is no
+ longer thrown away before the write has landed.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Finding 10, contract rule 7. components.wizard()'s applyAll() and advance()'s Finish branch ran
+dropDraft() BEFORE handing the answers to the caller. For the two wizards whose onApply posts
+rather than filling a pane — announce (annWizPost) and add-a-person (apFinish) — the dialog was
+closed and the saved row already deleted by the time the reply arrived, so a refusal destroyed
+exactly the answers the draft exists to protect.
+
+WHAT THE CALLER HANDS BACK NOW DECIDES, and there is no flag to remember. handOff() calls the
+caller first; a PROMISE means "wait for me" — the draft goes when it resolves to anything but
+false and STAYS when it resolves false or rejects. Anything else, including nothing, drops the
+draft exactly as before, which is right for the three list panes (links, resources, contacts):
+their onApply hands the row straight to the pane the director is standing in, so the answers are
+on screen either way. A caller that throws keeps its draft.
+annWizPost and apFinish now return their promise and resolve false on a refusal; the two
+one-line wrappers at the call sites return it too, which is the half that actually carries it.
+apFinish resolves TRUE the moment the account exists — a failed password call afterwards is
+reported on its own and never rolls the person back.
+
+REPRODUCED and measured with out/f3/probes/p3_wizdraft.mjs at 390/768/1024/1280, as a super and
+as a plain director. Two measurements per width:
+  A  the real announce wizard driven through its five steps and posted. The draft is read at
+     the instant onApply is entered — the click and the read are one synchronous block, so this
+     is the state of the draft while the write is still in flight.
+       before: "draft already deleted"  at all four widths, both accounts
+       after:  "draft still there"      at all four widths, both accounts
+     and "once the post landed: draft present = false" before and after, so nothing piles up.
+  B  the component itself under a caller whose onApply resolves FALSE — what annWizPost does
+     when the server says no.
+       before: draft kept after the refusal = false   at all four widths
+       after:  draft kept after the refusal = true    at all four widths
+  evidence: out/f3/evidence/03-wizdraft-{BEFORE,AFTER}-{super,director}.txt
+
+MUTATION (out/f3/evidence/03-wizdraft-MUTATION.txt): dropDraft() put back ahead of the hand-off
+in applyAll(). The probe reddens under its own name, "P1 WIZ-DRAFT-EARLY  the draft is destroyed
+before the write it protects has succeeded", with both original verdicts back.
+
+gates/render.mjs: no findings (out/f3/evidence/03-render.txt). Client-only change; no server
+half to match, and no new copy key.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/app.js           | 33 +++++++++++++++++++++++++--------
+ repo/assets/js/ui/components.js | 29 +++++++++++++++++++++++++----
+ 2 files changed, 50 insertions(+), 12 deletions(-)
+
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 4c2879b..ff96f03 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -32105,11 +32105,17 @@
+     if (ti) ti.focus();
+   }
+ 
++  /* IT HANDS BACK THE PROMISE, and resolves FALSE when the post was refused. That is the whole
++     of what components.wizard() needs to keep the saved draft until the announcement is really
++     up (contract rule 7): a refusal here — the rate limiter, a cold start past the timeout, a
++     dropped connection that api()'s own catch turns into ok:false — leaves the answers where
++     the ✨ will find them again, instead of destroying them under the message that says it did
++     not post. */
+   function annWizPost(s, p, key) {
+-    api("adminPostAnnouncement", annPostBody(s, key)).then(function (res) {
++    return api("adminPostAnnouncement", annPostBody(s, key)).then(function (res) {
+       if (!res.ok) {
+         toast(res.error || edt("app:adminAnnounce:that-did-not-post", "Unable to Post Announcement. Try Again."));
+-        return;
++        return false;
+       }
+       annsPut(res.announcements);
+       /* The pane is repainted rather than patched: the list underneath the form is the pane's
+@@ -32118,6 +32124,7 @@
+       if (s.type === "banner") showBanner();
+       if (s.type === "popup") showPopup(true);
+       toast(edt("app:adminAnnounce:posted", "Posted."));
++      return true;
+     });
+   }
+ 
+@@ -32141,7 +32148,9 @@
+                apply: edt("admin:annwiz:lead-apply", "Unable to Post. ") },
+       onFullForm: function (s) { annFillForm(s); },
+       apply: { label: edt("admin:annwiz:apply", "Post Announcement"),
+-               onApply: function (s) { annWizPost(s, p, key); } }
++               /* THE `return` IS LOAD-BEARING: components.wizard() keeps the saved draft until
++                  the promise this hands back says the announcement is up. */
++               onApply: function (s) { return annWizPost(s, p, key); } }
+     });
+     ref.redraw = function () { wiz.redraw(); };
+     wiz.open(from);
+@@ -33084,7 +33093,9 @@
+            treated startNodes and onFullForm as alternatives; it does not any more. */
+         onFullForm: function (s) { apToFullForm(s); },
+         apply: { label: edt("app:addperson:wiz-apply", "Add Account"),
+-                 onApply: function (s) { apFinish(s, from); } }
++                 /* THE `return` IS LOAD-BEARING — see annOpenWizard. Twenty-six answered
++                    fields are kept until the account really exists. */
++                 onApply: function (s) { return apFinish(s, from); } }
+       });
+       wiz.open(from);
+     }); });                       /* apEnsureRoster, then apLoadValues */
+@@ -33122,22 +33133,28 @@
+      adminImportPeople creates a person with must_change = TRUE and writes a credential ONLY if
+      the row carried a password — so a person added with the box blank cannot sign in at all
+      until somebody notices. That is the gap this closes: the password is made every time. */
++  /* IT HANDS BACK THE PROMISE, for the reason annWizPost above does: the wizard's draft is the
++     only copy of twenty-six answered fields once the dialog has closed, and a refused import
++     used to destroy it before the refusal was on screen (contract rule 7). It resolves TRUE the
++     moment the account exists — a password call that fails afterwards is reported on its own
++     and never rolls the person back, so the answers have done their job by then. */
+   function apFinish(state, from) {
+     var csv = oneRowCsv(state);
+     var only = [String(state.username || "").trim().toLowerCase()];
+-    api("adminImportPeople", { csv: csv, apply: true, only: only }).then(function (r) {
+-      if (!r.ok) { toast(r.error || edt("app:addperson:not-added", "Unable to Add. Try Again.")); return; }
++    return api("adminImportPeople", { csv: csv, apply: true, only: only }).then(function (r) {
++      if (!r.ok) { toast(r.error || edt("app:addperson:not-added", "Unable to Add. Try Again.")); return false; }
+       ROSTER_CACHE = null;
+-      api("adminResetPassword", { username: only[0] }).then(function (r2) {
++      return api("adminResetPassword", { username: only[0] }).then(function (r2) {
+         adminPeople({ id: "people", title: edt("app:top:people-2", "People") });
+         if (!r2.ok || !r2.starter) {
+           /* The person exists either way. Say what happened and where to finish it — never
+              roll a person back because a password call failed. */
+           toast(edt("app:addperson:added-no-code",
+             "Added. Use Reset password on their row to give them a starting password."));
+-          return;
++          return true;
+         }
+         apShowCode(state.name || only[0], r2.starter, from);
++        return true;
+       });
+     });
+   }
+diff --git a/repo/assets/js/ui/components.js b/repo/assets/js/ui/components.js
+index ccef733..d0d0a92 100644
+--- a/repo/assets/js/ui/components.js
++++ b/repo/assets/js/ui/components.js
+@@ -935,6 +935,29 @@
+       if (!draftKey || !draftStore()) return;
+       draftStore().clear(draftKey);
+     }
++    /* CONTRACT RULE 7 — A SAFETY NET IS DESTROYED ONLY AFTER THE THING IT PROTECTS HAS
++       SUCCEEDED. applyAll() and advance()'s Finish branch ran dropDraft() BEFORE handing the
++       answers over, so for a wizard whose onApply POSTS rather than filling a pane — announce,
++       add-a-person — a refused or unreachable server destroyed exactly the answers the draft
++       exists to protect: the dialog was already closed, the pane's own form was empty, and the
++       saved row was gone before the reply arrived.
++
++       WHAT THE CALLER HANDS BACK DECIDES, and there is no flag to remember. A PROMISE means
++       "wait for me": the draft goes when it resolves to anything but false, and STAYS when it
++       resolves false or rejects. Anything else — including nothing — means the caller has
++       already put the answers somewhere the person can see them, which is what the three list
++       panes do when they hand the row straight to the pane being edited, and the draft goes
++       exactly as it did before. A caller that THROWS keeps its draft, for the same reason a
++       refusal does. */
++    function handOff(fn) {
++      if (typeof fn !== "function") { dropDraft(); return; }
++      var back = fn(state);
++      if (back && typeof back.then === "function") {
++        back.then(function (ok) { if (ok !== false) dropDraft(); }, function () {});
++        return;
++      }
++      dropDraft();
++    }
+ 
+     var fill = d.h("div", { class: "wiz-fill" });
+     var bar = d.h("div", { class: "wiz-bar", role: "progressbar", aria: { valuemin: "0", valuemax: String(steps.length), valuenow: "1", label: "Progress" } }, fill);
+@@ -1016,7 +1039,7 @@
+         fail(leads && leads.next ? leads.next + bad : bad);
+         return;                          /* IT REFUSES TO ADVANCE. */
+       }
+-      if (i === steps.length - 1) { dropDraft(); dlg.close("done"); if (o.onFinish) o.onFinish(state); return; }
++      if (i === steps.length - 1) { dlg.close("done"); handOff(o.onFinish); return; }
+       keepDraft();
+       go(i + 1);
+     }
+@@ -1030,10 +1053,8 @@
+           return;
+         }
+       }
+-      dropDraft();
+       dlg.close("done");
+-      if (o.apply && o.apply.onApply) o.apply.onApply(state);
+-      else if (o.onFinish) o.onFinish(state);
++      handOff((o.apply && o.apply.onApply) || o.onFinish);
+     }
+ 
+     go(0);
+-- 
+2.43.0
+

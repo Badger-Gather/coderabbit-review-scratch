@@ -1,0 +1,140 @@
+From d16ab29d90952e25f023404b3acb862b07b9a986 Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:19:53 +0000
+Subject: [PATCH 78/92] A training requirement's reason has its own copy key
+ back, so a director rewriting it on the page and a director rewriting it in
+ the pane are changing the same sentence.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Item 5 of the F2 brief — finding 16 of the preflight review.
+
+WHAT WAS WRONG. IA-L30 replaced ed("req:<id>:note", …) with a bare <p class="step-reason"> and
+gave it neither a key nor `data-nostamp` — while the .req-due two lines below carries one, so
+the omission was not the house pattern. AUTO_SEL includes `p`, so autoStampRun() minted a key
+out of where the element SITS: "auto:module/training:div2>div2>div2>div>p", measured on all
+three reasons. A positional key re-points the moment a requirement is added, removed or
+reordered, so a director's rewrite silently lands on a different requirement's reason; and it
+reaches no copy review, because it exists in no index. That is the two-layer bug IA-L30 claimed
+to close, reinstated with a worse key.
+
+WHAT IT DOES NOW. The reason is drawn through ed("req:" + r.id + ":note", …) again — a stable
+key, one per requirement. It is safe to have back because the two layers are one fact as of the
+first commit in this lane: the backend folds any such override over the plan on read, so the
+pane is handed exactly the sentence the page paints, and when a director rewrites the reason in
+the pane, adminSaveTrainingPlan drops that one override key. The pane's own save now refreshes
+this browser's edit layer as well, because the key it just dropped on the server was still in
+memory here — without that the director went back to the page and read the sentence they had
+just replaced, for the rest of the session.
+
+EVIDENCE (out/f2/evidence/, not committed)
+  02-repro-page.txt        reproduced in a browser: 3 of 3 reasons stamped
+                           "auto:module/training:div2>div2>div2>div>p" and its siblings
+  18-req-note-after.txt    the whole loop in a browser: every reason carries its own
+                           requirement's key; a rewrite on the page is what the pane's
+                           Description field reads; a rewrite in the pane is what the page
+                           renders, under the same key
+  20-suite-lists-item5.txt ops/suite_lists.mjs — 196 passed, 0 failed, including leg C's two
+                           new source assertions about the call site
+  19-mutation-item5.txt    putting the bare paragraph back: the browser run goes false on all
+                           three, with the page showing one sentence under a positional key and
+                           the pane showing another; and the named check fails 2
+  gates/parity.mjs clean · coverage 266 P1 (baseline 268) · placeholders 2 P1 (unchanged)
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ ops/suite_lists.mjs   | 23 +++++++++++++++++++++++
+ repo/assets/js/app.js | 34 ++++++++++++++++++++++++++--------
+ 2 files changed, 49 insertions(+), 8 deletions(-)
+
+diff --git a/ops/suite_lists.mjs b/ops/suite_lists.mjs
+index 92f7772..8a31567 100644
+--- a/ops/suite_lists.mjs
++++ b/ops/suite_lists.mjs
+@@ -732,6 +732,29 @@ console.log("\n  C · a requirement's reason, folded on read and settled by a di
+         JSON.stringify((both.plan || {})[ID]));
+ }
+ 
++/* ---- and the key the page draws that reason through, read out of the source ----
++ *
++ * Finding 16. IA-L30 replaced ed("req:<id>:note", …) with a bare <p class="step-reason"> and
++ * gave it neither a key nor `data-nostamp`, so autoStampRun() minted one from where the element
++ * SITS — "auto:module/training:div2>div2>div2>div>p". A positional key re-points the moment a
++ * requirement is added, removed or reordered, so a director's rewrite lands on a different
++ * requirement's reason; and it reaches no copy review, because it exists in no index.
++ *
++ * A SOURCE READ, in a suite that otherwise drives handlers, and that is deliberate: what this
++ * asserts is the CALL SITE, and the call site is the thing that was lost. The behaviour either
++ * side of it — the fold above, and a director's edit on the page and in the pane resolving to
++ * one string — is driven in a browser, and the run is recorded with this item's evidence. */
++{
++  console.log("\n  C · the copy key the page draws a requirement's reason through");
++  const app = fs.readFileSync(path.join(REPO, "assets/js/app.js"), "utf8");
++  check('the reason is rendered through ed("req:<id>:note", …)',
++        app.includes('ed("req:" + r.id + ":note", r.note, "p", "step-reason")'),
++        "reqRow() draws .step-reason some other way, so the key is minted from its position");
++  check("  and no bare step-reason paragraph is built beside it",
++        !/'<p class="step-reason">'/.test(app),
++        "a <p class=\"step-reason\"> is assembled by hand somewhere in this file");
++}
++
+ /* ================= D · B-06 · A WHOLE-SITE BACKUP A STUDENT CAN RESTORE ==================
+  *
+  * Over HTTP, against ops/dev.mjs, because the file is the whole database and the only honest
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 9003a11..e966a83 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -28088,14 +28088,21 @@
+       (stateWord ? '<span class="req-state st-' + state + '">' + stateWord + "</span>" : "") + "</div>" +
+       /* ONE REASON PER STEP — D15. The requirement's own note is that reason and it carries the
+          class the path styles; nothing else is added beside it.
+-         IA-L30, 3 September 2026 — IT IS THE PLAN'S NOTE AND NOTHING ELSE. This was
+-         ed("req:<id>:note", …), which put a page wording override on top of the plan row and
+-         made the page prefer it. The admin pane cannot see that layer, so a director editing
+-         the note there changed a sentence no member was reading, and neither screen said so.
+-         The plan is the source; this renders it. Editing it is the training pane's job, which
+-         is where the due date and the assignment already live. Any override that existed has
+-         been copied into the plan by the migration in both halves. */
+-      (r.note && !brief ? '<p class="step-reason">' + esc(r.note) + "</p>" : "") +
++         IT KEEPS ITS OWN COPY KEY, and that is the point of this line. IA-L30 took the key away
++         on 3 September 2026 to end a two-layer sentence, and replaced it with a bare <p> that
++         carried neither a key nor `data-nostamp` — so autoStampRun() minted one anyway, from
++         where the element SITS: "auto:module/training:div2>div2>div2>div>p". A positional key
++         re-points the moment a requirement is added, removed or reordered, so a director's
++         rewrite would silently land on a different requirement's reason, and it reaches no copy
++         review because it exists in no index. Measured 4 September 2026: three of three reasons
++         on #/module/training were stamped that way, while the .req-due two lines below carries
++         `data-nostamp` — so the omission was not the house pattern either.
++         THE TWO LAYERS ARE ONE FACT NOW, which is what makes the key safe to have back. The
++         backend folds any `req:<id>:note` override over the plan on read, so the pane is handed
++         exactly the sentence this line paints; and when a director rewrites the reason in the
++         pane, adminSaveTrainingPlan drops that one override key, so what they typed is what
++         everybody reads. netlify/actions/training.mjs carries both halves of that. */
++      (r.note && !brief ? ed("req:" + r.id + ":note", r.note, "p", "step-reason") : "") +
+       (function () {
+         /* No due line at all rather than an empty one — item 15, the wrapper goes with the
+            words.
+@@ -31145,6 +31152,17 @@
+       if (!r.ok) { toast(r.error || edt("app:paintPlanEditor:that-did-not-save", "Changes weren’t saved. Try again.")); return; }
+       if (r.plan) TRN.plan = r.plan;
+       toast(edt("app:paintPlanEditor:requirements-saved", "Requirements saved."));
++      /* IA-L30 — THE PAGE'S OWN COPY OF THE REASON, REFRESHED. A requirement's reason is drawn
++         on #/module/training through ed("req:<id>:note", …), so a wording override for that key
++         wins over the plan. The save just dropped that key on the server (see
++         dropReqNoteOverrides in netlify/actions/training.mjs), but this browser still holds the
++         old value in the edit layer it loaded on arrival — so without this the director would
++         go back to the page and read the sentence they had just replaced, for the rest of the
++         session. HERE AND NOT IN THE OTHER THREE CALLERS of adminSaveTrainingPlan: the row
++         reorder, the active/inactive switch and the assignments wizard each send one field and
++         never a reason, so none of them can make that key stale. This editor always sends the
++         whole record, so it always refreshes — one extra request per requirement saved. */
++      loadOverrides().then(function () { rescanEditor(); });
+       trnLoad(function () { trnDrawList(); refreshDue(); });
+     });
+   }
+-- 
+2.43.0
+

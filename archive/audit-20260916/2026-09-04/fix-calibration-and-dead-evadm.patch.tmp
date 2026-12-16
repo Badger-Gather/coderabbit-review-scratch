@@ -1,0 +1,37 @@
+APPLIED 5 Sept 2026 and staged. Contents: removal of 15 dead .ev-adm lines from repo/assets/css/components.css plus a dated replacement comment. The filename is misleading — the calibration hunk had already landed via fix-leaked-calibration-break.patch before this one was cut.
+
+diff -ur a/repo/assets/css/components.css b/repo/assets/css/components.css
+--- a/repo/assets/css/components.css	2026-09-05 02:06:42.052004625 +0000
++++ b/repo/assets/css/components.css	2026-09-05 02:06:42.053004625 +0000
+@@ -2828,22 +2828,12 @@
+    One shape for every section of Event Settings, so five different jobs read
+    as one screen. Folded by default except the two people actually come for.
+    ========================================================================== */
+-.ev-adm{border:var(--border);border-radius:var(--radius);background:var(--white);
+-  margin-bottom:var(--s3);overflow:hidden}
+-.ev-adm>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s2);
+-  min-height:56px;padding:0 var(--s4);background:var(--cream-deep)}
+-.ev-adm>summary::-webkit-details-marker{display:none}
+-.ev-adm>summary .t{font-family:var(--font-display);font-size:var(--fs-h4);font-weight:var(--fw-bold)}
+-.ev-adm>summary .car{transition:transform .18s ease;color:var(--ink-strong)}
+-.ev-adm[open]>summary .car{transform:rotate(90deg)}
+-.ev-adm>summary .n{margin-left:auto;font-size:var(--fs-4);font-weight:var(--fw-bold);
+-  background:var(--white);border:var(--border);border-radius:var(--radius-pill);padding:3px 11px}
+-.ev-adm-body{padding:var(--s4)}
++/* The .ev-adm rules these notes described were REMOVED 5 September 2026: the class was never
++   in the markup — the screen is built with .ev-admin — so every one of them matched nothing.
++   The notes stay because the reasoning is about how All Events looks now, not how it used to. */
+ /* "more comfortably spaced" — his note on All Events. The rows were the type
+    manager's density, which suits a list of eight words and not a list of
+    events with a date, a state and four buttons on each. */
+-.ev-adm .ev-types{border-radius:var(--radius);overflow:hidden}
+-.ev-adm .ev-types .ev-trow + .ev-trow{border-top:var(--border)}
+ /* ALL EVENTS, REBUILT. His note: "still looks super convoluted and messy, try
+    to have a more cohesive look, that properly uses the white space."
+ 
+@@ -2905,5 +2895,3 @@
+   .ev-evrow .pill{grid-column:2 / -1;justify-self:start}
+ }
+ 
+-.ev-adm .ev-types{border:var(--border)}
+-@media (prefers-reduced-motion:reduce){.ev-adm>summary .car{transition:none}}

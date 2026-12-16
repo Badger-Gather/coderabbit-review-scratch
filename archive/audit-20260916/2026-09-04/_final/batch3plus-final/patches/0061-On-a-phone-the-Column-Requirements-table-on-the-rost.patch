@@ -1,0 +1,75 @@
+From 12ea80ba49bf0cb3079ef88146e7a7607c7a2135 Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:17:22 +0000
+Subject: [PATCH 61/92] On a phone, the Column Requirements table on the roster
+ import page can now be scrolled across to its last column instead of losing
+ it off the edge of the screen.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Every other <table class="admin"> in app.js is wrapped in <div class="table-scroll">; the
+Column Requirements table under Admin > People > Import was the one that was not — it sat
+bare inside .hdr-key. It is now inside the same wrapper, with the trailing note left outside
+it so prose does not scroll away with the table.
+
+MEASURED, on the folded preview, at the four widths in gates/routes.json
+(out/v2/tmp/import_table.mjs):
+
+  before  390px   box .hdr-key 296px, table 490px, 194px past the box's right edge,
+                  scrollable ancestor NONE, document.scrollWidth 390 = viewport
+                  (html,body{overflow-x:clip}), last cell "fav program, favorite program,
+                  favourite" right edge at 538px — 148px outside a 390px screen, not
+                  reachable: "no scroller at all"
+  after   390px   box .table-scroll 296px, table 490px, scroller .table-scroll,
+                  last cell reachable: "yes — scrolled fully into view"
+  768 / 1024 / 1280px  unchanged before and after — the table fits (639 / 606 / 702px) and
+                  no scroller appears
+
+MUTATION TEST: with the two-line change stashed and the preview refolded, 390px goes back to
+scroller NONE and "no scroller at all"; unstashed and refolded, it reports the scroller and
+the last column reachable again.
+
+No copy key touched: the four <th> and the trailing <p> keep their edb() keys unchanged.
+node ops/check.mjs ends "everything passed — this is worth a deploy"; render clean, coverage
+268 P1 and placeholders 2 P1, both unchanged from the base.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/app.js | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index e8ffd57..d5f9034 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -32214,7 +32214,15 @@
+       '<label class="btn btn-secondary btn-compact rt-img">' + icon("i-download") +
+       edb("admin:importPick", "Choose Completed File") + '<input type="file" id="imp-file" accept=".csv,text/csv" class="sr-only"></label></div>' +
+       '<details class="ct-edit"><summary>' + edb("app:import:what-the-columns-mean", "Column Requirements") + "</summary>" +
+-      '<div class="hdr-key" data-nostamp><table class="admin hdr-table"><thead><tr><th>' + edb("app:import:column", "Column") +
++      /* THE WIDE-TABLE IDIOM, and this was the one table in the build outside it. Every other
++         `<table class="admin">` in this file is wrapped in `<div class="table-scroll">`; this
++         one sat bare in `.hdr-key`. Measured on the folded preview at 390: the table lays out
++         at 490px inside a 296px box, 194px of it past the right edge, with no scrollable
++         ancestor — and `html,body{overflow-x:clip}` (intranet.css) means the page cannot scroll
++         sideways either, so the whole "Also accepted as" column was thrown away with nothing to
++         reach it by. The trailing note stays OUTSIDE the scroller: it is prose, it wraps, and it
++         would otherwise scroll away with the table. */
++      '<div class="hdr-key" data-nostamp><div class="table-scroll"><table class="admin hdr-table"><thead><tr><th>' + edb("app:import:column", "Column") +
+       "</th><th>" + edb("app:import:needed", "Needed") + "</th><th>" + edb("app:import:what-it-takes", "Import Requirements") +
+       "</th><th>" + edb("app:import:also-accepted-as", "Also accepted as") + "</th></tr></thead><tbody>" +
+       cols.map(function (f) {
+@@ -32223,7 +32231,7 @@
+                                : '<span class="state state-none" data-edit="app:import:optional">' + edt("app:import:optional", "Optional") + "</span>") + "</td>" +
+           "<td>" + esc(f.takes || "") + "</td>" +
+           '<td class="hdr-alias">' + esc((f.aliases || []).join(", ")) + "</td></tr>";
+-      }).join("") + "</tbody></table>" +
++      }).join("") + "</tbody></table></div>" +
+       '<p class="muted">' + edb("app:import:any-other-column", "Unrecognized columns are ignored. Blank cells do not replace existing roster information.") + "</p></div></details>" +
+       '<label for="imp-text">' + edb("app:import:csv", "The file's contents") + "</label>" +
+       '<textarea id="imp-text" rows="8" spellcheck="false" placeholder="' + esc((FIELD_REG.templateCsv || "").split("\n")[0]) + '"></textarea>' +
+-- 
+2.43.0
+

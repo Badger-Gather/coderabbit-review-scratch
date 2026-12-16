@@ -1,0 +1,67 @@
+From 866bdd04d15faabc265ecee405602536c3a2030a Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:17:15 +0000
+Subject: [PATCH 60/92] The shield beside the demo notice on the People page
+ now sits on the same line as the sentence it belongs to, instead of above it.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+WHAT A MEMBER SEES. #/module/people opens with a bordered notice: a red shield and
+"Demo mode shows fictional people. The real roster is read live from the EXEC:
+Administration workbook once the backend is connected, so no member names live in the
+site files." The shield sat on a line of its own with the sentence beginning
+underneath it, at 1280 and at 390. It is the same picture as the links defect and a
+different cause, which is why it survived the display fix.
+
+THE MECHANISM. `.campus-only` declared `flex-wrap:wrap`. A flex line is broken on the
+items' hypothetical main sizes, BEFORE any item is allowed to shrink, so a
+one-sentence notice is always wider than the row and the row always wrapped — putting
+the icon alone on flex line one. The span already carries `min-width:0`, so with no
+wrapping it shrinks and wraps its own text beside the icon. The three notices built to
+the same pattern — .report-urgent, .restrict, .mod-head-out — are `display:flex;
+align-items:flex-start; gap:4px` and none of them declares flex-wrap; this one was the
+outlier.
+
+MEASURED, out/v1/look2.mjs, rendering the folded preview signed in as the demo super:
+
+  1280  icon top-bottom 362-380, first line of the sentence 386-404  -> different lines
+        after: icon 362-380, first line 362-380, sentence starts at x=141 -> ONE line
+        the notice box 349-464 (115px) -> 349-440 (91px)
+   390  icon 388-406, first line 412-430  -> different lines
+        after: icon 388-406, first line 388-406, sentence at x=53 -> ONE line
+        the notice box 375-536 (161px) -> 375-512 (137px)
+
+MUTATION TEST. `flex-wrap:wrap` put back, refolded, measured again: the sentence
+returns to 386-404 at 1280 and 412-430 at 390, and both widths report different lines.
+Removed again: one line at both.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/css/intranet.css | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/repo/assets/css/intranet.css b/repo/assets/css/intranet.css
+index 01d4c8d..1fceec6 100644
+--- a/repo/assets/css/intranet.css
++++ b/repo/assets/css/intranet.css
+@@ -816,7 +816,14 @@ select{width:100%;max-width:420px}
+ .thanks{font-family:var(--font-note);font-size:1.35rem;color:var(--red);text-align:center;margin:8px auto var(--s5)}
+ 
+ /* Report a concern */
+-.campus-only{display:flex;align-items:flex-start;gap:4px;flex-wrap:wrap;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--s2) var(--s3);font-size:var(--fs-4);margin:0 0 var(--s4)}
++/* `flex-wrap:wrap` REMOVED, 4 September 2026. A flex line breaks on the items' hypothetical
++   sizes, before any of them is allowed to shrink, so a one-sentence notice was always wider
++   than the row and the row always wrapped — which put the shield on a line of its own with
++   the sentence underneath it, measured on #/module/people at 1280 and at 390. The span already
++   carries min-width:0, so with no wrapping it shrinks and wraps its own text beside the icon,
++   which is what the three notices built to the same pattern (.report-urgent, .restrict,
++   .mod-head-out) have always done — none of them declares flex-wrap. */
++.campus-only{display:flex;align-items:flex-start;gap:4px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--s2) var(--s3);font-size:var(--fs-4);margin:0 0 var(--s4)}
+ .campus-only .ic{flex:0 0 auto;width:18px;height:18px;margin-top:2px;color:var(--red)}
+ .campus-only span{min-width:0}
+ .campus-only a{display:inline-block;padding:3px 0;min-height:24px}
+-- 
+2.43.0
+

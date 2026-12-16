@@ -1,0 +1,122 @@
+From 66828bf83d154be91b1445a47615f55353a162c1 Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:18:26 +0000
+Subject: [PATCH 68/92] A director opening Admin > Training sees each
+ requirement on one line again, with the training's name in the widest column
+ instead of squeezed into the icon column.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Finding 3 (BLOCKING). trnRow() emitted four in-flow children — .trn-sel, .trn-tile, .trn-body,
+.trn-acts — into a grid declaring three columns (training.css: var(--trn-pick) minmax(0,1fr) auto),
+so the fourth wrapped. The tick is now a COLUMN: trnRow() asks for .trn-row-sel, which declares
+four (min-content var(--trn-pick) minmax(0,1fr) auto) and three at <=767px. The two other shapes
+that use .trn-row — modvisRow() and .trn-row-plain — carry no tick and are untouched.
+.trn-sel loses its padding-right: the row's own column gap separates the tick from the tile now,
+and the padding was costing the title 10px at 390px.
+
+REPRODUCED, then measured after, with out/f3/probes/p1_trnrow.mjs (Playwright, folded preview,
+first row of #/admin/training), signed in as super (director@wisc.edu) and as a plain director
+(wrenpemb@wisc.edu) — identical numbers for both:
+
+  width   declared grid rows      title cell .trn-body width   .trn-acts content
+          before -> after         before -> after              past its own cell
+  390     2 -> 2 (2 expected)      56.0px ->  162.8px          -30px -> -64px
+  768     2 -> 1 (1 expected)     376.7px ->  315.5px          +70px ->    0px
+  1024    2 -> 1 (1 expected)     376.7px ->  282.5px          +70px ->    0px
+  1280    2 -> 1 (1 expected)     376.7px ->  378.5px          +70px ->    0px
+
+  row height at 1280: 150px -> 78px (78px is what the row measured before the bulk tick landed).
+  At 390 the title's cell was the 56px icon column and the title's own text box overflowed it at
+  66.5px; it is now 162.8px wide with the row's controls beneath it, as the <=767px rule intends.
+  Before 768/1024/1280: .trn-acts dropped to a second grid row into a 56px cell its own controls
+  overflowed by 70px. After: column 4, 172.5px, no overflow.
+
+  probe before: out/f3/evidence/01-trnrow-BEFORE-{super,director}.txt
+  probe after:  out/f3/evidence/01-trnrow-AFTER-{super,director}.txt
+
+MUTATION (out/f3/evidence/01-trnrow-MUTATION.txt): both .trn-row-sel declarations removed from
+training.css, refolded — the probe reddens under its own name,
+"P1 TRN-ROW-GRID  the bulk tick is not a column of the row", with the three original verdicts
+back (wrapped at 768/1024/1280, acts overflow at 768/1024/1280, title cell 56px at 390).
+
+gates/render.mjs: no findings (out/f3/evidence/01-render.txt) — 66 addresses x 4 widths.
+Client-only change; no server half to match.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/css/intranet.css |  5 ++++-
+ repo/assets/css/training.css | 13 +++++++++++++
+ repo/assets/js/app.js        |  7 ++++++-
+ 3 files changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/repo/assets/css/intranet.css b/repo/assets/css/intranet.css
+index 831140a..ec0133a 100644
+--- a/repo/assets/css/intranet.css
++++ b/repo/assets/css/intranet.css
+@@ -586,7 +586,10 @@ table.admin th{background:var(--cream);font-family:var(--font-display);font-weig
+    single page-level action on the title row is untouched. */
+ table.admin th.sel,table.admin td.sel{width:1%;white-space:nowrap;padding-right:var(--s1)}
+ .bulk-tick{width:24px;height:24px;margin:0;accent-color:var(--red);cursor:pointer}
+-.trn-sel{display:flex;align-items:center;padding-right:var(--s2)}
++/* No padding-right: the tick is a grid COLUMN of .trn-row-sel now (training.css), so the
++   row's own column gap is what separates it from the tile. The padding was there to fake a
++   gap when the tick was an unplanned fourth child, and it costs the title 10px at 390px. */
++.trn-sel{display:flex;align-items:center}
+ .bulk-bar{
+   display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);
+   margin:var(--s2) 0 var(--s3);padding:var(--s2) var(--s3);
+diff --git a/repo/assets/css/training.css b/repo/assets/css/training.css
+index 3e20111..dbe7af7 100644
+--- a/repo/assets/css/training.css
++++ b/repo/assets/css/training.css
+@@ -60,6 +60,16 @@
+   min-height: var(--trn-row-min);
+   background: var(--surface-card); border: var(--border); border-left: 5px solid var(--acc);
+   border-radius: var(--radius-sm); }
++/* THE TICK COLUMN. A row that carries the B-03 bulk checkbox declares FOUR columns, because
++   the checkbox is a cell of the row and not an extra child dropped into a three-column grid —
++   which is what it was: every child after the first wrapped onto a second grid row, the tile
++   slid into the 1fr column, and at 767px and below the training title was left in the 56px
++   icon column. Measured on 4 September 2026 at 390/768/1024/1280 before and after.
++   `min-content` rather than a typed width, so the column is the checkbox's own 24px target and
++   the gap beside it is the row's own rung. Rows with no tick — modvisRow() and .trn-row-plain
++   — are untouched and still declare three. */
++.trn-row-sel { grid-template-columns: min-content var(--trn-pick) minmax(0, 1fr) auto; }
++
+ /* EVERY CHILD, AND WHY position IS NOT SET HERE.  A rule that styles "every child" of a
+    container holding an absolutely-positioned decoration turns that decoration into a grid
+    item and pushes every cell one column along.  This sets min-width and nothing else. */
+@@ -277,6 +287,9 @@
+      below its content — that, not a missing query, is what overflows at 320px. ---------- */
+ @media (max-width: 767.98px) {
+   .trn-row { grid-template-columns: var(--trn-pick) minmax(0, 1fr); row-gap: 0; }
++  /* The tick keeps its column here too. Dropping it would leave the title in the icon column
++     again, which is the defect this class exists to close. */
++  .trn-row-sel { grid-template-columns: min-content var(--trn-pick) minmax(0, 1fr); }
+   .trn-row-plain { grid-template-columns: var(--trn-panel) minmax(0, 1fr); row-gap: 0; }
+   .trn-row > .trn-acts { grid-column: 2 / -1; justify-content: flex-start; padding-top: 0; }
+   .trn-body { padding-bottom: var(--s1); }
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 5d55450..702d8c4 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -29890,7 +29890,12 @@
+     var meta = [trnWhoWords(it.assign, at), trnDueWords(it.due), trnFinishWords(it)]
+       .map(function (t) { return "<span>" + esc(t) + "</span>"; })
+       .join('<span class="sep" aria-hidden="true">·</span>');
+-    return '<li class="trn-row' + (hue ? " own-" + hue : "") + (it.off ? " is-off" : "") +
++    /* `trn-row-sel` — THE TICK IS A COLUMN OF THIS ROW. B-03 added .trn-sel as a fourth child
++       to a template declaring three columns, so the row wrapped and the title took whichever
++       column was left over. The other two shapes that use .trn-row — modvisRow() and
++       .trn-row-plain — carry no tick and keep the three-column template, which is why the
++       four-column one is a class this row asks for rather than a change to .trn-row itself. */
++    return '<li class="trn-row trn-row-sel' + (hue ? " own-" + hue : "") + (it.off ? " is-off" : "") +
+       (it.optional ? " is-optional" : "") + '" data-plan="' + esc(it.id) + '"' +
+       (hue ? "" : ' style="' + trnAccStyle(acc) + '"') + ">" +
+       /* B-03 — the tick, ahead of the tile so it is the first thing Tab reaches on the row. */
+-- 
+2.43.0
+

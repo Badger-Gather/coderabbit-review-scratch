@@ -1,0 +1,361 @@
+From 48e7057ed46ce55ff2bd9e9aa6a668292e83b814 Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:19:44 +0000
+Subject: [PATCH 77/92] Move Up and Move Down now keep the order a director
+ sets, on the Contacts pane and on the Links pane, and the Links pane repaints
+ so nothing looks kept that was not.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Item 4 of the F2 brief — finding 7 of the preflight review, and the shared contract's rule 4:
+every editable list keeps order, and if the shape is a map then order is a field in it.
+
+WHAT WAS WRONG. Both editable-list panes ship Move Up and Move Down. listDiff stored a keyed
+object and an appended `added` array with no position in it at all, and mergeList re-emitted the
+shipped rows in the FILE's order. On #/admin/contacts the arrangement snapped back on screen
+under "Changes Saved. People and Area Pages Updated."; on #/admin/links the pane did not repaint
+at all, so the director kept their order until they navigated away and found it gone on the next
+visit. It is member-facing, not cosmetic: the Links board and the directorate pages draw links
+in registry order.
+
+WHAT IT DOES NOW, in both halves.
+  · the override map gains an `order` field — the ids in the order the save carried them —
+    stored ONLY when that differs from the order the merge would produce anyway, so a save that
+    moved nothing still stores nothing and a database nobody has arranged is indistinguishable
+    from one nobody has written to.
+  · mergeList emits the stored arrangement first and everything it does not name after, in the
+    file's own order. A row a commit adds to a module JSON still arrives with no database
+    change; it follows the arranged rows, because the alternative is guessing where a director
+    would have put a row they have never seen.
+  · the Links pane sends every row in the order they are on screen, hidden ones included, and
+    validates the rows that show — a row already hidden must not refuse a save.
+
+EVIDENCE (out/f2/evidence/, not committed)
+  01-repro-server.txt      reproduced: "sent [c2,c1,c3,c5] … read back [c1,c2,c3,c5] — Move Up
+                           did nothing", and the same for links
+  14-suite-lists-item4.txt ops/suite_lists.mjs — 194 passed, 0 failed, with a new leg B5
+  15-roundtrip-item4.txt   the whole round trip, 12 of 12: apply, edit as a director, revert the
+                           reading code, and the pre-batch reader sees every edit including the
+                           arrangement; a Save while rolled back destroys nothing
+  16-pane-order-after.txt  both panes in a browser: the order survives the save and the next
+                           visit, the Links pane repaints, and the member's Links page paints
+                           the moved link first
+  17-mutations-item4.txt   two mutations — not recording the arrangement (6 failed) and
+                           ignoring it on the way out (3 failed)
+  gates/parity.mjs clean · coverage 266 P1 (baseline 268) · placeholders 2 P1 (unchanged)
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/lib/merge.mjs | 63 +++++++++++++++++++++++++---------
+ ops/suite_lists.mjs   | 55 +++++++++++++++++++++++++++++
+ repo/assets/js/app.js | 80 ++++++++++++++++++++++++++++---------------
+ 3 files changed, 155 insertions(+), 43 deletions(-)
+
+diff --git a/netlify/lib/merge.mjs b/netlify/lib/merge.mjs
+index f5adbb2..62a5f7d 100644
+--- a/netlify/lib/merge.mjs
++++ b/netlify/lib/merge.mjs
+@@ -393,7 +393,8 @@ export function noticeLeafKeys(doc) {
+  * same reason — position is not identity, and a merge that believes it is is the C1 fault this
+  * file already carries a note about. What is stored is an OVERRIDE MAP:
+  *
+- *     { v: 2, rows: { "<id>": { field: value, … } }, added: [ {…row…} ], hidden: { "<id>": 1 } }
++ *     { v: 2, rows: { "<id>": { field: value, … } }, added: [ {…row…} ], hidden: { "<id>": 1 },
++ *       order: [ "<id>", … ] }
+  *
+  *   rows    — per shipped row, ONLY the fields that differ from the file. A field the save did
+  *             not carry at all is not written, so the file keeps it.
+@@ -404,6 +405,15 @@ export function noticeLeafKeys(doc) {
+  *             save left out joins this set rather than disappearing, so a director removing a
+  *             shipped row can always be undone by removing one key. An ADDED row left out of a
+  *             save is genuinely gone — it only ever existed here.
++ *   order   — THE ROW ORDER, 4 September 2026, and the shared contract's rule 4: every editable
++ *             list keeps order, and if the shape is a map then order is a field in it. Both the
++ *             Contacts pane and the Links pane ship Move Up and Move Down; nothing stored what
++ *             they did, so the arrangement snapped back to the file's under the words "Changes
++ *             Saved" (finding 7). Present ONLY when the saved sequence differs from the one the
++ *             merge would emit anyway — a save that moved nothing stores nothing, which is what
++ *             keeps this a map of differences. An id the file GAINS after an order was stored is
++ *             not in it and follows the ordered rows, in the file's own order: the alternative
++ *             is guessing where a director would have put a row they have never seen.
+  *
+  * `null` (no stored map at all) means nobody has edited the list and the file is the answer
+  * whole — the property this site is built on, that a database which has never been written to
+@@ -469,10 +479,13 @@ function diffRows(shipped, list, hideWhatIsAbsent) {
+   const base = new Map((Array.isArray(shipped) ? shipped : []).map((r) => [rowId(r), r]).filter(([k]) => k));
+   const rows = {}, added = [], hidden = {};
+   const seen = new Set();
++  /* The ids in the order the save carried them, which is the order the director arranged. */
++  const seq = [];
+   for (const row of Array.isArray(list) ? list : []) {
+     const id = rowId(row);
+     if (!id || !isSafeKey(id) || seen.has(id)) continue;
+     seen.add(id);
++    seq.push(id);
+     const one = Object.assign({}, row);
+     if (one.hidden) hidden[id] = true;
+     delete one.hidden;
+@@ -498,7 +511,17 @@ function diffRows(shipped, list, hideWhatIsAbsent) {
+     if (Object.keys(diff).length) rows[id] = diff;
+   }
+   if (hideWhatIsAbsent) for (const id of base.keys()) if (!seen.has(id)) hidden[id] = true;
+-  return { v: 2, rows, added, hidden };
++  const out = { v: 2, rows, added, hidden };
++  /* ORDER, ONLY WHEN IT IS A DIFFERENCE. What mergeList() emits with no `order` is the shipped
++     rows in the file's order followed by the added rows in theirs; narrowed to the ids this
++     save actually carried, that is the sequence to beat. Equal means the director moved
++     nothing, and nothing is stored — a save that changed nothing must leave a store that is
++     indistinguishable from one nobody has written to. */
++  const natural = [];
++  for (const id of base.keys()) if (seen.has(id)) natural.push(id);
++  for (const row of added) { const id = rowId(row); if (id) natural.push(id); }
++  if (natural.length !== seq.length || natural.some((id, i) => id !== seq[i])) out.order = seq;
++  return out;
+ }
+ 
+ /* THE FILE, PLUS WHAT WAS SAVED ABOUT IT. Every shipped row shows, in the file's own order,
+@@ -508,24 +531,32 @@ function diffRows(shipped, list, hideWhatIsAbsent) {
+ export function mergeList(shipped, ov) {
+   const map = (ov && ov.rows) || {};
+   const hide = (ov && ov.hidden) || {};
+-  const out = [];
+-  const push = (row, id) => {
+-    const one = Object.assign({}, row);
+-    if (hide[id]) one.hidden = true; else delete one.hidden;
+-    out.push(one);
+-  };
+-  const seen = new Set();
++  /* Every row this list has, by id, and the order it would be in if nobody had arranged it. */
++  const byId = new Map();
++  const natural = [];
+   for (const row of Array.isArray(shipped) ? shipped : []) {
+     const id = rowId(row);
+-    if (!id || seen.has(id)) continue;
+-    seen.add(id);
+-    push(Object.assign({}, row, Object.prototype.hasOwnProperty.call(map, id) ? map[id] : {}), id);
++    if (!id || byId.has(id)) continue;
++    byId.set(id, Object.assign({}, row, Object.prototype.hasOwnProperty.call(map, id) ? map[id] : {}));
++    natural.push(id);
+   }
+   for (const row of (ov && Array.isArray(ov.added) ? ov.added : [])) {
+     const id = rowId(row);
+-    if (!id || seen.has(id)) continue;
+-    seen.add(id);
+-    push(row, id);
++    if (!id || byId.has(id)) continue;
++    byId.set(id, Object.assign({}, row));
++    natural.push(id);
+   }
+-  return out;
++  /* THE STORED ARRANGEMENT FIRST, then everything it does not name, in the file's own order.
++     An id the arrangement names that no longer exists is skipped rather than drawn as a hole. */
++  const seq = [], seen = new Set();
++  for (const id of (ov && Array.isArray(ov.order) ? ov.order : [])) {
++    const k = String(id);
++    if (byId.has(k) && !seen.has(k)) { seen.add(k); seq.push(k); }
++  }
++  for (const id of natural) if (!seen.has(id)) { seen.add(id); seq.push(id); }
++  return seq.map((id) => {
++    const one = byId.get(id);
++    if (hide[id]) one.hidden = true; else delete one.hidden;
++    return one;
++  });
+ }
+diff --git a/ops/suite_lists.mjs b/ops/suite_lists.mjs
+index bf8bbcc..92f7772 100644
+--- a/ops/suite_lists.mjs
++++ b/ops/suite_lists.mjs
+@@ -596,6 +596,61 @@ async function listOverrides_hideOne(kind, field, id) {
+   await kvSet("links_ov", null); await kvSet("linkRegistry", null);
+ }
+ 
++/* =================== B5 · MOVE UP AND MOVE DOWN ACTUALLY MOVE ============================
++ *
++ * Finding 7 of the preflight review, and the shared contract's rule 4: every editable list
++ * keeps order, and if the shape is a map then order is a field in it. Both editable-list panes
++ * ship Move Up and Move Down. listDiff stored a keyed object and an appended `added` array with
++ * no position in it at all, and mergeList re-emitted the shipped rows in the FILE's order — so
++ * on Contacts the arrangement snapped back under "Changes Saved. People and Area Pages
++ * Updated.", and on Links the pane did not even repaint, so the director saw their order until
++ * they navigated away and found it gone on the next visit. It is member-facing: dpLinkList
++ * draws "Forms and Tools" in registry order. */
++{
++  console.log("\n  B5 · a director's arrangement is stored, and a save that moved nothing stores nothing");
++  for (const [kind, oldKey, field] of SEEDS) {
++    await kvSet(oldKey, null);
++    await kvSet(kind === "links" ? "links_ov" : kind + "_ov", null);
++    const call = async (rows) => (
++      kind === "contacts" ? contentRoutes.adminSaveContacts.run({ body: { contacts: rows }, session: { u: USER } })
++      : kind === "links" ? contentRoutes.adminSaveLinks.run({ body: { registry: { entries: rows } }, session: { u: USER } })
++      : contentRoutes.adminSaveWorkshops.run({ body: { workshops: { items: rows } }, session: { u: USER } }));
++
++    const rows = mergeList(SHIPPED[kind], null);
++    const flat = await call(rows);
++    check(`a ${kind} save that moved nothing stores no order`, !(flat[field] || {}).order,
++          JSON.stringify((flat[field] || {}).order));
++
++    /* Move Up on the second row, which is the gesture the pane makes. */
++    const moved = [rows[1], rows[0], ...rows.slice(2)];
++    const r = await call(moved);
++    check(`  a ${kind} Move Up is accepted`, r.ok === true, r.error || "");
++    check(`    and the arrangement is a field in the map`, Array.isArray((r[field] || {}).order),
++          JSON.stringify((r[field] || {}).order || null).slice(0, 120));
++    const back = mergeList(SHIPPED[kind], (await contentRoutes[ACTION[kind]].run({ body: {}, session: { u: USER } }))[field]);
++    check(`    and the list a member sees keeps it`,
++          back.map((x) => String(x.id)).join(",") === moved.map((x) => String(x.id)).join(","),
++          `${back.slice(0, 3).map((x) => x.id)} against ${moved.slice(0, 3).map((x) => x.id)}`);
++    check(`    and the whole list is still there`, back.length === rows.length,
++          `${back.length} of ${rows.length}`);
++
++    /* AND A ROW THE FILE GAINS LATER STILL ARRIVES — the property the whole item is built on. */
++    const plus = clone(SHIPPED[kind]).concat([Object.assign(clone(SHIPPED[kind][0]), { id: "w6-added-by-a-commit" })]);
++    const live = mergeList(plus, (await contentRoutes[ACTION[kind]].run({ body: {}, session: { u: USER } }))[field]);
++    check(`    and a row a commit adds to the file still arrives, after the arrangement`,
++          live.some((x) => String(x.id) === "w6-added-by-a-commit") &&
++          String(live[live.length - 1].id) === "w6-added-by-a-commit",
++          live.map((x) => x.id).slice(-3).join(" "));
++
++    /* PUT IT BACK, and the stored order goes with it. */
++    const undo = await call(rows);
++    check(`  moving it back leaves no arrangement stored`, !(undo[field] || {}).order,
++          JSON.stringify((undo[field] || {}).order));
++    await kvSet(oldKey, null);
++    await kvSet(kind === "links" ? "links_ov" : kind + "_ov", null);
++  }
++}
++
+ /* ========= C · IA-L30 · A REQUIREMENT'S NOTE, IN TWO LAYERS THAT READ AS ONE =============
+  *
+  * The plan row carries a `note` and the page draws it through a `req:<id>:note` WORDING
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 114cb0e..9003a11 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -2963,10 +2963,15 @@
+       base[id] = r; order.push(id);
+     });
+     var rows = {}, added = [], hidden = {}, seen = {};
++    /* `order` above is the SHIPPED ids in the file's order — this function's name for the
++       floor it diffs against. `seq` below is the ids in the order the SAVE carried them, which
++       is the order the director arranged, and it is what may end up stored as `ov.order`. */
++    var seq = [];
+     (list || []).forEach(function (row) {
+       var id = listRowIdOf(row);
+       if (!id || !isSafeKey(id) || seen[id]) return;
+       seen[id] = 1;
++      seq.push(id);
+       var one = {}, k;
+       for (k in row) if (Object.prototype.hasOwnProperty.call(row, k)) one[k] = row[k];
+       if (one.hidden) hidden[id] = true;
+@@ -2985,34 +2990,53 @@
+       if (any) rows[id] = diff;
+     });
+     if (hideWhatIsAbsent) order.forEach(function (id) { if (!seen[id]) hidden[id] = true; });
+-    return { v: 2, rows: rows, added: added, hidden: hidden };
++    var out = { v: 2, rows: rows, added: added, hidden: hidden };
++    /* ORDER, ONLY WHEN IT IS A DIFFERENCE — the twin of listDiff()'s own lines in
++       netlify/lib/merge.mjs, whose header carries the shape and the reasoning. A save that
++       moved nothing stores nothing. */
++    var natural = [];
++    order.forEach(function (id) { if (seen[id]) natural.push(id); });
++    added.forEach(function (row) { var id = listRowIdOf(row); if (id) natural.push(id); });
++    var same = natural.length === seq.length;
++    if (same) for (var q = 0; q < natural.length; q++) if (natural[q] !== seq[q]) { same = false; break; }
++    if (!same) out.order = seq;
++    return out;
+   }
+   function listOvMerge(shipped, ov) {
+-    var map = (ov && ov.rows) || {}, hide = (ov && ov.hidden) || {}, out = [], seen = {};
+-    var push = function (row, id) {
+-      var one = {}, k;
+-      for (k in row) if (Object.prototype.hasOwnProperty.call(row, k)) one[k] = row[k];
+-      if (hide[id]) one.hidden = true; else delete one.hidden;
+-      out.push(one);
+-    };
++    var map = (ov && ov.rows) || {}, hide = (ov && ov.hidden) || {};
++    /* Every row this list has, by id, and the order it would be in if nobody had arranged it. */
++    var byId = {}, natural = [], k;
+     (shipped || []).forEach(function (row) {
+       var id = listRowIdOf(row);
+-      if (!id || seen[id]) return;
+-      seen[id] = 1;
+-      var merged = {}, k;
+-      for (k in row) if (Object.prototype.hasOwnProperty.call(row, k)) merged[k] = row[k];
++      if (!id || Object.prototype.hasOwnProperty.call(byId, id)) return;
++      var merged = {}, kk;
++      for (kk in row) if (Object.prototype.hasOwnProperty.call(row, kk)) merged[kk] = row[kk];
+       if (Object.prototype.hasOwnProperty.call(map, id)) {
+-        for (k in map[id]) if (Object.prototype.hasOwnProperty.call(map[id], k)) merged[k] = map[id][k];
++        for (kk in map[id]) if (Object.prototype.hasOwnProperty.call(map[id], kk)) merged[kk] = map[id][kk];
+       }
+-      push(merged, id);
++      byId[id] = merged; natural.push(id);
+     });
+     ((ov && ov.added) || []).forEach(function (row) {
+       var id = listRowIdOf(row);
+-      if (!id || seen[id]) return;
+-      seen[id] = 1;
+-      push(row, id);
++      if (!id || Object.prototype.hasOwnProperty.call(byId, id)) return;
++      var one = {}, kk;
++      for (kk in row) if (Object.prototype.hasOwnProperty.call(row, kk)) one[kk] = row[kk];
++      byId[id] = one; natural.push(id);
++    });
++    /* THE STORED ARRANGEMENT FIRST, then everything it does not name, in the file's own order.
++       An id the arrangement names that no longer exists is skipped rather than drawn as a hole.
++       Twin of mergeList() in netlify/lib/merge.mjs. */
++    var seq = [], picked = {};
++    ((ov && ov.order) || []).forEach(function (id) {
++      var key = String(id);
++      if (Object.prototype.hasOwnProperty.call(byId, key) && !picked[key]) { picked[key] = 1; seq.push(key); }
++    });
++    natural.forEach(function (id) { if (!picked[id]) { picked[id] = 1; seq.push(id); } });
++    return seq.map(function (id) {
++      var one = byId[id];
++      if (hide[id]) one.hidden = true; else delete one.hidden;
++      return one;
+     });
+-    return out;
+   }
+   /* THE MIGRATION, THIS HALF. An OLD WHOLESALE COPY — a whole list, stored before 3 September
+      2026 — is read once, diffed against the shipped file, and replaced by the override map it
+@@ -34773,14 +34797,16 @@
+          than saving something the page cannot render. THE RULES ARE lkProblem()'s — the same
+          four the step-by-step asks about the one row it is making — and the sentences stay
+          this screen's, because only this screen can say which row of seventy-five is wrong. */
+-      /* WHAT IS SENT IS WHAT SHOWS. A hidden row is left out, and its absence is the hide —
+-         the server's own rule (listDiff), and the only way an admin-tier save may take a link
+-         off the site. Validated over the same list, so a row nobody can see cannot refuse a
+-         save nobody can then complete. */
+-      var sending = reg.entries.filter(function (e) { return !e.hidden; });
++      /* EVERY ROW GOES, IN THE ORDER THEY ARE ON SCREEN — a hidden one included, because the
++         arrangement is now stored and a row left out of the save would be left out of it
++         (finding 7). What takes a link off the site is `remove`, named below, not an absence.
++         VALIDATED OVER THE ROWS THAT SHOW, though: a row a director has already hidden must not
++         be able to refuse a save they cannot then complete. */
++      var sending = reg.entries;
++      var checking = reg.entries.filter(function (e) { return !e.hidden; });
+       var seen = {};
+-      for (var i = 0; i < sending.length; i++) {
+-        var e = sending[i], who = e.label || e.id, bad = lkProblem(e, seen);
++      for (var i = 0; i < checking.length; i++) {
++        var e = checking[i], who = e.label || e.id, bad = lkProblem(e, seen);
+         if (bad.code === "label") return msg(edf("app:adminLinks:needLabel", "Enter a label for row {row} before saving.", { row: i + 1 }));
+         if (bad.code === "scheme") return msg(edf("app:adminLinks:needScheme",
+           "\u201c{who}\u201d needs an address that starts with https:// or mailto:.", { who: who }));
+@@ -34788,8 +34814,8 @@
+         if (bad.code === "duplicate") return msg("\u201c" + who + "\u201d has the same address as \u201c" + bad.other + "\u201d. One address, one entry — point both pages at the same link instead.");
+         seen[lkAddressKey(e.url)] = who;
+       }
+-      var moved = sending.filter(function (e) { return usedBy(e.id).length; }).length;
+-      msg(edf("app:adminLinks:saving", "Saving… {shown} of {total} entries appear on at least one page.", { shown: moved, total: sending.length }));
++      var moved = checking.filter(function (e) { return usedBy(e.id).length; }).length;
++      msg(edf("app:adminLinks:saving", "Saving… {shown} of {total} entries appear on at least one page.", { shown: moved, total: checking.length }));
+       api("adminSaveLinks", { registry: { entries: sending }, remove: Object.keys(lkOff) }).then(function (r) {
+         if (!r.ok) return msg(r.error || edt("app:adminLinks:that-did-not-save", "Unable to Save. Try Again."));
+         setListOv("links", r.registry);
+-- 
+2.43.0
+

@@ -1,0 +1,1724 @@
+diff -ru pile1-base/audit-rig/SKILL.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/audit-rig/SKILL.md
+--- pile1-base/audit-rig/SKILL.md	2026-08-25 23:51:12
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/audit-rig/SKILL.md	2026-09-05 02:05:23
+@@ -61,6 +61,11 @@
+      by position** (`Object.values(store.users)[0]` cost a session).
+    - **Weaken the guard; do not delete the feature.** Flip one declaration — a route's tier from `user` to
+      `public` — and require the probe to name the leak.
++   - **A calibration that parses its subject's stdout cuts the verdict tail off FIRST.** Every gate prints
++     findings and then verdict lines carrying the same `[ids]`; a splitter that keys on the `P0/P1/P2`
++     prefix glues the tail onto the last finding, the clean control run then appears to already report
++     the case, and a working break is filed MISSED. **A MISSED whose own `got:` line contains the expected
++     finding is a defect in the calibration, not the gate.** `references/cases.md` §22.
+    - **Calibrate per guard, not per defect.** Break each guard **separately** and require a failure named
+      for it; a single break that stays green means the guards are mutually masking (measured: a clean 69/69
+      with either one removed). Check the fixture **reaches** the guard, and keep *and* test redundant guards
+@@ -369,6 +374,27 @@
+ **State the structural limit in the operator doc, in one plain sentence: a green preview proves the mock,
+ not the backend.**
+ 
++## §12c · Auditing a site you did not build
++
++Four rules from one afternoon on a third party's site (`references/cases.md` §27), each worth more than the
++minified-asset archaeology it replaced:
++
++- **Look for the source before reverse-engineering the build.** One search for the domain plus "github", a look
++  at `github.com/<org>`, and the response headers (`server: GitHub.com` on a custom domain means a `*.github.io`
++  repo exists) — a public clone returned history, contributors, unminified sources, the deploy workflow and an
++  unlinked page that forty minutes on the built output could not.
++- **What was removed is the record of why the rest is shaped as it is.** On any repository being analysed rather
++  than edited: `git log --all --pretty=format: --name-only --diff-filter=A | sort -u` diffed against `git
++  ls-files`, recover with `git show <deleting-commit>^:<path>` (the caret — the file is gone at the deleting
++  commit), then `git branch -r` and `git tag` for what the default clone hid.
++- **Check whether the project already knows, and make the age of the knowledge the finding.** Search the
++  tracker, the TODO comments and the project's own record before writing a defect up; report the match — number,
++  date, author, state — and shift the claim from the defect to how long it has survived.
++- **A blocked browser is a routing problem, not a reason to stop rendering.** Where headless Chromium cannot
++  reach a host that `curl` can, rebuild the fetched pages as a local tree — directory per route with
++  `index.html`, assets at their original absolute paths — serve it on `127.0.0.1`, fetch the real images, abort
++  font, analytics and captcha requests, and say in the finding that webfonts were absent.
++
+ ## §13–§15 · The programme around the checks
+ 
+ Risk register, what to build with reclaimed suite time, and visual-regression policy, in full:
+@@ -432,6 +458,28 @@
+   Where a duplicated fact cannot be removed (a list living in a build script and again in browser JS, neither
+   able to import the other) add a mechanical check at the moment it matters — the build throws when the two
+   disagree — and prove it by breaking it. **Never quote a figure without its date.**
++- **A finding reported against another revision has two variables moving at once.** Build a control tree at the
++  reporter's own revision — `git archive <rev> | tar -x` into a second root, symlink `node_modules`, fold and
++  build — and run the check on BOTH: reproducing on neither is the runner, on both is code that did not change,
++  on the newer one only is a regression the reporter could not have seen. §23.
++- **When two environments disagree about a gate, the disagreement is the finding.** Report the split with every
++  environment named and withdraw any claim that rests on one side of it; the remedy is to calibrate the gate —
++  name the variable, or run it headed with the permissions the failing cases need — never to argue the count.
++  Four runs of one gate went two to two across Linux and macOS with the same Playwright and Chromium versions. §24.
++- **Reproduce the defect, then COUNT its instances.** The reproduction sets whether it is real; a read-only count
++  of the rows carrying it in production sets what it costs. Zero does not retire the fix — the path is open — but
++  it retires the backfill, the migration and the urgency. A confirmed, deployed fix had reached 0 of 26 rows. §25.
++- **A measurement with a condition attached is two numbers; publish both or you have published neither.** A
++  screen's keyboard cost as it paints and with every fold open differed by a factor of seven (85 and 610) on the
++  screen that mattered, and a one-column table headed with one condition carried the other's figure. Report both
++  columns side by side with each rule in the table, never a count without its condition in the same cell, and
++  grep the repository for a figure before contradicting somebody else's — the answer was already in
++  `MEASURE-batch6.md`. §26.
++- **Calibrate a new probe against a measurement that already exists before trusting it on the contested case.**
++  A tab-stop probe that excluded everything inside a closed `<details>` via `el.closest('details')` also excluded
++  every `<summary>` — the control that opens a fold is reachable precisely when the fold is shut — and came back
++  88 % short while agreeing perfectly with itself. Focusability: exempt `<summary>` from the closed-`<details>`
++  exclusion, one stop per named radio group, require a client rect, skip `[inert]` subtrees. §26.
+ - **Before adding a check, ask what it retires** — a protocol corrected twice is a candidate for deletion, not
+   a third correction; the rig may not become a second workstream. **Keep the rig in the repo** (the `tools/audit.py` pattern).
+ 
+diff -ru pile1-base/audit-rig/references/cases.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/audit-rig/references/cases.md
+--- pile1-base/audit-rig/references/cases.md	2026-08-26 00:04:52
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/audit-rig/references/cases.md	2026-09-05 02:05:23
+@@ -27,6 +27,12 @@
+ 19. [Eyes catch meaning; scripts catch rules](#19--eyes-catch-meaning-scripts-catch-rules)
+ 20. [Newly visible is not new damage](#20--newly-visible-is-not-new-damage)
+ 21. [Three rules that lose their teeth quietly](#21--three-rules-that-lose-their-teeth-quietly)
++22. [A calibration read the gate's own verdict lines as findings](#22--a-calibration-read-the-gates-own-verdict-lines-as-findings)
++23. [A control tree at the reporter's revision separates the runner from the code](#23--a-control-tree-at-the-reporters-revision-separates-the-runner-from-the-code)
++24. [Two environments disagreeing about a gate is the finding](#24--two-environments-disagreeing-about-a-gate-is-the-finding)
++25. [Reproduce the defect, then count its instances](#25--reproduce-the-defect-then-count-its-instances)
++26. [A tab-stop count is two numbers, and the probe is calibrated against an existing measurement](#26--a-tab-stop-count-is-two-numbers-and-the-probe-is-calibrated-against-an-existing-measurement)
++27. [Auditing a site you did not build](#27--auditing-a-site-you-did-not-build)
+ 
+ ## 1 · Rule 0 · Three failures that produced this skill
+ 
+@@ -331,3 +337,76 @@
+ 
+ Beside them, the three causes of a red, spelled out: *new damage* — the change broke it; *newly
+ visible* — the check is new; *deliberately changed* — the behaviour moved and the assertion did not.
++
++## 22 · A calibration read the gate's own verdict lines as findings
++
++**27 August 2026, `gates/cal_skeleton.mjs`.** It reported 6/7 with all six breaks working. The SK2 case printed
++`P2 [SK2] SKEL_SHAPE key "ledger"` in its own `got:` line and was still recorded MISSED. The convention splits a
++gate's stdout on a lookahead for `P0/P1/P2` and keeps the blocks containing `[<id>]`. Every gate in the package prints
++its findings and THEN its verdict lines, and the verdict lines carry the same assertion ids in square brackets. The
++tail has no severity prefix, so it never starts a new block; it glues onto the LAST finding block. The clean control
++run therefore appeared to already report SK2, the "did this case add a finding" test was false, and the case fell
++through to MISSED while the gate was catching the break perfectly. The same shape was live in
++`cal_route_manifest.mjs` and every calibration copied from it.
++
++**Fix:** slice the output at the first line starting with a bracketed capital before splitting, and say why beside
++it. A parser that over-reads does not fail — it agrees with itself in the wrong direction, and "the clean tree
++already says this" is the one verdict that silently disables a case.
++
++## 23 · A control tree at the reporter's revision separates the runner from the code
++
++**4 Sep 2026, Badger Supports intranet.** An external audit anchored at `304b270` reported `gates/editing.mjs`
++72 passed / 5 failed. Driven at `c9cab4b` it gave 77/0 — which reads as a fix until the same gate is driven at
++`304b270` itself, in the same environment, and also gives 77/0. 72 + 5 = 77, so the same cases ran. The five
++failures (copy/paste, cut, undo, rich formatting, stored rich override) are clipboard and `execCommand`
++semantics that vary by headless build. The same control tree proved the opposite for `gates/roundtrip.mjs`: 4
++findings at `304b270`, 5 at `c9cab4b` — a real regression. One test separated three findings.
++
++## 24 · Two environments disagreeing about a gate is the finding
++
++**5 Sep 2026.** `gates/editing.mjs` returned 72/5 for the external reviewer, 77/0 for the reply to him, 72/5 for
++the internal verification of that reply, and 77/0 three times on Linux `arm64` with Playwright 1.62.1 and
++Chromium 151.0.7922.34 — the same two version numbers the verification named. Four measurements, two to two.
++The reply had asked the auditor to lower the finding's severity on the strength of its own half of that split,
++which is asking the other party to discount their own reproduction. A green run is evidence about the runner
++as much as the code, and a passing result feels like proof in a way a failing one does not.
++
++## 25 · Reproduce the defect, then count its instances
++
++**5 Sep 2026.** H-07 — a SPILL flag computed before the team was assigned — reproduced in
++`ops/suite_taxonomy.mjs` every run, was accepted, fixed and deployed as `1ebeaa7`. A read-only count against
++production afterwards: 26 events, 5 touching SPILL or the training team, **zero** carrying the contradiction. All
++five were saved through routes the defect does not sit on — an explicit tick returns at rung 1 of
++`normaliseSpill()` before the team rung, and the import path writes the field directly. The failing case was a
++new event saved through taxonomy inference, which nobody had done while the bug was live. Severity was argued, a
++fix built and a deploy spent before anyone asked how many stored rows carried it.
++
++## 26 · A tab-stop count is two numbers, and the probe is calibrated against an existing measurement
++
++**5 Sep 2026.** The reply to the external review rebutted M-14 with a table headed "signed in, every disclosure
++closed", giving `#/admin/links` 610 tab stops at `304b270`. On a pristine tree that screen is **85** stops as it
++paints and **610** with its seventy-five disclosures open; `MEASURE-batch6.md`, written the day before, already
++said so in words and named the review's figure as the second kind. The reply inverted its own measurement and
++used it to tell the auditor he had the attribution backwards, when he did not; two more rows (`#/admin/notice`
++113 → 80, `#/admin/contacts` 155 → 22) matched neither count under either rule. The same day, a probe written to
++reproduce M-14 excluded every focusable element inside a closed `<details>` as `el.closest('details')` — which for
++a `<summary>` returns its own parent — and reported 10 stops where the earlier measurement said 85; the gap was
++exactly the 75 summaries. Judging a summary by its ANCESTOR fold reproduced all ten prior figures across two
++revisions. It was caught only because an independent measurement existed to compare against.
++
++## 27 · Auditing a site you did not build
++
++**4 Sep 2026, `thebadgerspill.com`.** Asked to reverse-engineer the site from its HTML and CSS: parsing the built
++output gave the framework, the Tailwind version and a Cloudflare worker URL. One search returned
++`github.com/Badger-Spill/badger-spill.github.io`, public and AGPL-3.0, plus `badger-spill-api` holding the whole
++backend — 58 commits, every contributor, unminified sources, the deploy workflow, and a `terms-of-use.astro`
++page not linked from the live site. `git log --all --diff-filter=A --name-only` listed four files no longer
++present (`server.js`, `Dockerfile`, `docker-compose.yml`, `package-lock.json`); `git show <deleting-commit>^:
++server.js` recovered a self-hosted Express service mailing spills through a Gmail app password, which explained
++the leftover reverse-proxy setting, a `/status` endpoint that no longer exists and a fully merged `slack`
++branch. The 278 px horizontal overflow at 390 px measured by rendering was already the repository's issue #2,
++opened 11 January 2024 by the developer who wrote the navigation, still open across two maintainer handovers.
++Playwright could not reach the host (`net::ERR_CONNECTION_RESET`, the egress proxy) while `curl` could; the
++fetched HTML, its one stylesheet and two images placed under their real `/_astro/` paths and served with
++`python3 -m http.server` gave a page Chromium could load, which produced every measurement that mattered.
++
+diff -ru pile1-base/badger-intranet-design/SKILL.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-design/SKILL.md
+--- pile1-base/badger-intranet-design/SKILL.md	2026-08-25 23:53:20
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-design/SKILL.md	2026-09-05 02:05:23
+@@ -56,14 +56,18 @@
+ | Orange | `#A85207` | `#FBEEE1` | Craft Nights |
+ | Dark yellow | `#8A6100` | `#FAF1DC` | Engagement |
+ | Purple | `#6E4194` | `#F1EAF8` | Business |
+-| Red | `#B60000` | `#FBECEC` | Executive |
++| Red | `#a40000` | `#FBECEC` | Executive |
+ | Grey | `#57524F` | `#EFEDEA` | Everything else |
+ 
+ **Resolution order:** the item's type decides the colour → failing that, **the primary contact's
+ directorate** decides it → failing both, grey. A new kind of thing is never colourless and nobody
+ has to remember to set one.
+ 
+-Red for Executive sits beside the red primary button by his explicit choice. Watch it.
++Red for Executive sits beside the red primary button by his explicit choice. Watch it. **The
++Executive red is `#a40000` — a shade darker than the `#B60000` primary — ruled 28 Aug 2026 ("keep the
++darker red that paints today").** `tokens.css` carries it as `--own-exec`; the comment beside it that
++says Executive is `#B60000` is stale, and this table used to agree with the comment rather than the
++token. Read the token, never the comment.
+ 
+ **Signed-out chrome has no owner** *(sign-in round)*. The sign-in page, the public legal page and
+ the notice gate belong to nobody, so they use brand red and the neutrals only. Do not resolve an
+@@ -317,6 +321,14 @@
+   list every ancestor's computed `position`, `z-index`, `transform`, `filter`, `opacity` and
+   `isolation` on the running page.**
+ 
++- **A `nowrap` anywhere inside a grid or flex child is a claim about that child's minimum width.** Grid and
++  flex children default to `min-width:auto`, so one `white-space:nowrap` chip set the min-content width of its
++  cell and grew every card to 454px inside a 358px stage while the container query had collapsed the grid
++  correctly — the layout was right and looked wrong. Give every card and its body `min-width:0`, keep nowrap on
++  the short status pill only, and before believing a container query at 320/390 enumerate every element whose
++  `getBoundingClientRect().right` exceeds `document.documentElement.clientWidth`; a screenshot at 1280 cannot see
++  it (3 Sep 2026, `references/cases.md` §11).
++
+ ## Editing
+ 
+ - **The round pencil, top right.** 30px circle, 44px target, 1px `--line` border, white fill.
+@@ -389,6 +401,35 @@
+ - Repeating items are marked with **↻ before the name** — not a dotted border, not colour alone.
+   It survives being printed.
+ 
++## The look, as ruled 27 August 2026 — the visual-refresh round
++
++Four rulings from a read-only exploration (deliverables in `Intranet Visual Refresh 20260827/`; the
++port is not yet done, so the live site still shows the previous look). Do not re-open without new
++instruction from him.
++
++1. **Base look: Clean.** Paper `#FAF7F2`, cream-deep `#F0EAE0`, shelf `#FCFAF6`, line `#E8E0D4`, radii
++   10/8/6, shadows .05/.05 + .08/.09, track-caps .11em, find bar 12px. **No More Sugar — titles keep
++   Baloo 2**; no poster underline; the resource-button demotion not taken. Whole delta from today:
++   13 tokens + 3 rules, which is the port-difficulty evidence.
++2. **Craft Nights stays orange** — re-confirmed against the posters' purple with the evidence in front
++   of him.
++3. **The page-colour wash is IN** — one rule over the five `body[data-page]` pages, a 30% tint→cream
++   gradient to 430px, fixed. Washed grounds measured: ink ≥10.55, muted ≥6.35, link red ≥6.27.
++4. **Paper is the Clean off-white.**
++
++**Not taken, so nobody re-proposes them:** More Sugar titles · the underline · calmer repeated card
++buttons · owned-card tints · torn edge · sticker shadow · highlight pill. Each stays a one-token or
++one-rule change if HE re-opens it.
++
++**To show him a whole look, repaint the REAL site: fold the preview, inject a token-override layer
++and a toolbar before `</body>`, and count the override lines — that count is the port-difficulty
++evidence.** Recipe and the specificity trap it hit: `references/cases.md` §10. **Run
++`simulated-owner-review` BEFORE the first file goes out** — this round sent, reviewed, then re-sent six.
++
++**Until the token fold lands, "the token says X" is a claim about ONE of two files** — `tokens.css`
++and `intranet.css` both declare `:root`, 64 names live in both, and `--border` means different things
++in each. Counts in `references/cases.md` §9.
++
+ ## Showing him a screen *(sign-in round)*
+ 
+ How the twenty rulings above were actually got, in four rounds and about an hour. The two cases
+@@ -416,11 +457,12 @@
+ - **Build the options against the real tokens in one standalone HTML file**, with a toolbar that
+   switches between them and between widths. He rules faster on a thing he can click than on a
+   description of it, and a wrong option is cheap when it is a button.
+-- **Embed the fonts.** `fonts.googleapis.com` is unreachable from the cloud sandbox, and
+-  `document.fonts.check()` answers about the CSS match rather than the network, so it returns
+-  `true` while everything renders in a fallback face. `npm i @fontsource/...` and inline the latin
+-  woff2. Verify with `[...document.fonts].map(f => f.status)` — an empty array means nothing
+-  loaded.
++- **Embed the fonts, and measure whether they loaded — do not assume either way.**
++  `fonts.googleapis.com` has been unreachable from the cloud sandbox (27 Aug 2026) and reachable from it
++  (3 Sep 2026, Baloo 2, Montserrat and Caveat all loaded), and `document.fonts.check()` answers about the
++  CSS match rather than the network, so it returns `true` while everything renders in a fallback face.
++  `npm i @fontsource/...` and inline the latin woff2. Verify with `[...document.fonts].map(f => f.status)`
++  — an empty array means nothing loaded.
+ - **Remove the controls for things he has decided.** He asked for this by name: *"get rid of the
+   sliders and bars from things I've decided."* A settled choice left adjustable invites re-opening
+   it, and the toolbar stops showing what is actually still open.
+diff -ru pile1-base/badger-intranet-design/references/cases.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-design/references/cases.md
+--- pile1-base/badger-intranet-design/references/cases.md	2026-08-25 23:54:02
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-design/references/cases.md	2026-09-05 02:05:23
+@@ -14,6 +14,9 @@
+ 6. [Ground the design in the running screen, not in the source](#6--ground-the-design-in-the-running-screen-not-in-the-source)
+ 7. [A slot's brief is a second field, and an unrevised one is a scheduled reversal](#7--a-slots-brief-is-a-second-field-and-an-unrevised-one-is-a-scheduled-reversal)
+ 8. [What a preview of shared chrome must do before it is drawn](#8--what-a-preview-of-shared-chrome-must-do-before-it-is-drawn)
++9. [Two token worlds — counted 27 August 2026 on a 06:32 snapshot, by script](#9--two-token-worlds--counted-27-august-2026-on-a-0632-snapshot-by-script)
++10. [Repainting the real site to show him a look (27 August 2026)](#10--repainting-the-real-site-to-show-him-a-look-27-august-2026)
++11. [A nowrap chip inside a grid card is a minimum-width claim](#11--a-nowrap-chip-inside-a-grid-card-is-a-minimum-width-claim)
+ 
+ ## 1 · Two columns of repeating items share one row step
+ 
+@@ -175,3 +178,50 @@
+ 
+ A related half belongs elsewhere: a preview opened anywhere other than inside the package is
+ **built, not linked**, which is `self-contained-preview`'s rule and lives there.
++
++## 9 · Two token worlds — counted 27 August 2026 on a 06:32 snapshot, by script
++
++`tokens.css` holds 193 `:root` properties in one documented `:root`. `intranet.css` still holds 167 across
++SIX `:root` blocks, 103 of them sole-authority (`rsT-*`, `state-*`, `tier-*`, `tex-*`, `rf-*`, old semantic
++names). 64 names live in both files; `--border` is a shorthand in the new file and a colour in the old, and
++load order is the only thing keeping that from painting. 210 raw hexes across 535 sites · 67 radius values
++(57 literal pills) · 159 font sizes · 100 shadows (39 tokenized) · 72 media queries against the declared 4
++breakpoints. `.card` base declared 3× (`components.css:86`, `intranet.css:544` and `:2485`); `.btn` base 2×
++BOTH in `components.css` (161 and 1791 — the Events "PrimaryAction" port re-declared it). ~200 raw
++`class="btn` sites against 9 `components.button()` calls; 23 raw `class="empty"` against 0
++`components.emptyState()`. `skills-guide.css`: 422 id selectors, 33 `!important`, its own `--display` token.
++Heads render Baloo 2 700 (fonts embedded: Montserrat 400/600/700/800, Baloo 600/700, Caveat 600).
++
++**What it costs:** any "the token says X" claim is true of one file until the 103+535 fold on the port plan
++lands. The visual-refresh preview repainted the real site with 13 tokens + 3 rules only because the August
++token file propagates — the same override applied to the old `:root` blocks would not have.
++
++## 10 · Repainting the real site to show him a look (27 August 2026)
++
++Fold the preview in a container copy, then inject a token-override layer plus a toolbar before `</body>`.
++The toolbar's buttons repaint the REAL site because the August token file propagates through every component;
++"Today" is the empty override. A green toolbar button fills the demo sign-in, then the toolbar auto-collapses
++so it stops covering content (the review caught it covering the header). The artifact variant strips the outer
++`html/head/body` shell — the Artifact tool adds its own — and leads with `<title>`. A 27 KB More Sugar ttf
++converts to a 15 KB woff2 with fonttools for data-URI embedding (moot after ruling 1, kept for the method).
++
++**Trap:** `#bsi-tb .foot button` (1,1,1) beat `#bsi-tb .demo` (1,1,0) and painted the demo button
++white-on-white — matched specificity inside injected chrome. Give injected controls one more class than
++anything they sit beside, and screenshot the toolbar itself.
++
++**What the review caught, and why it runs first next time:** twelve real items — an empty demo button, the
++toolbar covering content, More Sugar rendering below the 20px floor in the preview, a number drift of 125
++against 200 between two files. All twelve were found AFTER six files had gone out.
++
++## 11 · A nowrap chip inside a grid card is a minimum-width claim
++
++**3 September 2026, the tracker-rebuild preview (seven options).** Options A and B overflowed at 390px while
++the container query had correctly collapsed the grid to one column. `.pill{white-space:nowrap}` on a
++status/dependency chip set the min-content width of its grid cell; grid and flex children default to
++`min-width:auto`, so the card grew to 454px inside a 358px stage and the page scrolled sideways. Two rules fixed
++it: `min-width:0` on the card and its body, and nowrap only on the short status pill. The measured list of
++overflowing elements (`getBoundingClientRect().right > document.documentElement.clientWidth`) found it in one
++pass; a screenshot at 1280 could not. Same preview, same session: fonts from `fonts.googleapis.com` loaded in the
++sandbox (`document.fonts` reported Baloo 2, Montserrat, Caveat), which is why the Showing-him-a-screen rule now
++says measure rather than assume.
++
+diff -ru pile1-base/badger-intranet-framework/SKILL.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-framework/SKILL.md
+--- pile1-base/badger-intranet-framework/SKILL.md	2026-08-26 04:08:10
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-framework/SKILL.md	2026-09-05 02:05:23
+@@ -9,8 +9,13 @@
+ for.** The proof of each — the case, the commit, the file, the figure — is in `references/cases.md`, which reads
+ principle → proof, so any session can extend the intranet without re-deriving decisions. On load, check `skill-observations/log.md` for OPEN observations tagged to this skill.
+ 
+-**`RUN.md` at the package root outranks this file on process and on the queue.** Where they disagree, `RUN.md` and
+-the source code win, and this file is corrected in the same session.
++**The package's own documents outrank this file on process and on the queue.** The map is `README.md`'s
++six-document table (`CLAUDE.md` · `MAP.md` · `docs/ARCHITECTURE.md` · `docs/BUILD-AND-DEPLOY.md` · `docs/CHECKS.md` ·
++`docs/PREVIEW-STANDARD.md` · `docs/DECISIONS.md` · `docs/WORK.md`); the queue is `QUEUE.md`, one item in five parts
++(Why · Build · Accept · Files · Lane). **`RUN.md`, `BUILD-LOCK.md` and `BUILD-STATE.md` no longer exist** (checked against
++`git ls-files`, 3 Sep 2026) — a handoff, a rule or `QUEUE.md`'s own header citing any of them is stale; the state block
++lives in `docs/WORK.md`. Where they disagree, the repo's documents and the source code win, and this file is corrected
++in the same session.
+ 
+ **Design and interaction live in `badger-intranet-design`** — colour, the card, the pencil, the pop-up editor, the
+ sparkle wizard, one-row forms, the no-helper-text rule. Load both for screen work: that one wins on appearance, this
+@@ -36,6 +41,8 @@
+ - **Do not re-grow the stack: before adding a document, a protocol layer or a mandatory step, retire one** — a protocol corrected twice is a candidate for deletion, not a third correction.
+ - **A mechanism is the WIRING, not the script** — name where a checker is invoked from and require a calibrated failure; an unwired budget script let the bootstrap sit at 212%.
+ - **Every real fork is a multiple-choice question**, never a paragraph asking him to explain himself, and the artefact is opened before the question is asked.
++- **When a step needs his machine, give exactly one pasteable line, say why it cannot run on your side, and say what he should see when it worked.** Git writes through the bridge are unreliable, so every write is a line he pastes.
++- **Tell him on his phone when intranet work finishes** (his standing instruction, moved here from the project instructions 28 Aug 2026). Any session that touches home.badgersupports.org, the intranet folder or the Netlify backend ends by calling the PushNotification tool — load it with ToolSearch first. One per finished piece of work, at these moments only: a build or check finished, green or failed · a file is ready for him to open · a deploy, DNS change or roster operation went live, or did not · the work needs a decision from him · the session failed or ended early. Routine progress inside a run stays silent. One line under 200 characters, no markdown, no emoji, leading with what he would act on — "Preview ready — Resource Finder tab, 5 gates green" beats "task complete". Notify on failure and on blocked, not only on success; "Not sent" means he was already reading — leave it. Any scheduled task created for intranet work turns these on.
+ - **State a failure as a failure.** No time estimates of any kind; name a large job as large by naming what makes it large.
+ - **An owner instruction is an edit to the RANKING, not an exception to the mechanism** — ask what the row can give up that he has not asked for, before deciding his ask does not fit (the nav icons and the collapse ladder).
+ - **An option's risk description is a claim about a file: open the file before writing "low risk" or "nothing about X changes"** — a gate sold to him as a shard was one browser and seven loops. Where reading it first is unaffordable, say what is unknown instead of asserting a risk level from the shape of the idea.
+@@ -45,8 +52,8 @@
+ - **The main session is the orchestrator**: it writes briefs, dispatches **ONE implementer subagent at a time — never parallel**, reads structured reports, and decides.
+ - **It does not read source files, run gates, or write site code** — everything pasted into a dispatch and everything printed back stays resident for the rest of the session.
+ - **But a targeted read at the SEAM between two dispatches is the orchestrator's job, not a breach of the split** — the rule buys context economy, not ignorance; four greps found a sanitiser that would have silently killed a saved policy block. Read to find what no single dispatch could see; never to do an implementer's work.
+-- **Contracts are YAML under `ops/sdd/`** — `tools/sdd_brief.py Q17 --task 3` writes `ops/sdd/Q17-3-brief.yml` with acceptance criteria **BYTE-IDENTICAL** from `QUEUE.md`. Never retype a criterion.
+-- **A brief's `files:` entries are LITERAL paths — `sdd_check.py` does not glob — and the list names every file any rule elsewhere in the brief can license.**
++- **A brief quotes its acceptance criteria BYTE-IDENTICAL from the `QUEUE.md` item.** Never retype a criterion. (`tools/sdd_brief.py`, `tools/sdd_check.py` and the `ops/sdd/*.yml` contracts no longer exist — checked 28 Aug 2026; the brief is written by hand in the same shape and `ops/sdd/` holds only `evidence/`.)
++- **A brief's `files:` entries are LITERAL paths — nothing globs them — and the list names every file any rule elsewhere in the brief can license.** **Every path in a brief is ABSOLUTE, and the implementer's first line back names the tree it is in and the commit it started from, read with `git rev-parse`** — a subagent's `~` resolved to `/home/claude` while the orchestrator's was `/root`, so it rebuilt its own baseline and reported success against a tree nobody else could see (4 Sep 2026).
+ - **When a source document is stale, correct it IN THE BRIEF and say the brief wins on conflict** — never edit the source mid-run; a `corrections:` block keeps the count of authorities at one.
+ - **A brief that supplies both a threshold and a value says what happens when its own value fails the threshold** — a pre-stated override turns a contradiction into a routine report.
+ - **Every surface the implementer MAY move is named as movable in `exact_values`; an unnamed surface is frozen** — a sentence meant as a lever read as a ceiling and left 232 px of overflow standing.
+@@ -56,18 +63,18 @@
+ - **A script receiving text refuses an argument that arrived empty or that lost a substring the caller declared it would contain** — a structural check is not evidence about content.
+ - **An edit that rewrites a whole data file or patches a gate is a script with a timestamped backup and an automatic rollback, proved first in a scratch tree** holding only what the check reads.
+ - **Never comment out a region that may contain comments — cut it between the file's own markers**, because block comments do not nest.
+-- **Run any multi-edit script TWICE against the same tree before delivery; the second run must report zero writes** — `if new in s and old not in s` is correct for a replacement and silently wrong for an insertion.
++- **Run any multi-edit script TWICE against the same tree before delivery; the second run must report zero writes** — `if new in s and old not in s` is correct for a replacement and silently wrong for an insertion. **An INSERT probes for the text it ADDS, and the probe is tested before the run** — a `def group_counts` anchor survived its own insertion and the second run doubled a function (3 Sep 2026).
+ - **Name the model and the effort explicitly in every dispatch** — Sonnet at low effort for mechanical tasks, Sonnet medium across the Mock and the server, **Escalate to Opus ONLY for `boot()`, an action tier, the field registry, or the post-sign-in sequence** — the four places the expensive defects have lived.
+ - **The reviewer subagent runs ONLY at a phase boundary and before any deploy, member-facing publish, or PUBLISH OFFER — never per task.**
+ - **The orchestrator READS the key evidence artifacts with its own eyes before forwarding them or offering a publish** — whoever forwards evidence owns it; an unread artifact is packaging, not evidence.
+ - **An implementer may not add a gate, a document, or a protocol step** — only the orchestrator may, only with a retirement named, and only with Nicholas. This is where a measured design floor becomes enforceable: `badger-intranet-design` owns the **14px type floor** and the fact that `--fs-3` computes to 13.4px and `--fs-2` to 12.5px, but *"make it a build-time gate"* is an orchestrator decision taken here, with a retirement named — never something an implementer adds while fixing the screen that surfaced it.
+-- **Five kill triggers, all decidable from the report file alone** (`tools/sdd_check.py`): files edited outside the brief · an acceptance entry that **restates** the criterion instead of **evidencing** it · a proposed new gate, document or protocol step · round 3 with no green Tier 1 · an empty `unverified` list on a task spanning the Mock and the server.
++- **Five kill triggers, all decidable from the report file alone** (the orchestrator reads them off the report; the checker script is gone): files edited outside the brief · an acceptance entry that **restates** the criterion instead of **evidencing** it · a proposed new gate, document or protocol step · round 3 with no green Tier 1 · an empty `unverified` list on a task spanning the Mock and the server.
+ - **The implementer writes `<id>-report.yml`, and that file is the only thing the orchestrator reads back.**
+ - **Take the report first — including `notes_for_next` — THEN kill and re-brief.** A killed implementer still learned something.
+ - **The fix loop is THREE rounds, then the breaker.** Rounds 1–2 resume the same implementer; round 3 rewrites the brief **and** dispatches a fresh implementer one tier up. **There is no round 4.**
+ - **At the cap, adjudicate each open finding**: park it with a written ruling, or **STOP and report BLOCKED** if anything downstream builds on it. **Every adjudication is a ledger line; silent discards are forbidden.**
+ - **Minor findings never enter the loop, and NEVER fix a finding in the orchestrator session.**
+-- **`ops/sdd/ledger.md` is the recovery map and its FIRST LINE IS ITS IDENTITY** — a ledger naming a different queue item is not yours.
++- **A run's ledger is the recovery map and its FIRST LINE IS ITS IDENTITY** — a ledger naming a different queue item is not yours. (`ops/sdd/ledger.md` is gone; write the ledger beside the run's own out/ files.)
+ 
+ ## Where the work lives, and how to actually run it
+ 
+@@ -76,29 +83,47 @@
+ `cd site` are stale. **Confirm the version against the connected path at session start.** The document map, the
+ reading budget and the package inventory are in `references/layout.md`.
+ 
+-**THE DEVICE BRIDGE CANNOT RUN THIS BUILD.** Copy the package into the session container and work there — tar it on
+-the device (excluding `node_modules`, `.git`, `public`, `shots`, `docs/sources`, `preview`), stage, extract,
+-`npm install`, then always fold and build, because `preview/*.html` is gitignored and a fresh container has no
+-preview file for a `--browser` gate to reach:
++**The device bridge's real limits are narrower than "cannot run this build", and they are measured, not remembered
++(3–4 Sep 2026):** no process survives the end of the call that started it (`setsid`, `nohup` and `disown` together did
++not), every call dies at 120 seconds whatever timeout was asked for, and nothing can be deleted on the mounted tree.
++The device shell has node 22, npm, python3 and a reachable npm registry, so **the fold and the five fast gates run
++there** in a scratch copy under `$HOME` — `rsync -a` the package excluding `node_modules`, `.git`, `public`, `docs`,
++`preview`, `_*`, `'* 2'` and `'* 2.*'`, symlink the mounted `node_modules`, point `BSI_ROOT` at the copy, one copy per
++lane and never the mounted tree. **`npm run check`, `ops/audit.mjs`, `gates/ux3.mjs` and anything over 120 seconds
++cannot finish there**; run those in the session container or on the Mac, and feed a container only the folded file
++it needs — a preview no longer needs the tar-and-split transfer. When you do tar a Mac folder through the bridge,
++**exclude Finder duplicates by name first** (`--exclude '* 2' --exclude '* 2.*'`: "Resource deadlock avoided" on one
++of them ships nothing), write excludes as basenames (`'*.xlsx'`, not `docs/**/*.xlsx`), and split anything over 16 MB.
++A fresh container has no preview file for a `--browser` gate to reach, so always fold and build there:
+ 
+ ```bash
+ python3 repo/scripts/fold_preview.py repo preview/Badger_Supports_Intranet_PREVIEW.html
+ node ops/build_public.mjs
+ ```
+ 
++**Headless Chromium in the Cowork sandbox needs one library it cannot install as root** — without it the launch fails
++on `libXdamage.so.1` however many times `playwright install` runs. Measured twice (3 and 4 Sep 2026):
++`apt-get download libxdamage1 && dpkg -x libxdamage1*.deb /tmp/libs/root`, then
++`LD_LIBRARY_PATH=/tmp/libs/root/usr/lib/aarch64-linux-gnu PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 node script.js`.
++Fonts from `fonts.googleapis.com` loaded in that sandbox on 3 Sep and have failed to load in others — measure per
++session with `[...document.fonts].map(f => f.status)`, never assume either way.
++
+ - **The bridge cannot delete**, so `ops/build_public.mjs` crashes clearing its output directory and **`tar -x` over existing files FAILS** — extract to a scratch directory and `cp -R ./. ..` instead.
+-- **The bridge has no network**, so a missing dependency cannot be installed and backend suites fail for the wrong reason.
++- **The bridge CAN edit files in place, and a read-only Python check runs there** (`tools/make_map.py --check`, `tools/queue_integrity.py --strict` both ran 3 Sep 2026) — document edits and generator edits need no container; only the node build and git writes do.
++- **Network from the device shell follows the session's egress allowlist — test the host you need with one fetch before planning around its absence.** On 28 Aug 2026 the live site and the production database were both reachable from it (entry 209); the npm registry was not tested. A capability bullet is a measurement with a date. The kv-key check that project memory says to run before explaining any live screen is in `references/recipes.md`.
+ - **Any test or calibration that deletes a fixture writes that fixture to the SYSTEM TEMP DIR, never inside the mounted tree** — teardown otherwise leaves it behind and the next run reports it as a real finding.
+-- **`/tmp` is not writable on the bridge, and a failed write leaves the same shell behind as a successful one** — which is the opposite of what the fixture bullet above needs, so read the two together. Write any scratch file a later command will consume under `$HOME`, start every multi-step bridge command with `set -e`, and read the first line or the size back before the consumer runs: `git commit -F /tmp/msg.txt` once silently read a stale message left by an earlier session and attached it to an unrelated change. Where a tool takes content directly (`git commit -m "$MSG"`), **pass the content**, so a missing file is an error rather than somebody else's file.
++- **`/tmp` is not writable on the bridge, and a failed write leaves the same shell behind as a successful one** — which is the opposite of what the fixture bullet above needs, so read the two together. Write any scratch file a later command will consume under `$HOME`, start every multi-step bridge command with `set -e`, and read the first line or the size back before the consumer runs: `git commit -F /tmp/msg.txt` once silently read a stale message left by an earlier session and attached it to an unrelated change. Where a tool takes content directly (`git commit -m "$MSG"`), **pass the content**, so a missing file is an error rather than somebody else's file. **And never put a bare `grep -c` inside a `set -e` chain** — a count of 0 exits 1 and kills every command after it (3 Sep 2026); write `grep -c … || true`.
+ - **Do not `pkill -f` anything in this container** — the pattern matches the shell running it. Enumerate with `ps -eo pid,args`, then `kill` the pids.
+ - **A bridge call's return value is a claim about dispatch, never about arrival — stat the destination.** Keep every call under 16 MB, `split -b 8m` anything larger, reassemble with `cat`, verify with md5.
+-- **Every git command over the bridge is `git --no-optional-locks …`, and locks are swept before and after** — a read that leaves a lock is a write, and the next lock meets Nicholas's own push.
++- **Every git command over the bridge is `git --no-optional-locks …`, and locks are swept before and after** — a read that leaves a lock is a write, and the next lock meets Nicholas's own push. **The bridge cannot unlink, so a lock is cleared by rename** — `mv .git/index.lock .git/stale-index-lock-<date>` — and `ls .git/index.lock` is the last command of any session that touched git there: a plain `git status --porcelain` left a zero-byte lock behind on 5 Sep 2026 with every read still working.
+ - **`git add` over the bridge exits 0 and stages nothing.** Assert `git diff --cached --name-only` is non-empty and equals what you named. Safe framing: **read-only git through the bridge; every write is a line Nicholas pastes.**
+-- **Before quoting ahead/behind, stat `.git/FETCH_HEAD` and say how old it is** — `origin/main` is a local ref and the bridge cannot fetch. "Has anything been published" is answered by the Netlify deploy record's `commit_ref`; "has anything been committed locally" by tracked-file mtimes. Never answer either with the other's evidence.
+-- **Naming paths in `git add` bounds what YOU stage, not what gets committed** — the index is shared mutable state and several sessions write this folder. Run `git diff --cached --name-only` immediately before EVERY commit and refuse if the list is not exactly what you staged.
++- **Before quoting ahead/behind, stat `.git/FETCH_HEAD` and say how old it is** — `origin/main` is a local ref and the bridge cannot fetch. "Has anything been published" is answered by the Netlify deploy record's `commit_ref`; "has anything been committed locally" by tracked-file mtimes. Never answer either with the other's evidence. **And re-read that state at the moment a question built on it goes out, not when the question was drafted** — `git reflog show origin/main`, never the narrative in the last message: a hold-or-push question was answered after the push had already happened, and one of its options described a `repo/` commit as changing no published byte (5 Sep 2026).
++- **Naming paths in `git add` bounds what YOU stage, not what gets committed** — the index is shared mutable state and several sessions write this folder. Run `git diff --cached --name-only` immediately before EVERY commit and refuse if the list is not exactly what you staged. **Stage FILES, never directories — a directory argument is `git add -A` in a smaller costume — and assert the staged COUNT against the number you meant to stage** (`git diff --cached --name-only | wc -l`): `git add -- docs/audit/2026-09-04/` swept 194 files of another workstream into a commit about a colour, the hook passed, and the listing that was supposed to catch it was 205 lines long. A count is readable at any size; a listing stops being readable exactly when it stops being right (5 Sep 2026).
+ - **Never rewrite history in a folder showing live third-party writes.**
+ - **A change delivered to his disk but not committed is not yours any more** — it joins the next commit anybody makes, under their message. Hand him a script, or name the files in the reply as uncommitted and unattributed.
+ - **A dry run performed in a different filesystem namespace proves the SHAPE of a command, never its paths.** When the tool owns a value, read it from the tool — `git worktree list --porcelain`, not a reconstructed path.
++- **A delivered script never assumes its own depth.** It computes the repo root — `cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"` — refuses if that fails, and resolves every path from there; run it from two different working directories before delivery. Three scripts in a row shipped with the wrong `../` count and all three stopped at their own existence check (4 Sep 2026).
++- **Retire a patch file in the same step that applies it, and name a patch after the tree it was cut against, never its intent.** `git apply --check` answers "does this apply", never "should this apply", so a spent patch and a pending one are the same object to every tool; overwrite the file with a one-line stub naming what landed, and keep a table of applied / inert / hazardous when more than two are in flight — one spent CSS patch still applied cleanly and would have double-applied hunks already in the index (5 Sep 2026). **And `--check` on a SERIES is a false negative**, because it tests every patch against the same base: the read-only proof of a series is `git ls-tree -r` of the candidate against the verified tree, joined on path, every blob id equal (4 Sep 2026).
+ 
+ ## Architecture contract (locked — change only when Nicholas unlocks)
+ 
+@@ -118,16 +143,20 @@
+ 1. **Generator rule — edit `repo/`, then refold** (`python3 repo/scripts/fold_preview.py repo preview/Badger_Supports_Intranet_PREVIEW.html`, 0.3 s). A hand-edit to the folded HTML is wiped silently on the next fold. Confirm the image count in the fold output. Concatenation order is part of the cascade: scope component rules with two classes.
+    - **After ANY edit under `repo/modules/`, checksum ALL committed generated files against HEAD rather than regenerating the one that looks related** — `builtin-content.mjs`, `builtin-modules.mjs`, `builtin-admintext.mjs`, `builtin-training.mjs`, `builtin-homecards.mjs`, `builtin-notice.mjs`, `copy-index.js`, `img-manifest.js`, `resources.json`, `MAP.md`. Then diff the file that moved and confirm only the intended values did.
+    - **A slice that adds an `edt()`, `ed()`, `edf()` or `edb()` key inside the `ADMIN-TEXT:BEGIN/END` region is a slice that touches a generated file** — the build is part of the slice and `builtin-admintext.mjs` is on its file list, so a file-count assertion is derived, never declared. SOY-1 shipped as three files, not two.
+-   - **`MAP.md` is rebuilt on the laptop, never in the container** — `tools/make_map.py` prefers `git ls-files` and falls back to a filesystem walk. **A generator with a fallback path produces its worst output silently.**
++   - **`MAP.md` is rebuilt on the laptop, never in the container** — `tools/make_map.py` prefers `git ls-files` and falls back to a filesystem walk. **A generator with a fallback path produces its worst output silently.** Since 3 Sep 2026 it also prints the measured counts (checks, tier-1 rows, suites, roster fields, `app.js` lines) — **prose never carries a count; it points at `MAP.md`.**
+ 2. **Mock parity — every backend change lands in BOTH `netlify/actions/*.mjs` and the Mock in `repo/assets/js/app.js`**, same shapes, same tiers. **A green gate proves the Mock, not the backend.**
+    - **In the Mock, position is the permission**: a handler above the shared `if (!rec.admin)` line is public whatever it says inside. `gates/parity.mjs` reads those two gate lines as string literals — do not reword or reformat them.
+    - **When a gate infers a fact from proximity, prose becomes code.** A comment between two Mock handlers belongs to the handler above it as far as `gates/parity.mjs` is concerned, so **it may not contain a tier word** — put the sentence inside the handler it describes, or above the whole region and clear of any `action ===`. The P0 named `sheetUrl`, which nothing had touched.
+-   - **Parity is about SHAPES AND TIERS, and that is exactly its blind spot: it says nothing about the VALUES either half puts in a field.** **No check in the suite renders the published path at all.** Whenever a change could differ in what it *returns* rather than in its shape, drive the real thing with `ops/dev.mjs`.
++   - **Parity is proved only on branches the rig enters.** A Mock callback that calls `done(...)` and does not `return` it resolves `undefined`; the `moduleContent` branch did, and was unreachable on the preview (inline short-circuits above it) and live (the server answers) — visible only under a held load. Grep the Mock for `.then(function` callbacks that call `done(` without `return` (entry 206).
++   - **Parity is about SHAPES AND TIERS, and that is exactly its blind spot: it says nothing about the VALUES either half puts in a field, and nothing about a server handler that THROWS.** **No check in the suite renders the published path at all.** Whenever a change could differ in what it *returns* rather than in its shape, drive the real thing with `ops/dev.mjs`; a server-driven "call every action once and assert `ok`" smoke found a one-word `personOf`/`personRow` typo the whole rig had shipped green (28 Aug 2026, TEST-001). **Two halves can also agree on every shape and disagree on the ORDER they fill the fields in, which parity cannot see either: `netlify/actions/events.mjs` computed `e.spill` from `e.team` nine lines before `e.team` was assigned, under a comment claiming it sat after, while the Mock had the correct order under a comment claiming the server did — each half's comment was true about the other file (5 Sep 2026, H-07).**
+    - **A new action block in the Mock goes inside an IIFE** — `return (function () { … })();` — because the Mock is one very long closure and a hoisted `var` once killed sign-in from an untouched feature.
+    - **A shared CONSTANT needs the same treatment as a shared shape** — derive both from source, compare them as sets, and guard that neither is empty.
+-   - **A mock more permissive than the server is a second product**, and **a write path that drops part of its input returns what it dropped** — a silent skip plus `ok: true` costs someone their work.
++   - **A mock more permissive than the server is a second product**, and **a write path that drops part of its input returns what it dropped** — a silent skip plus `ok: true` costs someone their work. **A shared sanitiser is only as safe as its least string-like input: when one loop treats several buckets alike, list each bucket's value type and test the one that differs** — `String(raw)` over links, icons and styles stored the eight characters `[object Object]` for every style save from 7 to 28 Aug 2026, and no gate exercised a style save.
+ 3. **One copy of anything, ever — and that includes CONTROL FLOW.** **When you change a rule, grep for its message text and its predicate across client, server and Mock, and keep counting until the grep is exhausted — not until the count matches what you expected.** Finding two copies is not evidence there are only two. If a third copy is legitimate, say so in a comment at each site.
+    - **When a renderer starts escaping by default, the sweep has two halves — the stored values and the literal defaults at the call sites — and the second one is a grep, not a render diff.** Run `grep -nE '\b(ed|edb|edt)\("[^"]*", *"[^"]*&(amp|lt|gt|quot|#39);'` across `app.js` and every page file whenever an escaping rule changes. A render diff proves nothing changed and cannot prove that what changed was already wrong: all 31 routes rendered identically before and after, while `edb("app:signin:foot-legal", "Privacy, Terms &amp; Accessibility")` read as a visible entity to every member until he looked at the page. **This is the both-halves discipline applied to strings that never changed** — the copy gates fire on *changed* copy and cannot see these.
++   - **Equality of stored bytes is not equality on screen.** A db→git sweep that moves or retires an override by digest must render-check every field that ESCAPES — `note`, `q`, `title`, `desc`, anything painted through `ed()`/`esc()` that is not a `*Html`/`body` field — because "same as the file" can mean "equally broken": an `<a>` inside `links.json`'s note was certified correct by two digest comparisons and printed as a raw tag to every member (30 Aug 2026).
++   - **To find an escaping hole, follow the value from its store to its sink and name the branch that sanitises; a grep of files for `<` finds the author's tags, never the attacker's.** When one rendering helper is hardened, harden its whole family (`ed`, `edt`, `edf`) in the same pass or record why a sibling is exempt, and escape at the sink anything that is safe only because two unrelated conditions happen to hold — `edt()` stripped tags on its override branch only, so a stored resource name reached `innerHTML` unstripped from four sinks, and `edf()` shared the shape (30–31 Aug 2026).
++   - **A kv row that REPLACES a shipped list is a fork of the file that nobody merges.** `linkRegistry` and `contacts_list` are swapped in wholesale whenever a database copy exists, so every row added to the file after the last save is invisible on the live site — five SPILL links and three SPILL contacts shipped 24 Aug 2026 never appeared — and no gate can see it, because the preview has no database copy. In any session that edits one of those files, diff the live row against the file by id before the commit (the read of the `overrides` row is in `references/recipes.md`).
+    - **Before selecting a set of things by a shared name fragment, read the code that MINTS the fragment.** A prefix that reads as a designed namespace was generated from the enclosing function name, and a prefix rule would have blanked 69 member-facing strings. Test one count each way, then make the build REFUSE on "this key is used on both sides".
+ 4. **One field registry.** `netlify/lib/fields.mjs` is the only place a roster field is defined; template, parser, add-and-correct form and profile all generate from it. Adding a field anywhere else is the defect, not the shortcut.
+ 5. **An upload tops a roster up; it never empties one.** A blank cell leaves what is there alone; re-uploading the same file is a visible no-op (`nochange` is its own state); every row that *would* write shows old beside new with a tick box, and Apply posts `only: [addresses]`.
+@@ -140,11 +169,12 @@
+ 12. **Scope ceiling.** A members' site with a friendly tracker. No LMS, no roles beyond member/director/super, no email. Notifications are in-app only.
+ 13. **Anything that spends money, changes DNS, deploys, or publishes to members needs Nicholas.** Never `--dangerously-skip-permissions`.
+ 14. **A feature inventory is `grep -n` with the line printed, never `grep -l`.** Every hit resolves to one of three states before it is counted — **built**, **refused** (a comment or a ruling naming it), or **merely mentioned** — and a refused feature is the most valuable of the three, because it carries the reasoning. The "leaderboard" hit in `app.js` was rule 9's refusal.
++    - **A COUNT FROM A PATTERN IS A CLAIM ABOUT THE PATTERN FIRST. Before trusting it, run the pattern again with its qualifier removed and compare the two totals; if they differ, neither number is the answer until you know why.** Measured four times in one session, 5 Sep 2026, in both directions. Too tight: `find -name ".db.env"` cannot see an evicted iCloud copy, which is stored as `..db.env.icloud`, so three separate "nothing is in iCloud" conclusions rested on a pattern that excluded the only case being tested; `[data-crit="Confidental"]` in `gates/ux3.mjs` misspelled Confidential and had matched nothing for the life of the check; `\.ev-adm[ .{,:]` required a delimiter and so skipped `.ev-adm>summary`, `.ev-adm[open]` and `.ev-adm-body`, reporting 4 dead rules where there were 12. Too loose, on the correction: `\.ev-adm` also matches `.ev-admin`, the live class, reporting 20 where there were 12. **The failure is silent in both directions — the command succeeds, prints a number, and the number reads as evidence.**
+ 
+ ## Documents rot — every claim carries a date, and the numbers rot fastest
+ 
+ - **A page that makes a promise to members is the highest-risk drift there is — verify it against the code before anything else in the session.** The privacy notice, the accessibility statement, any security claim, any retention period. **For each factual sentence, name the file that would implement it and open that file. A promise with no implementing file is a finding, not a caveat — and it ships in the same release as the mechanism, never before it.** Two false sentences in `repo/modules/legal.json` survived every green suite, because no gate reads prose against behaviour.
+-- **Never write a gate count, a timing or a calibration figure into prose — write the command that produces it.** A caveat travels less far than the number it qualifies.
++- **Never write a gate count, a timing or a calibration figure into prose — write the command that produces it.** A caveat travels less far than the number it qualifies. Measured 3 Sep 2026: every one of the six governing documents carried a count the tree had moved past, a fortnight after the last edit.
+ - **A figure you have not measured is written `PENDING`.**
+ - **Cite the string, not the line number.** An asserted count is a claim to re-measure, never a work list to tick off.
+ - **A defect note is a lead once the file has moved** — re-verify any note older than the file's last change before acting, and correct it where it lives in the same session. **Same for a row in the ask ledger: a row written the same day as the work is the highest-risk kind.**
+@@ -156,29 +186,29 @@
+ ## The implementer's loop (what a brief buys)
+ 
+ 1. Read the brief and the one `QUEUE.md` item it names — the item, not the file. **Say in one plain sentence what you are building.**
+-2. **Take `BUILD-LOCK.md`** — re-read it from disk first, never a copy from session start.
++2. **There is no lock file.** `BUILD-LOCK.md` is gone; concurrency is the re-read-before-write rules below plus `node ops/commit_scope.mjs --snapshot` before any write-back.
+ 3. Copy the package into the container. `npm install`. Edit `repo/`.
+ 4. **Refold after every change.** 0.3 s. Never batch it, never skip it.
+-5. **If you are fixing a reported symptom, REPRODUCE IT FIRST.** Write the failing assertion, run it against the unmodified tree, and record what happened. A source-read produces a hypothesis, never a reproduction. **Record the non-reproductions as plainly as the reproductions**, keep their assertions as regression guards, and say nothing was fixed there.
++5. **If you are fixing a reported symptom, REPRODUCE IT FIRST.** Write the failing assertion, run it against the unmodified tree, and record what happened. A source-read produces a hypothesis, never a reproduction. **Record the non-reproductions as plainly as the reproductions**, keep their assertions as regression guards, and say nothing was fixed there. **And once it reproduces, COUNT ITS INSTANCES in the live store before ranking it or planning a repair** — H-07 reproduced on every run and had reached zero of 26 production rows, which retires the backfill and the urgency without retiring the fix (5 Sep 2026).
+ 6. **Verify** — `node ops/check.mjs`.
+-7. **Write the report file**, deliver the preview plus the changed repo and gate files, update `BUILD-STATE.md`'s `STATE` block — **compressed, not grown, if it passes ~12 lines.** Release the lock.
++7. **Write the report file**, deliver the preview plus the changed repo and gate files, and update the `STATE` block in `docs/WORK.md` — **compressed, not grown, if it passes ~12 lines.**
+ 
+ **Concurrency and hand-back:**
+ 
+-- **Re-read every file at the moment you write it, and never carry a body across a pause** — the lock is the second line of defence, not the first; a stale snapshot crossing a pause is a loss no mutex sees.
++- **Re-read every file at the moment you write it, and never carry a body across a pause** — there is no lock; a stale snapshot crossing a pause is a loss no mutex would see anyway.
+ - **Before writing back, re-list the target folder and compare mtimes against the moment work started** — anything newer is another writer's, and your write becomes a merge onto their version.
+ - **An append-only file survives on a fresh read alone; a queue or a state block needs an insert against a fresh read plus a byte-count check after.**
+ - **A staged or cached copy is not evidence about the file on disk.** Read the target on the device — size, hash, marker grep — before any overwrite, and prefer having the device write to a **new filename** first.
+ - **A whole-file repair must first prove the target is worse than the replacement.**
+-- **Once the bridge has dropped, every later write is best-effort**: assemble the whole output set, transfer it as ONE archive, unpack, then verify from the far side by regenerating something and comparing. Release the lock in the copy you hand back and say the on-disk copy may still be held.
++- **Once the bridge has dropped, every later write is best-effort**: assemble the whole output set, transfer it as ONE archive, unpack, then verify from the far side by regenerating something and comparing.
+ 
+ ## Verifying
+ 
+ `node ops/check.mjs` — **no deploy, no browser, costs nothing.** Source checks, **the real publishing build**, the
+-fast gates, eight backend suites each on a fresh database, and the docs budget; it **ends with a verdict line**, and
++fast gates, the backend suites each on a fresh database, and the docs budget; it **ends with a verdict line**, and
+ that sentence is the only thing that should ever start a deploy conversation. Building `public/` inside the runner is
+ the build run before the decision instead of after it. **The long suite runs only when Nicholas asks** — `ux3`,
+-`roundtrip`, `spacing`, `rules`, `integrity`, `states`, `editable`; offer it as one plain step, wait, and say plainly
++`roundtrip`, `rules`, `integrity`, `editable`, `skeleton` (`spacing` and `states` no longer exist, 28 Aug 2026); offer it as one plain step, wait, and say plainly
+ when a change genuinely needs it rather than letting silence imply it is safe. To run the fast gates outside
+ `check.mjs`, loop them — **`node a.mjs b.mjs c.mjs` runs `a.mjs` and hands the rest to it as arguments**:
+ 
+@@ -193,33 +223,39 @@
+ - **A calibration SKIP whose reason is a missing anchor is a finding at failure severity, naming the anchor.** A check that can no longer find what it checks has found something.
+ - **Run a mutation check before you finish** — break the thing deliberately and confirm the check fails **UNDER THE RIGHT NAME**; a check that goes red for a reason it does not name sends you to the wrong place with confidence.
+ - **A calibration has two halves — break it, and prove it is broken.** Grep for what you removed and confirm it is gone. Run the case against the *unbroken* build too, and **exclude `cal_*` by name from any source-scanning gate**, commenting what that costs.
+-- **A calibration that patches a source file restores in a `finally`, writes a marker file while it is broken, and the runners refuse to start while that marker exists.** **Restore to the string the calibration expects, never to a better rewrite** — a leaked break shipped in 68 commits and made the calibration a permanent no-op.
++- **A calibration that patches a source file restores in a `finally`, writes a marker file while it is broken, and the runners refuse to start while that marker exists.** **Restore to the string the calibration expects, never to a better rewrite** — a leaked break shipped in 68 commits and made the calibration a permanent no-op. **Measured again 5 Sep 2026: two copies of `cal_editable`'s own break, `.st-calibration{color:#123456}`, sat at lines 1–2 of `repo/assets/css/intranet.css`, committed since `2c7fcd7` and serving from the CDN. Because the break was already present, the calibration's expected string matched on the BASELINE, so it passed on the mutation it never made. The tell is cheap and general: run the gate on the untouched tree and confirm the calibration's expected finding is ABSENT before the break is applied.**
+ - **Take the pristine copy ONCE, before the first break, name it PRISTINE, and never re-take it inside the loop.** Restore in a trap, then re-run the unbroken suite against a number written down before calibration started.
+ - **Never chain a calibration behind a command whose success depends on a count** — `grep -c` exits 1 when the count is 0, which is exactly what a successful break produces. Use `;` and assert the grep separately.
+ - **A calibration's setup fails PER CASE, never per file** — snapshot lazily inside each case, so a deleted subject disables that case under its own name. **When a subject is deleted, prefer REPOINTING to an equivalent subject over deleting the case.**
+ - **Weaken the guard; do not delete the feature.** To prove an access check works, change the one declaration that grants it and require the probe to name the leak.
+ - **Hardening a guard tests the NO; the YES needs its own caller and its own assertion.** When a rule says "X is finished by doing Y instead", grep for the caller that performs Y and name it in the same edit — two whole modules once had no completion route while the page said "All skills complete".
+-- **When a ruling strands a feature, delete it.** Unreachable code accumulates real defects and its explanatory comment is read only by people already looking at the file, which is nobody.
++- **When a ruling strands a feature, delete it.** Unreachable code accumulates real defects and its explanatory comment is read only by people already looking at the file, which is nobody. **Dead CSS is the quiet case: `.ev-adm` was renamed to `.ev-admin` and left 12 rules matching nothing, one of them invisible behind a stray `}` that CSS error recovery discarded silently. Prove death by rendering — count the class on every route that could carry it — then delete the rules and KEEP the comments, which hold the reasoning for how the screen looks now (5 Sep 2026).**
+ - **Break each GUARD separately, not each defect.** If a single break stays green the guards are mutually masking: name each, or record that only their conjunction is tested. Check the fixture actually **reaches** the guard.
+ - **Write the must-not-break assertions before the fix, and record them green on the unmodified tree.** A reproduction invites the narrowest repair that satisfies it; an assertion added after the fix cannot tell "still correct" from "never exercised".
+ - **A gate calibrated only on its own generator's output has tested self-consistency.** At least one calibration input is built by hand from the contract. **Every false positive earns a negative case** — the exact string that fooled it, with the gate required to stay quiet.
+ - **Assert the rule in its own vocabulary — except where the platform repairs the mistake.** Where the platform silently repairs invalid nesting, an unknown attribute or a duplicate id, **assert the consequence** and label the cause-named check as the backstop it is.
+ - **When a check goes red because the design changed, re-derive it from the sentence it was defending, not from the number it printed. Never adjust a threshold to restore green.** If the defended sentence is no longer true, delete the check and name the ruling that retired it.
+ - **Anchor a slice's diff assertion on the slice's own commit, never on HEAD** — find it by subject (`git log --grep -1`), diff that commit against its parent, and fall back to the working tree only while the slice is uncommitted. **When a later slice genuinely removes what an earlier one protected, RETIRE the assertion in place** with a dated note naming which slice removed it and where the replacement lives. Four SOY verifies rotted in one session.
+-- **A browser gate's selectors are a claim about a screen somebody else owns; rebuilding a pane includes the gates that drive it.** A stale red trains people to stop reading, which is worse than an empty slot.
++- **A browser gate's selectors are a claim about a screen somebody else owns; rebuilding a pane includes the gates that drive it.** A stale red trains people to stop reading, which is worse than an empty slot. **A pane that starts building its rows LAZILY breaks every gate that reads them without opening one: `gates/roundtrip.mjs` reported "no `.ct-need` field in `#ct-rows`" on the contacts flow, and opening the disclosure on both the write and the read-back — a reload closes them again — returned it to PASS with the same 8/12 flows the previous revision had (5 Sep 2026).**
++- **An environment is generous about some properties and impossible for others — before writing a browser gate, say which way the rig errs for THIS property.** The folded preview inlines every data file, so a loading state never paints there; a skeleton gate written like every other browser gate walks 42 addresses green and empty. The hold-and-release technique that makes it measurable is in `references/recipes.md` (entry 203).
++- **When a browser gate reports an implausible NOTHING, suspect the instrumentation before the site.** A hash-only `page.goto` after a full load is a same-document navigation and runs no init script — put `about:blank` between; and `addInitScript` is permanent for its page, so a held load followed by a free load on one page is still holding (entry 205).
+ - **A reachability check on a third-party dependency is a proxy; the headers that govern framing are the thing.** Read `x-frame-options` and CSP `frame-ancestors` before budgeting any work that depends on an embed rendering — a 200 came back from an endpoint that can never paint.
++- **A header or a check shipped in observe-only mode names its reader in the same edit.** `Content-Security-Policy-Report-Only` with no `report-to` reported to nobody but an untracked rig script for a month (3 Sep 2026, observation 234); report-only with no reader is "off" with a better name.
+ 
+ **What a green result does and does not mean:**
+ 
+-- **A gate's result is its stdout, never its exit code.** They all print findings and exit 0, so an empty stdout means *did not finish*, never *found nothing*. Anything longer than the shell timeout runs under `setsid`; plain `nohup` dies with the tool's shell.
++- **A gate's result is its stdout, never its exit code.** They all print findings and exit 0, so an empty stdout means *did not finish*, never *found nothing*. Anything longer than the shell timeout runs under `setsid`.
+ - **A check that did not run reads exactly like a check that found nothing.** A gate must print a findings line, a tally or a verdict; its absence is reported as a failure under its own name. **When you add a check to a runner, run the runner before and after.**
+ - **The did-not-run detector is itself a check, and it is calibrated against the children by running them** — six checks printing another dialect were filed as non-runs, and one printing "10 passed, 6 failed" was filed as a non-run because the classifier tested *ran* before it tested *failed*. **Test `failed` first.**
+ - **A gate's tally line names every severity it can emit, including zeros** — a summary built as findings-P1-P2 makes a P0 unexpressible and the runner prints `ok` over one.
+ - **The marker a checker prints to prove it ran must be unreachable from the dead path.** Calibrate by running each check in its dead state and requiring the guard to fire.
+ - **An argument a runner does not understand is a hard error, and a runner may not re-enter itself** — a discarded bare argument ran the whole tier-2 registry, forked unbounded, survived a kill and left deliberate calibration breaks live in the tree. Add both guards: the stray-argument refusal and an env-var re-entrancy guard that crosses the process boundary.
+ - **Any check that can reach a real server names which server in its first line, and any runner that spawns one sets the target explicitly** — one suite defaults to the live site, and five wrong sign-ins in fifteen minutes locks that address out of production.
+-- **Two gates do not run at all, and quoting a runtime for them is quoting a fiction** — `verify_v8` dies at check 37 on the first-run tour overlay, and `gates/integrity.mjs` crashes above its own `try` on a path deleted with the Apps Script backend, so its "did not finish" reporter never fires.
+-- **Compare against a PRISTINE COPY, not a recorded baseline — and diff the listings, not the totals.** Extract to a second root, symlink the shared `node_modules`, run with `BSI_ROOT` pointed at each: a diff of totals says a number moved, a diff of listings names the string.
++- **A check that classifies its own workload as parallel is making a claim about what those checks WRITE, and `ops/audit.mjs` gets it wrong**: `sourceChecks = live.filter(c => !c.browser)` runs them in a lane pool under a comment saying source checks "read files and nothing else", while 18 of the registered `gates/cal_*.mjs` rewrite shared source and `cal_route_manifest` is registered `browser: false`. Serialize every calibration that writes, or give each its own disposable copy (5 Sep 2026, H-09).
++- **Compare against a PRISTINE COPY, not a recorded baseline — and diff the listings, not the totals.** Extract to a second root, symlink the shared `node_modules`, run with `BSI_ROOT` pointed at each: a diff of totals says a number moved, a diff of listings names the string. **Same discipline settles a CSS edit: dump every live CSSOM rule on both trees and diff — 4,391 rules became 4,392 when a "harmless" stray `}` was removed, which is how the suppressed rule underneath it was found (5 Sep 2026).**
++- **A finding reported against ANOTHER revision has two variables moving at once.** Build the second tree at the revision the finding was reported against and run the check on both: reproducing on neither means the runner, on both means code that did not change, on the newer one only means a regression the reporter could not have seen. `gates/editing.mjs` gave 77/0 on both `c9cab4b` and the reviewer's own `304b270` where 72/5 had been reported, while `gates/roundtrip.mjs` went 4 findings to 5 across the same pair (5 Sep 2026).
++- **Rank a screen by the tab stops a person walks, never by the nodes a script can count.** Before agreeing that a screen needs paging, count visible focusable controls inside `#view` with disclosures closed, on the revision under review and the one before it: Skills Guide is 3,426 nodes and fourteen tab stops on both (4 Sep 2026). Nodes, lines and bytes are what a script can count without a browser, which is why audits rank by them.
++- **A schema the renderer tolerates in two shapes is two schemas.** Run any tool that walks data against every file that holds it and read its output by eye once before trusting its counts — `quiz[].whyWrong` is a per-option list on one track and a single string on 31 questions (`references/data-shapes.md`), and a walker written against the list indexed the string character by character (28 Aug 2026).
+ - **A partial result must never read like a clean one.** A step that can only partly succeed refuses, or takes an explicit flag saying partial is wanted. Wrap every driving action so a timeout becomes a named finding, and print findings-so-far on the way out. **Before asserting a side effect did not happen, assert the call succeeded.** For every assertion, ask the cheapest way it could be green while the feature is broken.
+ - **A check that asserts something about "the repository" reads `git ls-files`, never the filesystem**, with a disk walk only as a stated fallback — his working folder carries 81 untracked files at the root, and a `*.md` glob would have failed `npm run check` over scratch paper.
+ - **An ignore rule only affects files git is not already tracking** — run `git ls-files -- <path>` first; if it prints, the fix is `git rm --cached` plus the rule.
+@@ -228,13 +264,13 @@
+ - **Prove a folder copy is disposable against HISTORY, not against the live folder** — `git log --all --pretty=format: --name-only | sort -u`.
+ - **A file-removal commit is accepted on TWO proofs, not one: the deploy is byte-identical AND every import in the tree still resolves.** "The deploy is unchanged" is a statement about `public/`; the harness is not in `public/`. The check is fifteen lines — walk every `.mjs`/`.js`, resolve every relative import against disk — run before and after.
+ - **Lanes may share a machine; they may never share a mutable root.** The older "one suite at a time" rule was never measured and is wrong — and it is still written in `TRANSFER.md`, `gates/README.md` and `repo/CLAUDE.md`, so say so when you meet it. The real constraint is the 6 MB folded preview: **nothing may refold while something is reading it.** One extracted copy and one `BSI_ROOT` per lane.
+-- **Adding a route means adding it to every gate's `ROUTES` list in the same edit** (`ux3`, `spacing`, `rules`, `editable`); `integrity.mjs` check 7c enforces it. Same for any `#/module/<id>` you create.
++- **Adding a route means adding it to every gate's `ROUTES` list in the same edit** (`ux3`, `rules`, `editable`; `spacing` is gone); `integrity.mjs` check 7c enforces it. Same for any `#/module/<id>` you create.
+ 
+ ## Deploying (only when Nicholas says go)
+ 
+ - **The site builds from `github.com/nicholas-badgersupports/bss-intranet` (private) on `main`. The publish command in this repository is `git push origin HEAD:main`, and it is Nicholas's to run, in person.** Never infer one from branch configuration: `git push -u origin <branch>` creates a new remote branch, deploys nothing, and makes every later bare push from that folder go to the wrong place silently. **Where a suggested command would change where future pushes go, say so in the same sentence.**
+-- **A push to `main` publishes to members and costs 15 credits; a push to any other branch is a free preview.** Reading a deployed site is free. Nineteen deploys in one day is what spent a month's allowance. Build locally, batch a phase, and **tell him what is in it before you push.**
+-- **TRAP:** `netlify.toml`'s skip rule watches `repo ops netlify netlify.toml package.json package-lock.json` — a commit of **pure tooling that touches `ops/`** still triggers a full paid build. **Run `git show --stat HEAD` before recommending a push** and say which paths will trigger.
++- **A push to `main` publishes to members and costs 15 credits; a push to any other branch deploys NOTHING unless branch deploys are switched on in Netlify** — his 31 Aug 2026 ruling says they are not; `docs/BUILD-AND-DEPLOY.md` still promises a free preview, so read the Netlify setting before relying on either. Reading a deployed site is free. Nineteen deploys in one day is what spent a month's allowance. Build locally, batch a phase, and **tell him what is in it before you push.**
++- **TRAP:** `netlify.toml`'s skip rule watches `repo ops netlify netlify.toml package.json package-lock.json` — a commit of **pure tooling that touches `ops/`** still triggers a full paid build. **Run `git show --stat HEAD` before recommending a push** and say which paths will. **And that rule watches PATHS, not output: a commit of pure comments under `repo/` builds and publishes a byte-identical bundle, because `ops/build_public.mjs` strips comments after the decision to build has been taken. Diff the built `public/` from HEAD and its parent before calling a push worthwhile (5 Sep 2026, `29c2482` — same version directory, zero changed bytes, one paid build).**
+ - **Before watching for a marker in a published file, build both trees and diff the published artefact — if it is byte-identical, no marker exists to wait for.** `build_public.mjs` strips comments and Mock code, so neither is ever a liveness marker, and a change living only in `netlify/` cannot be observed in the static bundle at all. **The observable is the deploy record's `commit_ref` plus `state: ready`;** behavioural confirmation needs a signed-in look or `ops/dev.mjs`.
+ - **Verify against the live URLs afterwards, never against the deploy's own "ready".** Three things that will waste an hour: an environment variable is invisible to the function until the next deploy · setting one as "secret" through the connector reports success and stores nothing · a failed migration blocks the publish, which is the behaviour you want.
+ - **Before promising anyone a public URL for a new file, read the three things that decide whether it travels — the publish directory, the copy allowlist and the ignore rules — not the folder listing.** Static files that must reach the CDN go in `repo/assets/<something>/`, never `public/` (regenerated, gitignored) and never `repo/assets/img/` (walked by `fold_preview.py`); a new file kind needs an entry in `ALLOW_EXT` in `ops/publish.mjs` with a reason beside it, or `copy()` drops it into a `skipped` list printed at the end of a build log nobody reads.
+@@ -258,6 +294,13 @@
+ Done-green is **`#2C5B42`** (7.83:1 white-on-green); `TRANSFER.md` §9's `#2E6B34` is the losing document and is still
+ wrong.
+ 
++**A BORDER TOKEN IS NOT A TEXT TOKEN, and that is the same family rule one level down.** `--line` (`#E8E0D4`, "the
++hairline. One border colour on this site") is 1.23:1 and `tokens.css` says so in its own comment. Two rules painted
++text with it — `.trn-meta .sep` directly, and `.cl-v` through `.cl-patch{--clT:var(--line)}` — because `--clT` drove a
++4px rail AND the version text from one variable. **When one custom property feeds two properties with different
++contrast requirements, split it** rather than recolouring the safe use: `.cl-patch` gained `--clV:var(--muted)` and the
++rail kept its hairline (5 Sep 2026).
++
+ **Ownership colours — colour means WHO OWNS THE THING, never what kind of thing it is.** Six hues and a fallback, and
+ never a seventh: Wellness & Support green `#2C6E4E` / tint `#E7F2EC` · Workshops blue `#1F5E86` / `#E8F1F8` · Craft
+ Nights orange `#A85207` / `#FBEEE1` · Engagement dark yellow `#8A6100` / `#FAF1DC` · Business purple `#6E4194` /
+@@ -273,7 +316,7 @@
+ **CSS rules that cost a session each:**
+ 
+ - **A component whose CSS reads custom properties it does not declare carries an implicit dependency on its ancestor.** Reusing it outside that ancestor is a defect until the tokens are re-declared at the new root. When lifting any component into a dialog, overlay or portal, list the custom properties its rules read and confirm each is declared at or above the new mount point.
+-- **CSS has no parse error, so after any CSS edit re-measure the property you edited on a rendered page** — a stray `*/` made the browser discard the following rules with every suite green and no console error.
++- **CSS has no parse error, so after any CSS edit re-measure the property you edited on a rendered page** — a stray `*/` made the browser discard the following rules with every suite green and no console error. **A stray `}` does the same and is even quieter: `components.css:2908` swallowed the rule beneath it, and "harmless, error recovery discards it" was repeated by two sessions before anyone dumped the CSSOM and watched the rule count change.**
+ - **A declaration that lost the cascade is indistinguishable from a fix by every method except measuring the rendered result.** Correct an ID-set rule at equal or higher specificity, or through a custom property the outranking rule reads — the custom property is the only form it cannot beat — and verify with `getComputedStyle`.
+ - **An attribute that selects styling is written by the code that knows what it is rendering, never derived from the address's shape** — a fall-through to a default that is itself a valid colour is unobservable.
+ - **A preview inlines the product's stylesheets so it can be opened alone, and those copies are scaffolding, not design — but a deliberate override is indistinguishable from a copy by SHAPE and separable only by VALUE against the shipped rule.** Before transcribing a preview's CSS, extract its selectors and diff the class names against `repo/assets/css/*.css`, triage every collision as *restated* (drop), *scoped override* (keep, under the screen's own root class) or *new*, and put the count in the report. 33 unscoped selectors, one of them a ruling.
+@@ -289,6 +332,6 @@
+ - **July 1 simulated** if anything year-scoped changed. No real member data anywhere. New images compliance-passed at full resolution. New copy passes the voice rules.
+ - The standing round trips, the quick a11y pass and the copy pass in `references/cases.md` all ran, and the screenshots taken were read.
+ - The report file is written; at a phase boundary, deploy or member-facing publish, the reviewer subagent ran; `git show --stat HEAD` checked before any push is proposed.
+-- Any exercised carve-out or newly locked decision recorded here in the same session — **and the closing question asked out loud: did this session pay for something a SKILL should hold?** A reproduction recipe, a defect class, a gotcha that cost more than ten minutes belongs here or in `references/cases.md`, not only in `BUILD-STATE.md`, which the next session reads twelve lines of. If the answer is no, say no in one line.
+-- `BUILD-STATE.md` updated and **compressed if over ~12 lines**; `BUILD-LOCK.md` released; anything needing Nicholas's hands listed explicitly; anything a preview cannot prove stated as **untested**.
+-- **Rule 0 honoured: this session shipped at least one visible site improvement** (and if it did not, that is stated as a failure) · the reply is jargon-free · it ends with **3–5 plain-worded steps and no more than five**.
++- Any exercised carve-out or newly locked decision recorded here in the same session — **and the closing question asked out loud: did this session pay for something a SKILL should hold?** A reproduction recipe, a defect class, a gotcha that cost more than ten minutes belongs here or in `references/cases.md`, not only in `docs/WORK.md`'s STATE block, which the next session reads twelve lines of. If the answer is no, say no in one line.
++- `docs/WORK.md`'s STATE block updated and **compressed if over ~12 lines**; anything needing Nicholas's hands listed explicitly; anything a preview cannot prove stated as **untested**.
++- **Rule 0 honoured: this session shipped at least one visible site improvement** (and if it did not, that is stated as a failure) · the reply is jargon-free · it ends with **3–5 plain-worded steps and no more than five**.
+\ No newline at end of file
+diff -ru pile1-base/badger-intranet-framework/references/cases.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-framework/references/cases.md
+--- pile1-base/badger-intranet-framework/references/cases.md	2026-08-26 04:09:22
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-framework/references/cases.md	2026-09-05 02:05:23
+@@ -150,6 +150,17 @@
+ 
+ ---
+ 
++### Principle: every path in a brief is absolute, and the implementer's first line back names its tree (entry 240)
++
++**Proof.** 4 Sep 2026. The batch-2 implementer was briefed with paths under `~`. Its `~` resolved to
++`/home/claude`; the orchestrator's was `/root`. It found no tree there, rebuilt its own baseline from scratch,
++and reported success against a tree nobody else could see — caught only when the patch it produced would not
++apply. The brief format had no rule about path form, so `~`, relative paths and `cd`-dependent paths all passed
++review. Two lines fix it: every path in a brief is absolute, and the implementer's first line back names the
++tree and the commit it started from, verified with `git rev-parse`.
++
++---
++
+ ## 3. Environment — the container, the bridge, the shared working folder
+ 
+ ### Principle: the device bridge cannot run this build — four failures, all presenting as the project being broken
+@@ -215,6 +226,78 @@
+ 
+ ---
+ 
++### Principle: the bridge's limits are no persistence, 120 seconds and no deletion — not "cannot run this build" (entries 238, 251)
++
++**Proof.** The four failures above are real and still true of the MOUNTED tree. What was never measured until
++3–4 Sep 2026 is what a scratch copy can do. The device shell has node v22.23.2, npm 10.9.8, python3 3.10.12,
++1.8–4.3 GB free under a writable `$HOME`, and a reachable npm registry. `rsync -a` of the package into
++`$HOME/work/v23` (excluding `node_modules`, `.git`, `public`, `docs`, `preview`, `_*`, archive, shots, brand,
++`* 2`, `* 2.*`) was 18 MB; a symlink to the mounted `node_modules` made `fold_preview.py` run in 1.19 s and write a
++file of exactly his preview's size (9,863,938 bytes, 81 images); `parity`, `portready`, `drift`, `coverage` and
++`placeholders` all ran there with `BSI_ROOT` on the copy, against a second pristine copy for the listing diff. On
++4 Sep the whole fold, build and gate suite ran there too. What does NOT work: nothing survives the end of a call
++(`setsid`, `nohup` and `disown` together did not keep `npm run check` alive; a tick-every-10s probe wrote two ticks
++and stopped) and every call dies at 120 seconds regardless of the timeout requested, which is why `ops/audit.mjs`
++and `gates/ux3.mjs` could not be driven to completion there. A capability bullet is a measurement with a date, and
++"cannot run this build" was two years of tooling out of date.
++
++### Principle: exclude Finder duplicates by name before any tar or diff through the bridge (entry 221)
++
++**Proof.** 28 Aug 2026. `tar` through `device_bash` failed with "Resource deadlock avoided" on 23 files named
++like `01-head 2.html`; `cmp` failed the same way, so they cannot even be compared with their originals. The tar
++had to be rerun with `--exclude '* 2.*'`, and six directories named `… 2` needed `--exclude '* 2'`. Separately,
++GNU tar's `--exclude 'docs/sources/**/*.xlsx'` did not match a spreadsheet directly under `docs/sources/` —
++write excludes as basenames — and a 19.6 MB tarball had to be split into 8 MB parts to cross the bridge.
++
++### Principle: headless Chromium in the Cowork sandbox needs one library obtained without root (entries 235, 251)
++
++**Proof.** `node_modules/playwright-core` 1.62.1 ships in the package but `~/.cache/ms-playwright` is empty in
++the sandbox, and after `node node_modules/playwright-core/cli.js install chromium-headless-shell` the launch
++still fails on `libXdamage.so.1`. Measured 3 Sep and again 4 Sep 2026: `apt-get download libxdamage1 && dpkg -x
++*.deb /tmp/libs/root`, then `LD_LIBRARY_PATH=/tmp/libs/root/usr/lib/aarch64-linux-gnu
++PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 node script.js`. In the same sandbox on 3 Sep, `document.fonts`
++reported Baloo 2, Montserrat and Caveat loaded from `fonts.googleapis.com`, contradicting the design skill's
++"unreachable" line — measure per session.
++
++### Principle: a lock the bridge cannot delete is cleared by rename, and checked for before leaving (entry 260)
++
++**Proof.** 5 Sep 2026. A plain `git status --porcelain` in a mounted folder printed `warning: unable to unlink
++'.git/index.lock': Operation not permitted` and left a zero-byte `.git/index.lock` behind. Read-only git kept
++working, so nothing looked wrong; the next `git add` or `git commit` — Nicholas's, in person — would have failed
++with "Unable to create index.lock: File exists". `rm` is unavailable there; `mv .git/index.lock
++.git/stale-index-lock-<date>` is a rename on the same filesystem and clears it in one command.
++
++### Principle: a delivered script anchors on the repo root it can measure, never on where it is filed (entry 243)
++
++**Proof.** 4 Sep 2026. `land-roundtrip.sh` opened with `cd "$(dirname "$0")"`, which lands in `_xfer/readpath/`
++rather than the repo root, so its own relative patch path doubled to `_xfer/readpath/_xfer/readpath/…` and it
++stopped at its existence check. Nicholas reported it as the third script in a row with a wrong `../` count. All
++three failed safely and he ran them from where the paths resolved; the recurrence is the finding.
++`cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"` is the anchor that is the same for the author and for
++whoever runs it, and running the script from two working directories before delivery is the test.
++
++### Principle: stage FILES, never directories, and assert the staged COUNT (entry 257)
++
++**Proof.** 5 Sep 2026. The rule "stages by name (never `git add -A`)" was quoted to Nicholas twice in one session;
++the commit command then handed him `git add -- docs/audit/2026-09-04/`. It swept 194 untracked files from another
++workstream into a commit about a version number's colour — 141 patch files across `batch3plus/patches` and
++`batch3plus-v2/patches`, 41 more in those folders, a penetration-test write-up never previously committed, two
++unrelated measurement reports: 205 files, 71,122 insertions. The pre-commit hook passed. `git diff --cached
++--name-only` was in the command and printed a directory's worth of ordinary-looking paths. A person reading the
++file count caught it; `git reset --soft HEAD~1` undid it because nothing had been pushed. A directory path IS a
++name to git and reads as one to the author; the count is the guard that stays readable.
++
++### Principle: re-read the state a question turns on at the moment the question goes out (entry 253)
++
++**Proof.** 5 Sep 2026. Nicholas reported `29c2482` as "committed locally, not pushed" and said he would push after
++a clean re-run. A multiple-choice question was built on that — hold it, or push it now — and he chose to hold.
++`git reflog show origin/main` then read `29c2482 … update by push`: the re-run had come back clean and the push had
++happened between his message and his answer. One option had also described the commit as changing no published
++byte, which was wrong on its face since it touched `repo/`. Read the reflog and the deploy record when the question
++goes out, and say which reading the options were built on.
++
++---
++
+ ## 4. Documents rot
+ 
+ **Everything a document says about the build is a claim with a date on it, and the numbers rot fastest.** Eleven
+@@ -351,6 +434,17 @@
+ correct and its subject was wrong.** A comment between two Mock handlers is inside the one above it: put the sentence
+ in the handler it describes, or above the whole region and clear of any `action ===`.
+ 
++### Principle: parity is proved only on branches the rig enters (entry 206)
++
++**Proof.** Under the skeleton gate's hold, four gated module pages settled on "Unable to Load Page" with all four of
++their files requested and answered. In `repo/assets/js/app.js` the Mock's `moduleContent` branch ends
++`return loadJSON(...).then(cb, cb2)` where each callback CALLS `done({ok:true, …})` and neither RETURNS it, so the
++Mock resolves `undefined` and `ensureData()` reads that as failure. The server half returns the pair correctly. Never
++seen because the only environment that runs the Mock is the folded preview, where `ensureData()` finds the file in
++`__INLINE_DATA__` two lines ABOVE the gated branch — the path is reachable only when the file is absent, a state the
++preview never has. A divergence on a path the proving rig short-circuits past is invisible to iron rule 2's green
++check. The parity question is not only "do the two agree" but "which branches has anything ever entered".
++
+ ### Principle: a new action block in the Mock goes inside an IIFE
+ 
+ **Proof.** The Mock is one very long closure: a `var items = []` in a new branch hoisted over a `function items()`
+@@ -421,6 +515,64 @@
+ 
+ ---
+ 
++### Principle: a schema the renderer tolerates in two shapes is two schemas (entry 213)
++
++**Proof.** 28 Aug 2026. `quiz[].whyWrong` is a per-option LIST on the phishing track and a single STRING on all 31
++compliance questions and on the two director-saved `quizov` quizzes; `quizHTML()` handles both behind
++`if (!Array.isArray(q.whyWrong))`, so nothing in the build noticed. A walker written against the phishing shape
++indexed the string character by character and produced rows reading "I", "n", "c", "o" — caught only by reading the
++output. The same tool found both saved quizzes carrying the correct answer as option A on all nine questions; that
++was the file's own state until `217cd01`, saved onto the live site an hour before the fix, and a saved quiz replaces
++the file's — the shipped-file-versus-live-override rule again. The shape note is in `references/data-shapes.md`.
++
++### Principle: a kv row that replaces a shipped list is a fork nobody merges (entry 214)
++
++**Proof.** 28 Aug 2026. `DATA.linkRegistry = ch.linkRegistry` and `DATA.contacts.contacts = SRV_CONTACTS` replace
++the shipped list wholesale whenever a database copy exists. The five SPILL link entries and three SPILL contact rows
++shipped 24 Aug at `861b3a4` had never appeared on the live site: the Link Addresses pane was saved 24 Aug 13:03,
++before that commit, and the contacts list on 19 Aug. The 21 Aug edit that typed the injury supervisor's name into
++a compliance paragraph was the same defect — the `{c12}` token could not resolve because c12 was not in the live
++list. No gate can see it: the preview has no database copy, so the shipped list always shows. Same family as the
++`kvGet(key, DEFAULT)` trap (§10) and the taxonomy trap. Rows of this kind: `contacts_list`, `linkRegistry`,
++`event_types`, `quizov`. The read of the `overrides` row is the kv-key check in `references/recipes.md`.
++
++### Principle: a shared sanitiser is only as safe as its least string-like input (entry 216)
++
++**Proof.** 28 Aug 2026. `adminSaveOverrides` ran `String(raw)` over links, icons and styles in one loop (the
++per-key merge of 7 Aug). Links and icons are strings; styles are objects (`{"width":"100%","height":"auto"}`), so
++every style save since the merge stored the eight-character string `[object Object]` and the widths and colours
++directors set were gone. The edit log held the last real values. No gate exercised a style save. Fixed in
++`netlify/actions/content.mjs` (`isStyleMap`, with the comment recording the class) by the DBGIT-2 queue item.
++
++### Principle: equality of stored bytes is not equality on screen (entry 229)
++
++**Proof.** 30 Aug 2026. A screenshot showed the live Links page printing a raw `<a href=...>` tag. `repo/modules/
++links.json`'s `note` holds an `<a>` string, rendered by `ed("module:links:note", …)` whose helper runs `esc()`
++unless a `raw` flag is passed — it is not. The value entered the file at `86aebd0`, a db→git sweep that moved a
++director's override verbatim; the 28 Aug `kv-cleanup.mjs` then listed it under `same:` and deleted the override. A
++value that never rendered as a link was twice certified correct, because both passes compared digests and never
++the rendered result. A whole-site sweep found the class twice more: `competencies.json` basic-listening q0–q2 carry
++`<strong>not</strong>` (authored 2 Aug, rendered escaped), and `home:reportText`'s default ends in a literal
++`&nbsp;` (a hard-coded default at `app.js:14305`, not an override — corrected by the owner).
++
++### Principle: follow the value from store to sink and harden the whole helper family (entries 230, 233)
++
++**Proof.** 30 Aug 2026. After the Links-note bug, a sweep grepped `repo/modules/*.json` and the kv text bucket for
++`<` and reported three cosmetic strings. The owner traced the data-flow instead and found a live stored XSS the grep
++could not: `edt(key, text)` stripped tags ONLY on the override branch — `return (v != null) ?
++String(v).replace(/<[^>]*>/g,"").trim() : text` — so a STORED value handed to `edt()` as its default reached
++`innerHTML` unstripped from four sinks (resource name at `app.js` 15504/15547, Wellness "what", Featured on three
++pages, an Executive link label). `adminSaveResources` is tier `admin` and `checkResources` only requires a non-empty
++name, so any director could store `Food Pantry<img src=x onerror=…>` and paint it on Home. He proved it by running
++the real render. 31 Aug: tracing the sibling `edf()` after SEC1 fixed `edt()` found the same override-branch gap plus
++`{name}` variables injected AFTER the strip; its safety rested on all 208 call sites escaping the result (75
++`esc(edf(...))`, four risky concatenations all wrapped), and `renderNotFound(page)` painted `location.hash` through
++`edf` unescaped, inert only because the URL serializer percent-encodes brackets in a fragment AND `parts[0]` is the
++one segment not decoded — two conditions, neither chosen for safety. A grep for `<` is a copy check; the security
++check is the enumeration of every `innerHTML`/`ed(…, raw)` sink and the branch that sanitises what feeds it.
++
++---
++
+ ## 6. The implementer's loop, concurrency and hand-back
+ 
+ ### Principle: reproduce a reported symptom on the unmodified tree first
+@@ -586,6 +738,27 @@
+ screen", and `editing.mjs` dies waiting for `.site-nav a[data-nav="account"]`. Neither is in tier 1, so the failures
+ had become weather. **A stale red trains people to stop reading, which is worse than an empty slot.**
+ 
++### Principle: an environment is generous about some properties and impossible for others (entry 203)
++
++**Proof.** The recorded lesson was that the folded preview is GENEROUS — it inlines every `modules/*.json`, so a
++cross-module feature passes every gate and ships empty. The loading state is the same trap pointing the other way:
++`routeNeeds()` returns an empty list when the data is already in hand, `skelArm()` is never reached, and the
++placeholder NEVER PAINTS on the preview. A skeleton gate written the way every other browser gate here is written
++would have walked 42 addresses, found nothing, and been green and empty. `gates/skeleton.mjs` holds the data and
++releases it in two steps (the recipe is in `references/recipes.md`); on 27 Aug it found 106 findings across 42
++addresses — 25 heights wrong, 21 wrong opening block, 13 picture strips with no pictures, 25 grids with no grid.
++A state that exists only while something is missing cannot be measured in a rig where nothing is ever missing.
++
++### Principle: an implausible NOTHING from a browser gate is the instrumentation, not the site (entry 205)
++
++**Proof.** Two wrong measurements an hour apart with one symptom. (1) `page.goto(FILE + '#/x')` after
++`page.goto(FILE)` is a same-document navigation: no reload, so no `addInitScript` runs, and the gate measured an
++uninstrumented page. `page.goto('about:blank')` between makes the next load genuinely cold. (2) `addInitScript`
++is permanent for its page: a gate that measured a held load and then a free load on one page reported every
++address after the first as drawing nothing, because the hold installed for the first was still holding. Neither
++raises an error; both are internally consistent and wrong. A page that never ran your script and a page still
++holding your hold look identical from outside.
++
+ ### Principle: a reachability check on a third-party dependency is a proxy (entry 1)
+ 
+ **Proof.** *A reachability check on a third-party dependency is a proxy; the headers that govern framing are the
+@@ -722,6 +895,28 @@
+ **Proof.** **`node a.mjs b.mjs c.mjs` runs `a.mjs` and hands the rest to it as arguments** — for many sessions that
+ one documented line meant only `parity` ever ran. `node ops/check.mjs` itself was measured at **25 seconds** on
+ 31 July 2026 and again on 1 August, in the container.
++
++---
++
++### Principle: rank a screen by tab stops, never by nodes (entry 250)
++
++**Proof.** 4 Sep 2026. An external audit ranked five screens as "mounting full collections before the user needs
++them" and led with Skills Guide at 3,426 view nodes. One probe across both revisions, signed in, disclosures
++closed: Skills Guide is 3,426 nodes and **14 tab stops** on both. The link registry was 610 tab stops at `304b270`
++and 211 at `c9cab4b`; contacts 155 → 22; the roster 211 → 116; the notice editor 113 → 80. The audit attributed
++610 to "all 75 disclosures open"; 610 is the closed-state cost. Two dozen lines of Playwright, counting visible
++focusable controls inside `#view`, is the measurement; see `audit-rig` for the two-column rule that came next.
++
++### Principle: retire a patch when it lands, and prove a series by blob comparison (entries 241, 256)
++
++**Proof.** 4 Sep 2026: `git apply --check *.patch` over 92 patches reported failures on most, and the failures
++were meaningless — patch 0035 expects the tree as 0034 left it, and `--check` gave it the base. The read-only
++proof of a series is `git ls-tree -r <candidate>` against `git ls-tree -r <verified>`, joined on path, every blob
++id equal; keep `--check` for one patch. 5 Sep 2026: three CSS patches landed in one evening, each re-cut against a
++moved tree under a filename describing intent — `fix-calibration-and-dead-evadm.patch` carried no calibration
++hunk, because by the time it was cut that change had already landed. Two spent files stayed on disk and still
++applied cleanly; `fix-contrast-brace-calibration.patch` overlapped hunks already in the index and would have
++double-applied. The terminal session caught it by reading, not by any tool: a patch file has no state.
+ 
+ ---
+ 
+diff -ru pile1-base/badger-intranet-framework/references/data-shapes.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-framework/references/data-shapes.md
+--- pile1-base/badger-intranet-framework/references/data-shapes.md	2026-08-25 23:37:52
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-framework/references/data-shapes.md	2026-09-05 02:05:23
+@@ -74,9 +74,18 @@
+ }
+ ```
+ 
++**Quiz shapes the renderer tolerates — two, and a walker must handle both.** On the compliance and
++phishing tracks (`compliance.json`, `phishing.json`) and on any quiz a director saves into `kv.quizov`,
++each `quiz[]` question carries `whyWrong`, and it is **`string | string[]`**: a per-option LIST on the
++phishing track, a single STRING on all 31 compliance questions and on saved `quizov` quizzes.
++`quizHTML()` in `app.js` takes the string branch on `if (!Array.isArray(q.whyWrong))` and the list branch
++otherwise, so the site never notices. A tool written against the list shape indexes the string character
++by character and prints rows reading "I", "n", "c", "o" (measured 28 Aug 2026) — run any walker against
++every file that holds the shape and read its output by eye once before trusting its counts.
++
+ Adding a training module or item automatically updates: home progress bars, "pick up where you left off," the module page, admin per-module columns, and the CSV export. Nothing else to wire.
+ 
+-Planned (phase C, per the 7/20 Skills Guide doc): `embed` (YouTube ID) rendered as a click-to-play facade — use static-site-kit's facade snippet, official Canva or established creators only, confirm each video embeds and plays before wiring.
++Planned (phase C, per the 7/20 Skills Guide doc): `embed` (YouTube ID) rendered as a click-to-play facade — use self-contained-preview's facade snippet (`references/facade-snippet.md`), official Canva or established creators only, confirm each video embeds and plays before wiring.
+ 
+ ## Links module (`type: "links"`)
+ 
+diff -ru pile1-base/badger-intranet-framework/references/layout.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-framework/references/layout.md
+--- pile1-base/badger-intranet-framework/references/layout.md	2026-08-25 23:33:08
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-framework/references/layout.md	2026-09-05 02:05:23
+@@ -1,7 +1,7 @@
+ # Document layout and package inventory
+ 
+ Which document is which, what each is authoritative for, and what the session reading budget is. Changed
+-2 August 2026. `SKILL.md` keeps only the rules that change behaviour; this file is the inventory.
++2 August 2026; the document table re-measured 28 August 2026. `SKILL.md` keeps only the rules that change behaviour; this file is the inventory.
+ 
+ ## Contents
+ 
+@@ -16,21 +16,27 @@
+ documents that say `cd site` are stale. **Confirm the version against the connected path at session start** — the
+ session that packages is never the session that opens.
+ 
+-## The documents
++## The documents — re-measured 28 August 2026
+ 
+-| Thing | File | Role |
++**`README.md`'s six-document table is the map.** `RUN.md`, `DEFECTS.md`, `BUILD-STATE.md`, `TRANSFER.md` and
++`OVERNIGHT.md` no longer exist; any document, handoff or memory line citing them is stale, including `QUEUE.md`'s
++own header, which still says `RUN.md` carries its index.
++
++| Your question | The answer is in | Note |
+ |---|---|---|
+-| **Operating contract** | **`RUN.md`** (37,852 B) | **Governing.** Carries the **QUEUE INDEX** — one row per open item. Amend *this*, never write a new prompt. |
+-| Acceptance criteria | `QUEUE.md` (46,823 B) | Full criteria per item. **You open ONE item, never the file.** |
+-| Open defects | `DEFECTS.md` | The defect list. |
+-| Work state | `BUILD-STATE.md` | Append-only. **Read the `STATE:BEGIN` block only** — ~12 lines. The body is history; grep it. |
+-| Backend detail | the backend reference in this folder, `docs/RUNBOOK___Netlify_Backend___20260730.md` | How the function and the database work. |
+-| Phase detail | `docs/Master_Prompt___…16phase___20260727.md` | Superseded as process; still the reference for a phase's original spec. Read what it decided; never run it. |
+-| State | `TRANSFER.md` | Authoritative for **decisions**, indicative only for **implementation** — grep the source before believing it. |
+-| Canonical code | `repo/` | The only thing you edit. Goes public. |
+-| Deliverable | `preview/Badger_Supports_Intranet_PREVIEW.html` | **Generated. Never hand-edit.** |
+-| Training source | `docs/sources/BIZ_ Compliance Training BW Draft (2026-07-28).pptx` | Content authority for the compliance training. |
+-| File map | `MAP.md` | Generated by `tools/make_map.py` **on the laptop, never in the container**. Answers *where is the file that does X*. |
++| What are the rules I must not break? | **`CLAUDE.md`** (4 KB) | Loaded automatically every session |
++| Where is the file that does X? | **`MAP.md`** (39 KB) | Generated by `tools/make_map.py` **on the laptop, never in the container**. Never hand-edit |
++| How does the system work? | `docs/ARCHITECTURE.md` (17 KB) | |
++| What is deployed, how is it built, what is generated? | `docs/BUILD-AND-DEPLOY.md` | Names a staleness gate for generated files that does not check them (entry 190) — read it as intent |
++| Which checks matter, and how do I run or add one? | `docs/CHECKS.md` (8 KB) | |
++| How does a design become a shipped screen? | `docs/PREVIEW-STANDARD.md` (10 KB) | Read before any preview; name the ruling you are about to overturn |
++| Why is it like this? | `docs/DECISIONS.md` (36 KB) | Decisions only; grep the source before believing an implementation claim |
++| What is being built next? | `docs/WORK.md` (29 KB) | |
++| The full item behind a queue row | `QUEUE.md` (136 KB) | Five parts per item: Why · Build · Accept · Files · Lane. **Open ONE item, never the file** |
++| Backend detail | `docs/RUNBOOK-backend.md` | The function and the database |
++| Canonical code | `repo/` | The only thing you edit. Goes public |
++| Deliverable | `preview/Badger_Supports_Intranet_PREVIEW.html` (9.8 MB) | **Generated. Never hand-edit.** Nothing may refold it while something is reading it |
++| Training source | `docs/sources/` | Content authority for authored training |
+ 
+ ## The reading budget
+ 
+diff -ru pile1-base/badger-intranet-framework/references/recipes.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-framework/references/recipes.md
+--- pile1-base/badger-intranet-framework/references/recipes.md	2026-08-25 23:40:40
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/badger-intranet-framework/references/recipes.md	2026-09-05 02:05:23
+@@ -10,6 +10,8 @@
+ - [Drive the published path, not the preview](#drive-the-published-path-not-the-preview)
+ - [Contact tokens — a name in authored prose](#contact-tokens--a-name-in-authored-prose)
+ - [Edit-mode-only figure slots](#edit-mode-only-figure-slots)
++- [Force a loading state to paint on the folded preview](#force-a-loading-state-to-paint-on-the-folded-preview)
++- [Read the live kv keys before explaining a live screen](#read-the-live-kv-keys-before-explaining-a-live-screen)
+ - [Add a content module](#the-task-list)
+ - [Port a self-rendering module · carry across authored training · editable pages · admin placement · roster ops · content-scanning gates · badges](#the-task-list)
+ 
+@@ -100,7 +102,7 @@
+ ## Edit-mode-only figure slots
+ 
+ **Carve-out to iron rule 7.** A slot with no picture shows a placeholder, an upload control and
+-a label — **in edit mode only**, so a member sees nothing and `verify_v8.mjs:961` stays green unchanged. **Prove both
++a label — **in edit mode only**, so a member sees nothing (`verify_v8.mjs`, whose check 961 this once satisfied, no longer exists — the rule stands on its own). **Prove both
+ sides.** Two fields, never one: **`brief`** never renders to a member and says what the picture must show plus the
+ content rules; **`caption`** is published and written when the image lands. **A brief published as a caption is a defect
+ — assert it cannot happen**, structurally (one function writes the figcaption and it reads `caption` alone), not by
+@@ -109,6 +111,41 @@
+ direct upload removes the full-resolution screening the manual handoff gave us, and Workday screenshots are exactly
+ where a real name leaks, so every uploaded figure gets one review pass before go-live. **`startEdit()` re-routes on the
+ way IN as well as out** — entering edit mode changes what the page *contains*, not just how it behaves.
++
++## Force a loading state to paint on the folded preview
++
++The preview inlines every `modules/*.json` into `window.__INLINE_DATA__`, so `routeNeeds()` returns nothing,
++`skelArm()` is never reached and the placeholder never paints. `gates/skeleton.mjs` (27 Aug 2026, calibration 8/8)
++measures it anyway:
++
++1. In a Playwright **init script** (it runs before the preview's own inline script), intercept the assignment of
++   `window.__INLINE_DATA__` with `Object.defineProperty`, strip the module files into a stash on the way in, and
++   shim `window.fetch` to hold the matching requests open.
++2. Release in **two steps**. First only the requests already outstanding — those are exactly what `routeNeeds()`
++   asked for — and read the page's height: that is the **hand-off** height, with its own reserved regions still
++   reserved. Then release everything else and read the **settled** height. A single release conflates the two and
++   reports every shape short by the height of an embed nobody was waiting on.
++3. Between addresses, `page.goto('about:blank')` — a hash-only `goto` is a same-document navigation and runs no
++   init script. Never do a held load and a free load on one page: `addInitScript` is permanent for that page.
++
++`BSI_SKEL_SOURCE_ONLY=1` answers the registry checks with no browser; `BSI_SKEL_ROUTES='#/x'` walks one address;
++`BSI_SKEL_DEBUG=1` prints every held request.
++
++## Read the live kv keys before explaining a live screen
++
++The shipped file is not the fact; the kv override is (two wrong diagnoses on 17 Aug, one on 24 Aug). `.db.env` at the
++package root carries the production database URL (written 27 Aug 2026 — its presence is state, check it). From the
++device shell, which could reach the database on 28 Aug (entry 209):
++
++```bash
++. ./.db.env
++node -e 'const {Client}=require("pg");const c=new Client({connectionString:process.env.DATABASE_URL,ssl:{rejectUnauthorized:false}});
++c.connect().then(()=>c.query("SELECT key FROM kv ORDER BY key")).then(r=>{console.log(r.rows.map(x=>x.key).join("\n"));return c.end()})'
++```
++
++Then read the `overrides` row's `text` keys for the screen in question. Contacts are `contacts_list`, not `contacts`;
++a `kvGet(key, DEFAULT)` default seeds an EMPTY store only. Recorded from entry 209's description of the check —
++the exact query shape is unverified here; the env-file name and the reachable host are measured.
+ 
+ ## The task list
+ 
+diff -ru pile1-base/bss-intranet-copy/SKILL.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/bss-intranet-copy/SKILL.md
+--- pile1-base/bss-intranet-copy/SKILL.md	2026-08-25 23:54:58
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/bss-intranet-copy/SKILL.md	2026-09-05 02:05:23
+@@ -110,6 +110,10 @@
+ - *"Unable to Save. Describe the photo so it works with a screen reader."*
+ 
+ Never a bare instruction (*"Add a name before going on."*), never a diagnosis of the person, never an apology.
++**Where this skill owns the error sentence, do not use native `required` or `pattern` on the field** — the
++browser blocks submit and prints its own words ("Please fill out this field"), the handler that prints the
++approved sentence never runs, and a gate that only checks the dialog opens and closes passes with the error text
++empty (3 Sep 2026). Validate in code and assert the sentence in the gate.
+ Where `references/approved-wording.md` already holds a sentence for the same fact pattern, that sentence's operative
+ clause survives verbatim and only the lead changes to match the action.
+ 
+@@ -297,12 +301,15 @@
+ package, not in this skill** — run them from the package root:
+ 
+ ```
+-python3 tools/export_copy_review.py --repo repo --out out/copy-review/     # 14 CSVs
+-python3 tools/import_copy_review.py --repo repo --csv out/copy-review/     # applies them back
++python3 tools/export_copy_review.py --help
++python3 tools/import_copy_review.py --help
+ ```
+ 
+-Mechanics, schemas, output conventions and the validation battery are in
+-`references/round-trip.md`. Read it before running either half.
++**The tools are the authority on their own flags and columns — run `--help` before quoting either.** A
++restated interface is a second copy of it and rots the moment the tool moves: this file once said the
++exporter wrote 14 CSVs of eight columns into a folder, and running that line crashed on a tool that writes one
++file of ten columns (28 Aug 2026). What the tools cannot say — why, the protections, the output convention and
++the validation battery — is in `references/round-trip.md`. Read it before running either half.
+ 
+ ## Ambiguity — pause, never guess
+ 
+diff -ru pile1-base/bss-intranet-copy/references/round-trip.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/bss-intranet-copy/references/round-trip.md
+--- pile1-base/bss-intranet-copy/references/round-trip.md	2026-08-25 23:26:04
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/bss-intranet-copy/references/round-trip.md	2026-09-05 02:05:23
+@@ -4,39 +4,40 @@
+ package. Neither is site code; both are tooling.
+ 
+ ```bash
+-# out ─ 14 numbered CSVs, one per area, ~2,900 rows
+-python3 tools/export_copy_review.py --repo repo --out out/copy-review/
+-
+-# back ─ applies New text / Delete? to repo/, refuses anything stale or protected
+-python3 tools/import_copy_review.py --repo repo --csv out/copy-review/
++python3 tools/export_copy_review.py --help     # the exporter's flags and its docstring's plain run
++python3 tools/import_copy_review.py --help     # the importer's flags, --dry-run and --verify-only
+ ```
+ 
++**The tools are the authority on their columns; run `--help` and read the docstring before quoting them.**
++This file does not restate the schema, because it did once and was wrong within a fortnight: it described 14
++numbered CSVs of eight columns written into a folder, and the documented command crashed with
++`IsADirectoryError` against a tool whose `--out` is one file (28 Aug 2026). As read that day, the exporter's
++docstring says *"one CSV, every string on the intranet, who wrote it"* with a plain run and a `--diff-pre` join
++against the first run's `_pre.csv`; its `COLUMNS` list is the schema. The importer's docstring names the three
++write-back families, its two refusals and the `*_Rewritten.csv` convention it reads. **If the exporter's column
++names and the importer's expected columns disagree on the day, stop and put the mismatch to Nicholas before
++importing anything** — a returned sheet in a schema the importer does not read is silently all-Keep.
++
+ `out/` is gitignored on purpose: **the exporter is the artefact, its output is not.** Sheets are
+ rebuilt on demand and never committed.
+ 
+-## The schema
++## The decision convention
+ 
+-Eight columns, in this exact order:
++Whatever the column names on the day, three decisions and only three, and the anchor is never edited:
+ 
+-`No. · Key · Where · Kind · Old text · New text · Delete? · Changed today — was`
++- **Keep** — the decision column says Keep (or the output columns are both blank in the older two-column form).
++- **Change** — the complete final replacement goes in the rewrite column; never byte-identical to the source.
++- **Cut** — the rewrite column blank and the cut marker set. Never both a replacement and a cut.
++- **`Key` is the anchor and must never be edited.** Everything outside the decision and rewrite columns is
++  immutable: headers and their order, row count, row order, `Where`, `Kind`, source text, historical text,
++  delimiter, quoting, embedded line breaks, encoding, BOM behaviour, line endings. The current-text column is the
++  authoritative source; any "changed / was" column is historical evidence only.
+ 
+-- **`Old text` is the authoritative source.** `Changed today — was` is historical evidence only and
+-  is never the source.
+-- **Keep** — leave `New text` and `Delete?` both blank.
+-- **Change** — the complete final replacement goes in `New text`; `Delete?` stays blank.
+-- **Cut** — `New text` blank, a lowercase `x` in `Delete?`.
+-- Never both. A replacement is never byte-identical to `Old text`.
+-- **`Key` is the anchor and must never be edited.** Everything else outside the two output columns is
+-  immutable: headers and their order, row count, row order, `No.`, `Where`, `Kind`, source text,
+-  historical text, delimiter, quoting, embedded line breaks, encoding, BOM behaviour, line endings.
++Earlier batches carried other column sets (eight columns with `Old text · New text · Delete?`; nine with
++`Current text · Your new text · Keep / Change / Cut`). **If a returned sheet's output convention cannot be
++established from the file, a prior completed batch, or a saved rule — stop and offer Nicholas two or three
++concrete conventions. Never invent one.**
+ 
+-A nine-column variant exists from an earlier batch (`Key · Tab · Where · Kind · Who wrote it ·
+-Current text · Was (before today) · Your new text · Keep / Change / Cut`). There, `Current text` is
+-the source, Keep copies it forward exactly, and the decision goes in the last column. **If a third
+-schema appears and its output convention cannot be established from the file, a prior completed
+-batch, or a saved rule — stop and offer Nicholas two or three concrete conventions. Never invent
+-one.**
+-
+ ## Where a key actually lives
+ 
+ Two write-back families, and only two. `server_rows()` returns nothing — `repo/apps-script/Code.gs`
+@@ -80,6 +81,14 @@
+ Tokens and markup — placeholder multisets match · emails, hrefs, URLs, phone numbers, routes,
+ filenames, ids and classes still present · **every numeric difference listed and resolved by hand** ·
+ HTML parses with equivalent tag balance · functional attributes untouched · Unicode renders.
++
++Cross-references — **for every changed row whose Kind is a title or heading, grep the SAME module file for the
++old text and list every hit that was not also changed; report the count even when it is zero.** A validator
++that checks rows one at a time cannot see a relation between two rows: the 10 Aug review renamed the phishing
++section and module titles ("The quiet one" → "The Conversation Starter", "Two Messages We Actually Got" → "Two
++Messages We Received") and twelve of fifteen source notes plus all six "Related and policies" links still
++carried the old names, every one a rendered string a member reads, every one passed by the per-row gates
++(28 Aug 2026).
+ 
+ Semantic — no invented fact, requirement, deadline, authority, instruction or safeguard · no changed
+ modal, negation, actor, exception or consequence · no changed correct answer or assessment
+diff -ru pile1-base/master-prompt-writer/SKILL.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/master-prompt-writer/SKILL.md
+--- pile1-base/master-prompt-writer/SKILL.md	2026-08-26 00:27:46
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/master-prompt-writer/SKILL.md	2026-09-05 02:05:23
+@@ -28,13 +28,14 @@
+    success looks like. State the effort posture ("deep task; thorough beats fast") and the
+    deadline posture explicitly — "no deadline, quality is the constraint" stops a future session
+    inventing urgency.
+-   **And a time estimate — mandatory, no exceptions.** A headline figure for the whole prompt, in
+-   concrete units and in two branches so it survives contact with reality: *"20 minutes if the
+-   gates are green; an afternoon if the backend needs redeploying."* Never "quick", never "a
+-   while", never one number that pretends the bad case does not exist. Estimate the **person's**
+-   time, not the model's — the question being answered is "can I start this tonight?" A prompt
+-   delivered without estimates is delivered incomplete; the session that notices adds them rather
+-   than working around them. Standing instruction from Nicholas, 3 August 2026.
++   **NO TIME ESTIMATES, of any kind, anywhere in the prompt.** Reversed 14 August 2026 and
++   re-confirmed 28 August 2026; it is now Nicholas's account preference, and it replaces the
++   "a time estimate is mandatory, no exceptions" instruction of 3 August 2026 that stood in this
++   section for three weeks after he had cancelled it. Describe work by **what it is and what it
++   depends on** — "blocked until the backend redeploys", "one screen, one gate run" — and name a
++   large job as large by what makes it large, never by how long it runs. A **recorded** figure is
++   not an estimate and stays: a gate's measured runtime is a fact about that check and belongs
++   beside it.
+ 4. **Context / architecture.** The facts the model needs: background, chosen approach, pointers
+    to living documents (status files, locked-decision records). Say "adapt if you have a better
+    idea, and say why."
+@@ -84,7 +85,7 @@
+ 
+ **Every long-running master prompt therefore carries a queue:** an explicitly ordered,
+ self-contained list of remaining work, each item stating what it delivers, its acceptance
+-criteria, what it is blocked on, and **how long it takes** — in concrete units, two branches. It must be readable *without* the phase narrative. Once the
++criteria, and what it is blocked on. It must be readable *without* the phase narrative. Once the
+ queue exists, the phase document is demoted to reference-for-detail — it is where you look up how
+ a phase was specified, not where you look up what to do next.
+ 
+@@ -109,12 +110,11 @@
+   not the file"* is worth more than any amount of "be concise." Anthropic's own guidance is the
+   authority here: a bloated always-on file causes the model to ignore the rules inside it (target
+   **under 200 lines**), and knowledge needed only sometimes belongs in an on-demand skill instead.
+-  **State this as a correctness rule, not a courtesy** — the cost is measured in accuracy, not
+-  minutes: the identical task moved from a ~300-token prompt into ~113 k tokens of context loses
+-  **20–40 percentage points** (Chroma, 18 models incl. Claude Opus 4), a single distractor
+-  measurably hurts, and models score **higher on shuffled than on logically coherent** context at
+-  the same size. "It is long but well organised" is not a mitigation. See cross-cutting principle
+-  **P7**.
++  **State this as a correctness rule, not a courtesy** — the cost is measured in accuracy: the
++  identical task moved from a ~300-token prompt into ~113 k tokens of context loses **20–40
++  percentage points** (Chroma, 18 models incl. Claude Opus 4), a single distractor measurably
++  hurts, and models score **higher on shuffled than on logically coherent** context at the same
++  size. "It is long but well organised" is not a mitigation. See cross-cutting principle **P7**.
+ - **Every fact lives in exactly one document.** A consolidating pass must *delete* duplicated
+   facts from the losing documents, not merely add them to the winner — and leave a **supersession
+   banner in place at the top of each loser** so a reader who lands there is redirected rather than
+@@ -141,8 +141,9 @@
+   in the prompt as a rule, and require a session that produced only tests, tooling or documents to
+   report itself as failed rather than as progress.
+ - **Split verification by measured cost.** Run the cheap tier unasked; offer the expensive tier in
+-  one sentence and wait. State the measured duration of each. Anything the expensive tier did not
+-  cover is reported **untested**, never as passing.
++  one sentence and wait. State each tier's **recorded** cost — a measured runtime is a fact about
++  the check, not a forecast, and it is what makes the split decidable. Anything the expensive tier
++  did not cover is reported **untested**, never as passing.
+ - **Any protocol corrected twice should be reviewed for deletion, not corrected a third time.**
+ - **Prefer a mechanism to a rule.** A rule in a document is advisory; a script that fails is not.
+   Where a budget matters — instruction-file size, session-start reading cost, duplicated facts —
+@@ -159,6 +160,10 @@
+   tool choice for **+9.5 pp** (vendor evaluation, disclosed; directional). Spend the marginal budget
+   on **a different reader, not another check** — an independent verifier rescued 6 tasks where the
+   same model self-checking rescued 2. See cross-cutting principle **P8**.
++- **A reviewer asked to find gaps will find some, whether or not they are there.** Anthropic's own
++  guidance: chasing every finding produces extra abstraction layers, defensive code and tests for
++  cases that cannot happen. Brief every adversarial reader to flag only what affects correctness or
++  a stated requirement, and to mark everything else optional.
+ 
+ ## Order the phases so the thin slice deploys first
+ 
+@@ -171,8 +176,8 @@
+ DORA's research programme is the authority: working in small batches **amplifies** AI's positive
+ effect on product performance and **counteracts** the delivery instability AI introduces, and the
+ diagnostic is that a change is **releasable before the feature is complete**. An integration deferred
+-to the end is by definition a batch that cannot be released, so feedback time on everything inside it
+-is unbounded until the day you deploy. What accumulates in that gap has been measured — +154 % PR
++to the end is by definition a batch that cannot be released, so feedback on everything inside it is
++unbounded until the day you deploy. What accumulates in that gap has been measured — +154 % PR
+ size and +91 % review time on high-AI-adoption teams; duplication +81 % and error-masking constructs
+ +47 % across 623 M changes (both vendor-run, directional) — and error-masking is exactly what survives
+ in a path nothing ever executes. See cross-cutting principle **P6**.
+@@ -193,6 +198,9 @@
+   gracefully under a partial view; negative findings invert.
+ - **Any claim of the form "X does not exist / is never called / is unreachable" must name the
+   file that would contain X and confirm that file was actually read.**
++- **An empty search result is evidence about the pattern, not only about the tree.** Four patterns
++  in one session excluded the very case they were counting. Re-run the pattern with its qualifier
++  removed and compare the totals before writing the absence down.
+ - **The same rule governs facts, not only code.** A claim that a fact is unresolvable must name
+   the places that would record it — the gates, the coverage index, the state block — and confirm
+   each was searched. Before writing any owner-facing question into a prompt, grep those places for
+@@ -236,6 +244,9 @@
+ - **Delegated decisions from run logs are surfaced for ratification, never silently built on** —
+   if an earlier agent decided something the owner never ruled on, the prompt asks; once ruled,
+   the ratification is written in with its reasoning.
++- **Re-read the state a question turns on at the moment you ask it.** A question put to the owner
++  about holding a commit was answered after the push had already happened; the tree said so and
++  the narrative did not.
+ 
+ ## Attachments as authorities
+ 
+@@ -262,6 +273,17 @@
+ bad answer; it is an unreachable output format discovered after the expensive part. Any prompt
+ meant to survive a session boundary carries the resume block, not only a closing summary.
+ 
++**Name the runtime's hard limits, not only its formats.** A per-call time ceiling, a shell whose
++writes are unreliable, a sandbox with no network: each turns a correct instruction into an
++impossible one. State the limit beside the step it constrains, and pick the runtime that can
++actually finish the step.
++
++**A prompt's statement that a tool reaches a host is a measurement, not a description.** Every
++tool-against-host pairing the prompt relies on is exercised once, from the runtime that will run it where
++possible, before the prompt ships, and the result and its date go in the prompt beside the fallback. One
++prompt named `WebFetch` on the intranet as a live-read method; the site's `robots.txt` reads `Disallow: /`
++and the tool obeys it, so the rule was dead on the day it was written (28 Aug 2026).
++
+ ## Framing rules for governance deliverables
+ 
+ - State whether the deliverable supports an **informational item or a decision item**, and frame
+@@ -301,6 +323,9 @@
+   superseded decision is worse than omitting one — the recipient believes it has authority to
+   overturn a rule that was never made, and stops looking for the real constraint.
+ - **Give the old document one surviving role, or none.**
++- **A rule the owner has reversed is the same defect as a stale path, and this skill has carried
++  one.** Before quoting any standing instruction from this file, check it against his current
++  preferences; a rule that names its own date is not thereby current.
+ 
+ ## Merging several prompts into one
+ 
+@@ -331,11 +356,24 @@
+ a named off-switch config flag · the one-sentence honest limit in the code header, the operator
+ checklist, and the delivery message, plus the upgrade path to real enforcement.
+ 
++**The prompt's own mechanisms are held to the same rule.** Any containment the launch line provides — an
++allowlist, a disposable copy, a disabled push URL — is described with its limit in the same sentence, and
++the adversarial pass is briefed to attack the containment claims first, before the code claims. A first
++draft claimed an allowlist "can write only inside docs/audit/" while `Bash(node:*)` allowed any file write
++and any network POST; 30 of 309 checked claims were wrong (28 Aug 2026).
++
+ **Records and "make it convincing."** When asked to backfill or polish a record (a changelog, a
+ history, a log), convincing means **specific and traceable to real recorded changes** — build it
+ from the actual run logs and state documents, invent nothing, and route gaps back to the owner.
+ A fabricated record is never the deliverable; a well-written true one satisfies the same ask.
+ 
++**Reword forward into the records; append to the logs.** A report or handoff states what is true now and
++is updated in place; a log states what was true when it ran and gets a dated footer, never a substitution.
++When a commit is reworded, update the records to the new sha and append "amended to <sha>, tree unchanged"
++to the logs — and never find-and-replace a 7-character sha unanchored, because it lives inside every
++40-character sha that contains it: one substitution turned a full sha in `logs/git-state.txt` into a hash
++that never existed (31 Aug 2026).
++
+ **Port-ready surfaces.** Where the owner sets a no-unfinished-markers rule, distinguish two
+ things: draft markers ("draft," "to be edited," "coming soon," thin-page confessions) are
+ banned from the product — finish it or leave it out; **provenance statements** (who wrote this,
+@@ -368,7 +406,13 @@
+   box, a screenshot actually read). Unverified = say so. A gate's result is its **stdout**, not
+   its exit code, when the suite prints findings and exits 0. Fresh-context verifier subagents at
+   phase boundaries, briefed to break the work.
+-- **Calibrate every new check** against a deliberately broken input before trusting it.
++- **Every claim about what a run did to the outside world is read back from the artefact that
++  holds the evidence** — the remote's reflog, the host's current deploy, the sent folder — never
++  from memory of the run. The negative claim needs this more than the positive one, because
++  nothing inside a session contradicts "nothing was pushed".
++- **Calibrate every new check** against a deliberately broken input before trusting it, **and
++  confirm the calibration's expected finding is ABSENT on the untouched tree** — a calibration
++  whose finding is already true passes on its own baseline and proves nothing.
+ - **Narrow pause criteria.** Destructive/irreversible, paid, real scope change, or genuinely the
+   user's decision. Otherwise end to end.
+ - **Ask, don't assume** on user-owned decisions.
+@@ -384,16 +428,20 @@
+ - [ ] Leads with why; outcome-focused; no step lists the model must obey (acceptance criteria
+       bind, mechanisms are examples)
+ - [ ] Effort and deadline posture stated ("thorough beats fast"; real deadline or "no deadline")
+-- [ ] **Time estimate present at BOTH levels** — a headline figure for the prompt and a figure on
+-      every queue item, each in concrete units with a two-branch form. A queue item without one is
+-      an incomplete item.
++- [ ] **No time estimate anywhere** — not in the header, not on a queue item, not in the closing
++      message. Work is described by what it is and what it depends on. A **recorded** runtime
++      quoted beside the check that produced it is a measurement, not an estimate, and may stay.
+ - [ ] Evidence-grounded progress instruction; stdout-not-exit-code where it applies
+-- [ ] Verification via fresh-context subagents for long builds; calibration required
++- [ ] Verification via fresh-context subagents for long builds; calibration required, and the
++      calibration's expected finding confirmed ABSENT on the untouched tree
++- [ ] Every adversarial reader briefed to flag only what affects correctness or a stated
++      requirement, with everything else marked optional
+ - [ ] Memory/status file specified and updated same-session, **and a closing step asking whether
+       anything learned belongs in a skill**
+ - [ ] Explicit boundaries on unrequested actions; narrow pause criteria
+ - [ ] Never instructs the model to show/echo its reasoning
+-- [ ] Output format specified where it matters; constraints concrete
++- [ ] Output format specified where it matters; constraints concrete; the target runtime's hard
++      limits named beside the steps they constrain
+ - [ ] Attachments named with authority roles
+ - [ ] Gate/auth/review mechanisms state honest limits; client-reported controls ship the
+       three-part package
+@@ -423,7 +471,7 @@
+       FACTUAL ERRORS first, ahead of checklist conformance
+ - [ ] Findings shipped as verify-don't-trust, with the prior error rate stated
+ - [ ] If recon used subagents: whole tree staged, absence-claims name the file that would
+-      contain the thing
++      contain the thing, and every empty search re-run with its qualifier removed
+ - [ ] Backfilled records traceable to real sources; nothing invented
+ - [ ] Operated projects specify the doc set, placeholders filled once known
+ - [ ] Interview answers written in as decided with do-not-re-open; question budget for the
+@@ -431,7 +479,9 @@
+ 
+ ## Project profiles
+ 
+-Org-specific defaults; apply the matching profile, add profiles as projects recur.
++Org-specific defaults; apply the matching profile, add profiles as projects recur. **Grep every
++filename a profile names against the actual tree before quoting it** — a profile's paths rot
++exactly like a handoff's anchors.
+ 
+ **Friends of Badger Supports (FoBS).** Locked decisions live in `Build Status & Locked
+ Decisions.md` on the shared drive — point to it and forbid rewriting locked language. UW
+@@ -442,42 +492,38 @@
+ **Board/governance document production.** Attachments-as-authorities triad; informational-vs-
+ decision framing; house-style-conformance before delivery.
+ 
+-**Badger Supports Intranet.** **`RUN.md` at the package root is the governing document as of
+-30 July 2026** — it carries the 60-second start, the four operating rules, the two verification
+-tiers, the queue (Q1–Q11), the waiting-on-a-person table, the open defects and the coverage index.
+-A new prompt for this project **amends `RUN.md`**. Superseded by it, by name: `START-HERE.md`, the
+-sixteen-phase master prompt (phase *content* survives in the queue; it remains the reference for a
+-phase's full narrative), the Claude Code migration prompt (only its Phase 3 survives, as Q8), and
+-every earlier master prompt in `docs/`.
++**Badger Supports Intranet.** A profile that restates the package's facts rots faster than the
++package's own bootstrap — every fact in the previous version of this paragraph was true when written
++(`RUN.md` governs, five tier-1 gates, `verify_v8` at 582 s, `BUILD-STATE.md`'s state block) and every one
++steered a draft wrong until the folder was opened (28 Aug 2026). So this profile holds only pointers and
++the two things the package cannot say about itself:
+ 
+-Authority order: Nicholas in the session · `RUN.md` · `repo/` source · the installed
+-`badger-intranet-framework` skill and project memory `badger-supports-intranet.md` ·
+-`BUILD-STATE.md`'s `STATE` block (its body is history — **read the top ~30 lines, never the file**)
+-· `TRANSFER.md`, decisions only. `repo/` is the only edit surface; the preview is generated. Style
+-authority style.badgersupports.org; public-site wording transcribed, never paraphrased.
++- **Read `README.md`'s table first** — it names the document that answers each question (`CLAUDE.md` for the
++  rules, `MAP.md` for where a file is, `docs/WORK.md` for the state block and what is next). The queue is
++  `QUEUE.md`, read by `grep -n '^## ' QUEUE.md`, never whole. `RUN.md`, `BUILD-STATE.md` and `TRANSFER.md`
++  no longer exist (checked 6 Sep 2026); a document citing any of them is stale.
++- **Run `npm run check` for tier 1** and read its verdict line; **`node ops/audit.mjs --list`** prints what
++  tier 2 registers and would run. Gate names, counts and runtimes come from those commands on the day, never
++  from this file. Every gate prints findings and **exits 0 — read stdout.** Lanes may share a machine, never
++  a mutable root.
++- `repo/` is the only edit surface; the preview is generated. Deliver the folded preview **plus changed repo
++  and gate files** (the standing master-prompt exception to preview-only).
+ 
+-Recipient ritual: find the package (mounts differ by client — the location line has been wrong
+-four times, so confirm against the connected path), read the `STATE` block, take the top unblocked
+-queue item, **say in one plain sentence what you are building**, build it. Deliver the folded
+-preview **plus changed repo and gate files** (the standing master-prompt exception to
+-preview-only). Update `BUILD-STATE.md` and memory last.
++Authority order: Nicholas in the session · `CLAUDE.md` and the documents `README.md` names · `repo/` source
++· the installed `badger-intranet-framework` skill and project memory · `docs/DECISIONS.md`.
+ 
+-Gates — **two tiers, and the split is the point.** Tier 1 always, unasked: the fold plus
+-`parity` · `portready` · `drift` · `coverage` · `placeholders`, ~1.5 s combined, no browser.
+-Tier 2 **only when Nicholas asks** (~35 min): `verify_v8` (582 s, self-counting via
+-`EXPECTED_CHECKS`) · `ux3` (855 s) · `roundtrip` (297 s) · `spacing` · `rules` · `integrity` ·
+-`states` · `editable`. **Gates may run concurrently; they may not share a mutable root** — the
+-old "one suite at a time" rule was measured false on 29 July 2026 and is still written in
+-`TRANSFER.md`, `gates/README.md` and `repo/CLAUDE.md`. Every gate prints findings and **exits 0 —
+-read stdout.** Calibrate every new check and never quote a calibration figure without its date
+-(`cal_spacing` is recorded 3/3 everywhere and is actually 2/3). `ROUTES` lists must cover states,
+-not just addresses, and are the known weak point.
++Recipient ritual: find the package (mounts differ by client — the location line has been wrong four times,
++so confirm against the connected path), read the `STATE` block in `docs/WORK.md`, take the top unblocked
++queue item, **say in one plain sentence what you are building**, build it.
+ 
+ **Reply format is part of the deliverable here:** plain words, no jargon, and **3–5 numbered steps
+ for Nicholas at the end, never more than five**, with commands in a fenced block below them.
++**Every decision he must make goes through the multiple-choice widget, never a sentence in the
++prose** — his words: *"you must always provide me tappable questions or else I will miss it."*
+ **One visible site improvement per session, minimum.** Question budget ≤2 beyond named mandatory
+ items. No facts beyond named sources; the author's placeholders go back to Nicholas, never filled
+-or deleted.
++or deleted. **Publishing is `git push` and it is his to run, in person** — a prompt never instructs a
++session to push.
+ 
+ ## Pre-flight (enforcement)
+ 
+@@ -485,7 +531,8 @@
+ and map each to the section that answers it** — the ask most likely to be missing is the
+ shortest; walk the Fable 5 checklist item by item; confirm the nine-part structure; confirm
+ attachment authorities; run the supersession sweep including self-authored documents; apply the
+-matching project profile. Fix gaps before presenting the file.
++matching project profile **and grep its filenames against the actual tree**; confirm no time
++estimate survived anywhere. Fix gaps before presenting the file.
+ 
+ **Then answer one more question, out loud, in the delivery message: what did this prompt make the
+ recipient stop reading?** A consolidating prompt that adds a document without retiring one has
+@@ -495,4 +542,4 @@
+ **Answer it with filenames and a byte delta, not in prose.** On 2026-07-30 it was answered in prose,
+ convincingly, and the project's total session-start reading went **up** within twenty-four hours. The
+ question is only load-bearing if the answer is a number: *before N KB across M files, after N′ KB
+-across M′ files.* If N′ > N, the consolidation failed and the delivery message says so.
++across M′ files.* If N′ > N, the consolidation failed and the delivery message says so.
+\ No newline at end of file
+diff -ru pile1-base/netlify-backend-local-first/SKILL.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/netlify-backend-local-first/SKILL.md
+--- pile1-base/netlify-backend-local-first/SKILL.md	2026-08-26 04:09:42
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/netlify-backend-local-first/SKILL.md	2026-09-05 02:05:23
+@@ -152,6 +152,25 @@
+    nothing.** Set it without that flag, then **read it back** and confirm. A success message from
+    somebody else's API is not a receipt — verify writes to systems you do not control.
+ 
++## Reaching production read-only from a container
++
++**"Unreachable" is a claim about one port.** `psql` to 5432 times out from a sandbox whose egress is an
++allowlist, and sessions worked from database exports for a month on the strength of a memory line saying
++there was no way in. Neon's HTTPS query endpoint on 443 answered from the container and from the laptop VM
++(measured 28 Aug 2026): a short node script that POSTs `{ query, params }` to `https://<host>/sql` with the
++`Neon-Connection-String` header reads — and could write — the live database, and parameter casts (`$2::jsonb`)
++work. Before working from an export, try the other protocol the service offers.
++
++The rules that go with it:
++
++- **One statement per request.** The endpoint takes a single query; batch by looping, not by `;`.
++- **The connection string lives in an environment variable for the session, never in a file** in the tree.
++- **Reads from here; writes by the owner's hand.** A `SELECT` needs no approval. Anything else is a line the
++  owner pastes, and every write script carries a deploy guard (refuse unless the deployed `commit_ref` is the one
++  the script was written against) and a staleness guard (re-read the row and refuse if it moved since the plan
++  was made). A rehearsal that writes a scratch row and deletes it in the same command is how the shapes are
++  proved without touching real data.
++
+ ## The deploy discipline
+ 
+ 1. Build and verify locally. The local command answers "does this work", not a deploy.
+diff -ru pile1-base/skill-loop/SKILL.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop/SKILL.md
+--- pile1-base/skill-loop/SKILL.md	2026-08-26 00:37:02
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop/SKILL.md	2026-09-05 02:05:23
+@@ -140,6 +140,10 @@
+   skills sharing 641 distinctive four-word phrases, three identical section headings and the same figures
+   verbatim, while the newer one's description already read "Absorbs and replaces the older …". The
+   absorption was declared and never finished. Grep every description for the name of another skill.
++- **A path, command or gate name the skill states that no longer exists in the tree it describes.** A skill's
++  file names are claims and rot like a handoff's anchors — grep every one against the tree and correct the miss
++  with a date. Measured 28 Aug 2026: one skill named five deleted files a fortnight after their deletion, through
++  a consolidation that closed 189 observations and grepped none of its own paths.
+ - **A body over 500 lines.** Split one level deep; never two.
+ - **A description that does not say WHEN.** It cannot be selected reliably, so it is a skill that exists
+   and does not fire.
+Only in /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop: agents
+Only in /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop: assets
+Only in /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop: eval-viewer
+diff -ru pile1-base/skill-loop/references/build.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop/references/build.md
+--- pile1-base/skill-loop/references/build.md	2026-08-26 00:24:46
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop/references/build.md	2026-09-05 02:05:23
+@@ -2,6 +2,8 @@
+ 
+ ## Contents
+ 
++- The bundled machinery — every file, and when it is read
++
+ - The loop
+ - Evaluation first
+ - Capture intent
+@@ -432,6 +434,10 @@
+   output directory; direct writes can fail on permissions.
+ - Present the resulting `.skill` file with whatever file-delivery tool exists. If none exists, skip
+   packaging and say so.
++- **Run the packager as a module from the skill-loop folder** — `cd skill-loop && python3 -m scripts.package_skill
++  <skill-dir> <out-dir>` — because it imports `scripts.quick_validate`; run as a plain script from anywhere else
++  it fails with `No module named 'scripts'` (measured 28 Aug 2026, twelve skills in a row). `quick_validate.py`
++  runs as a plain script from anywhere.
+ - **`quick_validate`'s allowed-key list is a fork of the platform spec, and it lags.**
+   `disable-model-invocation` is legitimate; packaging refuses it outright, because the validator's
+   `ALLOWED_PROPERTIES = {'name', 'description', 'license', 'allowed-tools', 'metadata',
+@@ -559,3 +565,31 @@
+ - `python3 scripts/quick_validate.py <skill-dir>` was run **and its stdout was read**.
+ - Open-source or internal was decided, and if open-source, all five confidentiality layers were run
+   and the author block and licence are present.
++
++## The bundled machinery — every file, and when it is read
++
++These ship inside this skill. Paths are relative to the skill folder.
++
++| File | Read when |
++|---|---|
++| `scripts/quick_validate.py <dir>` | before any package or delivery — frontmatter, structure, caps |
++| `scripts/package_skill.py <dir> <out>` | building the `.skill` archive |
++| `scripts/run_eval.py` | running one evaluation set |
++| `scripts/run_loop.py` | the iterate-measure-refine loop |
++| `scripts/aggregate_benchmark.py` | rolling many runs into `benchmark.json` / `benchmark.md` |
++| `scripts/generate_report.py` | the written report from a benchmark |
++| `scripts/improve_description.py` | rewriting a description that fails to trigger |
++| `references/schemas.md` | the exact shapes of `history.json`, `benchmark.json`, `grading.json` |
++| `agents/grader.md` | spawning the grader — how to score an assertion against an output |
++| `agents/comparator.md` | blind A/B between two versions, judge told nothing about which is which |
++| `agents/analyzer.md` | the analyst pass — non-discriminating assertions, flaky evals, time/token tradeoffs |
++| `eval-viewer/generate_review.py` + `eval-viewer/viewer.html` + `assets/eval_review.html` | showing a human the run results and the quantitative metrics |
++
++**`grading.json`'s expectations array must use the field names `text`, `passed`, `evidence`** — not
++`name`/`met`/`details`. The viewer reads those exact names and silently shows nothing otherwise.
++
++Show the results:
++
++```bash
++nohup python3 eval-viewer/generate_review.py <run-dir> >/dev/null 2>&1 &
++```
+diff -ru pile1-base/skill-loop/references/prune.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop/references/prune.md
+--- pile1-base/skill-loop/references/prune.md	2026-08-26 00:37:02
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop/references/prune.md	2026-09-05 02:05:23
+@@ -22,36 +22,18 @@
+ printing them. Figures
+ below are from one real 68-skill library, measured this way.
+ 
+-```python
+-# save as measure_library.py; run:  python3 measure_library.py ~/.claude/skills/synced
+-import os, re, sys, yaml
++**One command takes all five measurements, the overlap table, the declared-absorption scan and the log
++and usage counts — run it before deciding anything, and cite its numbers:**
+ 
+-root = sys.argv[1]
+-skills = sorted(d for d in os.listdir(root) if os.path.isdir(os.path.join(root, d)))
+-chars = nowhen = badyaml = big = 0
+-for s in skills:
+-    txt = open(os.path.join(root, s, 'SKILL.md'), encoding='utf-8').read()
+-    m = re.match(r'^---\n(.*?)\n---\n', txt, re.S)
+-    fm = m.group(1) if m else ''
+-    try:
+-        d = yaml.safe_load(fm)                      # the STRICT parse
+-    except Exception:
+-        badyaml += 1
+-        d = None
+-    desc = str(d.get('description', '')) if isinstance(d, dict) else \
+-        (re.search(r'^description:\s*(.*)$', fm, re.M) or ['', ''])[1]
+-    chars += len(desc)
+-    if not re.search(r'\bwhen(ever)?\b|\btrigger', desc, re.I):
+-        nowhen += 1
+-    if len((txt[m.end():] if m else txt).splitlines()) > 500:
+-        big += 1
+-print(f'skills: {len(skills)}')
+-print(f'always-loaded description chars: {chars}  (~{round(chars/4)} tokens every turn)')
+-print(f'no WHEN clause (screen): {nowhen}')
+-print(f'strict-YAML failures: {badyaml}')
+-print(f'bodies over 500 lines: {big}')
++```bash
++python3 scripts/measure.py --skills ~/.claude/skills/synced/<id> --project <project root>   # --json for a machine read
+ ```
+ 
++It is read-only. If it did not run, do not proceed on memory: the audit that produced this loop
++found "that was already fixed" and "the two do the same job" both wrong when checked against the
++files, and right only when measured.
++
++
+ | Measurement | Figure | What it means |
+ |---|---|---|
+ | Skills installed | **68** | The count that sets the always-on bill |
+@@ -73,39 +55,10 @@
+ smaller as denominator, because a small skill fully contained in a large one is the case that matters
+ and a symmetric score hides it.
+ 
+-```python
+-#!/usr/bin/env python3
+-"""Report skill pairs that share too many distinctive phrases."""
+-import re, sys, itertools, pathlib
++The overlap table in `scripts/measure.py`'s output is this measurement. The threshold and its reading
++follow.
+ 
+-SPLIT = re.compile(r"[^a-z0-9]+")
+-N = 4                 # phrase length in words
+-THRESHOLD = 0.15      # fraction of the smaller skill's phrases
+ 
+-def phrases(path, n=N):
+-    words = [w for w in SPLIT.split(pathlib.Path(path).read_text(
+-        encoding="utf-8", errors="ignore").lower()) if w]
+-    return {" ".join(words[i:i+n]) for i in range(len(words) - n + 1)}
+-
+-def main(root):
+-    sets = {f.parent.name: phrases(f) for f in sorted(pathlib.Path(root).glob("*/SKILL.md"))}
+-    rows = []
+-    for a, b in itertools.combinations(sorted(sets), 2):
+-        shared = sets[a] & sets[b]
+-        if not shared:
+-            continue
+-        score = len(shared) / min(len(sets[a]), len(sets[b]))
+-        if score >= THRESHOLD:
+-            rows.append((score, len(shared), a, b))
+-    for score, n_shared, a, b in sorted(rows, reverse=True):
+-        print(f"{score:.3f}  {n_shared:5d} shared {N}-grams  {a}  <->  {b}")
+-    if not rows:
+-        print(f"no pair over {THRESHOLD:.2f}")
+-
+-if __name__ == "__main__":
+-    main(sys.argv[1] if len(sys.argv) > 1 else ".")
+-```
+-
+ On the 68-skill library this returns exactly one pair over the threshold: `audit-rig` against the
+ older harness skill it was built to absorb — **641 shared distinctive four-word phrases, 0.325 of the
+ smaller skill's phrases**. (Re-run with the tokenizer above and the same pair prints 0.329 / 711: the
+@@ -122,27 +75,25 @@
+ The cheapest scan in the whole phase, and it found the pair above independently: grep every
+ description for the *name* of another installed skill.
+ 
+-```python
+-import os, re, yaml
+-root = os.path.expanduser('~/.claude/skills/synced')
+-skills = sorted(d for d in os.listdir(root) if os.path.isdir(os.path.join(root, d)))
+-def desc(s):
+-    txt = open(os.path.join(root, s, 'SKILL.md'), encoding='utf-8').read()
+-    m = re.match(r'^---\n(.*?)\n---\n', txt, re.S)
+-    try: d = yaml.safe_load(m.group(1)) if m else None
+-    except Exception: d = None
+-    return str(d.get('description', '')) if isinstance(d, dict) else (m.group(1) if m else '')
+-for s in skills:
+-    for other in skills:
+-        if other != s and other in desc(s):
+-            print(f'{s} names {other}')
+-```
++`scripts/measure.py` prints these under "a description CLAIMS TO REPLACE a skill that is still
++installed". Read the pair before acting: the claim is in the newer skill's own words.
+ 
++
+ On that library it printed 19 pairs. Most are legitimate cross-references — a copy skill naming the
+ voice skill it controls over. One was a description ending *"Absorbs and replaces the older … skill"*
+ while the skill it replaced was still installed and still firing. **A description that claims to
+ replace another skill is a completed merge or an unfinished one; there is no third state.** Check the
+ named skill is gone. If it is not, finishing that merge outranks anything else the review found.
++
++## Grepping a skill's own paths against the tree
++
++For every skill kept, extract each backticked path, script or gate name it states and test it against the
++tree it describes (`ls`, `git ls-files`). A miss is corrected in the same session with the date of the check,
++never deleted silently — the sentence usually still holds and only its anchor moved. Do this BEFORE closing
++observations against the skill: a review that absorbs findings into a file that is wrong about its own tools
++leaves it confidently wrong. Measured 28 Aug 2026 on `badger-intranet-framework`: `RUN.md`, `tools/sdd_brief.py`,
++`tools/sdd_check.py`, `ops/sdd/ledger.md`, `gates/spacing.mjs`, `gates/states.mjs`, `verify_v8.mjs` — all gone,
++all still stated as current two days after a full consolidation.
+ 
+ ## Invariants
+ 
+diff -ru pile1-base/skill-loop/references/route.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop/references/route.md
+--- pile1-base/skill-loop/references/route.md	2026-08-26 00:24:46
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop/references/route.md	2026-09-05 02:05:23
+@@ -55,12 +55,15 @@
+ | Any FoBS site build or edit | `web-design-system` + `audit-rig` (before delivery) + `org-voice` |
+ | **Any intranet work at all** | `badger-intranet-framework`, plus `bss-intranet-copy` for any wording it touches |
+ | **Any intranet SCREEN** — card, form, dialog, list, filter, admin pane | also `badger-intranet-design`. It holds colour-by-ownership, the date-block card, the round pencil, edit-in-a-pop-up, quick sliders, the ✨ wizard, one-row forms and the no-helper-text rule. It **CONTROLS** over `web-design-system` and `de-ai-design` on this surface |
+-| **Any intranet BUILD session** | also the orchestrated loop in `RUN.md` — the orchestrator writes briefs and dispatches; it does not read source, run gates, or write site code |
++| **Any intranet BUILD session** | also the orchestrated build loop section of `badger-intranet-framework` — the orchestrator writes briefs and dispatches; it does not read source, run gates, or write site code. (`RUN.md` no longer exists; the queue is `QUEUE.md`) |
+ | An intranet master prompt — write, merge or run one | `master-prompt-writer` + `badger-intranet-framework` |
+ | "Master prompt", or a paste-in prompt to run any project | `master-prompt-writer` |
+ | "Interview me" / many open owner-decisions / conflicting instructions | `decision-interview` |
++| **Canva, a Canva folder or brand kit, Claude Design, a design canvas, "the design system", or any poster, flyer, sticker, referral card, Instagram or social piece** | `badger-brand-design` + `photo-compliance-scan` (Canva folders are full of real students' faces) + `org-voice` where the piece carries copy. The route is always read Canva here, export, upload there — Claude Design cannot be pointed at a Canva folder. **The intranet is off limits to this route by his ruling** |
++| A preview he can open, a single-file version, "see it without hosting", a YouTube embed that will not play from a file | `self-contained-preview` (absorbed `static-site-kit`) |
+ | Any batch of real-people photos going public | `photo-compliance-scan` |
+ | "No input from me" / away / scheduled run | `unattended-run-protocol` |
++| **An unattended `claude -p` run governed by one master prompt** | `unattended-run-protocol`, and the launch line **denies the `Skill` tool** unless the prompt names the skills it wants — account skills load into a headless run and nobody sees the wrong one fire; a build skill's "a session that ships nothing failed" shadowed a read-only audit (28 Aug 2026). The prompt says so in its mechanism section. `--bare` is not the fix: it also removes CLAUDE.md, the Agent tool and WebFetch |
+ | Substantial deliverable headed to a person with feedback history | `simulated-owner-review` |
+ | Deploy, publish a site, custom domain, password-gate, staff-editable | `deploy-editable-static-site` + `audit-rig` before the deploy |
+ | **An in-page editor, `contenteditable`, a caret, typing, a save bar, or "my edits vanished"** | `edit-layer` — the intranet's editor is a fork of it, so a defect in one is usually a defect in both |
+@@ -118,6 +121,11 @@
+ - **Move the supporting evidence under the option it argues for.** A fact he has no use for makes an
+   unparseable choice worse, not better.
+ - **A choice between two implementations is not a choice, it is a quiz.**
++- **Describe the thing as it appears on screen before asking about it, and say what changes if he
++  picks each option.** If he says he does not understand, ask the same question again with a
++  concrete example in it rather than rewording the options.
++- **When a new instruction of his contradicts an earlier ruling of his, quote the earlier one and
++  ask.** That has produced a better answer than either side every time it has happened.
+ 
+ ## Guardrails
+ 
+@@ -134,12 +142,17 @@
+ Description matching alone can be missed. These two lines belong in the always-on instructions file
+ (`CLAUDE.md` / project instructions), because a hook fires where a description may not:
+ 
+-> At the start of any new chat or task-oriented prompt, run the routing sweep first: identify every
+-> applicable skill for the request and apply them, even if none are explicitly mentioned.
++> At the start of any new chat or task-oriented prompt, invoke the skill-loop skill first: identify
++> every applicable skill for the request and apply them, even if none are explicitly mentioned, and
++> keep its capture phase running for the whole session.
+ >
+ > Deliver every real decision to me as a multiple-choice question, never as a prose request.
+ 
+-Check once per session that the instruction exists. If it does not, say so in one sentence.
++Check once per session that the instruction exists **and names `skill-loop`**. If it names a retired
++skill, say so in one sentence and give the replacement line — measured 27 Aug 2026: the account
++preferences still named `skill-router` and `task-observer`, so those two loaded on every session and
++this skill's route phase never ran; a route that was missing that day (Canva / Claude Design) was
++missing from the retired file, not from this one.
+ 
+ ## Pre-flight
+ 
+Only in /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop/references: schemas.md
+Only in /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/skill-loop/scripts: measure.py
+diff -ru pile1-base/unattended-run-protocol/SKILL.md /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/unattended-run-protocol/SKILL.md
+--- pile1-base/unattended-run-protocol/SKILL.md	2026-08-25 23:26:04
++++ /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/unattended-run-protocol/SKILL.md	2026-09-05 02:05:23
+@@ -28,6 +28,18 @@
+ 6. **Deliver as you go.** Ship each iteration or milestone when it completes, not in one bundle at the end — the returning user should be able to veto early work before late work compounds on it.
+ 7. **Degrade gracefully on lost resources — and never deliver to the wrong place silently.** If an integration or connection drops mid-run (auth expiry, offline device), keep producing artifacts locally and deliver them through whatever channel still works. If the *intended destination* for a write is unreachable — the account you were to draft, post, or save into has a dead credential — fall back to a known-good destination of the same class rather than stalling, and state the substitution **loudly**: name where the output actually went, in both the artifact itself and the run log, and say what the user must do to restore the intended path. A correct artifact delivered to the wrong destination is a silent failure. If a resource fails the same way across multiple runs, lead the report with the one-line fix-it action, not a footnote. Never silently stall.
+ 
++8. **Every claim about what the run did to the outside world is read back from the artefact that holds the evidence — never from memory of the run.** Pushed, deployed, sent, spent: before writing the sentence, run the command that would show it (the remote's reflog, the host's current deploy, the mailbox's sent folder) and paste the output under the sentence. **The negative claim needs this more than the positive one**, because nothing inside the session contradicts "nothing was pushed". Measured: a morning report said "no push, no deploy" while the remote showed six pushes and the host was serving the run's last commit — and then told the owner to push. Where the branch is already level with the remote, say so and drop "push" from the owner's steps. `references/cases.md` §1.
++
++9. **Contain before you delegate.** A rule a headless run must obey is written as a launch flag and proved with a probe, never as a sentence the model is asked to remember — "stop for destructive actions" assumes a person could have stopped it. The mechanism, measured on a `claude -p` audit run (28–31 Aug 2026, `references/cases.md` §2–§6):
++   - **Run in a disposable copy** of the tree; deny by name what must never happen (`--disallowedTools`), allow by prefix what the job needs (`--allowedTools`), and turn every ask into a deny (`--permission-mode dontAsk`) so nothing stalls. Set push URLs to `DISABLED` in the copy and say in the same sentence what that does not cover — a named remote only.
++   - **A path prefix in a `Bash(...)` rule ends in `/*`, never `:*`.** `:*` expands to the prefix plus a space plus `*`, so `Bash(tee docs/audit:*)` never matches `tee docs/audit/…`. The first launch died at its own probe on three such rules.
++   - **The probe must both succeed and fail**: one write into the report folder that lands, one write into the tree that is refused — and it exercises every write path the runtime recognises, not every command the author remembered: `>` and `>>` redirects (checked against the Edit rules, so a "read-only" repair written as `git show HEAD:<path> > <path>` is refused mid-run; `git restore --source=HEAD --worktree -- <path>` is the allowed form), `tee`, and the tools a subagent inherits. One command per path rule.
++   - **When the prompt is meant to be the whole instruction set, deny the `Skill` tool on the launch line** unless the prompt names the skills it wants; account skills load into a headless run and a build skill's "a session that ships nothing failed" can shadow a read-only audit. `--bare` also removes CLAUDE.md, the Agent tool and WebFetch, so it is not the fix.
++   - **Choose the model per phase where a phase's content may trip a safeguard, and report the model you got, not the one you asked for.** `--fallback-model` switches on a safeguard refusal as well as on overload, silently: a security run did its first phase on one model and every exploit probe, matrix and report on the fallback, with nothing in the logs saying so. Have the launcher read `modelUsage` out of the result JSON and print it beside the exit code; the morning report states the model per phase from the transcript.
++   - **Launch in its own session (`setsid`), not a bare `nohup`.** A launcher backgrounded from a Cowork task died with the task group, twice, two hours in. A killed or stopped status means "read the report folder and the branch", never "the work was lost" — items commit alone and the tree is snapshotted each time.
++   - **Before any push, name every commit going out**: `git log --oneline @{u}..HEAD`. A background session commits with no window and has put unreviewed work into a push that looked like a known quantity, twice.
++   - **The launch script, not the model, records the tree's state before and after.**
++
+ ## Pre-flight (mandatory)
+ 
+-Before the first deliverable goes out: interpretation stated · every skipped question has its three-field entry in the log · the log ships with the artifact, not after it · nothing in the pause set was decided autonomously · any write-destination fallback is named in both the artifact and the log, with the restore step for the intended path.
++Before the first deliverable goes out: interpretation stated · every skipped question has its three-field entry in the log · the log ships with the artifact, not after it · nothing in the pause set was decided autonomously · any write-destination fallback is named in both the artifact and the log, with the restore step for the intended path. **Every "the run did / did not push, deploy, send or spend" sentence in the report sits above the pasted command output that proves it.** For a headless run: the probe's success and its refusal are both in the log before the long run starts, every path rule ends in `/*`, and the report names the model per phase from the transcript.
+Only in /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/_skills-20260906/unattended-run-protocol: references

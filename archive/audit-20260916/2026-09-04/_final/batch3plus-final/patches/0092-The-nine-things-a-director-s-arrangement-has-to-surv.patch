@@ -1,0 +1,269 @@
+From 0df5a96f735383b4434d611a2137f53c89a60bc9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Sep 2026 10:40:54 +0000
+Subject: [PATCH 92/92] =?UTF-8?q?The=20nine=20things=20a=20director's=20ar?=
+ =?UTF-8?q?rangement=20has=20to=20survive=20=E2=80=94=20a=20commit=20addin?=
+ =?UTF-8?q?g=20a=20row,=20removing=20one,=20doing=20both=20at=20once=20?=
+ =?UTF-8?q?=E2=80=94=20are=20now=20asserted,=20so=20the=20next=20change=20?=
+ =?UTF-8?q?that=20quietly=20breaks=20one=20of=20them=20fails=20here=20inst?=
+ =?UTF-8?q?ead=20of=20on=20the=20live=20site.?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+His nine test assertions, ported into the suite the series already has, with every existing
+case kept. Two of them — the mid-file insert and the top-of-file insert — landed with the
+placement they prove, in the previous commit. The remaining seven are here:
+
+  · a row a commit REMOVES does not break the arrangement
+  · and there is no hole in it where the removed id used to be (asserted on the ROWS, not
+    their ids, because reading the ids is exactly what would crash — and on this project a
+    check that crashed reads like a check that found nothing)
+  · an arrangement stale in BOTH directions at once still applies, and loses nothing
+  · the whole store is still a fraction of the list it describes — an order is not a copy of
+    the list, measured rather than claimed
+  · the client's own listOvIsMap() still tests `v.v === 2`, read out of app.js: if that line
+    changes shape, the argument for not bumping the version marker has changed with it
+  · an override map with NO order at all reads in the file's order, exactly as before, with
+    its differences and its hidden row still applied — the property that makes `order` an
+    addition rather than a migration on a database that cannot be rolled back
+  · a pre-3-September wholesale copy that HAD been reordered migrates with that order kept.
+    The behaviour was already right on both halves; the test that would catch its removal was
+    not there.
+
+B6's stored map is now a real one — a row reworded and a row taken off the site under the
+arrangement — so every claim is made about a map carrying all three kinds of difference, and
+the legacy assertion has something to be about.
+
+218 passed, 0 failed on a fresh rig.
+
+MUTATIONS, each reddening the line it belongs to and no other item's:
+  1 mergeList stops skipping a name the file no longer has → "a row a commit REMOVES does not
+    break the arrangement", "and there is no hole in it where the removed id used to be",
+    "an arrangement stale in BOTH directions at once still applies, and loses nothing"
+  2 a row the arrangement does not name is dropped → the top, mid, append and both-ways lines,
+    and B5's own "a row a commit adds to the file still arrives" for all three list kinds
+  3 the store keeps whole rows again → "and the whole store is still a fraction of the list it
+    describes", 15,634 B of override against 13,572 B of list
+  4 the version marker moves to 3 → "the version marker did not move"
+  5 listOvIsMap() stops testing `v.v === 2` → "and the client's own listOvIsMap() still
+    recognises what this wrote"
+  6 the no-order branch stops emitting the file's own order → "an override map with no order at
+    all reads in the FILE's order, exactly as before"
+  7 the order is written only when absence means a hide → "a copy that HAD been reordered
+    converts with that order kept"
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ ops/suite_lists.mjs | 156 +++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 147 insertions(+), 9 deletions(-)
+
+diff --git a/ops/suite_lists.mjs b/ops/suite_lists.mjs
+index 21a9ef4..2703287 100644
+--- a/ops/suite_lists.mjs
++++ b/ops/suite_lists.mjs
+@@ -49,7 +49,7 @@ if (process.env.BOOTSTRAP_SECRET) fx.BOOTSTRAP_SECRET = process.env.BOOTSTRAP_SE
+ if (process.env.DEMO_PASSWORD) { fx.DEMO_PASSWORD = process.env.DEMO_PASSWORD; delete fx.DEMO_PASSWORD2; }
+ const USER = "director@wisc.edu";
+ 
+-const { mergeList, listDiff } = await import("../netlify/lib/merge.mjs");
++const { mergeList, listDiff, listMigrate } = await import("../netlify/lib/merge.mjs");
+ const { deriveLists } = await import("../netlify/lib/derive-builtin-lists.mjs");
+ 
+ let pass = 0, fail = 0;
+@@ -400,6 +400,44 @@ for (const [kind, oldKey, field, wrap] of SEEDS) {
+   await kvSet("links_ov", null);
+ }
+ 
++/* A PRE-3-SEPTEMBER COPY THAT HELD A REORDER — DATA-009, and it is the one thing this migration
++   could quietly throw away. Storing the list WHOLE is HOW a reorder used to work: a stored list
++   carries its own order, which is why Move Up worked until 3 September and stopped working after
++   it. So a wholesale copy is the only surviving record that a director ever pressed that button,
++   and a migration that read it as unordered would destroy that at the exact moment the feature
++   comes back. It is not the inference listMigrate() refuses, either: an order is something a copy
++   POSITIVELY STATES about the rows it carries, and the rows it does not carry stay unnamed and
++   are placed by the file — the same treatment a row tomorrow's deploy adds will get.
++
++   THE BEHAVIOUR IS ALREADY RIGHT on both halves, because both route through diffRows(). What is
++   missing is the test that would catch its removal, which is the thing this file is for. */
++{
++  console.log("\n  B · a wholesale copy that carried a reorder");
++  await kvSet("links_ov", null);
++  await kvSet("linkRegistry", null);
++  check("a copy in the file's own order converts with no order stored at all",
++        !Object.prototype.hasOwnProperty.call(listMigrate(SHIPPED.links, clone(SHIPPED.links)), "order"),
++        JSON.stringify(listMigrate(SHIPPED.links, clone(SHIPPED.links)).order));
++
++  const reordered = clone(SHIPPED.links);
++  reordered.unshift(reordered.pop());
++  const wantIds = reordered.map((e) => String(e.id));
++  await kvSet("linkRegistry", { entries: reordered });
++  const conv = await contentRoutes.linkRegistry.run({ body: {}, session: { u: USER } });
++  const ov = conv.registry || {};
++  check("  a copy that HAD been reordered converts with that order kept",
++        (ov.order || []).join(" ") === wantIds.join(" "), JSON.stringify((ov.order || []).slice(0, 4)));
++  check("  and the list a member sees is the order that director had left it in",
++        mergeList(SHIPPED.links, ov).map((e) => String((e || {}).id)).join(" ") === wantIds.join(" "),
++        mergeList(SHIPPED.links, ov).map((e) => String((e || {}).id)).slice(0, 4).join(" "));
++  check("  while the migration still hides nothing and copies no words",
++        Object.keys(ov.hidden || {}).length === 0 && Object.keys(ov.rows || {}).length === 0 &&
++        (ov.added || []).length === 0,
++        JSON.stringify({ hidden: ov.hidden, rows: Object.keys(ov.rows || {}), added: (ov.added || []).length }));
++  await kvSet("links_ov", null);
++  await kvSet("linkRegistry", null);
++}
++
+ /* One row hidden the way this list's own editor hides one: links have a Hide of their own,
+    and the other two hide by saving the list without the row. Same store either way. */
+ async function listOverrides_hideOne(kind, field, id) {
+@@ -691,16 +729,59 @@ async function listOverrides_hideOne(kind, field, id) {
+   await kvSet("links_ov", null);
+   const idsOf = (list) => list.map((e) => String((e || {}).id));
+ 
+-  /* THE ARRANGEMENT, made the way the pane makes one: the bottom row walked to the top. */
++  /* A REAL STORED MAP, not an arrangement on its own: one row reworded and one row taken off
++     the site first, so every claim below is made about a map that carries all three kinds of
++     difference at once — which is what a director's store actually looks like. */
+   const rows = mergeList(SHIPPED.links, null);
+-  const moved = [rows[rows.length - 1], ...rows.slice(0, -1)];
++  const editedId = String(rows[1].id), hiddenId = String(rows[2].id);
++  const edited = clone(rows).filter((e) => String(e.id) !== hiddenId);
++  edited.find((e) => String(e.id) === editedId).label = "Style Guide, renamed by suite_lists";
++  await contentRoutes.adminSaveLinks.run(
++    { body: { registry: { entries: edited }, remove: [hiddenId] }, session: { u: USER } });
++
++  /* THE ARRANGEMENT, made the way the pane makes one: the bottom row walked to the top. Read
++     through mergeList() rather than off SHIPPED, because the pane sends back what it is
++     SHOWING and it has already been edited once. */
++  const showing = mergeList(SHIPPED.links,
++    (await contentRoutes.linkRegistry.run({ body: {}, session: { u: USER } })).registry);
++  const moved = [showing[showing.length - 1], ...showing.slice(0, -1)];
+   const movedIds = idsOf(moved);
+   const r = await contentRoutes.adminSaveLinks.run(
+     { body: { registry: { entries: clone(moved) } }, session: { u: USER } });
+   check("a reordered links save is accepted", r.ok === true, r.error || "");
+   const ov = (await contentRoutes.linkRegistry.run({ body: {}, session: { u: USER } })).registry || {};
+-  check("  and the arrangement is stored", (ov.order || []).join(" ") === movedIds.join(" "),
++  check("  and the arrangement is stored, as a list of ids",
++        (ov.order || []).join(" ") === movedIds.join(" ") &&
++        (ov.order || []).every((id) => typeof id === "string"),
+         JSON.stringify((ov.order || []).slice(0, 4)));
++  check("  the earlier edit and the earlier hide came through the reorder untouched",
++        (mergeList(SHIPPED.links, ov).find((e) => String(e.id) === editedId) || {}).label ===
++          "Style Guide, renamed by suite_lists" &&
++        (mergeList(SHIPPED.links, ov).find((e) => String(e.id) === hiddenId) || {}).hidden === true,
++        JSON.stringify(ov.rows).slice(0, 160));
++
++  /* AN ORDER IS NOT A COPY OF THE LIST, and this is where that stops being a claim. Seventy-five
++     link ids are about 990 bytes against 13.5 KB of registry; a store that had quietly started
++     keeping the ROWS as well would clear this line long before anybody noticed that the reorder
++     still worked. Same rule, same reason, as the "only differences" line in leg A. */
++  check("  and the whole store is still a fraction of the list it describes",
++        JSON.stringify(ov).length < JSON.stringify(SHIPPED.links).length / 4,
++        `${JSON.stringify(ov).length} B of override against ${JSON.stringify(SHIPPED.links).length} B of list`);
++
++  /* THE VERSION MARKER DID NOT MOVE, and the reason is in the other half of this site. `v: 2` is
++     not a schema version anybody negotiates: repo/assets/js/app.js's listOvIsMap() is literally
++     `v.v === 2`, and everything that fails that test is run through listOvMigrate() as an old
++     WHOLESALE COPY. A browser holding a cached app.js would therefore read a `v: 3` map as a
++     wholesale copy and migrate it — the 24-28 August disappearance, delivered by a version bump,
++     into a database that cannot be rolled back. THE PREDICATE IS ASSERTED, NOT ASSUMED: if that
++     line in app.js ever changes shape, the argument for not bumping has changed with it and
++     somebody has to look. */
++  check("  the version marker did not move — an added field is not a new shape",
++        ov.v === 2, JSON.stringify(ov.v));
++  check("  and the client's own listOvIsMap() still recognises what this wrote",
++        /v\.v === 2/.test(fs.readFileSync(path.join(REPO, "assets/js/app.js"), "utf8")),
++        "listOvIsMap() in repo/assets/js/app.js no longer tests `v.v === 2`, so the reason " +
++        "DATA-009 refused to bump the version marker has changed and needs re-deciding");
+ 
+   const newRow = (id) => ({ id, label: "Added By A Commit " + id,
+     url: "https://policy.badgersupports.org/" + id, short: id, owner: "everyone" });
+@@ -738,6 +819,63 @@ async function listOverrides_hideOne(kind, field, id) {
+         liveEnd.slice(0, -1).join(" ") === movedIds.join(" "),
+         liveEnd.slice(0, 3).join(" ") + " … " + liveEnd.slice(-2).join(" "));
+ 
++  /* A DEPLOY REMOVES A ROW THE ARRANGEMENT NAMES. The arrangement must not refuse to apply over
++     one missing name — that would throw away a whole reorder because a commit deleted one link. */
++  const goneLink = movedIds[3];
++  const shortened = clone(SHIPPED.links).filter((e) => String(e.id) !== goneLink);
++  const liveShort = idsOf(mergeList(shortened, ov));
++  check("a row a commit REMOVES does not break the arrangement",
++        liveShort.join(" ") === movedIds.filter((id) => id !== goneLink).join(" "),
++        `${goneLink} removed; got ${liveShort.slice(0, 4).join(" ")}`);
++  check("  and the list is exactly the rows the file now ships",
++        liveShort.length === shortened.length,
++        `${liveShort.length} rows against ${shortened.length} shipped`);
++  /* AND NOT A HOLE WHERE THAT ID USED TO BE, which is the other way this can go wrong and the
++     one that does not show up as a wrong order. mergeList() skips a name it cannot find; a merge
++     that looked the id up anyway would put `undefined` in the list, and every caller of this
++     seam then reads `.id` off nothing. Asserted on the ROWS rather than on their ids, because
++     reading the ids is exactly what would crash — and on this project a check that crashed
++     reads like a check that found nothing. */
++  check("  and there is no hole in it where the removed id used to be",
++        mergeList(shortened, ov).every((e) => e && e.id != null),
++        JSON.stringify(mergeList(shortened, ov).map((e) => (e && e.id) || null)).slice(0, 160));
++
++  /* STALE IN BOTH DIRECTIONS AT ONCE, which is what a term of commits actually looks like: a
++     row gone, a row added at the front, a row added at the back. The rules are independent and
++     compose, so this needs no rule of its own — it needs proving. */
++  const bothWays = clone(SHIPPED.links).filter((e) => String(e.id) !== goneLink);
++  bothWays.unshift(newRow("w7-new-first"));
++  bothWays.push(newRow("w7-new-last"));
++  const liveBoth = idsOf(mergeList(bothWays, ov));
++  check("an arrangement stale in BOTH directions at once still applies, and loses nothing",
++        liveBoth.length === bothWays.length &&
++        new Set(liveBoth).size === liveBoth.length &&
++        bothWays.every((e) => liveBoth.includes(String(e.id))),
++        `${liveBoth.length} rows against ${bothWays.length} shipped`);
++  check("  the row the file now ships FIRST is first, and the one it ships last is last",
++        liveBoth[0] === "w7-new-first" && liveBoth[liveBoth.length - 1] === "w7-new-last",
++        liveBoth.slice(0, 2).join(" ") + " … " + liveBoth.slice(-2).join(" "));
++  check("  and what is left of the director's arrangement is still in it",
++        liveBoth.filter((id) => !/^w7-/.test(id)).join(" ") === movedIds.filter((id) => id !== goneLink).join(" "),
++        liveBoth.slice(0, 4).join(" "));
++
++  /* ---- AND EVERY MAP ALREADY IN THE LIVE DATABASE STILL BEHAVES EXACTLY AS IT DID ----
++     This database cannot be rolled back, so the map a director saved yesterday — which has no
++     `order` field and never will — has to keep reading in the FILE's order. That is what makes
++     `order` an addition rather than a migration, and it is the whole reason the version marker
++     could stay at 2. Built by taking the field back off the map the reorder just wrote, so the
++     rest of it is real stored state rather than an empty object that would pass on nothing. */
++  const asStoredBefore = clone(ov);
++  delete asStoredBefore.order;
++  const liveLegacy = mergeList(SHIPPED.links, asStoredBefore);
++  check("an override map with no order at all reads in the FILE's order, exactly as before",
++        idsOf(liveLegacy).join(" ") === SHIPPED.links.map((e) => String(e.id)).join(" "),
++        idsOf(liveLegacy).slice(0, 4).join(" "));
++  check("  with its differences and its hidden row still applied over the file",
++        (liveLegacy.find((e) => String(e.id) === editedId) || {}).label === "Style Guide, renamed by suite_lists" &&
++        (liveLegacy.find((e) => String(e.id) === hiddenId) || {}).hidden === true,
++        JSON.stringify(asStoredBefore.rows).slice(0, 160));
++
+   /* ---- AND A HIDDEN ROW KEEPS THE PLACE THE DIRECTOR PUT IT IN ---- */
+   await kvSet("linkRegistry", null);
+   await kvSet("links_ov", null);
+@@ -746,14 +884,14 @@ async function listOverrides_hideOne(kind, field, id) {
+   await contentRoutes.adminSaveLinks.run({
+     body: { registry: { entries: clone(all.filter((e) => String(e.id) !== hideId)) }, remove: [hideId] },
+     session: { u: USER } });
+-  const showing = mergeList(SHIPPED.links,
++  const onPane = mergeList(SHIPPED.links,
+     (await contentRoutes.linkRegistry.run({ body: {}, session: { u: USER } })).registry);
+   check("a hidden row is still on the pane, carrying its flag, to be arranged",
+-        showing.some((e) => String(e.id) === hideId && e.hidden === true),
+-        JSON.stringify(showing.find((e) => String(e.id) === hideId)));
++        onPane.some((e) => String(e.id) === hideId && e.hidden === true),
++        JSON.stringify(onPane.find((e) => String(e.id) === hideId)));
+ 
+-  const withHiddenFirst = [showing.find((e) => String(e.id) === hideId)]
+-    .concat(showing.filter((e) => String(e.id) !== hideId));
++  const withHiddenFirst = [onPane.find((e) => String(e.id) === hideId)]
++    .concat(onPane.filter((e) => String(e.id) !== hideId));
+   const rh = await contentRoutes.adminSaveLinks.run(
+     { body: { registry: { entries: clone(withHiddenFirst) } }, session: { u: USER } });
+   check("  moving it to the top is accepted", rh.ok === true, rh.error || "");
+-- 
+2.43.0
+

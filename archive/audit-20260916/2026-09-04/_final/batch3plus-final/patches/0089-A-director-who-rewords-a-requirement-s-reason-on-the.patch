@@ -1,0 +1,397 @@
+From a3c369d3f7d23739d73c210396061eccda194627 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Sep 2026 10:26:40 +0000
+Subject: [PATCH 89/92] A director who rewords a requirement's reason on the
+ training page now reads back the words they typed, instead of an ampersand
+ that has grown an "amp;" and a bolded phrase spelled out as tags.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+IA-L30b, ported from his uncommitted tree. The page draws the reason through
+ed("req:<id>:note", …), which ESCAPES, and repo/assets/js/editor.js records an in-page edit
+as `el.innerHTML` — so what comes back into the wording store is the escape, not the
+sentence. The shipped `brand` note is `Review Badger Supports Brand & Style Basics`; one
+edit on the page made that `…Brand &amp; Style…`, the fold handed THAT to the training
+pane's Description box and, on the next pane save, into plan.note, where ed() escaped it
+again. An in-page edit can carry markup too, because a browser toolbar can bold a word.
+
+noteFromPage() is the exact inverse of one render and ends at the SAME cleaner and the SAME
+2,000 cap adminSaveTrainingPlan uses: tags out (inline ones vanish, every other tag becomes
+one space), the six entities ed() and contenteditable produce decoded, then
+sanitizeHTML().slice(0, 2000) and a whitespace collapse. ONE pass over the entities, never
+to a fixed point — a director who deliberately types `&quot;` on the page gets those six
+characters back, exactly as they would from the pane, and an escaped `&amp;` and a typed
+`&amp;` are the same seven bytes.
+
+BOTH HALVES: mockNoteFromPage() in repo/assets/js/app.js, same table, same lists, same order
+of operations. Not ported: his (b) narrow jsonb writes and (c) false-conflict analysis — the
+series' fold is pure and writes nothing on a read, which closes both without them.
+
+REPRODUCED first, against the series tree, with the tests added here: 21 failed, including
+"an ampersand that came back escaped from the page is a plain `&` again" printing
+"Review Badger Supports Brand &amp; Style Basics". After: 182 passed, 0 failed on a fresh rig.
+
+The tests drive the real trainingPlan route for the ampersand, the toolbar's tags, the <br>
+and the contenteditable <div>, the one-pass decode, a `&lt;script&gt;` the decode brings
+back, the non-breaking space, the fixed point over three folds and the 2,000 cap — and then
+LIFT BOTH FLATTENERS out of the two shipped sources and run them over one 18-case corpus,
+each case folded twice, with the server's sanitizeHTML held constant. gates/parity.mjs
+compares action names, shapes and tiers and cannot see two flatteners disagreeing.
+
+MUTATION: decoding the entities twice instead of once (his rejected alternative) reddens
+"the decode is ONE pass: `&amp;quot;` becomes `&quot;` and stops there" and, separately,
+"the two halves flatten all 18 cases to the same bytes, twice over".
+
+gates/parity.mjs unchanged from baseline — 2 P2 orphans, the same two.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/training.mjs | 101 ++++++++++++++++++++++-
+ ops/suite_lists.mjs          | 151 +++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js        |  40 +++++++++-
+ 3 files changed, 290 insertions(+), 2 deletions(-)
+
+diff --git a/netlify/actions/training.mjs b/netlify/actions/training.mjs
+index e287277..331d926 100644
+--- a/netlify/actions/training.mjs
++++ b/netlify/actions/training.mjs
+@@ -404,6 +404,103 @@ async function ensureBuiltInTraining() {
+  * in the plan the first time anybody saves. And when a director REWRITES the reason in the
+  * pane, adminSaveTrainingPlan drops that one override key — see dropReqNoteOverrides() — so
+  * the sentence stops living in two places at the moment somebody states which one they meant. */
++/* ===== IA-L30b, 4 SEPTEMBER 2026 — WHAT THE STORED SENTENCE IS, AND THE AMPERSAND THAT
++ *       GREW ANOTHER `amp;` EVERY TIME ANYBODY EDITED IT ====================================
++ *
++ * THE DECISION FIRST, BECAUSE THE REST FOLLOWS FROM IT: A REQUIREMENT'S NOTE IS PLAIN TEXT.
++ * Not markup. Three things on this site already said so, and the fold below was the only one
++ * that did not:
++ *   · repo/modules/training.json ships `"note": "Review Badger Supports Brand & Style Basics"`.
++ *     A bare `&` is not how HTML spells an ampersand, so that value is not HTML;
++ *   · the training pane draws the note into a <textarea> through esc() and reads `.value` back
++ *     (the Description control in trnForm(), repo/assets/js/app.js), so the box a director
++ *     types in shows the stored string character for character; and
++ *   · the member's page draws it with ed("req:<id>:note", r.note, "p", "step-reason"), and ed()
++ *     ESCAPES — the call passes no `raw` argument — so the render spells the stored bytes out
++ *     as words rather than executing them.
++ *
++ * WHAT WAS WRONG. The fold was `String(body)`, and `body` is not words. repo/assets/js/
++ * editor.js records an in-page edit as `el.innerHTML` (recordText(), and the three
++ * `state.data.text[k] = el.innerHTML` lines beside it), and the innerHTML of an escaped render
++ * hands the ESCAPE back:
++ *
++ *     shipped                Review Badger Supports Brand & Style Basics
++ *     edited once on page    Review Badger Supports Brand &amp; Style Basics
++ *
++ * That is the real shipped note of the `brand` requirement. There is no markup and no intent
++ * anywhere in it — it is prose with an ampersand. The fold then hands that to the pane's
++ * Description box and, on the next pane save, into `plan.note`, where ed() escapes it again:
++ * the director reads `&amp;` where the member should read `&`. And an in-page edit can carry
++ * markup, because editor.js records innerHTML and the page toolbar can bold a word, so a
++ * bolded phrase reached the pane as `<b>…</b>` spelled out.
++ *
++ * THE FIX: noteFromPage() below is THE EXACT INVERSE OF ONE RENDER, and it ends by handing its
++ * result to the SAME cleaner and the SAME cap adminSaveTrainingPlan uses — so a sentence typed
++ * on the page reads back as the same sentence typed in the pane. Tags out, entities back, then
++ * sanitizeHTML().slice(0, 2000).
++ *
++ * ONE PASS OVER THE ENTITIES, NEVER TO A FIXED POINT, and this is the load-bearing choice.
++ * `String.replace(re, fn)` never re-reads what it just wrote, so `&amp;quot;` decodes to
++ * `&quot;` and stops — which is exactly right: a director who deliberately types the six
++ * characters `&quot;` on the page gets those six characters stored and rendered back, the same
++ * as if they had typed them in the pane. Decoding REPEATEDLY would fully repair a value an
++ * earlier cycle has already damaged, and it is rejected for that: it would make the two doors
++ * disagree — the page would turn a typed `&amp;` into `&` and the pane would not — and there
++ * is no signature to tell the two cases apart, because an escaped `&amp;` and a typed `&amp;`
++ * are the same seven bytes. A silent rewrite of somebody's words is not a repair.
++ *
++ * IT IS A FIXED POINT, and that matters more here than it did in the version this is ported
++ * from. The fold is PURE — it writes nothing — so it runs on every read for ever, and a
++ * flattening that was not idempotent would hand the pane a different sentence on every visit.
++ * Measured over five folds of the shipped `brand` note and of a once-damaged one: the first
++ * comes out unchanged, the second stays once-damaged rather than gaining a third layer. A
++ * damaged note is repaired by retyping the sentence, through either door.
++ *
++ * WHITESPACE IS COLLAPSED, and that IS a real change to a value that round-trips: two spaces
++ * typed in the pane become one the first time somebody edits that sentence on the page. It is
++ * deliberate. The render puts the note inside one <p>, where a browser collapses runs of
++ * whitespace anyway, so the collapsed form is what every member was already reading — and
++ * without it this is not a fixed point: a stored trailing space would come back on the next
++ * read and the pane would be handed a different string each time.
++ *
++ * TWIN IN THE MOCK — repo/assets/js/app.js's mockNoteFromPage(), same table, same lists, same
++ * order of operations. ops/suite_lists.mjs lifts that one out of the shipped source and runs it
++ * beside this one over one corpus, because gates/parity.mjs compares action names, shapes and
++ * tiers and cannot see two flatteners disagreeing. */
++
++/* THE FIVE ESCAPES ed() PRODUCES (esc(), repo/assets/js/app.js), PLUS THE ONE A BROWSER
++   PRODUCES ON ITS OWN: a non-breaking space serialises as `&nbsp;`, and contenteditable puts
++   one wherever a trailing or doubled space would otherwise be dropped. Deliberately NOT a
++   general HTML entity table — that would be a second copy of a standard nobody here is
++   maintaining, and everything outside this list already arrives as itself. */
++const NOTE_ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'",
++                        "&nbsp;": " ", "&#160;": " " };
++const NOTE_ENTITY_RE = /&(?:amp|lt|gt|quot|#39|nbsp|#160);/g;
++
++/* THE TAGS THE PAGE TOOLBAR CAN PUT INSIDE A SENTENCE — bold, italic, underline, a link, and
++   execCommand's own colour wrapper (buildTextToolbar(), repo/assets/js/editor.js). These
++   VANISH, because a browser draws no gap at their edges: flattening `Read the <b>policy</b>.`
++   to a space would store `Read the policy .` — a space before a full stop — for ever. Every
++   OTHER tag becomes ONE SPACE, because that is where a browser really does break the line: a
++   <br>, or the <div> contenteditable makes when somebody presses Enter, and `Do this.<br>Then
++   that.` must not be stored as `Do this.Then that.`
++   THE LIST NAMES THE INLINE ONES ON PURPOSE, so the tag nobody thought of fails in the harmless
++   direction: forgetting an inline tag costs one stray space, forgetting a BLOCK tag runs two
++   sentences together with no gap at all. */
++const NOTE_INLINE = /^<\/?(?:a|b|strong|i|em|u|s|strike|span|font|sub|sup|small|big|code|mark|abbr|cite|q|wbr)\b[^>]*>$/i;
++
++function noteFromPage(body) {
++  const flat = String(body == null ? "" : body)
++    .replace(/<[^>]*>/g, (t) => (NOTE_INLINE.test(t) ? "" : " "))
++    .replace(NOTE_ENTITY_RE, (e) => NOTE_ENTITIES[e]);
++  /* sanitizeHTML LAST, over the DECODED text, and it is not decoration: decoding is the step
++     that can turn `&lt;script&gt;` back into a tag, so the same gate the pane's own write path
++     uses (adminSaveTrainingPlan, below) runs over the result, with the same 2000 cap. Before
++     the whitespace collapse, so that a truncated tag it strips off the end cannot leave a
++     trailing space behind — which would stop this being a fixed point. */
++  return sanitizeHTML(flat).replace(/\s+/g, " ").trim().slice(0, 2000);
++}
++
+ async function foldReqNoteOverrides(plan) {
+   const ov = await kvGet("overrides", null);
+   const text = ov && ov.text;
+@@ -415,7 +512,9 @@ async function foldReqNoteOverrides(plan) {
+     /* isSafeKey for the same reason mergeBucket() has it: this id comes out of a stored map
+        and is about to become a property name on the plan. */
+     if (!isSafeKey(m[1]) || body == null || !String(body).trim()) continue;
+-    plan[m[1]] = Object.assign({}, plan[m[1]] || {}, { note: String(body) });
++    /* noteFromPage(), not String(body): what the page hands back is the innerHTML of an escaped
++       render, and a requirement's note is plain text. See its header immediately above. */
++    plan[m[1]] = Object.assign({}, plan[m[1]] || {}, { note: noteFromPage(body) });
+   }
+   return plan;
+ }
+diff --git a/ops/suite_lists.mjs b/ops/suite_lists.mjs
+index 9fd50db..5eed1b0 100644
+--- a/ops/suite_lists.mjs
++++ b/ops/suite_lists.mjs
+@@ -732,6 +732,157 @@ console.log("\n  C · a requirement's reason, folded on read and settled by a di
+         JSON.stringify((both.plan || {})[ID]));
+ }
+ 
++/* ===== C · IA-L30b · A REASON REWORDED ON THE PAGE IS WORDS, NOT THE ESCAPE OF WORDS =====
++ *
++ * The page draws the reason through ed("req:<id>:note", …), which ESCAPES, and
++ * repo/assets/js/editor.js records an in-page edit as `el.innerHTML` — so what comes back into
++ * the wording store is the escape rather than the sentence. The shipped `brand` note is
++ * `Review Badger Supports Brand & Style Basics`; one edit on the page turned that into
++ * `Review Badger Supports Brand &amp; Style Basics`, the fold handed THAT to the training
++ * pane's Description box and to `plan.note` on the next pane save, and ed() escaped it again —
++ * so the director read `&amp;` where the member should read `&`. An in-page edit can carry
++ * markup too, because a browser toolbar can bold a word.
++ *
++ * Driven through the REAL route rather than by calling the flattener, because the claim is
++ * about what the pane is handed on an ordinary read. */
++{
++  console.log("\n  C · a reason reworded on the page is read as words, not as an escape");
++  const { trainingRoutes } = await import("../netlify/actions/training.mjs");
++  const ID = "compliance";
++  const KEY = "req:" + ID + ":note";
++  const PLAIN = "the plan's own note";
++  const fold = async (body) => {
++    await kvSet("training_plan", { [ID]: { note: PLAIN, assign: {} } });
++    await kvSet("overrides", { text: { [KEY]: body }, links: {}, icons: {}, styles: {}, blocks: {} });
++    const r = await trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
++    return ((r.plan || {})[ID] || {}).note;
++  };
++
++  /* THE REAL SHIPPED SENTENCE, after one edit on the page. */
++  const amp = await fold("Review Badger Supports Brand &amp; Style Basics");
++  check("an ampersand that came back escaped from the page is a plain `&` again",
++        amp === "Review Badger Supports Brand & Style Basics", JSON.stringify(amp));
++
++  /* THE TOOLBAR'S OWN TAGS, which are inline and leave no gap where they stood. */
++  const bold = await fold("Read the <b>policy</b> before the shift.");
++  check("  a word the page toolbar bolded reads as the word, with no tag and no stray space",
++        bold === "Read the policy before the shift.", JSON.stringify(bold));
++
++  /* AND A TAG A BROWSER REALLY DOES BREAK A LINE AT — the <br> and the <div>
++     contenteditable makes when somebody presses Enter — becomes one space, never nothing. */
++  const brk = await fold("Do this.<br>Then that.");
++  check("  a line break the page made is a space, not two sentences run together",
++        brk === "Do this. Then that.", JSON.stringify(brk));
++  const div = await fold("<div>Do this.</div><div>Then that.</div>");
++  check("  and so is the block a browser makes when somebody presses Enter",
++        div === "Do this. Then that.", JSON.stringify(div));
++
++  /* ONE PASS, NEVER TO A FIXED POINT. A director who deliberately types the six characters
++     `&quot;` on the page must get those six characters back, exactly as they would from the
++     pane — decoding repeatedly would make the two doors mean different things by one value,
++     and an escaped `&amp;` and a typed `&amp;` are the same seven bytes. */
++  const once = await fold("She said &amp;quot;yes&amp;quot;.");
++  check("  the decode is ONE pass: `&amp;quot;` becomes `&quot;` and stops there",
++        once === 'She said &quot;yes&quot;.', JSON.stringify(once));
++
++  /* THE SAME CLEANER THE PANE'S OWN SAVE USES, over the DECODED text — because decoding is the
++     step that can turn `&lt;script&gt;` back into a tag. */
++  const script = await fold("Careful &lt;script&gt;alert(1)&lt;/script&gt; here");
++  check("  a script tag the decode brings back is removed, not handed to the pane",
++        !/script|alert\(/.test(String(script)), JSON.stringify(script));
++
++  /* A NON-BREAKING SPACE IS A SPACE. contenteditable puts one wherever a trailing or doubled
++     space would otherwise be dropped, and runs of whitespace collapse because the render puts
++     the note in one <p>, where a browser collapses them anyway. */
++  const nb = await fold("Two&nbsp;&nbsp;spaces   and a tail. ");
++  check("  a non-breaking space is a space, and runs of them collapse",
++        nb === "Two spaces and a tail.", JSON.stringify(nb));
++
++  /* AND IT IS A FIXED POINT, which matters more here than anywhere: the fold is pure, so it
++     runs on EVERY read for ever. A flattening that was not idempotent would hand the pane a
++     different sentence on every visit. */
++  const first = await fold("Review Badger Supports Brand &amp; Style Basics");
++  const second = await fold(first);
++  const third = await fold(second);
++  check("  folding what it produced produces the same thing, twice over",
++        first === second && second === third, `${JSON.stringify(first)} → ${JSON.stringify(third)}`);
++
++  /* THE CAP IS THE PANE'S OWN — adminSaveTrainingPlan stores sanitizeHTML(…).slice(0, 2000),
++     and two doors into one stored sentence cannot disagree about how long it may be. */
++  const long = await fold("x".repeat(2500));
++  check("  and it is capped at the 2,000 characters the pane's own save caps at",
++        String(long).length === 2000, `${String(long).length} characters`);
++
++  /* THE FLATTENER IS WRITTEN TWICE, so it is RUN twice over one corpus — the Mock's copy
++     lifted out of the shipped source with the SERVER's sanitizeHTML held constant, so what is
++     compared is the flattening itself. gates/parity.mjs compares action names, shapes and
++     tiers and cannot see two flatteners disagreeing; ops/p19_listparity.mjs was written for
++     the same blind spot on the list seam. */
++  const appSrc = fs.readFileSync(path.join(REPO, "assets/js/app.js"), "utf8");
++  const srvSrc = fs.readFileSync(path.join(ROOT, "netlify/actions/training.mjs"), "utf8");
++  /* Counting one pair of braces from the declaration, the way ops/p17_storedtext.mjs and
++     ops/p19_listparity.mjs do: a lazy regex to the closing line stops at the first brace inside
++     a string literal, and the entity table is nothing but string literals. */
++  const liftBlock = (src, decl, open = "{", close = "}") => {
++    const at = src.indexOf(decl);
++    if (at < 0) return null;
++    let depth = 0, started = false;
++    for (let i = at; i < src.length; i++) {
++      if (src[i] === open) { depth++; started = true; }
++      else if (src[i] === close) { depth--; if (started && depth === 0) return src.slice(at, i + 1); }
++    }
++    return null;
++  };
++  const half = (src, kw, fn) => [
++    [`${kw} NOTE_ENTITIES`, liftBlock(src, `${kw} NOTE_ENTITIES = {`)],
++    [`${kw} NOTE_ENTITY_RE`, (new RegExp(`${kw} NOTE_ENTITY_RE = /[^\\n]*/g;`).exec(src) || [null])[0]],
++    [`${kw} NOTE_INLINE`, (new RegExp(`${kw} NOTE_INLINE = /[^\\n]*/i;`).exec(src) || [null])[0]],
++    [fn, liftBlock(src, `function ${fn}(body) {`)],
++  ];
++  const mockParts = half(appSrc, "var", "mockNoteFromPage");
++  const srvParts = half(srvSrc, "const", "noteFromPage");
++  for (const [n, src] of mockParts) check(`  app.js still defines ${n}`, !!src, "the Mock's twin of noteFromPage() is not where this can find it");
++  for (const [n, src] of srvParts) check(`  training.mjs still defines ${n}`, !!src, "noteFromPage() is not where this can find it");
++  if (mockParts.concat(srvParts).every(([, src]) => !!src)) {
++    const { sanitizeHTML } = await import("../netlify/lib/sanitize.mjs");
++    const load = (parts, ret) => new Function("sanitizeHTML",
++      parts.map(([, src]) => (/^(var|const) NOTE_ENTITIES/.test(src) ? src + ";" : src)).join("\n") +
++      `\nreturn ${ret};`)(sanitizeHTML);
++    let mock = null, noteFromPageServer = null;
++    try {
++      mock = load(mockParts, "mockNoteFromPage");
++      noteFromPageServer = load(srvParts, "noteFromPage");
++    } catch (e) { check("  both flatteners lift and load", false, String(e)); }
++    if (mock && noteFromPageServer) {
++      check("  both flatteners lift and load", true);
++      const CORPUS = ["Review Badger Supports Brand &amp; Style Basics",
++                      "Read the <b>policy</b> before the shift.",
++                      "Do this.<br>Then that.",
++                      "<div>Do this.</div><div>Then that.</div>",
++                      "She said &amp;quot;yes&amp;quot;.",
++                      "Careful &lt;script&gt;alert(1)&lt;/script&gt; here",
++                      "Two&nbsp;&nbsp;spaces   and a tail. ",
++                      "&#39;quoted&#39; &#160;and&nbsp;spaced",
++                      "<a href=\"https://x.example\">a link</a> and <span style=\"color:red\">colour</span>",
++                      "<p>para</p><ul><li>one</li><li>two</li></ul>",
++                      "plain words with no markup at all",
++                      "", "   ", "<b></b>", "&amp;&amp;&amp;",
++                      "a < b and c > d", "trailing tag <img src=x",
++                      "x".repeat(2500)];
++      /* Every case, and every case FOLDED AGAIN, because the fixed-point property has to hold
++         on both halves or the two doors drift apart on the second visit. */
++      const bad = [];
++      for (const c of CORPUS) {
++        const s1 = noteFromPageServer(c), m1 = mock(c);
++        if (s1 !== m1) bad.push(`${JSON.stringify(c).slice(0, 60)} → server ${JSON.stringify(s1).slice(0, 60)} · Mock ${JSON.stringify(m1).slice(0, 60)}`);
++        else if (noteFromPageServer(s1) !== mock(m1)) bad.push(`${JSON.stringify(c).slice(0, 60)} → the two halves drift on the SECOND fold`);
++      }
++      check(`  the two halves flatten all ${CORPUS.length} cases to the same bytes, twice over`,
++            bad.length === 0, bad.slice(0, 3).join("\n         "));
++    }
++  }
++}
++
+ /* ---- and the key the page draws that reason through, read out of the source ----
+  *
+  * Finding 16. IA-L30 replaced ed("req:<id>:note", …) with a bare <p class="step-reason"> and
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 8ec5a52..b36a128 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -5274,6 +5274,42 @@
+       var cutoff = signinCutoffIso();
+       return (list || []).filter(function (r) { return r && String(r.ts || "") >= cutoff; });
+     }
++    /* IA-L30b, 4 September 2026 — WHAT THE STORED SENTENCE IS. Twin of noteFromPage() in
++       netlify/actions/training.mjs, whose header carries the ruling, the rejected repeated
++       decode and the fixed-point argument in full; read it before changing a character of this.
++
++       A REQUIREMENT'S NOTE IS PLAIN TEXT. The page draws it through
++       ed("req:<id>:note", r.note, "p", "step-reason"), which ESCAPES, and repo/assets/js/
++       editor.js records an in-page edit as `el.innerHTML` — so what comes back is the escape,
++       not the words: `Brand & Style` goes out and `Brand &amp; Style` comes back in. The fold
++       below used to store that as though the escape were the sentence, and the training pane's
++       Description box then showed a director `&amp;` where a member should read `&`.
++
++       ONE PASS OVER THE ENTITIES, NEVER TO A FIXED POINT: `String.replace(re, fn)` never
++       re-reads what it just wrote, so a director who deliberately types the six characters
++       `&quot;` on the page gets those six characters back, exactly as they would from the pane.
++       ops/suite_lists.mjs lifts this function out of this file and runs it beside the server's
++       over one corpus. */
++    var NOTE_ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'",
++                          "&nbsp;": " ", "&#160;": " " };
++    var NOTE_ENTITY_RE = /&(?:amp|lt|gt|quot|#39|nbsp|#160);/g;
++    /* The tags the page toolbar can put inside a sentence VANISH, because a browser draws no
++       gap at their edges and `Read the <b>policy</b>.` must not become `Read the policy .`
++       Every OTHER tag becomes ONE SPACE, because that is where a browser really does break the
++       line — a <br>, or the <div> contenteditable makes when somebody presses Enter. Naming the
++       inline ones is deliberate: forgetting an inline tag costs one stray space, forgetting a
++       BLOCK tag runs two sentences together with no gap at all. */
++    var NOTE_INLINE = /^<\/?(?:a|b|strong|i|em|u|s|strike|span|font|sub|sup|small|big|code|mark|abbr|cite|q|wbr)\b[^>]*>$/i;
++    function mockNoteFromPage(body) {
++      var flat = String(body == null ? "" : body)
++        .replace(/<[^>]*>/g, function (t) { return NOTE_INLINE.test(t) ? "" : " "; })
++        .replace(NOTE_ENTITY_RE, function (e) { return NOTE_ENTITIES[e]; });
++      /* sanitizeHTML LAST, over the DECODED text: decoding is the step that can turn
++         `&lt;script&gt;` back into a tag, so the same cleaner and the same 2000 cap the pane's
++         own save uses run over the result. Before the whitespace collapse, so a truncated tag
++         it strips off the end cannot leave a trailing space behind. */
++      return sanitizeHTML(flat).replace(/\s+/g, " ").trim().slice(0, 2000);
++    }
+     function store() {
+       var s;
+       try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
+@@ -5331,7 +5367,9 @@
+           var body = ovText[k];
+           if (body == null || !String(body).trim()) return;
+           s.plan[m[1]] = s.plan[m[1]] || {};
+-          s.plan[m[1]].note = String(body);
++          /* mockNoteFromPage(), not String(body) — IA-L30b, above. What the page hands back is
++             the innerHTML of an escaped render, and a note is plain text. */
++          s.plan[m[1]].note = mockNoteFromPage(body);
+         });
+       })();
+       s.customReqs = s.customReqs || [];
+-- 
+2.43.0
+
