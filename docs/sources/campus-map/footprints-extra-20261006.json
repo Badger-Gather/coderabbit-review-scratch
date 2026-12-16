@@ -1,0 +1,58 @@
+{
+ "fetched": "2026-10-07T00:52:10Z",
+ "source": "Overpass API (overpass-api.de), [out:json][timeout:25];(way[\"building\"](around:120,43.08831,-89.43641);relation[\"building\"](around:120,43.08831,-89.43641););out geom tags; — the OpenStreetMap base dated in `fetched`",
+ "notes": "AM13, his answer of 6 Oct 2026: Eagle Heights Community Center gets its building outline like every other building. footprints-20260801.json stops at 43.085 N / -89.431 W, and the community center stands outside that box, so its marker had no outline under it. This file holds that one outline, the way OpenStreetMap names Eagle Heights Community Center (amenity community_centre, operator UW-Madison, 611 Eagle Heights Drive), with every node as fetched: 11 nodes, closed, under the 40-point cap, so no simplification. The sixteen apartment buildings the same query returned around it are not drawn: the request named the community center. ops/build_campus_map.mjs is to read every footprints-extra-*.json after footprints-20260801.json, so every outline drawn before keeps its place.",
+ "buildings": [
+  {
+   "id": "way/36969789",
+   "name": "Eagle Heights Community Center",
+   "uw": true,
+   "ring": [
+    [
+     43.0886255,
+     -89.4367275
+    ],
+    [
+     43.0883584,
+     -89.4369005
+    ],
+    [
+     43.0882837,
+     -89.4366843
+    ],
+    [
+     43.0881768,
+     -89.4367536
+    ],
+    [
+     43.0880485,
+     -89.4363822
+    ],
+    [
+     43.0881821,
+     -89.4362957
+    ],
+    [
+     43.0881359,
+     -89.4361619
+    ],
+    [
+     43.0883389,
+     -89.4360304
+    ],
+    [
+     43.0883829,
+     -89.4361576
+    ],
+    [
+     43.0884202,
+     -89.4361334
+    ],
+    [
+     43.0886255,
+     -89.4367275
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2301 @@
+{
+ "_comment": "CAT-1, 4 October 2026. What the shipped catalog holds that the spreadsheet does not: wording edited after the build, the directorate featured lists, and every resource's topic tags and search phrases (tags since the 10 Aug search work; the rest from the 28 Aug database-to-git apply). ops/build_resources.mjs lays this over what it builds, so a rebuild reproduces the shipped catalog; edit a tag, a phrase or one of these sentences HERE, then rebuild. The fold regenerates each resource's search terms from its tags.",
+ "top": {
+  "note": "Campus, Madison and national resources to refer someone to when they need more than a listening ear.",
+  "scopeNote": "Details change. Check the official page before relying on hours, availability or eligibility.",
+  "featuredNote": "Which resources a directorate page shows above the finder. Up to four each — four is a ceiling, not a target. Every id here must be an id in `items`; a featured list is a pointer, never a second copy of a resource.",
+  "featured": {
+   "wellness": [
+    "badger-supports-peer-support-groups",
+    "student-mental-health-hub",
+    "badger-supports-housing-hub",
+    "badger-supports-wellness-workshops"
+   ],
+   "spill": [
+    "osas",
+    "mhs-let-s-talk",
+    "mental-health-services",
+    "uhs-24-7-mental-health-crisis-support-line"
+   ]
+  }
+ },
+ "items": {
+  "mental-health-services": {
+   "tags": [
+    "find_food",
+    "get_medical_care",
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "join_peer_support",
+    "stay_safe",
+    "get_survivor_support",
+    "find_identity_community",
+    "contact_or_book"
+   ],
+   "aka": "therapy;therapist;counselor;counselling;someone to talk to;mental health appointment"
+  },
+  "mhs-let-s-talk": {
+   "aka": "MHS: Let's Talk!;Let’s Talk;talk to someone today;same day support;brief counseling;drop in counselor;let's talk",
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "contact_or_book"
+   ]
+  },
+  "university-survivor-services": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "join_peer_support",
+    "sexual_and_relationship_violence",
+    "stay_safe",
+    "get_survivor_support",
+    "find_identity_community",
+    "contact_or_book"
+   ],
+   "aka": "sexual assault help;survivor advocate;stalking help;harassment support"
+  },
+  "psychology-research-and-training-clinic": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "find_identity_community",
+    "undergraduate_research",
+    "learn_or_train",
+    "request_disability_access",
+    "contact_or_book"
+   ]
+  },
+  "badger-recovery": {
+   "avail": [
+    "evenings",
+    "semester_schedule"
+   ],
+   "hours": "Fall 2026: Mon 7–8pm; Wed 6–7pm",
+   "tags": [
+    "find_food",
+    "get_medical_care",
+    "get_mental_health_help",
+    "join_peer_support",
+    "contact_or_book"
+   ]
+  },
+  "prevention-services": {
+   "tags": [
+    "get_mental_health_help",
+    "stay_safe",
+    "get_survivor_support",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "uhs-mhs-workshops": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "uwill-individual-counseling": {
+   "tags": [
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "gynecology": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "find_identity_community",
+    "referral_or_directory",
+    "contact_or_book"
+   ]
+  },
+  "hiv-post-exposure-prevention": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "psychiatric-and-primary-care-services": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "find_identity_community",
+    "request_disability_access",
+    "contact_or_book"
+   ]
+  },
+  "couple-partner-counseling": {
+   "tags": [
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "eating-disorders": {
+   "tags": [
+    "find_food",
+    "get_medical_care",
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "contact_or_book"
+   ]
+  },
+  "counseling-psychology-training-clinic": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "find_identity_community",
+    "find_community",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "crisis-text-line": {
+   "tags": [
+    "get_mental_health_help",
+    "stay_safe",
+    "get_survivor_support",
+    "find_identity_community",
+    "contact_or_book"
+   ],
+   "aka": "text a crisis counselor;crisis text;text home 741741;741741"
+  },
+  "988-suicide-crisis-lifeline": {
+   "tags": [
+    "get_mental_health_help",
+    "stay_safe",
+    "get_survivor_support",
+    "contact_or_book"
+   ],
+   "aka": "suicide;suicidal;kill myself;hurt myself;self harm;988"
+  },
+  "psychology-today": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "find_identity_community",
+    "request_disability_access",
+    "contact_or_book"
+   ]
+  },
+  "journey-mental-health": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "find_identity_community",
+    "find_community",
+    "learn_or_train",
+    "request_disability_access",
+    "contact_or_book"
+   ]
+  },
+  "psychiatric-services": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "find_identity_community",
+    "request_disability_access",
+    "contact_or_book"
+   ]
+  },
+  "dane-county-rape-crisis-center": {
+   "aka": "RCC;Dane County Rape Crisis Center;rape crisis",
+   "tags": [
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "join_peer_support",
+    "sexual_and_relationship_violence",
+    "stay_safe",
+    "get_survivor_support",
+    "find_identity_community",
+    "find_community",
+    "contact_or_book"
+   ]
+  },
+  "domestic-abuse-intervention-services": {
+   "aka": "DAIS;partner hurting me;safety plan",
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "sexual_and_relationship_violence",
+    "stay_safe",
+    "get_survivor_support",
+    "find_identity_community",
+    "find_community",
+    "find_legal_help",
+    "commuting_to_campus",
+    "contact_or_book"
+   ]
+  },
+  "access-community-health-centers": {
+   "long": "With multiple locations around Madison and a focus on affordable care, Access Community Health Center may be a good option for students. Access provides a variety of behavioral health services including treatment of depression, anxiety, stress, grief, anger, and drug abuse. Call for appointments: 608-443-5480.",
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "find_identity_community",
+    "find_community",
+    "contact_or_book"
+   ]
+  },
+  "space-to-heal": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "join_peer_support",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "nami-dane-county-support-groups": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "find_identity_community",
+    "request_disability_access",
+    "contact_or_book"
+   ]
+  },
+  "alcoholics-anonymous": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "alcohol_use",
+    "contact_or_book"
+   ]
+  },
+  "gender-and-sexuality-campus-center": {
+   "aka": "GSCC;LGBTQ community;queer student center;trans community",
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "cultural_and_identity_centre",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "multicultural-student-center": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "cultural_and_identity_centre",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "international-student-services": {
+   "tags": [
+    "find_identity_community",
+    "find_community",
+    "contact_or_book"
+   ]
+  },
+  "indigenous-student-center": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "cultural_and_identity_centre",
+    "get_technology_help",
+    "contact_or_book"
+   ]
+  },
+  "asian-pacific-islander-desi-american-student-cen": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "join_peer_support",
+    "cultural_and_identity_centre",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "latinx-cultural-center": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "cultural_and_identity_centre",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "black-cultural-center": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "cultural_and_identity_centre",
+    "find_identity_community",
+    "find_community",
+    "get_technology_help",
+    "contact_or_book"
+   ]
+  },
+  "university-veteran-services": {
+   "tags": [
+    "pay_for_school",
+    "financial_aid",
+    "find_identity_community",
+    "find_community",
+    "contact_or_book"
+   ]
+  },
+  "first-generation-badgers": {
+   "aka": "FGLI Services;First-Generation Badgers;first generation student support;first gen;FGLI;limited income student",
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "therapy-for-black-girls": {
+   "tags": [
+    "get_mental_health_help",
+    "contact_or_book"
+   ]
+  },
+  "therapy-for-black-men": {
+   "tags": [
+    "get_mental_health_help",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "inclusive-therapists": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "find_identity_community",
+    "find_community",
+    "request_disability_access",
+    "contact_or_book"
+   ]
+  },
+  "national-queer-and-trans-therapists-of-color-net": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "find_identity_community",
+    "gender_affirming_care",
+    "contact_or_book"
+   ]
+  },
+  "bipoc-mental-health-resource-guide": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "contact_or_book"
+   ]
+  },
+  "the-trevor-project": {
+   "tags": [
+    "get_mental_health_help",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "lgbt-national-help-center": {
+   "tags": [
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "join_peer_support",
+    "find_identity_community",
+    "find_community",
+    "referral_or_directory",
+    "contact_or_book"
+   ]
+  },
+  "the-trans-lifeline": {
+   "tags": [
+    "pay_for_school",
+    "get_mental_health_help",
+    "join_peer_support",
+    "find_identity_community",
+    "find_community",
+    "gender_affirming_care",
+    "contact_or_book"
+   ]
+  },
+  "off-campus-mental-health-care": {
+   "tags": [
+    "get_mental_health_help",
+    "contact_or_book"
+   ]
+  },
+  "mcburney-disability-resource-center": {
+   "tags": [
+    "formal_accommodations",
+    "request_disability_access",
+    "contact_or_book"
+   ],
+   "aka": "disability accommodations;McBurney"
+  },
+  "recwell": {
+   "tags": [
+    "get_mental_health_help",
+    "contact_or_book"
+   ]
+  },
+  "greater-university-tutoring-service": {
+   "avail": [
+    "semester_schedule"
+   ],
+   "hours": "Fall: Mon 10am–4pm; Tue 12–4pm; Wed 10am–1pm; Thu 10am–4pm; Fri 11am–4pm",
+   "tags": [
+    "find_tutoring",
+    "drop_in_tutoring",
+    "subject_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ]
+  },
+  "career-exploration-center": {
+   "tags": [
+    "build_career_skills",
+    "contact_or_book"
+   ]
+  },
+  "basic-needs-resources": {
+   "aka": "Basic Needs Resources;basic needs navigator;food housing money help;not sure where to start;emergency needs;legal help",
+   "tags": [
+    "basic_needs",
+    "find_housing",
+    "understand_tenant_rights",
+    "pay_for_school",
+    "find_child_care",
+    "support_for_student_parents",
+    "find_legal_help",
+    "contact_or_book"
+   ]
+  },
+  "law-for-learners": {
+   "tags": [
+    "find_legal_help",
+    "referral_or_directory",
+    "contact_or_book"
+   ]
+  },
+  "student-health-insurance-plan": {
+   "tags": [
+    "contact_or_book"
+   ]
+  },
+  "doit-computer-lending-program": {
+   "tags": [
+    "borrow_or_use_technology",
+    "contact_or_book"
+   ],
+   "aka": "long term laptop loan;need a computer for class;computer lending"
+  },
+  "tenant-resource-center": {
+   "tags": [
+    "find_housing",
+    "understand_tenant_rights",
+    "find_legal_help",
+    "contact_or_book"
+   ],
+   "aka": "lease problem;landlord problem;security deposit;rent help;eviction;tenant rights"
+  },
+  "the-open-seat": {
+   "avail": [
+    "semester_schedule"
+   ],
+   "hours": "Fall: Mon 2–6pm; Tue 10am–1pm; Thu 2–8pm; Fri 2–6pm; Eagle Heights: Wed 5–6:30pm",
+   "long": "The Open Seat supplies any UW–Madison student in need of access to nutritious and affordable food with free produce, dairy, hygiene, and canned goods.",
+   "tags": [
+    "find_food",
+    "food_pantry",
+    "free_food_on_campus",
+    "get_essential_items",
+    "contact_or_book"
+   ],
+   "aka": "can't afford food;toiletries"
+  },
+  "badgerfare": {
+   "tags": [
+    "find_food",
+    "pay_for_school",
+    "contact_or_book"
+   ]
+  },
+  "foodshare": {
+   "tags": [
+    "find_food",
+    "food_pantry",
+    "pay_for_school",
+    "contact_or_book"
+   ]
+  },
+  "nutrition-access-program": {
+   "tags": [
+    "find_food",
+    "pay_for_school",
+    "contact_or_book"
+   ]
+  },
+  "slow-food-uw": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "food-recovery-network": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "the-people-s-farm": {
+   "tags": [
+    "find_food",
+    "find_identity_community",
+    "find_community",
+    "contact_or_book"
+   ]
+  },
+  "free-food-alert": {
+   "tags": [
+    "find_food",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "the-keep-food-pantry": {
+   "tags": [
+    "find_food",
+    "food_pantry",
+    "contact_or_book"
+   ]
+  },
+  "bethel-food-pantry": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "fritz-food-pantry-goodman-community-center": {
+   "tags": [
+    "find_food",
+    "food_pantry",
+    "contact_or_book"
+   ]
+  },
+  "islamic-center-of-madison": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "lussier-community-education-center": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "neighborhood-house-food-pantry": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "social-justice-center-willy-street-pantr": {
+   "tags": [
+    "find_food",
+    "food_pantry",
+    "contact_or_book"
+   ]
+  },
+  "wil-mar-neighborhood-center": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "bayview-food-pantry": {
+   "tags": [
+    "find_food",
+    "food_pantry",
+    "contact_or_book"
+   ]
+  },
+  "good-shepherd-food-pantry": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "kennedy-heights-community-center-food-pantry": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "meadowwood-neighborhood-center": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "saint-marks-food-pantry": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "solomons-food-pantry": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "phamily-dinner-at-pres-house": {
+   "tags": [
+    "find_food",
+    "find_identity_community",
+    "find_community",
+    "contact_or_book"
+   ]
+  },
+  "allied-food-pantry": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "extended-hands-pantry": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "grace-episcopal-church-food-pantry": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "lakeview-lutheran-church-food-pantry": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "saint-vincents-food-pantry": {
+   "tags": [
+    "find_food",
+    "contact_or_book"
+   ]
+  },
+  "the-river-food-pantry-curbside-pickup": {
+   "tags": [
+    "find_food",
+    "food_pantry",
+    "free_meals",
+    "contact_or_book"
+   ]
+  },
+  "uwpd": {
+   "tags": [
+    "stay_safe",
+    "get_survivor_support",
+    "contact_or_book"
+   ]
+  },
+  "osas": {
+   "tags": [
+    "contact_or_book"
+   ]
+  },
+  "titleix": {
+   "tags": [
+    "stay_safe",
+    "get_survivor_support",
+    "contact_or_book"
+   ]
+  },
+  "conduct": {
+   "tags": [
+    "stay_safe",
+    "contact_or_book"
+   ]
+  },
+  "uhs-24-7-mental-health-crisis-support-line": {
+   "tags": [
+    "get_mental_health_help",
+    "contact_or_book"
+   ]
+  },
+  "medical-care-after-an-unwanted-sexual-encounter": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "sexual_and_relationship_violence",
+    "stay_safe",
+    "get_survivor_support",
+    "contact_or_book"
+   ]
+  },
+  "stalking-resources": {
+   "tags": [
+    "stay_safe",
+    "get_survivor_support",
+    "contact_or_book"
+   ]
+  },
+  "suicide-prevention-and-mental-health-promotion": {
+   "tags": [
+    "get_mental_health_help",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "recognize-respond-refer": {
+   "actLabel": "Open the training",
+   "tags": [
+    "get_mental_health_help",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "thrive-workshop-series": {
+   "tags": [
+    "get_mental_health_help",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "violence-prevention-workshops": {
+   "tags": [
+    "stay_safe",
+    "get_survivor_support",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "uhs-individual-counseling": {
+   "tags": [
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "contact_or_book"
+   ]
+  },
+  "uhs-group-counseling": {
+   "tags": [
+    "get_mental_health_help",
+    "talk_to_a_counsellor",
+    "join_peer_support",
+    "contact_or_book"
+   ]
+  },
+  "recwell-wellness-coaching": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "contact_or_book"
+   ]
+  },
+  "recwell-wellbeing-workshops": {
+   "tags": [
+    "get_mental_health_help",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "emergency-support": {
+   "tags": [
+    "find_housing",
+    "pay_for_school",
+    "contact_or_book"
+   ]
+  },
+  "badger-supports-peer-support-groups": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "contact_or_book"
+   ]
+  },
+  "badger-supports-wellness-workshops": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "badger-supports-craft-nights": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "meet_people",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "badger-supports-housing-hub": {
+   "tags": [
+    "find_housing",
+    "understand_tenant_rights",
+    "find_legal_help",
+    "referral_or_directory",
+    "contact_or_book"
+   ]
+  },
+  "dogs-on-call": {
+   "tags": [
+    "get_mental_health_help",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "little-hearts-project": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "student-mental-health-hub": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "find_identity_community",
+    "find_community",
+    "contact_or_book"
+   ]
+  },
+  "child-care-tuition-assistance-program": {
+   "tags": [
+    "pay_for_school",
+    "find_child_care",
+    "child_care_search",
+    "support_for_student_parents",
+    "contact_or_book"
+   ]
+  },
+  "student-parent-emergency-child-care-grant": {
+   "tags": [
+    "get_emergency_money",
+    "pay_for_school",
+    "find_child_care",
+    "child_care_search",
+    "support_for_student_parents",
+    "contact_or_book"
+   ]
+  },
+  "kidskare-hourly-back-up-child-care": {
+   "tags": [
+    "find_child_care",
+    "child_care_search",
+    "support_for_student_parents",
+    "contact_or_book"
+   ]
+  },
+  "transfer-engagement-center": {
+   "tags": [
+    "get_essential_items",
+    "get_mental_health_help",
+    "join_peer_support",
+    "find_identity_community",
+    "find_community",
+    "gender_affirming_care",
+    "find_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ]
+  },
+  "osas-crisis-loans-and-grants": {
+   "tags": [
+    "find_housing",
+    "get_emergency_money",
+    "pay_for_school",
+    "contact_or_book"
+   ],
+   "aka": "emergency money;unexpected expense;crisis grant;short term loan;can't pay bill"
+  },
+  "restraining-order-and-survivor-advocacy-clinic": {
+   "tags": [
+    "stay_safe",
+    "get_survivor_support",
+    "find_legal_help",
+    "contact_or_book"
+   ]
+  },
+  "disability-cultural-center": {
+   "avail": [
+    "weekdays",
+    "semester_schedule"
+   ],
+   "hours": "Fall 2026: Mon–Fri 9am–5pm",
+   "aka": "DCC;disability community;disability study space;disabled student events",
+   "tags": [
+    "get_essential_items",
+    "get_mental_health_help",
+    "join_peer_support",
+    "cultural_and_identity_centre",
+    "find_identity_community",
+    "find_community",
+    "request_disability_access",
+    "contact_or_book"
+   ]
+  },
+  "center-for-educational-opportunity-trio": {
+   "tags": [
+    "pay_for_school",
+    "financial_aid",
+    "join_peer_support",
+    "find_identity_community",
+    "find_tutoring",
+    "subject_tutoring",
+    "improve_study_skills",
+    "build_career_skills",
+    "request_disability_access",
+    "contact_or_book"
+   ]
+  },
+  "fostering-success-independent-badger-scholars": {
+   "aka": "FSIBS;former foster youth;foster care student;independent student;out of home care",
+   "tags": [
+    "get_essential_items",
+    "basic_needs",
+    "find_housing",
+    "pay_for_school",
+    "find_identity_community",
+    "find_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ]
+  },
+  "university-special-student-services": {
+   "aka": "USSS;returning adult advising;nontraditional student;adult student;special student advising",
+   "tags": [
+    "find_identity_community",
+    "find_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ]
+  },
+  "iss-emergency-financial-assistance": {
+   "tags": [
+    "pay_for_school",
+    "contact_or_book"
+   ]
+  },
+  "peace-english-cultural-exchange": {
+   "aka": "PEACE;English practice;cultural exchange;international conversation;meet students",
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "find_identity_community",
+    "find_community",
+    "find_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ]
+  },
+  "writing-center": {
+   "tags": [
+    "find_tutoring",
+    "improve_study_skills",
+    "writing_support",
+    "find_research_help",
+    "contact_or_book"
+   ]
+  },
+  "designlab": {
+   "tags": [
+    "find_tutoring",
+    "improve_study_skills",
+    "find_research_help",
+    "get_technology_help",
+    "contact_or_book"
+   ],
+   "aka": "poster design help;video project help;podcast help;digital project consultation"
+  },
+  "software-training-for-students": {
+   "tags": [
+    "join_peer_support",
+    "learn_or_train",
+    "get_technology_help",
+    "contact_or_book"
+   ]
+  },
+  "ask-a-librarian": {
+   "tags": [
+    "find_tutoring",
+    "improve_study_skills",
+    "find_research_help",
+    "referral_or_directory",
+    "contact_or_book"
+   ]
+  },
+  "library-equipment-checkout": {
+   "tags": [
+    "get_technology_help",
+    "borrow_or_use_technology",
+    "contact_or_book"
+   ],
+   "aka": "borrow laptop;borrow camera;borrow charger;equipment loan;check out microphone"
+  },
+  "find-tutoring-learning-support": {
+   "tags": [
+    "join_peer_support",
+    "find_tutoring",
+    "drop_in_tutoring",
+    "subject_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ]
+  },
+  "wisconsin-scholarship-hub": {
+   "aka": "WiSH;scholarship application;money for school",
+   "tags": [
+    "pay_for_school",
+    "scholarships",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "big-interview": {
+   "tags": [
+    "build_career_skills",
+    "find_job_or_internship",
+    "learn_or_train",
+    "contact_or_book"
+   ],
+   "aka": "job interview practice;mock interview online;interview questions"
+  },
+  "student-employment-peer-advising": {
+   "tags": [
+    "join_peer_support",
+    "build_career_skills",
+    "find_job_or_internship",
+    "job_search",
+    "contact_or_book"
+   ]
+  },
+  "successworks-career-closet": {
+   "tags": [
+    "get_essential_items",
+    "build_career_skills",
+    "find_job_or_internship",
+    "contact_or_book"
+   ],
+   "aka": "professional clothes;interview outfit;career fair clothes;free business clothes"
+  },
+  "successworks-internship-fund": {
+   "tags": [
+    "pay_for_school",
+    "build_career_skills",
+    "find_job_or_internship",
+    "internships",
+    "contact_or_book"
+   ]
+  },
+  "basic-needs-request-purposity": {
+   "tags": [
+    "get_essential_items",
+    "basic_needs",
+    "contact_or_book"
+   ]
+  },
+  "safewalk": {
+   "tags": [
+    "stay_safe",
+    "get_around_campus",
+    "contact_or_book"
+   ],
+   "aka": "walk home safely;safe walk;night walk;someone walk with me"
+  },
+  "accessible-circulator-shuttle": {
+   "tags": [
+    "request_disability_access",
+    "get_around_campus",
+    "contact_or_book"
+   ]
+  },
+  "emergency-ride-home": {
+   "tags": [
+    "stay_safe",
+    "get_around_campus",
+    "commuting_to_campus",
+    "contact_or_book"
+   ],
+   "aka": "safe ride home;emergency ride;commute emergency;ride home"
+  },
+  "neighborhood-law-clinic": {
+   "tags": [
+    "find_housing",
+    "understand_tenant_rights",
+    "find_job_or_internship",
+    "find_legal_help",
+    "contact_or_book"
+   ]
+  },
+  "family-court-clinic": {
+   "tags": [
+    "get_parenting_support",
+    "support_for_student_parents",
+    "find_legal_help",
+    "contact_or_book"
+   ]
+  },
+  "pregnancy-parenting-rights-accommodations": {
+   "tags": [
+    "formal_accommodations",
+    "get_parenting_support",
+    "support_for_student_parents",
+    "find_legal_help",
+    "request_disability_access",
+    "referral_or_directory",
+    "contact_or_book"
+   ],
+   "aka": "rights"
+  },
+  "campus-lactation-space-map": {
+   "tags": [
+    "get_medical_care",
+    "get_parenting_support",
+    "support_for_student_parents",
+    "borrow_or_use_technology",
+    "contact_or_book"
+   ]
+  },
+  "uhs-medical-services": {
+   "tags": [
+    "find_food",
+    "get_medical_care",
+    "get_mental_health_help",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "uhs-sexual-health": {
+   "tags": [
+    "get_medical_care",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "uhs-24-7-medical-advice": {
+   "tags": [
+    "get_medical_care",
+    "contact_or_book"
+   ]
+  },
+  "uhs-online-symptom-checker": {
+   "tags": [
+    "get_medical_care",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "free-narcan-fentanyl-test-strips": {
+   "tags": [
+    "get_essential_items",
+    "get_medical_care",
+    "get_mental_health_help",
+    "stay_safe",
+    "contact_or_book"
+   ],
+   "aka": "narcan;naloxone;overdose;fentanyl test strips;opioid safety"
+  },
+  "uhs-behavioral-health": {
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "contact_or_book"
+   ]
+  },
+  "thrive-online": {
+   "tags": [
+    "get_mental_health_help",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "undergraduate-learning-center": {
+   "tags": [
+    "join_peer_support",
+    "find_tutoring",
+    "drop_in_tutoring",
+    "subject_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ]
+  },
+  "math-learning-center": {
+   "aka": "MLC;calculus tutoring;math tutor;algebra help",
+   "tags": [
+    "find_tutoring",
+    "drop_in_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ]
+  },
+  "physics-learning-center": {
+   "aka": "PLC;physics tutoring;physics tutor;intro physics help",
+   "tags": [
+    "join_peer_support",
+    "find_tutoring",
+    "drop_in_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ]
+  },
+  "chemistry-learning-center": {
+   "aka": "CLC;chem 103 help;chem 104 help;chemistry tutor",
+   "tags": [
+    "join_peer_support",
+    "find_tutoring",
+    "drop_in_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ]
+  },
+  "gross-learning-center": {
+   "aka": "Gross Learning Center;CDIS Learning Center;computer science tutoring;computer sience tutor;data science tutoring;statistics tutoring;CS tutor",
+   "tags": [
+    "join_peer_support",
+    "find_tutoring",
+    "drop_in_tutoring",
+    "subject_tutoring",
+    "improve_study_skills",
+    "get_technology_help",
+    "contact_or_book"
+   ]
+  },
+  "business-study-cooperative": {
+   "aka": "Business Learning Commons tutoring;business tutoring;accounting tutor;finance class help;business study group",
+   "tags": [
+    "join_peer_support",
+    "find_tutoring",
+    "subject_tutoring",
+    "improve_study_skills",
+    "commuting_to_campus",
+    "contact_or_book"
+   ]
+  },
+  "cae-learning-support": {
+   "tags": [
+    "join_peer_support",
+    "find_identity_community",
+    "find_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ]
+  },
+  "guts-study-skills-workshops": {
+   "tags": [
+    "get_mental_health_help",
+    "find_tutoring",
+    "improve_study_skills",
+    "learn_or_train",
+    "contact_or_book"
+   ],
+   "aka": "study skills;time management;note taking;test prep;stop procrastinating"
+  },
+  "guts-study-skills-appointments": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "find_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ],
+   "aka": "study coach;one on one study help;academic habits;study plan"
+  },
+  "guts-conversational-english-groups": {
+   "tags": [
+    "join_peer_support",
+    "find_identity_community",
+    "find_tutoring",
+    "improve_study_skills",
+    "contact_or_book"
+   ],
+   "aka": "English conversation practice;practice speaking English;conversation group;ESL practice;peer group"
+  },
+  "library-research-tutorials": {
+   "tags": [
+    "find_tutoring",
+    "drop_in_tutoring",
+    "improve_study_skills",
+    "find_research_help",
+    "undergraduate_research",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "research-data-services": {
+   "aka": "RDS;data management plan;DMP;research data;data sharing;data repository",
+   "tags": [
+    "find_tutoring",
+    "improve_study_skills",
+    "find_research_help",
+    "undergraduate_research",
+    "get_technology_help",
+    "contact_or_book"
+   ]
+  },
+  "wiscience-research-peer-support": {
+   "tags": [
+    "join_peer_support",
+    "find_tutoring",
+    "improve_study_skills",
+    "find_research_help",
+    "find_research_opportunities",
+    "undergraduate_research",
+    "learn_or_train",
+    "contact_or_book"
+   ],
+   "aka": "find a research mentor;undergraduate research help;email a professor about research;research peer"
+  },
+  "wisconsin-discovery-portal": {
+   "tags": [
+    "find_tutoring",
+    "improve_study_skills",
+    "find_research_help",
+    "find_research_opportunities",
+    "learn_or_train",
+    "contact_or_book"
+   ],
+   "aka": "research opportunities;research mentor search;find a lab;research database"
+  },
+  "discoverpd": {
+   "tags": [
+    "build_career_skills",
+    "learn_or_train",
+    "contact_or_book"
+   ],
+   "aka": "professional development"
+  },
+  "beyond-the-professoriate": {
+   "tags": [
+    "build_career_skills",
+    "find_job_or_internship",
+    "job_search",
+    "learn_or_train",
+    "contact_or_book"
+   ]
+  },
+  "doit-help-desk": {
+   "tags": [
+    "get_technology_help",
+    "contact_or_book"
+   ],
+   "aka": "netid not working;duo problem;wifi help;wisc email;password reset;tech support"
+  },
+  "infolabs": {
+   "tags": [
+    "get_essential_items",
+    "get_technology_help",
+    "borrow_or_use_technology",
+    "printing_and_copying",
+    "contact_or_book"
+   ]
+  },
+  "doit-repair": {
+   "tags": [
+    "get_technology_help",
+    "contact_or_book"
+   ],
+   "aka": "laptop broke;computer repair;cracked screen;device repair;fix my laptop"
+  },
+  "linkedin-learning": {
+   "tags": [
+    "learn_or_train",
+    "get_technology_help",
+    "contact_or_book"
+   ]
+  },
+  "printing-for-students": {
+   "tags": [
+    "get_essential_items",
+    "get_technology_help",
+    "borrow_or_use_technology",
+    "printing_and_copying",
+    "contact_or_book"
+   ],
+   "aka": "print a poster;large format printing;student printer;color printing"
+  },
+  "handshake": {
+   "tags": [
+    "build_career_skills",
+    "find_job_or_internship",
+    "internships",
+    "learn_or_train",
+    "contact_or_book"
+   ],
+   "aka": "find an internship;student jobs;campus jobs;career fair;employer events"
+  },
+  "successworks-career-advising": {
+   "tags": [
+    "join_peer_support",
+    "build_career_skills",
+    "find_job_or_internship",
+    "job_search",
+    "internships",
+    "contact_or_book"
+   ],
+   "aka": "resume help;career advisor;job search help;internship advising;mock interview"
+  },
+  "financial-aid-advising": {
+   "tags": [
+    "pay_for_school",
+    "financial_aid",
+    "contact_or_book"
+   ],
+   "aka": "afford tuition;financial aid help;FAFSA question;pay for school;student bill"
+  },
+  "buckys-tuition-promise": {
+   "tags": [
+    "pay_for_school",
+    "financial_aid",
+    "contact_or_book"
+   ]
+  },
+  "buckys-pell-pathway": {
+   "tags": [
+    "pay_for_school",
+    "scholarships",
+    "find_job_or_internship",
+    "contact_or_book"
+   ]
+  },
+  "badger-promise": {
+   "tags": [
+    "pay_for_school",
+    "financial_aid",
+    "contact_or_book"
+   ]
+  },
+  "wisconsin-tribal-educational-promise": {
+   "tags": [
+    "pay_for_school",
+    "financial_aid",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "banner": {
+   "tags": [
+    "pay_for_school",
+    "contact_or_book"
+   ]
+  },
+  "first-wave": {
+   "tags": [
+    "pay_for_school",
+    "join_peer_support",
+    "find_identity_community",
+    "find_community",
+    "contact_or_book"
+   ]
+  },
+  "mcnair-scholars-program": {
+   "tags": [
+    "join_peer_support",
+    "find_tutoring",
+    "improve_study_skills",
+    "find_research_help",
+    "build_career_skills",
+    "contact_or_book"
+   ]
+  },
+  "posse-program": {
+   "tags": [
+    "pay_for_school",
+    "join_peer_support",
+    "find_identity_community",
+    "contact_or_book"
+   ]
+  },
+  "mercile-j-lee-scholars-program": {
+   "tags": [
+    "pay_for_school",
+    "join_peer_support",
+    "find_identity_community",
+    "find_community",
+    "contact_or_book"
+   ]
+  },
+  "iss-drop-in-advising": {
+   "tags": [
+    "find_job_or_internship",
+    "find_legal_help",
+    "contact_or_book"
+   ]
+  },
+  "sprintax-tax-preparation": {
+   "tags": [
+    "pay_for_school",
+    "find_job_or_internship",
+    "learn_or_train",
+    "find_legal_help",
+    "contact_or_book"
+   ],
+   "aka": "international student taxes;taxes international studnet;nonresident taxes;tax filing;Sprintax"
+  },
+  "iss-immigration-attorney-finder": {
+   "tags": [
+    "learn_or_train",
+    "find_legal_help",
+    "referral_or_directory",
+    "contact_or_book"
+   ],
+   "aka": "immigration lawyer;immigration attorney;legal visa help;immigration legal services"
+  },
+  "occfr-child-care-search-referrals": {
+   "tags": [
+    "find_child_care",
+    "child_care_search",
+    "get_parenting_support",
+    "support_for_student_parents",
+    "referral_or_directory",
+    "contact_or_book"
+   ],
+   "aka": "find a babysitter;student parent child care"
+  },
+  "occfr-parent-classes-events": {
+   "tags": [
+    "get_mental_health_help",
+    "join_peer_support",
+    "find_identity_community",
+    "learn_or_train",
+    "find_child_care",
+    "get_parenting_support",
+    "support_for_student_parents",
+    "contact_or_book"
+   ],
+   "aka": "parent classes;parenting class;family events;student parent support"
+  },
+  "occfr-family-child-care-programs": {
+   "tags": [
+    "find_child_care",
+    "child_care_search",
+    "get_parenting_support",
+    "support_for_student_parents",
+    "referral_or_directory",
+    "contact_or_book"
+   ]
+  },
+  "uhs-nutrition-services": {
+   "tags": [
+    "find_food",
+    "get_medical_care",
+    "get_mental_health_help",
+    "contact_or_book"
+   ],
+   "aka": "dietitian;meal planning;nutrition appointment;food relationship;eating support"
+  },
+  "uhs-physical-therapy": {
+   "tags": [
+    "get_medical_care",
+    "request_disability_access",
+    "contact_or_book"
+   ],
+   "aka": "physical therapy;PT;injury rehab;pain with movement"
+  },
+  "uhs-athletic-training": {
+   "tags": [
+    "get_medical_care",
+    "contact_or_book"
+   ],
+   "aka": "hurt ankle intramurals;sports injury;workout injury;athletic trainer"
+  },
+  "uhs-trans-gender-diverse-health": {
+   "aka": "TGD Health;Trans Health;gender affirming hormones;HRT",
+   "tags": [
+    "get_medical_care",
+    "get_mental_health_help",
+    "find_identity_community",
+    "gender_affirming_care",
+    "contact_or_book"
+   ]
+  },
+  "uhs-travel-health": {
+   "aka": "Travel Clinic;study abroad vaccines;travel vaccines;international travel medicine;malaria medication",
+   "tags": [
+    "get_medical_care",
+    "stay_safe",
+    "contact_or_book"
+   ]
+  },
+  "uhs-health-vending-machine": {
+   "tags": [
+    "get_essential_items",
+    "get_medical_care",
+    "menstrual_and_sexual_health_supplies",
+    "borrow_or_use_technology",
+    "contact_or_book"
+   ]
+  },
+  "off-campus-housing-services": {
+   "tags": [
+    "find_housing",
+    "pay_for_school",
+    "get_around_campus",
+    "referral_or_directory",
+    "contact_or_book"
+   ],
+   "aka": "find apartment;off campus housing;roommate search;rental listing;housing near campus"
+  },
+  "student-bus-pass-program": {
+   "tags": [
+    "get_around_campus",
+    "commuting_to_campus",
+    "contact_or_book"
+   ],
+   "aka": "metro pass;student transit pass;lost bus pass"
+  },
+  "university-bicycle-resource-center": {
+   "aka": "UBRC;bike repair;fix my bike;bike tools;bicycle maintenance",
+   "tags": [
+    "get_essential_items",
+    "learn_or_train",
+    "borrow_or_use_technology",
+    "get_around_campus",
+    "commuting_to_campus",
+    "contact_or_book"
+   ]
+  },
+  "roundtrip-ride-matching": {
+   "tags": [
+    "stay_safe",
+    "find_identity_community",
+    "learn_or_train",
+    "get_around_campus",
+    "commuting_to_campus",
+    "contact_or_book"
+   ]
+  },
+  "badgersafe": {
+   "tags": [
+    "stay_safe",
+    "get_survivor_support",
+    "learn_or_train",
+    "get_around_campus",
+    "contact_or_book"
+   ],
+   "aka": "campus safety app;safety alerts;emergency app;Badger SAFE"
+  },
+  "memorial-union": {
+   "tags": [],
+   "aka": "Building hours change by term; food and drink cost money."
+  },
+  "union-south": {
+   "tags": [],
+   "aka": "Hours differ between term and summer; food and games cost money."
+  },
+  "wisconsin-union-events-calendar": {
+   "tags": [],
+   "aka": "Some listings are paid classes or ticketed shows."
+  },
+  "wisconsin-union-directorate-wud": {
+   "tags": [],
+   "aka": "Committee meetings pause over summer and restart in autumn."
+  },
+  "wud-film": {
+   "tags": [],
+   "aka": "Seating is first come; committee meetings restart in autumn."
+  },
+  "wud-music": {
+   "tags": [],
+   "aka": "Free shows are for students, staff, members and their guests."
+  },
+  "wud-art": {
+   "tags": [],
+   "aka": "Committee meetings restart in the autumn term."
+  },
+  "wud-global-connections": {
+   "tags": [
+    "find_identity_community"
+   ],
+   "aka": "Weekly meetings run during term only."
+  },
+  "wud-society-politics": {
+   "tags": [
+    "meet_people"
+   ],
+   "aka": "Term-time only; meetings restart in September."
+  },
+  "wud-cuisine": {
+   "tags": [
+    "meet_people",
+    "learn_or_train"
+   ],
+   "aka": "A social and skills group, not a food-security service."
+  },
+  "wud-performing-arts": {
+   "tags": [],
+   "aka": "Meets Tuesdays in term; some shows they run are ticketed."
+  },
+  "wud-literary-arts": {
+   "tags": [],
+   "aka": "Committee meetings restart in the autumn term."
+  },
+  "wud-games": {
+   "tags": [
+    "meet_people"
+   ],
+   "aka": "Weekly meetings run during term only."
+  },
+  "wud-wellness": {
+   "tags": [
+    "meet_people"
+   ],
+   "aka": "A peer programming group, not a counselling service."
+  },
+  "wud-volunteer-action-alternative-breaks": {
+   "tags": [],
+   "aka": "Trip costs are not published; ask by email."
+  },
+  "wud-distinguished-lecture-series": {
+   "tags": [],
+   "aka": "Term-time only; free for students and members."
+  },
+  "wisconsin-hoofers": {
+   "tags": [],
+   "aka": "Union membership needed; each club charges its own fees."
+  },
+  "hoofer-sailing-club": {
+   "tags": [
+    "learn_or_train"
+   ],
+   "aka": "Paid membership; cheapest student trial is $75 for one semester."
+  },
+  "hoofer-outing-club": {
+   "tags": [],
+   "aka": "You share petrol, food and camping costs on each trip."
+  },
+  "hoofer-riding-club": {
+   "tags": [
+    "learn_or_train"
+   ],
+   "aka": "Lesson and membership prices are not published online."
+  },
+  "hoofer-ski-and-snowboard-club": {
+   "tags": [],
+   "aka": "Winter season; trip and membership costs are not published online."
+  },
+  "hoofer-mountaineering-club": {
+   "tags": [],
+   "aka": "Membership must be bought; prices are not published online."
+  },
+  "hoofer-scuba-club": {
+   "tags": [
+    "learn_or_train"
+   ],
+   "aka": "Membership and certification costs are not published online."
+  },
+  "wisconsin-union-theater-student-tickets": {
+   "tags": [],
+   "aka": "Bring student ID to collect tickets; popular shows sell out."
+  },
+  "wheelhouse-studios-the-union-art-studio": {
+   "tags": [],
+   "aka": "Open studio is self-guided; taught classes charge a course fee."
+  },
+  "outdoor-uw-gear-rental": {
+   "tags": [
+    "borrow_or_use_technology"
+   ],
+   "aka": "Rental fees apply and some kit is seasonal; rates not published."
+  },
+  "kayak-canoe-and-paddleboard-hire-on-lake-mendota": {
+   "tags": [
+    "borrow_or_use_technology"
+   ],
+   "aka": "Summer only; life jackets required; under-18s need guardian consent."
+  },
+  "memorial-union-terrace": {
+   "tags": [],
+   "aka": "Open roughly mid-April to late October; some concerts are ticketed."
+  },
+  "sett-recreation-bowling-pool-and-games": {
+   "tags": []
+  },
+  "wisconsin-union-student-jobs": {
+   "tags": [
+    "find_job_or_internship"
+   ],
+   "aka": "You must be enrolled and at least sixteen years old."
+  },
+  "free-meeting-rooms-for-student-groups": {
+   "tags": [
+    "contact_or_book"
+   ],
+   "aka": "Your group must be a registered student organisation."
+  },
+  "union-art-galleries": {
+   "tags": [],
+   "aka": "Open when the buildings are open and shows are running."
+  },
+  "recwell-student-gym-membership": {
+   "tags": [],
+   "aka": "Wiscard needed; some classes, passes and rentals cost extra."
+  },
+  "nicholas-recreation-center-the-nick": {
+   "tags": [],
+   "aka": "Hours change by season, holidays and exam weeks."
+  },
+  "bakke-recreation-wellbeing-center": {
+   "tags": [],
+   "aka": "Hours change by season; massage and some classes cost extra."
+  },
+  "drop-in-sport-and-swimming-open-rec": {
+   "tags": [],
+   "aka": "Small fee to skate; tennis and squash need court reservations."
+  },
+  "intramural-sports": {
+   "tags": [
+    "meet_people"
+   ],
+   "aka": "Pass costs $30 a semester or $50 for the year."
+  },
+  "sport-clubs": {
+   "tags": [],
+   "aka": "Fees vary by club; some teams hold tryouts."
+  },
+  "group-fitness-classes": {
+   "tags": [],
+   "aka": "Needs a pass or drop-in fee; arrive ten minutes early."
+  },
+  "yoga-and-pilates-classes-on-campus": {
+   "tags": [],
+   "aka": "Needs a Group Fitness pass, not just your membership."
+  },
+  "free-meditation-and-mindfulness-sessions": {
+   "tags": [
+    "get_mental_health_help"
+   ],
+   "aka": "Runs during term only; check in ten minutes early."
+  },
+  "climbing-and-bouldering-wall": {
+   "tags": [],
+   "aka": "Belay and lead clinics cost $5 to $10; hours vary seasonally."
+  },
+  "esports-lounge": {
+   "tags": [
+    "meet_people",
+    "borrow_or_use_technology"
+   ],
+   "aka": "Six hours per person daily; sometimes booked for group events."
+  },
+  "office-for-student-organizations-leadership-involvement-soli": {
+   "tags": [
+    "referral_or_directory",
+    "contact_or_book"
+   ],
+   "aka": "Weekday office; does not run fraternity and sorority recruitment."
+  },
+  "student-organisation-directory-win": {
+   "tags": [
+    "referral_or_directory"
+   ],
+   "aka": "Some listings are out of date; NetID sign-in unlocks joining."
+  },
+  "start-a-new-student-organisation": {
+   "tags": [],
+   "aka": "Needs four student contacts, a constitution and short online training."
+  },
+  "leadership-certificate": {
+   "tags": [],
+   "aka": "Needs 100+ documented hours, essays and one graded course."
+  },
+  "student-leadership-program-slp": {
+   "tags": [
+    "learn_or_train"
+   ],
+   "aka": "New members must finish the Emerging Leaders workshop series."
+  },
+  "morgridge-center-for-public-service": {
+   "tags": [
+    "referral_or_directory",
+    "contact_or_book"
+   ],
+   "aka": "Open weekdays 9am to 4pm; most programmes follow the semester."
+  },
+  "badger-volunteers": {
+   "tags": [],
+   "aka": "Eleven-week commitment; registration opens early each semester."
+  },
+  "find-a-volunteering-opportunity": {
+   "tags": [
+    "referral_or_directory"
+   ],
+   "aka": "Some listings need NetID sign-in to register."
+  },
+  "wisconsin-idea-fellowship": {
+   "tags": [],
+   "aka": "Applications close in February; needs community and faculty partners."
+  },
+  "associated-students-of-madison-asm": {
+   "tags": [],
+   "aka": "Committees usually meet weekly; some seats need an application."
+  },
+  "student-activity-center-sac": {
+   "tags": [],
+   "aka": "Open 10am to 10pm; rooms are booked through the office."
+  },
+  "joining-a-fraternity-or-sorority": {
+   "tags": [],
+   "aka": "Chapter dues vary; a $45 community fee applies to new members."
+  },
+  "center-for-interfaith-dialogue": {
+   "tags": [
+    "find_identity_community",
+    "contact_or_book"
+   ],
+   "aka": "Currently operating remotely; check before visiting in person."
+  },
+  "prayer-and-reflection-rooms-on-campus": {
+   "tags": [
+    "referral_or_directory"
+   ],
+   "aka": "Room availability varies; some listed communities are off campus."
+  },
+  "international-peer-navigator-program": {
+   "tags": [
+    "find_identity_community"
+   ],
+   "aka": "First come, first served; sign-up opens before each semester."
+  },
+  "global-cafe": {
+   "tags": [
+    "meet_people"
+   ],
+   "aka": "Alternating Wednesdays only; food often runs out early."
+  },
+  "find-your-people": {
+   "tags": [
+    "meet_people"
+   ],
+   "aka": "The Well's opening hours vary daily; events are seasonal."
+  },
+  "uw-madison-events-calendar": {
+   "tags": [],
+   "aka": "Only shows events that departments have chosen to submit."
+  },
+  "wisconsin-welcome": {
+   "tags": [
+    "meet_people"
+   ],
+   "aka": "Runs only around the start of each semester."
+  },
+  "finding-community-at-uw-madison": {
+   "tags": [
+    "referral_or_directory"
+   ],
+   "aka": "A signposting page only; it does not run any programmes."
+  },
+  "agrace-grief-support-center": {
+   "tags": [
+    "grief_support",
+    "bereavement"
+   ],
+   "aka": "Modest fee; may be waived or lowered if you ask."
+  },
+  "gilda-s-club-wisconsin-living-with-loss": {
+   "tags": [
+    "grief_support"
+   ],
+   "aka": "Membership is for people affected by cancer; most groups meet virtually."
+  },
+  "uhs-grief-support-group": {
+   "tags": [
+    "grief_support",
+    "bereavement"
+   ],
+   "aka": "Orientation call needed first; groups run about eight weeks."
+  },
+  "actively-moving-forward-young-adult-grief": {
+   "tags": [
+    "grief_support",
+    "bereavement"
+   ],
+   "aka": "Aimed at ages 18 to 30; support is virtual."
+  },
+  "alliance-of-hope-after-a-suicide": {
+   "tags": [
+    "grief_support"
+   ],
+   "aka": "Online forum only; you create an account to post."
+  },
+  "pet-loss-resource-center": {
+   "tags": [
+    "grief_support",
+    "bereavement"
+   ],
+   "aka": "Groups meet monthly; call ahead to register."
+  },
+  "together-in-pet-loss-uw-veterinary-care": {
+   "tags": [
+    "grief_support"
+   ],
+   "aka": "Free to UW Veterinary Care clients; others are not prioritised."
+  },
+  "griefshare-groups-in-madison": {
+   "tags": [
+    "grief_support"
+   ],
+   "aka": "Christian-based; runs in terms, so check dates before going."
+  },
+  "narcotics-anonymous-badgerland-area": {
+   "tags": [
+    "substance_use"
+   ],
+   "aka": "Meeting times change; check the site before you go."
+  },
+  "smart-recovery-meetings": {
+   "tags": [
+    "substance_use"
+   ],
+   "aka": "Meetings run about ninety minutes; nearest options may be online."
+  },
+  "smart-recovery-family-friends": {
+   "tags": [
+    "family_of_someone_using"
+   ],
+   "aka": "Led by trained facilitators, not therapists."
+  },
+  "al-anon-family-groups": {
+   "tags": [
+    "family_of_someone_using"
+   ],
+   "aka": "No dues or fees; groups pass a basket for voluntary contributions."
+  },
+  "partnership-to-end-addiction-helpline": {
+   "tags": [
+    "family_of_someone_using"
+   ],
+   "aka": "Weekday and Saturday hours only; texts answered within 24 hours."
+  },
+  "wisconsin-addiction-recovery-helpline": {
+   "tags": [
+    "substance_use"
+   ]
+  },
+  "samhsa-national-helpline": {
+   "tags": [
+    "substance_use"
+   ],
+   "aka": "Referrals and information only; not a counselling service."
+  },
+  "uhs-help-with-drinking-or-drug-use": {
+   "tags": [
+    "substance_use"
+   ],
+   "aka": "The online check-up is free; structured programmes cost $125."
+  },
+  "safe-communities-recovery-coaching": {
+   "tags": [
+    "substance_use"
+   ],
+   "aka": "Cost and eligibility are not published; ask when you call."
+  },
+  "syringe-services-and-safer-use-supplies": {
+   "tags": [
+    "substance_use"
+   ],
+   "aka": "Weekdays 8.30am to 4.30pm at two Madison sites."
+  },
+  "never-use-alone": {
+   "tags": [
+    "substance_use"
+   ],
+   "aka": "Operators alert emergency services if you stop responding."
+  },
+  "tellurian-behavioral-health": {
+   "tags": [
+    "substance_use"
+   ],
+   "aka": "Most insurance accepted; programme costs vary and are discussed at admission."
+  },
+  "recovery-dharma-madison": {
+   "tags": [
+    "substance_use"
+   ],
+   "aka": "Small volunteer-run meetings; confirm the listing before going."
+  },
+  "solstice-house-peer-warm-line": {
+   "tags": [
+    "peer_support"
+   ],
+   "aka": "Ages 18 and over; not connected to 911 or 988."
+  },
+  "dbsa-online-support-groups": {
+   "tags": [
+    "peer_support"
+   ],
+   "aka": "Registration required; no Madison chapter, so groups are online."
+  },
+  "adaa-online-peer-communities": {
+   "tags": [
+    "peer_support"
+   ],
+   "aka": "Written forums, not live chat or counselling."
+  },
+  "warmline-directory": {
+   "tags": [
+    "peer_support"
+   ],
+   "aka": "Directory only; hours and coverage vary by line."
+  },
+  "jed-foundation-helping-a-friend": {
+   "tags": [
+    "peer_support"
+   ],
+   "aka": "Reading and guidance only; it is not a support line."
+  },
+  "office-of-the-registrar": {
+   "tags": [
+    "contact_or_book"
+   ],
+   "aka": "Cannot change a grade or approve a drop; your dean's office does that."
+  },
+  "add-drop-and-withdrawal-deadlines": {
+   "tags": []
+  },
+  "stopping-classes-for-the-whole-semester": {
+   "tags": [],
+   "aka": "Your dean's office must approve; the refund shrinks the later you go."
+  },
+  "medical-withdrawal": {
+   "tags": [],
+   "aka": "Needs a provider letter or death record; refund depends on the week."
+  },
+  "coming-back-after-time-away": {
+   "tags": [],
+   "aka": "Target dates are 1 February for spring and 1 August for autumn."
+  },
+  "getting-in-state-tuition-residency": {
+   "tags": [
+    "pay_for_school",
+    "contact_or_book"
+   ],
+   "aka": "Paperwork must arrive by the last day of classes that term."
+  },
+  "bursar-s-office-your-tuition-bill": {
+   "tags": [
+    "pay_for_school",
+    "contact_or_book"
+   ],
+   "aka": "Handles billing, not aid; grants and loans go through Financial Aid."
+  },
+  "paying-tuition-in-instalments-badgerpay": {
+   "tags": [
+    "pay_for_school"
+   ],
+   "aka": "Costs a $50 non-refundable fee each semester; autumn and spring only."
+  },
+  "find-your-academic-advisor": {
+   "tags": [
+    "referral_or_directory"
+   ]
+  },
+  "advising-if-you-have-no-major-yet-ccas": {
+   "tags": [
+    "contact_or_book"
+   ],
+   "aka": "No phone or email published; book online or drop in."
+  },
+  "l-s-academic-deans-services": {
+   "step": "Call to book, or use Dean on Call, 1:00–3:00 p.m. Monday through Friday.",
+   "tags": [
+    "contact_or_book"
+   ],
+   "aka": "Letters and Science students only; other colleges have their own office."
+  },
+  "roommate-help-and-your-house-fellow": {
+   "tags": [
+    "find_housing",
+    "contact_or_book"
+   ],
+   "aka": "Residence halls only; House Fellows mediate but cannot force a move."
+  },
+  "changing-rooms-or-leaving-your-housing-contract": {
+   "tags": [
+    "find_housing",
+    "contact_or_book"
+   ],
+   "aka": "Release to live off campus only when halls are over-full; buyout is 85 percent."
+  },
+  "university-apartments-eagle-heights": {
+   "tags": [
+    "find_housing"
+   ],
+   "aka": "For graduate students, families and students with children."
+  },
+  "ombuds-office": {
+   "tags": [
+    "contact_or_book"
+   ],
+   "aka": "Serves employees, grad students and postdocs; work concerns, not undergraduate class issues."
+  },
+  "reporting-discrimination-or-bias": {
+   "tags": [
+    "find_legal_help",
+    "contact_or_book"
+   ]
+  },
+  "the-graduate-school": {
+   "tags": [
+    "contact_or_book"
+   ],
+   "aka": "Your own department handles most day-to-day decisions first."
+  },
+  "grad-student-grievances-and-appeals": {
+   "tags": [
+    "find_legal_help"
+   ],
+   "aka": "You must start in your department; the Graduate School is the last step."
+  },
+  "study-abroad-advising": {
+   "tags": [
+    "contact_or_book"
+   ],
+   "aka": "Some colleges run their own study abroad office instead."
+  },
+  "office-of-child-care-and-family-resources": {
+   "tags": [
+    "find_child_care",
+    "child_care_search",
+    "support_for_student_parents",
+    "contact_or_book"
+   ],
+   "aka": "Tuition assistance has eligibility rules and is not guaranteed."
+  },
+  "getting-to-and-around-campus": {
+   "tags": [
+    "get_around_campus",
+    "commuting_to_campus",
+    "contact_or_book"
+   ]
+  },
+  "wiscard-office-your-campus-id-card": {
+   "tags": [
+    "contact_or_book"
+   ],
+   "aka": "A replacement card costs money; suspend a lost card straight away."
+  },
+  "campus-lost-and-found": {
+   "tags": [
+    "contact_or_book"
+   ],
+   "aka": "Only high-value items; buildings keep their own lost and found."
+  }
+ }
+}

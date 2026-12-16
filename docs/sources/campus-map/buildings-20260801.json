@@ -1,0 +1,407 @@
+[
+  {
+    "name": "Memorial Union",
+    "formal": "Memorial Union",
+    "address": "800 Langdon St",
+    "lat": 43.07641,
+    "lon": -89.39988,
+    "source": "OpenStreetMap building polygon (interior point), relation/19355831",
+    "confidence": "high"
+  },
+  {
+    "name": "Union South",
+    "formal": "Union South",
+    "address": "1308 W Dayton St",
+    "lat": 43.07184,
+    "lon": -89.40804,
+    "source": "OpenStreetMap building polygon (interior point), way/153660065",
+    "confidence": "high"
+  },
+  {
+    "name": "Red Gym",
+    "formal": "Armory and Gymnasium",
+    "address": "716 Langdon St",
+    "lat": 43.07632,
+    "lon": -89.39846,
+    "source": "OpenStreetMap building polygon (interior point), way/37804098",
+    "confidence": "high"
+  },
+  {
+    "name": "Bascom Hall",
+    "formal": "Bascom Hall",
+    "address": "500 Lincoln Dr",
+    "lat": 43.07537,
+    "lon": -89.40441,
+    "source": "OpenStreetMap building polygon (interior point), relation/17672451",
+    "confidence": "high"
+  },
+  {
+    "name": "the SAC",
+    "formal": "Student Activity Center (Student Services Tower)",
+    "address": "333 East Campus Mall",
+    "lat": 43.07249,
+    "lon": -89.39893,
+    "source": "OpenStreetMap address node for 333 East Campus Mall; falls inside the University Square footprint (way/153063316) on the East Campus Mall frontage; building confirmed via 333ecm.wisc.edu",
+    "confidence": "medium"
+  },
+  {
+    "name": "UHS",
+    "formal": "University Health Services (Student Services Tower)",
+    "address": "333 East Campus Mall",
+    "lat": 43.07249,
+    "lon": -89.39893,
+    "source": "Same building as the SAC (UHS occupies floors 5-8, SAC floors 3-4) - OpenStreetMap address node for 333 East Campus Mall; confirmed via 333ecm.wisc.edu",
+    "confidence": "medium"
+  },
+  {
+    "name": "the Nick",
+    "formal": "Nicholas Recreation Center",
+    "address": "797 W Dayton St",
+    "lat": 43.07053,
+    "lon": -89.39825,
+    "source": "OpenStreetMap building polygon (interior point), way/1000383053",
+    "confidence": "high"
+  },
+  {
+    "name": "the Bakke",
+    "formal": "Bakke Recreation & Wellbeing Center",
+    "address": "1976 Observatory Dr",
+    "lat": 43.07705,
+    "lon": -89.42004,
+    "source": "OpenStreetMap building polygon (interior point), way/916831421",
+    "confidence": "high"
+  },
+  {
+    "name": "Eagle Heights Community Center",
+    "formal": "University Apartments Community Center",
+    "address": "611 Eagle Heights Dr",
+    "lat": 43.08831,
+    "lon": -89.43641,
+    "source": "OpenStreetMap node (amenity=community_centre, 'Eagle Heights Community Center', addr 611 Eagle Heights Dr) via Nominatim",
+    "confidence": "high"
+  },
+  {
+    "name": "CS Building",
+    "formal": "Computer Sciences and Statistics Building (DoIT Help Desk)",
+    "address": "1210 W Dayton St",
+    "lat": 43.07148,
+    "lon": -89.40674,
+    "source": "OpenStreetMap building polygon (interior point), way/153660099",
+    "confidence": "high"
+  },
+  {
+    "name": "Pyle Center",
+    "formal": "Pyle Center",
+    "address": "702 Langdon St",
+    "lat": 43.0763,
+    "lon": -89.39784,
+    "source": "OpenStreetMap building polygon (interior point), way/37965574",
+    "confidence": "high"
+  },
+  {
+    "name": "UWPD",
+    "formal": "UW-Madison Police and Security Building",
+    "address": "1429 Monroe St",
+    "lat": 43.06916,
+    "lon": -89.40998,
+    "source": "OpenStreetMap building polygon (interior point), way/103321352",
+    "confidence": "high"
+  },
+  {
+    "name": "Ingraham",
+    "formal": "Ingraham Hall",
+    "address": "1155 Observatory Dr",
+    "lat": 43.07549,
+    "lon": -89.40522,
+    "source": "OpenStreetMap building polygon (interior point), way/38855397",
+    "confidence": "high"
+  },
+  {
+    "name": "College Library",
+    "formal": "Helen C. White Hall",
+    "address": "600 N Park St",
+    "lat": 43.07668,
+    "lon": -89.40131,
+    "source": "OpenStreetMap building polygon (interior point), way/37749300",
+    "confidence": "high"
+  },
+  {
+    "name": "Memorial Library",
+    "formal": "Memorial Library",
+    "address": "728 State St",
+    "lat": 43.07537,
+    "lon": -89.398,
+    "source": "OpenStreetMap building polygon (interior point), way/101606146",
+    "confidence": "high"
+  },
+  {
+    "name": "Grainger",
+    "formal": "Grainger Hall",
+    "address": "975 University Ave",
+    "lat": 43.07269,
+    "lon": -89.40153,
+    "source": "OpenStreetMap building polygon (interior point), way/153060483",
+    "confidence": "high"
+  },
+  {
+    "name": "Chem Building",
+    "formal": "Chemistry Building",
+    "address": "1101 University Ave",
+    "lat": 43.07267,
+    "lon": -89.40474,
+    "source": "OpenStreetMap building polygon (interior point), way/153060482",
+    "confidence": "high"
+  },
+  {
+    "name": "Van Vleck",
+    "formal": "Van Vleck Hall",
+    "address": "480 Lincoln Dr",
+    "lat": 43.07478,
+    "lon": -89.40488,
+    "source": "OpenStreetMap building polygon (interior point), relation/19576438",
+    "confidence": "high"
+  },
+  {
+    "name": "Chamberlin",
+    "formal": "Chamberlin Hall",
+    "address": "1150 University Ave",
+    "lat": 43.0739,
+    "lon": -89.4055,
+    "source": "OpenStreetMap building polygon (interior point), way/39201159",
+    "confidence": "high"
+  },
+  {
+    "name": "Sterling",
+    "formal": "Sterling Hall",
+    "address": "475 N Charter St",
+    "lat": 43.07453,
+    "lon": -89.40586,
+    "source": "OpenStreetMap building polygon (interior point), way/39201158",
+    "confidence": "high"
+  },
+  {
+    "name": "Ed Sciences",
+    "formal": "Educational Sciences Building",
+    "address": "1025 W Johnson St",
+    "lat": 43.07183,
+    "lon": -89.40357,
+    "source": "OpenStreetMap building polygon (interior point), way/153640720",
+    "confidence": "high"
+  },
+  {
+    "name": "Chazen",
+    "formal": "Chazen Museum of Art",
+    "address": "750 University Ave",
+    "lat": 43.07393,
+    "lon": -89.39881,
+    "source": "OpenStreetMap building polygon (interior point), way/295708135",
+    "confidence": "high"
+  },
+  {
+    "name": "Middleton",
+    "formal": "William S. Middleton Building",
+    "address": "1305 Linden Dr",
+    "lat": 43.07473,
+    "lon": -89.40808,
+    "source": "OpenStreetMap building polygon (interior point), way/38855412",
+    "confidence": "high"
+  },
+  {
+    "name": "Soc Sci",
+    "formal": "William H. Sewell Social Sciences Building",
+    "address": "1180 Observatory Dr",
+    "lat": 43.07654,
+    "lon": -89.40528,
+    "source": "OpenStreetMap building polygon (interior point), way/37749296",
+    "confidence": "high"
+  },
+  {
+    "name": "Psych",
+    "formal": "Brogden Psychology Building",
+    "address": "1202 W Johnson St",
+    "lat": 43.07259,
+    "lon": -89.40622,
+    "source": "OpenStreetMap building polygon (interior point), way/153063309",
+    "confidence": "high"
+  },
+  {
+    "name": "Morgridge Hall",
+    "formal": "Morgridge Hall (School of Computer, Data & Information Sciences; contains the Rebecca M. Blank Student Commons)",
+    "address": "1205 University Ave",
+    "lat": 43.07283,
+    "lon": -89.4068,
+    "source": "OpenStreetMap building polygon (interior point), way/1391651477; name/address confirmed via cdis.wisc.edu. NOTE: requested as 'Rebecca M. Blank Center for Computing and Data Sciences, 1220 W Dayton St' - that is not the building name or address",
+    "confidence": "high"
+  },
+  {
+    "name": "WARF",
+    "formal": "Wisconsin Alumni Research Foundation Building",
+    "address": "610 Walnut St",
+    "lat": 43.0763,
+    "lon": -89.42616,
+    "source": "OpenStreetMap building polygon (interior point), way/37256547",
+    "confidence": "high"
+  },
+  {
+    "name": "Dejope",
+    "formal": "Dejope Residence Hall",
+    "address": "640 Elm Dr",
+    "lat": 43.07776,
+    "lon": -89.41778,
+    "source": "OpenStreetMap building polygon (interior point), way/173709889",
+    "confidence": "high"
+  },
+  {
+    "name": "Gordon",
+    "formal": "Gordon Dining & Event Center",
+    "address": "770 W Dayton St",
+    "lat": 43.0712,
+    "lon": -89.39833,
+    "source": "OpenStreetMap building polygon (interior point), way/193492268",
+    "confidence": "high"
+  },
+  {
+    "name": "Steenbock",
+    "formal": "Steenbock Memorial Library",
+    "address": "550 Babcock Dr",
+    "lat": 43.07613,
+    "lon": -89.41341,
+    "source": "OpenStreetMap building polygon (interior point), way/37550815",
+    "confidence": "high"
+  },
+  {
+    "name": "Slichter",
+    "formal": "Slichter Residence Hall",
+    "address": "625 Babcock Dr",
+    "lat": 43.07708,
+    "lon": -89.41224,
+    "source": "OpenStreetMap building polygon (interior point), way/37965212",
+    "confidence": "high"
+  },
+  {
+    "name": "Vilas",
+    "formal": "Vilas Communication Hall",
+    "address": "821 University Ave",
+    "lat": 43.07271,
+    "lon": -89.39992,
+    "source": "OpenStreetMap building polygon (interior point), way/153060489",
+    "confidence": "high"
+  },
+  {
+    "name": "Humanities",
+    "formal": "George L. Mosse Humanities Building",
+    "address": "455 N Park St",
+    "lat": 43.07418,
+    "lon": -89.40005,
+    "source": "OpenStreetMap building polygon (interior point), relation/2075103",
+    "confidence": "high"
+  },
+  {
+    "name": "Discovery Building",
+    "formal": "Wisconsin Institute for Discovery",
+    "address": "330 N Orchard St",
+    "lat": 43.07291,
+    "lon": -89.40806,
+    "source": "OpenStreetMap building polygon (interior point), way/153063315",
+    "confidence": "high"
+  },
+  {
+    "name": "Nancy Nicholas",
+    "formal": "Nancy Nicholas Hall",
+    "address": "1300 Linden Dr",
+    "lat": 43.07573,
+    "lon": -89.4088,
+    "source": "OpenStreetMap building polygon (interior point), way/38855398",
+    "confidence": "high"
+  },
+  {
+    "name": "Lathrop",
+    "formal": "Lathrop Hall",
+    "address": "1050 University Ave",
+    "lat": 43.07371,
+    "lon": -89.40304,
+    "source": "OpenStreetMap building polygon (interior point), way/39201161",
+    "confidence": "high"
+  },
+  {
+    "name": "Cooper Hall",
+    "formal": "Signe Skott Cooper Hall",
+    "address": "701 Highland Ave",
+    "lat": 43.07752,
+    "lon": -89.42806,
+    "source": "OpenStreetMap building polygon (interior point), way/174188355",
+    "confidence": "high"
+  },
+  {
+    "name": "HSLC",
+    "formal": "Health Sciences Learning Center",
+    "address": "750 Highland Ave",
+    "lat": 43.07754,
+    "lon": -89.43027,
+    "source": "OpenStreetMap building polygon (interior point), way/107463323",
+    "confidence": "high"
+  },
+  {
+    "name": "Camp Randall",
+    "formal": "Camp Randall Stadium",
+    "address": "1440 Monroe St",
+    "lat": 43.07002,
+    "lon": -89.41268,
+    "source": "OpenStreetMap building polygon (interior point), relation/21128419; cross-checked against Wikipedia 43.0700,-89.41278 (8 m)",
+    "confidence": "high"
+  },
+  {
+    "name": "Historical Society",
+    "formal": "Wisconsin Historical Society",
+    "address": "816 State St",
+    "lat": 43.07541,
+    "lon": -89.40006,
+    "source": "OpenStreetMap building polygon (interior point), way/37804099",
+    "confidence": "high"
+  },
+  {
+    "name": "Ed Building",
+    "formal": "Education Building",
+    "address": "1000 Bascom Mall",
+    "lat": 43.0757,
+    "lon": -89.40218,
+    "source": "OpenStreetMap building polygon (interior point), way/37751914",
+    "confidence": "high"
+  },
+  {
+    "name": "Social Work",
+    "formal": "School of Social Work Building",
+    "address": "1350 University Ave",
+    "lat": 43.07427,
+    "lon": -89.40821,
+    "source": "OpenStreetMap building polygon (interior point), way/39015624",
+    "confidence": "high"
+  },
+  {
+    "name": "Bradley",
+    "formal": "Bradley Memorial Building",
+    "address": "1225 Linden Dr",
+    "lat": 43.07464,
+    "lon": -89.40764,
+    "source": "OpenStreetMap building polygon (interior point), way/38855410",
+    "confidence": "high"
+  },
+  {
+    "name": "Enzyme Institute",
+    "formal": "Enzyme Institute",
+    "address": "1710 University Ave",
+    "lat": 43.07376,
+    "lon": -89.41556,
+    "source": "OpenStreetMap building polygon (interior point), way/153660095",
+    "confidence": "high"
+  },
+  {
+    "name": "WIMR",
+    "formal": "Wisconsin Institutes for Medical Research",
+    "address": "1111 Highland Ave",
+    "lat": 43.07803,
+    "lon": -89.43176,
+    "source": "OpenStreetMap building polygon (interior point), way/175079855",
+    "confidence": "high"
+  }
+]

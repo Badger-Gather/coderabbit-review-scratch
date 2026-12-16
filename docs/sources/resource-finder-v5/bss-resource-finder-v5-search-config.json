@@ -1,0 +1,324 @@
+{
+  "version": "bss-v5",
+  "generated_on": "2026-07-28",
+  "default_query_label": "What do you need help with?",
+  "query_hint": "Search by problem, service, or task—for example, “food,” “resume help,” or “I hurt my ankle.”",
+  "searchable_fields": [
+    {
+      "field": "display_name",
+      "weight": 12
+    },
+    {
+      "field": "also_known_as",
+      "weight": 10
+    },
+    {
+      "field": "search_boost_terms",
+      "weight": 9
+    },
+    {
+      "field": "search_intents",
+      "weight": 7
+    },
+    {
+      "field": "best_for",
+      "weight": 6
+    },
+    {
+      "field": "student_summary",
+      "weight": 5
+    },
+    {
+      "field": "needs",
+      "weight": 4
+    },
+    {
+      "field": "resource_type_tags",
+      "weight": 3
+    },
+    {
+      "field": "audience_tags",
+      "weight": 2
+    },
+    {
+      "field": "need_category_tags",
+      "weight": 1
+    }
+  ],
+  "tie_breaker": "search_rank_prior",
+  "tie_breaker_note": "Use only after textual relevance, except deterministic urgent rules.",
+  "default_filter": "default_visibility != hide",
+  "visibility_order": [
+    "show",
+    "deprioritize"
+  ],
+  "facets": [
+    {
+      "field": "primary_need_category",
+      "label": "What kind of help?"
+    },
+    {
+      "field": "audience_tags",
+      "label": "Who is it for?"
+    },
+    {
+      "field": "cost_group",
+      "label": "Free or paid?"
+    },
+    {
+      "field": "modality",
+      "label": "How can I use it?"
+    },
+    {
+      "field": "appointment",
+      "label": "Appointment, application, or drop-in?"
+    },
+    {
+      "field": "availability_tags",
+      "label": "When is it available?"
+    }
+  ],
+  "synonym_groups": [
+    [
+      "counseling",
+      "counselling",
+      "therapy",
+      "mental health support"
+    ],
+    [
+      "food pantry",
+      "groceries",
+      "food help",
+      "can't afford food",
+      "cant afford food"
+    ],
+    [
+      "rent",
+      "lease",
+      "landlord",
+      "tenant",
+      "apartment"
+    ],
+    [
+      "resume",
+      "CV",
+      "curriculum vitae"
+    ],
+    [
+      "job",
+      "work",
+      "employment",
+      "career"
+    ],
+    [
+      "internship",
+      "intern",
+      "work experience"
+    ],
+    [
+      "child care",
+      "childcare",
+      "daycare"
+    ],
+    [
+      "bus",
+      "metro",
+      "transit"
+    ],
+    [
+      "accommodation",
+      "accommodations",
+      "accessibility",
+      "disability access"
+    ],
+    [
+      "laptop",
+      "computer",
+      "device"
+    ],
+    [
+      "tutor",
+      "tutoring",
+      "homework help",
+      "class help"
+    ],
+    [
+      "lawyer",
+      "attorney",
+      "legal help",
+      "legal aid"
+    ],
+    [
+      "sexual assault",
+      "rape",
+      "sexual violence",
+      "survivor support"
+    ],
+    [
+      "domestic violence",
+      "dating violence",
+      "intimate partner violence"
+    ],
+    [
+      "tax",
+      "taxes",
+      "tax filing",
+      "tax preparation"
+    ],
+    [
+      "first generation",
+      "first-gen",
+      "first gen",
+      "FGLI"
+    ],
+    [
+      "LGBTQ",
+      "LGBTQ+",
+      "queer",
+      "gender and sexuality"
+    ],
+    [
+      "period products",
+      "menstrual supplies",
+      "tampons",
+      "pads"
+    ],
+    [
+      "narcan",
+      "naloxone",
+      "overdose reversal"
+    ],
+    [
+      "bike",
+      "bicycle",
+      "cycling"
+    ],
+    [
+      "scholarship",
+      "scholarships",
+      "money for school"
+    ]
+  ],
+  "stop_words": [
+    "a",
+    "an",
+    "and",
+    "at",
+    "can",
+    "do",
+    "for",
+    "get",
+    "how",
+    "i",
+    "in",
+    "is",
+    "me",
+    "my",
+    "of",
+    "on",
+    "or",
+    "the",
+    "to",
+    "with"
+  ],
+  "matching": {
+    "exact_before_prefix": true,
+    "prefix_matching": true,
+    "singular_plural_equivalence": true,
+    "typo_tolerance": {
+      "enabled": true,
+      "maximum_edits": 1,
+      "minimum_token_length": 5
+    }
+  },
+  "urgent_query_rules": [
+    {
+      "id": "suicide_or_self_harm",
+      "terms": [
+        "suicide",
+        "suicidal",
+        "kill myself",
+        "hurt myself",
+        "self harm",
+        "self-harm"
+      ],
+      "resource_id": "988-suicide-crisis-lifeline",
+      "message": "If you may act now or are in immediate danger, call 911."
+    },
+    {
+      "id": "crisis_text",
+      "terms": [
+        "crisis text",
+        "text a crisis counselor",
+        "text crisis"
+      ],
+      "resource_id": "crisis-text-line",
+      "message": "Text HOME to 741741 to connect with a crisis counselor."
+    },
+    {
+      "id": "sexual_violence",
+      "terms": [
+        "sexual assault",
+        "rape",
+        "sexual violence"
+      ],
+      "resource_id": "university-survivor-services",
+      "message": "Confidential survivor support is available through University Health Services."
+    },
+    {
+      "id": "domestic_violence",
+      "terms": [
+        "domestic violence",
+        "partner hurting me",
+        "intimate partner violence"
+      ],
+      "resource_id": "domestic-abuse-intervention-services",
+      "message": "If you are in immediate danger, call 911."
+    },
+    {
+      "id": "overdose_prevention",
+      "terms": [
+        "narcan",
+        "naloxone",
+        "fentanyl test",
+        "overdose"
+      ],
+      "resource_id": "free-narcan-fentanyl-test-strips",
+      "message": "Call 911 for a suspected overdose."
+    }
+  ],
+  "result_card_fields": [
+    "display_name",
+    "student_summary",
+    "best_for",
+    "limitations",
+    "cost_group",
+    "modality",
+    "appointment",
+    "eligibility",
+    "next_step",
+    "primary_action_label",
+    "primary_action_channel",
+    "primary_action_url",
+    "verified_on"
+  ],
+  "no_results": {
+    "preserve_query": true,
+    "suggest_spelling_and_broader_terms": true,
+    "offer_clear_filters": true,
+    "offer_primary_need_categories": true,
+    "fallback_label": "Browse Badger Supports resources",
+    "fallback_url": "https://www.badgersupports.org/resources"
+  },
+  "accessibility": {
+    "announce_states": [
+      "Searching",
+      "result_count",
+      "no_results"
+    ],
+    "move_focus_on_update": false,
+    "visible_label_required": true,
+    "keyboard_focus_required": true,
+    "color_only_cues_forbidden": true
+  }
+}

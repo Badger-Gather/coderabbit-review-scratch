@@ -1,0 +1,1780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- ============================================================================
+     BADGER MOTION BENCH — the companion preview named by
+     docs/APPLE-DESIGN-PORT-PLAN-20260908.md.
+     Self-contained: open it in any browser, no build, no server, no network
+     except Google Fonts for Montserrat / Baloo 2 / Caveat / IBM Plex Mono.
+     Eleven benches, each a real Badger Supports surface rebuilt under one group
+     of apple-design rules. Every red arrow button performs the gesture for you.
+     Token values are lifted verbatim from repo/assets/css/tokens.css as it stood
+     on 8 September 2026, BEFORE the Stage 0 duration work. It is a record of
+     what was ruled on, not a live view of the stylesheets.
+     ============================================================================ -->
+<title>Badger Motion Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Baloo+2:wght@700;800&family=Caveat:wght@600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* ============================================================================
+   BADGER MOTION BENCH
+   Two layers, and they are not the same design.
+   · THE BENCH  — the workshop around the specimens. Theme-aware, quiet, mono labels.
+   · THE SPECIMENS — real Badger Supports intranet surfaces. Token values lifted
+     verbatim from BSS Intranet Transfer v23/repo/assets/css/tokens.css. These are
+     FIXED in the light Badger world in both themes, because a preview that recolours
+     the product is not a preview of the product.
+   ========================================================================== */
+
+/* ---------- BENCH TOKENS (theme-aware) ---------- */
+:root{
+  --b-ground:#E9E6E1;
+  --b-panel:#F6F4F1;
+  --b-ink:#26231F;
+  --b-ink-soft:#6A635B;
+  --b-ink-faint:#8F887E;
+  --b-line:#D6D0C7;
+  --b-line-soft:#E2DDD5;
+  --b-mark:#B60000;
+  --b-live:#1F5E86;
+  --b-chip:#DDD8D0;
+  --b-shadow:0 1px 2px rgba(38,35,31,.05), 0 10px 28px rgba(38,35,31,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --b-ground:#171614;
+    --b-panel:#201E1B;
+    --b-ink:#EDE8E0;
+    --b-ink-soft:#A79F94;
+    --b-ink-faint:#7D766C;
+    --b-line:#332F2A;
+    --b-line-soft:#2A2723;
+    --b-mark:#FF6B5E;
+    --b-live:#6FB3DF;
+    --b-chip:#2C2925;
+    --b-shadow:0 1px 2px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --b-ground:#171614;
+  --b-panel:#201E1B;
+  --b-ink:#EDE8E0;
+  --b-ink-soft:#A79F94;
+  --b-ink-faint:#7D766C;
+  --b-line:#332F2A;
+  --b-line-soft:#2A2723;
+  --b-mark:#FF6B5E;
+  --b-live:#6FB3DF;
+  --b-chip:#2C2925;
+  --b-shadow:0 1px 2px rgba(0,0,0,.5), 0 14px 34px rgba(0,0,0,.45);
+}
+
+/* ---------- SPECIMEN TOKENS — verbatim from tokens.css, never themed ---------- */
+.spec{
+  --red:#B60000; --red-dark:#8F0000;
+  --cream:#FAF7F2; --cream-deep:#F0EAE0;
+  --charcoal:#393737; --muted:#5C5755; --white:#FFFFFF;
+  --line:#E8E0D4; --rule-strong:#CDBBA2;
+  --own-ws:#2C6E4E; --own-ws-tint:#E7F2EC;
+  --own-workshops:#1F5E86; --own-workshops-tint:#E8F1F8;
+  --own-craft:#A85207; --own-craft-tint:#FBEEE1;
+  --own-eng:#8A6100; --own-eng-tint:#FAF1DC;
+  --own-biz:#6E4194; --own-biz-tint:#F1EAF8;
+  --own-exec:#a40000; --own-exec-tint:#FBECEC;
+  --own-other:#57524F; --own-other-tint:#EFEDEA;
+  --acc:var(--own-other); --tint:var(--own-other-tint);
+  --s0:4px; --s1:6px; --s2:10px; --s3:14px; --s4:18px; --s5:24px; --s6:34px;
+  --radius:10px; --radius-sm:8px; --radius-btn:6px; --radius-pill:999px;
+  --shadow:0 1px 2px rgba(57,55,55,.05), 0 6px 18px rgba(57,55,55,.05);
+  --shadow-lift:0 2px 5px rgba(57,55,55,.08), 0 12px 30px rgba(57,55,55,.09);
+  --shadow-ink:0 1px 3px rgba(57,55,55,.14);
+  --dur-1:120ms; --dur-2:160ms; --dur-3:200ms;
+  --ease-out:cubic-bezier(.2,.7,.3,1);
+  --font-display:'Baloo 2','Montserrat',sans-serif;
+  --font-body:'Montserrat',Arial,sans-serif;
+  --font-note:'Caveat',cursive;
+  color:var(--charcoal);
+  font-family:var(--font-body);
+}
+
+/* ---------- BENCH SHELL ---------- */
+*{box-sizing:border-box}
+body{
+  background:var(--b-ground); color:var(--b-ink);
+  font-family:'Montserrat',system-ui,sans-serif;
+  font-size:15px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 96px}
+h1,h2,h3{text-wrap:balance;margin:0}
+a{color:inherit}
+
+/* Bar */
+.bar{
+  position:sticky; top:0; z-index:50;
+  background:color-mix(in srgb, var(--b-ground) 82%, transparent);
+  backdrop-filter:blur(14px) saturate(150%);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  border-bottom:1px solid var(--b-line);
+}
+.bar-in{
+  max-width:1120px;margin:0 auto;padding:11px 20px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;
+}
+.bar-name{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--b-ink); margin-right:auto; white-space:nowrap;
+}
+.bar-name b{color:var(--b-mark);font-weight:600}
+.ctl{display:flex;align-items:center;gap:7px}
+.ctl-lab{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--b-ink-faint);
+}
+.seg{display:flex;background:var(--b-chip);border-radius:999px;padding:2px;gap:2px}
+.seg button{
+  appearance:none;border:0;background:transparent;cursor:pointer;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:11px;font-weight:500;letter-spacing:.04em;
+  color:var(--b-ink-soft);padding:4px 11px;border-radius:999px;
+  transition:color 120ms cubic-bezier(.2,.7,.3,1);
+}
+.seg button[aria-pressed="true"]{background:var(--b-panel);color:var(--b-ink);box-shadow:0 1px 2px rgba(0,0,0,.13)}
+.seg button:focus-visible{outline:2px solid var(--b-mark);outline-offset:2px}
+
+/* Masthead */
+.mast{padding:52px 0 34px;border-bottom:1px solid var(--b-line);max-width:66ch}
+.mast .kicker{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--b-mark);
+  margin-bottom:14px;
+}
+.mast h1{
+  font-size:clamp(30px,4.6vw,46px);line-height:1.04;letter-spacing:-.022em;font-weight:800;
+}
+.mast p{color:var(--b-ink-soft);margin:16px 0 0;font-size:16px}
+.mast p b{color:var(--b-ink);font-weight:600}
+
+/* Bench section */
+.bench{padding:44px 0;border-bottom:1px solid var(--b-line-soft)}
+.bench-head{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.bench-no{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:11px;font-weight:600;letter-spacing:.15em;color:var(--b-mark);
+}
+.bench-head h2{font-size:23px;font-weight:700;letter-spacing:-.014em}
+.bench-src{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:10.5px;letter-spacing:.06em;color:var(--b-ink-faint);margin-left:auto;
+}
+.claim{font-size:18px;font-weight:600;max-width:62ch;letter-spacing:-.008em;margin:0 0 8px}
+.evid{color:var(--b-ink-soft);max-width:66ch;margin:0 0 22px;font-size:14.5px}
+.evid code{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12.5px;
+  background:var(--b-chip);padding:1px 5px;border-radius:4px;
+}
+.unver{color:var(--b-ink-faint);font-style:italic}
+
+/* Stage — where specimens sit */
+.stage{
+  background:var(--b-panel);border:1px solid var(--b-line);border-radius:14px;
+  padding:22px;box-shadow:var(--b-shadow);
+}
+.stage-grid{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:760px){.stage-grid.two{grid-template-columns:1fr 1fr}}
+.plate{display:flex;flex-direction:column;gap:11px;min-width:0}
+.plate-lab{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;color:var(--b-ink-faint);
+}
+.plate-lab i{width:6px;height:6px;border-radius:50%;background:var(--b-ink-faint);font-style:normal;flex:none}
+.plate-lab.now i{background:var(--b-ink-faint)}
+.plate-lab.next i{background:var(--b-mark)}
+.plate-lab.next{color:var(--b-mark)}
+
+/* The cream ground every specimen sits on */
+.ground{
+  background:var(--cream,#FAF7F2);border:1px solid #E8E0D4;border-radius:10px;
+  padding:18px;position:relative;overflow:hidden;
+}
+
+/* Readout */
+.readout{
+  margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 22px;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11.5px;
+  border-top:1px dashed var(--b-line);padding-top:12px;
+}
+.ro{display:flex;gap:7px;align-items:baseline}
+.ro span{color:var(--b-ink-faint);letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.ro b{color:var(--b-live);font-weight:600;font-variant-numeric:tabular-nums;min-width:5.5ch;display:inline-block}
+.ro b.verdict{color:var(--b-mark);min-width:0}
+
+/* Hint line */
+.hint{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;
+  color:var(--b-ink-faint);letter-spacing:.03em;margin-top:14px;
+}
+.hint b{color:var(--b-ink-soft);font-weight:500}
+
+/* ---------- SPECIMEN COMPONENTS (real Badger classes) ---------- */
+.card{
+  position:relative;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);margin:0;
+}
+.card-own{border-left:5px solid var(--acc)}
+.card-dated{display:grid;grid-template-columns:84px minmax(0,1fr)}
+.date-block{
+  background:var(--tint);border-right:1px solid var(--line);
+  padding:var(--s3) var(--s1) var(--s2);text-align:center;
+  display:flex;flex-direction:column;gap:0;border-radius:9px 0 0 9px;
+}
+.date-block .dow,.date-block .mon{
+  font-size:.6875rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);
+}
+.date-block .dnum{
+  font-family:var(--font-display);font-size:2rem;line-height:1.06;margin-top:2px;
+  font-weight:800;color:var(--acc);
+}
+.date-block .time{
+  margin-top:var(--s1);padding-top:var(--s1);border-top:1px solid rgba(87,82,79,.22);
+  font-size:1.05rem;font-weight:800;line-height:1.15;white-space:nowrap;color:var(--charcoal);
+}
+.date-block .time em{font-style:normal;font-size:.78rem;font-weight:800;margin-left:2px}
+.ev-body{padding:var(--s3) var(--s4) var(--s3) var(--s3);min-width:0}
+.ev-kind{
+  font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);
+}
+.ev-title{font-size:1.25rem;font-weight:700;line-height:1.25;margin:3px 0 5px;color:var(--charcoal)}
+.ev-where{font-size:.9rem;color:var(--muted);font-weight:500}
+
+/* the round pencil */
+.btn-pencil{
+  position:absolute;top:var(--s1);right:var(--s1);
+  width:32px;height:32px;border-radius:50%;
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-ink);
+  display:grid;place-items:center;cursor:pointer;padding:0;z-index:6;
+  color:var(--red);
+}
+.btn-pencil svg{width:15px;height:15px;display:block}
+.btn-pencil:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* AS SHIPPED: the settled 3px lift, 160ms, hover/focus only */
+.card-lift{transition:transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out)}
+.card-lift:hover,.card-lift:focus-within,.card-lift.is-hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+
+/* UNDER APPLE-DESIGN: transform driven by JS springs, no CSS transition at all */
+.card-spring{will-change:transform;touch-action:manipulation;cursor:pointer}
+
+/* the edit pop-up, anchored to the pencil */
+.pop{
+  position:absolute;top:46px;right:24px;width:min(300px,calc(100% - 22px));
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-lift);z-index:8;transform-origin:100% 0;
+  will-change:transform,opacity;
+}
+.pop[hidden]{display:none!important}
+.pop-head{
+  display:flex;align-items:center;gap:8px;padding:10px 12px;
+  border-bottom:1px solid var(--line);cursor:grab;touch-action:none;
+  background:var(--cream-deep);border-radius:9px 9px 0 0;
+}
+.pop-head:active{cursor:grabbing}
+.pop-grip{width:34px;height:4px;border-radius:2px;background:var(--rule-strong);margin:0 auto}
+.pop-title{
+  font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);position:absolute;left:12px;
+}
+.pop-body{padding:12px}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.fld label{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fld input{
+  font:inherit;font-size:.9rem;padding:7px 9px;border:1px solid var(--line);
+  border-radius:var(--radius-btn);background:var(--white);color:var(--charcoal);
+}
+.fld input:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.btn{
+  appearance:none;border:1px solid transparent;border-radius:var(--radius-btn);
+  font:inherit;font-size:.9rem;font-weight:700;padding:8px 14px;cursor:pointer;
+  background:var(--red);color:#fff;
+}
+.btn-ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+
+/* the quick slider */
+.qs{padding:6px 2px 2px}
+.qs-lab{
+  display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;
+}
+.qs-lab .k{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.qs-lab .v{font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--acc);line-height:1}
+.qs-track{
+  position:relative;height:8px;border-radius:999px;background:var(--cream-deep);
+  border:1px solid var(--line);margin:0 16px;
+}
+.qs-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--acc);opacity:.9}
+.qs-proj{position:absolute;top:-9px;width:2px;height:26px;background:#B60000;margin-left:-1px;border-radius:1px}
+.qs-proj::after{content:"projection";position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#B60000;white-space:nowrap}
+.qs-notch{position:absolute;top:50%;width:3px;height:3px;margin-top:-1.5px;margin-left:-1.5px;border-radius:50%;background:var(--rule-strong)}
+.qs-knob{
+  position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;margin-left:-14px;
+  border-radius:50%;background:var(--white);border:1px solid var(--line);
+  box-shadow:var(--shadow-ink);cursor:grab;touch-action:none;will-change:transform;
+}
+.qs-knob:active{cursor:grabbing}
+.qs-knob:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.qs-scale{display:flex;justify-content:space-between;margin:10px 16px 0}
+.qs-scale span{font-size:.78rem;font-weight:700;color:var(--muted)}
+
+/* the wave */
+.wave-plate{display:grid;place-items:center;gap:10px;padding:6px 0}
+.hand{width:96px;height:auto;display:block;transform-origin:50% 8%;user-select:none;-webkit-user-drag:none}
+.hand.grabbable{cursor:grab;touch-action:none}
+.hand.grabbable:active{cursor:grabbing}
+@keyframes bssWave{
+  0%{transform:rotate(0)} 18%{transform:rotate(-9deg)} 38%{transform:rotate(7deg)}
+  58%{transform:rotate(-5deg)} 78%{transform:rotate(3deg)} 100%{transform:rotate(0)}
+}
+.hand.waving{animation:bssWave 1500ms ease-in-out 1}
+
+/* materials bench */
+.mat{position:relative;height:300px;max-width:560px;margin:0 auto;overflow:hidden;border-radius:10px;border:1px solid #E8E0D4;background:#FAF7F2}
+.mat-scroll{position:absolute;inset:0;overflow-y:auto;padding:58px 14px 48px;scrollbar-width:thin}
+.mat-row{
+  display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #E8E0D4;
+  border-radius:8px;padding:10px 12px;margin-bottom:9px;
+}
+.mat-row .sw{width:34px;height:34px;border-radius:6px;flex:none}
+.mat-row .t{font-size:.95rem;font-weight:700;color:#393737;line-height:1.2}
+.mat-row .s{font-size:.85rem;color:#5C5755}
+.mat-bar{
+  position:absolute;left:0;right:0;top:0;height:46px;z-index:4;
+  display:flex;align-items:center;gap:10px;padding:0 14px;
+  font-weight:800;font-size:.9rem;color:#393737;
+}
+/* paper: the site as it is — opaque, one hairline */
+[data-material="paper"] .mat-bar{background:#FAF7F2;border-bottom:1px solid #E8E0D4}
+/* glass: apple-design section 12 — translucent layer, content runs under it */
+[data-material="glass"] .mat-bar{
+  background:rgba(250,247,242,.62);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(255,255,255,.55);
+  box-shadow:0 1px 0 rgba(205,187,162,.35), 0 8px 20px rgba(57,55,55,.06);
+}
+[data-material="glass"] .mat-edge{
+  position:absolute;left:0;right:0;top:46px;height:18px;z-index:3;pointer-events:none;
+  background:linear-gradient(to bottom, rgba(250,247,242,.9), rgba(250,247,242,0));
+}
+[data-material="paper"] .mat-edge{display:none}
+[data-material="glass"] .pop{
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(22px) saturate(180%);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  border-color:rgba(255,255,255,.6);
+}
+[data-material="glass"] .pop-head{background:rgba(240,234,224,.55)}
+.mat-tag{
+  position:absolute;right:12px;bottom:10px;z-index:5;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:#5C5755;background:rgba(255,255,255,.8);
+  border:1px solid #E8E0D4;border-radius:999px;padding:3px 9px;
+}
+
+/* type bench */
+.type-row{padding:14px 0;border-bottom:1px dashed var(--b-line)}
+.type-row:last-child{border-bottom:0}
+.type-meta{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--b-ink-faint);margin-bottom:6px;
+}
+.t-h1{font-family:'Baloo 2','Montserrat',sans-serif;font-size:36px;line-height:1.06;font-weight:800;color:#393737}
+.t-body{font-size:14.4px;line-height:1.55;color:#393737;max-width:60ch}
+.t-caps{font-size:12.5px;font-weight:800;text-transform:uppercase;color:#5C5755}
+
+/* play bar + motion trace */
+.playbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.play{
+  appearance:none;cursor:pointer;border:1px solid var(--b-line);background:var(--b-panel);
+  color:var(--b-ink);border-radius:999px;padding:6px 14px;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.06em;
+}
+.play:hover{border-color:var(--b-mark);color:var(--b-mark)}
+.play:focus-visible{outline:2px solid var(--b-mark);outline-offset:2px}
+.play.primary{background:var(--b-mark);border-color:var(--b-mark);color:#fff}
+.play.primary:hover{color:#fff;filter:brightness(1.08)}
+.playnote{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:var(--b-ink-faint);
+  letter-spacing:.03em;
+}
+.tracewrap{margin-top:14px}
+.trace{display:block;width:100%;height:78px;border-radius:8px;background:var(--b-chip)}
+.tlegend{
+  display:flex;gap:18px;margin-top:7px;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--b-ink-faint);
+}
+.tlegend i{display:inline-block;width:16px;height:0;border-top:2px dashed currentColor;vertical-align:middle;margin-right:6px}
+.tlegend .b{color:var(--b-mark)}
+.tlegend .b i{border-top-style:solid}
+.flipnote{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.05em;
+  color:var(--b-ink-faint);margin-top:8px;
+}
+.flipnote b{color:var(--b-mark);font-weight:600}
+
+/* verdict block */
+.verdicts{padding:44px 0 0}
+.verdicts h2{font-size:23px;font-weight:700;letter-spacing:-.014em;margin-bottom:18px}
+.vlist{display:grid;gap:12px}
+.v{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  background:var(--b-panel);border:1px solid var(--b-line);border-radius:12px;padding:15px 17px;
+}
+.v .n{
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:600;
+  color:var(--b-mark);letter-spacing:.1em;padding-top:3px;
+}
+.v .q{font-weight:700;font-size:15.5px;letter-spacing:-.006em}
+.v .a{color:var(--b-ink-soft);font-size:14px;margin-top:3px}
+.foot{
+  margin-top:34px;padding-top:20px;border-top:1px solid var(--b-line);
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:var(--b-ink-faint);
+  line-height:1.9;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .card-lift{transition:none}
+  .hand.waving{animation:none}
+  .seg button{transition:none}
+}
+</style>
+
+<style>
+.keeps{
+  display:flex;gap:9px;align-items:baseline;margin:0 0 22px;max-width:66ch;
+  font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.03em;
+  color:var(--b-ink-soft);border-left:2px solid var(--b-line);padding-left:11px;
+}
+.keeps span{color:var(--b-ink-faint);text-transform:uppercase;letter-spacing:.13em;flex:none}
+.hier{background:#fff;border:1px solid #E8E0D4;border-radius:10px;border-left:5px solid var(--acc,#1F5E86);padding:14px 16px}
+.hier .k{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#1F5E86}
+.hier .t{font-weight:700;color:#393737;margin:4px 0}
+.hier .m{color:#5C5755;font-size:14.4px}
+.hier .row{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin-top:9px}
+.hier .pill{font-size:12.5px;font-weight:700;color:#5C5755;background:#EFEDEA;border-radius:999px;padding:2px 9px}
+.hier.now .t{font-size:16px;letter-spacing:0}
+.hier.now .m{margin-top:2px}
+.hier.next .t{font-size:20px;letter-spacing:-.014em;line-height:1.22}
+.hier.next .k{font-size:12.5px}
+.hier.next .m{margin-top:4px}
+.hier.next .row{margin-top:12px}
+</style>
+
+<style>
+/* ---- dialog bench ---- */
+.dlgstage{position:relative;height:330px;border-radius:10px;overflow:hidden;background:#FAF7F2;border:1px solid #E8E0D4}
+.dlgpage{position:absolute;inset:0;padding:16px;will-change:transform,filter;transform-origin:50% 45%}
+.dlgpage .mat-row{margin-bottom:9px}
+.dlgscrim{position:absolute;inset:0;background:rgba(57,55,55,.42);opacity:0;pointer-events:none}
+.dlgbox{
+  position:absolute;left:50%;top:50%;width:min(340px,86%);
+  background:#fff;border:1px solid #E8E0D4;border-radius:10px;
+  box-shadow:0 2px 5px rgba(57,55,55,.08), 0 12px 30px rgba(57,55,55,.09);
+  padding:16px 18px;opacity:0;pointer-events:none;will-change:transform,opacity,filter;
+}
+.dlgbox h4{margin:0 0 6px;font-size:1.05rem;font-weight:800;color:#393737}
+.dlgbox p{margin:0 0 14px;font-size:.9rem;color:#5C5755;line-height:1.5}
+.dlgbox .acts{display:flex;gap:8px;justify-content:flex-end}
+
+/* ---- momentum list ---- */
+.rosterwrap{position:relative;height:250px;border-radius:10px;overflow:hidden;background:#FAF7F2;border:1px solid #E8E0D4}
+.rosterhead{position:absolute;top:0;left:0;right:0;height:40px;z-index:4;display:flex;align-items:center;padding:0 14px;
+  font-weight:800;font-size:.85rem;color:#393737;background:#FAF7F2}
+.rosterhead.hard{border-bottom:1px solid #E8E0D4}
+.rosteredge{position:absolute;top:40px;left:0;right:0;height:16px;z-index:3;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(250,247,242,.95),rgba(250,247,242,0))}
+.rosterview{position:absolute;inset:40px 0 0 0;overflow:hidden}
+.rosterlist{padding:10px 14px 14px;will-change:transform}
+.rrow{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid #E8E0D4}
+.rrow:last-child{border-bottom:0}
+.rrow .n{font-size:.95rem;font-weight:700;color:#393737}
+.rrow .r{font-size:.85rem;color:#5C5755}
+
+/* ---- feedback kinds ---- */
+.fbform{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.fbform .fld{margin-bottom:0;flex:1 1 190px}
+.fbmsg{margin-top:12px;min-height:22px;font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.fbmsg .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.fbmsg.info{color:#1F5E86} .fbmsg.info .dot{background:#1F5E86}
+.fbmsg.warn{color:#8A5A00} .fbmsg.warn .dot{background:#8A5A00}
+.fbmsg.ok{color:#2C5B42} .fbmsg.ok .dot{background:#2C5B42}
+.fbmsg.err{color:#8C2C08} .fbmsg.err .dot{background:#B1380B}
+.fbkinds{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.fbkind{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--b-line);border-radius:999px;padding:3px 9px;color:var(--b-ink-faint)}
+.fbkind.on{border-color:var(--b-mark);color:var(--b-mark)}
+
+/* ---- a11y signals ---- */
+.a11ybar{position:relative;height:170px;border-radius:10px;overflow:hidden;background:#FAF7F2;border:1px solid #E8E0D4}
+.a11yscroll{position:absolute;inset:0;overflow-y:auto;padding:52px 14px 16px}
+.a11ychrome{position:absolute;top:0;left:0;right:0;height:44px;z-index:3;display:flex;align-items:center;gap:9px;padding:0 14px;
+  font-weight:800;font-size:.88rem;color:#393737;
+  background:rgba(250,247,242,.6);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(255,255,255,.55)}
+[data-a11y~="trans"] .a11ychrome{background:#FAF7F2;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid #E8E0D4}
+[data-a11y~="contrast"] .a11ychrome{background:#fff;color:#000;border-bottom:2px solid #393737}
+[data-a11y~="contrast"] .mat-row{border-color:#393737;border-width:1.5px}
+[data-a11y~="contrast"] .mat-row .s{color:#393737}
+
+/* ---- multimodal ---- */
+.mmrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mmtick{width:34px;height:34px;border-radius:50%;background:#2C5B42;display:grid;place-items:center;opacity:0;transform:scale(.6);
+  will-change:transform,opacity}
+.mmtick svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.mmlanes{display:grid;gap:6px;margin-top:14px}
+.mmlane{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--b-ink-faint)}
+.mmtrack{height:8px;border-radius:4px;background:var(--b-chip);position:relative;overflow:hidden}
+.mmpip{position:absolute;top:0;bottom:0;width:8px;border-radius:4px;background:var(--b-mark);left:0;opacity:0}
+</style>
+
+
+</head>
+<body style="margin:0">
+<div class="bar">
+  <div class="bar-in">
+    <div class="bar-name">Badger Motion Bench <b>/</b> apple-design trial</div>
+    <div class="ctl">
+      <span class="ctl-lab">Material</span>
+      <div class="seg" id="segMat">
+        <button data-v="paper" aria-pressed="true">Paper</button>
+        <button data-v="glass" aria-pressed="false">Glass</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="ctl-lab">Speed</span>
+      <div class="seg" id="segSpeed">
+        <button data-v="1" aria-pressed="true">1&times;</button>
+        <button data-v="0.25" aria-pressed="false">&frac14;&times;</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="ctl-lab">Motion</span>
+      <div class="seg" id="segRM">
+        <button data-v="full" aria-pressed="true">Full</button>
+        <button data-v="reduced" aria-pressed="false">Reduced</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="mast">
+    <div class="kicker">Preview &middot; not a proposal to redesign</div>
+    <h1>The same intranet, refined.</h1>
+    <p>Eleven benches, each a real Badger Supports surface &mdash; the event card, the round pencil and its edit pop&#8209;up, a quick slider, the brand wave, the remove dialog, the page chrome, the roster, the one&#8209;row form, the type scale, the accessibility settings, the Save button. <b>Content, controls and workflows are identical to what ships today.</b> What changes is how each one responds while you touch it, and how sharply it reads. Token values are lifted verbatim from <code style="font-family:'IBM Plex Mono',monospace;font-size:12.5px">repo/assets/css/tokens.css</code>, status colours included.</p>
+    <p>Every bench has a red <b>&#9654;</b> button that performs the gesture for you &mdash; you do not have to find it. Then drag things yourself and interrupt them mid&#8209;flight. Switch <b>Speed</b> to &frac14;&times; to watch a spring settle, and <b>Motion</b> to Reduced to check the accessible path is not an afterthought.</p>
+    <p><b>Ten of apple&#8209;design's seventeen sections are now on the page:</b> response, direct manipulation, interruptibility, springs, velocity handoff, momentum projection, spatial consistency, rubber&#8209;banding, materials and depth, multimodal feedback, reduced motion, typography and the design foundations. What is not here: hinting in the direction of the gesture, frame&#8209;level motion blur, and the process sections.</p>
+  </header>
+
+  <!-- ===================== 01 ===================== -->
+  <section class="bench">
+    <div class="bench-head">
+      <span class="bench-no">01</span>
+      <h2>Response, and 1:1 tracking</h2>
+      <span class="bench-src">apple-design §1 §2 &middot; badger-intranet-design &ldquo;Motion&rdquo;</span>
+    </div>
+    <p class="claim">The card should answer the finger on the way down, not on the way up.</p>
+    <p class="evid">As shipped, <code>.card-lift</code> transitions <code>transform</code> and <code>box-shadow</code> over <code>--dur-2</code> (160ms) and fires only on <code>:hover</code> and <code>:focus-within</code> &mdash; there is no <code>:active</code> rule on the card in <code>components.css</code>. On a touch screen that means the first feedback a student gets is the page changing. The bench card presses on <code>pointerdown</code> and springs back on release, so a tap that is cancelled by sliding off is visibly cancelled. <span class="unver">Read from the stylesheets, not from the live site.</span></p>
+    <p class="keeps"><span>Unchanged</span> The 3px lift, the shadow pair, the date block, the ownership rule, the tap target and what a tap does.</p>
+
+    <div class="stage">
+      <div class="stage-grid two">
+        <div class="plate">
+          <div class="plate-lab now"><i></i> As shipped &mdash; hover only, 160ms</div>
+          <div class="ground spec" style="--acc:var(--own-ws);--tint:var(--own-ws-tint)">
+            <article class="card card-own card-dated card-lift" id="shipCard" tabindex="0">
+              <div class="date-block"><span class="dow">Thu</span><span class="dnum">11</span><span class="mon">Sep</span><span class="time">6:00<em>PM</em></span></div>
+              <div class="ev-body">
+                <div class="ev-kind">Peer Support Group</div>
+                <div class="ev-title">Thursday PSG &mdash; Open Room</div>
+                <div class="ev-where">Student Activity Center, 3rd floor</div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="plate">
+          <div class="plate-lab next"><i></i> Bench &mdash; press on pointer-down, spring on release</div>
+          <div class="ground spec" style="--acc:var(--own-ws);--tint:var(--own-ws-tint)">
+            <article class="card card-own card-dated card-spring" id="pressCard" tabindex="0">
+              <div class="date-block"><span class="dow">Thu</span><span class="dnum">11</span><span class="mon">Sep</span><span class="time">6:00<em>PM</em></span></div>
+              <div class="ev-body">
+                <div class="ev-kind">Peer Support Group</div>
+                <div class="ev-title">Thursday PSG &mdash; Open Room</div>
+                <div class="ev-where">Student Activity Center, 3rd floor</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="readout">
+        <div class="ro"><span>state</span><b id="ro1state" class="verdict">at rest</b></div>
+        <div class="ro"><span>lift</span><b id="ro1lift">0.0</b></div>
+        <div class="ro"><span>damping</span><b>1.00</b></div>
+        <div class="ro"><span>response</span><b>0.30s</b></div>
+        <div class="ro"><span>first feedback</span><b id="ro1ff" class="verdict">&mdash;</b></div>
+      </div>
+      <div class="playbar">
+        <button class="play primary" id="p1press">▶ Press both</button>
+        <button class="play" id="p1hover">▶ Hover both</button>
+        <span class="playnote">Both cards get the same event. Watch the plot.</span>
+      </div>
+      <div class="tracewrap"><canvas class="trace" id="tr1"></canvas>
+        <div class="tlegend"><span><i></i>As shipped</span><span class="b"><i></i>Bench</span><span>vertical = pixels moved · horizontal = time</span></div>
+      </div>
+      <p class="hint">On <b>Press both</b> the shipped line stays flat — there is no <code>:active</code> rule for it to run. On <b>Hover both</b> both move, and the shapes differ: a fixed 160ms ramp against a spring.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 02 ===================== -->
+  <section class="bench">
+    <div class="bench-head">
+      <span class="bench-no">02</span>
+      <h2>The edit pop-up, grabbable</h2>
+      <span class="bench-src">apple-design §3 §5 §6 §7 &middot; badger-intranet-design &ldquo;Editing&rdquo;</span>
+    </div>
+    <p class="claim">The pop-up opens from the pencil, and it can be thrown back into it.</p>
+    <p class="evid">The workflow is the one that ships: a round pencil at the card's top-right, editing in a pop-up over the card, Save and Cancel where they are. Three things are added. It <b>scales out of the pencil</b> rather than appearing centred, so the pencil and the panel are visibly the same object (§7). It can be <b>dragged by its header</b> and released; the release velocity is projected forward and the projection &mdash; not the position &mdash; decides dismiss or return (§6). And the panel is <b>interruptible</b>: grab it while it is flying home and it stops dead under your finger (§3).</p>
+    <p class="keeps"><span>Unchanged</span> Pencil position and size, pop-up placement, the fields, Save/Cancel, and clicking Cancel or the pencil again.</p>
+
+    <div class="stage">
+      <div class="ground spec" style="--acc:var(--own-workshops);--tint:var(--own-workshops-tint);min-height:270px" id="popGround">
+        <article class="card card-own card-dated" style="position:relative">
+          <div class="date-block"><span class="dow">Sat</span><span class="dnum">20</span><span class="mon">Sep</span><span class="time">1:00<em>PM</em></span></div>
+          <div class="ev-body">
+            <div class="ev-kind">Workshop</div>
+            <div class="ev-title">Off-Campus Housing &mdash; Leases 101</div>
+            <div class="ev-where">Union South, Northwoods</div>
+          </div>
+          <button class="btn-pencil" id="pencil" aria-label="Edit this event" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </button>
+
+        </article>
+          <div class="pop" id="pop" hidden>
+            <div class="pop-head" id="popHead">
+              <span class="pop-title">Edit</span>
+              <span class="pop-grip"></span>
+            </div>
+            <div class="pop-body">
+              <div class="fld"><label for="fT">Title</label><input id="fT" value="Off-Campus Housing — Leases 101"></div>
+              <div class="fld"><label for="fW">Where</label><input id="fW" value="Union South, Northwoods"></div>
+              <div style="display:flex;gap:8px;justify-content:flex-end">
+                <button class="btn btn-ghost" id="popCancel">Cancel</button>
+                <button class="btn" id="popSave">Save</button>
+              </div>
+            </div>
+          </div>
+      </div>
+      <div class="readout">
+        <div class="ro"><span>drag y</span><b id="ro2y">0</b></div>
+        <div class="ro"><span>velocity</span><b id="ro2v">0</b></div>
+        <div class="ro"><span>projected</span><b id="ro2p">0</b></div>
+        <div class="ro"><span>decided by</span><b id="ro2d" class="verdict">&mdash;</b></div>
+      </div>
+      <div class="playbar">
+        <button class="play primary" id="p2flick">▶ Flick it away</button>
+        <button class="play" id="p2drop">▶ Let go halfway, slowly</button>
+        <button class="play" id="p2open">▶ Open from the pencil</button>
+        <span class="playnote">Same release point, two velocities, two outcomes.</span>
+      </div>
+      <p class="hint">The two buttons release the panel from the <b>same position</b> — one fast, one slow — and the readout above shows which of the two rules decided. Drag the header yourself to interrupt it mid-flight.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 03 ===================== -->
+  <section class="bench">
+    <div class="bench-head">
+      <span class="bench-no">03</span>
+      <h2>The quick slider</h2>
+      <span class="bench-src">apple-design §2 §6 §9</span>
+    </div>
+    <p class="claim">The knob stays under the finger, resists at the ends, and lands where the flick was going.</p>
+    <p class="evid">Three additions to the same control. The knob respects <b>where you grabbed it</b> rather than jumping its centre to the pointer (§2). Past either end it <b>rubber-bands</b> &mdash; it keeps moving, progressively less, so the end reads as an edge and not as a freeze (§9). On release the resting point is <b>projected from velocity</b> and the nearest notch to that projection wins, so a flick can carry two notches and a nudge carries one (§6).</p>
+    <p class="keeps"><span>Unchanged</span> Five notches, the same values, the same fill colour by ownership, keyboard arrows, and the read-out above it.</p>
+
+    <div class="stage">
+      <div class="ground spec" style="--acc:var(--own-craft);--tint:var(--own-craft-tint)">
+        <div class="qs">
+          <div class="qs-lab"><span class="k">Craft Night &mdash; expected turnout</span><span class="v" id="qsVal">30</span></div>
+          <div class="qs-track" id="qsTrack">
+            <div class="qs-fill" id="qsFill"></div>
+            <div class="qs-proj" id="qsProj" hidden></div>
+            <div class="qs-knob" id="qsKnob" tabindex="0" role="slider" aria-valuemin="10" aria-valuemax="50" aria-valuenow="30" aria-label="Expected turnout"></div>
+          </div>
+          <div class="qs-scale"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+        </div>
+      </div>
+      <div class="readout">
+        <div class="ro"><span>velocity</span><b id="ro3v">0</b></div>
+        <div class="ro"><span>projected</span><b id="ro3p">0</b></div>
+        <div class="ro"><span>overshoot</span><b id="ro3o">0</b></div>
+        <div class="ro"><span>lands on</span><b id="ro3n" class="verdict">30</b></div>
+      </div>
+      <div class="playbar">
+        <button class="play primary" id="p3flick">▶ Hard flick right</button>
+        <button class="play" id="p3nudge">▶ Gentle nudge right</button>
+        <button class="play" id="p3reset">Reset to 30</button>
+        <span class="playnote">Same starting point, same direction, different velocity.</span>
+      </div>
+      <p class="hint">The flick and the nudge both push right from 30. <b>The flick projects past the end and lands on 50; the nudge carries one notch to 40.</b></p>
+    </div>
+  </section>
+
+  <!-- ===================== 04 ===================== -->
+  <section class="bench">
+    <div class="bench-head">
+      <span class="bench-no">04</span>
+      <h2>The wave stays the wave</h2>
+      <span class="bench-src">apple-design §4 §3 &middot; badger-intranet-design &ldquo;The wave is a named asset&rdquo;</span>
+    </div>
+    <p class="claim">The brand's settled curve is kept; only the mechanism that plays it changes.</p>
+    <p class="evid">Your rule is that a new motion reuses a settled one or names which it could not use. The wave is settled: <code>--dur-wave 1500ms</code>, <code>--delay-wave 450ms</code>, five keyed angles, <code>transform-origin: 50% 8%</code> at the wrist. The left hand runs that keyframe exactly. The right hand runs <b>the same five angles as spring targets</b>, damping 0.8, response 0.4 &mdash; which looks like the keyframe and, unlike it, can be caught. Both use <code>brand/bss-hand-red.png</code>.</p>
+    <p class="keeps"><span>Unchanged</span> The angles, the pivot, the one-shot rule, and the asset file. Nothing loops in either version.</p>
+
+    <div class="stage">
+      <div class="stage-grid two">
+        <div class="plate">
+          <div class="plate-lab now"><i></i> Keyframe &mdash; plays to the end, cannot be caught</div>
+          <div class="ground spec"><div class="wave-plate">
+            <img class="hand" id="handA" alt="Badger Supports hand mark" src="data:image/png;base64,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">
+            <button class="btn btn-ghost" id="waveA" style="font-size:.85rem;padding:6px 12px">Wave</button>
+          </div></div>
+        </div>
+        <div class="plate">
+          <div class="plate-lab next"><i></i> Spring &mdash; same angles, grabbable mid-wave</div>
+          <div class="ground spec"><div class="wave-plate">
+            <img class="hand grabbable" id="handB" alt="Badger Supports hand mark, draggable" src="data:image/png;base64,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">
+            <button class="btn btn-ghost" id="waveB" style="font-size:.85rem;padding:6px 12px">Wave</button>
+          </div></div>
+        </div>
+      </div>
+      <div class="readout">
+        <div class="ro"><span>angle</span><b id="ro4a">0.0</b></div>
+        <div class="ro"><span>target</span><b id="ro4t">0.0</b></div>
+        <div class="ro"><span>state</span><b id="ro4s" class="verdict">at rest</b></div>
+      </div>
+      <div class="playbar">
+        <button class="play primary" id="p4both">▶ Wave both</button>
+        <span class="playnote">Identical angles. The plot shows the two paths between them.</span>
+      </div>
+      <div class="tracewrap"><canvas class="trace" id="tr4"></canvas>
+        <div class="tlegend"><span><i></i>Keyframe</span><span class="b"><i></i>Spring</span><span>vertical = degrees · horizontal = time</span></div>
+      </div>
+      <p class="hint">Now drag the right hand while it is waving. <b>The keyframe on the left cannot be caught; the spring hands the wave back from wherever you let go.</b></p>
+    </div>
+  </section>
+
+  <!-- ===================== DIALOG ===================== -->
+<section class="bench">
+  <div class="bench-head">
+    <span class="bench-no">05</span>
+    <h2>The dialog dims, and the page steps back</h2>
+    <span class="bench-src">apple-design §12 §7 §16.2 &middot; badger-intranet-design &ldquo;Editing&rdquo;</span>
+  </div>
+  <p class="claim">A modal task should push its background away; a fade leaves the page sitting flat behind it.</p>
+  <p class="evid">Your <code>.dlg</code> shows on an opaque <code>--backdrop</code> and arrives by fading. apple-design §12 separates two cases: a <b>modal task</b> pairs the surface with a dimming scrim and pushes the background back, while a <b>parallel panel</b> uses translucency and offset with no scrim so the flow is not broken. It also says a material should <b>materialize</b> &mdash; blur radius and scale animated together &mdash; rather than fade, so it reads as a real surface arriving. Both are on the right-hand button.</p>
+  <p class="keeps"><span>Unchanged</span> The dialog's size, copy, buttons, focus order and Escape. Only the arrival and departure differ.</p>
+  <div class="stage">
+    <div class="dlgstage spec" id="dlgStage">
+      <div class="dlgpage" id="dlgPage">
+        <div class="mat-row"><div class="sw" style="background:#E7F2EC;border:1px solid #2C6E4E33"></div><div><div class="t">Thursday PSG — Open Room</div><div class="s">Thu 11 Sep · 6:00 PM</div></div></div>
+        <div class="mat-row"><div class="sw" style="background:#E8F1F8;border:1px solid #1F5E8633"></div><div><div class="t">Leases 101</div><div class="s">Sat 20 Sep · 1:00 PM</div></div></div>
+        <div class="mat-row"><div class="sw" style="background:#FBEEE1;border:1px solid #A8520733"></div><div><div class="t">Craft Night</div><div class="s">Wed 24 Sep · 7:00 PM</div></div></div>
+      </div>
+      <div class="dlgscrim" id="dlgScrim"></div>
+      <div class="dlgbox" id="dlgBox" role="dialog" aria-modal="true" aria-labelledby="dlgH">
+        <h4 id="dlgH">Remove this event?</h4>
+        <p>Leases 101 will come off the calendar. The sign-up list is kept.</p>
+        <div class="acts"><button class="btn btn-ghost" id="dlgNo">Keep it</button><button class="btn" id="dlgYes" style="background:#B1380B">Remove</button></div>
+      </div>
+    </div>
+    <div class="playbar">
+      <button class="play" id="p5aShip">▶ Open as shipped</button>
+      <button class="play primary" id="p5aBench">▶ Open as bench</button>
+      <span class="playnote">Same dialog. Watch what happens to the three rows behind it.</span>
+    </div>
+    <p class="hint">Shipped, the rows stay exactly where they are behind a flat wash. On the bench they <b>dim and step back</b>, and the dialog arrives out of focus and sharpens &mdash; the two cues that say &ldquo;this is the only thing you can act on now&rdquo;.</p>
+  </div>
+</section>
+
+
+  <!-- ===================== 05 ===================== -->
+  <section class="bench">
+    <div class="bench-head">
+      <span class="bench-no">06</span>
+      <h2>Paper or glass &mdash; the one real conflict</h2>
+      <span class="bench-src">apple-design §12 &middot; badger-intranet-design &ldquo;Surfaces and edges&rdquo;</span>
+    </div>
+    <p class="claim">apple-design wants floating chrome you can see through; your site has none &mdash; <code>backdrop-filter</code> appears zero times across all eight stylesheets.</p>
+    <p class="evid">Paper is what ships: an opaque <code>--cream</code> bar closed by one <code>--line</code> hairline. Glass is §12: the bar becomes translucent, content scrolls visibly under it, and the hard divider is replaced by a short fade where content meets the bar. It is scoped to <b>floating chrome only</b> &mdash; the header and the edit pop-up. Cards, page grounds and the dotted edges stay paper in both settings. Switch <b>Material</b> in the top bar; the pop-up in bench 02 switches with it.</p>
+    <p class="keeps"><span>Unchanged</span> Bar height, contents, order, the cream, the hairline colour, and every card below it.</p>
+
+    <div class="stage">
+      <div class="mat spec" id="matBox">
+        <div class="mat-bar"><span style="color:#B60000">&#9679;</span> Badger Supports &mdash; Home</div>
+        <div class="mat-edge"></div>
+        <div class="mat-scroll">
+          <div class="mat-row"><div class="sw" style="background:#E7F2EC;border:1px solid #2C6E4E33"></div><div><div class="t">Thursday PSG &mdash; Open Room</div><div class="s">Thu 11 Sep &middot; 6:00 PM</div></div></div>
+          <div class="mat-row"><div class="sw" style="background:#E8F1F8;border:1px solid #1F5E8633"></div><div><div class="t">Leases 101</div><div class="s">Sat 20 Sep &middot; 1:00 PM</div></div></div>
+          <div class="mat-row"><div class="sw" style="background:#FBEEE1;border:1px solid #A8520733"></div><div><div class="t">Craft Night</div><div class="s">Wed 24 Sep &middot; 7:00 PM</div></div></div>
+          <div class="mat-row"><div class="sw" style="background:#FAF1DC;border:1px solid #8A610033"></div><div><div class="t">Tabling &mdash; East Campus Mall</div><div class="s">Fri 26 Sep &middot; 11:00 AM</div></div></div>
+          <div class="mat-row"><div class="sw" style="background:#F1EAF8;border:1px solid #6E419433"></div><div><div class="t">Budget review with SSFC</div><div class="s">Mon 29 Sep &middot; 4:30 PM</div></div></div>
+          <div class="mat-row"><div class="sw" style="background:#FBECEC;border:1px solid #a4000033"></div><div><div class="t">Board meeting</div><div class="s">Tue 30 Sep &middot; 5:00 PM</div></div></div>
+        </div>
+        <div class="mat-tag" id="matTag">Paper &mdash; as shipped</div>
+      </div>
+      <div class="playbar">
+        <button class="play primary" id="p5flip">▶ Flip paper &harr; glass</button>
+        <span class="playnote">Flipping in place is easier to judge than two frames side by side.</span>
+      </div>
+      <p class="hint">Scroll the list first, so a row sits under the bar. <b>On glass you can see that row through the bar and the divider becomes a fade; on paper the bar is opaque and the row simply disappears.</b></p>
+    </div>
+  </section>
+
+  <!-- ===================== MOMENTUM LIST ===================== -->
+<section class="bench">
+  <div class="bench-head">
+    <span class="bench-no">07</span>
+    <h2>The roster resists at the top</h2>
+    <span class="bench-src">apple-design §9 §11 §12</span>
+  </div>
+  <p class="claim">An edge that stops dead reads as frozen; an edge that resists reads as the end of the list.</p>
+  <p class="evid">Both frames hold the same roster. The left one stops hard at the first row and closes its header with a 1px divider. The right one <b>rubber-bands</b> past the top with progressive resistance and springs home (§9), and replaces the hard divider with a <b>short fade where content meets the header</b> (§12) &mdash; a scroll edge effect, drawn only where floating chrome actually overlaps content.</p>
+  <p class="keeps"><span>Unchanged</span> The roster, the order, the header text, and normal scrolling in both directions.</p>
+  <div class="stage">
+    <div class="stage-grid two">
+      <div class="plate">
+        <div class="plate-lab now"><i></i> As shipped — hard stop, hard divider</div>
+        <div class="rosterwrap spec">
+          <div class="rosterhead hard">Peer Support roster</div>
+          <div class="rosterview"><div class="rosterlist" id="rlA">
+            <div class="rrow"><span class="n">A. Okafor</span><span class="r">Facilitator</span></div>
+            <div class="rrow"><span class="n">J. Egbert</span><span class="r">Facilitator</span></div>
+            <div class="rrow"><span class="n">M. Delgado</span><span class="r">Shadowing</span></div>
+            <div class="rrow"><span class="n">S. Whitcomb</span><span class="r">Facilitator</span></div>
+            <div class="rrow"><span class="n">T. Bergström</span><span class="r">On leave</span></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="plate">
+        <div class="plate-lab next"><i></i> Bench — rubber-band, edge fade</div>
+        <div class="rosterwrap spec">
+          <div class="rosterhead">Peer Support roster</div>
+          <div class="rosteredge"></div>
+          <div class="rosterview"><div class="rosterlist" id="rlB">
+            <div class="rrow"><span class="n">A. Okafor</span><span class="r">Facilitator</span></div>
+            <div class="rrow"><span class="n">J. Egbert</span><span class="r">Facilitator</span></div>
+            <div class="rrow"><span class="n">M. Delgado</span><span class="r">Shadowing</span></div>
+            <div class="rrow"><span class="n">S. Whitcomb</span><span class="r">Facilitator</span></div>
+            <div class="rrow"><span class="n">T. Bergström</span><span class="r">On leave</span></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+    <div class="playbar">
+      <button class="play primary" id="p7pull">▶ Pull past the top</button>
+      <span class="playnote">Or drag either list with the pointer.</span>
+    </div>
+    <p class="hint">Drag both lists downward from the first row. <b>The left one will not move; the right one follows, progressively less, and springs back.</b></p>
+  </div>
+</section>
+
+
+  <!-- ===================== FEEDBACK KINDS ===================== -->
+<section class="bench">
+  <div class="bench-head">
+    <span class="bench-no">08</span>
+    <h2>Feedback has four kinds, and one is doing all the work</h2>
+    <span class="bench-src">apple-design §16 &ldquo;Feedback&rdquo; &middot; badger-intranet-design Rule 0</span>
+  </div>
+  <p class="claim">Status, completion, warning and error are four different messages, and only the error currently exists.</p>
+  <p class="evid">apple-design §16 names four: <b>status</b> while something is happening, <b>completion</b> when it finishes, <b>warning</b> before a problem, <b>error</b> when one occurs &mdash; and says to validate inline rather than on submit. The right-hand form uses your existing status tokens for all four: <code>--status-info</code>, <code>--status-ok</code>, <code>--status-warn-ink</code>, <code>--status-danger-ink</code>. <b>Rule 0 is not broken:</b> an error and a wizard question are named exceptions, and nothing here is explanatory prose sitting under a control at rest.</p>
+  <p class="keeps"><span>Unchanged</span> One-row form, the same field, the same Save, the same result. Messages appear only in response to an action.</p>
+  <div class="stage">
+    <div class="stage-grid two">
+      <div class="plate">
+        <div class="plate-lab now"><i></i> As shipped — one message, on submit</div>
+        <div class="ground spec">
+          <div class="fbform">
+            <div class="fld"><label for="fbA">Session title</label><input id="fbA" placeholder="Thursday PSG"></div>
+            <button class="btn" id="fbSaveA">Save</button>
+          </div>
+          <div class="fbmsg err" id="fbMsgA" style="opacity:0">&nbsp;</div>
+          <div class="flipnote unver" style="font-style:italic">Wording illustrative &mdash; I have not read the live form's message.</div>
+        </div>
+      </div>
+      <div class="plate">
+        <div class="plate-lab next"><i></i> Bench — four kinds, inline</div>
+        <div class="ground spec">
+          <div class="fbform">
+            <div class="fld"><label for="fbB">Session title</label><input id="fbB" placeholder="Thursday PSG"></div>
+            <button class="btn" id="fbSaveB">Save</button>
+          </div>
+          <div class="fbmsg" id="fbMsgB" style="opacity:0">&nbsp;</div>
+          <div class="fbkinds">
+            <span class="fbkind" id="kStatus">status</span>
+            <span class="fbkind" id="kOk">completion</span>
+            <span class="fbkind" id="kWarn">warning</span>
+            <span class="fbkind" id="kErr">error</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="playbar">
+      <button class="play" id="p8empty">▶ Save with the field empty</button>
+      <button class="play primary" id="p8good">▶ Type a title and save</button>
+      <span class="playnote">Type in the right-hand field to see the warning fire before you submit.</span>
+    </div>
+    <p class="hint">Shipped, you learn the field was required only after pressing Save, and the message is the same red whatever went wrong. <b>On the bench the warning arrives while you type, the status line says the save is running, and the completion is its own colour.</b></p>
+  </div>
+</section>
+
+
+  <!-- ===================== 06 ===================== -->
+  <section class="bench">
+    <div class="bench-head">
+      <span class="bench-no">09</span>
+      <h2>Hierarchy, with nothing removed</h2>
+      <span class="bench-src">apple-design §15 §16 &middot; badger-intranet-design &ldquo;Type floor&rdquo;, Rule 0</span>
+    </div>
+    <p class="claim">Same words, same controls, read in the right order.</p>
+    <p class="evid">apple-design §15 says tracking is size-specific: tighten as type grows, leave body near zero. Your scale runs one tracking value for everything. The right-hand card sets the title at <code>--fs-h3</code> with <code>-0.014em</code>, lifts weight rather than size to mark the kind, and gives the meta line room &mdash; three changes, no new element and no removed one. <b>Nothing drops below the 14.4px floor</b>, and Rule 0 holds: no sentence was added under any control.</p>
+    <p class="keeps"><span>Unchanged</span> Every string, the ownership colour, the pills, the tap targets and the 14px floor.</p>
+
+    <div class="stage">
+      <div class="stage-grid two">
+        <div class="plate">
+          <div class="plate-lab now"><i></i> As shipped</div>
+          <div class="ground spec" style="--acc:var(--own-workshops)">
+            <div class="hier now">
+              <div class="k">Workshop</div>
+              <div class="t">Off-Campus Housing &mdash; Leases 101</div>
+              <div class="m">Union South, Northwoods &middot; Sat 20 Sep, 1:00 PM</div>
+              <div class="row"><span class="pill">Open to all</span><span class="pill">No sign-up</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="plate">
+          <div class="plate-lab next"><i></i> Bench &mdash; size-specific tracking, weight for rank</div>
+          <div class="ground spec" style="--acc:var(--own-workshops)">
+            <div class="hier next">
+              <div class="k">Workshop</div>
+              <div class="t">Off-Campus Housing &mdash; Leases 101</div>
+              <div class="m">Union South, Northwoods &middot; Sat 20 Sep, 1:00 PM</div>
+              <div class="row"><span class="pill">Open to all</span><span class="pill">No sign-up</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="type-row" style="margin-top:18px">
+        <div class="type-meta">Display &mdash; --fs-h1 36px &middot; tracking 0 &rarr; -0.02em</div>
+        <div class="t-h1" style="letter-spacing:0">Good Afternoon.</div>
+        <div class="t-h1" style="letter-spacing:-.02em;color:#B60000">Good Afternoon.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">Body &mdash; --fs-4 14.4px &middot; tracking stays at 0 (the floor is untouched)</div>
+        <div class="t-body">Peer support is not therapy. If you need clinical care, University Health Services is the referral, and the handbook says how to make it.</div>
+      </div>
+      <div class="playbar">
+        <button class="play primary" id="p6flip">▶ Flip this card in place</button>
+        <span class="playnote" id="p6note">Showing: as shipped</span>
+      </div>
+      <div class="ground spec" style="--acc:var(--own-workshops);margin-top:12px">
+        <div class="hier now" id="flipCard">
+          <div class="k">Workshop</div>
+          <div class="t">Off-Campus Housing &mdash; Leases 101</div>
+          <div class="m">Union South, Northwoods &middot; Sat 20 Sep, 1:00 PM</div>
+          <div class="row"><span class="pill">Open to all</span><span class="pill">No sign-up</span></div>
+        </div>
+      </div>
+      <div class="flipnote" id="p6meta">Title 16px &middot; tracking 0 &middot; kind and title the same weight step</div>
+      <p class="hint">The two greetings above are the same face and size. <b>Only the tracking differs, and only because the type is large.</b></p>
+    </div>
+  </section>
+
+  <!-- ===================== A11Y ===================== -->
+<section class="bench">
+  <div class="bench-head">
+    <span class="bench-no">10</span>
+    <h2>Three accessibility signals, not one</h2>
+    <span class="bench-src">apple-design §14</span>
+  </div>
+  <p class="claim">Reduced motion is the one you already honour; reduced transparency and increased contrast are two more, and glass creates the need for both.</p>
+  <p class="evid">Your stylesheets carry <code>prefers-reduced-motion</code> in five files. apple-design §14 names two more system settings that a translucent interface must answer: <code>prefers-reduced-transparency</code> makes a glass surface frostier or solid, and <code>prefers-contrast: more</code> gives it a near-solid background with a defined border. <b>Adopting glass in bench 06 creates the obligation to handle both</b> &mdash; which is a real cost of that decision, shown here rather than argued.</p>
+  <p class="keeps"><span>Unchanged</span> Layout, content and every control. Only surface treatment responds to the setting.</p>
+  <div class="stage">
+    <div class="a11ybar spec" id="a11yBox">
+      <div class="a11ychrome"><span style="color:#B60000">●</span> Badger Supports — Home</div>
+      <div class="a11yscroll">
+        <div class="mat-row"><div class="sw" style="background:#E7F2EC;border:1px solid #2C6E4E33"></div><div><div class="t">Thursday PSG — Open Room</div><div class="s">Thu 11 Sep · 6:00 PM</div></div></div>
+        <div class="mat-row"><div class="sw" style="background:#E8F1F8;border:1px solid #1F5E8633"></div><div><div class="t">Leases 101</div><div class="s">Sat 20 Sep · 1:00 PM</div></div></div>
+        <div class="mat-row"><div class="sw" style="background:#FBEEE1;border:1px solid #A8520733"></div><div><div class="t">Craft Night</div><div class="s">Wed 24 Sep · 7:00 PM</div></div></div>
+      </div>
+    </div>
+    <div class="playbar">
+      <button class="play" id="pA1" aria-pressed="false">prefers-reduced-transparency</button>
+      <button class="play" id="pA2" aria-pressed="false">prefers-contrast: more</button>
+      <span class="playnote" id="pAnote">Currently: default — translucent chrome</span>
+    </div>
+    <p class="hint">Each button simulates one system setting. <b>The glass bar becomes solid for reduced transparency, and gains a defined dark border for increased contrast.</b> Neither changes what is on the screen.</p>
+  </div>
+</section>
+
+
+  <!-- ===================== MULTIMODAL ===================== -->
+<section class="bench">
+  <div class="bench-head">
+    <span class="bench-no">11</span>
+    <h2>Visual, sound and haptic on the same frame</h2>
+    <span class="bench-src">apple-design §13</span>
+  </div>
+  <p class="claim">Feedback in three senses only works if all three land together; a few milliseconds apart and it reads as three events.</p>
+  <p class="evid">apple-design §13 gives three tests. <b>Causality</b> &mdash; fire on the actual causal event, here the save committing, not the button being pressed. <b>Harmony</b> &mdash; visual, sound and haptic on the same frame. <b>Utility</b> &mdash; reserve it for commit, success and error, because feedback everywhere trains people to ignore it. The lanes below show when each fires. <span class="unver">Haptics fire only where the browser supports the Vibration API, which on desktop and iOS Safari means not at all &mdash; unverified on your phone.</span></p>
+  <p class="keeps"><span>Unchanged</span> The Save button, its label and what saving does. Sound is off unless you switch it on.</p>
+  <div class="stage">
+    <div class="ground spec">
+      <div class="mmrow">
+        <button class="btn" id="mmSave">Save</button>
+        <div class="mmtick" id="mmTick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
+        <span style="font-size:.9rem;color:#5C5755" id="mmState">Not saved</span>
+      </div>
+    </div>
+    <div class="mmlanes">
+      <div class="mmlane"><span>visual</span><div class="mmtrack"><div class="mmpip" id="mmV"></div></div></div>
+      <div class="mmlane"><span>haptic</span><div class="mmtrack"><div class="mmpip" id="mmH"></div></div></div>
+      <div class="mmlane"><span>sound</span><div class="mmtrack"><div class="mmpip" id="mmS"></div></div></div>
+    </div>
+    <div class="playbar">
+      <button class="play primary" id="p11all">▶ Commit — all three</button>
+      <button class="play" id="p11vis">▶ Commit — 60ms apart (wrong)</button>
+      <button class="play" id="p11sound" aria-pressed="false">Sound: off</button>
+      <span class="playnote">Each lane marks when its feedback actually fired.</span>
+    </div>
+    <p class="hint">On <b>all three</b> the marks land on top of each other, because they are dispatched on one frame. <b>The wrong version fires them 60ms apart, and the marks separate &mdash; that gap is what makes three senses read as three events.</b></p>
+  </div>
+</section>
+
+  <!-- ===================== VERDICTS ===================== -->
+  <section class="verdicts">
+    <h2>What this bench does not settle</h2>
+    <div class="vlist">
+      <div class="v"><div class="n">A</div><div><div class="q">Paper or glass, and where.</div><div class="a">Bench 05 scopes glass to floating chrome only. Adopting it adds a second surface language to a site that has had exactly one since August.</div></div></div>
+      <div class="v"><div class="n">B</div><div><div class="q">Springs everywhere, or only where a finger touches.</div><div class="a">73 <code>transition:</code> declarations ship today. Replacing all of them is a rewrite; replacing the ones behind a drag, a press or a dismissal is roughly a dozen.</div></div></div>
+      <div class="v"><div class="n">C</div><div><div class="q">The four looping animations.</div><div class="a">Your skill says &ldquo;nothing loops&rdquo;. The tree has <code>spin</code>, <code>shimmer</code>, <code>sk-sheen</code> and <code>evr-hl-breathe</code> running <code>infinite</code>. Three are loading indicators; <code>evr-hl-breathe</code> at 2.6s is a highlight, and apple-design §14 names that oscillation range specifically.</div></div></div>
+      <div class="v"><div class="n">D</div><div><div class="q">Which skill owns motion afterwards.</div><div class="a">Two skills would then hold rules about the same pixels. One has to say &ldquo;springs and gestures live in apple-design; the settled Badger motions and the reduced-motion contract live here&rdquo;, or they will drift.</div></div></div>
+      <div class="v"><div class="n">E</div><div><div class="q">Whether a modal dims and pushes the page back.</div><div class="a">Bench 05 is the largest visible change on the page and touches one rule, <code>.dlg</code> plus its backdrop. It also decides whether every future overlay is a modal task or a parallel panel, which is a distinction the site does not currently draw.</div></div></div>
+      <div class="v"><div class="n">F</div><div><div class="q">Four feedback kinds, or one.</div><div class="a">Bench 08 adds status, completion and warning to a form that has only error. The tokens already exist; what does not exist is a rule saying which kind a given message is. Rule 0 survives either way &mdash; nothing appears under a control at rest.</div></div></div>
+      <div class="v"><div class="n">G</div><div><div class="q">The two accessibility settings glass would oblige you to answer.</div><div class="a">Bench 10 shows <code>prefers-reduced-transparency</code> and <code>prefers-contrast</code>. Neither appears anywhere in the eight stylesheets today, because nothing is translucent today. Adopting glass without them is a regression for the students who set them.</div></div></div>
+      <div class="v"><div class="n">H</div><div><div class="q">Whether haptics belong on this site at all.</div><div class="a">Bench 11 fires one on commit. It works on Android Chrome, does nothing on iOS Safari or desktop, and a site that is used mostly on phones may or may not want a physical cue for a save.</div></div></div>
+    </div>
+
+    <div class="foot">
+      Specimens: event card, round pencil, edit pop-up, quick slider, brand hand, remove dialog, page chrome, roster, one-row form, type scale, accessibility chrome, Save button.<br>
+      Tokens read from BSS Intranet Transfer v23 / repo/assets/css/tokens.css &middot; components.css &middot; intranet.css.<br>
+      Spring model: damping ratio &amp; response, integrated at 600Hz substeps. Momentum projection d = 0.998.<br>
+      Reduced motion follows the system setting and the Motion switch above, whichever asks for less.
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ======================================================================
+     SPRING ENGINE — Apple's two parameters, not mass/stiffness/damping.
+     damping = damping ratio (1.0 critically damped, <1 overshoots)
+     response = seconds to reach the target; omega = 2*PI/response
+     One rAF loop drives every live spring, so timeScale is global.
+     ====================================================================== */
+  var live = new Set(), raf = null, last = 0, timeScale = 1, clockMs = 0, pumps = 0;
+
+  function loop(now){
+    if(!last) last = now;
+    var dt = Math.min((now - last)/1000, 1/30) * timeScale;
+    last = now;
+    clockMs += dt*1000;
+    tickWave();
+    live.forEach(function(s){ s.step(dt); });
+    raf = (live.size || pumps > 0) ? requestAnimationFrame(loop) : (last = 0, null);
+  }
+  function wake(){ if(!raf){ last = 0; raf = requestAnimationFrame(loop); } }
+  function pump(on){ pumps = Math.max(0, pumps + (on ? 1 : -1)); if(on) wake(); }
+
+  function Spring(o){
+    this.value = o.value || 0;
+    this.target = this.value;
+    this.velocity = 0;
+    this.damping = o.damping == null ? 1 : o.damping;
+    this.response = o.response || 0.35;
+    this.onUpdate = o.onUpdate || function(){};
+    this.onRest = o.onRest || null;
+    this.eps = o.eps || 0.002;
+    this.epsV = o.epsV || 0.02;
+  }
+  Spring.prototype.set = function(v){ this.value = v; this.onUpdate(this.value, this.velocity); };
+  Spring.prototype.stop = function(){ live.delete(this); };
+  Spring.prototype.to = function(target, velocity){
+    this.target = target;
+    if(velocity != null) this.velocity = velocity;
+    if(reduced()){                       /* reduced motion: no travel, land now */
+      this.value = target; this.velocity = 0; this.stop();
+      this.onUpdate(this.value, 0); if(this.onRest) this.onRest();
+      return;
+    }
+    live.add(this); wake();
+  };
+  Spring.prototype.step = function(dt){
+    var z = this.damping, w = 2*Math.PI/this.response;
+    var n = Math.max(1, Math.ceil(dt/(1/600))), h = dt/n, i;
+    for(i=0;i<n;i++){
+      var a = -w*w*(this.value - this.target) - 2*z*w*this.velocity;
+      this.velocity += a*h;
+      this.value += this.velocity*h;
+    }
+    if(Math.abs(this.value - this.target) < this.eps && Math.abs(this.velocity) < this.epsV){
+      this.value = this.target; this.velocity = 0; this.stop();
+      this.onUpdate(this.value, 0); if(this.onRest) this.onRest();
+      return;
+    }
+    this.onUpdate(this.value, this.velocity);
+  };
+
+  /* Apple's projection function — exponential decay, not v^2/2a */
+  function project(v, d){ d = d || 0.998; return (v/1000)*d/(1-d); }
+  /* Progressive resistance past a boundary */
+  function rubber(over, dim, c){ c = c || 0.55; return (over*dim*c)/(dim + c*Math.abs(over)); }
+
+  /* Velocity from a short position history, not from the last frame */
+  function Tracker(){ this.s = []; }
+  Tracker.prototype.add = function(p){
+    var t = performance.now();
+    this.s.push({p:p, t:t});
+    while(this.s.length > 6 || (this.s.length > 2 && t - this.s[0].t > 90)) this.s.shift();
+  };
+  Tracker.prototype.v = function(){
+    if(this.s.length < 2) return 0;
+    var a = this.s[0], b = this.s[this.s.length-1], dt = (b.t - a.t)/1000;
+    return dt > 0.001 ? (b.p - a.p)/dt : 0;
+  };
+  Tracker.prototype.reset = function(){ this.s.length = 0; };
+
+  /* ---------------- controls ---------------- */
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var manualReduced = false;
+  function reduced(){ return mq.matches || manualReduced; }
+
+  function seg(id, fn){
+    var el = document.getElementById(id);
+    el.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      Array.prototype.forEach.call(el.querySelectorAll('button'), function(x){
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      fn(b.dataset.v);
+    });
+  }
+  seg('segMat', function(v){
+    document.documentElement.setAttribute('data-material', v);
+    document.getElementById('matTag').textContent = v === 'glass' ? 'Glass — apple-design §12' : 'Paper — as shipped';
+  });
+  seg('segSpeed', function(v){ timeScale = parseFloat(v); });
+  seg('segRM', function(v){ manualReduced = (v === 'reduced'); });
+  document.documentElement.setAttribute('data-material', 'paper');
+
+  var API = {};
+  var $ = function(id){ return document.getElementById(id); };
+  function after(ms, fn){ return setTimeout(fn, ms/Math.max(timeScale, 0.05)); }
+  function ty(el){
+    var m = getComputedStyle(el).transform;
+    if(!m || m === 'none') return 0;
+    var a = m.match(/matrix\(([^)]+)\)/); if(a) return parseFloat(a[1].split(',')[5]);
+    var b = m.match(/matrix3d\(([^)]+)\)/); if(b) return parseFloat(b[1].split(',')[13]);
+    return 0;
+  }
+  function rot(el){
+    var m = getComputedStyle(el).transform;
+    var a = m && m.match(/matrix\(([^)]+)\)/); if(!a) return 0;
+    var v = a[1].split(',');
+    return Math.atan2(parseFloat(v[1]), parseFloat(v[0]))*180/Math.PI;
+  }
+
+  /* A motion trace: same event, two paths, drawn as curves so a difference
+     that lasts 300ms is still visible after it has finished. */
+  function record(canvas, getA, getB, baseMs){
+    var pts = [], t0 = performance.now(), span = baseMs/Math.max(timeScale, 0.05);
+    (function frame(now){
+      var e = (now || performance.now()) - t0;
+      pts.push([e, getA(), getB()]);
+      if(e < span) requestAnimationFrame(frame); else draw(canvas, pts, span);
+    })(t0);
+  }
+  function draw(c, pts, span){
+    var dpr = window.devicePixelRatio || 1;
+    var W = c.clientWidth, H = c.clientHeight;
+    c.width = Math.round(W*dpr); c.height = Math.round(H*dpr);
+    var g = c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+    var cs = getComputedStyle(document.documentElement);
+    var faint = cs.getPropertyValue('--b-ink-faint').trim() || '#8F887E';
+    var mark  = cs.getPropertyValue('--b-mark').trim() || '#B60000';
+    var lo = 0, hi = 0, i;
+    for(i=0;i<pts.length;i++){ lo = Math.min(lo, pts[i][1], pts[i][2]); hi = Math.max(hi, pts[i][1], pts[i][2]); }
+    if(hi - lo < 0.5){ hi = lo + 0.5; }
+    var pad = (hi-lo)*0.22 + 0.001; lo -= pad; hi += pad;
+    var X = function(e){ return 10 + (e/span)*(W-20); };
+    var Y = function(v){ return H-12 - ((v-lo)/(hi-lo))*(H-24); };
+    g.strokeStyle = faint; g.globalAlpha = .35; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(10, Y(0)); g.lineTo(W-10, Y(0)); g.stroke(); g.globalAlpha = 1;
+    function path(idx, colour, dash){
+      g.strokeStyle = colour; g.lineWidth = 2; g.setLineDash(dash); g.beginPath();
+      for(var j=0;j<pts.length;j++){ var x = X(pts[j][0]), y = Y(pts[j][idx]); j ? g.lineTo(x,y) : g.moveTo(x,y); }
+      g.stroke(); g.setLineDash([]);
+    }
+    path(1, faint, [4,4]);
+    path(2, mark, []);
+  }
+  var fmt = function(n, d){ return (Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toFixed(d||0); };
+
+  /* ======================================================================
+     01 — RESPONSE. Feedback on pointer-down, released with a spring.
+     ====================================================================== */
+  (function(){
+    var card = $('pressCard'), ship = $('shipCard'), st = $('ro1state'), lf = $('ro1lift');
+    function offset(){ return hov.value*-3 + prs.value*4; }
+    function paint(){
+      if(reduced()){ card.style.transform = ''; card.style.filter = prs.value > 0.5 ? 'brightness(.965)' : ''; }
+      else { card.style.filter = ''; card.style.transform = 'translateY(' + offset().toFixed(2) + 'px) scale(' + (1 - prs.value*0.045).toFixed(4) + ')'; }
+      card.style.boxShadow = hov.value > 0.5 ? 'var(--shadow-lift)' : '';
+      lf.textContent = fmt(offset(), 1);
+    }
+    var hov = new Spring({value:0, damping:1, response:0.30, onUpdate:paint});
+    var prs = new Spring({value:0, damping:1, response:0.30, onUpdate:paint});
+
+    var down = false;
+    card.addEventListener('pointerdown', function(e){
+      card.setPointerCapture(e.pointerId); down = true;
+      prs.to(1); st.textContent = 'pressed';
+    });
+    card.addEventListener('pointerup', function(e){
+      if(!down) return; down = false;
+      var r = card.getBoundingClientRect();
+      var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      prs.to(0); st.textContent = inside ? 'committed' : 'cancelled — released outside';
+    });
+    card.addEventListener('pointercancel', function(){ down = false; prs.to(0); st.textContent = 'cancelled'; });
+    card.addEventListener('pointerenter', function(){ hov.to(1); });
+    card.addEventListener('pointerleave', function(){ hov.to(0); });
+    card.addEventListener('focus', function(){ hov.to(1); });
+    card.addEventListener('blur', function(){ hov.to(0); });
+
+    API.press = {
+      value: function(){ return offset(); },
+      press: function(){
+        st.textContent = 'pressed'; prs.to(1);
+        after(450, function(){ prs.to(0); st.textContent = 'committed'; });
+      },
+      hover: function(){
+        ship.classList.add('is-hover'); hov.to(1);
+        after(700, function(){ ship.classList.remove('is-hover'); hov.to(0); });
+      }
+    };
+  })();
+
+  /* ======================================================================
+     02 — THE EDIT POP-UP. Anchored origin, drag to dismiss, interruptible.
+     ====================================================================== */
+  (function(){
+    var pencil = $('pencil'), pop = $('pop'), head = $('popHead');
+    var roY = $('ro2y'), roV = $('ro2v'), roP = $('ro2p'), roD = $('ro2d');
+    var open = false, H = 200;
+
+    function paint(){
+      pop.style.transform = 'translateY(' + y.value.toFixed(2) + 'px) scale(' + sc.value.toFixed(4) + ')';
+      pop.style.opacity = op.value.toFixed(3);
+      roY.textContent = fmt(y.value, 0);
+    }
+    var y  = new Spring({value:0, damping:0.85, response:0.34, eps:0.15, epsV:1.5, onUpdate:paint});
+    var sc = new Spring({value:0.86, damping:0.9, response:0.32, onUpdate:paint});
+    var op = new Spring({value:0, damping:1, response:0.20, onUpdate:paint,
+      onRest:function(){ if(op.value < 0.02){ pop.hidden = true; open = false; pencil.setAttribute('aria-expanded','false'); } }});
+
+    function show(){
+      pop.hidden = false; open = true; pencil.setAttribute('aria-expanded','true');
+      H = pop.offsetHeight || 200;
+      y.set(0); sc.set(reduced() ? 1 : 0.86); op.set(0); paint();
+      y.to(0); sc.to(1); op.to(1);
+      var f = pop.querySelector('input'); if(f) setTimeout(function(){ f.focus(); }, reduced()?0:120);
+    }
+    function hide(v){
+      /* symmetric path: it leaves the way it arrived — back into the pencil */
+      if(v && v > 200){ y.to(H + 60, v); } else { y.to(0, v||0); }
+      sc.to(0.86); op.to(0);
+      if(reduced()){ pop.hidden = true; open = false; pencil.setAttribute('aria-expanded','false'); }
+    }
+    pencil.addEventListener('click', function(){ open ? hide(0) : show(); });
+    $('popCancel').addEventListener('click', function(){ hide(0); pencil.focus(); });
+    $('popSave').addEventListener('click', function(){ hide(0); pencil.focus(); });
+    pop.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ hide(0); pencil.focus(); }});
+
+    var drag = false, grab = 0, tr = new Tracker();
+    head.addEventListener('pointerdown', function(e){
+      head.setPointerCapture(e.pointerId);
+      drag = true;
+      y.stop(); sc.stop(); op.stop();            /* INTERRUPT: take the live value */
+      sc.value = 1; op.value = 1;
+      grab = e.clientY - y.value;
+      tr.reset(); tr.add(e.clientY);
+      roD.textContent = 'held';
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function(e){
+      if(!drag) return;
+      tr.add(e.clientY);
+      var raw = e.clientY - grab;
+      y.value = raw < 0 ? -rubber(-raw, H) : raw;   /* resist upward, follow downward */
+      roV.textContent = fmt(tr.v(), 0);
+      roP.textContent = fmt(y.value + project(tr.v()), 0);
+      paint();
+    });
+    function release(e){
+      if(!drag) return; drag = false;
+      var v = tr.v(), proj = y.value + project(v), byVel = Math.abs(v) > 250;
+      var dismiss = byVel ? v > 0 : proj > H*0.45;
+      roV.textContent = fmt(v, 0); roP.textContent = fmt(proj, 0);
+      roD.textContent = byVel ? 'velocity sign' : 'projected position';
+      if(dismiss) hide(Math.max(v, 300)); else y.to(0, v);
+    }
+    head.addEventListener('pointerup', release);
+    head.addEventListener('pointercancel', release);
+
+    /* Same release point (35% down), two velocities — the two rules, shown. */
+    function releaseAt(frac, v){
+      show();
+      after(520, function(){
+        y.stop(); y.value = H*frac; paint();
+        var proj = y.value + project(v), byVel = Math.abs(v) > 250;
+        roV.textContent = fmt(v, 0); roP.textContent = fmt(proj, 0);
+        roD.textContent = byVel ? 'velocity sign' : 'projected position';
+        var dismiss = byVel ? v > 0 : proj > H*0.45;
+        if(dismiss) hide(Math.max(v, 300)); else y.to(0, v);
+      });
+    }
+    API.pop = {
+      open:  function(){ show(); },
+      flick: function(){ releaseAt(0.35, 900); },
+      drop:  function(){ releaseAt(0.35, 40); }
+    };
+  })();
+
+  /* ======================================================================
+     03 — THE QUICK SLIDER. Grab offset, rubber-band, momentum projection.
+     ====================================================================== */
+  (function(){
+    var track = $('qsTrack'), knob = $('qsKnob'), fill = $('qsFill'), val = $('qsVal');
+    var roV = $('ro3v'), roP = $('ro3p'), roO = $('ro3o'), roN = $('ro3n');
+    var W = 1, NOTCH = 4;
+
+    for(var i=0;i<=NOTCH;i++){
+      var d = document.createElement('div');
+      d.className = 'qs-notch'; d.style.left = (i*100/NOTCH) + '%';
+      track.appendChild(d);
+    }
+    function measure(){ W = track.clientWidth; }
+    measure(); window.addEventListener('resize', function(){ measure(); paint(); });
+
+    function paint(){
+      var x = s.value;
+      knob.style.transform = 'translateX(' + x.toFixed(2) + 'px)';
+      knob.style.left = '0px';
+      fill.style.width = Math.max(0, Math.min(W, x)).toFixed(2) + 'px';
+      var v = 10 + (Math.max(0, Math.min(W, x))/W)*40;
+      val.textContent = String(Math.round(v));
+      knob.setAttribute('aria-valuenow', String(Math.round(v)));
+      var over = x < 0 ? -x : (x > W ? x - W : 0);
+      roO.textContent = fmt(over, 0);
+    }
+    var s = new Spring({value:0, damping:0.8, response:0.35, eps:0.15, epsV:1.5, onUpdate:paint});
+    requestAnimationFrame(function(){ measure(); s.set(W/2); });
+
+    var drag = false, grab = 0, tr = new Tracker();
+    knob.addEventListener('pointerdown', function(e){
+      knob.setPointerCapture(e.pointerId);
+      drag = true; s.stop();
+      grab = e.clientX - track.getBoundingClientRect().left - s.value;   /* respect where they grabbed */
+      tr.reset(); tr.add(e.clientX);
+      e.preventDefault();
+    });
+    knob.addEventListener('pointermove', function(e){
+      if(!drag) return;
+      tr.add(e.clientX);
+      var raw = e.clientX - track.getBoundingClientRect().left - grab;
+      if(raw < 0) raw = -rubber(-raw, W);
+      else if(raw > W) raw = W + rubber(raw - W, W);
+      s.value = raw; paint();
+      roV.textContent = fmt(tr.v(), 0);
+      roP.textContent = fmt(raw + project(tr.v()), 0);
+    });
+    function release(){
+      if(!drag) return; drag = false;
+      var v = tr.v();
+      var proj = reduced() ? s.value : s.value + project(v);
+      var clamped = Math.max(0, Math.min(W, proj));
+      var idx = Math.round(clamped/(W/NOTCH));
+      var target = idx*(W/NOTCH);
+      roV.textContent = fmt(v, 0); roP.textContent = fmt(proj, 0);
+      roN.textContent = String(10 + idx*10);
+      s.to(target, v);
+    }
+    knob.addEventListener('pointerup', release);
+    knob.addEventListener('pointercancel', release);
+    knob.addEventListener('keydown', function(e){
+      var step = W/NOTCH, t = null;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowUp') t = Math.min(W, Math.round(s.value/step)*step + step);
+      if(e.key === 'ArrowLeft'  || e.key === 'ArrowDown') t = Math.max(0, Math.round(s.value/step)*step - step);
+      if(t === null) return;
+      e.preventDefault(); s.to(t, 0);
+      roN.textContent = String(10 + Math.round(t/step)*10); roV.textContent = '0'; roP.textContent = fmt(t,0);
+    });
+
+    function throwIt(v){
+      measure(); s.stop(); s.value = W/2; paint();
+      var proj = reduced() ? s.value : s.value + project(v);
+      var idx = Math.round(Math.max(0, Math.min(W, proj))/(W/NOTCH));
+      var pm = $('qsProj'); pm.hidden = false; pm.style.left = Math.max(-4, Math.min(W+4, proj)).toFixed(1) + 'px';
+      roV.textContent = fmt(v, 0); roP.textContent = fmt(proj, 0); roN.textContent = String(10 + idx*10);
+      s.to(idx*(W/NOTCH), v);
+    }
+    API.qs = {
+      flick: function(){ throwIt(1500); },
+      nudge: function(){ throwIt(120); },
+      reset: function(){ measure(); s.to(W/2, 0); $('qsProj').hidden = true; roV.textContent='0'; roP.textContent=fmt(W/2,0); roN.textContent='30'; }
+    };
+  })();
+
+  /* ======================================================================
+     04 — THE WAVE. Same five angles; keyframe on the left, spring on the right.
+     ====================================================================== */
+  var tickWave = function(){};
+  (function(){
+    var A = $('handA'), B = $('handB'), roA = $('ro4a'), roT = $('ro4t'), roS = $('ro4s');
+    /* the settled curve, verbatim: 0% 0 · 18% -9 · 38% 7 · 58% -5 · 78% 3 · 100% 0 */
+    var KEYS = [[0,0],[0.18,-9],[0.38,7],[0.58,-5],[0.78,3],[1,0]], DUR = 1500;
+    var seq = null, startMs = 0, k = 0;
+
+    var ang = new Spring({value:0, damping:0.8, response:0.40, eps:0.05, epsV:0.5, onUpdate:function(a){
+      B.style.transform = 'rotate(' + a.toFixed(2) + 'deg)';
+      roA.textContent = fmt(a, 1); roT.textContent = fmt(ang.target, 1);
+    }});
+
+    tickWave = function(){
+      if(!seq) return;
+      while(k < KEYS.length && clockMs - startMs >= KEYS[k][0]*DUR){
+        ang.to(KEYS[k][1]); k++;
+      }
+      if(k >= KEYS.length){ seq = null; pump(false); roS.textContent = 'settling'; }
+    };
+
+    $('waveA').addEventListener('click', function(){
+      if(reduced()) return;
+      A.classList.remove('waving'); void A.offsetWidth; A.classList.add('waving');
+    });
+    A.addEventListener('animationend', function(){ A.classList.remove('waving'); });
+
+    $('waveB').addEventListener('click', function(){
+      if(reduced()){ roS.textContent = 'suppressed — reduced motion'; return; }
+      if(seq){ seq = null; pump(false); }
+      seq = true; startMs = clockMs; k = 0; roS.textContent = 'waving'; pump(true);
+    });
+
+    var drag = false, x0 = 0, a0 = 0, tr = new Tracker();
+    B.addEventListener('pointerdown', function(e){
+      B.setPointerCapture(e.pointerId);
+      drag = true; if(seq){ seq = null; pump(false); } ang.stop();   /* INTERRUPT the wave mid-flight */
+      x0 = e.clientX; a0 = ang.value;
+      tr.reset(); tr.add(0);
+      roS.textContent = 'held'; e.preventDefault();
+    });
+    B.addEventListener('pointermove', function(e){
+      if(!drag) return;
+      var a = Math.max(-26, Math.min(26, a0 + (e.clientX - x0)*0.22));
+      tr.add(a); ang.value = a; ang.onUpdate(a, 0);
+    });
+    function rel(){
+      if(!drag) return; drag = false;
+      roS.textContent = 'handed back'; ang.to(0, tr.v());
+    }
+    B.addEventListener('pointerup', rel);
+    B.addEventListener('pointercancel', rel);
+    ang.onRest = function(){ if(!drag && !seq) roS.textContent = 'at rest'; };
+    API.wave = { A:A, B:B, both: function(){ $('waveA').click(); $('waveB').click(); } };
+  })();
+
+  /* ======================================================================
+     PLAY BAR — the gesture, performed for you, with the motion drawn.
+     ====================================================================== */
+  (function(){
+    var tr1 = $('tr1'), tr4 = $('tr4'), ship = $('shipCard');
+
+    $('p1press').addEventListener('click', function(){
+      $('ro1ff').textContent = 'bench 0ms · shipped never';
+      API.press.press();
+      record(tr1, function(){ return ty(ship); }, function(){ return API.press.value(); }, 1100);
+    });
+    $('p1hover').addEventListener('click', function(){
+      $('ro1ff').textContent = 'both 0ms · shapes differ';
+      API.press.hover();
+      record(tr1, function(){ return ty(ship); }, function(){ return API.press.value(); }, 1400);
+    });
+
+    $('p2flick').addEventListener('click', function(){ API.pop.flick(); });
+    $('p2drop').addEventListener('click', function(){ API.pop.drop(); });
+    $('p2open').addEventListener('click', function(){ API.pop.open(); });
+
+    $('p3flick').addEventListener('click', function(){ API.qs.flick(); });
+    $('p3nudge').addEventListener('click', function(){ API.qs.nudge(); });
+    $('p3reset').addEventListener('click', function(){ API.qs.reset(); });
+
+    $('p4both').addEventListener('click', function(){
+      API.wave.both();
+      record(tr4, function(){ return rot(API.wave.A); }, function(){ return rot(API.wave.B); }, 2200);
+    });
+
+    $('p5flip').addEventListener('click', function(){
+      var next = document.documentElement.getAttribute('data-material') === 'glass' ? 'paper' : 'glass';
+      document.documentElement.setAttribute('data-material', next);
+      $('matTag').textContent = next === 'glass' ? 'Glass — apple-design §12' : 'Paper — as shipped';
+      var seg = $('segMat');
+      Array.prototype.forEach.call(seg.querySelectorAll('button'), function(b){
+        b.setAttribute('aria-pressed', String(b.dataset.v === next));
+      });
+    });
+
+    var flipped = false;
+    $('p6flip').addEventListener('click', function(){
+      flipped = !flipped;
+      var c = $('flipCard');
+      c.className = 'hier ' + (flipped ? 'next' : 'now');
+      $('p6note').textContent = 'Showing: ' + (flipped ? 'bench' : 'as shipped');
+      $('p6meta').innerHTML = flipped
+        ? 'Title <b>20px</b> &middot; tracking <b>-0.014em</b> &middot; meta line given its own step &middot; body still 14.4px'
+        : 'Title 16px &middot; tracking 0 &middot; kind and title the same weight step';
+    });
+  })();
+
+  /* ======================================================================
+     DIALOG — dim to focus, materialize, leave the way it arrived.
+     ====================================================================== */
+  (function(){
+    var page = $('dlgPage'), scrim = $('dlgScrim'), box = $('dlgBox'), mode = 'bench';
+    function paint(){
+      scrim.style.opacity = (sc.value * (mode === 'bench' ? 1 : .95)).toFixed(3);
+      box.style.opacity = bx.value.toFixed(3);
+      var s = mode === 'bench' ? (0.92 + 0.08*bx.value) : 1;
+      var blur = mode === 'bench' ? 10*(1 - bx.value) : 0;
+      box.style.transform = 'translate(-50%,-50%) scale(' + s.toFixed(4) + ')';
+      box.style.filter = blur > 0.2 ? 'blur(' + blur.toFixed(2) + 'px)' : '';
+      if(mode === 'bench'){
+        page.style.transform = 'scale(' + (1 - 0.025*sc.value).toFixed(4) + ')';
+        page.style.filter = 'brightness(' + (1 - 0.10*sc.value).toFixed(3) + ')';
+      } else { page.style.transform = ''; page.style.filter = ''; }
+    }
+    var sc = new Spring({value:0, damping:1, response:0.28, onUpdate:paint});
+    var bx = new Spring({value:0, damping:0.9, response:0.34, onUpdate:paint});
+    function open(m){
+      mode = m;
+      bx.damping = m === 'bench' ? 0.9 : 1;  bx.response = m === 'bench' ? 0.34 : 0.20;
+      box.style.pointerEvents = 'auto'; paint(); sc.to(1); bx.to(1);
+      after(60, function(){ $('dlgNo').focus(); });
+    }
+    function close(){ box.style.pointerEvents = 'none'; sc.to(0); bx.to(0); }
+    $('p5aShip').addEventListener('click', function(){ open('ship'); });
+    $('p5aBench').addEventListener('click', function(){ open('bench'); });
+    $('dlgNo').addEventListener('click', close);
+    $('dlgYes').addEventListener('click', close);
+    box.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+  })();
+
+  /* ======================================================================
+     ROSTER — hard stop against progressive resistance.
+     ====================================================================== */
+  (function(){
+    var A = $('rlA'), B = $('rlB'), yA = 0;
+    function limit(el){ return Math.min(0, el.parentNode.clientHeight - el.scrollHeight); }
+    var yB = new Spring({value:0, damping:0.8, response:0.35, eps:0.15, epsV:1.5,
+      onUpdate:function(v){ B.style.transform = 'translateY(' + v.toFixed(2) + 'px)'; }});
+
+    function hookHard(el){
+      var drag = false, y0 = 0, s0 = 0;
+      el.addEventListener('pointerdown', function(e){ el.setPointerCapture(e.pointerId); drag = true; y0 = e.clientY; s0 = yA; e.preventDefault(); });
+      el.addEventListener('pointermove', function(e){
+        if(!drag) return;
+        yA = Math.max(limit(el), Math.min(0, s0 + (e.clientY - y0)));   /* hard clamp, both ends */
+        el.style.transform = 'translateY(' + yA + 'px)';
+      });
+      el.addEventListener('pointerup', function(){ drag = false; });
+      el.addEventListener('pointercancel', function(){ drag = false; });
+    }
+    hookHard(A);
+
+    var drag = false, y0 = 0, s0 = 0, tr = new Tracker();
+    B.addEventListener('pointerdown', function(e){
+      B.setPointerCapture(e.pointerId); drag = true; yB.stop();
+      y0 = e.clientY; s0 = yB.value; tr.reset(); tr.add(e.clientY); e.preventDefault();
+    });
+    B.addEventListener('pointermove', function(e){
+      if(!drag) return;
+      tr.add(e.clientY);
+      var raw = s0 + (e.clientY - y0), lim = limit(B), dim = B.parentNode.clientHeight;
+      if(raw > 0) raw = rubber(raw, dim);
+      else if(raw < lim) raw = lim - rubber(lim - raw, dim);
+      yB.value = raw; yB.onUpdate(raw, 0);
+    });
+    function rel(){
+      if(!drag) return; drag = false;
+      var v = tr.v(), lim = limit(B);
+      var proj = Math.max(lim, Math.min(0, yB.value + project(v)));
+      yB.to(proj, v);
+    }
+    B.addEventListener('pointerup', rel);
+    B.addEventListener('pointercancel', rel);
+
+    $('p7pull').addEventListener('click', function(){
+      A.style.transform = 'translateY(0px)'; yA = 0;          /* the shipped list cannot go past the top */
+      yB.stop(); yB.to(54); after(480, function(){ yB.to(0, -160); });
+    });
+  })();
+
+  /* ======================================================================
+     FEEDBACK — four kinds, inline, using the site's own status tokens.
+     ====================================================================== */
+  (function(){
+    var inA = $('fbA'), inB = $('fbB'), mA = $('fbMsgA'), mB = $('fbMsgB');
+    var chips = {info:'kStatus', ok:'kOk', warn:'kWarn', err:'kErr'};
+    function mark(kind){
+      for(var k in chips) $(chips[k]).classList.toggle('on', k === kind);
+    }
+    function setA(txt){ mA.textContent = txt; mA.style.opacity = 1; }
+    function setB(kind, txt){ mB.className = 'fbmsg ' + kind; mB.textContent = txt; mB.style.opacity = 1; mark(kind); }
+    function clearB(){ mB.style.opacity = 0; mark(''); }
+
+    inB.addEventListener('input', function(){
+      var v = inB.value.trim();
+      if(!v) setB('warn', 'A title is needed before this can be saved.');
+      else if(v.length > 48) setB('warn', 'Long titles are cut short on the home list.');
+      else clearB();
+    });
+    function saveA(){ setA(inA.value.trim() ? 'Saved.' : 'This field is required.'); }
+    function saveB(){
+      if(!inB.value.trim()){ setB('err', 'Add a session title, then press Save again.'); return; }
+      setB('info', 'Saving to the home list…');
+      after(750, function(){ setB('ok', 'Saved. It is on the home list now.'); });
+    }
+    $('fbSaveA').addEventListener('click', saveA);
+    $('fbSaveB').addEventListener('click', saveB);
+    $('p8empty').addEventListener('click', function(){
+      inA.value = ''; inB.value = ''; clearB(); mA.style.opacity = 0;
+      after(80, function(){ saveA(); saveB(); });
+    });
+    $('p8good').addEventListener('click', function(){
+      inA.value = 'Thursday PSG — Open Room'; inB.value = 'Thursday PSG — Open Room';
+      inB.dispatchEvent(new Event('input'));
+      after(80, function(){ saveA(); saveB(); });
+    });
+  })();
+
+  /* ======================================================================
+     ACCESSIBILITY — the two settings that glass creates an obligation to answer.
+     ====================================================================== */
+  (function(){
+    var box = $('a11yBox'), st = {trans:false, contrast:false};
+    function apply(){
+      var v = [];
+      if(st.trans) v.push('trans');
+      if(st.contrast) v.push('contrast');
+      box.setAttribute('data-a11y', v.join(' '));
+      var names = v.map(function(x){ return x === 'trans' ? 'reduced transparency' : 'increased contrast'; });
+      $('pAnote').textContent = 'Currently: ' + (names.length ? names.join(' + ') : 'default — translucent chrome');
+      $('pA1').setAttribute('aria-pressed', String(st.trans)); $('pA1').classList.toggle('primary', st.trans);
+      $('pA2').setAttribute('aria-pressed', String(st.contrast)); $('pA2').classList.toggle('primary', st.contrast);
+    }
+    $('pA1').addEventListener('click', function(){ st.trans = !st.trans; apply(); });
+    $('pA2').addEventListener('click', function(){ st.contrast = !st.contrast; apply(); });
+    apply();
+  })();
+
+  /* ======================================================================
+     MULTIMODAL — one frame, three senses. And the same thing done wrong.
+     ====================================================================== */
+  (function(){
+    var tick = $('mmTick'), state = $('mmState'), soundOn = false, ac = null;
+    var t = new Spring({value:0, damping:0.7, response:0.32, onUpdate:function(v){
+      var c = Math.max(0, Math.min(1, v));
+      tick.style.opacity = c.toFixed(3);
+      tick.style.transform = 'scale(' + (0.6 + 0.4*c).toFixed(3) + ')';
+    }});
+    function place(el, ms){
+      el.style.transition = 'none'; el.style.opacity = '1';
+      el.style.left = Math.max(0, Math.min(96, (ms/600)*100)) + '%';
+    }
+    function clearLanes(){ ['mmV','mmH','mmS'].forEach(function(id){ $(id).style.opacity = '0'; $(id).style.left = '0%'; }); }
+    function click(){
+      if(!soundOn) return;
+      try{
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = 880; o.connect(g); g.connect(ac.destination);
+        g.gain.setValueAtTime(0.0001, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.12, ac.currentTime + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.07);
+        o.start(); o.stop(ac.currentTime + 0.08);
+      }catch(e){}
+    }
+    function commit(stagger){
+      clearLanes(); t.stop(); t.value = 0; t.onUpdate(0,0); t.to(1);
+      state.textContent = 'Saved';
+      var t0 = performance.now();
+      place($('mmV'), 0);
+      if(stagger){
+        setTimeout(function(){ if(navigator.vibrate) navigator.vibrate(12); place($('mmH'), performance.now()-t0); }, 60);
+        setTimeout(function(){ click(); place($('mmS'), performance.now()-t0); }, 120);
+      } else {
+        if(navigator.vibrate) navigator.vibrate(12);
+        click();
+        place($('mmH'), performance.now()-t0);
+        place($('mmS'), performance.now()-t0);
+      }
+      after(1800, function(){ t.to(0); state.textContent = 'Not saved'; });
+    }
+    $('mmSave').addEventListener('click', function(){ commit(false); });
+    $('p11all').addEventListener('click', function(){ commit(false); });
+    $('p11vis').addEventListener('click', function(){ commit(true); });
+    $('p11sound').addEventListener('click', function(){
+      soundOn = !soundOn;
+      $('p11sound').textContent = 'Sound: ' + (soundOn ? 'on' : 'off');
+      $('p11sound').classList.toggle('primary', soundOn);
+      $('p11sound').setAttribute('aria-pressed', String(soundOn));
+    });
+    clearLanes();
+  })();
+
+})();
+</script>
+
+</body>
+</html>
