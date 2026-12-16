@@ -1,0 +1,70 @@
+# mutation test — ops/p18_templatetext.mjs against nine broken versions of the fix
+
+  RED     4 assertions fail — the override branch stops removing the stray bracket (exactly as it shipped)
+          edf, a hostile OVERRIDE
+          …and an override is cleaned even when the call site asks for markup
+  RED    16 assertions fail — the injected variables stop being cleaned (exactly as they shipped)
+          edf, a hostile VARIABLE
+          edf, hostile in the variable of an OVERRIDE template
+  RED    10 assertions fail — the variables are cleaned but the override branch is not
+          edf, a hostile OVERRIDE
+          edf still trims an override, as it always did
+          …and an override is cleaned even when the call site asks for markup
+  RED     1 assertions fail — the opt-out is applied to the override branch too
+          …and an override is cleaned even when the call site asks for markup
+  RED    38 assertions fail — the helper deletes everything it is given
+          edf, a hostile VARIABLE
+          edf leaves “Food & Shelter” alone
+          edf leaves “Open Seat Food Pantry” alone
+          edf leaves “The "Open Door" Project” alone
+          edf leaves “Peer Support
+          edf leaves “24/7 Crisis Line” alone
+          edf still substitutes a number
+          a call site that asks for markup gets its variable back whole
+          renderNotFound draws the card at all
+          renderNotFound
+          renderNotFound names “Food & Shelter” back correctly
+          renderNotFound names “Open Seat Food Pantry” back correctly
+          renderNotFound names “The "Open Door" Project” back correctly
+          renderNotFound names “Peer Support
+          renderNotFound names “24/7 Crisis Line” back correctly
+          renderNotFound still names a percent-encoded address as typed
+  RED    38 assertions fail — the helper stops substituting at all
+          edf, a hostile VARIABLE
+          edf leaves “Food & Shelter” alone
+          edf leaves “Open Seat Food Pantry” alone
+          edf leaves “The "Open Door" Project” alone
+          edf leaves “Peer Support
+          edf leaves “24/7 Crisis Line” alone
+          edf still substitutes a number
+          a call site that asks for markup gets its variable back whole
+          renderNotFound draws the card at all
+          renderNotFound
+          renderNotFound names “Food & Shelter” back correctly
+          renderNotFound names “Open Seat Food Pantry” back correctly
+          renderNotFound names “The "Open Door" Project” back correctly
+          renderNotFound names “Peer Support
+          renderNotFound names “24/7 Crisis Line” back correctly
+          renderNotFound still names a percent-encoded address as typed
+  RED     2 assertions fail — an unsupplied placeholder is blanked instead of left visible
+          edf still leaves an unsupplied placeholder visible
+          all 194 literal templates come back byte-identical
+  RED     1 assertions fail — the opt-out stops working, so a call site that needs markup loses it
+          a call site that asks for markup gets its variable back whole
+  RED    23 assertions fail — renderNotFound stops naming the address at all
+          renderNotFound draws the card at all
+          renderNotFound
+          renderNotFound names “Food & Shelter” back correctly
+          renderNotFound names “Open Seat Food Pantry” back correctly
+          renderNotFound names “The "Open Door" Project” back correctly
+          renderNotFound names “Peer Support
+          renderNotFound names “24/7 Crisis Line” back correctly
+          renderNotFound still names a percent-encoded address as typed
+  RED     8 assertions fail — renderNotFound stops escaping the address (exactly as it shipped)
+          renderNotFound
+  RED     8 assertions fail — renderNotFound removes the brackets instead of escaping them
+          renderNotFound
+
+app.js restored byte-for-byte: yes
+
+every mutation reddens the check, each under its own name.

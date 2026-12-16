@@ -1,0 +1,59 @@
+
+The audit pass — 29 registered checks
+  19 source, 6 at a time · 10 browser, one at a time · 0 skipped as broken
+==============================================================================
+
+  a local copy of the site is running at http://127.0.0.1:8901 for the check(s) that need one
+
+calibration fingerprints - recorded, not acted on
+  0 unchanged since the last pass - 10 moved - 7 can never be cached
+    1 x none of its anchors was found in any file it names - the tree has moved under it
+    6 x its breaks are not literal substitutions, so nothing here can describe what it depends on
+    first run - there was nothing to compare against, so nothing is reported as unchanged
+
+CONTRACT  — the client and the server agreeing about an action, its shape, its tier, its address
+  ok   integrity                       69855 ms  15 findings (0 P0, 3 P1, 12 P2)
+  ok   route_manifest                     85 ms  0 findings (0 P0, 0 P1, 0 P2)
+
+CONTENT  — a rendered string with no copy key, a placeholder in one half only, a second weaker editor, a duplicate key
+  ok   editable                        71017 ms  11 findings (0 P0, 4 P1, 7 P2)
+  ok   quiz                             3572 ms  0 findings (0 P1)
+  ok   rules                           89285 ms  2 findings (1 P1, 1 P2)
+
+LAYOUT  — what is actually drawn — does it paint, is it the right size, is it on the screen
+  ok   skeleton                       139050 ms  7 findings (0 P0, 0 P1, 7 P2)
+
+A11Y  — WCAG and the judgement checks no automated tool covers
+  ok   ux3                            150317 ms  82 findings (0 P0, 43 P1, 39 P2)
+
+BEHAVIOUR  — drive it the way a person drives it, reload, and assert the result survived
+ FAIL  editing                         69407 ms  5 assertions failed
+           FAIL  copy and paste round-trip inside a field  — got "copy me"
+           FAIL  cut empties the field  — got "cut me"
+           FAIL  undo gives back what was there  — still "undo me!!"
+           FAIL  rich formatting reaches the page  — bold me
+           FAIL  and is recorded in the override rather than lost on the next rescan  — stored "line one<br>line two<br>" vs shown "bold me"
+ FAIL  roundtrip                       66344 ms  it printed a FAIL line
+           FAIL  publishing an event  — the publish form is not on #/admin/events
+           FAIL  editing a published event  — no admin row for the event (12 rows on the pane)
+           FAIL  editing a contact row  — the edited value did not come back
+           FAIL  editing one resource in the pane  — the resource row has no editable field after opening
+           FAIL  applying a CSV import  — no saved resource list to round-trip — the pane never wrote one
+  ok   p9_importtidy                     251 ms  16 passed, 0 failed
+
+HONESTY  — the checks that audit the checks — calibrations, and honest.mjs itself
+ FAIL  honest                            278 ms  2 P0
+           P0 [H6e] a route-walking gate exposes its route list as a literal array
+           P0 [H5] a calibration compares against its own clean run, never against an absolute threshold
+ FAIL  cal_roundtrip                  360016 ms  DID NOT RUN — killed at 6 minutes without printing a verdict
+ FAIL  cal_rules                      360013 ms  DID NOT RUN — killed at 6 minutes without printing a verdict
+  ok   norevert                         1148 ms  no findings
+  ok   15 calibrations clean          665188 ms  coverage drift editable honest inplace integrity norevert parity placeholders portready quiz render route_manifest security skeleton
+
+==============================================================================
+  1090.3 s · 24 clean · 3 with findings · 2 did not run · 0 skipped as broken
+
+3 checks found something blocking: editing (5 assertions failed); honest (2 P0); roundtrip (it printed a FAIL line)
+8 checks ran clean of P0 but printed findings — read the table, not this line: cal_coverage (491 uncovered, 257 P1); cal_inplace (6 findings (6 P1)); cal_quiz (1 findings before anything is broken); editable (11 findings (0 P0, 4 P1, 7 P2)); integrity (15 findings (0 P0, 3 P1, 12 P2)); rules (2 findings (1 P1, 1 P2)); skeleton (7 findings (0 P0, 0 P1, 7 P2)); ux3 (82 findings (0 P0, 43 P1, 39 P2))
+2 checks DID NOT RUN and prove nothing: cal_roundtrip cal_rules
+

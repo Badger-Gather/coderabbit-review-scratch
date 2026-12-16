@@ -1,0 +1,14 @@
+ MAP.md                            |  73 ++++----
+ netlify/lib/auth.mjs              |   9 +-
+ netlify/lib/builtin-admintext.mjs |   2 +-
+ netlify/lib/builtin-content.mjs   |   2 +-
+ netlify/lib/sanitize.mjs          |  23 ++-
+ ops/check.mjs                     |  11 ++
+ ops/p15_resetexpiry.mjs           |  86 +++++++++-
+ ops/p18_templatetext.mjs          | 343 ++++++++++++++++++++++++++++++++++++++
+ repo/assets/css/intranet.css      |   6 +
+ repo/assets/js/app.js             | 124 +++++++++++---
+ repo/assets/js/copy-index.js      |   2 +-
+ repo/modules/competencies.json    |   8 +-
+ repo/modules/links.json           |   7 +-
+ 13 files changed, 628 insertions(+), 68 deletions(-)

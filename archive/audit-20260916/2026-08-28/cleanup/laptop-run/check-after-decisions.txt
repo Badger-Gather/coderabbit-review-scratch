@@ -1,0 +1,78 @@
+
+> check
+> node ops/check.mjs
+
+
+Checking everything — on this machine, no deploy
+==================================================================
+
+Reading the source
+  ok   the site's calls against what the backend answers
+  ok   one field registry, four consumers  — 18 passed, 0 failed
+  ok   the password order, every combination  — 24 passed, 0 failed
+  ok   the changelog against the code that renders it  — 14 passed, 0 failed
+  ok   every action declares who may call it  — 8 passed, 0 failed
+  ok   what a directorate card may put in a link  — 42 passed, 0 failed
+  ok   a reset code stops working  — 18 passed, 0 failed
+  ok   no exported cell may start a spreadsheet formula  — 51 passed, 0 failed
+  ok   what a director's saved text may put on a member's page  — 178 passed, 0 failed
+  ok   what a template and an address may put on a member's page  — 118 passed, 0 failed
+
+build — what the browser would be sent
+         (ops/build_public.mjs)
+  ok   the published output, built and audited  — 4442 KB -> 2445 KB (1997 KB of comments, demo code and JSON padding left behind)
+
+The finder's answers to real student questions
+  ok   every written judgment, top three by id  — 48 passed, 0 failed — precision@3 0.842, MRR 0.855
+
+The documents
+  ok   the session-start reading budget  — session-start cost: 6.0 KB of 16 KB budget  OK
+  ok   every acceptance criterion still present  — queue_integrity: every item still carries the acceptance criteria it was baselined with  OK
+ FAIL  the code map still matches the tree  — P1  MAP.md is stale — 34 line(s) differ from the tree. Run: python3 tools/make_map.py
+        P1  MAP.md is stale — 34 line(s) differ from the tree. Run: python3 tools/make_map.py
+        MAP P1 — 1 finding(s)
+
+contract — the client and the server agreeing about an action, its shape and its tier
+         (gates/parity.mjs  gates/drift.mjs)
+  ok   parity  — clean
+  ok   drift  — 17 P1 (not blocking)
+
+content — a string with no copy key, a placeholder in one half only, a second weaker editor, a duplicate key
+         (gates/coverage.mjs  gates/placeholders.mjs  gates/inplace.mjs)
+  ok   coverage  — 257 P1 (not blocking)
+  ok   placeholders  — 2 P1 (not blocking)
+  ok   inplace  — 6 P1 (not blocking)
+
+safety — a real address or credential reaching repo/, and the nine sign-in, session, password and deletion invariants
+         (gates/portready.mjs  gates/security.mjs)
+  ok   portready  — clean
+  ok   security  — clean
+
+render — every address in the manifest paints, stays quiet, and shows its primary control
+         (gates/render.mjs)
+  ok   render  — clean
+
+Against a fresh local database, one per suite
+  ok   sign-in, sessions and passwords  — 22 passed, 0 failed
+  ok   the roster upload  — 27 passed, 0 failed
+  ok   every action, signed out and signed in  — 13 passed, 0 failed
+  ok   the start-of-year checklist  — 27 passed, 0 failed
+  ok   what the upload does to real-world values  — 44 passed, 0 failed
+  ok   the edit log — and that reads leave no trace  — 51 passed, 0 failed
+  ok   the training tile a member sees  — 21 passed, 0 failed
+  ok   named grants, and what they do not reach  — 22 passed, 0 failed
+  ok   the resource file round trip and its history  — 38 passed, 0 failed
+  ok   the events file, the training file, and rolling the site back  — 38 passed, 0 failed
+  ok   progress held on the device, and one boot request  — 27 passed, 0 failed
+  ok   the roster upload and the directorate assignment  — 44 passed, 0 failed
+  ok   the privacy notice: what may be stored, what is served  — 20 passed, 0 failed
+  ok   the roster export, and uploading it again  — 18 passed, 0 failed
+  ok   the safety refusals — who may do what, and what may be stored  — 124 passed, 0 failed
+
+1 check(s) failed — nothing should be deployed
+
+npm notice
+npm notice New major version of npm available! 11.16.0 -> 12.0.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.0.2
+npm notice To update run: npm install -g npm@12.0.2
+npm notice

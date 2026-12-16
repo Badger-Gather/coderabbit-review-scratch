@@ -1,0 +1,7 @@
+d94d189 The reset-code check now measures the twelve hours it says it measures
+269befb The server's plain-text helper loses a stray bracket too, and so do its three demo copies
+2f539a0 Page Not Found is inert because it was decided, not because of a URL serializer
+796fb15 A sentence built from parts is now safe by design instead of by 195 call sites
+752cdcc Three quiz questions carry their negative in words instead of a tag
+7d8a36e The Links page intro is a real link again, and it cannot go back to being a tag
+510324c Six sentences that printed their own tags now read as words

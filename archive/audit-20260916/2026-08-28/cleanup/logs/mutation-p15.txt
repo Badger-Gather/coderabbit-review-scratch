@@ -1,0 +1,28 @@
+# mutation test — ops/p15_resetexpiry.mjs against 8 widened windows
+
+  RED     2 assertions fail — the window is widened to ten years — Wave 0.1's exact mutation, which used to pass
+          the migration's INTERVAL and RESET_CODE_TTL_HOURS are the same number
+          a reset code cannot outlive a session
+  RED     2 assertions fail — the window is widened to a week
+          the migration's INTERVAL and RESET_CODE_TTL_HOURS are the same number
+          a reset code cannot outlive a session
+  RED     1 assertions fail — the migration is widened and the constant is not
+          the migration's INTERVAL and RESET_CODE_TTL_HOURS are the same number
+  RED     1 assertions fail — BOTH copies are widened together, so they still agree with each other
+          a reset code cannot outlive a session
+  RED     2 assertions fail — resetCodeExpiry stops reading the constant and hard-codes a day
+          resetCodeExpiry() dates a code exactly that many hours ahead
+          a code minted one minute more than 12h ago does not
+  RED     1 assertions fail — adminResetPassword dates its own code instead of calling resetCodeExpiry()
+          …and both date it from resetCodeExpiry() rather than by hand
+  RED     1 assertions fail — adminMergePeople dates its own code instead of calling resetCodeExpiry()
+          …and both date it from resetCodeExpiry() rather than by hand
+  RED     4 assertions fail — the reader stops looking at the clock altogether
+          a code past its expiry does not
+          a code one second past its expiry does not either
+          a code minted one minute more than 12h ago does not
+          an expired reset code does not shadow a starting password that is still good
+
+all three files restored byte-for-byte: yes
+
+every mutation reddens the check, each under its own name.

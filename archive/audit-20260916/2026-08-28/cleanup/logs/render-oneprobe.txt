@@ -1,0 +1,120 @@
+wrote /var/folders/ws/3fvljjws59s73l708k3whg0w0000gn/T/cleanup-render-W9h9qG/before.html 9863938 bytes, 81 images, 23 data files, 11 extra scripts, 8 fonts
+wrote /Users/nicholassinn/bsi-cleanup/2026-08-28/tree/preview/Badger_Supports_Intranet_PREVIEW.html 9870962 bytes, 81 images, 23 data files, 11 extra scripts, 8 fonts
+
+========================================================================
+BEFORE — 60f30c6
+========================================================================
+# render-strings — the six member-facing strings, read off a painted screen
+# preview: /var/folders/ws/3fvljjws59s73l708k3whg0w0000gn/T/cleanup-render-W9h9qG/before.html
+  PASS  links hint · paints
+  FAIL  links hint · no printed markup
+        reads: "<a href=\"https://links.badgersupports.org\" target=\"_blank\" rel=\"noopener\">Find all links at links.badgersupports.org</a>"
+  PASS  links hint · says where the directory is
+  FAIL  links hint · is one real clickable link
+        no <a href> inside .lk-hint
+  FAIL  links hint · exactly one link, not two
+        0 anchors in the hint
+  FAIL  links hint · the external marker is there
+        no .ic inside the hint link
+  PASS  home:resText · paints
+  FAIL  home:resText · no printed markup
+        reads: "Badger Supports Resource Finder&nbsp;"
+  FAIL  home:resText · reads as the words
+        reads: "Badger Supports Resource Finder&nbsp;"
+  PASS  home:reportText · paints
+  FAIL  home:reportText · no printed markup
+        reads: "Have a question or concern? See reporting options below.&nbsp;"
+  FAIL  home:reportText · reads as the words
+        reads: "Have a question or concern? See reporting options below.&nbsp;"
+  PASS  account:signoutNote · paints
+  FAIL  account:signoutNote · no printed markup
+        reads: "This signs you out on this device. Work &amp; Progress are saved."
+  FAIL  account:signoutNote · the ampersand is an ampersand
+        reads: "This signs you out on this device. Work &amp; Progress are saved."
+  PASS  app:onePerson:permHow · paints
+  FAIL  app:onePerson:permHow · no printed markup
+        reads: "Add additional permissions.&nbsp;"
+  FAIL  app:onePerson:permHow · reads as the words
+        reads: "Add additional permissions.&nbsp;"
+  PASS  notice sheet · downloaded
+  PASS  notice sheet · a row was edited to carry a bare ampersand
+  PASS  notice repairs · the summary paints
+  PASS  notice repairs · the entity line paints
+  FAIL  sheetRepairEntity · no printed markup
+        reads: "1 HTML Entity Correction(s), Such as &amp;: Title"
+  FAIL  sheetRepairEntity · the ampersand is an ampersand
+        reads: "1 HTML Entity Correction(s), Such as &amp;: Title"
+  PASS  not found · nothing ran
+  PASS  not found · no element was created from the address
+  PASS  not found · the card names the address
+  PASS  not found · the address is legible, not swallowed
+  NOTE  hash "#/%3Cimg%20src=x%20onerror=%22window.__PWNED__=1%22%3E" painted as "The “%3Cimg%20src=x%20onerror=%22window.__PWNED__=1%22%3E” page does not exist. The address or link may be outdated."
+  PASS  quiz · questions were found in the shipped file
+  FAIL  quiz · no question carries a tag
+        basic-listening-techniques/lcq3-1: "During a group session, Sara says she feels overwhelmed by coursework and constantly behind. Which response does <strong>not</strong> help?"
+        basic-listening-techniques/lcq3-2: "Mike explains that a recent breakup has affected his self-esteem. Which response does <strong>not</strong> help?"
+        basic-listening-techniques/lcq3-3: "Jamie says they feel isolated and disconnected from friends. Which response does <strong>not</strong> help?"
+  FAIL  quiz · no escaped field anywhere in the file carries markup
+        modules.2.sections.5.src: "2024 check for understanding: Reflecting, Member&rsquo;s Reality, and Rapport"
+        modules.6.quiz.0.q: "During a group session, Sara says she feels overwhelmed by coursework and constantly behin"
+        modules.6.quiz.1.q: "Mike explains that a recent breakup has affected his self-esteem. Which response does <str"
+        modules.6.quiz.2.q: "Jamie says they feel isolated and disconnected from friends. Which response does <strong>n"
+  FAIL  quiz · the three negative questions still ask for the unhelpful answer
+        lcq3-1: "During a group session, Sara says she feels overwhelmed by coursework and constantly behind. Which response does <strong>not</strong> help?"
+        lcq3-2: "Mike explains that a recent breakup has affected his self-esteem. Which response does <strong>not</strong> help?"
+        lcq3-3: "Jamie says they feel isolated and disconnected from friends. Which response does <strong>not</strong> help?"
+
+15 passed, 17 failed
+
+========================================================================
+AFTER — the working tree
+========================================================================
+# render-strings — the six member-facing strings, read off a painted screen
+# preview: /Users/nicholassinn/bsi-cleanup/2026-08-28/tree/preview/Badger_Supports_Intranet_PREVIEW.html
+  PASS  links hint · paints
+  PASS  links hint · no printed markup
+  PASS  links hint · says where the directory is
+  PASS  links hint · is one real clickable link
+  PASS  links hint · the destination is the directory
+  PASS  links hint · the link carries the words
+  PASS  links hint · opens in a new tab, safely
+  PASS  links hint · exactly one link, not two
+  PASS  links hint · the external marker is there
+  PASS  links hint · the marker is sized for a trailing position
+  NOTE  the hint link measures 6.57:1 at 14.4px, underline
+  PASS  links hint · the link meets 4.5:1
+  PASS  links hint · above the 14px type floor
+  PASS  links hint · reads as a link without colour alone
+  PASS  home:resText · paints
+  PASS  home:resText · no printed markup
+  PASS  home:resText · reads as the words
+  PASS  home:reportText · paints
+  PASS  home:reportText · no printed markup
+  PASS  home:reportText · reads as the words
+  PASS  account:signoutNote · paints
+  PASS  account:signoutNote · no printed markup
+  PASS  account:signoutNote · the ampersand is an ampersand
+  PASS  app:onePerson:permHow · paints
+  PASS  app:onePerson:permHow · no printed markup
+  PASS  app:onePerson:permHow · reads as the words
+  PASS  notice sheet · downloaded
+  PASS  notice sheet · a row was edited to carry a bare ampersand
+  PASS  notice repairs · the summary paints
+  PASS  notice repairs · the entity line paints
+  PASS  sheetRepairEntity · no printed markup
+  PASS  sheetRepairEntity · the ampersand is an ampersand
+  PASS  not found · nothing ran
+  PASS  not found · no element was created from the address
+  PASS  not found · the card names the address
+  PASS  not found · the address is legible, not swallowed
+  NOTE  hash "#/%3Cimg%20src=x%20onerror=%22window.__PWNED__=1%22%3E" painted as "The “%3Cimg%20src=x%20onerror=%22window.__PWNED__=1%22%3E” page does not exist. The address or link may be outdated."
+  PASS  quiz · questions were found in the shipped file
+  PASS  quiz · no question carries a tag
+  PASS  quiz · no escaped field anywhere in the file carries markup
+  PASS  quiz · the three negative questions still ask for the unhelpful answer
+
+39 passed, 0 failed
+
+
+ONE probe, two builds:  before 15 passed / 17 failed  ->  after 39 passed / 0 failed
+(the quiz block reads the shipped file beside each build, so the before side reads 60f30c6's copy)

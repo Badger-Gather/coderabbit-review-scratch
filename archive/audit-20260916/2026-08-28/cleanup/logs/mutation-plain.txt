@@ -1,0 +1,42 @@
+# mutation test — ops/p18_templatetext.mjs against 9 broken versions of plain()
+
+  RED     4 assertions fail — the server half stops removing the stray bracket (exactly as it shipped)
+          plain(), the server half
+          both halves clean all 19 values to the same bytes
+  RED     4 assertions fail — the demo half stops removing the stray bracket (exactly as it shipped)
+          plain(), the demo half
+          both halves clean all 19 values to the same bytes
+  RED     2 assertions fail — only the server half is fixed — the two drift apart
+          plain(), the demo half
+          both halves clean all 19 values to the same bytes
+  RED     8 assertions fail — the server half deletes everything it is given
+          plain() leaves “Food & Shelter” alone, both halves
+          plain() leaves “Open Seat Food Pantry” alone, both halves
+          plain() leaves “The "Open Door" Project” alone, both halves
+          plain() leaves “Peer Support
+          plain() leaves “24/7 Crisis Line” alone, both halves
+          both halves clean all 19 values to the same bytes
+          plain() still trims, both halves
+          plain() still caps at the length it is given, both halves
+  RED     8 assertions fail — the demo half deletes everything it is given
+          plain() leaves “Food & Shelter” alone, both halves
+          plain() leaves “Open Seat Food Pantry” alone, both halves
+          plain() leaves “The "Open Door" Project” alone, both halves
+          plain() leaves “Peer Support
+          plain() leaves “24/7 Crisis Line” alone, both halves
+          both halves clean all 19 values to the same bytes
+          plain() still trims, both halves
+          plain() still caps at the length it is given, both halves
+  RED     2 assertions fail — the server half stops trimming
+          both halves clean all 19 values to the same bytes
+          plain() still trims, both halves
+  RED     1 assertions fail — the server half stops capping at the length it is given
+          plain() still caps at the length it is given, both halves
+  RED     1 assertions fail — the notice section heading goes back to its own copy of the regex
+          the Mock's the notice section heading states the same rule
+  RED     1 assertions fail — the areas-import heading goes back to its own copy of the regex
+          the Mock's the areas-import heading states the same rule
+
+both files restored byte-for-byte: yes
+
+every mutation reddens the check, each under its own name.

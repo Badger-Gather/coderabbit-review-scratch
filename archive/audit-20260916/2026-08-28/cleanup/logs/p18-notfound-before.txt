@@ -1,0 +1,102 @@
+
+What a template, its variables and an address may put on a member's page
+======================================================================
+  ok   app.js still defines esc
+  ok   app.js still defines plainOnly
+  ok   app.js still defines tc
+  ok   app.js still defines tcHead
+  ok   app.js still defines edt
+  ok   app.js still defines edb
+  ok   app.js still defines edbh
+  ok   app.js still defines edf
+  ok   app.js still defines renderNotFound
+  ok   app.js still defines TC_SMALL
+  ok   app.js still defines TC_TAGS
+  ok   the lifted helpers and renderers load
+  ok   edf, a hostile VARIABLE — a whole tag with a handler
+  ok   edf, a hostile VARIABLE — a whole tag with a handler: the sentence still reads
+  ok   edf, a hostile OVERRIDE — a whole tag with a handler
+  ok   edf, hostile in the variable of an OVERRIDE template — a whole tag with a handler
+  ok   edf, a hostile VARIABLE — an unterminated tag — the page supplies the >
+  ok   edf, a hostile VARIABLE — an unterminated tag — the page supplies the >: the sentence still reads
+  ok   edf, a hostile OVERRIDE — an unterminated tag — the page supplies the >
+  ok   edf, hostile in the variable of an OVERRIDE template — an unterminated tag — the page supplies the >
+  ok   edf, a hostile VARIABLE — the same, with the space that keeps the handler whole
+  ok   edf, a hostile VARIABLE — the same, with the space that keeps the handler whole: the sentence still reads
+  ok   edf, a hostile OVERRIDE — the same, with the space that keeps the handler whole
+  ok   edf, hostile in the variable of an OVERRIDE template — the same, with the space that keeps the handler whole
+  ok   edf, a hostile VARIABLE — a script element
+  ok   edf, a hostile VARIABLE — a script element: the sentence still reads
+  ok   edf, a hostile OVERRIDE — a script element
+  ok   edf, hostile in the variable of an OVERRIDE template — a script element
+  ok   edf, a hostile VARIABLE — an element with a load handler
+  ok   edf, a hostile VARIABLE — an element with a load handler: the sentence still reads
+  ok   edf, a hostile OVERRIDE — an element with a load handler
+  ok   edf, hostile in the variable of an OVERRIDE template — an element with a load handler
+  ok   edf, a hostile VARIABLE — a tag nested inside a tag
+  ok   edf, a hostile VARIABLE — a tag nested inside a tag: the sentence still reads
+  ok   edf, a hostile OVERRIDE — a tag nested inside a tag
+  ok   edf, hostile in the variable of an OVERRIDE template — a tag nested inside a tag
+  ok   edf, a hostile VARIABLE — newlines where the spaces would be
+  ok   edf, a hostile VARIABLE — newlines where the spaces would be: the sentence still reads
+  ok   edf, a hostile OVERRIDE — newlines where the spaces would be
+  ok   edf, hostile in the variable of an OVERRIDE template — newlines where the spaces would be
+  ok   edf, a hostile VARIABLE — closing the renderer's own element first
+  ok   edf, a hostile VARIABLE — closing the renderer's own element first: the sentence still reads
+  ok   edf, a hostile OVERRIDE — closing the renderer's own element first
+  ok   edf, hostile in the variable of an OVERRIDE template — closing the renderer's own element first
+  ok   edf leaves “Food & Shelter” alone
+  ok   edf leaves “Open Seat Food Pantry” alone
+  ok   edf leaves “The "Open Door" Project” alone
+  ok   edf leaves “Peer Support — Drop-in” alone
+  ok   edf leaves “24/7 Crisis Line” alone
+  ok   edf still leaves an unsupplied placeholder visible
+  ok   edf still substitutes a number
+  ok   edf still trims an override, as it always did
+  ok   the file still has its templates to check against
+  ok   all 194 literal templates come back byte-identical
+  ok   no edf template carries a tag without declaring it (0 do carry one)
+  ok   a call site that asks for markup gets its variable back whole
+  ok   …and an override is cleaned even when the call site asks for markup
+  ok   renderNotFound draws the card at all
+  ok   renderNotFound — a whole tag with a handler: the address adds no tag
+  ok   renderNotFound — a whole tag with a handler: it still names what was asked for
+ FAIL  renderNotFound — a whole tag with a handler: the address reads as it was typed
+         <div class="card"><h1><span data-edit="app:notfound:title">Page Not Found</span></h1><p>The “Pantry” page does not exist. The address or link may be outdated.</p><p><a href="#/home"><span data-edit="app:notfound:home">Return Home</span></a></p></div>
+  ok   renderNotFound — an unterminated tag — the page supplies the >: the address adds no tag
+  ok   renderNotFound — an unterminated tag — the page supplies the >: it still names what was asked for
+ FAIL  renderNotFound — an unterminated tag — the page supplies the >: the address reads as it was typed
+         <div class="card"><h1><span data-edit="app:notfound:title">Page Not Found</span></h1><p>The “Pantryimg src=x onerror=alert(1)” page does not exist. The address or link may be outdated.</p><p><a href="#/home"><span data-edit="app:notfound:home">Return Home</spa
+  ok   renderNotFound — the same, with the space that keeps the handler whole: the address adds no tag
+  ok   renderNotFound — the same, with the space that keeps the handler whole: it still names what was asked for
+ FAIL  renderNotFound — the same, with the space that keeps the handler whole: the address reads as it was typed
+         <div class="card"><h1><span data-edit="app:notfound:title">Page Not Found</span></h1><p>The “Pantryimg src=x onerror=alert(1) ” page does not exist. The address or link may be outdated.</p><p><a href="#/home"><span data-edit="app:notfound:home">Return Home</sp
+  ok   renderNotFound — a script element: the address adds no tag
+  ok   renderNotFound — a script element: it still names what was asked for
+ FAIL  renderNotFound — a script element: the address reads as it was typed
+         <div class="card"><h1><span data-edit="app:notfound:title">Page Not Found</span></h1><p>The “Pantryalert(1)” page does not exist. The address or link may be outdated.</p><p><a href="#/home"><span data-edit="app:notfound:home">Return Home</span></a></p></div>
+  ok   renderNotFound — an element with a load handler: the address adds no tag
+  ok   renderNotFound — an element with a load handler: it still names what was asked for
+ FAIL  renderNotFound — an element with a load handler: the address reads as it was typed
+         <div class="card"><h1><span data-edit="app:notfound:title">Page Not Found</span></h1><p>The “Pantry” page does not exist. The address or link may be outdated.</p><p><a href="#/home"><span data-edit="app:notfound:home">Return Home</span></a></p></div>
+  ok   renderNotFound — a tag nested inside a tag: the address adds no tag
+  ok   renderNotFound — a tag nested inside a tag: it still names what was asked for
+ FAIL  renderNotFound — a tag nested inside a tag: the address reads as it was typed
+         <div class="card"><h1><span data-edit="app:notfound:title">Page Not Found</span></h1><p>The “Pantryg src=x onerror=alert(1)” page does not exist. The address or link may be outdated.</p><p><a href="#/home"><span data-edit="app:notfound:home">Return Home</span>
+  ok   renderNotFound — newlines where the spaces would be: the address adds no tag
+  ok   renderNotFound — newlines where the spaces would be: it still names what was asked for
+ FAIL  renderNotFound — newlines where the spaces would be: the address reads as it was typed
+         <div class="card"><h1><span data-edit="app:notfound:title">Page Not Found</span></h1><p>The “Pantry” page does not exist. The address or link may be outdated.</p><p><a href="#/home"><span data-edit="app:notfound:home">Return Home</span></a></p></div>
+  ok   renderNotFound — closing the renderer's own element first: the address adds no tag
+  ok   renderNotFound — closing the renderer's own element first: it still names what was asked for
+ FAIL  renderNotFound — closing the renderer's own element first: the address reads as it was typed
+         <div class="card"><h1><span data-edit="app:notfound:title">Page Not Found</span></h1><p>The “Pantry” page does not exist. The address or link may be outdated.</p><p><a href="#/home"><span data-edit="app:notfound:home">Return Home</span></a></p></div>
+  ok   renderNotFound names “Food & Shelter” back correctly
+  ok   renderNotFound names “Open Seat Food Pantry” back correctly
+  ok   renderNotFound names “The "Open Door" Project” back correctly
+  ok   renderNotFound names “Peer Support — Drop-in” back correctly
+  ok   renderNotFound names “24/7 Crisis Line” back correctly
+  ok   renderNotFound still names a percent-encoded address as typed
+
+80 passed, 8 failed
+

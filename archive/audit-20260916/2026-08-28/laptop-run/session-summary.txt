@@ -1,0 +1,24 @@
+model=fable
+effort=xhigh
+fallback=opus
+probe-model=sonnet
+session-id=9961f703-e7e2-4d1a-ab4a-4bffd8e74bcd
+subtype=success
+is_error=False
+num_turns=34
+duration_ms=303346
+duration_api_ms=4094407
+total_cost_usd=87.40465675
+session_id=9961f703-e7e2-4d1a-ab4a-4bffd8e74bcd
+stop_reason=end_turn
+model claude-haiku-4-5-20251001: in=34257 out=19 cache_read=0
+model claude-fable-5: in=4276 out=110101 cache_read=7911424
+model claude-opus-4-8: in=266 out=204822 cache_read=87679979
+--- final message (first 1500 chars) ---
+The audit is complete. Every phase closed, the coverage matrix has no unfilled rows, and the read-only contract held — measured, not asserted.
+
+## Recap
+
+**What I did.** A full overnight read-only audit of the Badger Supports Intranet at `983b927`, delivered as 21 Markdown files under `docs/audit/2026-08-28/` plus probe scripts, logs and screenshots. I pinned the environment, ran both check tiers, then **drove the real Netlify function** on a throwaway local rig — a 114-action × 8-principal permission matrix (912 cells), eight exploit probes, six edge probes, and a Playwright walk of 77 addresses × three widths — and read the whole backend, the route/admin layer, the migrations and the six governing docs.
+
+**What I found.** ~48 findings and a large KEEP list. **Three P0s**, all confirmed on the rig and all reachable by an authenticated director: prototype pollution that lets a director silently blank every member's training (SEC-001), a `javascript:` URL stored on a directorate card (stored XSS, SEC-007), and a director resetting any non-super password with the code in clear and no expiry (AUTH-001). At P1: the SPILL Response Coordinator's desk fails for everyone from a one-word `personOf`/`personRow` typo the demo hides (SPILL-1), and a director can save site-wide wording the UI reserves to supers (AUTH-003). The strongest result is a **negative** one, re-verified live: the permission matrix found **zero privilege escalation** — the tier system, the deactivation lock-out and

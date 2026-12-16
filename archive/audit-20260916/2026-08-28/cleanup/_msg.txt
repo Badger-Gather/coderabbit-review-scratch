@@ -1,0 +1,47 @@
+The reset-code check now measures the twelve hours it says it measures
+
+RIG-DEAD-3. Two files say, in as many words, "ops/p15_resetexpiry.mjs is what fails if the
+two stop agreeing" — netlify/lib/auth.mjs above RESET_CODE_TTL_HOURS, and
+012_reset_expiry's own header above its INTERVAL. It did not. p15 wrote its own rows at
+plus and minus one hour and asked verifyPassword about those, so it proved that AN expiry
+is enforced and nothing whatever about how long the window is. Its only assertion about
+the constant was that it is a positive number.
+
+Wave 0.1 measured the cost: the window widened from twelve hours to TEN YEARS, and p15
+stayed 10 passed, 0 failed (wave0/REPORT-W01.md section 3(c)). A guarantee written down
+twice and implemented nowhere is worse than no guarantee, because the next person to change
+that number reads it and believes it.
+
+Six new assertions, closing five different doors:
+
+  · the constant against the migration's INTERVAL — the number is written twice because SQL
+    cannot read JavaScript, and this is exactly what both comments promise;
+  · the constant against SESSION_HOURS as a CEILING. This is not a fourth copy of "12": it
+    is the reasoning auth.mjs already records — a code is a credential rather than a proof
+    of one, and it travels through a reply and then through a conversation, so it may not
+    outlive a session — turned into an assertion. It is what catches somebody widening BOTH
+    copies together, which agreeing-with-each-other alone would not;
+  · resetCodeExpiry() against the constant, because a constant nothing reads is decoration;
+  · both writers — adminResetPassword and adminMergePeople, the pair the migration header
+    names — against resetCodeExpiry(), counted rather than merely found, so a second writer
+    losing the call cannot hide behind the first;
+  · and the enforced EDGE against the constant: two rows minted the way the action mints
+    them, one minute inside the window and one minute outside it, put to the real reader.
+
+10 passed before, 18 now.
+
+MUTATION-TESTED eight ways, and the first row is Wave 0.1's exact edit — ten years — which
+used to pass and now reddens two assertions by name. Also: widened to a week (2), the
+migration widened alone (1), both copies widened together (1), resetCodeExpiry hard-coding
+a day (2), each of the two writers dating its own code (1 each), and the control — the
+reader no longer looking at the clock at all, which reddens the four assertions this file
+already had (4), so the new ones were not bought by weakening the old ones. Log in
+docs/audit/2026-08-28/cleanup/logs/mutation-p15.txt; all three files restored byte-for-byte.
+
+The comment in auth.mjs now says when its own promise became true, and what is actually
+checked. The INTERVAL and the constant are untouched: this changes what is measured, not
+the window.
+
+npm run check: everything passed.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>

@@ -1,0 +1,14 @@
+ D .claude/settings.json
+ M skill-observations/log.md
+?? _decisions/
+?? _run/db-to-git-20260828/HANDOFF.md
+?? docs/audit/
+?? docs/history/20260825/email-compliance-aug31/bss-compliance-aug31-playonce.gif
+?? docs/history/20260825/email-compliance-aug31/bss-compliance-banner-playonce.gif
+?? docs/history/20260825/email-compliance-aug31/compliance-gif-kit.zip
+?? docs/history/20260825/events-port/events-port.zip
+?? docs/history/20260828/
+?? skill-observations/skill-usage.tsv
+?? tools/__pycache__/
+?? tools/phishing_sheet.py
+?? tools/training_sheet.py

@@ -1,0 +1,132 @@
+
+What a template, its variables and an address may put on a member's page
+======================================================================
+  ok   app.js still defines esc
+  ok   app.js still defines plainOnly
+  ok   app.js still defines tc
+  ok   app.js still defines tcHead
+  ok   app.js still defines edt
+  ok   app.js still defines edb
+  ok   app.js still defines edbh
+  ok   app.js still defines edf
+  ok   app.js still defines renderNotFound
+  ok   app.js still defines TC_SMALL
+  ok   app.js still defines TC_TAGS
+  ok   the lifted helpers and renderers load
+  ok   edf, a hostile VARIABLE — a whole tag with a handler
+  ok   edf, a hostile VARIABLE — a whole tag with a handler: the sentence still reads
+  ok   edf, a hostile OVERRIDE — a whole tag with a handler
+  ok   edf, hostile in the variable of an OVERRIDE template — a whole tag with a handler
+  ok   edf, a hostile VARIABLE — an unterminated tag — the page supplies the >
+  ok   edf, a hostile VARIABLE — an unterminated tag — the page supplies the >: the sentence still reads
+  ok   edf, a hostile OVERRIDE — an unterminated tag — the page supplies the >
+  ok   edf, hostile in the variable of an OVERRIDE template — an unterminated tag — the page supplies the >
+  ok   edf, a hostile VARIABLE — the same, with the space that keeps the handler whole
+  ok   edf, a hostile VARIABLE — the same, with the space that keeps the handler whole: the sentence still reads
+  ok   edf, a hostile OVERRIDE — the same, with the space that keeps the handler whole
+  ok   edf, hostile in the variable of an OVERRIDE template — the same, with the space that keeps the handler whole
+  ok   edf, a hostile VARIABLE — a script element
+  ok   edf, a hostile VARIABLE — a script element: the sentence still reads
+  ok   edf, a hostile OVERRIDE — a script element
+  ok   edf, hostile in the variable of an OVERRIDE template — a script element
+  ok   edf, a hostile VARIABLE — an element with a load handler
+  ok   edf, a hostile VARIABLE — an element with a load handler: the sentence still reads
+  ok   edf, a hostile OVERRIDE — an element with a load handler
+  ok   edf, hostile in the variable of an OVERRIDE template — an element with a load handler
+  ok   edf, a hostile VARIABLE — a tag nested inside a tag
+  ok   edf, a hostile VARIABLE — a tag nested inside a tag: the sentence still reads
+  ok   edf, a hostile OVERRIDE — a tag nested inside a tag
+  ok   edf, hostile in the variable of an OVERRIDE template — a tag nested inside a tag
+  ok   edf, a hostile VARIABLE — newlines where the spaces would be
+  ok   edf, a hostile VARIABLE — newlines where the spaces would be: the sentence still reads
+  ok   edf, a hostile OVERRIDE — newlines where the spaces would be
+  ok   edf, hostile in the variable of an OVERRIDE template — newlines where the spaces would be
+  ok   edf, a hostile VARIABLE — closing the renderer's own element first
+  ok   edf, a hostile VARIABLE — closing the renderer's own element first: the sentence still reads
+  ok   edf, a hostile OVERRIDE — closing the renderer's own element first
+  ok   edf, hostile in the variable of an OVERRIDE template — closing the renderer's own element first
+  ok   edf leaves “Food & Shelter” alone
+  ok   edf leaves “Open Seat Food Pantry” alone
+  ok   edf leaves “The "Open Door" Project” alone
+  ok   edf leaves “Peer Support — Drop-in” alone
+  ok   edf leaves “24/7 Crisis Line” alone
+  ok   edf still leaves an unsupplied placeholder visible
+  ok   edf still substitutes a number
+  ok   edf still trims an override, as it always did
+  ok   the file still has its templates to check against
+  ok   all 194 literal templates come back byte-identical
+  ok   no edf template carries a tag without declaring it (0 do carry one)
+  ok   a call site that asks for markup gets its variable back whole
+  ok   …and an override is cleaned even when the call site asks for markup
+  ok   renderNotFound draws the card at all
+  ok   renderNotFound — a whole tag with a handler: the address adds no tag
+  ok   renderNotFound — a whole tag with a handler: it still names what was asked for
+  ok   renderNotFound — a whole tag with a handler: the address reads as it was typed
+  ok   renderNotFound — an unterminated tag — the page supplies the >: the address adds no tag
+  ok   renderNotFound — an unterminated tag — the page supplies the >: it still names what was asked for
+  ok   renderNotFound — an unterminated tag — the page supplies the >: the address reads as it was typed
+  ok   renderNotFound — the same, with the space that keeps the handler whole: the address adds no tag
+  ok   renderNotFound — the same, with the space that keeps the handler whole: it still names what was asked for
+  ok   renderNotFound — the same, with the space that keeps the handler whole: the address reads as it was typed
+  ok   renderNotFound — a script element: the address adds no tag
+  ok   renderNotFound — a script element: it still names what was asked for
+  ok   renderNotFound — a script element: the address reads as it was typed
+  ok   renderNotFound — an element with a load handler: the address adds no tag
+  ok   renderNotFound — an element with a load handler: it still names what was asked for
+  ok   renderNotFound — an element with a load handler: the address reads as it was typed
+  ok   renderNotFound — a tag nested inside a tag: the address adds no tag
+  ok   renderNotFound — a tag nested inside a tag: it still names what was asked for
+  ok   renderNotFound — a tag nested inside a tag: the address reads as it was typed
+  ok   renderNotFound — newlines where the spaces would be: the address adds no tag
+  ok   renderNotFound — newlines where the spaces would be: it still names what was asked for
+  ok   renderNotFound — newlines where the spaces would be: the address reads as it was typed
+  ok   renderNotFound — closing the renderer's own element first: the address adds no tag
+  ok   renderNotFound — closing the renderer's own element first: it still names what was asked for
+  ok   renderNotFound — closing the renderer's own element first: the address reads as it was typed
+  ok   renderNotFound names “Food & Shelter” back correctly
+  ok   renderNotFound names “Open Seat Food Pantry” back correctly
+  ok   renderNotFound names “The "Open Door" Project” back correctly
+  ok   renderNotFound names “Peer Support — Drop-in” back correctly
+  ok   renderNotFound names “24/7 Crisis Line” back correctly
+  ok   renderNotFound still names a percent-encoded address as typed
+  ok   netlify/lib/sanitize.mjs still defines plain
+  ok   the Mock inside app.js still defines reqPlainCap
+  ok   both halves of plain() load
+  ok   plain(), the server half — a whole tag with a handler
+  ok   plain(), the demo half — a whole tag with a handler
+ FAIL  plain(), the server half — an unterminated tag — the page supplies the >
+         "Pantry<img src=x onerror=alert(1)"
+ FAIL  plain(), the demo half — an unterminated tag — the page supplies the >
+         "Pantry<img src=x onerror=alert(1)"
+ FAIL  plain(), the server half — the same, with the space that keeps the handler whole
+         "Pantry<img src=x onerror=alert(1)"
+ FAIL  plain(), the demo half — the same, with the space that keeps the handler whole
+         "Pantry<img src=x onerror=alert(1)"
+  ok   plain(), the server half — a script element
+  ok   plain(), the demo half — a script element
+  ok   plain(), the server half — an element with a load handler
+  ok   plain(), the demo half — an element with a load handler
+ FAIL  plain(), the server half — a tag nested inside a tag
+         "Pantryg src=x onerror=alert(1)>"
+ FAIL  plain(), the demo half — a tag nested inside a tag
+         "Pantryg src=x onerror=alert(1)>"
+  ok   plain(), the server half — newlines where the spaces would be
+  ok   plain(), the demo half — newlines where the spaces would be
+  ok   plain(), the server half — closing the renderer's own element first
+  ok   plain(), the demo half — closing the renderer's own element first
+  ok   plain() leaves “Food & Shelter” alone, both halves
+  ok   plain() leaves “Open Seat Food Pantry” alone, both halves
+  ok   plain() leaves “The "Open Door" Project” alone, both halves
+  ok   plain() leaves “Peer Support — Drop-in” alone, both halves
+  ok   plain() leaves “24/7 Crisis Line” alone, both halves
+  ok   both halves clean all 19 values to the same bytes
+  ok   plain() still trims, both halves
+  ok   plain() still caps at the length it is given, both halves
+  ok   plain() still answers "" for null and undefined, both halves
+ FAIL  the Mock's the notice section heading states the same rule
+         it still writes its own .replace(/<[^>]*>/g, "") instead of going through plainOnly()
+ FAIL  the Mock's the areas-import heading states the same rule
+         it still writes its own .replace(/<[^>]*>/g, "") instead of going through plainOnly()
+
+110 passed, 8 failed
+

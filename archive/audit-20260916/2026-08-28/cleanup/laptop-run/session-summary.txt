@@ -1,0 +1,25 @@
+== /Users/nicholassinn/bsi-cleanup/2026-08-28/session-result.json
+model=opus
+effort=xhigh
+probe-model=sonnet
+session-id=6914e2b6-44e5-4cb9-8e52-d3d907eb55d3
+branch=cleanup-20260831
+worktree=/Users/nicholassinn/bsi-cleanup/2026-08-28/tree
+base=60f30c6
+subtype=success
+is_error=False
+num_turns=375
+duration_ms=4623690
+total_cost_usd=56.62432350000004
+session_id=6914e2b6-44e5-4cb9-8e52-d3d907eb55d3
+stop_reason=end_turn
+model claude-haiku-4-5-20251001: in=3574 out=18
+model claude-opus-5: in=732 out=186961
+--- final message (first 1500 chars) ---
+Done. Seven commits on `cleanup-20260831`, one per fix, nothing pushed.
+
+**Workstream A — what a member sees.** All six strings from the assessment's census now read as words, proved by one probe run against both builds (15 passed/17 failed before, 39/0 after) rather than by two logs written at different times. The Links intro is a real clickable link whose address comes from the link registry and whose destination goes through the same allow-list SEC-007 put on directorate cards; its stamped span sits *inside* the anchor, which is what stops a director's next edit saving the `<a>` back into the override store and restarting the whole problem. The three quiz questions read "Which response is least helpful?" — proved by switching the module on, rendering, and switching it back. The file sweep found a fourth entity nobody had reported, in the same file.
+
+**Workstream B — the helper family.** `edf`, `renderNotFound` and `plain` are safe by design now. New check `ops/p18_templatetext.mjs` lifts the real functions and runs them: 52/28 → 80/0, 80/8 → 88/0, 110/8 → 118/0. Twenty mutations, all red under their own names. `plain()` turned out to have a second half after all — the Mock restates it three times and one of them says so in its own comment — so it landed in both halves, not just the server.
+
+**Workstream C.** `p15` now measures the twelve hours two files already claimed it measured; Wave 0.1's exact dead mutation (ten years) reddens it. The other filed §4 items are closed o

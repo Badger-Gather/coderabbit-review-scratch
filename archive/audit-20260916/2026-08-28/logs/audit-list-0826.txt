@@ -1,0 +1,55 @@
+
+Registered checks — 37 total, 8 at tier 1 (ops/check.mjs) and 29 at tier 2 (here)
+==============================================================================
+
+contract  · 4 checks  — the client and the server agreeing about an action, its shape, its tier, its address
+   parity                      T1  source   cal_parity.mjs          
+   drift                       T1  source   cal_drift.mjs           
+   route_manifest              T2  source   cal_route_manifest.mjs  
+   integrity                   T2  browser  cal_integrity.mjs       
+
+content  · 6 checks  — a rendered string with no copy key, a placeholder in one half only, a second weaker editor, a duplicate key
+   coverage                    T1  source   cal_coverage.mjs        
+   placeholders                T1  source   cal_placeholders.mjs    
+   inplace                     T1  source   cal_inplace.mjs         
+   editable                    T2  browser  cal_editable.mjs        
+   rules                       T2  browser  cal_rules.mjs           
+   quiz                        T2  browser  cal_quiz.mjs            
+
+safety  · 2 checks  — a real address or credential reaching repo/, and the nine sign-in, session, password and deletion invariants
+   portready                   T1  source   cal_portready.mjs       
+   security                    T1  source   cal_security.mjs        
+
+layout  · 2 checks  — what is actually drawn — does it paint, is it the right size, is it on the screen
+   render                      T1  browser  cal_render.mjs          
+   skeleton                    T2  browser  cal_skeleton.mjs        
+
+a11y  · 1 check  — WCAG and the judgement checks no automated tool covers
+   ux3                         T2  browser  UNCALIBRATED            
+
+behaviour  · 3 checks  — drive it the way a person drives it, reload, and assert the result survived
+   roundtrip                   T2  browser  cal_roundtrip.mjs       
+   editing                     T2  browser  UNCALIBRATED            
+   p9_importtidy               T2  source   UNCALIBRATED            
+
+honesty  · 19 checks  — the checks that audit the checks — calibrations, and honest.mjs itself
+   norevert                    T2  source   cal_norevert.mjs        
+   honest                      T2  source   cal_honest.mjs          
+   cal_coverage                T2  source   UNCALIBRATED            
+   cal_drift                   T2  source   UNCALIBRATED            
+   cal_editable                T2  source   UNCALIBRATED            
+   cal_honest                  T2  browser  UNCALIBRATED            
+   cal_inplace                 T2  source   UNCALIBRATED            
+   cal_integrity               T2  source   UNCALIBRATED            
+   cal_norevert                T2  source   UNCALIBRATED            
+   cal_parity                  T2  source   UNCALIBRATED            
+   cal_placeholders            T2  source   UNCALIBRATED            
+   cal_portready               T2  source   UNCALIBRATED            
+   cal_security                T2  source   UNCALIBRATED            
+   cal_quiz                    T2  source   UNCALIBRATED            
+   cal_render                  T2  source   UNCALIBRATED            
+   cal_roundtrip               T2  source   UNCALIBRATED            
+   cal_route_manifest          T2  source   UNCALIBRATED            
+   cal_rules                   T2  source   UNCALIBRATED            
+   cal_skeleton                T2  browser  UNCALIBRATED            
+

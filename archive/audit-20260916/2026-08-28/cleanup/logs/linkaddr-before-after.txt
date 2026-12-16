@@ -1,0 +1,23 @@
+# link-registry address rule — before and after, 31 August 2026
+# OLD /^https:\/\//   NEW LINK_ADDR_RE /^(?:https:\/\/|mailto:)/i
+
+LIVE (home.badgersupports.org/modules/link-registry.json)
+   entries: 75   refused OLD: 1   refused NEW: 0
+   row 75  spill-email-src  mailto:confidentialbounce@gmail.com
+repo/modules/link-registry.json
+   entries: 75   refused OLD: 1   refused NEW: 0
+   row 75  spill-email-src  mailto:confidentialbounce@gmail.com
+
+still refused:
+   "javascript:alert(1)"      refused
+   "http://example.org"       refused
+   "data:text/html,x"         refused
+   "ftp://x.org"              refused
+   ""                         refused
+   "#/home"                   refused
+   "/home"                    refused
+
+accepted:
+   "https://x.org"            accepted
+   "mailto:a@b.org"           accepted
+   "MAILTO:A@B.ORG"           accepted

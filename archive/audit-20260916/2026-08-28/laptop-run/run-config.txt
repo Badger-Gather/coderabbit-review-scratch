@@ -1,0 +1,5 @@
+model=fable
+effort=xhigh
+fallback=opus
+probe-model=sonnet
+session-id=9961f703-e7e2-4d1a-ab4a-4bffd8e74bcd

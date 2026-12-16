@@ -1,0 +1,45 @@
+# render-strings — the six member-facing strings, read off a painted screen
+# preview: /Users/nicholassinn/bsi-cleanup/2026-08-28/tree/preview/Badger_Supports_Intranet_PREVIEW.html
+  PASS  links hint · paints
+  PASS  links hint · no printed markup
+  PASS  links hint · says where the directory is
+  PASS  links hint · is one real clickable link
+  PASS  links hint · the destination is the directory
+  PASS  links hint · the link carries the words
+  PASS  links hint · opens in a new tab, safely
+  PASS  links hint · exactly one link, not two
+  PASS  links hint · the external marker is there
+  PASS  links hint · the marker is sized for a trailing position
+  NOTE  the hint link measures 6.57:1 at 14.4px, underline
+  PASS  links hint · the link meets 4.5:1
+  PASS  links hint · above the 14px type floor
+  PASS  links hint · reads as a link without colour alone
+  PASS  home:resText · paints
+  PASS  home:resText · no printed markup
+  PASS  home:resText · reads as the words
+  PASS  home:reportText · paints
+  PASS  home:reportText · no printed markup
+  PASS  home:reportText · reads as the words
+  PASS  account:signoutNote · paints
+  PASS  account:signoutNote · no printed markup
+  PASS  account:signoutNote · the ampersand is an ampersand
+  PASS  app:onePerson:permHow · paints
+  PASS  app:onePerson:permHow · no printed markup
+  PASS  app:onePerson:permHow · reads as the words
+  PASS  notice sheet · downloaded
+  PASS  notice sheet · a row was edited to carry a bare ampersand
+  PASS  notice repairs · the summary paints
+  PASS  notice repairs · the entity line paints
+  PASS  sheetRepairEntity · no printed markup
+  PASS  sheetRepairEntity · the ampersand is an ampersand
+  PASS  not found · nothing ran
+  PASS  not found · no element was created from the address
+  PASS  not found · the card names the address
+  PASS  not found · the address is legible, not swallowed
+  NOTE  hash "#/%3Cimg%20src=x%20onerror=%22window.__PWNED__=1%22%3E" painted as "The “%3Cimg%20src=x%20onerror=%22window.__PWNED__=1%22%3E” page does not exist. The address or link may be outdated."
+  PASS  quiz · questions were found in the shipped file
+  PASS  quiz · no question carries a tag
+  PASS  quiz · no escaped field anywhere in the file carries markup
+  PASS  quiz · the three negative questions still ask for the unhelpful answer
+
+39 passed, 0 failed
