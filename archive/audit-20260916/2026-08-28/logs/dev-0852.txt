@@ -1,0 +1,19 @@
+building the pages…
+build_public: search index derived from 58 vocabulary tags — 220 of 304 resources tagged
+build_public: critical shell CSS inlined into index.html — 7 marked region(s), 3560 B after comment stripping
+build_public: 135 files -> public/, API_URL set to /api
+build_public: text trimmed 4403 KB -> 2443 KB (1960 KB of comments, demo code and JSON padding left behind)
+build_public: not on the allowlist, not published — assets/js/app.js.calbak, modules/README.md
+build_public: behind the session check, not published — modules/ai-policy.json, modules/competencies.json, modules/compliance.json, modules/phishing.json, modules/skills-guide.json, modules/spill-ai-policy.json (served by moduleContent)
+build_public: behind the session check, not published — modules/ai-policy.json, modules/spill-ai-policy.json (served from the notice registry in netlify/lib/builtin-notice.mjs)
+build_public: notice document "legal" — version 2.0, sha256 94f4f2f4cd95…, 51278 B, PUBLISHED to the CDN as modules/legal.json (a signed-out visitor must be able to read it)
+build_public: notice document "ai-use" — version 1.0, sha256 bc262a44e056…, 4257 B, behind the session check, NOT published — modules/ai-policy.json is served only from the generated registry
+build_public: notice document "spill-ai-use" — version 1.0, sha256 68ea33e59612…, 4283 B, behind the session check, NOT published — modules/spill-ai-policy.json is served only from the generated registry
+build_public: leak audit clean over 135 published files
+  seeded director@wisc.edu / local-demo-1  (super admin)
+
+  the site is at http://127.0.0.1:8888
+  the database is in memory, gone when this stops
+  point any check at it:  SITE=http://127.0.0.1:8888 node ops/p2_accept.mjs
+  stop it with Ctrl-C
+

@@ -1,0 +1,4 @@
+wrote preview/Badger_Supports_Intranet_PREVIEW.html 9832288 bytes, 81 images, 23 data files, 11 extra scripts, 8 fonts
+wrote repo/assets/js/img-manifest.js — 81 path manifest entries (window.__IMG_PATHS__)
+wrote repo/assets/js/copy-index.js — 1955 copy-index entries across 11 routes, 27 route sets, 71294 bytes (window.__COPY_INDEX__) {'t': 1127, 'f': 183, 'b': 504, 'B': 31, 'e': 94, 'T': 6, 'F': 10}
+wrote repo/modules/resources.json — 0 of 304 resources had `terms` regenerated; 220 carry tags from 58 vocabulary entries and 105 synonyms

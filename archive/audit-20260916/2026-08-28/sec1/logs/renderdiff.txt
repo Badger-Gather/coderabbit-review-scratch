@@ -1,0 +1,21 @@
+wrote /var/folders/ws/3fvljjws59s73l708k3whg0w0000gn/T/sec1-render-Q2wYst/before.html 9859129 bytes, 81 images, 23 data files, 11 extra scripts, 8 fonts
+wrote /var/folders/ws/3fvljjws59s73l708k3whg0w0000gn/T/sec1-render-Q2wYst/repo/assets/js/img-manifest.js — 81 path manifest entries (window.__IMG_PATHS__)
+wrote /var/folders/ws/3fvljjws59s73l708k3whg0w0000gn/T/sec1-render-Q2wYst/repo/assets/js/copy-index.js — 1955 copy-index entries across 11 routes, 27 route sets, 71294 bytes (window.__COPY_INDEX__) {'t': 1127, 'f': 183, 'b': 504, 'B': 31, 'e': 94, 'T': 6, 'F': 10}
+wrote /var/folders/ws/3fvljjws59s73l708k3whg0w0000gn/T/sec1-render-Q2wYst/repo/modules/resources.json — 0 of 304 resources had `terms` regenerated; 220 carry tags from 58 vocabulary entries and 105 synonyms
+wrote /Users/nicholassinn/bsi-sec1/2026-08-28/tree/preview/Badger_Supports_Intranet_PREVIEW.html 9863938 bytes, 81 images, 23 data files, 11 extra scripts, 8 fonts
+wrote /Users/nicholassinn/bsi-sec1/2026-08-28/tree/repo/assets/js/img-manifest.js — 81 path manifest entries (window.__IMG_PATHS__)
+wrote /Users/nicholassinn/bsi-sec1/2026-08-28/tree/repo/assets/js/copy-index.js — 1955 copy-index entries across 11 routes, 27 route sets, 71294 bytes (window.__COPY_INDEX__) {'t': 1127, 'f': 183, 'b': 504, 'B': 31, 'e': 94, 'T': 6, 'F': 10}
+wrote /Users/nicholassinn/bsi-sec1/2026-08-28/tree/repo/modules/resources.json — 0 of 304 resources had `terms` regenerated; 220 carry tags from 58 vocabulary entries and 105 synonyms
+
+before: /var/folders/ws/3fvljjws59s73l708k3whg0w0000gn/T/sec1-render-Q2wYst/before.html
+after:  /Users/nicholassinn/bsi-sec1/2026-08-28/tree/preview/Badger_Supports_Intranet_PREVIEW.html
+routes: 71
+========================================================================
+unstable across four walks of the SAME build, so excluded from the byte comparison:
+  #/admin/editlog — tag skeleton (every element and attribute, text removed) IDENTICAL
+  #/admin/notice — tag skeleton (every element and attribute, text removed) IDENTICAL
+  #/admin/signin — tag skeleton (every element and attribute, text removed) IDENTICAL
+
+68 of 68 stable addresses paint byte-identical HTML (3 excluded as unstable).
+
+no address renders differently.

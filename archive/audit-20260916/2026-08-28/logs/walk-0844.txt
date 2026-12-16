@@ -1,0 +1,91 @@
+# walk — 77 addresses × 1280,390 — folded preview, signed in as the demo director
+
+## paint: 154/154 painted own text; blank: none
+## console errors: 0 route/width pairs
+## h1: 1 addresses with != 1 <h1> (at 1280): #/module/skills-guide=0
+
+## contrast sweep — 3 distinct failing text tuples; 488 text-over-image samples reported UNMEASURABLE (over a photo/gradient)
+   3.5:1 (need 4.5) 14px  "to 7 PM"  fg rgb(92, 87, 85) on rgb(152,186,213)  [#/events@1280]
+   3.5:1 (need 4.5) 14px  "to 6 PM"  fg rgb(92, 87, 85) on rgb(152,186,213)  [#/events@1280]
+   3.5:1 (need 4.5) 14px  "to 6:30 PM"  fg rgb(92, 87, 85) on rgb(152,186,213)  [#/events@1280]
+
+## focus stops (coarse) & DOM & timing — 1280 width
+   #/                                 stops 100 (zero-box 19)  nodes  437  ~652ms  primary ok
+   #/account                          stops  43 (zero-box 19)  nodes   93  ~652ms  primary ok
+   #/admin                            stops  42 (zero-box 19)  nodes   88  ~652ms  primary none
+   #/admin/addperson                  stops  81 (zero-box 19)  nodes  282  ~652ms  primary ok
+   #/admin/announce                   stops  55 (zero-box 22)  nodes  124  ~652ms  primary ok
+   #/admin/backup                     stops  42 (zero-box 19)  nodes   97  ~652ms  primary ok
+   #/admin/contacts                   stops 175 (zero-box 19)  nodes  737  ~652ms  primary ok
+   #/admin/editlog                    stops  44 (zero-box 19)  nodes   91  ~652ms  primary none
+   #/admin/eventroles                 stops  62 (zero-box 19)  nodes  109  ~652ms  primary ok
+   #/admin/events                     stops  67 (zero-box 19)  nodes  237  ~652ms  primary ok
+   #/admin/eventsfile                 stops  43 (zero-box 19)  nodes   93  ~652ms  primary ok
+   #/admin/eventtypes                 stops  71 (zero-box 19)  nodes  188  ~652ms  primary ok
+   #/admin/eventweekly                stops  70 (zero-box 19)  nodes  201  ~651ms  primary ok
+   #/admin/import                     stops  45 (zero-box 19)  nodes  290  ~652ms  primary ok
+   #/admin/links                      stops 567 (zero-box 19)  nodes 2325  ~652ms  primary ok
+   #/admin/notice                     stops 105 (zero-box 21)  nodes 1008  ~653ms  primary ok
+   #/admin/people                     stops 194 (zero-box 19)  nodes 1104  ~652ms  primary none
+   #/admin/person/blairholl@wisc.edu  stops  82 (zero-box 19)  nodes  360  ~652ms  primary ok
+   #/admin/resources                  stops  46 (zero-box 19)  nodes  244  ~651ms  primary ok
+   #/admin/section/content            stops  46 (zero-box 19)  nodes  136  ~652ms  primary none
+   #/admin/section/events             stops  44 (zero-box 19)  nodes  108  ~652ms  primary none
+   #/admin/section/people             stops  42 (zero-box 19)  nodes   88  ~651ms  primary none
+   #/admin/section/system             stops  46 (zero-box 19)  nodes  133  ~654ms  primary none
+   #/admin/section/training           stops  42 (zero-box 19)  nodes   77  ~653ms  primary none
+   #/admin/signin                     stops  43 (zero-box 19)  nodes   94  ~652ms  primary none
+   #/admin/tidy                       stops  41 (zero-box 19)  nodes   65  ~654ms  primary ok
+   #/admin/training                   stops  70 (zero-box 19)  nodes  205  ~652ms  primary ok
+   #/admin/trainingrecords            stops  91 (zero-box 19)  nodes  724  ~652ms  primary none
+   #/admin/yearsetup                  stops  50 (zero-box 19)  nodes  122  ~652ms  primary ok
+   #/announcements                    stops  34 (zero-box 19)  nodes   15  ~652ms  primary none
+   #/area/business                    stops  62 (zero-box 19)  nodes  170  ~652ms  primary none
+   #/area/engagement                  stops  64 (zero-box 19)  nodes  210  ~651ms  primary none
+   #/area/executive                   stops  66 (zero-box 19)  nodes  221  ~652ms  primary none
+   #/area/programs                    stops  75 (zero-box 19)  nodes  285  ~651ms  primary none
+   #/area/spill                       stops  65 (zero-box 19)  nodes  253  ~652ms  primary none
+   #/area/wellness                    stops  63 (zero-box 19)  nodes  261  ~651ms  primary none
+   #/events                           stops 117 (zero-box 19)  nodes  487  ~653ms  primary ok
+   #/events/evseed1                   stops 127 (zero-box 20)  nodes  487  ~652ms  primary ok
+   #/events/past                      stops  58 (zero-box 20)  nodes   68  ~653ms  primary ok
+   #/home                             stops 110 (zero-box 29)  nodes  437  ~651ms  primary ok
+   #/links                            stops  44 (zero-box 29)  nodes    7  ~652ms  primary none
+   #/module/ai-policy                 stops  56 (zero-box 29)  nodes   81  ~652ms  primary ok
+   #/module/bizdev                    stops  48 (zero-box 29)  nodes    6  ~652ms  primary none
+   #/module/changelog                 stops  52 (zero-box 29)  nodes  370  ~652ms  primary none
+   #/module/compliance                stops  64 (zero-box 29)  nodes  144  ~652ms  primary ok
+   #/module/compliance/communications stops  75 (zero-box 29)  nodes   92  ~652ms  primary ok
+   #/module/compliance/payroll        stops  81 (zero-box 29)  nodes  122  ~652ms  primary ok
+   #/module/design-system             stops  58 (zero-box 31)  nodes  981  ~652ms  primary ok
+   #/module/governance                stops  47 (zero-box 29)  nodes    6  ~651ms  primary none
+   #/module/help                      stops  74 (zero-box 29)  nodes  176  ~653ms  primary ok
+   #/module/initiatives               stops  78 (zero-box 29)  nodes  219  ~653ms  primary none
+   #/module/jobaids                   stops  53 (zero-box 29)  nodes   44  ~652ms  primary none
+   #/module/legal                     stops  93 (zero-box 29)  nodes  473  ~652ms  primary none
+   #/module/legal/a11y                stops  93 (zero-box 29)  nodes  473  ~652ms  primary none
+   #/module/links                     stops  81 (zero-box 29)  nodes  297  ~652ms  primary none
+   #/module/people                    stops 127 (zero-box 29)  nodes  519  ~652ms  primary none
+   #/module/programs-playbook         stops  48 (zero-box 29)  nodes    6  ~651ms  primary none
+   #/module/report                    stops  56 (zero-box 29)  nodes  111  ~652ms  primary ok
+   #/module/shoutouts                 stops  50 (zero-box 29)  nodes   20  ~653ms  primary ok
+   #/module/skills-guide              stops 241 (zero-box 210)  nodes 3423  ~1202ms  primary none
+   #/module/spill-ai-policy           stops  53 (zero-box 29)  nodes   88  ~671ms  primary ok
+   #/module/style-guide               stops  48 (zero-box 29)  nodes   10  ~662ms  primary ok
+   #/module/training                  stops  54 (zero-box 29)  nodes   93  ~662ms  primary ok
+   #/module/wellness-practice         stops  44 (zero-box 29)  nodes    6  ~657ms  primary none
+   #/notice                           stops  53 (zero-box 29)  nodes  420  ~659ms  primary ok
+   #/people                           stops  44 (zero-box 29)  nodes    7  ~659ms  primary none
+   #/person/robinalva@wisc.edu        stops  55 (zero-box 29)  nodes  104  ~657ms  primary ok
+   #/resources                        stops 161 (zero-box 59)  nodes  646  ~660ms  primary ok
+   #/resources/c/mental_emotional_health stops 161 (zero-box 58)  nodes  613  ~659ms  primary ok
+   #/resources/s/food                 stops 144 (zero-box 59)  nodes  487  ~660ms  primary ok
+   #/training                         stops  44 (zero-box 29)  nodes    7  ~660ms  primary none
+   #/signin                           stops 110 (zero-box 29)  nodes  437  ~661ms  primary ok
+   #/module/workshop-request          stops  49 (zero-box 29)  nodes   10  ~661ms  primary ok
+   #/module/compliance/eligibility    stops  79 (zero-box 29)  nodes  105  ~663ms  primary ok
+   #/module/jobaids/billable          stops  52 (zero-box 29)  nodes   42  ~661ms  primary none
+   #/events/weekly                    stops 129 (zero-box 31)  nodes  487  ~663ms  primary ok
+   #/resources/f/cost~free            stops 163 (zero-box 61)  nodes  646  ~660ms  primary ok
+
+# done. per-address data in logs/walk-data-*.json

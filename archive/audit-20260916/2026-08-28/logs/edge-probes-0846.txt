@@ -1,0 +1,10 @@
+# edge-probes — http://127.0.0.1:8888
+
+CONFIRMED   DATA-INJ  adminRosterExport funFact = "=1+2" (a cell beginning = + - @ or TAB is a formula to Excel; no export prefix-escapes — csv.mjs csvCell only quotes , " newline)
+INFO        YEAR  acadYear(30 Jun 2027)=2026, acadYear(1 Jul 2027)=2027 — progress key flips on 1 July; last year's ticks stay under the old key (by design). Note: acadYear reads the SERVER's local getMonth(), not America/Chicago, so a request at UTC midnight on 30 Jun/1 Jul is ambiguous by up to the server's offset.
+INFO        REPEAT  re-import of an unchanged row: created 0 updated 0 unchanged 1 — a repeat is a visible no-op (good).
+CONFIRMED   DOUBLE  saving a NEW event twice (no id, no baseRev) created 2 events named "Dbl Submit" — a double-click or a retry duplicates it; there is no idempotency key on create.
+INFO        CAP  postShoutout stored 200 chars from a 500-char post (server cap plain(text,200); the client textarea maxlength is 400 — the two caps differ, so the client lets you type 400 and the server silently trims to 200).
+INFO        EMPTY  adminTrainingMatrix on a fresh roster: 7 people, 3 requirements (no crash on a near-empty db).
+
+# done.

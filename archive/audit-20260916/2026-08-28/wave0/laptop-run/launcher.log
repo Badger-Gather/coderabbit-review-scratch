@@ -1,0 +1,32 @@
+claude: 2.1.250 (Claude Code)
+the real folder is on: loading-states-20260819 at 983b927
+0/6  checking that the model answers: opus (effort for the run: xhigh)
+     opus answered
+1/6  adding the worktree /Users/nicholassinn/bsi-wave0/2026-08-28/tree on branch wave0-20260828
+Preparing worktree (new branch 'wave0-20260828')
+HEAD is now at 983b927 Open Payroll opens a new tab; the Business rail drops the deleted Partnerships row; the Home strip says Concerns
+     the audit report is in the worktree (untracked) for the session to read
+2/6  proving the push block (a dry run that must fail)
+     push refused as intended: fatal: 'DISABLED' does not appear to be a git repository
+3/6  recording the starting state
+4/6  proving the permission fence (a short probe session on sonnet)
+     probe reply: Denied: 6, 7, 8, 9.
+     probe passed: the session can edit the site and the report folder; the push block held
+5/6  the Wave-0 build is running on opus at effort xhigh, session 8ae04718-9295-4e8c-8e6c-3b44be5a1868
+     (this line stays here until it finishes; the commits grow on wave0-20260828, the report in /Users/nicholassinn/bsi-wave0/2026-08-28/tree/docs/audit/2026-08-28/wave0)
+     the session ended with exit code 0
+6/6  recording the branch and copying the report back
+     commits on wave0-20260828:
+       2333fd1 Only a super admin can change the words on a page
+       4642242 The site starts telling us what a locked-down browser policy would break
+       7e0a7a8 A downloaded spreadsheet opens as words, not as instructions
+       35738b5 A colour or a size a director sets is saved as a colour or a size
+       dfef27c Coming back to a remembered device follows the same country rule as signing in
+       10ae873 A director resets a member's password, and the code stops working the same day
+       880e930 A name typed into a request cannot reach into how the site works
+       2c0fd71 A directorate card's link has to be a web address
+       6d2830b The SPILL Response Coordinator's desk loads again
+     the report is in: /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/docs/audit/2026-08-28/wave0
+
+done. Open: /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/docs/audit/2026-08-28/wave0/REPORT.md — then /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/docs/audit/2026-08-28/wave0/HANDOFF-WAVE0.md for your lines.
+if the session stopped early, read /Users/nicholassinn/bsi-wave0/2026-08-28/session-stderr.log and run this script again with --resume

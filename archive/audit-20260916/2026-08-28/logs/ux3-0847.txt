@@ -1,0 +1,242 @@
+  → #/home (124ms)
+  → #/module/links (157ms)
+  → #/module/people (145ms)
+  → #/module/training (142ms)
+  → #/module/compliance (149ms)
+  → #/module/compliance/payroll (142ms)
+  → #/resources (164ms)
+  → #/resources/c/mental_emotional_health (147ms)
+  → #/resources/s/food (157ms)
+  → #/module/report (145ms)
+  → #/module/jobaids (138ms)
+  → #/module/shoutouts (138ms)
+  → #/module/legal (157ms)
+  → #/module/design-system (154ms)
+  → #/account (141ms)
+  → #/notice (156ms)
+  → #/module/initiatives (145ms)
+  → #/module/changelog (147ms)
+  → #/person/robinalva@wisc.edu (140ms)
+  → quiz:overview (145ms)
+  → quiz:payroll (141ms)
+  → #/events (171ms)
+  → #/events/past (139ms)
+  → #/events/evseed1 (153ms)
+  → #/area/engagement (156ms)
+  → #/area/programs (147ms)
+  → #/area/wellness (146ms)
+  → #/area/business (143ms)
+  → #/area/executive (147ms)
+  → #/module/skills-guide (217ms)
+  → #/module/legal/a11y (154ms)
+  → #/module/ai-policy (147ms)
+  → #/module/help (157ms)
+  → #/admin (151ms)
+  → #/admin/addperson (153ms)
+  → #/admin/announce (148ms)
+  → #/admin/backup (145ms)
+  → #/admin/contacts (146ms)
+  → #/admin/editlog (149ms)
+  → #/admin/eventroles (148ms)
+  → #/admin/events (148ms)
+  → #/admin/eventsfile (146ms)
+  → #/admin/eventtypes (148ms)
+  → #/admin/eventweekly (152ms)
+  → #/admin/import (147ms)
+  → #/admin/links (154ms)
+  → #/admin/notice (171ms)
+  → #/admin/people (158ms)
+  → #/admin/person/blairholl@wisc.edu (152ms)
+  → #/admin/resources (149ms)
+  → #/admin/section/content (145ms)
+  → #/admin/section/events (142ms)
+  → #/admin/section/people (142ms)
+  → #/admin/section/system (145ms)
+  → #/admin/section/training (142ms)
+  → #/admin/signin (149ms)
+  → #/admin/tidy (145ms)
+  → #/admin/training (151ms)
+  → #/admin/trainingrecords (154ms)
+  → #/admin/yearsetup [context recycled] (2880ms)
+  → #/home (161ms)
+  → #/module/compliance/payroll (146ms)
+  → #/admin/training (139ms)
+  → #/home (152ms)
+  → #/admin (136ms)
+  → #/module/compliance (144ms)
+  → #/home (156ms)
+  → #/admin (141ms)
+  → #/module/compliance (145ms)
+  → #/home (165ms)
+  → #/admin (141ms)
+  → #/module/compliance (141ms)
+  → #/home (160ms)
+  → #/module/training (142ms)
+  → #/module/people (148ms)
+  → #/admin (140ms)
+  → #/module/people (147ms)
+  → #/admin/people (154ms)
+  → #/admin/training (141ms)
+  → #/admin/people (149ms)
+  → #/admin/training (140ms)
+  → #/admin/announce (136ms)
+  → #/home (159ms)
+  → #/module/compliance/payroll (142ms)
+  → #/admin/people (152ms)
+  → #/module/jobaids (139ms)
+  → #/admin/add (8131ms)
+  → #/admin/announce (142ms)
+  → #/admin/import (146ms)
+  → #/module/shoutouts (141ms)
+  → #/account (139ms)
+  → #/admin/people (149ms)
+  → #/admin/person (8126ms)
+  → #/module/training (143ms)
+  → #/events (167ms)
+  → #/events/past (139ms)
+  → #/events/evseed1 (157ms)
+  → #/home (171ms)
+  → #/module/links (146ms)
+  → #/module/people (148ms)
+  → #/module/training (146ms)
+  → #/module/compliance (149ms)
+  → #/module/compliance/payroll (157ms)
+  → #/resources (170ms)
+  → #/resources/c/mental_emotional_health (149ms)
+  → #/resources/s/food (161ms)
+  → #/module/report (153ms)
+  → #/module/jobaids (139ms)
+  → #/module/shoutouts (142ms)
+  → #/module/legal (162ms)
+  → #/module/design-system (156ms)
+  → #/account (142ms)
+  → #/notice (163ms)
+  → #/module/initiatives (150ms)
+  → #/module/changelog (154ms)
+  → #/person/robinalva@wisc.edu (144ms)
+  → quiz:overview (148ms)
+  → quiz:payroll (148ms)
+  → #/events (149ms)
+  → #/events/past [context recycled] (2904ms)
+  → #/events/evseed1 (150ms)
+  → #/area/engagement (149ms)
+  → #/area/programs (138ms)
+  → #/area/wellness (143ms)
+  → #/area/business (138ms)
+  → #/area/executive (151ms)
+  → #/module/skills-guide (214ms)
+  → #/module/legal/a11y (159ms)
+  → #/module/ai-policy (145ms)
+  → #/module/help (157ms)
+  → #/admin (144ms)
+  → #/admin/addperson (148ms)
+  → #/admin/announce (144ms)
+  → #/admin/backup (138ms)
+  → #/admin/contacts (146ms)
+  → #/admin/editlog (144ms)
+  → #/admin/eventroles (149ms)
+  → #/admin/events (147ms)
+  → #/admin/eventsfile (140ms)
+  → #/admin/eventtypes (145ms)
+  → #/admin/eventweekly (150ms)
+  → #/admin/import (147ms)
+  → #/admin/links (153ms)
+  → #/admin/notice (160ms)
+  → #/admin/people (153ms)
+  → #/admin/person/blairholl@wisc.edu (154ms)
+  → #/admin/resources (148ms)
+  → #/admin/section/content (145ms)
+  → #/admin/section/events (139ms)
+  → #/admin/section/people (139ms)
+  → #/admin/section/system (141ms)
+  → #/admin/section/training (144ms)
+  → #/admin/signin (145ms)
+  → #/admin/tidy (143ms)
+  → #/admin/training (148ms)
+  → #/admin/trainingrecords (154ms)
+  → #/admin/yearsetup (144ms)
+P1 [gate] the Resource Finder search box never rendered, so its nothing-matches state was not driven  — #res-q missing at #/module/resources
+P1 [2.4.11] focused control is fully covered on #/home  — Badger Supports
+P1 [2.4.11] focused control is fully covered on #/home  — Home
+P1 [2.4.11] focused control is fully covered on #/module/compliance/payroll  — Badger Supports
+P1 [2.4.11] focused control is fully covered on #/module/compliance/payroll  — Home
+P1 [2.4.11] focused control is fully covered on #/admin/training  — Badger Supports
+P1 [2.4.11] focused control is fully covered on #/admin/training  — Home
+P1 [layout] two siblings are drawn on top of each other on #/admin/person/blairholl@wisc.edu  — card :: muted over scope-note
+P1 [App#5] icon-only control with no name on #/resources  — rf-arrow rf-arrow-l
+P1 [App#5] icon-only control with no name on #/resources  — rf-arrow rf-arrow-r
+P1 [App#5] icon-only control with no name on #/resources/c/mental_emotional_health  — rf-arrow rf-arrow-l
+P1 [App#5] icon-only control with no name on #/resources/c/mental_emotional_health  — rf-arrow rf-arrow-r
+P1 [App#5] icon-only control with no name on #/resources/s/food  — rf-arrow rf-arrow-l
+P1 [App#5] icon-only control with no name on #/resources/s/food  — rf-arrow rf-arrow-r
+P1 [App#5] icon-only control with no name on resources:filtered  — rf-arrow rf-arrow-l
+P1 [App#5] icon-only control with no name on resources:filtered  — rf-arrow rf-arrow-r
+P1 [App#5] icon-only control with no name on resources:empty  — rf-arrow rf-arrow-l
+P1 [App#5] icon-only control with no name on resources:empty  — rf-arrow rf-arrow-r
+P1 [contract] no event type on #/events carries an ev-t-* class, so this check did not run  — a selector that matches nothing is a finding, not a pass
+P1 [contract] no --evT-* token resolved on #/events, so the Roles check did not run  — a check that cannot read its own reference values is not a pass
+P1 [contract] no event type on #/events/past carries an ev-t-* class, so this check did not run  — a selector that matches nothing is a finding, not a pass
+P1 [contract] no --evT-* token resolved on #/events/past, so the Roles check did not run  — a check that cannot read its own reference values is not a pass
+P1 [contract] no event type on #/events/evseed1 carries an ev-t-* class, so this check did not run  — a selector that matches nothing is a finding, not a pass
+P1 [contract] no --evT-* token resolved on #/events/evseed1, so the Roles check did not run  — a check that cannot read its own reference values is not a pass
+P1 [1.4.3] contrast below AA on #/module/compliance  — SPAN 1.79<4.5 "Step"
+P1 [1.4.3] contrast below AA on #/module/compliance  — SPAN 2.79<4.5 "Step"
+P1 [1.4.3] contrast below AA on #/events  — SMALL 3.50<4.5 "to 7 PM"
+P1 [1.4.3] contrast below AA on #/events  — SMALL 3.50<4.5 "to 6 PM"
+P1 [1.4.3] contrast below AA on #/events/evseed1  — SMALL 3.50<4.5 "to 7 PM"
+P1 [1.4.3] contrast below AA on #/events/evseed1  — SMALL 3.50<4.5 "to 6 PM"
+P1 [1.4.3] contrast below AA on #/area/engagement  — H1 1.07<3 "Engagement"
+P1 [1.4.3] contrast below AA on #/area/engagement  — P 1.07<4.5 "Engagement manages the"
+P1 [1.4.3] contrast below AA on #/area/programs  — H1 1.07<3 "Programs"
+P1 [1.4.3] contrast below AA on #/area/programs  — P 1.07<4.5 "Programs manages Works"
+P1 [1.4.3] contrast below AA on #/area/wellness  — H1 1.07<3 "Wellness & Support"
+P1 [1.4.3] contrast below AA on #/area/wellness  — P 1.07<4.5 "Wellness & Support ove"
+P1 [1.4.3] contrast below AA on #/area/business  — H1 1.07<3 "Business Development"
+P1 [1.4.3] contrast below AA on #/area/business  — P 1.07<4.5 "Business Development o"
+P1 [1.4.3] contrast below AA on #/area/executive  — H1 1.07<3 "Executive"
+P1 [1.4.3] contrast below AA on #/area/executive  — P 1.07<4.5 "The Executive Board se"
+P1 [1.4.3] contrast below AA on #/admin/training  — SPAN 1.31<4.5 "·"
+P1 [1.4.3] contrast below AA on #/admin/training  — SPAN 1.31<4.5 "·"
+P1 [gate] the Resource Finder search box never rendered, so its nothing-matches state was not driven  — #res-q missing at #/module/resources
+P2 [2.5.8] target under 24px on #/home  — Open@63x23
+P2 [2.5.8] target under 24px on #/home  — Open@63x23
+P2 [2.5.8] target under 24px on #/home  — Open@63x23
+P2 [2.5.8] target under 24px on #/resources  — 608-265-5600@96x22
+P2 [2.5.8] target under 24px on #/resources  — 608-852-9533@94x22
+P2 [2.5.8] target under 24px on #/resources  — 608-265-5600@96x22
+P2 [2.5.8] target under 24px on #/resources/c/mental_emotional_health  — 608-265-5600@96x22
+P2 [2.5.8] target under 24px on #/resources/c/mental_emotional_health  — 608-852-9533@94x22
+P2 [2.5.8] target under 24px on #/resources/c/mental_emotional_health  — 608-265-5600@96x22
+P2 [2.5.8] target under 24px on #/resources/s/food  — 608-442-8815@94x22
+P2 [2.5.8] target under 24px on #/resources/s/food  — 608-258-3160@92x22
+P2 [2.5.8] target under 24px on #/resources/s/food  — 608-241-1574@88x22
+P2 [2.5.8] target under 24px on #/area/programs  — View All@78x24
+P2 [2.5.8] target under 24px on resources:filtered  — 608-265-5600@96x22
+P2 [2.5.8] target under 24px on resources:filtered  — 608-852-9533@94x22
+P2 [2.5.8] target under 24px on resources:filtered  — 608-265-5600@96x22
+P2 [2.5.8] target under 24px on resources:empty  — 608-265-5600@96x22
+P2 [2.5.8] target under 24px on resources:empty  — 608-852-9533@94x22
+P2 [2.5.8] target under 24px on resources:empty  — 608-265-5600@96x22
+P2 [2.5.8] target under 24px on #/admin/notice  — ?@206x18
+P2 [2.5.8] target under 24px on #/admin/notice  — ?@206x18
+P2 [2.5.8] target under 24px on #/admin/notice  — ?@206x18
+P2 [2.5.8] target under 24px on #/admin/trainingrecords  — Aoife Donnelly@109x23
+P2 [2.5.8] target under 24px on #/admin/trainingrecords  — Aubrey Rasmussen@143x23
+P2 [2.5.8] target under 24px on #/admin/trainingrecords  — Bellamy Sandoval@132x23
+P2 [2.4.2] document title does not name the page on #/resources  — Badger Supports Intranet
+P2 [2.4.2] document title does not name the page on #/resources/c/mental_emotional_health  — Badger Supports Intranet
+P2 [2.4.2] document title does not name the page on #/resources/s/food  — Badger Supports Intranet
+P2 [H4] route does not have exactly one h1: #/module/skills-guide  — n=0
+P2 [2.4.2] document title does not name the page on resources:filtered  — Badger Supports Intranet
+P2 [2.4.2] document title does not name the page on resources:empty  — Badger Supports Intranet
+P2 [App#9] junk-drawer nav label  — Resources
+P2 [NN/g] page runs long with no way through on #/module/legal  — 18700px, cap 6300 (has a filter or jump list)
+P2 [NN/g] page runs long with no way through on #/module/design-system  — 14538px, cap 6300 (has a filter or jump list)
+P2 [NN/g] page runs long with no way through on #/module/changelog  — 8895px, cap 6300 (has a filter or jump list)
+P2 [NN/g] page runs long with no way through on #/module/legal/a11y  — 18700px, cap 6300 (has a filter or jump list)
+P2 [NN/g] page runs long with no way through on #/admin/links  — 5884px, cap 2700 (prose)
+P2 [NN/g] page runs long with no way through on #/admin/notice  — 3902px, cap 2700 (prose)
+P2 [NN/g] page runs long with no way through on #/admin/people  — 7707px, cap 6300 (has a filter or jump list)
+P2 [NN/g] page runs long with no way through on #/admin/person/blairholl@wisc.edu  — 3759px, cap 2700 (prose)
+
+83 findings (0 P0, 43 P1, 40 P2)

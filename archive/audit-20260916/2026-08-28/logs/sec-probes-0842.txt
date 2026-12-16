@@ -1,0 +1,13 @@
+# sec-probes — http://127.0.0.1:8888
+
+CONFIRMED   SPILL-1  super spillDesk -> {"ok":false,"error":"Something went wrong. Try again."} (expected a 500 generic error: personOf is undefined at content.mjs:300)
+not-repro   SEC-001  adminSaveTrainingPlan {__proto__:{off,add}} -> ok:true; member assigned 2 -> 2 (a change with no direct assignment = Object.prototype polluted)
+INFO        SEC-001b  follow-up adminAssignTraining ok:true err:
+CONFIRMED   SEC-007  adminSaveArea card url stored as: "javascript:alert(document.cookie)" (server does not run normalizeWebUrl; app.js:16860 writes it into href)
+CONFIRMED   AUTH-001  director reset a MEMBER's password; code returned in clear = yes; victim signed in with it = true (no TTL column exists; expiry can only be documented). A director resetting another DIRECTOR is the escalation — matrix shows adminResetPassword OK for a director on any non-super target.
+CONFIRMED   AUTH-001b  director reset ANOTHER DIRECTOR (areadir) -> ok:true code:returned (only a super target is refused)
+CONFIRMED   AUTH-002  resume with a remember token succeeded with NO geo argument and no country check (login has one at api.mjs:214; resume at :259-281 has none). A remembered device signs in from anywhere.
+CONFIRMED   DATA-001  styles["home:hero"] stored as "[object Object]" (content.mjs:2072 String(raw) over an object)
+CONFIRMED   AUTH-003  director adminSaveOverrides ok:true applied:["home:heroTitle"] (UI shows the pencil to supers only; server tier is admin)
+
+# done.

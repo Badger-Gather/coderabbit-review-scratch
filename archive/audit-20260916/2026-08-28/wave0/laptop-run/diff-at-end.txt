@@ -1,0 +1,22 @@
+ MAP.md                                             | 103 ++--
+ QUEUE.md                                           |   1 +
+ netlify.toml                                       |  49 ++
+ netlify/actions/content.mjs                        | 111 +++-
+ netlify/actions/people.mjs                         |  40 +-
+ netlify/actions/training.mjs                       |  23 +
+ .../migrations/012_reset_expiry/migration.sql      |  43 ++
+ netlify/functions/api.mjs                          |  48 +-
+ netlify/lib/auth.mjs                               |  84 +++-
+ netlify/lib/csv.mjs                                |  29 +-
+ netlify/lib/editlog.mjs                            |  13 +-
+ netlify/lib/fields.mjs                             |  19 +-
+ netlify/lib/merge.mjs                              |  15 +
+ netlify/lib/safekey.mjs                            |  95 ++++
+ ops/check.mjs                                      |  28 ++
+ ops/p14_cardhref.mjs                               | 136 +++++
+ ops/p15_resetexpiry.mjs                            | 121 +++++
+ ops/p16_csvformula.mjs                             | 197 ++++++++
+ ops/p1_order.mjs                                   |  42 +-
+ ops/suite_safety.mjs                               | 558 +++++++++++++++++++++
+ repo/assets/js/app.js                              | 200 +++++++-
+ 21 files changed, 1836 insertions(+), 119 deletions(-)

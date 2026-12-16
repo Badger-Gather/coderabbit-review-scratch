@@ -1,0 +1,126 @@
+# permission matrix — http://127.0.0.1:8888 — 114 actions
+# tiers: user 34 · super 20 · admin 54 · area 1 · public 5
+# roster dry run: created 7 updated 0 rejected 0; problems: none
+# roster apply: imported 7
+# grantee grants: events,announcements,links,workshops,resources,contacts
+
+action                   tier    signedou member   grantee  src      director areadir  super    deact   
+bootstrap                public  ref      ref      ref      ref      ref      ref      ref      ref     
+forget                   public  OK       OK       OK       OK       OK       OK       OK       OK      
+login                    public  ref      ref      ref      ref      ref      ref      ref      ref     
+noticeDoc                public  OK       OK       OK       OK       OK       OK       OK       OK      
+resume                   public  ref      ref      ref      ref      ref      ref      ref      ref     
+acceptNotice             user    auth     OK       OK       OK       OK       OK       OK       auth    
+announcements            user    auth     OK       OK       OK       OK       OK       OK       auth    
+areaContent              user    auth     OK       OK       OK       OK       OK       OK       auth    
+boot                     user    auth     OK       OK       OK       OK       OK       OK       auth    
+changePassword           user    auth     ref      ref      ref      ref      ref      ref      auth    
+complete                 user    auth     ref      ref      ref      ref      ref      ref      auth    
+completeRequirement      user    auth     ref      ref      ref      ref      ref      ref      auth    
+contacts                 user    auth     OK       OK       OK       OK       OK       OK       auth    
+deleteShoutout           user    auth     ref      ref      ref      ref      ref      ref      auth    
+directory                user    auth     OK       OK       OK       OK       OK       OK       auth    
+events                   user    auth     OK       OK       OK       OK       OK       OK       auth    
+fieldRegistry            user    auth     OK       OK       OK       OK       OK       OK       auth    
+history                  user    auth     auth     auth     auth     auth     auth     auth     auth    
+homeEvents               user    auth     auth     auth     auth     auth     auth     auth     auth    
+linkRegistry             user    auth     auth     auth     auth     auth     auth     auth     auth    
+me                       user    auth     auth     auth     auth     auth     auth     auth     auth    
+moduleContent            user    auth     auth     auth     auth     auth     auth     auth     auth    
+noticeState              user    auth     auth     auth     auth     auth     auth     auth     auth    
+overrides                user    auth     auth     auth     auth     auth     auth     auth     auth    
+postShoutout             user    auth     auth     auth     auth     auth     auth     auth     auth    
+quiz                     user    auth     auth     auth     auth     auth     auth     auth     auth    
+removePhoto              user    auth     auth     auth     auth     auth     auth     auth     auth    
+resources                user    auth     auth     auth     auth     auth     auth     auth     auth    
+savePref                 user    auth     auth     auth     auth     auth     auth     auth     auth    
+savePrefObject           user    auth     auth     auth     auth     auth     auth     auth     auth    
+saveProgress             user    auth     auth     auth     auth     auth     auth     auth     auth    
+setEventInterest         user    auth     auth     auth     auth     auth     auth     auth     auth    
+setPhoto                 user    auth     auth     auth     auth     auth     auth     auth     auth    
+shoutouts                user    auth     auth     auth     auth     auth     auth     auth     auth    
+spillDesk                user    auth     auth     auth     auth     auth     auth     auth     auth    
+trainingPlan             user    auth     auth     auth     auth     auth     auth     auth     auth    
+uncomplete               user    auth     auth     auth     auth     auth     auth     auth     auth    
+wallNotes                user    auth     auth     auth     auth     auth     auth     auth     auth    
+workshops                user    auth     auth     auth     auth     auth     auth     auth     auth    
+adminSaveArea            area    auth     REF:dir  REF:dir  REF:dir  REF:super OK       OK       auth    
+adminAddEventRole        admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminAddEventType        admin   auth     REF:dir  REF:dir  REF:dir  OK       ref      ref      auth    
+adminAddRequirement      admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminAssignTraining      admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminDeleteAnnouncement  admin   auth     REF:dir  OK       REF:dir  OK       OK       OK       auth    
+adminDeleteRequirement   admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminDuplicateEvent      admin   auth     REF:dir  ref      REF:dir  ref      ref      ref      auth    
+adminEdits               admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminEditsCsv            admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminEventPurgeStatus    admin   auth     REF:dir  OK       REF:dir  OK       OK       OK       auth    
+adminFieldValues         admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminHideEvent           admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminImportContacts      admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminImportPeople        admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminImportResources     admin   auth     REF:dir  ref      REF:dir  ref      ref      ref      auth    
+adminImportTrainingPlan  admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminMarkTraining        admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminNoticeCsv           admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminNoticeDocCsv        admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminNoticeDocImport     admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminNoticeStatus        admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminNoticeVersion       admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminNoticeVersions      admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminPerson              admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminPostAnnouncement    admin   auth     REF:dir  ref      REF:dir  ref      ref      ref      auth    
+adminResetPassword       admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminResourcesCsv        admin   auth     REF:dir  OK       REF:dir  OK       OK       OK       auth    
+adminRollbackEvents      admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminRollbackResources   admin   auth     REF:dir  ref      REF:dir  ref      ref      ref      auth    
+adminRoster              admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminRosterExport        admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminSaveContacts        admin   auth     REF:dir  OK       REF:dir  OK       OK       OK       auth    
+adminSaveEvent           admin   auth     REF:dir  OK       REF:dir  OK       OK       OK       auth    
+adminSaveHomeEvents      admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminSaveLinks           admin   auth     REF:dir  ref      REF:dir  ref      ref      ref      auth    
+adminSaveNotice          admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminSaveOverrides       admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminSavePerson          admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminSaveQuiz            admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminSaveResources       admin   auth     REF:dir  ref      REF:dir  ref      ref      ref      auth    
+adminSaveTrainingPlan    admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminSaveWeeklyMeeting   admin   auth     REF:dir  REF:dir  REF:dir  ref      ref      ref      auth    
+adminSaveWorkshops       admin   auth     REF:dir  ref      REF:dir  ref      ref      ref      auth    
+adminSetActive           admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminSetEventFull        admin   auth     REF:dir  ref      REF:dir  ref      ref      ref      auth    
+adminSignins             admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminText                admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminTrainingCsv         admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminTrainingMatrix      admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+adminWithdrawEvent       admin   auth     REF:dir  ref      REF:dir  ref      ref      ref      auth    
+eventVersions            admin   auth     REF:dir  REF:dir  REF:dir  OK       OK       OK       auth    
+rateStatus               admin   auth     auth     auth     auth     auth     auth     auth     auth    
+resourceVersions         admin   auth     auth     auth     auth     auth     auth     auth     auth    
+sheetUrl                 admin   auth     auth     auth     auth     auth     auth     auth     auth    
+adminAddAlias            super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super OK       auth    
+adminAdoptShippedNotice  super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super ref      auth    
+adminEventsCsv           super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super OK       auth    
+adminImportEvents        super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super ref      auth    
+adminImportLinks         super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super ref      auth    
+adminMarkYearSetup       super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super ref      auth    
+adminMergePeople         super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super ref      auth    
+adminRemoveAlias         super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super OK       auth    
+adminRollbackSite        super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super ref      auth    
+adminSaveEventTaxonomies super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super OK       auth    
+adminSaveSpillDesk       super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super OK       auth    
+adminSetGrants           super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super OK       auth    
+adminSetLinkHidden       super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super ref      auth    
+adminSetPersonArea       super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super OK       auth    
+adminSetTier             super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super OK       auth    
+adminSigninsIps          super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super ref      auth    
+adminSnapshotSite        super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super OK       auth    
+adminTidyRoster          super   auth     REF:dir  REF:dir  REF:dir  REF:super REF:super OK       auth    
+siteVersions             super   auth     auth     auth     auth     auth     auth     auth     auth    
+yearSetup                super   auth     auth     auth     auth     auth     auth     auth     auth    
+
+# ---- flags ----
+# grantee OK on: adminDeleteAnnouncement, adminEventPurgeStatus, adminResourcesCsv, adminSaveContacts, adminSaveEvent
+# src OK on (beyond user): 
+# done.

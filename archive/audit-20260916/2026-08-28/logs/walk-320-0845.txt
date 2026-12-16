@@ -1,0 +1,20 @@
+# walk — 6 addresses × 320 — folded preview, signed in as the demo director
+
+## paint: 6/6 painted own text; blank: none
+## console errors: 0 route/width pairs
+## h1: 0 addresses with != 1 <h1> (at 320): all exactly 1
+
+## contrast sweep — 3 distinct failing text tuples; 16 text-over-image samples reported UNMEASURABLE (over a photo/gradient)
+   3.5:1 (need 4.5) 14px  "to 7 PM"  fg rgb(92, 87, 85) on rgb(152,186,213)  [#/events@320]
+   3.5:1 (need 4.5) 14px  "to 6 PM"  fg rgb(92, 87, 85) on rgb(152,186,213)  [#/events@320]
+   3.5:1 (need 4.5) 14px  "to 6:30 PM"  fg rgb(92, 87, 85) on rgb(152,186,213)  [#/events@320]
+
+## focus stops (coarse) & DOM & timing — 320 width
+   #/module/legal                     stops  85 (zero-box 27)  nodes  473  ~652ms  primary none
+   #/resources                        stops 153 (zero-box 57)  nodes  646  ~651ms  primary ok
+   #/admin/people                     stops 196 (zero-box 27)  nodes 1104  ~652ms  primary none
+   #/events                           stops 119 (zero-box 27)  nodes  487  ~652ms  primary ok
+   #/home                             stops 102 (zero-box 25)  nodes  437  ~652ms  primary ok
+   #/module/training                  stops  46 (zero-box 25)  nodes   93  ~652ms  primary ok
+
+# done. per-address data in logs/walk-data-*.json

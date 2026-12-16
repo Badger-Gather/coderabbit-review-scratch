@@ -1,0 +1,15 @@
+
+Where a plain-text value lands
+========================================================================
+escaped by the caller (esc(edt(…)))     131
+raw, between tags (element content)     1039
+raw, INSIDE a tag (attribute position)  9
+  repo/assets/js/app.js:12819   …-dlg-t"></h2><button type="button" class="rs-dlg-x" id="" aria-label="
+  repo/assets/js/app.js:15393   …"btn btn-icon btn-pencil psg-dlg-edit" aria-label="psg:lab:editEdit  
+  repo/assets/js/app.js:15529   …ss="dp-mods">soonexternal#/module/diva< class="dp-mod" href=""external
+  repo/assets/js/app.js:15818   …file.</span><a class="btn btn-secondary btn-compact dp-who-do" href=""
+  repo/assets/js/app.js:17078   …-list">soonexternal#/module/diva< class="res res-soon" href=""external
+  repo/assets/js/app.js:17136   …</span><span class="contact-need"></span><a class="contact-do" href=""
+  repo/assets/js/app.js:17248   … data-edit=""#/#adiv< data-block="acard:" class="acard acard-" href=""
+  repo/assets/js/app.js:19920   …</span><span class="contact-need"></span><a class="contact-do" href=""
+  repo/assets/js/app.js:20570   …rs-card" data-block="res:" data-nostamp><h3 class="rs-name"><a href=""

@@ -1,0 +1,42 @@
+436d1cf A resource name a director types can no longer run as code on a member's screen
+?? docs/audit/
+?? node_modules
+ MAP.md                      |  73 ++++----
+ netlify/actions/content.mjs |  47 ++++-
+ ops/check.mjs               |  10 ++
+ ops/p17_storedtext.mjs      | 408 ++++++++++++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js       | 104 ++++++++---
+ 5 files changed, 585 insertions(+), 57 deletions(-)
+commit 436d1cf924667bd5593af252f72eebc03bcce0fc
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Sun Aug 30 20:54:07 2026 -0500
+
+    A resource name a director types can no longer run as code on a member's screen
+    
+    The site's plain-text helper only cleaned a saved wording edit. The value the page
+    handed it — a resource name, a resource description, a link label — came back
+    untouched and was painted as markup, so a director could save a name that ran
+    script in every signed-in member's browser on Home, Wellness, Business
+    Development, Programs and Executive. Any director could do it; nothing on the way
+    in looked at the characters in a name.
+    
+    Both halves now refuse to store a name, a description or a link label containing
+    < or >, and the helper strips them on the way out as well, so a value already in
+    the database is drawn as plain words rather than obeyed. Seventeen places that
+    paint an element on purpose now say so at the call site. Names with an ampersand,
+    a slash or quotation marks are unaffected.
+    
+    This is the same fault as the directorate-card link fixed on 28 August, on a
+    different store. ops/p17_storedtext.mjs runs the helper, the three renderers and
+    both halves of the save rule over the same payloads.
+
+ MAP.md                      |  73 ++++----
+ netlify/actions/content.mjs |  47 ++++-
+ ops/check.mjs               |  10 ++
+ ops/p17_storedtext.mjs      | 408 ++++++++++++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js       | 104 ++++++++---
+ 5 files changed, 585 insertions(+), 57 deletions(-)
+
+--- appended after this log was taken ---
+The commit message was reworded (REPORT.md §9 — it named Home, which is not an affected
+screen). Tree unchanged; only the message differs. 436d1cf924667bd5593af252f72eebc03bcce0fc became 60f30c61a6dbf027e7e6f8990e121ffc981802be.

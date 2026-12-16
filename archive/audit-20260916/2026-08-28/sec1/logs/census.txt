@@ -1,0 +1,5 @@
+resources.json — 304 records
+link-registry.json — 75 entries
+registry.json — 26 modules, 6 areas
+
+fields carrying < or > : 0

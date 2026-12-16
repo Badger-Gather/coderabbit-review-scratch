@@ -1,0 +1,21 @@
+
+DEFAULTS THAT ARE MARKUP ON PURPOSE — 18
+========================================================================
+repo/assets/js/app.js:2624  RAW  edt("app:signin:option-value-us-united-states", '<option value="US">United States (allowed)</option><option value="CA">Canada (blocked)</o)
+repo/assets/js/app.js:14147  RAW  edt("app:home:div-class-grid-grid-3", '<div class="grid grid-3">')
+repo/assets/js/app.js:15158  RAW  edt("app:area:div-id-area-own-div", '<div id="area-own"></div>')
+repo/assets/js/app.js:16019  RAW  edt("app:area:div-id-area-own-div", '<div id="area-own"></div>')
+repo/assets/js/app.js:16072  RAW  edt("app:area:div-id-area-own-div", '<div id="area-own"></div>')
+repo/assets/js/app.js:16252  RAW  edt("app:area:div-id-area-own-div", '<div id="area-own"></div>')
+repo/assets/js/app.js:16632  RAW  edt("app:area:div-id-area-own-div", '<div id="area-own"></div>')
+repo/assets/js/app.js:16922  RAW  edt("app:area:div-id-area-own-div", '<div id="area-own"></div>')
+repo/assets/js/app.js:16996  RAW  edt("app:area:div-id-area-own-div", '<div id="area-own"></div>')
+repo/assets/js/app.js:17522  RAW  edt("app:contactWho:span-class-contact-via-nobody", '<span class="contact-via">No exact owner assigned; this request belongs to the directorat)
+repo/assets/js/app.js:24607  RAW  edt("app:trackModule:div-id-step-slot-div", '<div id="step-slot"></div></div>')
+repo/assets/js/app.js:25252  RAW  edt("app:formula:p-class-fx-def-fx", '<p class="fx-def fx-a"><strong>$1</strong>')
+repo/assets/js/app.js:25253  RAW  edt("app:formula:p-class-fx-def-fx-2", '<p class="fx-def fx-b"><strong>$1</strong>')
+repo/assets/js/app.js:25254  RAW  edt("app:formula:p-class-fx-def-fx-3", '<p class="fx-def fx-c"><strong>$1</strong>')
+repo/assets/js/app.js:25275  RAW  edt("app:linkify:a-href-mailto-1-1", '<a href="mailto:$1">$1</a>')
+repo/assets/js/app.js:25277  RAW  edt("app:linkify:a-href-tel-1-1", '<a href="tel:$1">$1</a>')
+repo/assets/js/app.js:29031  RAW  edt("app:refreshPersonPlan:span-class-state-state-none", '<span class="state state-none">Not assigned</span>')
+repo/assets/js/app.js:32553  RAW  edt("app:paint:span-class-ct-via-by", ' <span class="ct-via">by directorate, not by title</span>')

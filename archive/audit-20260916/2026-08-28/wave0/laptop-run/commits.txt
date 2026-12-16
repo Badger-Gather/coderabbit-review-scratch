@@ -1,0 +1,9 @@
+2333fd1 Only a super admin can change the words on a page
+4642242 The site starts telling us what a locked-down browser policy would break
+7e0a7a8 A downloaded spreadsheet opens as words, not as instructions
+35738b5 A colour or a size a director sets is saved as a colour or a size
+dfef27c Coming back to a remembered device follows the same country rule as signing in
+10ae873 A director resets a member's password, and the code stops working the same day
+880e930 A name typed into a request cannot reach into how the site works
+2c0fd71 A directorate card's link has to be a web address
+6d2830b The SPILL Response Coordinator's desk loads again

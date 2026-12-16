@@ -1,0 +1,6 @@
+model=opus
+effort=xhigh
+probe-model=sonnet
+session-id=0482fd2a-e70b-41ac-9d19-2b4ff0d4a930
+branch=sec1-20260831
+worktree=/Users/nicholassinn/bsi-sec1/2026-08-28/tree

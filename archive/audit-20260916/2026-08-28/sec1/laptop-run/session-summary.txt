@@ -1,0 +1,1 @@
+killed by the harness at 20:57 CDT while finalising; step 6 completed by hand — session-result.json is empty because the claude -p process never exited normally

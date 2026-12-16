@@ -1,0 +1,297 @@
+THE TREE AS PUBLISHED (HEAD), with only plainOnly/hasMarkup added so the check loads.
+Nothing calls them: edt(), checkResources and both link saves are the shipped ones.
+
+
+What a director's saved text may put on a member's page
+================================================================
+  ok   app.js still defines esc
+  ok   app.js still defines plainOnly
+  ok   app.js still defines hasMarkup
+  ok   app.js still defines tc
+  ok   app.js still defines tcHead
+  ok   app.js still defines ed
+  ok   app.js still defines edt
+  ok   app.js still defines edb
+  ok   app.js still defines edbh
+  ok   app.js still defines edfb
+  ok   app.js still defines TC_SMALL
+  ok   app.js still defines TC_TAGS
+  ok   app.js still defines EXEC_DOCS
+  ok   app.js still defines visibleResources
+  ok   app.js still defines visibleResource
+  ok   app.js still defines dpFeaturedIds
+  ok   app.js still defines dpRrrCard
+  ok   app.js still defines dpFeatured
+  ok   app.js still defines dpAuthority
+  ok   the lifted helpers and renderers load
+  ok   the Recognize/Respond/Refer card on Wellness — it draws the card at all
+ FAIL  the Recognize/Respond/Refer card on Wellness — the audit's payload, verbatim: the stored name adds no tag
+         < 23 vs 22, > 23 vs 22, on…= 1 vs 0
+         ass="dp-rrr-t" data-edit="res:recognize-respond-refer:name">Pantry<img src=x onerror="alert(document.cookie)"></span><span class="dp-rrr-d" data-edit="res:recognize-respond-refer:what">Support for a student in distress</span></span><span class="dp-rrr-go" data
+  ok   the Recognize/Respond/Refer card on Wellness — the audit's payload, verbatim: the card is still on the page
+ FAIL  the Recognize/Respond/Refer card on Wellness — an unterminated tag — the page supplies the >: the stored name adds no tag
+         < 23 vs 22, > 22 vs 22, on…= 1 vs 0
+         ass="dp-rrr-t" data-edit="res:recognize-respond-refer:name">Pantry<img src=x onerror=alert(1)</span><span class="dp-rrr-d" data-edit="res:recognize-respond-refer:what">Support for a student in distress</span></span><span class="dp-rrr-go" data-edit="area:welln
+  ok   the Recognize/Respond/Refer card on Wellness — an unterminated tag — the page supplies the >: the card is still on the page
+ FAIL  the Recognize/Respond/Refer card on Wellness — the same, with the space that keeps the handler whole: the stored name adds no tag
+         < 23 vs 22, > 22 vs 22, on…= 1 vs 0
+         ass="dp-rrr-t" data-edit="res:recognize-respond-refer:name">Pantry<img src=x onerror=alert(1) </span><span class="dp-rrr-d" data-edit="res:recognize-respond-refer:what">Support for a student in distress</span></span><span class="dp-rrr-go" data-edit="area:well
+  ok   the Recognize/Respond/Refer card on Wellness — the same, with the space that keeps the handler whole: the card is still on the page
+ FAIL  the Recognize/Respond/Refer card on Wellness — a script element: the stored name adds no tag
+         < 24 vs 22, > 24 vs 22, on…= 0 vs 0
+         ass="dp-rrr-t" data-edit="res:recognize-respond-refer:name">Pantry<script>alert(1)</script></span><span class="dp-rrr-d" data-edit="res:recognize-respond-refer:what">Support for a student in distress</span></span><span class="dp-rrr-go" data-edit="area:wellnes
+  ok   the Recognize/Respond/Refer card on Wellness — a script element: the card is still on the page
+ FAIL  the Recognize/Respond/Refer card on Wellness — an element with a load handler: the stored name adds no tag
+         < 23 vs 22, > 23 vs 22, on…= 1 vs 0
+         ass="dp-rrr-t" data-edit="res:recognize-respond-refer:name">Pantry<svg onload=alert(1)></span><span class="dp-rrr-d" data-edit="res:recognize-respond-refer:what">Support for a student in distress</span></span><span class="dp-rrr-go" data-edit="area:wellness:rr
+  ok   the Recognize/Respond/Refer card on Wellness — an element with a load handler: the card is still on the page
+ FAIL  the Recognize/Respond/Refer card on Wellness — a tag nested inside a tag: the stored name adds no tag
+         < 24 vs 22, > 24 vs 22, on…= 1 vs 0
+         ass="dp-rrr-t" data-edit="res:recognize-respond-refer:name">Pantry<im<img src=x onerror=alert(1)>g src=x onerror=alert(1)></span><span class="dp-rrr-d" data-edit="res:recognize-respond-refer:what">Support for a student in distress</span></span><span class="dp-
+  ok   the Recognize/Respond/Refer card on Wellness — a tag nested inside a tag: the card is still on the page
+ FAIL  the Recognize/Respond/Refer card on Wellness — newlines where the spaces would be: the stored name adds no tag
+         < 23 vs 22, > 23 vs 22, on…= 1 vs 0
+         ass="dp-rrr-t" data-edit="res:recognize-respond-refer:name">Pantry<img src=x onerror=alert(1)></span><span class="dp-rrr-d" data-edit="res:recognize-respond-refer:what">Support for a student in distress</span></span><span class="dp-rrr-go" data-edit="area:well
+  ok   the Recognize/Respond/Refer card on Wellness — newlines where the spaces would be: the card is still on the page
+ FAIL  the Recognize/Respond/Refer card on Wellness — a link with a script address: the stored name adds no tag
+         < 24 vs 22, > 24 vs 22, on…= 0 vs 0
+         ass="dp-rrr-t" data-edit="res:recognize-respond-refer:name">Pantry<a href="javascript:alert(1)">go</a></span><span class="dp-rrr-d" data-edit="res:recognize-respond-refer:what">Support for a student in distress</span></span><span class="dp-rrr-go" data-edit="a
+  ok   the Recognize/Respond/Refer card on Wellness — a link with a script address: the card is still on the page
+ FAIL  the Recognize/Respond/Refer card on Wellness — hidden in a comment: the stored name adds no tag
+         < 24 vs 22, > 24 vs 22, on…= 1 vs 0
+         ass="dp-rrr-t" data-edit="res:recognize-respond-refer:name">Pantry<!--<img src=x onerror=alert(1)>--></span><span class="dp-rrr-d" data-edit="res:recognize-respond-refer:what">Support for a student in distress</span></span><span class="dp-rrr-go" data-edit="ar
+  ok   the Recognize/Respond/Refer card on Wellness — hidden in a comment: the card is still on the page
+ FAIL  the Recognize/Respond/Refer card on Wellness — closing the renderer's own element first: the stored name adds no tag
+         < 25 vs 22, > 25 vs 22, on…= 1 vs 0
+         ass="dp-rrr-t" data-edit="res:recognize-respond-refer:name">Pantry</span><img src=x onerror=alert(1)><span></span><span class="dp-rrr-d" data-edit="res:recognize-respond-refer:what">Support for a student in distress</span></span><span class="dp-rrr-go" data-ed
+  ok   the Recognize/Respond/Refer card on Wellness — closing the renderer's own element first: the card is still on the page
+ FAIL  the Recognize/Respond/Refer card on Wellness — the same payload saved as a wording override adds no tag
+         ass="dp-rrr-t" data-edit="res:recognize-respond-refer:name">Pantry<img src=x onerror=alert(1)</span><span class="dp-rrr-d" data-edit="res:recognize-respond-refer:what">Pantry<img src=x onerror=alert(1)</span></span><span class="dp-rrr-go" data-edit="area:welln
+  ok   the Recognize/Respond/Refer card on Wellness — “Food & Shelter” still reads correctly
+  ok   the Recognize/Respond/Refer card on Wellness — “Open Seat Food Pantry” still reads correctly
+  ok   the Recognize/Respond/Refer card on Wellness — “The "Open Door" Project” still reads correctly
+  ok   the Recognize/Respond/Refer card on Wellness — “Peer Support — Drop-in” still reads correctly
+  ok   the Recognize/Respond/Refer card on Wellness — “24/7 Crisis Line” still reads correctly
+  ok   the Recognize/Respond/Refer card on Wellness — “Rent & Tenancy Help” still reads correctly
+  ok   Featured Resources on Wellness, Business Development and Programs — it draws the card at all
+ FAIL  Featured Resources on Wellness, Business Development and Programs — the audit's payload, verbatim: the stored name adds no tag
+         < 25 vs 24, > 25 vs 24, on…= 1 vs 0
+         ass="dp-res-t" data-edit="res:recognize-respond-refer:name">Pantry<img src=x onerror="alert(document.cookie)"></span><span class="dp-res-act" data-edit="app:area:open">Open<svg class="ic" aria-hidden="true"></svg></span></a></div></div></section>
+  ok   Featured Resources on Wellness, Business Development and Programs — the audit's payload, verbatim: the card is still on the page
+ FAIL  Featured Resources on Wellness, Business Development and Programs — an unterminated tag — the page supplies the >: the stored name adds no tag
+         < 25 vs 24, > 24 vs 24, on…= 1 vs 0
+         ass="dp-res-t" data-edit="res:recognize-respond-refer:name">Pantry<img src=x onerror=alert(1)</span><span class="dp-res-act" data-edit="app:area:open">Open<svg class="ic" aria-hidden="true"></svg></span></a></div></div></section>
+  ok   Featured Resources on Wellness, Business Development and Programs — an unterminated tag — the page supplies the >: the card is still on the page
+ FAIL  Featured Resources on Wellness, Business Development and Programs — the same, with the space that keeps the handler whole: the stored name adds no tag
+         < 25 vs 24, > 24 vs 24, on…= 1 vs 0
+         ass="dp-res-t" data-edit="res:recognize-respond-refer:name">Pantry<img src=x onerror=alert(1) </span><span class="dp-res-act" data-edit="app:area:open">Open<svg class="ic" aria-hidden="true"></svg></span></a></div></div></section>
+  ok   Featured Resources on Wellness, Business Development and Programs — the same, with the space that keeps the handler whole: the card is still on the page
+ FAIL  Featured Resources on Wellness, Business Development and Programs — a script element: the stored name adds no tag
+         < 26 vs 24, > 26 vs 24, on…= 0 vs 0
+         ass="dp-res-t" data-edit="res:recognize-respond-refer:name">Pantry<script>alert(1)</script></span><span class="dp-res-act" data-edit="app:area:open">Open<svg class="ic" aria-hidden="true"></svg></span></a></div></div></section>
+  ok   Featured Resources on Wellness, Business Development and Programs — a script element: the card is still on the page
+ FAIL  Featured Resources on Wellness, Business Development and Programs — an element with a load handler: the stored name adds no tag
+         < 25 vs 24, > 25 vs 24, on…= 1 vs 0
+         ass="dp-res-t" data-edit="res:recognize-respond-refer:name">Pantry<svg onload=alert(1)></span><span class="dp-res-act" data-edit="app:area:open">Open<svg class="ic" aria-hidden="true"></svg></span></a></div></div></section>
+  ok   Featured Resources on Wellness, Business Development and Programs — an element with a load handler: the card is still on the page
+ FAIL  Featured Resources on Wellness, Business Development and Programs — a tag nested inside a tag: the stored name adds no tag
+         < 26 vs 24, > 26 vs 24, on…= 1 vs 0
+         ass="dp-res-t" data-edit="res:recognize-respond-refer:name">Pantry<im<img src=x onerror=alert(1)>g src=x onerror=alert(1)></span><span class="dp-res-act" data-edit="app:area:open">Open<svg class="ic" aria-hidden="true"></svg></span></a></div></div></section>
+  ok   Featured Resources on Wellness, Business Development and Programs — a tag nested inside a tag: the card is still on the page
+ FAIL  Featured Resources on Wellness, Business Development and Programs — newlines where the spaces would be: the stored name adds no tag
+         < 25 vs 24, > 25 vs 24, on…= 1 vs 0
+         ass="dp-res-t" data-edit="res:recognize-respond-refer:name">Pantry<img src=x onerror=alert(1)></span><span class="dp-res-act" data-edit="app:area:open">Open<svg class="ic" aria-hidden="true"></svg></span></a></div></div></section>
+  ok   Featured Resources on Wellness, Business Development and Programs — newlines where the spaces would be: the card is still on the page
+ FAIL  Featured Resources on Wellness, Business Development and Programs — a link with a script address: the stored name adds no tag
+         < 26 vs 24, > 26 vs 24, on…= 0 vs 0
+         ass="dp-res-t" data-edit="res:recognize-respond-refer:name">Pantry<a href="javascript:alert(1)">go</a></span><span class="dp-res-act" data-edit="app:area:open">Open<svg class="ic" aria-hidden="true"></svg></span></a></div></div></section>
+  ok   Featured Resources on Wellness, Business Development and Programs — a link with a script address: the card is still on the page
+ FAIL  Featured Resources on Wellness, Business Development and Programs — hidden in a comment: the stored name adds no tag
+         < 26 vs 24, > 26 vs 24, on…= 1 vs 0
+         ass="dp-res-t" data-edit="res:recognize-respond-refer:name">Pantry<!--<img src=x onerror=alert(1)>--></span><span class="dp-res-act" data-edit="app:area:open">Open<svg class="ic" aria-hidden="true"></svg></span></a></div></div></section>
+  ok   Featured Resources on Wellness, Business Development and Programs — hidden in a comment: the card is still on the page
+ FAIL  Featured Resources on Wellness, Business Development and Programs — closing the renderer's own element first: the stored name adds no tag
+         < 27 vs 24, > 27 vs 24, on…= 1 vs 0
+         ass="dp-res-t" data-edit="res:recognize-respond-refer:name">Pantry</span><img src=x onerror=alert(1)><span></span><span class="dp-res-act" data-edit="app:area:open">Open<svg class="ic" aria-hidden="true"></svg></span></a></div></div></section>
+  ok   Featured Resources on Wellness, Business Development and Programs — closing the renderer's own element first: the card is still on the page
+ FAIL  Featured Resources on Wellness, Business Development and Programs — the same payload saved as a wording override adds no tag
+         ass="dp-res-t" data-edit="res:recognize-respond-refer:name">Pantry<img src=x onerror=alert(1)</span><span class="dp-res-act" data-edit="app:area:open">Open<svg class="ic" aria-hidden="true"></svg></span></a></div></div></section>
+  ok   Featured Resources on Wellness, Business Development and Programs — “Food & Shelter” still reads correctly
+  ok   Featured Resources on Wellness, Business Development and Programs — “Open Seat Food Pantry” still reads correctly
+  ok   Featured Resources on Wellness, Business Development and Programs — “The "Open Door" Project” still reads correctly
+  ok   Featured Resources on Wellness, Business Development and Programs — “Peer Support — Drop-in” still reads correctly
+  ok   Featured Resources on Wellness, Business Development and Programs — “24/7 Crisis Line” still reads correctly
+  ok   Featured Resources on Wellness, Business Development and Programs — “Rent & Tenancy Help” still reads correctly
+  ok   the Governing Documents cards on Executive — it draws the card at all
+ FAIL  the Governing Documents cards on Executive — the audit's payload, verbatim: the stored name adds no tag
+         < 57 vs 56, > 57 vs 56, on…= 1 vs 0
+         s="dp-doc-t" data-edit="area:executive:auth:handbook:title">Pantry<img src=x onerror="alert(document.cookie)"></span><span class="dp-doc-go"><span data-edit="area:executive:auth:handbook:go">Open</span><svg class="ic" aria-hidden="true"></svg></span></a><a cla
+  ok   the Governing Documents cards on Executive — the audit's payload, verbatim: the card is still on the page
+ FAIL  the Governing Documents cards on Executive — an unterminated tag — the page supplies the >: the stored name adds no tag
+         < 57 vs 56, > 56 vs 56, on…= 1 vs 0
+         s="dp-doc-t" data-edit="area:executive:auth:handbook:title">Pantry<img src=x onerror=alert(1)</span><span class="dp-doc-go"><span data-edit="area:executive:auth:handbook:go">Open</span><svg class="ic" aria-hidden="true"></svg></span></a><a class="dp-doc" href=
+  ok   the Governing Documents cards on Executive — an unterminated tag — the page supplies the >: the card is still on the page
+ FAIL  the Governing Documents cards on Executive — the same, with the space that keeps the handler whole: the stored name adds no tag
+         < 57 vs 56, > 56 vs 56, on…= 1 vs 0
+         s="dp-doc-t" data-edit="area:executive:auth:handbook:title">Pantry<img src=x onerror=alert(1) </span><span class="dp-doc-go"><span data-edit="area:executive:auth:handbook:go">Open</span><svg class="ic" aria-hidden="true"></svg></span></a><a class="dp-doc" href
+  ok   the Governing Documents cards on Executive — the same, with the space that keeps the handler whole: the card is still on the page
+ FAIL  the Governing Documents cards on Executive — a script element: the stored name adds no tag
+         < 58 vs 56, > 58 vs 56, on…= 0 vs 0
+         s="dp-doc-t" data-edit="area:executive:auth:handbook:title">Pantry<script>alert(1)</script></span><span class="dp-doc-go"><span data-edit="area:executive:auth:handbook:go">Open</span><svg class="ic" aria-hidden="true"></svg></span></a><a class="dp-doc" href="h
+  ok   the Governing Documents cards on Executive — a script element: the card is still on the page
+ FAIL  the Governing Documents cards on Executive — an element with a load handler: the stored name adds no tag
+         < 57 vs 56, > 57 vs 56, on…= 1 vs 0
+         s="dp-doc-t" data-edit="area:executive:auth:handbook:title">Pantry<svg onload=alert(1)></span><span class="dp-doc-go"><span data-edit="area:executive:auth:handbook:go">Open</span><svg class="ic" aria-hidden="true"></svg></span></a><a class="dp-doc" href="https
+  ok   the Governing Documents cards on Executive — an element with a load handler: the card is still on the page
+ FAIL  the Governing Documents cards on Executive — a tag nested inside a tag: the stored name adds no tag
+         < 58 vs 56, > 58 vs 56, on…= 1 vs 0
+         s="dp-doc-t" data-edit="area:executive:auth:handbook:title">Pantry<im<img src=x onerror=alert(1)>g src=x onerror=alert(1)></span><span class="dp-doc-go"><span data-edit="area:executive:auth:handbook:go">Open</span><svg class="ic" aria-hidden="true"></svg></spa
+  ok   the Governing Documents cards on Executive — a tag nested inside a tag: the card is still on the page
+ FAIL  the Governing Documents cards on Executive — newlines where the spaces would be: the stored name adds no tag
+         < 57 vs 56, > 57 vs 56, on…= 1 vs 0
+         s="dp-doc-t" data-edit="area:executive:auth:handbook:title">Pantry<img src=x onerror=alert(1)></span><span class="dp-doc-go"><span data-edit="area:executive:auth:handbook:go">Open</span><svg class="ic" aria-hidden="true"></svg></span></a><a class="dp-doc" href
+  ok   the Governing Documents cards on Executive — newlines where the spaces would be: the card is still on the page
+ FAIL  the Governing Documents cards on Executive — a link with a script address: the stored name adds no tag
+         < 58 vs 56, > 58 vs 56, on…= 0 vs 0
+         s="dp-doc-t" data-edit="area:executive:auth:handbook:title">Pantry<a href="javascript:alert(1)">go</a></span><span class="dp-doc-go"><span data-edit="area:executive:auth:handbook:go">Open</span><svg class="ic" aria-hidden="true"></svg></span></a><a class="dp-d
+  ok   the Governing Documents cards on Executive — a link with a script address: the card is still on the page
+ FAIL  the Governing Documents cards on Executive — hidden in a comment: the stored name adds no tag
+         < 58 vs 56, > 58 vs 56, on…= 1 vs 0
+         s="dp-doc-t" data-edit="area:executive:auth:handbook:title">Pantry<!--<img src=x onerror=alert(1)>--></span><span class="dp-doc-go"><span data-edit="area:executive:auth:handbook:go">Open</span><svg class="ic" aria-hidden="true"></svg></span></a><a class="dp-do
+  ok   the Governing Documents cards on Executive — hidden in a comment: the card is still on the page
+ FAIL  the Governing Documents cards on Executive — closing the renderer's own element first: the stored name adds no tag
+         < 59 vs 56, > 59 vs 56, on…= 1 vs 0
+         s="dp-doc-t" data-edit="area:executive:auth:handbook:title">Pantry</span><img src=x onerror=alert(1)><span></span><span class="dp-doc-go"><span data-edit="area:executive:auth:handbook:go">Open</span><svg class="ic" aria-hidden="true"></svg></span></a><a class=
+  ok   the Governing Documents cards on Executive — closing the renderer's own element first: the card is still on the page
+ FAIL  the Governing Documents cards on Executive — the same payload saved as a wording override adds no tag
+         s="dp-doc-t" data-edit="area:executive:auth:handbook:title">Pantry<img src=x onerror=alert(1)</span><span class="dp-doc-go"><span data-edit="area:executive:auth:handbook:go">Open</span><svg class="ic" aria-hidden="true"></svg></span></a><a class="dp-doc" href=
+  ok   the Governing Documents cards on Executive — “Food & Shelter” still reads correctly
+  ok   the Governing Documents cards on Executive — “Open Seat Food Pantry” still reads correctly
+  ok   the Governing Documents cards on Executive — “The "Open Door" Project” still reads correctly
+  ok   the Governing Documents cards on Executive — “Peer Support — Drop-in” still reads correctly
+  ok   the Governing Documents cards on Executive — “24/7 Crisis Line” still reads correctly
+  ok   the Governing Documents cards on Executive — “Rent & Tenancy Help” still reads correctly
+  ok   the file still has its thousand plain-text defaults to check against
+  ok   all 1243 ordinary defaults come back byte-identical
+ FAIL  all 17 defaults that are markup on purpose say so at the call site
+         app.js:2632 '<option value="US">United States (allowed)</option><option value="CA"
+         app.js:15166 '<div id="area-own"></div>'
+         app.js:16027 '<div id="area-own"></div>'
+         app.js:16080 '<div id="area-own"></div>'
+         app.js:16260 '<div id="area-own"></div>'
+         app.js:16640 '<div id="area-own"></div>'
+  ok   …and the helper hands those back whole
+ FAIL  the helper, default branch — the audit's payload, verbatim
+         "Pantry<img src=x onerror=\"alert(document.cookie)\">"
+  ok   the helper, override branch — the audit's payload, verbatim
+ FAIL  the helper, default branch — an unterminated tag — the page supplies the >
+         "Pantry<img src=x onerror=alert(1)"
+ FAIL  the helper, override branch — an unterminated tag — the page supplies the >
+         "Pantry<img src=x onerror=alert(1)"
+ FAIL  the helper, default branch — the same, with the space that keeps the handler whole
+         "Pantry<img src=x onerror=alert(1) "
+ FAIL  the helper, override branch — the same, with the space that keeps the handler whole
+         "Pantry<img src=x onerror=alert(1)"
+ FAIL  the helper, default branch — a script element
+         "Pantry<script>alert(1)</script>"
+  ok   the helper, override branch — a script element
+ FAIL  the helper, default branch — an element with a load handler
+         "Pantry<svg onload=alert(1)>"
+  ok   the helper, override branch — an element with a load handler
+ FAIL  the helper, default branch — a tag nested inside a tag
+         "Pantry<im<img src=x onerror=alert(1)>g src=x onerror=alert(1)>"
+ FAIL  the helper, override branch — a tag nested inside a tag
+         "Pantryg src=x onerror=alert(1)>"
+ FAIL  the helper, default branch — newlines where the spaces would be
+         "Pantry<img\nsrc=x\nonerror=alert(1)>"
+  ok   the helper, override branch — newlines where the spaces would be
+ FAIL  the helper, default branch — a link with a script address
+         "Pantry<a href=\"javascript:alert(1)\">go</a>"
+  ok   the helper, override branch — a link with a script address
+ FAIL  the helper, default branch — hidden in a comment
+         "Pantry<!--<img src=x onerror=alert(1)>-->"
+ FAIL  the helper, override branch — hidden in a comment
+         "Pantry-->"
+ FAIL  the helper, default branch — closing the renderer's own element first
+         "Pantry</span><img src=x onerror=alert(1)><span>"
+  ok   the helper, override branch — closing the renderer's own element first
+  ok   the helper leaves “Food & Shelter” alone
+  ok   the helper leaves “Open Seat Food Pantry” alone
+  ok   the helper leaves “The "Open Door" Project” alone
+  ok   the helper leaves “Peer Support — Drop-in” alone
+  ok   the helper leaves “24/7 Crisis Line” alone
+  ok   the helper leaves “Rent & Tenancy Help” alone
+  ok   a non-string default is passed through unchanged
+  ok   netlify/actions/content.mjs still defines checkResources
+  ok   the Mock inside app.js still defines checkRes
+  ok   netlify/actions/content.mjs defines plainOnly
+  ok   netlify/actions/content.mjs defines hasMarkup
+  ok   both save rules load
+ FAIL  the server refuses a name that is the audit's payload, verbatim
+         it said ""
+  ok   the demo half agrees, word for word
+ FAIL  the server refuses a name that is an unterminated tag — the page supplies the >
+         it said ""
+  ok   the demo half agrees, word for word
+ FAIL  the server refuses a name that is the same, with the space that keeps the handler whole
+         it said ""
+  ok   the demo half agrees, word for word
+ FAIL  the server refuses a name that is a script element
+         it said ""
+  ok   the demo half agrees, word for word
+ FAIL  the server refuses a name that is an element with a load handler
+         it said ""
+  ok   the demo half agrees, word for word
+ FAIL  the server refuses a name that is a tag nested inside a tag
+         it said ""
+  ok   the demo half agrees, word for word
+ FAIL  the server refuses a name that is newlines where the spaces would be
+         it said ""
+  ok   the demo half agrees, word for word
+ FAIL  the server refuses a name that is a link with a script address
+         it said ""
+  ok   the demo half agrees, word for word
+ FAIL  the server refuses a name that is hidden in a comment
+         it said ""
+  ok   the demo half agrees, word for word
+ FAIL  the server refuses a name that is closing the renderer's own element first
+         it said ""
+  ok   the demo half agrees, word for word
+ FAIL  the server refuses the markup in the description instead of the name
+         it said ""
+  ok   the demo half agrees, word for word
+  ok   the server saves an ordinary name with an ampersand
+  ok   the demo half agrees, word for word
+  ok   the server saves an ordinary name with quotation marks
+  ok   the demo half agrees, word for word
+  ok   the server saves an ordinary name with a slash
+  ok   the demo half agrees, word for word
+  ok   the server refuses no name at all — the rule that was already there
+  ok   the demo half agrees, word for word
+  ok   the server's link save still exists
+  ok   the demo half's link save still exists
+ FAIL  the server refuses markup in a link label
+         adminSaveLinks: {
+    tier: "admin",
+    async run({ body }) {
+      const reg = body.registry || {};
+      if (!reg.entries || !reg.entries.length) return no("Nothing to save.");
+      const stored = (await kvGet("linkRegistry", null)) || { entries: [] };
+      const wasHidden = new Map((stored.entries || []).map((e) => [e.id, !!e.hidden]));
+      reg.entries.forEach((e) => {
+        if (wasHidde
+ FAIL  the demo half refuses it in the same words
+         action === "adminSaveLinks") {
+        var lr = p.registry || {};
+        if (!lr.entries || !lr.entries.length) return done({ ok: false, error: fmt("srv:general:nothing-to-save", "Nothing to save.") });
+        var badRow = 0, dupe = "", seenU = {};
+        lr.entries.forEach(function (e, i) {
+          if (!badRow && (!e.id || !e.label || !/^https:\/\//.test(String(e.url || "")))) badRow = i + 1
+  ok   both halves clean all 20 values to the same bytes
+  ok   …and they agree that an ordinary name is NOT markup
+  ok   …and that every payload IS
+ FAIL  what the save rule refuses is what the render rule would have had to remove
+
+116 passed, 62 failed
+
+

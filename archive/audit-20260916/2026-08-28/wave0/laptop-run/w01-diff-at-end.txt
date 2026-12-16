@@ -1,0 +1,18 @@
+ MAP.md                       |  82 +++----
+ QUEUE.md                     |   2 +-
+ netlify.toml                 |  21 +-
+ netlify/actions/content.mjs  |  71 +++++-
+ netlify/actions/people.mjs   | 133 +++++++++-
+ netlify/actions/training.mjs |  20 +-
+ netlify/lib/csv.mjs          |  47 +++-
+ netlify/lib/evfile.mjs       |   9 +-
+ netlify/lib/fields.mjs       |  30 ++-
+ ops/check.mjs                |  25 +-
+ ops/p13_rosterexport.mjs     |  19 +-
+ ops/p14_cardhref.mjs         |  29 ++-
+ ops/p16_csvformula.mjs       | 239 +++++++++++++++---
+ ops/p2_registry.mjs          |  23 +-
+ ops/suite_safety.mjs         | 563 ++++++++++++++++++++++++++++++++++++++++++-
+ repo/assets/js/app.js        | 290 +++++++++++++++++-----
+ repo/assets/js/editor.js     |  18 +-
+ 17 files changed, 1426 insertions(+), 195 deletions(-)

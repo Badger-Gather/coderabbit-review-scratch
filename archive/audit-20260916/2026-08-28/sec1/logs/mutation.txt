@@ -1,0 +1,69 @@
+the fix as it stands: 0 failing assertions
+========================================================================
+
+the helper stops cleaning its default, exactly as it shipped before today
+  41 assertions go red
+    the Recognize/Respond/Refer card on Wellness — the audit's payload, verbatim: the stored name adds no tag
+    the Recognize/Respond/Refer card on Wellness — an unterminated tag — the page supplies the >: the stored name adds no tag
+    the Recognize/Respond/Refer card on Wellness — the same, with the space that keeps the handler whole: the stored name adds no tag
+    the Recognize/Respond/Refer card on Wellness — a script element: the stored name adds no tag
+    the Recognize/Respond/Refer card on Wellness — an element with a load handler: the stored name adds no tag
+    the Recognize/Respond/Refer card on Wellness — a tag nested inside a tag: the stored name adds no tag
+    …and 35 more
+
+the helper removes whole tags but leaves a stray bracket, the half that was always missing
+  27 assertions go red
+    the Recognize/Respond/Refer card on Wellness — an unterminated tag — the page supplies the >: the stored name adds no tag
+    the Recognize/Respond/Refer card on Wellness — the same, with the space that keeps the handler whole: the stored name adds no tag
+    the Recognize/Respond/Refer card on Wellness — a tag nested inside a tag: the stored name adds no tag
+    the Recognize/Respond/Refer card on Wellness — hidden in a comment: the stored name adds no tag
+    the Recognize/Respond/Refer card on Wellness — the same payload saved as a wording override adds no tag
+    Featured Resources on Wellness, Business Development and Programs — an unterminated tag — the page supplies the >: the stored name adds no tag
+    …and 21 more
+
+the helper deletes everything it is given
+  64 assertions go red
+    the Recognize/Respond/Refer card on Wellness — it draws the card at all
+    the Recognize/Respond/Refer card on Wellness — the audit's payload, verbatim: the card is still on the page
+    the Recognize/Respond/Refer card on Wellness — an unterminated tag — the page supplies the >: the card is still on the page
+    the Recognize/Respond/Refer card on Wellness — the same, with the space that keeps the handler whole: the card is still on the page
+    the Recognize/Respond/Refer card on Wellness — a script element: the card is still on the page
+    the Recognize/Respond/Refer card on Wellness — an element with a load handler: the card is still on the page
+    …and 58 more
+
+a call site that needs markup stops asking for it
+  1 assertions go red
+    all 17 defaults that are markup on purpose say so at the call site
+
+the server stops checking a resource name
+  20 assertions go red
+    the server refuses a name that is the audit's payload, verbatim
+    …and the demo half says the same thing, word for word, about a name that is the audit's payload, verbatim
+    the server refuses a name that is an unterminated tag — the page supplies the >
+    …and the demo half says the same thing, word for word, about a name that is an unterminated tag — the page supplies the >
+    the server refuses a name that is the same, with the space that keeps the handler whole
+    …and the demo half says the same thing, word for word, about a name that is the same, with the space that keeps the handler whole
+    …and 14 more
+
+the demo half stops checking a resource name — the two halves disagree
+  10 assertions go red
+    …and the demo half says the same thing, word for word, about a name that is the audit's payload, verbatim
+    …and the demo half says the same thing, word for word, about a name that is an unterminated tag — the page supplies the >
+    …and the demo half says the same thing, word for word, about a name that is the same, with the space that keeps the handler whole
+    …and the demo half says the same thing, word for word, about a name that is a script element
+    …and the demo half says the same thing, word for word, about a name that is an element with a load handler
+    …and the demo half says the same thing, word for word, about a name that is a tag nested inside a tag
+    …and 4 more
+
+the server stops checking a link label
+  1 assertions go red
+    the server refuses markup in a link label
+
+the two copies of the rule drift apart
+  6 assertions go red
+    the server refuses a name that is an unterminated tag — the page supplies the >
+    …and the demo half says the same thing, word for word, about a name that is an unterminated tag — the page supplies the >
+    the server refuses a name that is the same, with the space that keeps the handler whole
+    …and the demo half says the same thing, word for word, about a name that is the same, with the space that keeps the handler whole
+    both halves clean all 20 values to the same bytes
+    …and that every payload IS

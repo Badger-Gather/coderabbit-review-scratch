@@ -1,0 +1,10 @@
+# sec001-confirm — http://127.0.0.1:8888
+
+before: m1 assigned=2, bystander m2 assigned=2
+attack adminSaveTrainingPlan {"__proto__":{"off":true}} -> ok:true
+after:  m1 assigned=0, bystander m2 assigned=0
+
+VERDICT: CONFIRMED — Object.prototype.off polluted; a NEVER-TARGETED member's training resolved to 0
+restored: bystander m2 assigned=2 (sent off:false)
+
+# note: restart the rig before any further training testing — the warm process was mutated.

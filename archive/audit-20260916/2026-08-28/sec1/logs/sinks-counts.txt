@@ -1,0 +1,39 @@
+
+edt()/edth() call sites
+========================================================================
+total                                  1323
+  wrapped in esc() by the caller       131
+  painted raw                          1192
+default is a literal string            1295
+default is an expression               28
+RAW **and** expression default         27
+
+the candidate sinks — 27
+========================================================================
+repo/assets/js/app.js:397  RAW  edt("res:" + r.id + ":name", r.name)
+repo/assets/js/app.js:457  RAW  edt(key, text)
+repo/assets/js/app.js:10774  RAW  edt("area:" + a.id + ":title", a.title)
+repo/assets/js/app.js:10777  RAW  edt("module:" + m.id + ":title", m.title)
+repo/assets/js/app.js:10812  RAW  edt("area:" + a.id + ":navLabel", a.navLabel || a.title)
+repo/assets/js/app.js:10841  RAW  edt("module:" + m.id + ":nav", m.title)
+repo/assets/js/app.js:10924  RAW  edt("area:" + a.id + ":title", a.title)
+repo/assets/js/app.js:11193  RAW  edt("module:" + m.id + ":title", m.title)
+repo/assets/js/app.js:11196  RAW  edt("area:" + a.id + ":title", a.title)
+repo/assets/js/app.js:12520  RAW  edt("area:" + a.id + ":title", a.title)
+repo/assets/js/app.js:12520  RAW  edt("area:" + a.id + ":blurb", a.blurb)
+repo/assets/js/app.js:14105  RAW  edt("home:hero:kicker", greetWord)
+repo/assets/js/app.js:15531  RAW  edt("module:" + m.id + ":nav", m.title)
+repo/assets/js/app.js:15532  RAW  edt("module:" + m.id + ":desc", m.desc || "")
+repo/assets/js/app.js:15568  RAW  edt("res:recognize-respond-refer:name", r.name)
+repo/assets/js/app.js:15569  RAW  edt("res:recognize-respond-refer:what", r.what || "")
+repo/assets/js/app.js:15611  RAW  edt("res:" + r.id + ":name", r.name)
+repo/assets/js/app.js:15874  RAW  edt("area:business:money:" + e.id + ":what", DP_BIZ_WHAT[e.id] || "")
+repo/assets/js/app.js:15910  RAW  edt("area:business:sec:comp:more", parts ? "All " + parts + " Parts" : "All Parts")
+repo/assets/js/app.js:15922  RAW  edt("area:business:comp:" + r[0], r[1])
+repo/assets/js/app.js:16909  RAW  edt("area:executive:auth:" + d.id + ":title", d.title || e.label)
+repo/assets/js/app.js:16946  RAW  edt("area:executive:apply:" + x.id + ":title", x.label)
+repo/assets/js/app.js:17080  RAW  edt("module:" + m.id + ":nav", m.title)
+repo/assets/js/app.js:17850  RAW  edt("area:" + m.area + ":title", (areaById(m.area) || {}).title || edt("app:module:back", "Back"))
+repo/assets/js/app.js:19363  RAW  edt("ds:token:" + t.name + ":role", t.role)
+repo/assets/js/app.js:19483  RAW  edt("area:" + a.id + ":title", a.title)
+repo/assets/js/app.js:26978  RAW  edt("area:" + a.id + ":title", a.title)
