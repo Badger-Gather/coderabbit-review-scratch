@@ -1,0 +1,57 @@
+--- a/repo/index.html	2026-09-05 19:55:18.661069511 +0000
++++ b/repo/index.html	2026-09-05 19:55:18.691720317 +0000
+@@ -487,6 +487,24 @@
+      order, and editor.js reads window.KEY_ALIASES the first time it applies anything. The file's
+      own header carries the four rules; do not add a row without reading them. -->
+ <script src="assets/js/key-aliases.js" defer></script>
++
++<!-- ================== THE SEASONAL LAYER — ONE LINE, 5 September 2026 ==================
++     assets/themes/season.js is the whole seasonal system: the registry, the single flag,
++     the three decoration hosts, the placement engine, the surprise scheduler, the pause
++     control, the member's own off switch, and teardown. It reads ONE value —
++     window.CONFIG.ACTIVE_THEME, set in assets/js/config.js — and when that value is
++     "default" it returns before it loads anything at all: no stylesheet, no art, no host,
++     no attribute, no listener. A visitor to the default site pays for this one 20 KB file
++     and nothing else.
++
++     It is `defer`, deliberately. The season is decoration and it must never be on the path
++     to the first painted frame; A3 (5 August 2026) measured what a render-blocking asset
++     costs this site and the answer was ten seconds. The seasonal stylesheets it injects
++     use the same media="print" / onload trick every sheet above uses, for the same reason.
++
++     TO REMOVE THE WHOLE SEASONAL SYSTEM: delete this line and assets/themes/. Nothing
++     else in repo/ refers to either. -->
++<script src="assets/themes/season.js" defer></script>
+   <script src="assets/js/editor.js" defer></script>
+ </body>
+ </html>
+--- a/repo/assets/js/config.js	2026-09-05 19:55:18.663133393 +0000
++++ b/repo/assets/js/config.js	2026-09-05 19:55:18.692036228 +0000
+@@ -97,5 +97,27 @@
+      preview and the local rig want the old behaviour while somebody is editing. */
+   BUILD_STAMP: "",
+   SHEET_URL: "",                        /* see above — nothing reads it; the guard stays */
++
++  /* ================= ACTIVE_THEME — the seasonal flag, and the only one =================
++     "default" is the intranet as designed: assets/themes/season.js reads this, sees
++     "default", and returns before loading a single seasonal byte. No stylesheet, no art,
++     no decoration host, no attribute on <html>, no event listener. The site is byte-for-
++     byte the one described by assets/themes/original/BASELINE.md.
++
++     To turn Halloween on for the organisation, this line becomes:
++         ACTIVE_THEME: "halloween",
++     and that is the entire activation. To turn it off again, it becomes "default". There
++     is no second place to change, no page to edit, no route to duplicate and no build flag.
++
++     The values assets/themes/season.js accepts are the keys of its THEMES registry:
++       default · halloween                                    (built)
++       thanksgiving · christmas · new-years · valentines ·
++       st-patricks · easter · last-day-of-classes             (declared, not built)
++     A declared-but-unbuilt name falls back to "default" and says so in the console.
++
++     THERE IS NO DATE CHECK ANYWHERE. Activation is a decision somebody takes, once, here.
++     season.js carries each season's intended window in its SCHEDULE object as data, so a
++     future scheduling step has one place to read from — and nothing reads it today. */
++  ACTIVE_THEME: "default",
+   GEO_API: "https://ipapi.co/json/"     /* browser resolves its region here; swap if rate-limited */
+ };

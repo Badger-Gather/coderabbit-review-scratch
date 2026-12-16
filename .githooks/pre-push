@@ -1,0 +1,12 @@
+#!/bin/sh
+# THE MAP NO LONGER STOPS A PUSH — Nicholas's decision, 13 November 2026.
+#
+# This hook used to rebuild MAP.md on every push and refuse the push if the rebuild
+# changed anything (the third stop, set 22 August 2026 under the ruling "the map
+# should be updated before every push"). That ruling is superseded: MAP.md stays,
+# and it is refreshed during each merge pass instead — the merge regenerates the
+# map once on the merged tree, so what publishes already carries a current map.
+#
+# A stale map can no longer stop a publish. This file is kept, emptied of the
+# block, so the decision is on the record where the block used to live.
+exit 0

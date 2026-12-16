@@ -1,0 +1,34 @@
+{
+  "name": "badger-supports-intranet",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Members-only intranet for Badger Supports. Static site plus one action function.",
+  "scripts": {
+    "build": "node ops/build_public.mjs",
+    "dev": "node ops/dev.mjs --seed",
+    "check": "node ops/check.mjs",
+    "smoke": "node ops/smoke-check.mjs",
+    "scheduled": "node ops/scheduled.mjs",
+    "triage": "node ops/known-failures.mjs",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "a11y": "node ops/a11y.mjs",
+    "table-guard": "node ops/table-guard.mjs",
+    "a11y:crosscheck": "node ops/a11y-crosscheck.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.5",
+    "@netlify/database": "^1.0.0",
+    "acorn": "^8.18.0",
+    "acorn-walk": "^8.3.5",
+    "esbuild": "0.25.12"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.0",
+    "axe-core": "^4.14.1",
+    "pa11y": "^10.0.0",
+    "playwright": "^1.62.0",
+    "puppeteer-core": "^26.0.0",
+    "smol-toml": "^1.9.1"
+  }
+}

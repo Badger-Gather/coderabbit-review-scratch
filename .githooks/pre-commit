@@ -1,0 +1,100 @@
+#!/bin/sh
+# THE STOP. Installed 15 August 2026, after a session committed a copy of app.js taken before
+# another session's Home commit landed, and the Home page silently went back a version.
+#
+# This is the only place in the build that refuses instead of reporting. Every gate in
+# ops/ and gates/ prints findings and exits 0, because a gate is a reporter (CHECKS.md).
+# A commit is not a report — once it is pushed to main it has reached members — so here,
+# and only here, a P0 exits non-zero and the commit does not happen.
+#
+# Install (once, per clone):   git config core.hooksPath .githooks
+# Skip it, deliberately:       git commit --no-verify        (say why in the message)
+
+# A MISSING TOOL IS A REFUSAL, NOT A SKIP. 16 September 2026 (CONT-15). Both of these lines used
+# to `exit 0`, so on any machine without node — a fresh clone, a shell with a different PATH, a
+# container built without it — this hook printed one line and let every commit through, including
+# the two it exists to stop. That is the same failure the empty-stdout rule below is written
+# against, one layer up: a guard that could not run reported as a guard that found nothing.
+# `.githooks/pre-push` already refuses on a missing python3 and says why; these now match it.
+# Deliberately skipping a check is still one flag away: git commit --no-verify, saying why.
+command -v node >/dev/null 2>&1 || {
+  echo "pre-commit: node not found, so the revert check could not run. Commit stopped."
+  echo "            A check that was not run is not a check that passed."
+  echo "            Install node, or commit with --no-verify and say why in the message."
+  exit 1
+}
+
+OUT=$(node "$(git rev-parse --show-toplevel)/gates/norevert.mjs" --staged 2>/dev/null)
+
+# A gate's result is its stdout, never its exit code — and an empty stdout means DID NOT RUN,
+# never "found nothing". Same rule the runners use, so this hook cannot pass by falling over.
+case "$OUT" in
+  *"findings"*) : ;;
+  *) echo "pre-commit: the revert check produced no findings line, so it did not run. Commit stopped."
+     echo "$OUT"
+     exit 1 ;;
+esac
+
+case "$OUT" in
+  *"P0"*)
+     echo ""
+     echo "$OUT"
+     echo ""
+     echo "COMMIT STOPPED. What you are about to commit undoes work that is already on main."
+     echo "This is what a stale copy looks like: you edited a version of the file taken before"
+     echo "someone else's commit landed, so committing it puts the file back to how it was."
+     echo ""
+     echo "To fix it, take the current file and re-apply your edit to it:"
+     echo "    git show HEAD:<file> > <file>"
+     echo ""
+     echo "If you are undoing that work ON PURPOSE, say so and pass --no-verify."
+     exit 1 ;;
+esac
+
+# ---- THE SECOND STOP: a leak, 18 August 2026 -------------------------------------------------
+# tools/precommit_check.py refuses a commit carrying a real @wisc.edu address, a password or
+# WisCard column, or a non-fictional demo account. It was written on 2 August, carries a
+# hand-maintained allowlist that somebody has kept current ever since, and until today WAS WIRED
+# TO NOTHING — its only callers were an untracked script and a one-time setup script. The Admin
+# previews at the repository root and everything outside repo/ were behind no net at all, because
+# gates/portready.mjs walks only repo/, gates/ and netlify/.
+#
+# It is here rather than in ops/check.mjs for the same reason norevert is: a leak that reaches
+# GitHub is not recoverable by editing the next commit, so this has to refuse, not report.
+command -v python3 >/dev/null 2>&1 || {
+  echo "pre-commit: python3 not found, so the leak check could not run. Commit stopped."
+  echo "            A leak that reaches GitHub is not recoverable by editing the next commit."
+  echo "            Install python3, or commit with --no-verify and say why in the message."
+  exit 1
+}
+
+# NO --staged FLAG, AND THAT IS NOT AN OVERSIGHT. precommit_check.py's default IS the staged set
+# (`git diff --cached --name-only`); `--all` is the flag, and it walks the whole tree for a run by
+# hand. docs/CHECKS.md wrote this call as `--staged` until 16 September 2026, which is a flag the
+# script has never had — argv is read for `--all` and nothing else, so `--staged` would have been
+# accepted silently and changed nothing. The document was corrected; this line is already right.
+LEAK=$(python3 "$(git rev-parse --show-toplevel)/tools/precommit_check.py" 2>/dev/null)
+
+# Same rule as above: empty stdout means DID NOT RUN, never "found nothing".
+case "$LEAK" in
+  *"precommit_check:"*) : ;;
+  *)
+     echo "pre-commit: the leak check produced no output — treating that as DID NOT RUN."
+     echo "Run it by hand:  python3 tools/precommit_check.py"
+     exit 1 ;;
+esac
+
+case "$LEAK" in
+  *"REFUSE"*|*"refusing"*|*"P0"*)
+     echo ""
+     echo "$LEAK"
+     echo ""
+     echo "COMMIT STOPPED. Something staged carries a real address, a credential or a real"
+     echo "account. Once it is pushed it has reached GitHub and it is not recoverable."
+     echo ""
+     echo "If the address is deliberate and verified, add the FILE — not its folder — to"
+     echo "ALLOW_PATHS in tools/precommit_check.py, in a commit that says why."
+     exit 1 ;;
+esac
+
+exit 0

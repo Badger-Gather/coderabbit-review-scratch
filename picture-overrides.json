@@ -1,0 +1,88 @@
+{
+ "note": "One row per picture. Table kv, value is JSONB holding this object. Written by adminSaveOverrides as the images bag, or straight into kv.",
+ "exported": "2026-08-28",
+ "count": 23,
+ "rows": {
+  "ovimg:area:business:photo": {
+   "alt": "Labeled bins of community event supplies on office shelves",
+   "src": "https://lh3.googleusercontent.com/d/1aCRhMsUqFtAmuLTrUMMT7sg_xZsiKNm7=w1200"
+  },
+  "ovimg:area:engagement:lead:photo": {
+   "src": "https://lh3.googleusercontent.com/d/1waZ8s5FdNkj5ciFHMtHU6nxsZAZckSCE=w1200"
+  },
+  "ovimg:area:engagement:photo": {
+   "src": "https://lh3.googleusercontent.com/d/1lzNGbSuB5y-ueGEe8VzNJsJKkxkbFL2W=w1200"
+  },
+  "ovimg:area:engagement:photo:0": {
+   "src": "https://lh3.googleusercontent.com/d/1WOl_u6TMxVsRhY2FiiN0XSiHnzqVhe46=w1200"
+  },
+  "ovimg:area:engagement:photo:1": {
+   "src": "https://lh3.googleusercontent.com/d/10eiyFwXdKxSN_Fj_B7UvTB44i-2oV7Ql=w1200"
+  },
+  "ovimg:area:engagement:photo:2": {
+   "src": "https://lh3.googleusercontent.com/d/18YndGvT53UZtD8BuLouPfA6gX-jNbaKu=w1200"
+  },
+  "ovimg:area:engagement:photo:3": {
+   "src": "https://lh3.googleusercontent.com/d/1G2xsaPQQbtKzqQcmEt1mSiS3NJb4PRYO=w1200"
+  },
+  "ovimg:area:engagement:photo:4": {
+   "src": "https://lh3.googleusercontent.com/d/10j0gISImHh7W6UJNwEYQ8UKp6wz6kL-0=w1200"
+  },
+  "ovimg:area:engagement:photo:5": {
+   "src": "https://lh3.googleusercontent.com/d/1_iq2gq0JnUT6J8f_JqoYoViaOX9kmzge=w1200"
+  },
+  "ovimg:area:executive:photo": {
+   "alt": "Two handmade keychains with charms and beads",
+   "src": "https://lh3.googleusercontent.com/d/1rcLdcI05JQcIEa5qQczD1IRi2zFee4b3=w1200"
+  },
+  "ovimg:area:programs:photo": {
+   "src": "https://lh3.googleusercontent.com/d/1LvldZG_Td_g08FEunfwEKqIrhmQ-F8C0=w1200"
+  },
+  "ovimg:area:wellness:photo": {
+   "src": "https://lh3.googleusercontent.com/d/1Sir6JiQtGAAyKZVi1vZCJ7Mwe_nrwK_h=w1200"
+  },
+  "ovimg:home:hero": {
+   "src": "https://lh3.googleusercontent.com/d/10y0pTom51YMXnCnILmoVZvo__gaZjT-L=w1200"
+  },
+  "ovimg:track:communications:photo": {
+   "alt": "",
+   "src": "https://lh3.googleusercontent.com/d/1G2FUDswnV8C8llRUs1CFNb7rSDWcMKVk=w1200"
+  },
+  "ovimg:track:compliance:hero": {
+   "alt": "Students at a Badger Supports craft night",
+   "src": "https://lh3.googleusercontent.com/d/1eVuiid9Z-G8ukB4jgGyy4Vp-HaI6w5wu=w1200"
+  },
+  "ovimg:track:documentation:photo": {
+   "alt": "",
+   "src": "https://lh3.googleusercontent.com/d/1aAMUP7v4iOKmii6wrevxC46slmH1EG-8=w1200"
+  },
+  "ovimg:track:eligibility:photo": {
+   "alt": "",
+   "src": "https://lh3.googleusercontent.com/d/1Hi626aNbFMhrd4rRZ7ZWFo6Bhs5s6sum=w1200"
+  },
+  "ovimg:track:overview:photo": {
+   "alt": "",
+   "src": "https://lh3.googleusercontent.com/d/1o5_U1GJj_NGzQuCDoFPN7chhawlmWQbZ=w1200"
+  },
+  "ovimg:track:payroll:photo": {
+   "alt": "",
+   "src": "https://lh3.googleusercontent.com/d/1eUXk5r8Yvm5pbJ4olvy91gryUtpXhdAH=w1200"
+  },
+  "ovimg:track:programming:photo": {
+   "alt": "",
+   "src": "https://lh3.googleusercontent.com/d/1afejSls7gKwq5LIDi-DlByjBWT7bHvTC=w1200"
+  },
+  "ovimg:track:reporting:photo": {
+   "alt": "",
+   "src": "https://lh3.googleusercontent.com/d/1eVuiid9Z-G8ukB4jgGyy4Vp-HaI6w5wu=w1200"
+  },
+  "ovimg:track:sec:programming:s82:fig": {
+   "alt": "Two Badger Supports leaders sitting together in a peer support space. One wears a single-use sticker name tag on her sweatshirt.",
+   "src": "https://lh3.googleusercontent.com/d/1NUDw9cAOvBxnNYabQKjgRJsJa8BN-NNr=w1200"
+  },
+  "ovimg:track:space:photo": {
+   "alt": "",
+   "src": "https://lh3.googleusercontent.com/d/1NB7H084miOIBgStFyUBNAPO-wM528IPW=w1200"
+  }
+ }
+}

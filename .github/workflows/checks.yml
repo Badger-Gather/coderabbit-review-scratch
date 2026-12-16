@@ -1,0 +1,235 @@
+# Tier 1, on a machine that is not Nicholas's laptop.
+#
+# WHY THIS EXISTS. Until 16 September 2026 this repository had no CI. The only workflow file was
+# at repo/.github/workflows/validate.yml, which GitHub never reads — Actions loads workflows only
+# from .github/workflows/ at the repository ROOT — and repo/README.md said "It runs on every pull
+# request", which was false. So every gate ran only when a human remembered, on one laptop, and a
+# push to main reaches members with nothing in between.
+#
+# WHAT IT IS AND IS NOT. It is read-only: it builds, it checks, it reports. It never deploys,
+# never pushes, never touches the database. `permissions: contents: read` is the whole grant.
+#
+# NO BRANCH PROTECTION. The Actions log is the signal. Making this check REQUIRED would change
+# one failure class into a hard block: the Free plan's included minutes are 2,000 a month for a
+# private repository, and once they are spent, Actions is BLOCKED rather than billed — the runs
+# do not execute at all, and a required check that never executes blocks every push forever
+# instead of reporting a failure. So the result is read here, in the Actions tab, and a failure
+# is investigated from this log; the push itself is never gated on it. (docs/BUILD-AND-DEPLOY.md
+# §10 says the same thing in the other direction: never add a required status check to this
+# repository.)
+#
+# THE GATE RUNS IN THREE PARTS, 7 December 2026 (publish streamlining — the sharded CI gate
+# SPILL got the same day, adapted to this runner's shape). The gate is one serial job of the
+# whole `node ops/check.mjs`; it is now a `plan` job, three `gate` jobs in parallel, and a
+# `report` job. The partition is the runner's own: `node ops/check.mjs --parts` prints it and
+# proves it exact — every step in exactly one part — so the three parts together are the whole
+# gate, and a step added to the runner joins a part on its own. The parts are `static` (the
+# source checks, the search judgments, the documents, the gates, the editability report) and the
+# backend suites split in two by recorded duration (ops/gate-timings.json), heaviest first, each
+# to the lighter part. The build step runs in every part, as setup. The `report` job — which
+# carries this workflow's long-standing job name, the one docs/BUILD-AND-DEPLOY.md warns about —
+# joins the three logs and reads them through the one known-failures register, so the verdict a
+# reader gets is the same one the serial job gave: the full tally, and every failure sorted
+# KNOWN or NEW against .github/known-failures.json. A part that produced no log is an
+# infrastructure failure and fails this workflow loudly (::error:: + exit 1): a missing third of
+# the gate is never reported as a quieter gate. Report-only stands exactly as before: no job
+# here can block a push, and no branch protection is to be added.
+#
+# IF THE FOLD FAILS, THE GATE IS NOT RUN AT ALL. ops/check.mjs folds the preview FIRST and
+# stops on a fold failure, before any check — so a workflow that "ran the gate" without
+# building the fold would be reporting on a gate that never happened. The fold is therefore a
+# step of its own, before the gate, in every part job, and its output goes in the log with
+# everything else. The 17 September 2026 run is the record of the opposite mistake: the fold
+# passed as part of the gate while the deployed site could not build it.
+#
+# PLAYWRIGHT. The render gate walks the built preview in a real browser, and the suites and the
+# audit drive one too (suite_members, suite_people and suite_hiring use it through
+# ops/_browser.mjs). Without a browser binary the run does not fail: the render gate's first
+# line is a WARNED line and check.mjs reports "1 check(s) failed, 1 warning(s) — a warning is a
+# check that did not run, and this run is not a full pass" — a run that silently skipped the
+# render gate would be worse than no run at all. The 17 September 2026 run did exactly that:
+# playwright was a dependency but the chromium binary was never installed, the gate warned, and
+# the job still showed green because nothing read the verdict. So the browser is installed
+# here, and the job reads the verdict out loud (see below).
+#
+# THE VERDICT IS THE RUNNER'S, AND THE JOB READS IT ALOUD. ops/check.mjs ends every run with one
+# of four lines: "check(s) failed — nothing should be deployed" (a full run with failures),
+# "everything passed" (a full run, clean), a WARNED line (a check did not run), or, for a
+# narrowed run, "nothing failed in what ran. PARTIAL RUN". A part run is narrowed by
+# construction, so each part job demands one of the four and fails the job if none is there: a
+# crashed runner, a truncated log, or a runner that never reached its verdict must not read as
+# a quiet success. The exit code is captured and printed, not swallowed: an early version of
+# this step let the runner's non-zero exit end the step before the log could be read, which is
+# how the 17 September 2026 WARNED run showed green. The part's exit code is also written into
+# its log as a PART-EXIT line, so the report job can tell "the gate failed" from "a part never
+# finished", and it hands the joined exit to the known-failures tool, which reads the gate's
+# failures only when the gate itself said it failed.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Two runs of the same ref at once would each spend the month's minutes for nothing. A run
+# already going is left to finish (cancel-in-progress: false) — a half-read verdict is worse
+# than a queued one.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: plan — the partition, proven exact
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # No install: --parts reads only the runner's own step lists and ops/gate-timings.json.
+      # It exits non-zero if the partition is not exact, which fails this job and stops the
+      # gate jobs below from spending the month's minutes on a partition that is not the
+      # whole gate. That is an infrastructure stop, not a gate verdict: the gate itself
+      # still only ever reports.
+      - name: Print the partition and prove it exact
+        run: node ops/check.mjs --parts
+
+  gate:
+    name: gate — ${{ matrix.part }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [static, suites-1, suites-2]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # --ignore-scripts on purpose. The `prepare` script sets core.hooksPath to the repo's own
+      # hooks; on a read-only CI checkout that is pointless, and running arbitrary install
+      # scripts is not something a read-only reporting job should do.
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      # The browser binary, for the reason in the header: without it the render gate warns
+      # instead of running, and a warned run is not a pass. --with-deps installs the system
+      # libraries chromium needs on this image.
+      - name: Install the browser the render gate walks
+        run: npx playwright install --with-deps chromium
+
+      # The fold, as its own step, for the reason in the header: check.mjs stops on a fold
+      # failure before any check, so the workflow builds it first and puts its output in the
+      # log. python3 is on the runner already; setup-python above pins the version.
+      - name: Fold the preview
+        run: |
+          {
+            echo "folding the preview (repo/scripts/fold_preview.py)…"
+            python3 repo/scripts/fold_preview.py
+          } 2>&1 | tee -a check-${{ matrix.part }}.log
+
+      # pipefail is OFF for this step, deliberately. The runner exits non-zero when a check
+      # fails, and that is a normal outcome this job exists to report, not a step failure: the
+      # exit code is captured and printed, the verdict line is read out of the log below, and
+      # the log is uploaded either way. pipefail would end the step at the runner's exit and
+      # take the verdict with it.
+      - name: Run this part of the gate
+        shell: bash
+        run: |
+          set +o pipefail
+          node ops/check.mjs --part=${{ matrix.part }} 2>&1 | tee -a check-${{ matrix.part }}.log
+          code=${PIPESTATUS[0]}
+          echo "PART-EXIT ${{ matrix.part }} $code" >> check-${{ matrix.part }}.log
+          echo "the runner exited $code"
+
+      # The verdict, read aloud. A part run is a narrowed run, so the closing line may be any
+      # of the runner's four. None of them in the log means the run did not finish — the
+      # runner crashed, or the log is truncated — and that fails the job rather than passing
+      # quietly. This is the step whose absence let the 17 September 2026 WARNED run show
+      # green.
+      - name: Read the verdict
+        shell: bash
+        run: |
+          if grep -Eq "check\(s\) failed — nothing should be deployed|nothing failed in what ran\. PARTIAL RUN|everything passed|warning\(s\) — a warning is a check that did not run" check-${{ matrix.part }}.log; then
+            grep -E "check\(s\) failed|nothing failed in what ran|everything passed|warning\(s\)" check-${{ matrix.part }}.log | tail -n 3
+          else
+            echo "::error::no verdict line in this part's log — the run did not finish, and an unfinished run is not a pass"
+            tail -n 40 check-${{ matrix.part }}.log
+            exit 1
+          fi
+
+      - name: Keep this part's log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-log-${{ matrix.part }}
+          path: check-${{ matrix.part }}.log
+          if-no-files-found: error
+
+  # THE NAME IS LOAD-BEARING. docs/BUILD-AND-DEPLOY.md §10 warns a publisher never to tick the
+  # box requiring the check whose name is "tier 1 — would a member notice something broken?" —
+  # so the joined report carries that name, and the three part jobs above carry their own. Do
+  # not rename this job without changing the document in the same commit.
+  report:
+    name: tier 1 — would a member notice something broken?
+    needs: gate
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Collect the three part logs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: check-log-*
+          merge-multiple: true
+
+      # The joined log, in partition order, and the register read over it — the same verdict
+      # the serial job gave. A part log that is not there is an infrastructure failure: the
+      # step errors and exits 1 rather than reporting on two thirds of a gate. The joined
+      # exit code is 1 if any part's runner exited non-zero, which is what tells the tool to
+      # read failures out of the log at all.
+      - name: Join the logs and read the failures against the register
+        shell: bash
+        run: |
+          missing=""
+          for p in static suites-1 suites-2; do
+            [ -f "check-$p.log" ] || missing="$missing $p"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::part log(s) missing for:$missing — the gate did not run in full, and a partial gate is not reported as a whole one"
+            exit 1
+          fi
+          cat check-static.log check-suites-1.log check-suites-2.log > check.log
+          joined=0
+          grep -qE "^PART-EXIT (static|suites-1|suites-2) [1-9]" check.log && joined=1
+          node ops/known-failures.mjs check.log --check-exit=$joined
+
+      - name: Keep the joined log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-log
+          path: check.log
+          if-no-files-found: warn

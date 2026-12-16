@@ -1,0 +1,28 @@
+{
+  "build": "connect-kit-colour-adoption-2026-12-12",
+  "card": "Q-1268",
+  "base": "06c1c7508cf016ffbf4890fc335feffd622b9f1d (Q-1264 tip \u2014 stacked, adoption series order)",
+  "features": [
+    {
+      "id": "CC1",
+      "name": "OKLCH token adoption, contrast held",
+      "check": "contrast report pairs before/after, none regressed",
+      "passes": true,
+      "evidence": "Contrast report _run/q1268_contrast.py: all 21 recorded pairings held (from-oklch equals from-hex on every pair); 120 tokens compared, zero channel drift. Rendered A/B proof _run/q1268-proof.mjs 14/14: 23 tokens sampled on the pre-migration tree (8919) vs this tree (8920), light + dark, desktop + mobile \u2014 max channel delta 0.0005 (sub-rounding). Nine recorded figures had already drifted from their hexes before this build (muted, danger-as-ink on cream, ok/info on cream grounds, warn-ink, own-exec) \u2014 reported in the handoff, not caused by the conversion."
+    },
+    {
+      "id": "CC2",
+      "name": "Concentric radius + icon weight + irradiation adopters",
+      "check": "pairs light/dark desktop + mobile",
+      "passes": true,
+      "evidence": "Same A/B proof: --radius-in computes calc(7px - 2px), --radius-sm still 5px; icon contract computes stroke-width 2px in text / 2.5px inside a control; --irradiation defined at 0px, applied nowhere (no surface passed the no-look-change bar; held for Nicholas preview ruling). Light + dark, desktop + mobile. Harness deviation as Q-1256/Q-1257/Q-1264: rendered measurement stands in for pairs."
+    },
+    {
+      "id": "CC3",
+      "name": "Chromostereopsis rendered check",
+      "check": "check record in handoff naming surfaces inspected",
+      "passes": true,
+      "evidence": "Same proof: rendered scan of the signed-in home page (139 text elements inspected, desktop + mobile) \u2014 zero instances of red text on a blue ground. Surfaces inspected named in the handoff."
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+# Badger Supports Intranet — Netlify configuration.
+#
+# One site. Static files from public/, one function at POST /api, one Postgres database.
+# Pro plan since 30 July 2026 (nineteen deploys in one day spent the free allowance). A
+# production deploy is 15 credits. THERE ARE NO DEPLOY PREVIEWS AND NO BRANCH DEPLOYS — his
+# correction of 31 August 2026. This line said they were free until 16 September, and
+# docs/BUILD-AND-DEPLOY.md carried the same claim. A push to any branch other than main deploys
+# nothing, so the local `npm run check` is the only pre-push proof there is.
+
+[build]
+  # Netlify runs this before building. EXIT 0 MEANS SKIP, and `git diff --quiet` exits 0
+  # when nothing differs — so a commit touching only RUN.md, BUILD-STATE.md or docs/ skips
+  # the build and costs nothing. A commit touching the site builds normally.
+  #
+  # THE `[ -n ... ]` GUARD IS LOAD-BEARING, and the comment it replaces was wrong.
+  # It used to say: "On the first build after linking there is no $CACHED_COMMIT_REF, this
+  # errors, and the build runs." It does not error. The variable is UNQUOTED, so when it is
+  # empty it vanishes from the command line and what actually runs is
+  #     git diff --quiet $COMMIT_REF -- repo ops netlify ...
+  # which compares the checked-out tree against the very commit it was checked out from,
+  # finds nothing, exits 0, and SKIPS THE BUILD — silently, with no error on stderr.
+  #
+  # $CACHED_COMMIT_REF is empty more often than "the first build after linking": on every
+  # branch's first build, after a cache clear, and after any deploy that did not come from a
+  # git build. Measured 18 Aug 2026: the events rebuild was pushed to main and no build ran,
+  # its branch deploy 404'd for seven minutes having never built, and the deploy before it
+  # had to be triggered by hand — all three the same skip.
+  #
+  # A SKIP RULE MUST FAIL OPEN. Not knowing whether anything changed is a reason to build,
+  # not a reason to skip: skipping wrongly ships nothing and says nothing, building wrongly
+  # costs 15 credits and says so.
+  ignore   = "[ -n \"$CACHED_COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- repo ops netlify netlify.toml package.json package-lock.json"
+  command  = "node ops/build_public.mjs"
+  publish  = "public"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # SWP-31 (DEP-9) — @electric-sql/pglite is a devDependency and is imported only by
+  # netlify/lib/db.mjs's local mode, behind BSI_LOCAL_DB=1, through a dynamic import.
+  # External, so the deployed function bundle never carries it: the deployed mode talks
+  # to Netlify's Postgres through @netlify/database and never reaches the import.
+  external_node_modules = ["@electric-sql/pglite"]
+
+# The site shell is public — anyone can load the page. It renders nothing until the
+# backend answers, and the backend answers nothing without a session. That is an honest
+# limit and it is stated in the operator doc, not hidden.
+#
+# 1 August 2026: the compliance training and the Skills Guide are NO LONGER in the static
+# bundle. They are derived into the function bundle at build time and served by
+# `moduleContent` at tier `user`, so reading them costs a session. What is still on the CDN
+# and fetchable by address alone is the rest of the module JSON — the resource list, the
+# contacts map, the changelog, the job aids. That is organisation content with no personal
+# detail in it, and leaving it there is a decision Nicholas made on 1 August 2026, recorded
+# in the operator doc rather than left to be rediscovered.
+#
+# X-Robots-Tag: a members' site does not belong in a search index. This is no longer standing
+# in for a fix that had not happened.
+
+# ---- Content-Security-Policy, REPORT-ONLY — SEC-008, 28 August 2026 · ENFORCED 11 November 2026 ----
+#
+# The live site sends HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and
+# X-Robots-Tag, and no CSP at all. That means a stored XSS has no second line of defence, which
+# is not hypothetical here: SEC-007 was a `javascript:` address stored by a director and written
+# into an href, reproduced on the rig the same day.
+#
+# CORRECTED 16 SEPTEMBER 2026 — SEC-11 / DEP-8. Four of those five were sent by the [[headers]]
+# block below; HSTS was not. It was a Netlify DASHBOARD default, which is to say it lived
+# outside this repository, nothing here owned it, and it would have gone the day the site was
+# relinked or the domain moved — while this comment told the next person it was handled here.
+# The live header was read before the block was changed, and the value below is exactly what
+# the site already sends: `max-age=31536000`, no includeSubDomains, no preload. So it is now
+# versioned and it is zero behaviour change, which are two different reasons and both hold.
+#
+# REPORT-ONLY, AND THAT IS THE WHOLE POINT OF THIS FIRST STEP. An enforcing policy that is one
+# directive short takes the site down for every member at once, and the only honest way to find
+# out whether this policy is one directive short is to send it and count. Nothing below blocks
+# anything; a browser reports a violation to its own console and loads the resource anyway.
+#
+# EVERY SOURCE HERE WAS MEASURED, not copied from a template — 28 August 2026, against the built
+# bundle and the running rig, and ops/../wave0 holds the walk:
+#
+#   script-src 'self'        index.html loads 14 script files and inlines NONE.
+#   script-src-attr          …but it carries 8 inline `onload="this.media='all'"` handlers, the
+#     'unsafe-inline'        async-stylesheet pattern. An attribute handler is script-src-attr,
+#                            not script-src, so this is the narrowest way to keep them working.
+#                            Removing them is how this line goes away; that is a change to how
+#                            the page loads its CSS and is not this wave's.
+#   style-src 'self'         one inline <style> — the critical shell CSS, INLINED BY THE BUILD
+#     'unsafe-inline'        (ops/build_public.mjs) so its hash moves on every deploy; a hash
+#                            written here by hand would be a generated value in a hand-edited
+#                            file, which this repo has paid for. And the app builds 23 inline
+#                            style="…" attributes at runtime, which no hash can cover.
+#   img-src                  IMG_HOSTS in netlify/lib/store.mjs — AND THEIR SUBDOMAINS, which
+#                            is what that list really means; `data:` for the uploaded-photo data
+#                            URLs checkImage() accepts, `blob:` for the preview an upload draws
+#                            before it is sent (app.js createObjectURL).
+#                            CORRECTED 29 August 2026: this line said "exactly", and it was not.
+#                            imageHostOk() accepts `h === allowed || h.endsWith("." + allowed)`,
+#                            so a picture on www.badgersupports.org — which is the form the
+#                            public site actually uses — is accepted and stored today, while a
+#                            CSP source of `https://badgersupports.org` matches that one host
+#                            and nothing under it. The two rules disagreed, and the day this
+#                            header is renamed to the enforcing one, every such picture would
+#                            stop loading for every member with no warning. The wildcards are
+#                            added BESIDE the bare hosts, not instead of them: `*.example.org`
+#                            does not match `example.org`, so dropping either form would open a
+#                            new gap. Both halves of the picture rule are unchanged — this is
+#                            the policy catching up with the code, not the code loosening.
+#   font-src 'self'          the fonts are self-hosted — assets/css/fonts.css names no host.
+#   connect-src              the API is same-origin; and www.instagram.com, which is NOT obvious and
+#                            is the one thing the walk caught that reading the code had not —
+#                            app.js asks the network with `fetch(src, {mode:"no-cors"})` BEFORE it
+#                            mounts the embed, on purpose, because a blocked iframe still fires
+#                            `load` and reported a block as a success. Without this source an
+#                            enforcing policy would have failed that fetch, taken the `.catch`,
+#                            and shown every member the fallback card instead of the embed.
+#                            ipapi.co stood in this list until 13 November 2026, as the
+#                            sign-in region fallback (config.js GEO_API). C-15 removed the
+#                            browser's call to it - the browser no longer asks a third
+#                            party where a member is - so the allowance is removed too.
+#   frame-src                the Instagram embed, www.instagram.com/<handle>/embed, loaded lazily
+#                            on Home (ui/shell.js watchInstagram).
+#   frame-ancestors 'none'   the same thing X-Frame-Options: DENY already says, said in the
+#                            language browsers are keeping.
+#   base-uri / object-src    nothing on this site uses either; refusing them costs nothing.
+#
+# WHAT TO DO WITH IT: deploy, leave it a week, read the reports, and only then rename the header
+# to `Content-Security-Policy`. Do not rename it on the strength of a local walk — this rig has
+# no third-party network and a member's browser has extensions.
+#
+# DONE 11 November 2026 — the week was left (ten of them), the reports were read (LH-6, 16 October
+# 2026: the function's `csp:` log lines showed nothing this policy would block that the site
+# needs), and Nicholas ruled “Enforce it” on 24 October 2026 with the policy unchanged. The
+# header in the block below carries the enforcing name now. This block stays as the record of
+# how each source in the policy was measured.
+#
+# WHERE THE REPORTS LAND. R-11, 3 September 2026. Until today this header named no endpoint at
+# all: the browser reported every violation to its own console and nowhere else, so "leave it a
+# week and read the reports" was an instruction nobody could carry out — the reports were on
+# forty members' laptops. `report-uri /api` is on the policy now, and
+# netlify/functions/api.mjs's dispatch answers a POST whose content-type is
+# `application/csp-report` or `application/reports+json` with 204 and ONE line in the function
+# log: the request id, the directive that was violated, what was blocked and the page it
+# happened on. Nothing else off the report is kept. The function log is what you read.
+#
+# ONE FUNCTION, NOT TWO — the architecture allows one, so the reporter is a branch in the router
+# rather than a second endpoint, and it is refused a session, refused a route and counted. It is
+# counted against a bucket of its OWN since SEC-6 (16 September 2026), not against the anonymous
+# limiter it used to share with `resume`: the browsers reporting here are not people signing in,
+# and a page reporting in a loop must not be able to stop a remembered device coming back.
+#
+# AND IT IS THE ONLY READER, WHICH IS WORTH SAYING PLAINLY. The item that commissioned this said
+# ops/audit.mjs walks the CSP; it does not — grepped 3 September 2026 for "csp" and
+# "content-security" across ops/, gates/ and repo/scripts/, and nothing in this repository reads
+# this header except ops/dev.mjs, which replays [[headers]] blocks onto the local rig without
+# inspecting them. A second reader would be a gate that loads the published build through
+# ops/dev.mjs in a browser and fails on a console violation; it does not exist, and saying so is
+# better than a sentence claiming it does.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # SEC-11 / DEP-8, 16 September 2026. THE VALUE IS THE ONE THE SITE ALREADY SENDS, read off
+    # the live response before this line was written, and nothing about the live behaviour
+    # changes by putting it here — what changes is that the repository now owns it instead of a
+    # dashboard setting nobody in this tree can see.
+    # NO `includeSubDomains` AND NO `preload`, and neither is an oversight. Adding either is a
+    # behaviour change: includeSubDomains binds every present and future name under the domain,
+    # and preload is a submission to a browser list that is slow and awkward to leave. Both are
+    # decisions for Nicholas, not consequences of writing down what is already true.
+    Strict-Transport-Security = "max-age=31536000"
+    # PT-4 (PENTEST-20260904; addendum 9 Batch 1, 5 Oct 2026) — the three headers the live site did not send. HSTS above is
+    # unchanged: includeSubDomains and preload are his decision (addendum 9, Part E). Held by gates/security.mjs, guard 11.
+    # Permissions-Policy denies what nothing here uses (camera, microphone, geolocation, payment, USB and fullscreen were
+    # each grepped across repo/assets/js/ and found zero times on 5 Oct 2026) and NOT the clipboard, which Copy uses.
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=()"
+    # Both window.open calls pass "noopener" and every target=_blank link carries rel=noopener: this asks for what the code
+    # already does.
+    Cross-Origin-Opener-Policy = "same-origin"
+    # Who may load THIS site's files from another site: nobody. It does not touch this site loading Google's images or the
+    # Instagram frame, and no email the site sends embeds an image from here (netlify/lib/mailhtml.mjs, 5 Oct 2026).
+    Cross-Origin-Resource-Policy = "same-origin"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+    X-Frame-Options = "DENY"
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    # Enforced — his ruling of 24 October 2026, the policy unchanged from the report-only
+    # value it carried since 28 August 2026. Reports still land at /api by `report-uri`,
+    # which an enforcing policy keeps sending. See the long note at the top of this file.
+    # CAPTCHA-GATE, 13 November 2026 — challenges.cloudflare.com joins script-src and
+    # frame-src, and nothing else changes. The sign-in gate (netlify/lib/captcha.mjs) loads
+    # Cloudflare's Turnstile widget on the sign-in surface only, and only after two failed
+    # attempts; the widget is a script from that host and renders its challenge in a frame
+    # from the same host. SPILL's policy carries the same allowance for the same vendor. The
+    # policy is one site-wide header — the sign-in surface is this same shell — so the
+    # allowance is written here rather than split by path. Siteverify is called by the
+    # server, never the browser, so connect-src gains nothing.
+    # SIGN-IN HARDENING, 28 November 2026 — form-action names Badger SPILL. The SPILL
+    # doors return is a form the browser submits to SPILLs callback (H-C3, the POST
+    # return that replaced the code in the address), and form-action 'self' alone
+    # blocks that submission silently — the browser refuses it and reports the refusal
+    # to /api, and the person is left on a door that says Signed In and goes nowhere.
+    # The allowance names the origins a Connect door ever sends a code to. The door
+    # page itself still refuses any answer naming another address, so the code cannot
+    # be posted anywhere this line does not name. The public door made the same POST
+    # return on 30 November 2026 (H-C3 in netlify/actions/publicsite.mjs), so its
+    # origin stands on this line beside SPILL's — added 8 December 2026, when the
+    # missing entry was found leaving the public site's staff sign-in stuck on a
+    # door that said Signed In and went nowhere, the same failure this note records.
+    Content-Security-Policy = "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://badgerspill.org https://public.badgersupports.org; script-src 'self' https://challenges.cloudflare.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lh3.googleusercontent.com https://drive.google.com https://badgersupports.org https://*.badgersupports.org https://supportbadgers.org https://*.supportbadgers.org; font-src 'self'; connect-src 'self' https://www.instagram.com; frame-src https://www.instagram.com https://challenges.cloudflare.com; media-src 'self'; worker-src 'none'; report-uri /api"
+
+# Never cache the API.
+[[headers]]
+  for = "/api"
+  [headers.values]
+    Cache-Control = "no-store"
+
+# H-C4 (the Connect half of SPILL's H-S5), rebuilt 28 November 2026 — the two SSO door
+# pages: no referrer and no store, on top of the site-wide block above (whose
+# frame-ancestors 'none' already covers them). The sign-in shell itself carries the same
+# referrer rule as a meta tag in repo/index.html.
+[[headers]]
+  for = "/spill-sso.html"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/public-sso.html"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"
+
+# ---- the long cache rule, and the only paths it is allowed to reach ----
+# P1-A3, 5 August 2026. `immutable` is a promise that the bytes at this address will never
+# change, and it is only ever safe to make about an address that CONTAINS the version of the
+# bytes. ops/build_public.mjs writes the files in its own VERSIONED array — the ones index.html
+# names by address — into /assets/v/<version>/, where <version> is a SHA-256 of everything that
+# build produced — so a
+# deploy that changes one byte moves every one of these addresses at once, and a deploy that
+# changes nothing moves none of them and a returning member re-downloads nothing.
+#
+# THE PAIR SHIPS TOGETHER OR NEITHER SHIPS. Widen this pattern to a path with no version in it
+# and the failure is a browser holding a stale file for a year, with nobody able to tell the
+# person holding it how to clear it. That is why it names /assets/v/ and not /assets/: the
+# images under /assets/img/ have their addresses composed at runtime in app.js and
+# module-skills.js, carry no version, and are deliberately left on the default treatment.
+#
+# CORRECTED 16 SEPTEMBER 2026 (CONT-10). This comment said "the seven files index.html names"
+# while VERSIONED held eighteen, and so did ops/build_public.mjs's own two comments beside the
+# list and docs/BUILD-AND-DEPLOY.md. Nothing behaved differently — the rule matches a path, not
+# a count — but the number is how a reader decides whether a new asset is covered, and counting
+# seven and finding eighteen leaves them unable to tell whether the list grew or this pattern
+# was widened. The array is the count now, in all four places.
+# AM11 §0, 5 Oct 2026 — A SOURCE MAP IS JSON, and said so it is compressed: as application/octet-stream app.js's map
+# came down at full size (measured 3.4 MB in 7.5 s) and Lighthouse timed out fetching it on the live site.
+# XSEC-2, 25 Oct 2026: that rule, `for = "/*.map"` with Content-Type application/json, is gone. No map is published
+# any more (his instruction of 24 Oct: "Stop packaging those artifacts or map directives/headers in `public/`"); the
+# build writes them to release-maps/, outside what Netlify serves, and the leak audit refuses one in public/.
+
+[[headers]]
+  for = "/assets/v/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# ---- and index.html is NEVER long-cached ----
+# It is the file that names the versions. A cached copy of it points at the previous build's
+# assets, which are all still on the CDN and all still immutable — so a stale index.html is a
+# stale SITE, indefinitely, and no amount of versioning underneath it helps. `no-cache` does
+# not mean "do not store": the browser may keep the file and must revalidate before using it,
+# which costs one conditional request and is the entire price of being able to deploy at all.
+# Both addresses, because the same file answers on both.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# The site answers on one address: home.badgersupports.org. Anything that arrives on the old
+# intranet.badgersupports.org name is moved there permanently, path and query intact. `force`
+# is what makes this win over a file of the same name in the bundle.
+[[redirects]]
+  from = "https://intranet.badgersupports.org/*"
+  to = "https://home.badgersupports.org/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://intranet.badgersupports.org/*"
+  to = "https://home.badgersupports.org/:splat"
+  status = 301
+  force = true

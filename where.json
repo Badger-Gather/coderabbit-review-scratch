@@ -1,0 +1,3383 @@
+{
+ "chrome:skip": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:demo": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:nav:home": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:nav:links": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:nav:events": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:nav:people": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:nav:training": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:nav:account": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:nav:admin": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:nav:search": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:nav:signout": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "home:kicker": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:heroTitle": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:heroText": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:cta1": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:cta2": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:annTitle": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:annNote": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "req:compliance:title": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "req:brand:title": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "req:skills-guide:title": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "app:paintMyTraining:see-everything-assigned-to-you": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:areasTitle": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:areasText": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:engagement:title": [
+  "Home",
+  "Engagement",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:engagement:blurb": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:engagement:cta": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:programs:title": [
+  "Home",
+  "Programs",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:programs:blurb": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:programs:cta": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:wellness:title": [
+  "Home",
+  "Wellness & Support",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:wellness:blurb": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:wellness:cta": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:business:title": [
+  "Home",
+  "Business & Operations",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:business:blurb": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:business:cta": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:executive:title": [
+  "Home",
+  "Executive",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:executive:blurb": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "area:executive:cta": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:resTitle": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:resText": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "res:urgent:lbl": [
+  "Home",
+  "People",
+  "Training",
+  "Search",
+  "Resources"
+ ],
+ "auto:home:div4>section>div2>ul>li#t1": [
+  "Home"
+ ],
+ "auto:home:div4>section>div2>ul>li2#t1": [
+  "Home"
+ ],
+ "auto:home:div4>section>div2>ul>li3#t1": [
+  "Home"
+ ],
+ "auto:home:div4>section>div2>ul>li4#t1": [
+  "Home"
+ ],
+ "auto:home:div4>section>div2>ul>li5#t1": [
+  "Home"
+ ],
+ "auto:home:div4>section>div2>ul>li6#t1": [
+  "Home"
+ ],
+ "auto:home:div4>section>div3>a": [
+  "Home"
+ ],
+ "home:reportTitle": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:reportText": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "auto:home:div4>div>section>div2>a": [
+  "Home"
+ ],
+ "app:home:the-feedback-form": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:shoutTitle": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:shoutText": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "auto:home:div4>div>section2>div2>div>p": [
+  "Home"
+ ],
+ "home:igTitle": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "home:igText": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "app:home:load-the-feed": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "app:home:nothing-from-instagram-loads-until": [
+  "Home",
+  "People",
+  "Training",
+  "Search"
+ ],
+ "chrome:popupok": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:editbtn": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:footer1": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:footerFund": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:footer2": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:footer3": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:footerLegal": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:footerA11y": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "chrome:footerA11yMail": [
+  "Home",
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive",
+  "Events",
+  "People",
+  "Training",
+  "My account",
+  "Announcements",
+  "Search",
+  "Compliance training",
+  "Job aids",
+  "Resources",
+  "Links",
+  "Raise something",
+  "Legal & terms",
+  "Shoutouts",
+  "Initiatives",
+  "Changelog",
+  "Skills Guide",
+  "Admin panel",
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Content",
+  "Admin → Events",
+  "Admin → System"
+ ],
+ "app:area:home": [
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive"
+ ],
+ "area:engagement:intro": [
+  "Engagement"
+ ],
+ "area:engagement:ownTitle": [
+  "Engagement"
+ ],
+ "area:lab:edit": [
+  "Engagement",
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive"
+ ],
+ "area:engagement:resTitle": [
+  "Engagement"
+ ],
+ "auto:area/engagement:div3>a>span2": [
+  "Engagement"
+ ],
+ "module:style-guide:desc": [
+  "Engagement"
+ ],
+ "auto:area/engagement:div3>a2>span2": [
+  "Engagement"
+ ],
+ "module:skills-guide:desc": [
+  "Engagement"
+ ],
+ "auto:area/engagement:div3>a3>span": [
+  "Engagement"
+ ],
+ "module:links:desc": [
+  "Engagement"
+ ],
+ "area:engagement:peopleTitle": [
+  "Engagement"
+ ],
+ "auto:area/engagement:div5>div>div>span2": [
+  "Engagement"
+ ],
+ "auto:area/engagement:div5>div>div>a>span2>span2": [
+  "Engagement"
+ ],
+ "auto:area/engagement:div5>div>div2>span2": [
+  "Engagement"
+ ],
+ "auto:area/engagement:div5>div>div2>a>span2>span2": [
+  "Engagement"
+ ],
+ "area:programs:intro": [
+  "Programs"
+ ],
+ "area:programs:ownTitle": [
+  "Programs"
+ ],
+ "area:programs:resTitle": [
+  "Programs"
+ ],
+ "auto:area/programs:div3>div>span": [
+  "Programs"
+ ],
+ "module:programs-playbook:desc": [
+  "Programs"
+ ],
+ "copy:inProgress": [
+  "Programs",
+  "Wellness & Support",
+  "Business & Operations",
+  "Executive"
+ ],
+ "auto:area/programs:div3>a>span": [
+  "Programs"
+ ],
+ "module:initiatives:desc": [
+  "Programs",
+  "Executive"
+ ],
+ "area:programs:peopleTitle": [
+  "Programs"
+ ],
+ "auto:area/programs:div5>div>div>span2": [
+  "Programs"
+ ],
+ "auto:area/programs:div5>div>div>a>span2>span2": [
+  "Programs"
+ ],
+ "auto:area/programs:div5>div>div2>span2": [
+  "Programs"
+ ],
+ "auto:area/programs:div5>div>div2>a>span2>span2": [
+  "Programs"
+ ],
+ "area:wellness:intro": [
+  "Wellness & Support"
+ ],
+ "area:wellness:ownTitle": [
+  "Wellness & Support"
+ ],
+ "area:wellness:ownEmpty": [
+  "Wellness & Support"
+ ],
+ "area:wellness:resTitle": [
+  "Wellness & Support"
+ ],
+ "auto:area/wellness:div3>div>span": [
+  "Wellness & Support"
+ ],
+ "module:wellness-practice:desc": [
+  "Wellness & Support"
+ ],
+ "auto:area/wellness:div3>a>span": [
+  "Wellness & Support"
+ ],
+ "module:resources:desc": [
+  "Wellness & Support"
+ ],
+ "area:wellness:peopleTitle": [
+  "Wellness & Support"
+ ],
+ "auto:area/wellness:div5>div>div>span2": [
+  "Wellness & Support"
+ ],
+ "auto:area/wellness:div5>div>div>a>span2>span2": [
+  "Wellness & Support"
+ ],
+ "area:business:intro": [
+  "Business & Operations"
+ ],
+ "area:business:ownTitle": [
+  "Business & Operations"
+ ],
+ "area:business:ownEmpty": [
+  "Business & Operations"
+ ],
+ "area:business:resTitle": [
+  "Business & Operations"
+ ],
+ "auto:area/business:div3>a>span2": [
+  "Business & Operations"
+ ],
+ "module:training:desc": [
+  "Business & Operations"
+ ],
+ "auto:area/business:div3>div>span": [
+  "Business & Operations"
+ ],
+ "module:bizdev:desc": [
+  "Business & Operations"
+ ],
+ "auto:area/business:div3>a2>span2": [
+  "Business & Operations"
+ ],
+ "module:compliance:desc": [
+  "Business & Operations"
+ ],
+ "auto:area/business:div3>a3>span": [
+  "Business & Operations"
+ ],
+ "module:jobaids:desc": [
+  "Business & Operations"
+ ],
+ "area:business:peopleTitle": [
+  "Business & Operations"
+ ],
+ "auto:area/business:div5>div>div>span2": [
+  "Business & Operations"
+ ],
+ "auto:area/business:div5>div>div>a>span2>span2": [
+  "Business & Operations"
+ ],
+ "auto:area/business:div5>div>div2>span2": [
+  "Business & Operations"
+ ],
+ "auto:area/business:div5>div>div2>a>span2>span2": [
+  "Business & Operations"
+ ],
+ "auto:area/business:div5>div>div3>span2": [
+  "Business & Operations"
+ ],
+ "auto:area/business:div5>div>div3>a>span2>span2": [
+  "Business & Operations"
+ ],
+ "area:executive:intro": [
+  "Executive"
+ ],
+ "area:executive:ownTitle": [
+  "Executive"
+ ],
+ "area:executive:ownEmpty": [
+  "Executive"
+ ],
+ "area:executive:resTitle": [
+  "Executive"
+ ],
+ "auto:area/executive:div3>a>span": [
+  "Executive"
+ ],
+ "module:people:desc": [
+  "Executive"
+ ],
+ "auto:area/executive:div3>div>span": [
+  "Executive"
+ ],
+ "module:governance:desc": [
+  "Executive"
+ ],
+ "auto:area/executive:div3>a2>span": [
+  "Executive"
+ ],
+ "module:report:desc": [
+  "Executive"
+ ],
+ "auto:area/executive:div3>a3>span": [
+  "Executive"
+ ],
+ "auto:area/executive:div3>a4>span": [
+  "Executive"
+ ],
+ "module:shoutouts:desc": [
+  "Executive"
+ ],
+ "area:executive:peopleTitle": [
+  "Executive"
+ ],
+ "auto:area/executive:div5>div>div>span2": [
+  "Executive"
+ ],
+ "auto:area/executive:div5>div>div>a2>span2>span2": [
+  "Executive"
+ ],
+ "auto:area/executive:div5>div>div2>span2": [
+  "Executive"
+ ],
+ "auto:area/executive:div5>div>div2>a>span2>span2": [
+  "Executive"
+ ],
+ "auto:area/executive:div5>div>div3>span2": [
+  "Executive"
+ ],
+ "auto:area/executive:div5>div>div3>a>span2>span2": [
+  "Executive"
+ ],
+ "events:title": [
+  "Events"
+ ],
+ "events:intro": [
+  "Events"
+ ],
+ "app:events:upcoming": [
+  "Events"
+ ],
+ "app:events:past": [
+  "Events"
+ ],
+ "events:admin:add": [
+  "Events"
+ ],
+ "events:admin:settings": [
+  "Events"
+ ],
+ "events:admin:panel": [
+  "Events"
+ ],
+ "events:lab:thisweek": [
+  "Events"
+ ],
+ "app:upcomingGroups:this-week": [
+  "Events"
+ ],
+ "events:lab:full": [
+  "Events"
+ ],
+ "events:lab:roles": [
+  "Events"
+ ],
+ "events:lab:duties": [
+  "Events"
+ ],
+ "app:eventCard:what-the-shift-involves": [
+  "Events"
+ ],
+ "events:lab:ask": [
+  "Events"
+ ],
+ "events:lab:ics": [
+  "Events"
+ ],
+ "events:lab:copy": [
+  "Events"
+ ],
+ "events:lab:helpwanted": [
+  "Events"
+ ],
+ "events:lab:more": [
+  "Events"
+ ],
+ "events:lab:signup": [
+  "Events"
+ ],
+ "auto:people:div4>section>div2>ul>li#t1": [
+  "People"
+ ],
+ "auto:people:div4>section>div2>ul>li2#t1": [
+  "People"
+ ],
+ "auto:people:div4>section>div2>ul>li3#t1": [
+  "People"
+ ],
+ "auto:people:div4>section>div2>ul>li4#t1": [
+  "People"
+ ],
+ "auto:people:div4>section>div2>ul>li5#t1": [
+  "People"
+ ],
+ "auto:people:div4>section>div2>ul>li6#t1": [
+  "People"
+ ],
+ "auto:people:div4>section>div3>a": [
+  "People"
+ ],
+ "auto:people:div4>div>section>div2>a": [
+  "People"
+ ],
+ "auto:people:div4>div>section2>div2>div>p": [
+  "People"
+ ],
+ "auto:training:div4>section>div2>ul>li#t1": [
+  "Training"
+ ],
+ "auto:training:div4>section>div2>ul>li2#t1": [
+  "Training"
+ ],
+ "auto:training:div4>section>div2>ul>li3#t1": [
+  "Training"
+ ],
+ "auto:training:div4>section>div2>ul>li4#t1": [
+  "Training"
+ ],
+ "auto:training:div4>section>div2>ul>li5#t1": [
+  "Training"
+ ],
+ "auto:training:div4>section>div2>ul>li6#t1": [
+  "Training"
+ ],
+ "auto:training:div4>section>div3>a": [
+  "Training"
+ ],
+ "auto:training:div4>div>section>div2>a": [
+  "Training"
+ ],
+ "auto:training:div4>div>section2>div2>div>p": [
+  "Training"
+ ],
+ "account:title": [
+  "My account"
+ ],
+ "account:photoAdd": [
+  "My account"
+ ],
+ "account:photoNote": [
+  "My account"
+ ],
+ "auto:account:div>p2": [
+  "My account"
+ ],
+ "account:rosterNote": [
+  "My account"
+ ],
+ "account:pwTitle": [
+  "My account"
+ ],
+ "auto:account:div2>form>label": [
+  "My account"
+ ],
+ "auto:account:div2>form>label2": [
+  "My account"
+ ],
+ "auto:account:div2>form>label3": [
+  "My account"
+ ],
+ "account:pwHint": [
+  "My account"
+ ],
+ "account:pwSubmit": [
+  "My account"
+ ],
+ "app:announcements:home": [
+  "Announcements"
+ ],
+ "ann:pageTitle": [
+  "Announcements"
+ ],
+ "ann:pageNote": [
+  "Announcements"
+ ],
+ "auto:search:div4>section>div2>ul>li#t1": [
+  "Search"
+ ],
+ "auto:search:div4>section>div2>ul>li2#t1": [
+  "Search"
+ ],
+ "auto:search:div4>section>div2>ul>li3#t1": [
+  "Search"
+ ],
+ "auto:search:div4>section>div2>ul>li4#t1": [
+  "Search"
+ ],
+ "auto:search:div4>section>div2>ul>li5#t1": [
+  "Search"
+ ],
+ "auto:search:div4>section>div2>ul>li6#t1": [
+  "Search"
+ ],
+ "auto:search:div4>section>div3>a": [
+  "Search"
+ ],
+ "auto:search:div4>div>section>div2>a": [
+  "Search"
+ ],
+ "auto:search:div4>div>section2>div2>div>p": [
+  "Search"
+ ],
+ "track:compliance:title": [
+  "Compliance training"
+ ],
+ "track:compliance:modsTitle": [
+  "Compliance training"
+ ],
+ "track:compliance:modsText": [
+  "Compliance training"
+ ],
+ "app:track:to-acknowledge": [
+  "Compliance training"
+ ],
+ "module:jobaids:title": [
+  "Job aids"
+ ],
+ "module:jobaids:note": [
+  "Job aids"
+ ],
+ "auto:module/jobaids:p2": [
+  "Job aids"
+ ],
+ "module:resources:title": [
+  "Resources"
+ ],
+ "module:resources:note": [
+  "Resources"
+ ],
+ "module:resources:scope": [
+  "Resources"
+ ],
+ "res:finder:title": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div2>label": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button2#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button3#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button4#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button5#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button6#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button7#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button8#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button9#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button10#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button11#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button12#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button13#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button14#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button15#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button16#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button17#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button18#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button19#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button20#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button21#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div3>div>button22#t1": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div4>div>button": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div4>div>button2": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div4>div>button3": [
+  "Resources"
+ ],
+ "auto:module/resources:section>div4>div>button4": [
+  "Resources"
+ ],
+ "res:ours:title": [
+  "Resources"
+ ],
+ "res:ours:note": [
+  "Resources"
+ ],
+ "module:resources:review": [
+  "Resources"
+ ],
+ "module:resources:prov": [
+  "Resources"
+ ],
+ "module:resources:images": [
+  "Resources"
+ ],
+ "module:links:title": [
+  "Links"
+ ],
+ "module:links:note": [
+  "Links"
+ ],
+ "auto:module/links:div>section>h2": [
+  "Links"
+ ],
+ "links:byTeam": [
+  "Links"
+ ],
+ "links:byTask": [
+  "Links"
+ ],
+ "app:links:search-links": [
+  "Links"
+ ],
+ "links:cat:our-sites": [
+  "Links"
+ ],
+ "links:cat:design-comms": [
+  "Links"
+ ],
+ "links:cat:team-essentials": [
+  "Links"
+ ],
+ "links:cat:compliance-payroll": [
+  "Links"
+ ],
+ "module:report:title": [
+  "Raise something"
+ ],
+ "module:report:note": [
+  "Raise something"
+ ],
+ "auto:module/report:p2": [
+  "Raise something"
+ ],
+ "auto:module/report:div>button": [
+  "Raise something"
+ ],
+ "auto:module/report:div>button2": [
+  "Raise something"
+ ],
+ "auto:module/report:div>button3": [
+  "Raise something"
+ ],
+ "app:routeHTML:what-the-policy-says": [
+  "Raise something"
+ ],
+ "app:report:who-to-reach": [
+  "Raise something"
+ ],
+ "module:legal:title": [
+  "Legal & terms"
+ ],
+ "module:legal:note": [
+  "Legal & terms"
+ ],
+ "app:legal:last-updated": [
+  "Legal & terms"
+ ],
+ "app:legal:privacy": [
+  "Legal & terms"
+ ],
+ "module:shoutouts:title": [
+  "Shoutouts"
+ ],
+ "module:shoutouts:note": [
+  "Shoutouts"
+ ],
+ "auto:module/shoutouts:div>form>label": [
+  "Shoutouts"
+ ],
+ "auto:module/shoutouts:div>form>label2": [
+  "Shoutouts"
+ ],
+ "auto:module/shoutouts:div>form>div>button": [
+  "Shoutouts"
+ ],
+ "auto:module/shoutouts:div2>div>p": [
+  "Shoutouts"
+ ],
+ "module:initiatives:title": [
+  "Initiatives"
+ ],
+ "module:initiatives:note": [
+  "Initiatives"
+ ],
+ "init:lab:public": [
+  "Initiatives"
+ ],
+ "module:changelog:title": [
+  "Changelog"
+ ],
+ "module:changelog:note": [
+  "Changelog"
+ ],
+ "path.flyer.label": [
+  "Skills Guide"
+ ],
+ "path.post.label": [
+  "Skills Guide"
+ ],
+ "path.photo.label": [
+  "Skills Guide"
+ ],
+ "ui.startHere": [
+  "Skills Guide"
+ ],
+ "sg.get-started.title": [
+  "Skills Guide"
+ ],
+ "ui.module": [
+  "Skills Guide"
+ ],
+ "mod.around.title": [
+  "Skills Guide"
+ ],
+ "auto:module/skills-guide:div>div>section>div>ul>li>p2": [
+  "Skills Guide"
+ ],
+ "auto:module/skills-guide:div>div>section>div>ul>li>p3": [
+  "Skills Guide"
+ ],
+ "mod.around.kicker": [
+  "Skills Guide"
+ ],
+ "mod.around.blurb": [
+  "Skills Guide"
+ ],
+ "ui.skills": [
+  "Skills Guide"
+ ],
+ "ui.done": [
+  "Skills Guide"
+ ],
+ "mod.look.title": [
+  "Skills Guide"
+ ],
+ "mod.look.kicker": [
+  "Skills Guide"
+ ],
+ "mod.look.blurb": [
+  "Skills Guide"
+ ],
+ "mod.build.title": [
+  "Skills Guide"
+ ],
+ "mod.build.kicker": [
+  "Skills Guide"
+ ],
+ "mod.build.blurb": [
+  "Skills Guide"
+ ],
+ "mod.ship.title": [
+  "Skills Guide"
+ ],
+ "mod.ship.kicker": [
+  "Skills Guide"
+ ],
+ "mod.ship.blurb": [
+  "Skills Guide"
+ ],
+ "mod.photos.title": [
+  "Skills Guide"
+ ],
+ "mod.photos.kicker": [
+  "Skills Guide"
+ ],
+ "mod.photos.blurb": [
+  "Skills Guide"
+ ],
+ "mod.details.title": [
+  "Skills Guide"
+ ],
+ "mod.details.kicker": [
+  "Skills Guide"
+ ],
+ "mod.details.blurb": [
+  "Skills Guide"
+ ],
+ "mod.further.title": [
+  "Skills Guide"
+ ],
+ "mod.further.kicker": [
+  "Skills Guide"
+ ],
+ "mod.further.blurb": [
+  "Skills Guide"
+ ],
+ "ui.browse": [
+  "Skills Guide"
+ ],
+ "ui.recommend": [
+  "Skills Guide"
+ ],
+ "ui.access": [
+  "Skills Guide"
+ ],
+ "ui.backToOverview": [
+  "Skills Guide"
+ ],
+ "ui.jump": [
+  "Skills Guide"
+ ],
+ "ui.progress": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.title": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.title": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.title": [
+  "Skills Guide"
+ ],
+ "sg.templates.title": [
+  "Skills Guide"
+ ],
+ "sg.org-name.title": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.title": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.title": [
+  "Skills Guide"
+ ],
+ "sg.font-weight.title": [
+  "Skills Guide"
+ ],
+ "sg.elements.title": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.title": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.title": [
+  "Skills Guide"
+ ],
+ "sg.transparency.title": [
+  "Skills Guide"
+ ],
+ "sg.waves.title": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.title": [
+  "Skills Guide"
+ ],
+ "sg.adv-layouts.title": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.title": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.title": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.title": [
+  "Skills Guide"
+ ],
+ "sg.share-comment.title": [
+  "Skills Guide"
+ ],
+ "sg.approval.title": [
+  "Skills Guide"
+ ],
+ "sg.export.title": [
+  "Skills Guide"
+ ],
+ "sg.postering.title": [
+  "Skills Guide"
+ ],
+ "sg.photos.title": [
+  "Skills Guide"
+ ],
+ "sg.background-remover.title": [
+  "Skills Guide"
+ ],
+ "sg.eraser.title": [
+  "Skills Guide"
+ ],
+ "sg.recolor.title": [
+  "Skills Guide"
+ ],
+ "sg.frames.title": [
+  "Skills Guide"
+ ],
+ "sg.color-overlay.title": [
+  "Skills Guide"
+ ],
+ "sg.text-effects.title": [
+  "Skills Guide"
+ ],
+ "sg.shape-effects.title": [
+  "Skills Guide"
+ ],
+ "sg.outline.title": [
+  "Skills Guide"
+ ],
+ "sg.strokes.title": [
+  "Skills Guide"
+ ],
+ "sg.corners.title": [
+  "Skills Guide"
+ ],
+ "sg.pen-tool.title": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.title": [
+  "Skills Guide"
+ ],
+ "sg.resize.title": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.title": [
+  "Skills Guide"
+ ],
+ "sg.animations.title": [
+  "Skills Guide"
+ ],
+ "sg.slides.title": [
+  "Skills Guide"
+ ],
+ "ui.empty": [
+  "Skills Guide"
+ ],
+ "sg.level.starter.name": [
+  "Skills Guide"
+ ],
+ "ui.outcome": [
+  "Skills Guide"
+ ],
+ "sg.get-started.outcome": [
+  "Skills Guide"
+ ],
+ "ui.when": [
+  "Skills Guide"
+ ],
+ "sg.get-started.when": [
+  "Skills Guide"
+ ],
+ "ui.before": [
+  "Skills Guide"
+ ],
+ "sg.get-started.before": [
+  "Skills Guide"
+ ],
+ "ui.steps": [
+  "Skills Guide"
+ ],
+ "sg.get-started.step1": [
+  "Skills Guide"
+ ],
+ "sg.get-started.step2": [
+  "Skills Guide"
+ ],
+ "sg.get-started.step3": [
+  "Skills Guide"
+ ],
+ "sg.get-started.step4": [
+  "Skills Guide"
+ ],
+ "sg.get-started.step5": [
+  "Skills Guide"
+ ],
+ "ui.tip": [
+  "Skills Guide"
+ ],
+ "sg.get-started.note": [
+  "Skills Guide"
+ ],
+ "sg.get-started.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.try.canva-badgersupports-org": [
+  "Skills Guide"
+ ],
+ "ui.work": [
+  "Skills Guide"
+ ],
+ "ui.worksub": [
+  "Skills Guide"
+ ],
+ "sg.work.work-openhouse-jpg.cap": [
+  "Skills Guide"
+ ],
+ "sg.work.work-dropin-jpg.cap": [
+  "Skills Guide"
+ ],
+ "sg.work.work-programs-jpg.cap": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.outcome": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.when": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.before": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.step1": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.step2": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.step3": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.step4": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.example.cap": [
+  "Skills Guide"
+ ],
+ "ui.why": [
+  "Skills Guide"
+ ],
+ "sg.principle.consistency.name": [
+  "Skills Guide"
+ ],
+ "sg.principle.consistency.bss": [
+  "Skills Guide"
+ ],
+ "sg.work.work-wiscwelcome-jpg.cap": [
+  "Skills Guide"
+ ],
+ "ui.check": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.brand-kit.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.outcome": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.when": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.step1": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.step2": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.step3": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.step4": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.principle.color.name": [
+  "Skills Guide"
+ ],
+ "sg.principle.color.bss": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.brand-colors.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.outcome": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.when": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.before": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.step1": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.step2": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.step3": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.step4": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.step5": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.drive-photos.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.templates.outcome": [
+  "Skills Guide"
+ ],
+ "sg.templates.when": [
+  "Skills Guide"
+ ],
+ "sg.templates.before": [
+  "Skills Guide"
+ ],
+ "sg.templates.step1": [
+  "Skills Guide"
+ ],
+ "sg.templates.step2": [
+  "Skills Guide"
+ ],
+ "sg.templates.step3": [
+  "Skills Guide"
+ ],
+ "sg.templates.step4": [
+  "Skills Guide"
+ ],
+ "sg.templates.note": [
+  "Skills Guide"
+ ],
+ "sg.templates.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.try.templates-badgersupports-org": [
+  "Skills Guide"
+ ],
+ "sg.work.work-uhs-jpg.cap": [
+  "Skills Guide"
+ ],
+ "sg.org-name.outcome": [
+  "Skills Guide"
+ ],
+ "sg.org-name.when": [
+  "Skills Guide"
+ ],
+ "sg.org-name.step1": [
+  "Skills Guide"
+ ],
+ "sg.org-name.step2": [
+  "Skills Guide"
+ ],
+ "sg.org-name.step3": [
+  "Skills Guide"
+ ],
+ "sg.org-name.step4": [
+  "Skills Guide"
+ ],
+ "sg.work.work-welcomeback-jpg.cap": [
+  "Skills Guide"
+ ],
+ "sg.org-name.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.org-name.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.org-name.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.org-name.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.org-name.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.org-name.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.outcome": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.when": [
+  "Skills Guide"
+ ],
+ "ui.required": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.rule.title": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.rule.body": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.step1": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.step2": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.step3": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.step4": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.uw-marks.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.outcome": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.when": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.step1": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.step2": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.step3": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.step4": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.principle.typography.name": [
+  "Skills Guide"
+ ],
+ "sg.principle.typography.bss": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.text-basics.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.font-weight.outcome": [
+  "Skills Guide"
+ ],
+ "sg.font-weight.when": [
+  "Skills Guide"
+ ],
+ "sg.font-weight.step1": [
+  "Skills Guide"
+ ],
+ "sg.font-weight.step2": [
+  "Skills Guide"
+ ],
+ "sg.font-weight.step3": [
+  "Skills Guide"
+ ],
+ "sg.font-weight.step4": [
+  "Skills Guide"
+ ],
+ "sg.font-weight.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.elements.outcome": [
+  "Skills Guide"
+ ],
+ "sg.elements.when": [
+  "Skills Guide"
+ ],
+ "sg.elements.step1": [
+  "Skills Guide"
+ ],
+ "sg.elements.step2": [
+  "Skills Guide"
+ ],
+ "sg.elements.step3": [
+  "Skills Guide"
+ ],
+ "sg.elements.step4": [
+  "Skills Guide"
+ ],
+ "sg.elements.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.work.work-peergroup-jpg.cap": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.outcome": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.when": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.step1": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.step2": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.step3": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.step4": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.custom-size.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.when": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.step1": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.step2": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.step3": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.step4": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.textured-bg.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.transparency.outcome": [
+  "Skills Guide"
+ ],
+ "sg.transparency.when": [
+  "Skills Guide"
+ ],
+ "sg.transparency.step1": [
+  "Skills Guide"
+ ],
+ "sg.transparency.step2": [
+  "Skills Guide"
+ ],
+ "sg.transparency.step3": [
+  "Skills Guide"
+ ],
+ "sg.transparency.step4": [
+  "Skills Guide"
+ ],
+ "sg.transparency.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.level.core.name": [
+  "Skills Guide"
+ ],
+ "sg.waves.outcome": [
+  "Skills Guide"
+ ],
+ "sg.waves.when": [
+  "Skills Guide"
+ ],
+ "sg.waves.step1": [
+  "Skills Guide"
+ ],
+ "sg.waves.step2": [
+  "Skills Guide"
+ ],
+ "sg.waves.step3": [
+  "Skills Guide"
+ ],
+ "sg.waves.step4": [
+  "Skills Guide"
+ ],
+ "sg.waves.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.outcome": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.when": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.step1": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.step2": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.step3": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.step4": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.principle.alignment.name": [
+  "Skills Guide"
+ ],
+ "sg.principle.alignment.bss": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.align-layers.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.level.levelup.name": [
+  "Skills Guide"
+ ],
+ "sg.adv-layouts.when": [
+  "Skills Guide"
+ ],
+ "sg.adv-layouts.step1": [
+  "Skills Guide"
+ ],
+ "sg.adv-layouts.step2": [
+  "Skills Guide"
+ ],
+ "sg.adv-layouts.step3": [
+  "Skills Guide"
+ ],
+ "sg.adv-layouts.step4": [
+  "Skills Guide"
+ ],
+ "sg.adv-layouts.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.principle.whitespace.name": [
+  "Skills Guide"
+ ],
+ "sg.principle.whitespace.bss": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.outcome": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.when": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.rule.title": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.rule.body": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.step1": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.step2": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.step3": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.step4": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.accommodation-statement.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.outcome": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.when": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.rule.title": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.rule.body": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.step1": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.step2": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.step3": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.step4": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.asm-logo.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.outcome": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.when": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.rule.title": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.rule.body": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.step1": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.step2": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.step3": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.step4": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.principle.contrast.name": [
+  "Skills Guide"
+ ],
+ "sg.principle.contrast.bss": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.accessibility.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.share-comment.when": [
+  "Skills Guide"
+ ],
+ "sg.share-comment.step1": [
+  "Skills Guide"
+ ],
+ "sg.share-comment.step2": [
+  "Skills Guide"
+ ],
+ "sg.share-comment.step3": [
+  "Skills Guide"
+ ],
+ "sg.share-comment.step4": [
+  "Skills Guide"
+ ],
+ "sg.share-comment.note": [
+  "Skills Guide"
+ ],
+ "sg.share-comment.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.try.drive-badgersupports-org": [
+  "Skills Guide"
+ ],
+ "sg.approval.outcome": [
+  "Skills Guide"
+ ],
+ "sg.approval.when": [
+  "Skills Guide"
+ ],
+ "sg.approval.before": [
+  "Skills Guide"
+ ],
+ "sg.approval.step1": [
+  "Skills Guide"
+ ],
+ "sg.approval.step2": [
+  "Skills Guide"
+ ],
+ "sg.approval.step3": [
+  "Skills Guide"
+ ],
+ "sg.approval.step4": [
+  "Skills Guide"
+ ],
+ "sg.approval.note": [
+  "Skills Guide"
+ ],
+ "sg.try.style-badgersupports-org": [
+  "Skills Guide"
+ ],
+ "sg.approval.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.approval.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.approval.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.approval.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.approval.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.approval.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.export.outcome": [
+  "Skills Guide"
+ ],
+ "sg.export.when": [
+  "Skills Guide"
+ ],
+ "sg.export.step1": [
+  "Skills Guide"
+ ],
+ "sg.export.step2": [
+  "Skills Guide"
+ ],
+ "sg.export.step3": [
+  "Skills Guide"
+ ],
+ "sg.export.step4": [
+  "Skills Guide"
+ ],
+ "sg.export.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.export.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.export.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.export.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.export.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.export.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.export.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.postering.outcome": [
+  "Skills Guide"
+ ],
+ "sg.postering.when": [
+  "Skills Guide"
+ ],
+ "sg.postering.step1": [
+  "Skills Guide"
+ ],
+ "sg.postering.step2": [
+  "Skills Guide"
+ ],
+ "sg.postering.step3": [
+  "Skills Guide"
+ ],
+ "sg.postering.step4": [
+  "Skills Guide"
+ ],
+ "ui.note": [
+  "Skills Guide"
+ ],
+ "sg.postering.note": [
+  "Skills Guide"
+ ],
+ "sg.postering.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.postering.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.postering.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.postering.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.postering.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.postering.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.photos.outcome": [
+  "Skills Guide"
+ ],
+ "sg.photos.when": [
+  "Skills Guide"
+ ],
+ "sg.photos.step1": [
+  "Skills Guide"
+ ],
+ "sg.photos.step2": [
+  "Skills Guide"
+ ],
+ "sg.photos.step3": [
+  "Skills Guide"
+ ],
+ "sg.photos.step4": [
+  "Skills Guide"
+ ],
+ "sg.photos.note.title": [
+  "Skills Guide"
+ ],
+ "sg.photos.note": [
+  "Skills Guide"
+ ],
+ "sg.photos.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.background-remover.outcome": [
+  "Skills Guide"
+ ],
+ "sg.background-remover.when": [
+  "Skills Guide"
+ ],
+ "sg.background-remover.step1": [
+  "Skills Guide"
+ ],
+ "sg.background-remover.step2": [
+  "Skills Guide"
+ ],
+ "sg.background-remover.step3": [
+  "Skills Guide"
+ ],
+ "sg.background-remover.step4": [
+  "Skills Guide"
+ ],
+ "ui.notuse": [
+  "Skills Guide"
+ ],
+ "sg.background-remover.notUse": [
+  "Skills Guide"
+ ],
+ "sg.background-remover.note": [
+  "Skills Guide"
+ ],
+ "sg.background-remover.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.eraser.outcome": [
+  "Skills Guide"
+ ],
+ "sg.eraser.when": [
+  "Skills Guide"
+ ],
+ "sg.eraser.step1": [
+  "Skills Guide"
+ ],
+ "sg.eraser.step2": [
+  "Skills Guide"
+ ],
+ "sg.eraser.step3": [
+  "Skills Guide"
+ ],
+ "sg.eraser.step4": [
+  "Skills Guide"
+ ],
+ "sg.eraser.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.eraser.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.eraser.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.eraser.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.eraser.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.eraser.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.eraser.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.recolor.when": [
+  "Skills Guide"
+ ],
+ "sg.recolor.step1": [
+  "Skills Guide"
+ ],
+ "sg.recolor.step2": [
+  "Skills Guide"
+ ],
+ "sg.recolor.step3": [
+  "Skills Guide"
+ ],
+ "sg.recolor.step4": [
+  "Skills Guide"
+ ],
+ "sg.recolor.notUse": [
+  "Skills Guide"
+ ],
+ "sg.recolor.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.frames.outcome": [
+  "Skills Guide"
+ ],
+ "sg.frames.when": [
+  "Skills Guide"
+ ],
+ "sg.frames.step1": [
+  "Skills Guide"
+ ],
+ "sg.frames.step2": [
+  "Skills Guide"
+ ],
+ "sg.frames.step3": [
+  "Skills Guide"
+ ],
+ "sg.frames.step4": [
+  "Skills Guide"
+ ],
+ "sg.frames.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.color-overlay.when": [
+  "Skills Guide"
+ ],
+ "sg.color-overlay.step1": [
+  "Skills Guide"
+ ],
+ "sg.color-overlay.step2": [
+  "Skills Guide"
+ ],
+ "sg.color-overlay.step3": [
+  "Skills Guide"
+ ],
+ "sg.color-overlay.step4": [
+  "Skills Guide"
+ ],
+ "sg.text-effects.when": [
+  "Skills Guide"
+ ],
+ "sg.text-effects.step1": [
+  "Skills Guide"
+ ],
+ "sg.text-effects.step2": [
+  "Skills Guide"
+ ],
+ "sg.text-effects.step3": [
+  "Skills Guide"
+ ],
+ "sg.text-effects.step4": [
+  "Skills Guide"
+ ],
+ "sg.text-effects.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.shape-effects.outcome": [
+  "Skills Guide"
+ ],
+ "sg.shape-effects.when": [
+  "Skills Guide"
+ ],
+ "sg.shape-effects.step1": [
+  "Skills Guide"
+ ],
+ "sg.shape-effects.step2": [
+  "Skills Guide"
+ ],
+ "sg.shape-effects.step3": [
+  "Skills Guide"
+ ],
+ "sg.shape-effects.step4": [
+  "Skills Guide"
+ ],
+ "sg.shape-effects.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.outline.outcome": [
+  "Skills Guide"
+ ],
+ "sg.outline.when": [
+  "Skills Guide"
+ ],
+ "sg.outline.step1": [
+  "Skills Guide"
+ ],
+ "sg.outline.step2": [
+  "Skills Guide"
+ ],
+ "sg.outline.step3": [
+  "Skills Guide"
+ ],
+ "sg.outline.step4": [
+  "Skills Guide"
+ ],
+ "sg.outline.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.strokes.when": [
+  "Skills Guide"
+ ],
+ "sg.strokes.step1": [
+  "Skills Guide"
+ ],
+ "sg.strokes.step2": [
+  "Skills Guide"
+ ],
+ "sg.strokes.step3": [
+  "Skills Guide"
+ ],
+ "sg.strokes.step4": [
+  "Skills Guide"
+ ],
+ "sg.strokes.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.corners.outcome": [
+  "Skills Guide"
+ ],
+ "sg.corners.when": [
+  "Skills Guide"
+ ],
+ "sg.corners.step1": [
+  "Skills Guide"
+ ],
+ "sg.corners.step2": [
+  "Skills Guide"
+ ],
+ "sg.corners.step3": [
+  "Skills Guide"
+ ],
+ "sg.corners.step4": [
+  "Skills Guide"
+ ],
+ "sg.corners.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.pen-tool.outcome": [
+  "Skills Guide"
+ ],
+ "sg.pen-tool.when": [
+  "Skills Guide"
+ ],
+ "sg.pen-tool.step1": [
+  "Skills Guide"
+ ],
+ "sg.pen-tool.step2": [
+  "Skills Guide"
+ ],
+ "sg.pen-tool.step3": [
+  "Skills Guide"
+ ],
+ "sg.pen-tool.step4": [
+  "Skills Guide"
+ ],
+ "sg.pen-tool.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.outcome": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.when": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.step1": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.step2": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.step3": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.step4": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.note": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.qr-code.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.resize.outcome": [
+  "Skills Guide"
+ ],
+ "sg.resize.when": [
+  "Skills Guide"
+ ],
+ "sg.resize.step1": [
+  "Skills Guide"
+ ],
+ "sg.resize.step2": [
+  "Skills Guide"
+ ],
+ "sg.resize.step3": [
+  "Skills Guide"
+ ],
+ "sg.resize.step4": [
+  "Skills Guide"
+ ],
+ "sg.resize.note": [
+  "Skills Guide"
+ ],
+ "sg.resize.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.work.work-hoofers-jpg.cap": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.outcome": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.when": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.step1": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.step2": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.step3": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.step4": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.principle.hierarchy.name": [
+  "Skills Guide"
+ ],
+ "sg.principle.hierarchy.bss": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.mcq.q": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.mcq.opt0": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.mcq.opt1": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.mcq.opt2": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.mcq.why": [
+  "Skills Guide"
+ ],
+ "sg.safe-zones.mcq.whyWrong": [
+  "Skills Guide"
+ ],
+ "sg.animations.outcome": [
+  "Skills Guide"
+ ],
+ "sg.animations.when": [
+  "Skills Guide"
+ ],
+ "sg.animations.step1": [
+  "Skills Guide"
+ ],
+ "sg.animations.step2": [
+  "Skills Guide"
+ ],
+ "sg.animations.step3": [
+  "Skills Guide"
+ ],
+ "sg.animations.step4": [
+  "Skills Guide"
+ ],
+ "sg.animations.notUse": [
+  "Skills Guide"
+ ],
+ "sg.animations.example.cap": [
+  "Skills Guide"
+ ],
+ "sg.slides.outcome": [
+  "Skills Guide"
+ ],
+ "sg.slides.when": [
+  "Skills Guide"
+ ],
+ "sg.slides.step1": [
+  "Skills Guide"
+ ],
+ "sg.slides.step2": [
+  "Skills Guide"
+ ],
+ "sg.slides.step3": [
+  "Skills Guide"
+ ],
+ "sg.slides.step4": [
+  "Skills Guide"
+ ],
+ "sg.slides.note": [
+  "Skills Guide"
+ ],
+ "ui.mark": [
+  "Skills Guide"
+ ],
+ "ui.marked": [
+  "Skills Guide"
+ ],
+ "ui.overall": [
+  "Skills Guide"
+ ],
+ "ui.prev": [
+  "Skills Guide"
+ ],
+ "ui.next": [
+  "Skills Guide"
+ ],
+ "auto:admin:h1": [
+  "Admin panel"
+ ],
+ "admin:intro": [
+  "Admin panel",
+  "Admin → Content",
+  "Admin → System"
+ ],
+ "app:paintDash:leaving-after": [
+  "Admin panel",
+  "Admin → Content",
+  "Admin → System"
+ ],
+ "app:paintDash:by-graduation-term": [
+  "Admin panel",
+  "Admin → Content",
+  "Admin → System"
+ ],
+ "app:paintDash:by-directorate": [
+  "Admin panel",
+  "Admin → Content",
+  "Admin → System"
+ ],
+ "app:paintDash:by-role-level": [
+  "Admin panel",
+  "Admin → Content",
+  "Admin → System"
+ ],
+ "app:paintDash:have-no-graduation-term-recorded": [
+  "Admin panel",
+  "Admin → Content",
+  "Admin → System"
+ ],
+ "admin:csv": [
+  "Admin panel",
+  "Admin → Content",
+  "Admin → System"
+ ],
+ "admin:back": [
+  "Admin → People",
+  "Admin → Training",
+  "Admin → Events"
+ ],
+ "auto:admin/people:h1": [
+  "Admin → People"
+ ],
+ "admin:peopleNote": [
+  "Admin → People"
+ ],
+ "admin:rosterTitle": [
+  "Admin → People"
+ ],
+ "auto:admin/people:div>p": [
+  "Admin → People"
+ ],
+ "auto:admin/people:div>p2": [
+  "Admin → People"
+ ],
+ "app:filterRow:search": [
+  "Admin → People",
+  "Admin → Training"
+ ],
+ "app:filterRow:filter": [
+  "Admin → People",
+  "Admin → Training"
+ ],
+ "app:adminPeople:name": [
+  "Admin → People"
+ ],
+ "app:adminPeople:title": [
+  "Admin → People"
+ ],
+ "app:adminPeople:directorate": [
+  "Admin → People"
+ ],
+ "app:adminPeople:graduating": [
+  "Admin → People"
+ ],
+ "app:adminPeople:account": [
+  "Admin → People"
+ ],
+ "auto:admin/people:div>div2>table>thead>tr>th6": [
+  "Admin → People"
+ ],
+ "app:adminPeople:actions": [
+  "Admin → People"
+ ],
+ "app:adminPeople:reset-password": [
+  "Admin → People"
+ ],
+ "auto:admin/training:h1": [
+  "Admin → Training"
+ ],
+ "admin:trainingNote": [
+  "Admin → Training"
+ ],
+ "app:paintPlanEditor:requirement": [
+  "Admin → Training"
+ ],
+ "auto:admin/training:div>div>div>table>thead>tr>th2": [
+  "Admin → Training"
+ ],
+ "app:paintPlanEditor:due": [
+  "Admin → Training"
+ ],
+ "app:paintPlanEditor:this-year": [
+  "Admin → Training"
+ ],
+ "app:whoDropdown:everyone": [
+  "Admin → Training"
+ ],
+ "app:whoDropdown:by-role": [
+  "Admin → Training"
+ ],
+ "app:whoDropdown:by-directorate": [
+  "Admin → Training"
+ ],
+ "app:paintPlanEditor:skip": [
+  "Admin → Training"
+ ],
+ "admin:planSave": [
+  "Admin → Training"
+ ],
+ "admin:matrixTitle": [
+  "Admin → Training"
+ ],
+ "auto:admin/training:div2>div>p": [
+  "Admin → Training"
+ ],
+ "app:paintTrainingMatrix:name": [
+  "Admin → Training"
+ ],
+ "app:paintTrainingMatrix:directorate": [
+  "Admin → Training"
+ ],
+ "app:paintTrainingMatrix:assigned": [
+  "Admin → Training"
+ ],
+ "app:paintTrainingMatrix:done": [
+  "Admin → Training"
+ ],
+ "app:paintTrainingMatrix:past-due": [
+  "Admin → Training"
+ ],
+ "auto:admin/content:h1": [
+  "Admin → Content"
+ ],
+ "auto:admin/events:h1": [
+  "Admin → Events"
+ ],
+ "admin:eventsNote": [
+  "Admin → Events"
+ ],
+ "admin:events:limit": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:name": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:type": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:date": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:start": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:end": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:end-date": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:location": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:sign-up-link": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:description": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:what-the-shift-involves": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:who-it-suits": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:who-to-ask": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:help-wanted": [
+  "Admin → Events"
+ ],
+ "auto:admin/events:div>form>label8": [
+  "Admin → Events"
+ ],
+ "auto:admin/events:div>form>p2": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:describe-the-photo": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:remove-photo": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:publish": [
+  "Admin → Events"
+ ],
+ "app:adminEvents:cancel": [
+  "Admin → Events"
+ ],
+ "app:paint:event": [
+  "Admin → Events"
+ ],
+ "app:paint:when": [
+  "Admin → Events"
+ ],
+ "app:paint:sign-ups": [
+  "Admin → Events"
+ ],
+ "app:paint:last-edited": [
+  "Admin → Events"
+ ],
+ "app:paint:edit": [
+  "Admin → Events"
+ ],
+ "app:paint:duplicate": [
+  "Admin → Events"
+ ],
+ "admin:eventtax:note": [
+  "Admin → Events"
+ ],
+ "app:adminEventTags:event-types": [
+  "Admin → Events"
+ ],
+ "app:rowsHtml:label": [
+  "Admin → Events"
+ ],
+ "auto:admin/events:details>div>div>div>div>table>thead>tr>th2": [
+  "Admin → Events"
+ ],
+ "app:rowsHtml:colour": [
+  "Admin → Events"
+ ],
+ "app:rowsHtml:shown": [
+  "Admin → Events"
+ ],
+ "app:rowsHtml:shown-2": [
+  "Admin → Events"
+ ],
+ "app:rowsHtml:remove": [
+  "Admin → Events"
+ ],
+ "app:rowsHtml:add": [
+  "Admin → Events"
+ ],
+ "app:adminEventTags:roles": [
+  "Admin → Events"
+ ],
+ "auto:admin/events:details>div>div>div2>div>table>thead>tr>th2": [
+  "Admin → Events"
+ ],
+ "app:adminEventTags:save": [
+  "Admin → Events"
+ ],
+ "auto:admin/system:h1": [
+  "Admin → System"
+ ]
+}
