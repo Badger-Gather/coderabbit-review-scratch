@@ -1,0 +1,641 @@
+/* Font faces removed on 26 July: the port referenced seven local .woff2 files that
+   were never copied across, so every one 404'd in the preview and would have 404'd
+   on the deployed site. The families are loaded once in index.html instead, with the
+   weights this file actually asks for (Montserrat 400/600/700/800, Baloo 2 400-800). */
+/* Self-hosted so the page needs no third party and the folded preview works offline.
+   Same two families as the Style Guide: Baloo 2 display (Decided #9, 2 Aug 2026 — was
+   Fredoka), Montserrat body. */
+
+/* Badger Supports Intranet — Skills Guide module
+   Tokens per web-design-system/profiles/badgersupports.md. No FoBS tokens here — this
+   module keeps its own scoped token set on #skills-root rather than consuming
+   intranet.css's, on purpose, and that does not change with Q31. What changed is that
+   --okgreen (below) now carries the SAME value as intranet.css's --done-green: both name
+   the one measured done/ok channel, and this module's copy had been left disagreeing with
+   it (see intranet.css's --done-green comment for the measurement). */
+.skills-root{
+  /* THE SHARED TOKENS REACH IN — 27 August 2026, port plan phase G. This root used to
+     re-declare --red, --cream, --ink and --line with values of its own (shadowing the
+     site's inside the guide) and keep private names for the pressed red, the sunken cream,
+     the card surface, the corners and the display face. Those are the site's tokens now, so
+     a change to the paper, the corner or the face reaches this screen like every other. The
+     guide's own content palette below — khaki, blue, the three level hues, its edge — is its
+     own and stays. */
+  --redD:var(--red-dark); --creamD:var(--cream-deep); --paper:var(--surface-card);
+  --khaki:#6E6136; --blue:#0A6285;
+  --good:#EAF3EC; --goodL:#BFD9C4; --okgreen:var(--done-green);
+  --edge:#948669;   /* 3.02:1 on cream #F2EBE1 (worst-case surface, not white) — borders you can interact with */
+  --peerD:#346B4F; --workD:#304674; --craftD:#4F4F7D; --craftL:#A7A7D8;
+  --display:var(--font-display);
+  --r:var(--radius); --rs:var(--radius-sm);
+  /* TEXTURE — Q34, Decided #10, retuned in round 3 with the rest of the family. Was a dormant
+     hook: var(--grain,none) with nothing anywhere ever setting --grain, so this page always fell
+     back to none — no grain at all, not merely faint. It now carries the same fleck-over-grain
+     pair the rest of the site uses (same two tile designs) but declared LOCALLY rather than read
+     from intranet.css's :root — this module keeps its own scoped token set on #skills-root on
+     purpose (see the file header above), and that boundary does not change here.
+     STRENGTH IS BAKED HERE, not applied as opacity: these are background layers on one element,
+     so there is no per-layer opacity to set. The bake is the product intranet.css's PAGE tier
+     reaches — grain rect .075 against the page's .09 x .95, fleck fill-opacities at 0.60 of the
+     shared tile against the page's .70 — i.e. a shade gentler than page, which is right for a
+     surface that is almost entirely body text. The round-2 bake (rect .3, flecks at 0.55 of a
+     tile whose marks ran to 16px at .78) is what the owner saw as dark blobs; these are the same
+     small fibre slivers the shell now uses.
+     --grain carries BOTH tiles, fleck listed first so it paints above grain — same order as
+     intranet.css. --grain-size is the matching two-layer size list: the two tiles are 160px and
+     140px, never the single 300px this rule used to claim for either one. */
+  --grain: url("data:image/svg+xml,data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cellipse cx='50' cy='130.9' rx='2.6' ry='0.67' fill-opacity='0.065' transform='rotate(35 50 130.9)'/%3E%3Cellipse cx='95.1' cy='117.4' rx='2.5' ry='0.52' fill-opacity='0.089' transform='rotate(147 95.1 117.4)'/%3E%3Cellipse cx='30.9' cy='35.6' rx='2.1' ry='0.39' fill-opacity='0.094' transform='rotate(103 30.9 35.6)'/%3E%3Cellipse cx='50.5' cy='55.3' rx='2.6' ry='0.56' fill-opacity='0.068' transform='rotate(138 50.5 55.3)'/%3E%3Cellipse cx='140.4' cy='126.5' rx='2.2' ry='0.39' fill-opacity='0.101' transform='rotate(16 140.4 126.5)'/%3E%3Cellipse cx='140' cy='40' rx='2.9' ry='0.53' fill-opacity='0.13' transform='rotate(9 140 40)'/%3E%3Cellipse cx='25.3' cy='123.2' rx='1.1' ry='0.28' fill-opacity='0.089' transform='rotate(64 25.3 123.2)'/%3E%3Cellipse cx='25.1' cy='155.2' rx='1.3' ry='0.31' fill-opacity='0.106' transform='rotate(10 25.1 155.2)'/%3E%3Cellipse cx='72.9' cy='89.2' rx='2.2' ry='0.56' fill-opacity='0.129' transform='rotate(18 72.9 89.2)'/%3E%3Cellipse cx='156.4' cy='100.2' rx='2.2' ry='0.51' fill-opacity='0.127' transform='rotate(115 156.4 100.2)'/%3E%3Cellipse cx='85' cy='0.4' rx='3.1' ry='0.69' fill-opacity='0.101' transform='rotate(172 85 0.4)'/%3E%3Cellipse cx='85' cy='160.4' rx='3.1' ry='0.69' fill-opacity='0.101' transform='rotate(172 85 160.4)'/%3E%3Cellipse cx='87.3' cy='67.1' rx='3.1' ry='0.61' fill-opacity='0.108' transform='rotate(31 87.3 67.1)'/%3E%3Cellipse cx='111.6' cy='71.3' rx='2' ry='0.59' fill-opacity='0.056' transform='rotate(6 111.6 71.3)'/%3E%3Cellipse cx='144.9' cy='7' rx='1.9' ry='0.58' fill-opacity='0.069' transform='rotate(120 144.9 7)'/%3E%3Cellipse cx='71.8' cy='32' rx='1.8' ry='0.34' fill-opacity='0.099' transform='rotate(152 71.8 32)'/%3E%3Cellipse cx='131.1' cy='96.5' rx='3.1' ry='0.52' fill-opacity='0.099' transform='rotate(33 131.1 96.5)'/%3E%3Cellipse cx='58.3' cy='161.3' rx='1.5' ry='0.32' fill-opacity='0.112' transform='rotate(150 58.3 161.3)'/%3E%3Cellipse cx='58.3' cy='1.3' rx='1.5' ry='0.32' fill-opacity='0.112' transform='rotate(150 58.3 1.3)'/%3E%3Cellipse cx='15.4' cy='71' rx='2.8' ry='0.63' fill-opacity='0.109' transform='rotate(159 15.4 71)'/%3E%3Cellipse cx='100.6' cy='42.3' rx='2.3' ry='0.42' fill-opacity='0.104' transform='rotate(69 100.6 42.3)'/%3E%3Cellipse cx='45' cy='80.6' rx='2.1' ry='0.46' fill-opacity='0.102' transform='rotate(131 45 80.6)'/%3E%3Cellipse cx='145.7' cy='72.5' rx='1.5' ry='0.42' fill-opacity='0.09' transform='rotate(122 145.7 72.5)'/%3E%3Cellipse cx='161.4' cy='141.5' rx='2.5' ry='0.7' fill-opacity='0.067' transform='rotate(21 161.4 141.5)'/%3E%3Cellipse cx='1.4' cy='141.5' rx='2.5' ry='0.7' fill-opacity='0.067' transform='rotate(21 1.4 141.5)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.075'/%3E%3C/svg%3E");
+  --grain-size: 160px 160px, 140px 140px;
+}
+/* P2 · B4, 4 Aug 2026 — SPLIT IN TWO, and the reason is the cascade rule at the top of
+   repo/CLAUDE.md. This file is concatenated AFTER intranet.css, so `#skills-root{margin:0}`
+   (specificity 1,0,0) beat the flow rule `#view > * + *` (also 1,0,0, but earlier) and zeroed
+   this module's own gap to the breadcrumb above it — the guide sat flush against its crumb at
+   0px. It did not show before today only because the old exception list used
+   `#view > a.crumb + *` (1,1,1) and outranked it, which is the duplicated-fact defect §10
+   describes: two rules setting one gap, and the weaker one silently load-bearing.
+   The reset is for what is INSIDE the module; the module's own place in the page flow belongs
+   to the flow rule. box-sizing still applies to both. */
+.skills-root,.skills-root *{box-sizing:border-box}
+.skills-root *{margin:0;padding:0}
+/* Not smooth globally. A keyboard user tabbing down the deck outruns the animation:
+   each Tab interrupts the last scroll, so focus lands on elements still off-screen.
+   Measured at 20 of 69 tab stops. Deliberate jumps ask for smooth explicitly. */
+.skills-root{font-family:'Montserrat',system-ui,Arial,sans-serif;color:var(--ink);
+  /* Longhand, not the background: shorthand this used to be written with — the shorthand is
+     what let this ship with no background-blend-mode at all (the 'missing blend' the brief
+     names): an image layered over a color with no blend mode just opaquely covers the color
+     wherever the image is not transparent, which is not what a paper texture wants. multiply is
+     what makes the grain/fleck darken INTO the cream rather than sit on top of it. */
+  background-color:var(--cream); background-image:var(--grain,none); background-repeat:repeat;
+  background-size:var(--grain-size,300px 300px); background-blend-mode:multiply;
+  line-height:1.6;font-size:17px}
+.skills-root img{max-width:100%;display:block}
+.skills-root a{color:var(--blue);text-decoration:none}
+.skills-root a:hover{text-decoration:underline}
+body.focus-outline-on .skills-root :focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:var(--radius-btn)}
+.skills-root .hide{display:none!important}
+.skills-root .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skills-root .ic{width:24px;height:24px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skills-root .ic.s{width:18px;height:18px}
+
+/* ---------- framework chrome ---------- */
+.skills-root .topbar{position:sticky;top:0;z-index:40;background:var(--white);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;padding:11px 20px;box-shadow:0 2px 10px rgba(80,60,20,.05)}
+.skills-root .topbar .logo{height:34px;width:auto}
+.skills-root .topbar .name{font-family:var(--display);font-weight:700;color:var(--red);font-size:19px;line-height:1}
+.skills-root .topbar .name small{display:block;color:var(--khaki);font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+.skills-root .topbar .sp{margin-left:auto;display:flex;align-items:center;gap:12px}
+.skills-root .who{font-size:14px;color:#6b6560;font-weight:600}
+/* the crumb is a wayfinder, not a band: it gets one line and no padding of its own */
+.skills-root .crumb{display:flex;align-items:center;flex-wrap:wrap;min-width:0;gap:8px;min-height:28px;font-size:14px;font-weight:600;color:var(--khaki);
+  max-width:1180px;margin:0 auto;padding:14px 24px 0}
+.skills-root .crumb a{color:#5C5230;text-decoration:underline;text-underline-offset:2px;padding:5px 0;display:inline-block}
+
+.skills-root .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+  background:var(--red);color:var(--white);border:0;border-radius:var(--radius-pill);padding:10px 20px;--btn-ledge:0px;
+  font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.skills-root .btn:hover{background:var(--redD);text-decoration:none}
+.skills-root .btn.ghost{background:#f3ede2;color:#6b6560}
+.skills-root .btn.ghost:hover{background:var(--creamD)}
+.skills-root .btn.sm{min-height:44px;padding:7px 15px;font-size:14px}
+.skills-root .btn:disabled{cursor:default;background:#EFE7DA;color:#5f5a55;box-shadow:none}
+
+/* ---------- module hero ---------- */
+/* A title band, not a hero. Attention decays steeply down a page and the modules are
+   what people came for, so this earns one line of type and gets out of the way. The
+   eyebrow is gone because the breadcrumb directly above already says the same words. */
+.skills-root .hero{max-width:1180px;margin:10px auto 0;padding:0 24px}
+.skills-root .hero-in{position:relative;overflow:hidden;background:var(--red);color:var(--white);border-radius:var(--r);
+  padding:16px 24px;display:flex;align-items:center;gap:20px;min-height:96px}
+.skills-root .hero-txt{position:relative;z-index:2;max-width:760px}
+.skills-root .hero .eyebrow{display:none}
+.skills-root .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(25px,3vw,31px);line-height:1.06;margin-bottom:3px}
+.skills-root .hero p{font-size:15px;color:#FBEDED;max-width:78ch}
+.skills-root .hero-art{position:relative;z-index:1;width:170px;flex:none;opacity:.9;margin-left:auto}
+.skills-root .hero-art img{width:100%;height:auto;aspect-ratio:2/1}
+@media(max-width:900px){.skills-root .hero-art{display:none}.skills-root .hero-in{padding:15px 18px;min-height:0}}
+
+/* progress summary */
+.skills-root .psum{max-width:1180px;margin:0 auto;padding:10px 24px 0;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.skills-root .psum .stat{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--khaki)}
+.skills-root .psum .stat + .stat:before{content:"·";margin-right:7px;color:#C9BFA6}
+/* Q31 — no explicit weight before; inherited 700 from .psum .stat. The weight map (see the
+   Q31-1 report) kept every Baloo 2 site at Fredoka's own number, so 700 stays 700, made
+   explicit now (same th/b UA-bold-and-inheritance reasoning as intranet.css) rather than
+   left to inheritance alone. */
+.skills-root .psum .stat .n{font-family:var(--display);font-weight:700;font-size:15px;color:var(--red);line-height:1}
+.skills-root .psum .stat.done .n{color:var(--okgreen)}
+/* nothing done yet is a starting point, not a deficit: the alert colour is earned */
+.skills-root .psum .stat.neutral .n{color:var(--ink)}
+
+/* ---------- layout ---------- */
+/* Two fixed bars own the top and bottom of the viewport. Tell the scroll container about
+   both, so the browser's own scroll-on-focus clears them instead of parking the focused
+   element underneath one — WCAG 2.4.11, measured at 20 of 69 tab stops fully covered. */
+body.in-lesson{scroll-padding-bottom:90px}
+/* The topbar is sticky, so anything scrolled to the top of the viewport lands underneath
+   it. Every Next click was putting the lesson title under the masthead. */
+.skills-root .lwrap,.skills-root .lesson,.skills-root .paths,.skills-root .mgrid,.skills-root .ov-head,.skills-root [id]{scroll-margin-top:92px}
+.skills-root .app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:26px;
+  padding:20px 24px 28px;align-items:start}
+.skills-root .app > main,.skills-root .app > aside{min-width:0}
+.skills-root .lesson,.skills-root .lesson *{min-width:0}
+.skills-root .work .row{max-width:100%}
+.skills-root .work .row figure{min-width:0}
+@media(max-width:900px){.skills-root .app{grid-template-columns:1fr;gap:14px;padding:16px 14px 20px}}
+
+/* ---------- sidebar ---------- */
+.skills-root .side{position:sticky;top:78px;display:flex;flex-direction:column;
+  max-height:calc(100vh - 78px - 26px);
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 14px;box-shadow:var(--shadow)}
+@media(max-width:900px){.skills-root .side{position:static}}
+.skills-root .side .ptop{padding:2px 4px 12px}
+.skills-root .side .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:7px}
+.skills-root .side .lab .pct{color:var(--okgreen)}
+.skills-root .bar{height:9px;background:var(--cream);border-radius:var(--radius-pill);overflow:hidden;border:1px solid var(--line)}
+.skills-root .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--peerD),#245038);border-radius:var(--radius-pill);transition:width var(--dur-3)}
+.skills-root .srch{position:relative;margin:4px 0 6px}
+.skills-root .srch .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--khaki);pointer-events:none}
+.skills-root .sg-search{width:100%;min-height:44px;padding:9px 13px 9px 38px;border:1.5px solid var(--edge);border-radius:var(--rs);
+  font:500 14px Montserrat,sans-serif;background:var(--white);color:var(--ink)}
+.skills-root .sg-search:focus{outline:none;border-color:var(--red)}
+/* The sidebar is the height-constrained box and the list flexes inside it, so the list
+   can never end underneath the fixed action bar. A fixed max-height on the list itself
+   could not know where the list started, and left 58px of it under the bar. */
+.skills-root .side nav{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;margin:2px -6px 0;padding:0 6px 8px}
+.skills-root .item{scroll-margin:8px}
+@media(max-width:900px){.skills-root .side nav{max-height:none}.skills-root .side.collapsed nav,.skills-root .side.collapsed .srch,.skills-root .side.collapsed .ptop{display:none}}
+.skills-root .grp{display:inline-flex;align-items:center;gap:6px;font:800 11px Montserrat,sans-serif;letter-spacing:.7px;
+  text-transform:uppercase;color:var(--white);padding:5px 11px;border-radius:var(--radius-pill);margin:14px 0 5px}
+.skills-root .grp .ic{width:14px;height:14px;stroke-width:2.4}
+.skills-root .grp.starter{background:var(--peerD)}.skills-root .grp.core{background:var(--workD)}.skills-root .grp.levelup{background:var(--craftD)}
+.skills-root .grp .c{opacity:.9;font-weight:700}
+/* the module label follows you down the scroller, so a list of forty never leaves you
+   wondering which module the row under the cursor belongs to */
+.skills-root .side nav .grp.mod{position:sticky;top:0;z-index:2}
+/* an opaque band behind the pill, so the row it is covering does not peek out around it */
+.skills-root .side nav .grp.mod::before{content:"";position:absolute;left:-10px;right:-10px;top:-7px;bottom:-6px;
+  background:var(--white);z-index:-1}
+.skills-root .side nav .grp.mod.here{outline:2px solid var(--peerD);outline-offset:2px}
+.skills-root .item{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;text-align:left;background:none;border:0;
+  border-radius:var(--radius-sm);padding:8px 9px;font:600 14px Montserrat,sans-serif;color:var(--ink);cursor:pointer}
+.skills-root .item + .item{box-shadow:inset 0 1px 0 #F0E9DC}
+.skills-root .item:hover{background:var(--cream)}
+.skills-root .item.on{background:#FBECEB;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+.skills-root .item .dot{width:20px;height:20px;border-radius:var(--radius-round);border:2px solid var(--edge);flex:none;
+  display:flex;align-items:center;justify-content:center;color:var(--white)}
+.skills-root .item .dot .ic{width:12px;height:12px;stroke-width:3;opacity:0}
+.skills-root .item.done .dot{background:var(--peerD);border-color:var(--peerD)}
+.skills-root .item.done .dot .ic{opacity:1}
+.skills-root .item .t{flex:1}
+.skills-root .side .toggle{display:none}
+@media(max-width:900px){.skills-root .side .toggle{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;
+  background:none;border:0;font:700 15px Montserrat,sans-serif;color:var(--ink);cursor:pointer;padding:4px}
+  .skills-root .side .toggle .cnt{margin-left:auto;color:var(--khaki);font-size:14px}}
+.skills-root .noresult{font-size:14px;color:var(--khaki);padding:10px 9px}
+
+/* ---------- lesson ---------- */
+.skills-root .lhead{display:flex;align-items:center;gap:9px;margin:2px 2px 12px;flex-wrap:wrap}
+.skills-root .pill{display:inline-flex;align-items:center;gap:6px;font:800 11.5px Montserrat,sans-serif;letter-spacing:.6px;
+  text-transform:uppercase;padding:6px 13px;border-radius:var(--radius-pill);color:var(--white)}
+.skills-root .pill .ic{width:14px;height:14px;stroke-width:2.4}
+.skills-root .pill.starter{background:var(--peerD)}.skills-root .pill.core{background:var(--workD)}.skills-root .pill.levelup{background:var(--craftD)}
+.skills-root .chip{display:inline-flex;align-items:center;gap:6px;font:700 14px Montserrat,sans-serif;color:var(--khaki);
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-pill);padding:5px 12px}
+.skills-root .chip .ic{width:15px;height:15px}
+.skills-root .lhead .of{margin-left:auto;color:var(--khaki);font-weight:700;font-size:14px}
+
+/* focus moves here on navigation for screen readers; the heading is the visible cue */
+.skills-root .lesson:focus,.skills-root .lesson:focus-visible{outline:none}
+.skills-root .lesson{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:30px 34px 34px}
+.skills-root .lesson.done{border-color:var(--goodL);box-shadow:0 6px 22px rgba(52,107,79,.14)}
+@media(max-width:900px){.skills-root .lesson{padding:20px 18px 24px}}
+.skills-root .lesson .ltitle{font-family:var(--display);font-size:clamp(28px,4.2vw,40px);font-weight:700;line-height:1.05;margin:2px 0 12px}
+.skills-root .lesson .lh{font-family:var(--display);font-size:20px;font-weight:600;margin:26px 0 4px;
+  display:flex;align-items:center;gap:9px}
+.skills-root .lesson .lh .ic{color:var(--red)}
+
+/* a lead line, not a block: the look-up user scrolls past this on every visit */
+.skills-root .outcome{font-size:16px;color:#5f5a55;margin:-4px 0 14px;max-width:70ch}
+.skills-root .outcome b{color:var(--okgreen);font-weight:700}
+
+.skills-root .block{display:flex;gap:11px;align-items:flex-start;border-radius:var(--rs);padding:12px 15px;
+  font-size:16px;margin:10px 0}
+.skills-root .block .ic{margin-top:2px;flex:none}
+.skills-root .block .bt{display:block;font-weight:700;font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.skills-root .block.when{background:var(--cream);color:#5f5a55}
+.skills-root .block.when .ic,.skills-root .block.when .bt{color:var(--peerD)}
+.skills-root .block.before{background:#F3F7FA;color:#48586e}
+.skills-root .block.before .ic,.skills-root .block.before .bt{color:var(--workD)}
+.skills-root .block.notuse{background:#FAF6F1;color:#6c6156}
+.skills-root .block.notuse .ic,.skills-root .block.notuse .bt{color:#8a6d3a}
+
+.skills-root .shot{margin:20px 0 6px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.skills-root .shot img{width:100%;height:auto;max-height:580px;object-fit:contain;background:#efe8dd;cursor:zoom-in}
+.skills-root .shot figcaption{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;color:#57524e;padding:10px 14px}
+.skills-root .shot figcaption .ic{width:15px;height:15px;color:var(--khaki)}
+
+.skills-root .steps{list-style:none;counter-reset:st;margin:6px 0 0}
+.skills-root .steps li{counter-increment:st;position:relative;padding:14px 6px 14px 52px;border-top:1px solid var(--line);
+  font-size:17px;line-height:1.55}
+.skills-root .steps li:first-child{border-top:0}
+.skills-root .steps li:before{content:counter(st);position:absolute;left:2px;top:11px;width:34px;height:34px;border-radius:var(--radius-round);
+  background:var(--red);color:var(--white);font-weight:600;font-size:16px;display:flex;align-items:center;
+  justify-content:center;font-family:var(--display)}
+.skills-root .steps b{font-weight:700;color:var(--ink)}
+
+.skills-root .callout{display:flex;gap:11px;align-items:flex-start;border-radius:var(--rs);padding:13px 16px;margin-top:18px;font-size:15.5px}
+.skills-root .callout .ic{margin-top:2px;flex:none}
+.skills-root .callout .bt{font-weight:800;font-size:12.5px;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:2px}
+.skills-root .callout.tip{background:#FBF3E4;border:1px solid #E9D9B4;color:#6f6033}
+.skills-root .callout.tip .ic,.skills-root .callout.tip .bt{color:#725A11}
+.skills-root .callout.note{background:#F3F7FA;border:1px solid #CFE0EC;color:#48586e}
+.skills-root .callout.note .ic,.skills-root .callout.note .bt{color:var(--workD)}
+/* care: matters, but it is ours rather than a policy — warm, not a warning */
+.skills-root .callout.care{background:#F1F7F2;border:1px solid #C9DFCD;color:#3D5546}
+.skills-root .callout.care .ic{color:var(--peerD)}
+.skills-root .callout.care .bt{color:var(--peerD);font-family:var(--display);font-size:16px;font-weight:600;
+  letter-spacing:0;text-transform:none;margin-bottom:2px}
+
+/* label above the title, both in the text column: a chip and a display face on one
+   baseline never sit right together, and the icon was drifting away from the words. */
+.skills-root .rule{display:flex;gap:13px;align-items:flex-start;background:#FDF3F2;border:1.5px solid #E9B9B4;
+  border-radius:var(--rs);padding:16px 18px;margin-top:18px}
+.skills-root .rule > .ic{color:var(--red);margin-top:3px;flex:none}
+.skills-root .rule > div{min-width:0}
+.skills-root .rule .rt{display:block;margin-bottom:1px}
+.skills-root .rule .rlab{display:inline-block;font:800 11px Montserrat,sans-serif;letter-spacing:1.1px;text-transform:uppercase;
+  background:var(--red);color:var(--white);border-radius:var(--radius-pill);padding:3px 10px;margin-bottom:3px}
+.skills-root .rule .rtitle{display:block;font-family:var(--display);font-size:19px;font-weight:600;
+  color:var(--redD);line-height:1.2;margin:0}
+.skills-root .rule p{font-size:15.5px;color:#6B4A47;line-height:1.55}
+
+.skills-root .why{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;color:#7a6a2f;background:#FBF3E4;
+  border:1px solid #E9D9B4;border-radius:var(--rs);padding:12px 16px;margin-top:18px}
+.skills-root .why .ic{color:#725A11;margin-top:2px;flex:none}
+.skills-root .why b{color:#725A11}
+
+.skills-root .l-media{margin-top:18px;display:flex;gap:14px;flex-wrap:wrap}
+.skills-root .try{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:700 14.5px Montserrat,sans-serif;
+  color:var(--blue);border:1.5px solid #bfe0ee;background:#f2fafd;border-radius:var(--radius-pill);padding:10px 18px}
+.skills-root .try:hover{text-decoration:none;background:#e6f5fb}
+
+.skills-root .work .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.skills-root .work .sub{font-size:14px;color:#6E6659}
+.skills-root .work figure{position:relative;width:186px;background:var(--cream);border:1px solid var(--line);
+  border-radius:var(--radius-sm);overflow:hidden;cursor:zoom-in}
+.skills-root .work figure:after{content:"";position:absolute;inset:0;border-radius:var(--radius-sm);pointer-events:none;
+  box-shadow:var(--shadow-lift);opacity:0;transition:opacity var(--dur-1) ease}
+.skills-root .work figure:hover:after{opacity:1}
+@media(prefers-reduced-motion:reduce){.skills-root .work figure:after{transition:none}}
+.skills-root .work figure img{width:100%;height:210px;object-fit:cover;object-position:top}
+.skills-root .work figure.wide{width:340px}
+.skills-root .work figure.wide img{height:120px;object-fit:contain;background:var(--white)}
+.skills-root .work figcaption{font-size:14px;color:#57524e;padding:8px 10px;line-height:1.35}
+
+.skills-root .check{margin-top:24px;background:#FBF8F2;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.skills-root .check .qh{display:flex;align-items:center;gap:8px;font:800 11.5px Montserrat,sans-serif;letter-spacing:.6px;
+  text-transform:uppercase;color:var(--khaki);margin-bottom:7px}
+.skills-root .check .qh .ic{width:16px;height:16px}
+.skills-root .check .q{font-weight:700;font-size:17px;margin-bottom:10px}
+.skills-root .check .opt{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left;background:var(--white);
+  border:1.5px solid var(--edge);border-radius:var(--rs);padding:12px 15px;font:600 15px Montserrat,sans-serif;
+  color:var(--ink);cursor:pointer;margin:7px 0}
+.skills-root .check .opt:hover:not(:disabled){border-color:#c9a94f}
+.skills-root .check .opt .ic{opacity:0;flex:none}
+.skills-root .check .opt.right{background:var(--good);border-color:var(--goodL);color:var(--peerD);font-weight:700}
+.skills-root .check .opt.wrong{background:#FBF1EF;border-color:#E0BDB6;color:#7A4A40}
+.skills-root .check .opt.right .ic,.skills-root .check .opt.wrong .ic{opacity:1}
+.skills-root .check .opt .ic.mark-wrong{display:none}
+.skills-root .check .opt.wrong .ic.mark-right{display:none}
+.skills-root .check .opt.wrong .ic.mark-wrong{display:block;opacity:1}
+/* the answer, revealed, so the eye lands on it rather than on the tick beside the mistake */
+.skills-root .check .opt.reveal{background:var(--good);border-color:var(--peerD);border-width:2px;color:var(--peerD);font-weight:700}
+.skills-root .check .opt.reveal .ic.mark-right{opacity:1}
+.skills-root .check .verdict{display:inline-flex;align-items:center;gap:6px;font:800 11.5px Montserrat,sans-serif;
+  letter-spacing:.6px;text-transform:uppercase;border-radius:var(--radius-pill);padding:4px 11px;margin-bottom:8px}
+.skills-root .check .verdict.no{background:#F6E2DE;color:#8A3A2C}
+.skills-root .check .verdict.yes{background:var(--good);color:var(--peerD)}
+.skills-root .check .explain{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#5f5a55;margin-top:12px;
+  padding-top:12px;border-top:1px solid var(--line)}
+.skills-root .check .explain .ic{margin-top:1px;flex:none}
+.skills-root .check .explain b{color:var(--peerD)}
+
+
+/* ---------- sticky action bar ---------- */
+.skills-root .lbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--white);border-top:1px solid var(--line);
+  box-shadow:0 -3px 16px rgba(80,60,20,.08);padding:10px 22px}
+.skills-root .lbar .wrap{max-width:1180px;margin:0 auto;width:100%;display:flex;align-items:center;gap:12px}
+.skills-root .markbtn{display:flex;align-items:center;gap:9px;min-height:44px;background:var(--white);border:1.5px solid var(--edge);
+  border-radius:var(--radius-pill);padding:10px 20px;font:700 15px Montserrat,sans-serif;color:#6b6560;cursor:pointer}
+.skills-root .markbtn .box{width:22px;height:22px;border-radius:var(--radius-btn);border:2px solid var(--edge);display:flex;
+  align-items:center;justify-content:center;color:var(--white)}
+.skills-root .markbtn .box .ic{width:14px;height:14px;stroke-width:3;opacity:0}
+.skills-root .markbtn.on{border-color:var(--peerD);color:var(--peerD)}
+.skills-root .markbtn.on .box{background:var(--peerD);border-color:var(--peerD)}
+.skills-root .markbtn.on .box .ic{opacity:1}
+.skills-root .lbar .pos{color:var(--khaki);font-weight:700;font-size:14px;margin:0 auto}
+.skills-root .lbar .nav{display:flex;gap:10px}
+@media(max-width:700px){.skills-root .lbar .pos{display:none}.skills-root .markbtn{padding:10px 14px;font-size:14px}
+  .skills-root .lbar .nav .btn{padding:10px 14px}}
+
+/* ---------- lightbox ---------- */
+/* SCOPED TO ITS OWN ELEMENT, 19 August 2026, and that is the whole fix for a
+   defect that made the Events month view unusable. `.lb` was the ONE unscoped
+   class in a stylesheet that scopes everything else to #skills-root, and
+   pages/events.js:898 uses `class="lb"` for the LABEL inside a month marker.
+   The two collided: every marker in the month grid became a fixed, full-screen
+   88%-opaque scrim at z-index 120, so the calendar rendered as a dark sheet with
+   one marker's words floating in the middle of it. Nothing queries `.lb` — the
+   lightbox is created with `id="sgLb"` in module-skills.js:818 and closed by that
+   id — so the id is the exact scope and it cannot leak again. A two-letter class
+   in a page stylesheet is a sitewide name; there is only one namespace. */
+.sg-lb{position:fixed;inset:0;z-index:120;background:rgba(28,24,22,.88);display:flex;align-items:center;
+  justify-content:center;padding:24px;cursor:zoom-out}
+.sg-lb img{max-width:96vw;max-height:88vh;width:auto;height:auto;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.sg-lb .cap{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#F2EBE1;font-size:14px;padding:0 24px}
+.sg-lb .x{position:absolute;top:16px;right:20px;background:none;border:0;color:var(--white);cursor:pointer;padding:8px}
+.sg-lb .x .ic{width:28px;height:28px}
+.skills-root footer{text-align:center;color:#6E6136;font-size:14px;border-top:1px solid var(--line);
+  max-width:1180px;margin:0 auto;padding:16px 24px 0}
+
+.skills-root .lwrap{scroll-margin-top:70px}
+.skills-root .grptag{font-size:14px;color:var(--khaki);margin:-2px 0 4px 4px}
+.skills-root .check .msrc{display:none}
+.skills-root .check .qh .bt,.skills-root .lesson .ltitle [data-edit]{display:inline}
+
+/* --- edit layer coexistence: the editor's own chrome must not cover the guide's --- */
+/* the editor's own button gets the right edge, clear of the top bar and the action bar */
+.el-editbtn{top:50%!important;bottom:auto!important;right:0!important;left:auto!important;
+  transform:translateY(-50%);border-radius:12px 0 0 12px!important;padding:16px 13px!important;
+  min-width:46px!important;writing-mode:vertical-rl;letter-spacing:.08em;opacity:.55}
+.el-editbtn:hover,.el-editbtn:focus{opacity:1}
+/* stays a right-edge tab on a phone too: both bottom corners belong to the action bar */
+/* on a phone it sits above the action bar, out of the scroll gutter entirely */
+@media(max-width:700px){.el-editbtn{top:auto!important;bottom:76px!important;right:8px!important;
+  transform:none;writing-mode:horizontal-tb;border-radius:var(--radius-pill)!important;padding:11px 16px!important;
+  min-height:44px!important;font-size:14px!important;opacity:.9}}
+body.el-editing .skills-root .lbar{bottom:64px}
+@media(max-width:700px){body.el-editing .skills-root .lbar{bottom:150px}}
+body.el-editing{padding-bottom:80px}
+
+/* the quick-check answer copy is hidden until you answer; in edit mode it has to be reachable */
+body.el-editing .skills-root .check .msrc{display:block;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+body.el-editing .skills-root .check .msrc > span{display:block;font-size:14px;color:#5f5a55;margin:4px 0}
+body.el-editing .skills-root .check .msrc:before{content:"Answer feedback — correct, then not-correct";display:block;
+  font:800 11px Montserrat,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:var(--khaki);margin-bottom:4px}
+/* both states of a toggling label become visible so each can be edited */
+body.el-editing .skills-root .hide[data-edit]{display:inline!important;opacity:1;
+  background:#FFF3D6;box-shadow:0 0 0 2px #FFF3D6;border-radius:2px}
+body.el-editing .skills-root .markbtn .lab > span + span:before{content:" / ";opacity:.5}
+
+/* 320px: long URLs and the wide work card were pushing the page sideways */
+.skills-root .steps li,.skills-root .block,.skills-root .callout,.skills-root .rule,.skills-root .outcome,.skills-root .why,.skills-root .check{overflow-wrap:anywhere}
+.skills-root .work figure.wide{max-width:100%}
+.skills-root .lbar .wrap{flex-wrap:nowrap;min-width:0}
+.skills-root .lbar .nav{margin-left:auto}
+/* one row at every phone width: the bar was wrapping and eating 14% of the screen */
+@media(max-width:460px){.skills-root .lbar{padding:8px 8px}.skills-root .lbar .nav{gap:6px}
+  .skills-root .lbar .nav .btn{padding:10px 12px;gap:5px}.skills-root .markbtn{padding:10px 11px;font-size:14px;gap:7px}
+  .skills-root .lbar .nav .btn .ic,.skills-root .markbtn .box{width:16px;height:16px}}
+@media(max-width:340px){.skills-root .markbtn .lab{display:none}}
+
+/* reduced motion means the whole page, not just a hover lift */
+@media(prefers-reduced-motion:reduce){
+  .skills-root{scroll-behavior:auto}
+  .skills-root .bar>i{transition:none}
+  .skills-root .work figure{transition:none}}
+
+/* ---------- skip link ---------- */
+.skills-root .skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--red);color:var(--white);
+  padding:12px 18px;border-radius:0 0 12px 0;font:700 15px Montserrat,sans-serif}
+.skills-root .skip:focus{left:0;text-decoration:none}
+
+/* ---------- print: the whole guide, readable, with the chrome gone ---------- */
+@media print{
+  @page{margin:14mm}
+  /* the page-level half of this rule moved out: intranet.css:54 already sets
+     scroll-behavior and its own @media print already sets body{background:#fff},
+     so the shell owned both all along. What is genuinely the module's is its
+     print type size, and that scopes cleanly. */
+  /* Q34: NOT true any more for the texture specifically. body's own print rule resets
+     body's background, but #skills-root paints its OWN background-color/-image on top of
+     body and always has (that is what "own scoped token set" means) — so once --grain
+     stopped being a dormant no-op and started actually painting flecks+grain, this surface
+     needed its own print hide the same as every other tier in intranet.css does. */
+  .skills-root{color:var(--ink);font-size:11pt;background-image:none!important;background-color:var(--white)!important}
+  .skills-root .topbar,.skills-root .crumb,.skills-root .psum,.skills-root .lbar,.skills-root .side,.skills-root .el-ui,.el-editbtn,.skills-root .skip,.skills-root .hero-art,.skills-root footer{display:none!important}
+  .skills-root .hero-in{background:none!important;color:var(--ink);padding:0;border-radius:0}
+  .skills-root .hero .eyebrow,.skills-root .hero p{color:#333}
+  .skills-root .app{display:block;padding:0;max-width:none}
+  /* every lesson prints, not just the open one */
+  .skills-root .lwrap.hide{display:block!important}
+  /* Measured: 36 of 40 lessons are taller than one Letter page, so break-inside:avoid on
+     .lesson could never hold and produced arbitrary splits. Protect the units that must
+     not split instead, and let the lesson body flow. */
+  .skills-root .steps li,.skills-root .rule,.skills-root .callout,.skills-root .block,.skills-root .check,.skills-root .shot,.skills-root figure,.skills-root .why,.skills-root .outcome{break-inside:avoid;page-break-inside:avoid}
+  .skills-root .lh,.skills-root .ltitle,.skills-root .rtitle{break-after:avoid;page-break-after:avoid}
+  /* backgrounds are opt-in when printing: these three carry meaning, so ask for the ink */
+  .skills-root .shot,.skills-root .shot img,.skills-root .try,.skills-root .pill,.skills-root .rlab,.skills-root .steps li:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .skills-root .lwrap{break-after:page;page-break-after:always}
+  .skills-root .lwrap:last-child{break-after:auto;page-break-after:auto}
+  .skills-root .lesson{border:0;box-shadow:none;padding:0}
+  .skills-root .lesson .ltitle{font-size:19pt}
+  /* backgrounds are off by default when printing, so numbers and pills need ink of their own.
+     TOK-1, his ruling of 16 October 2026: that ink is the site's own (--ink, the warm charcoal), not the pure
+     black these rules were typed with, and the rules' grey is --rule-strong (_decisions/TOKEN-DECISIONS-20260827.md §1). */
+  .skills-root .steps li:before{background:var(--white)!important;color:var(--ink)!important;border:1.5pt solid var(--ink)}
+  .skills-root .pill,.skills-root .rlab{background:var(--white)!important;color:var(--ink)!important;border:1pt solid var(--ink)}
+  .skills-root .rule,.skills-root .callout,.skills-root .block,.skills-root .outcome,.skills-root .why,.skills-root .check{border:1pt solid var(--rule-strong)!important;background:var(--white)!important;color:var(--ink)}
+  .skills-root .rule{border-left:3pt solid var(--ink)!important}
+  .skills-root .shot img{max-height:none;max-width:100%}
+  .skills-root .work .row{break-inside:avoid}
+  .skills-root a[href^="http"]:after{content:" (" attr(href) ")";font-size:9pt;color:#444}
+}
+
+/* ============================================================
+   Catalogue: seven module cards, then every skill.
+   Two disclosure levels only — NN/g finds a third loses people,
+   and hidden navigation raises *perceived* difficulty by 21%,
+   so nothing here collapses by default.
+   ============================================================ */
+.skills-root .views{max-width:1180px;margin:0 auto;padding:8px 24px 120px}
+@media(max-width:900px){.skills-root .views{padding:8px 14px 110px}}
+.skills-root .view:focus{outline:none}
+.skills-root .ov-note{font-size:16px;color:#5f5a55;max-width:66ch;margin-bottom:18px}
+
+/* next-up card: one recommended default, never a lock */
+/* the one recommended next step: green, so it reads as the way in rather than
+   another red control competing with Next */
+@media(max-width:600px){}
+
+/* module grid — auto-fit collapses empty tracks so a lone card fills the row */
+.skills-root .mgrid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:20px;margin:0;align-items:stretch}
+.skills-root .mcard{position:relative;background:var(--white);border:var(--card-edge);border-radius:var(--r);
+  padding:16px 20px 14px;display:flex;flex-direction:column;gap:5px;min-height:186px;
+  box-shadow:var(--card-shadow)}
+/* The lift used to move the card itself, so the pointer fell out of its own hover target
+   and the card shuddered at the boundary. Nothing that moves is the hit area any more, and
+   the deeper shadow is a pseudo-element fading in — opacity only, no repaint of a blur. */
+.skills-root .mcard:after{content:"";position:absolute;inset:0;border-radius:var(--r);pointer-events:none;
+  box-shadow:var(--shadow-lift);opacity:0;transition:opacity var(--dur-1) ease}
+.skills-root .mcard:hover:after{opacity:1}
+.skills-root .mcard:focus-within{box-shadow:0 0 0 3px var(--red)}
+/* the copy is clamped so a long blurb cannot make one card tower over its row */
+.skills-root .mcard .mblurb{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.skills-root .mcard h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.skills-root .mcard .mmeta{margin-top:auto;padding-top:8px}
+/* the recommended next step, as cell one: same footprint, told apart by treatment */
+.skills-root .mcard.next{background:#EDF5EE;border-color:#BFD9C4}
+.skills-root .mcard.next .mtop .ic,.skills-root .mcard.next .mnum{color:var(--peerD)}
+.skills-root .mcard.next h3 a{color:#24402F}
+.skills-root .mcard.next .mkick{color:var(--peerD)}
+@media(prefers-reduced-motion:reduce){.skills-root .mcard:after{transition:none}}
+.skills-root .mcard.done{border-color:var(--goodL);background:#FCFEFC}
+.skills-root .mtop{display:flex;align-items:center;gap:9px;color:var(--red)}
+.skills-root .mnum{font:800 11px Montserrat,sans-serif;letter-spacing:1.1px;text-transform:uppercase;color:var(--khaki)}
+.skills-root .mdone{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:700 14px Montserrat,sans-serif;color:var(--okgreen)}
+.skills-root .mcard h3{font-family:var(--display);font-size:20px;font-weight:600;line-height:1.2}
+/* the pseudo-element overlay: the link keeps the accessible name, the card takes the click */
+.skills-root .mlink,.skills-root .slink{color:var(--ink)}
+.skills-root .mlink:hover,.skills-root .slink:hover{text-decoration:none;color:var(--red)}
+.skills-root .mlink:after,.skills-root .slink:after{content:"";position:absolute;inset:0;z-index:1}
+.skills-root .mkick{font:700 14px Montserrat,sans-serif;color:var(--peerD)}
+.skills-root .mblurb{font-size:15px;color:#5f5a55;flex:1}
+.skills-root .mmeta{font-size:14px;color:var(--khaki)}
+.skills-root .mmeta b{color:var(--ink)}
+/* segmented, not continuous: one notch per skill keeps a finish line close */
+/* padding:0 IS LOAD-BEARING — 27 August 2026, the fence. This sheet used to scope by id, and
+   `#skills-root *{padding:0}` (1,0,0) beat the site's own `.seg{padding:5px}` (the segmented
+   control in components.css). `.skills-root *` is (0,1,0), the same as that rule and earlier
+   in load order, so the guide's progress notches took 5px of padding and doubled in height.
+   Named here so the pairing cannot depend on order. */
+.skills-root .seg{display:flex;gap:3px;margin-top:4px;padding:0}
+.skills-root .seg i{flex:1;height:7px;border-radius:2px;background:var(--creamD);border:1px solid var(--line)}
+.skills-root .seg i.on{background:var(--peerD);border-color:var(--peerD)}
+.skills-root .ov-all{margin:26px 0 0;text-align:center}
+
+/* all-skills grid */
+.skills-root .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.skills-root .chip[data-lvl]{cursor:pointer;background:var(--white);border:1.5px solid var(--edge);color:var(--ink);
+  border-radius:var(--radius-pill);padding:9px 16px;font:700 14px Montserrat,sans-serif;min-height:40px}
+.skills-root .chip[data-lvl].on{background:var(--red);border-color:var(--red);color:var(--white)}
+.skills-root .agroup{margin:0 0 30px}
+.skills-root .ah{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:19px;font-weight:600;
+  margin:0 0 10px;color:var(--ink)}
+.skills-root .ah .ic{color:var(--red)}
+.skills-root .ah .ac{margin-left:auto;font:700 14px Montserrat,sans-serif;color:var(--khaki)}
+.skills-root .sgrid{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0}
+.skills-root .scard{position:relative;background:var(--white);border:1px solid var(--line);border-radius:var(--rs);padding:14px 16px;
+  display:flex;flex-direction:column;gap:6px}
+.skills-root .scard:after{content:"";position:absolute;inset:0;border-radius:var(--rs);pointer-events:none;
+  box-shadow:var(--shadow-lift);opacity:0;transition:opacity var(--dur-1) ease}
+.skills-root .scard:hover:after{opacity:1}
+.skills-root .scard .smeta{margin-top:auto}
+.skills-root .scard:focus-within{box-shadow:0 0 0 3px var(--red)}
+@media(prefers-reduced-motion:reduce){.skills-root .scard:after{transition:none}}
+.skills-root .scard.done{border-color:var(--goodL);background:#FCFEFC}
+.skills-root .scard h4{font-family:var(--display);font-size:17px;font-weight:600;line-height:1.25}
+.skills-root .sw{font-size:14px;color:#6b6560;flex:1}
+.skills-root .smeta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.skills-root .smeta .pill{padding:4px 10px;font-size:11px}
+.skills-root .smeta .chip{padding:4px 10px;min-height:0}
+.skills-root .sdone{display:inline-flex;align-items:center;gap:4px;font:700 14px Montserrat,sans-serif;color:var(--okgreen)}
+
+/* lesson view chrome */
+.skills-root .sideback{width:100%;margin-bottom:10px}
+.skills-root .sidemod{font-size:14px;color:#5f5a55;padding:0 4px 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+/* Q31 — same treatment as .psum .stat .n above: the <b> UA default (700) is now explicit. */
+.skills-root .sidemod b{color:var(--red);font-family:var(--display);font-weight:700}
+.skills-root .sidemod .c{color:var(--khaki);font-weight:700}
+.skills-root .grp.mod{background:var(--creamD);color:var(--ink);display:flex;align-items:center;gap:7px;width:100%;
+  border-radius:var(--radius-sm);padding:7px 10px;margin:12px 0 4px;text-transform:none;letter-spacing:0;font-size:13.5px}
+.skills-root .grp.mod .ic{color:var(--red);width:16px;height:16px}
+.skills-root .grp.mod .c{margin-left:auto;opacity:1;color:var(--khaki)}
+body.in-lesson .skills-root .views{display:none}
+/* The hero and the stat strip are orientation. Once you are inside a lesson they are
+   ~600px of chrome you scroll past on every single skill, so they go. The breadcrumb
+   grows a module crumb to keep the "where am I" answer. */
+body.in-lesson .skills-root .hero,body.in-lesson .skills-root .psum{display:none}
+body.in-lesson .skills-root .crumb{padding-top:16px}
+.skills-root .crumb .crumb-mod{display:none}
+.skills-root .crumb .crumb-mod .sep{margin:0 8px}
+body.in-lesson .skills-root .crumb .crumb-mod{display:inline}
+body.in-lesson .skills-root .app{padding-top:6px}
+
+/* 40 cards on one page: only paint what is near the viewport */
+@supports (content-visibility:auto){
+  .skills-root .agroup{content-visibility:auto;contain-intrinsic-size:auto 420px}}
+@media print{.skills-root .views{display:block!important}.skills-root .mgrid,.skills-root .sgrid{display:block}.skills-root .ov-next,.skills-root .ov-all{display:none}}
+
+/* level tiers were defined in the data and never rendered — the reader was guessing */
+@media(max-width:640px){  }
+.skills-root .legend .lg .pill{padding:4px 10px;font-size:11px}
+.skills-root .access-note{display:flex;gap:11px;align-items:flex-start;background:#F3F7FA;border:1px solid #CFE0EC;
+  border-radius:var(--rs);padding:13px 16px;margin:0 0 20px;
+  font-size:15.5px;color:#48586e}
+.skills-root .access-note .ic{color:var(--workD);margin-top:2px;flex:none}
+.skills-root .access-note b{color:var(--workD)}
+.skills-root .ov-search .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--khaki);pointer-events:none}
+.skills-root .sg-ovsearch{width:100%;min-height:40px;padding:10px 14px 10px 42px;border:1.5px solid var(--edge);
+  border-radius:var(--rs);font:500 15px Montserrat,sans-serif;background:var(--white);color:var(--ink)}
+.skills-root .sg-ovsearch:focus{outline:none;border-color:var(--red)}
+.skills-root .ov-tot{display:block;font-size:14px;color:var(--khaki);margin-top:8px}
+
+/* pass 3, measured: restore the focus ring the ID rules had outranked */
+body.focus-outline-on .skills-root .sg-search:focus-visible,body.focus-outline-on .skills-root .sg-ovsearch:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* edit mode reveals normally-hidden strings at .55 opacity, which measured 2.30:1 */
+
+/* in a lesson the fixed action bar owns the bottom 65px, so the sidebar stops above it */
+body.in-lesson .skills-root .side{max-height:calc(100vh - 78px - 88px)}
+/* The one place the bar clearance is reserved: the last element in the document.
+   `.lbar` is 10px padding + a ~44px control + 10px, so ~65px, plus room to breathe. */
+body.in-lesson .skills-root footer{padding-bottom:84px}
+@media(max-width:900px){.skills-root .side{max-height:none;display:block}
+  body.in-lesson .skills-root .side{max-height:none}}
+
+/* ---- control row: search and the task routes on one line, directly above the grid ---- */
+.skills-root .ovbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.skills-root .ov-search{position:relative;flex:0 1 330px;min-width:200px}
+
+.skills-root .chiprow{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;flex:1 1 auto;min-width:0}
+.skills-root .rchip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-pill);cursor:pointer;
+  font:700 14px Montserrat,sans-serif;color:var(--ink)}
+.skills-root .rchip .ic{width:15px;height:15px;color:var(--red)}
+.skills-root .rchip b{font-weight:700;font-size:12.5px;color:var(--khaki)}
+.skills-root .rchip:hover{border-color:var(--red);background:var(--cream)}
+@media(max-width:760px){.skills-root .ov-search{flex:1 1 100%}}
+
+/* ---- everything explanatory sits below the grid, where it costs no attention ---- */
+.skills-root .ov-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 0}
+.skills-root .ov-foot .ov-tot{font-size:13.5px;color:var(--khaki)}
+.skills-root .ov .ov-note{font-size:14.5px;color:#5C5230;max-width:76ch;margin:14px 0 0}
+.skills-root .ov .access-note{margin-top:12px}
+
+/* One switch for the whole page. Motion here is confirmation that something responded,
+   never decoration, so honouring the OS setting costs the interface nothing. */
+@media(prefers-reduced-motion:reduce){
+  .skills-root,.skills-root *,.skills-root *::before,.skills-root *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* the width/height attributes give the browser an aspect ratio; height:auto keeps it */
+.skills-root .shot img{height:auto}
+
+/* WAVE G, 11 August 2026 — WHY #skills-root KEEPS ITS OWN BUTTON, named rather than
+   silently tolerated. This file declares a THIRTEENTH button implementation:
+   `#skills-root .btn` plus `.ghost` and `.sm`, six rules, five call sites in
+   module-skills.js. Every other legacy button on the site was renamed to the component
+   library's variants in wave G and its intranet.css rules deleted; this one was not,
+   and the reason is the drop-in contract (repo/CLAUDE.md: module-skills.js is "a
+   self-rendering module"). Its classes are scoped by an id, so components.css cannot
+   reach them and they cannot reach anything else — the two systems do not contend.
+   Folding it in means `ghost` -> `btn-quiet`, `sm` -> `btn-compact`, deleting the six
+   rules above, and accepting that the module no longer renders correctly outside this
+   site. That is a decision about the contract, not a defect, and it is Nicholas's.
+   Wave G added `btn-primary` to these five call sites and then took it back off: a
+   class that changes nothing is the intent marker `.btn-primary` used to be. */

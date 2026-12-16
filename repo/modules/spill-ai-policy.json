@@ -1,0 +1,49 @@
+{
+ "id": "spill-ai-use",
+ "title": "Badger SPILL — Generative Artificial Intelligence",
+ "note": "",
+ "updated": "September 1, 2026 · Version 1.0",
+ "version": "1.0",
+ "effective": "2026-09-01",
+ "reviewNote": "",
+ "sections": [
+  {
+   "id": "human-written",
+   "tone": "rules",
+   "h": "1. Human-Written Peer Support",
+   "html": "<p><strong>1. Peer authorship</strong></p><ul><li>Each response shall be written by the assigned Student Supporter.</li><li>Each response shall reflect the Student Supporter’s own reading, judgment, wording, and care.</li><li>Student Supporters shall use their own voice and prioritize clarity and care over polished or perfect writing.</li></ul><p><strong>2. Response quality</strong></p><ul><li>Responses shall be specific to the circumstances described by the Spiller and shall avoid generic language.</li><li>Responses shall be accurate, shall account for possible bias, and shall not include invented information.</li><li>Student Supporters shall not claim knowledge, experience, or certainty they do not have.</li></ul><p><strong>3. Use of Artificial Intelligence &amp; Large Language Models</strong></p><ul><li>Every Spill response shall be written without generative artificial intelligence.</li><li>AI-generated or AI-revised content shall not be included in a response, even after it is reviewed or edited by a Student Supporter.</li><li>A Student Supporter who is unsure whether a tool uses generative artificial intelligence shall ask a SPILL Response Coordinator before using it for SPILL work.</li></ul>"
+  },
+  {
+   "id": "response-writing",
+   "tone": "rules",
+   "h": "2. Response Writing and Resource Referrals",
+   "html": "<p><strong>1. Writing the response</strong></p><ul><li>Generative artificial intelligence shall not be used to brainstorm, outline, draft, rewrite, summarize, evaluate, or suggest wording.</li><li>Responses shall use the SPILL response method: Acknowledge, Reflect, Support, and Refer.</li><li>Responses shall use warm, clear, and specific language focused on the Spiller.</li></ul>"
+  },
+  {
+   "id": "integrity-privacy",
+   "tone": "rules",
+   "h": "3. SPILL Integrity & Privacy",
+   "html": "<ul><li>No Spill or portion of a Spill may be entered into generative artificial intelligence, including after redaction.</li><li>Ordinary spellcheck and approved accessibility tools may be used when they do not generate substantive content.</li><li>A generative feature that activates during SPILL work shall be stopped without entering or accepting additional content.</li></ul>"
+  },
+  {
+   "id": "resources",
+   "tone": "info",
+   "h": "4. Finding and sharing resources",
+   "html": "<ul><li>Student Supporters shall begin resource research with the Badger Supports Resource Finder.</li><li>An ordinary web search may be used to find an official webpage. Google AI Overviews and similar AI-generated answers shall not be used as sources.</li><li>Lived experience may guide consideration of a resource’s fit, but current services, eligibility, hours, and contact information shall be verified through the Resource Finder and the resource’s official webpage.</li></ul>"
+  },
+  {
+   "id": "learning",
+   "tone": "info",
+   "h": "5. Supporter Learning and Accountability",
+   "html": "<p><strong>1. Support before submission</strong></p><ul><li>Student Supporters may use the SPILL Procedure and Student Supporter Guide or the Resource Finder.</li><li>They may ask a SPILL Response Coordinator for feedback on their own draft.</li><li>They may return a Spill without explanation or penalty.</li></ul><p><strong>2. Mistakes and review</strong></p><ul><li>If a generative feature is activated accidentally, the Student Supporter shall stop its use immediately.</li><li>Concerns about possible AI use shall be addressed privately, with an opportunity for the Student Supporter to explain their writing process.</li><li>A concern shall not be substantiated solely by writing style or an AI-detection score.</li></ul>"
+  },
+  {
+   "id": "correction",
+   "tone": "rules",
+   "h": "6. Correction and development",
+   "html": "<ul><li>Responses determined to be AI-assisted shall be rewritten without AI or reassigned before it is sent.</li><li>A first good-faith mistake should ordinarily be addressed through coaching and additional practice.</li><li>Knowing, repeated, or serious privacy or safety concerns shall follow applicable Governing Board policy.</li></ul>"
+  }
+ ],
+ "termsTitle": "",
+ "terms": []
+}

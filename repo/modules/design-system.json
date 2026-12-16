@@ -1,0 +1,696 @@
+{
+ "id": "design-system",
+ "title": "Design System",
+ "note": "The Brand & Style Guide at style.badgersupports.org owns voice, logo and the marks outside this build. This page owns what Connect’s own code runs on: tokens, layout archetypes, placement rules and interaction states — the parts a person editing this site needs and the brand guide was never written to hold.",
+ "tokenTitle": "Tokens",
+ "tokenIntro": "Every colour, face, radius and gap below is a named CSS custom property, declared once in :root. The swatches read the live value each time this page renders — nothing here is a copy someone typed twice.",
+ "tokenGroups": [
+  {
+   "id": "brand",
+   "title": "Brand primitives",
+   "tier": "primitive",
+   "note": "The base palette everything else builds on. A change here goes to Nicholas first — it moves last, because everything downstream follows it.",
+   "tokens": [
+    {
+     "name": "--red",
+     "role": "Primary brand red — links, primary buttons, focus accents"
+    },
+    {
+     "name": "--red-dark",
+     "role": "Brand red, pressed/hover grade"
+    },
+    {
+     "name": "--cream",
+     "role": "Page background"
+    },
+    {
+     "name": "--cream-deep",
+     "role": "Deeper background band — area cards, hero panels"
+    },
+    {
+     "name": "--charcoal",
+     "role": "Body text ink"
+    },
+    {
+     "name": "--muted",
+     "role": "Secondary text — captions, helper lines, timestamps"
+    },
+    {
+     "name": "--white",
+     "role": "Card and panel surface"
+    },
+    {
+     "name": "--line",
+     "role": "Hairline borders and dividers"
+    }
+   ]
+  },
+  {
+   "id": "shape",
+   "title": "Shape & elevation",
+   "tier": "primitive",
+   "note": "Corner radii, the charcoal lines and ledges, and shadow depth, applied by component class. No component redraws its own radius or shadow by hand.",
+   "tokens": [
+    {
+     "name": "--radius",
+     "role": "Card corner radius"
+    },
+    {
+     "name": "--radius-sm",
+     "role": "Small-panel corner radius — notes, tiles, admin rows"
+    },
+    {
+     "name": "--radius-btn",
+     "role": "Button corner radius"
+    },
+    {
+     "name": "--shadow",
+     "role": "Resting card shadow"
+    },
+    {
+     "name": "--shadow-lift",
+     "role": "Hover / raised shadow"
+    },
+    {
+     "name": "--card-edge",
+     "role": "Card line"
+    },
+    {
+     "name": "--card-shadow",
+     "role": "Card ledge with the resting shadow"
+    },
+    {
+     "name": "--card-shadow-lift",
+     "role": "Card ledge with the raised shadow"
+    },
+    {
+     "name": "--btn-w",
+     "role": "Button line width"
+    },
+    {
+     "name": "--btn-ledge",
+     "role": "Button ledge depth"
+    },
+    {
+     "name": "--btn-sink",
+     "role": "How far a pressed button sinks"
+    },
+    {
+     "name": "--pill-w",
+     "role": "Status pill line width"
+    },
+    {
+     "name": "--chip-w",
+     "role": "Filter chip line width"
+    },
+    {
+     "name": "--maxw",
+     "role": "Page content max width"
+    }
+   ]
+  },
+  {
+   "id": "spacing",
+   "title": "Spacing scale",
+   "tier": "primitive",
+   "note": "Eight steps, --s0 to --s7, plus the two rhythm values built on top of them. A layout picks a step; it never sets a raw pixel gap.",
+   "tokens": [
+    {
+     "name": "--s0",
+     "role": "4px — the tightest gap, an icon to its label"
+    },
+    {
+     "name": "--s1",
+     "role": "6px — a heading to the line directly under it"
+    },
+    {
+     "name": "--s2",
+     "role": "10px — a chip row, a tight card’s internal gap"
+    },
+    {
+     "name": "--s3",
+     "role": "14px — a card’s own padding, most list-item gaps"
+    },
+    {
+     "name": "--s4",
+     "role": "18px — a card’s top padding, section sub-heading spacing"
+    },
+    {
+     "name": "--s5",
+     "role": "24px — hero padding, wide card padding"
+    },
+    {
+     "name": "--s6",
+     "role": "34px — the largest step in regular use"
+    },
+    {
+     "name": "--s7",
+     "role": "48px — reserved, the ceiling of the scale"
+    },
+    {
+     "name": "--gap-section",
+     "role": "34px — the gap between two top-level sections, set once on #view, never per element"
+    },
+    {
+     "name": "--sticky-h",
+     "role": "The live-measured header height, so focus and scroll offsets clear the sticky header"
+    }
+   ]
+  },
+  {
+   "id": "type",
+   "title": "Type faces",
+   "tier": "semantic",
+   "note": "Three roles, not three font names hardcoded in fifty places. Flip the display face once, here, and every heading follows — that is what let Decided #9’s move to Baloo 2 land as a one-line change.",
+   "tokens": [
+    {
+     "name": "--font-display",
+     "role": "Headings, card titles, nav wordmark — falls back to Montserrat, then the system sans-serif"
+    },
+    {
+     "name": "--font-body",
+     "role": "Running text — falls back to Arial"
+    },
+    {
+     "name": "--font-note",
+     "role": "Handwritten-style kickers and sticky-note labels"
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "title": "Status & done",
+   "tier": "semantic",
+   "note": "A destructive control reads --status-danger, never --red: brand red is already the primary colour, so a red delete button next to a red brand button would carry no signal at all. Done-green is set by measurement (7.83:1 white-on-green), not by preference.",
+   "tokens": [
+    {
+     "name": "--status-danger",
+     "role": "Destructive actions — delete, remove, refuse"
+    },
+    {
+     "name": "--status-danger-dark",
+     "role": "Destructive control, pressed/hover grade"
+    },
+    {
+     "name": "--status-danger-ink",
+     "role": "Destructive text on a light background — the Help page’s Urgent category"
+    },
+    {
+     "name": "--done-green",
+     "role": "Complete / success — finished training, a saved state"
+    },
+    {
+     "name": "--done-green-dark",
+     "role": "Done green, pressed/hover grade"
+    }
+   ]
+  },
+  {
+   "id": "tile",
+   "title": "Admin tiles",
+   "tier": "component",
+   "note": "One edge colour and one tint per errand on Admin’s own hub, so the tile you want is the colour you already remember.",
+   "tokens": [
+    {
+     "name": "--tile-perm-edge",
+     "role": "Permissions tile — edge"
+    },
+    {
+     "name": "--tile-perm-tint",
+     "role": "Permissions tile — tint"
+    },
+    {
+     "name": "--tile-log-edge",
+     "role": "Activity log tile — edge (shared with Import)"
+    },
+    {
+     "name": "--tile-log-tint",
+     "role": "Activity log tile — tint (shared with Import)"
+    },
+    {
+     "name": "--tile-people-edge",
+     "role": "People tile — edge"
+    },
+    {
+     "name": "--tile-people-tint",
+     "role": "People tile — tint"
+    },
+    {
+     "name": "--tile-program-edge",
+     "role": "Programs tile — edge"
+    },
+    {
+     "name": "--tile-program-tint",
+     "role": "Programs tile — tint"
+    },
+    {
+     "name": "--tile-training-edge",
+     "role": "Training plan tile — edge"
+    },
+    {
+     "name": "--tile-training-tint",
+     "role": "Training plan tile — tint"
+    },
+    {
+     "name": "--tile-add-tint",
+     "role": "Add-a-person tile — tint (edge reuses --done-green)"
+    },
+    {
+     "name": "--tile-person-edge",
+     "role": "One-person add/correct tile — edge"
+    },
+    {
+     "name": "--tile-person-tint",
+     "role": "One-person add/correct tile — tint"
+    },
+    {
+     "name": "--tile-announce-edge",
+     "role": "Announcements tile — edge"
+    },
+    {
+     "name": "--tile-announce-tint",
+     "role": "Announcements tile — tint"
+    },
+    {
+     "name": "--tile-signin-edge",
+     "role": "Sign-in log tile — edge"
+    },
+    {
+     "name": "--tile-signin-tint",
+     "role": "Sign-in log tile — tint"
+    }
+   ]
+  },
+  {
+   "id": "state",
+   "title": "Training status",
+   "tier": "component",
+   "note": "Done, due and overdue — one channel wearing three shapes (a toggle pill, a requirement pill, a full-row wash), kept separate from the tile and permission-tier channels even on the rows where a value happens to match.",
+   "tokens": [
+    {
+     "name": "--state-done-ink",
+     "role": "Done — ink"
+    },
+    {
+     "name": "--state-done-bg",
+     "role": "Done — pill fill"
+    },
+    {
+     "name": "--state-done-edge",
+     "role": "Done — pill edge"
+    },
+    {
+     "name": "--state-done-row-bg",
+     "role": "Done — full-row wash"
+    },
+    {
+     "name": "--state-todo-ink",
+     "role": "Due — ink"
+    },
+    {
+     "name": "--state-todo-bg",
+     "role": "Due — pill fill"
+    },
+    {
+     "name": "--state-todo-edge",
+     "role": "Due — pill edge"
+    },
+    {
+     "name": "--state-todo-row-bg",
+     "role": "Due — full-row wash"
+    },
+    {
+     "name": "--state-overdue-ink",
+     "role": "Overdue — ink"
+    },
+    {
+     "name": "--state-overdue-bg",
+     "role": "Overdue — pill fill"
+    },
+    {
+     "name": "--state-overdue-edge",
+     "role": "Overdue — pill edge"
+    },
+    {
+     "name": "--state-overdue-row-bg",
+     "role": "Overdue — full-row wash"
+    }
+   ]
+  },
+  {
+   "id": "tier",
+   "title": "Permission tier",
+   "tier": "component",
+   "note": "Super and director, on the pill and select controls inside Admin. A member’s tier carries no colour of its own — tier is not a status.",
+   "tokens": [
+    {
+     "name": "--tier-super-ink",
+     "role": "Super admin — ink"
+    },
+    {
+     "name": "--tier-super-bg",
+     "role": "Super admin — fill"
+    },
+    {
+     "name": "--tier-super-border",
+     "role": "Super admin — border"
+    },
+    {
+     "name": "--tier-director-ink",
+     "role": "Director — ink"
+    },
+    {
+     "name": "--tier-director-bg",
+     "role": "Director — fill"
+    },
+    {
+     "name": "--tier-director-border",
+     "role": "Director — border"
+    }
+   ]
+  },
+  {
+   "id": "tint",
+   "title": "Sticky-note tints",
+   "tier": "component",
+   "note": "The four callout colours, each doing double duty as an area-card background (.acard-*) and a sticky note (.sticky.*) — one definition, two consumers.",
+   "tokens": [
+    {
+     "name": "--tint-rose",
+     "role": "Important — background"
+    },
+    {
+     "name": "--tint-rose-edge",
+     "role": "Important — edge (aliases --red)"
+    },
+    {
+     "name": "--tint-sand",
+     "role": "Note — background"
+    },
+    {
+     "name": "--tint-sand-edge",
+     "role": "Note — edge"
+    },
+    {
+     "name": "--tint-sage",
+     "role": "Tip — background"
+    },
+    {
+     "name": "--tint-sage-edge",
+     "role": "Tip — edge"
+    },
+    {
+     "name": "--tint-sky",
+     "role": "Info — background"
+    },
+    {
+     "name": "--tint-sky-edge",
+     "role": "Info — edge"
+    }
+   ]
+  },
+  {
+   "id": "rsT",
+   "title": "Resource topics",
+   "tier": "component",
+   "note": "A separate family from event types on purpose — Events and Resources never share a screen, so the hues can rhyme, but the token names never do. A tone groups related topics rather than identifying a single one, so the topic name is written on every card beside it.",
+   "tokens": [
+    {
+     "name": "--rsT-aubergine",
+     "role": "Topic group — Aubergine, fill"
+    },
+    {
+     "name": "--rsT-aubergine-t",
+     "role": "Topic group — Aubergine, tint"
+    },
+    {
+     "name": "--rsT-brick",
+     "role": "Topic group — Brick, fill"
+    },
+    {
+     "name": "--rsT-brick-t",
+     "role": "Topic group — Brick, tint"
+    },
+    {
+     "name": "--rsT-moss",
+     "role": "Topic group — Moss, fill"
+    },
+    {
+     "name": "--rsT-moss-t",
+     "role": "Topic group — Moss, tint"
+    },
+    {
+     "name": "--rsT-bronze",
+     "role": "Topic group — Bronze, fill"
+    },
+    {
+     "name": "--rsT-bronze-t",
+     "role": "Topic group — Bronze, tint"
+    },
+    {
+     "name": "--rsT-teal",
+     "role": "Topic group — Teal, fill"
+    },
+    {
+     "name": "--rsT-teal-t",
+     "role": "Topic group — Teal, tint"
+    },
+    {
+     "name": "--rsT-indigo",
+     "role": "Topic group — Indigo, fill"
+    },
+    {
+     "name": "--rsT-indigo-t",
+     "role": "Topic group — Indigo, tint"
+    },
+    {
+     "name": "--rsT-mulberry",
+     "role": "Topic group — Mulberry, fill"
+    },
+    {
+     "name": "--rsT-mulberry-t",
+     "role": "Topic group — Mulberry, tint"
+    },
+    {
+     "name": "--rsT-ink",
+     "role": "Topic group — Ink, fill"
+    },
+    {
+     "name": "--rsT-ink-t",
+     "role": "Topic group — Ink, tint"
+    }
+   ]
+  }
+ ],
+ "archTitle": "Archetypes",
+ "archIntro": "Six recurring shapes, adapted from Hallmark’s own macrostructure practice (credited, not invented — see the Hallmark ruling below) into the layouts this site already builds pages from. Applying a named archetype to a new surface is later work; this is the reference it works from, including the headline-length ceiling each shape holds to.",
+ "archetypes": [
+  {
+   "id": "hero",
+   "name": "Hero",
+   "classes": ".hero, .area-hero",
+   "where": "Home’s top band, and every area hub.",
+   "cues": "Full-bleed photo behind a scrim, one H1 in white, up to two actions.",
+   "headline": "Up to about 7 words. Today’s longest live example is Home’s own headline, “Guides, links, training, and who to ask.”"
+  },
+  {
+   "id": "card",
+   "name": "Card",
+   "classes": ".card",
+   "where": "The default container — most of the page, most of the time.",
+   "cues": "White surface, a charcoal line with a ledge under it, one radius, one resting shadow, a heading plus body. A card inside a card keeps the thin line.",
+   "headline": "No fixed ceiling — a card heading is read in place, not scanned from across a room. Today’s run short anyway: “Who to ask”, “What lives here”, “Questions members ask.”"
+  },
+  {
+   "id": "tile",
+   "name": "Tile",
+   "classes": ".tile",
+   "where": "Admin’s own hub, compacting many destinations onto one screen.",
+   "cues": "An edge colour and a tint per errand (the Admin tiles token group above), an icon, a title, an optional count.",
+   "headline": "Up to 3 words. The box wraps rather than truncating — .tile-title and .tile-count both set white-space: normal for exactly this — but a wrap is the fallback, not the target."
+  },
+  {
+   "id": "sticky",
+   "name": "Sticky Note",
+   "classes": ".sticky",
+   "where": "A single callout inside a card — important, note, tip or info.",
+   "cues": "A rotated card in a sticky tint, a pinned dot, a kicker label in the note face, a short list underneath.",
+   "headline": "1–2 words. The .lbl is a kicker set in --font-note, not a sentence — today’s four are Important, Note, Tip, Info, one word each."
+  },
+  {
+   "id": "chip",
+   "name": "Chip / Pill",
+   "classes": ".chip, .rs-chip, .tier-pill, .state-* pill",
+   "where": "A filter, a topic, a permission tier or a training status.",
+   "cues": "A pill, a 44px minimum target, one colour signal that never stands alone — the label is always read alongside it. A filter chip draws a thin charcoal line, a status pill a heavier one.",
+   "headline": "1–3 words, and normally on one line. A named carve-out already exists for the Resource Finder’s two-word topic buttons (.rs-chip.rs-need), because a chip that wraps everywhere else has failed its job — the exception is declared, not silent."
+  },
+  {
+   "id": "row",
+   "name": "Row",
+   "classes": ".item-row",
+   "where": "A list of many similar things — People, a requirement list, an admin table.",
+   "cues": "State shown by a full-row tint, a uniform outline or a pill — never a coloured bar on one edge — then a name or title, supporting text, an action at the trailing edge.",
+   "headline": "As long as the real name needs to be. .item-row wraps at the word (overflow-wrap: anywhere), so there is no bracket to violate — only a place that never clips a name."
+  }
+ ],
+ "archNote": "A surface that adopts one of these archetypes states which one, and why, in its own accountability line when it does. This page names the shapes; it does not yet apply them everywhere they belong.",
+ "placementTitle": "Placement",
+ "placementRuleLabel": "Non-negotiable #3",
+ "placementRuleHead": "Controls live where the eye already is.",
+ "placementRule": "A control sits in the same visual block as the thing it acts on. One primary action per screen region. Destructive actions get physical distance from it and a non-colour signal, never just a colour swap. A docked bar carries five actions at most. Nothing asks someone to scroll away from what it acts on to reach it.",
+ "placementExamples": [
+  {
+   "h": "The Map-Reset Lesson",
+   "body": "The Resource Finder’s “Reset Map View” used to sit in a control pad above the map — a scroll and a guess away from the thing it reset, labelled with an arrow that means “back” everywhere else on this site. His words: “buttons are placed randomly.” It now sits ON the map canvas, bottom right, as a full-weight button with a real word on it, wired from the panel that contains the whole map rather than from the control pad alone — so a control added there later inherits the same handler instead of needing its own."
+  },
+  {
+   "h": "Destructive Actions Get Distance",
+   "body": "A Remove button never sits inside the same button group as a primary action — it takes its own row, a ghost style rather than a filled one, and where it needs a stronger signal it reads the --status-danger token, never --red. Brand red already means “this is Badger Supports” everywhere else on the page, so a red delete button beside a red brand button carries no signal at all."
+  },
+  {
+   "h": "One Block, One Shared Action Row",
+   "body": "A confirm-or-cancel pair shares one .confirm-actions block rather than two separately placed buttons, so the two live in the same visual unit as whatever they are confirming. The specimen below is real markup — the same classes the rest of the site uses, not a picture of them.",
+   "demo": "confirm-actions"
+  },
+  {
+   "h": "The Page Header Region",
+   "body": "A page whose one or two controls act on the whole page puts them on the title row. .page-head holds the title on the left and the controls on the right, and there is no fixed width at which the layout jumps. When the controls stop fitting beside the title they wrap under it at the pair rung, so a narrow phone gets the same arrangement on two lines rather than a different one. A control that acts on one card or one list belongs beside that card or list instead. The Ministry of Justice pattern library states the rule: don’t place buttons next to the header when they are specific to a component within the page. Admin’s start-of-year button belongs on the title row because it opens a whole screen. The Edit this page button on a directorate page does not, because it edits the block it sits in."
+  }
+ ],
+ "statesTitle": "States",
+ "statesIntro": "Hallmark’s own practice mandates eight interaction states on every component. This build ships the states that actually apply to a given control and pre-declares the rest as not applicable, rather than forcing all eight everywhere a control cannot use them.",
+ "statesList": [
+  {
+   "name": "Default",
+   "note": "A control’s resting style. No extra class — it is simply what the component looks like before anything happens to it."
+  },
+  {
+   "name": "Hover",
+   "note": "A pointer affordance only. Never the only signal a control carries, since touch and keyboard use never see it."
+  },
+  {
+   "name": "Focus-visible",
+   "note": "A visible outline on every focusable element, never suppressed. Scroll offsets are set so the sticky header never covers a focused control (WCAG 2.4.11)."
+  },
+  {
+   "name": "Active / Pressed",
+   "note": "Momentary press feedback on click, plus aria-pressed=\"true\" for anything that toggles — a filter chip, a checked item."
+  },
+  {
+   "name": "Disabled",
+   "note": "Dimmed, but still required to clear 4.5:1 contrast on its own background (WCAG 1.4.3) — a disabled control is unavailable, not unreadable."
+  },
+  {
+   "name": "Selected",
+   "note": "aria-current=\"page\" for navigation, aria-pressed for a toggle, a state pill for a status. Never colour alone."
+  },
+  {
+   "name": "Loading",
+   "note": "A skeleton, shown only once a wait outlasts 400ms — a page that resolves quickly never flashes one."
+  },
+  {
+   "name": "Error",
+   "note": "The .err token pairing, set beside the field it names, in text as well as colour."
+  }
+ ],
+ "statesNote": "Motion is part of the model, not separate from it: focus rings never animate, and prefers-reduced-motion collapses any state transition to a plain crossfade.",
+ "textureTitle": "Texture Tiers",
+ "textureTodayLabel": "Layer one — the paper grain",
+ "textureToday": "One inline SVG turbulence tile, about 300 bytes, tiled by the browser behind every page (body::before). No image file — iron rule 11 says an image ships at the minimum size it needs, and the minimum here is none. It sits fixed so it never scrolls or repaints with the page, carries pointer-events: none so it can never eat a click, and is hidden in print.",
+ "textureDecidedLabel": "Layer two — the recycled-paper flecks",
+ "textureDecided": "Built 2 August 2026, to Decided #10, ruled across four specimen rounds. A second inline SVG tile, 160px square, holds hand-drawn paper-fibre slivers at varied length, angle and ink, placed so the tile repeats with no visible seam; it is multiplied over the grain for a kraft-paper character. Code only, the same as the grain, never a shipped image. Both layers are pseudo-elements sitting under the surface’s own content, each surface isolated so the multiply can never reach a photo behind it, and both come off in print. The visibility target is the opposite of the grain’s old whisper rule: clearly visible as paper at reading distance, never as marks on top of the page, and never dark enough to pull the text over it under 4.5:1.",
+ "textureTiersLabel": "Six per-surface strengths",
+ "textureTiersIntro": "One pair of tokens per surface family, declared at :root so no token is ever undefined inside a dialog or a portal. Page is strongest on both numbers and cards gentlest, and every tier between them is monotone on both — no surface is stronger than another on the grain and gentler on the flecks, so the order is a real order. The strengths below are read live off :root, the same way the swatches and the token index on this page are, so this list cannot fall behind the stylesheet; the tier set itself was fixed on 2 August 2026.",
+ "textureTiers": [
+  {
+   "id": "page",
+   "name": "Page",
+   "grain": "--tex-page-grain-op",
+   "fleck": "--tex-page-fleck-op",
+   "note": "The cream field behind everything. Two fixed pseudo-layers on body, so the texture never scrolls or repaints with the page."
+  },
+  {
+   "id": "signin",
+   "name": "Sign-in",
+   "grain": "--tex-signin-grain-op",
+   "fleck": "--tex-signin-fleck-op",
+   "note": "The same full-bleed cream seen with nothing else on screen, so it sits just under Page."
+  },
+  {
+   "id": "panel",
+   "name": "Panel",
+   "grain": "--tex-panel-grain-op",
+   "fleck": "--tex-panel-fleck-op",
+   "note": "The white chrome bars — the header and the second-level nav. About a third of Page: white shows the same ink more than cream does."
+  },
+  {
+   "id": "dialog",
+   "name": "Dialog",
+   "grain": "--tex-dialog-grain-op",
+   "fleck": "--tex-dialog-fleck-op",
+   "note": "A reading surface that arrives over content, so it is gentler again."
+  },
+  {
+   "id": "admin",
+   "name": "Admin",
+   "grain": "--tex-admin-grain-op",
+   "fleck": "--tex-admin-fleck-op",
+   "note": "Bounded by contrast rather than by taste: the roster’s busiest text is red links, and red crosses 4.5:1 before charcoal does."
+  },
+  {
+   "id": "card",
+   "name": "Card",
+   "grain": "--tex-card-grain-op",
+   "fleck": "--tex-card-fleck-op",
+   "note": "Near-imperceptible on purpose — visible in a 400% crop, not at reading distance."
+  }
+ ],
+ "textureTiersNote": "The second-level nav is the one surface that cannot use the two-pseudo mechanism, because both of its pseudo-elements are already spoken for by the scroll fades. It carries one factor for both tiles instead of two, --tex-subnav-op, set to the panel tier’s grain number so the bar is never gentler than the header above it.",
+ "emptyTitle": "Empty-State Patterns",
+ "emptyIntro": "Every list or feed defines its own zero-data state rather than leaving a blank region. The pattern is always the same element — .empty, an icon plus one sentence on a cream field — across three different situations that read differently on purpose.",
+ "emptyPatterns": [
+  {
+   "h": "Nothing Here Yet",
+   "when": "A genuinely empty list, or a first visit.",
+   "example": "“Nothing here yet.” · “Nothing posted yet.” · “No requirements yet. Add one from the Admin page.”",
+   "note": "Names what is missing, and the next step when there is one — never an apology."
+  },
+  {
+   "h": "No Matches",
+   "when": "A filter or a search narrowed the list to nothing.",
+   "example": "“No matches.” · “Nothing matches those filters.”",
+   "note": "Says a filter is active, not that the feature itself is empty — the two read as different problems and get different sentences."
+  },
+  {
+   "h": "A Year Just Reset",
+   "when": "A training history the moment a new academic year opens.",
+   "example": "“Nothing recorded for that year yet. Records start the first time something is marked done.”",
+   "note": "Explains why the list is empty rather than leaving a member to wonder whether their record was lost."
+  }
+ ],
+ "iconTitle": "Icon & Illustration Guidance",
+ "iconText": "Every icon is one named SVG symbol in the sprite sheet at the top of index.html — 31 today — 24×24, stroke-based, drawn in currentColor so an icon always matches the text colour around it rather than carrying its own palette. Add one by copying an existing symbol and giving it a new id, then call it with icon(\"i-name\"). Never a shipped icon font, and never a second sprite.",
+ "illustrationText": "Illustration is a separate concern, and its rule already lives on the Skills Guide rather than being restated here: one illustration style per piece, because mixed styles read as a collage, faded behind the type rather than competing with it, and matched to the topic colour when a shape or illustration sits inside coloured content. This page points at that rule instead of forking it — a second copy is exactly how the two would drift.",
+ "govTitle": "Governance",
+ "govItems": [
+  {
+   "h": "No coloured side bars.",
+   "body": "A thick coloured bar on one edge of a card, row or panel — straight or with a curved end — is banned (his ruling, 14 November 2026; docs/EVENTS-DECISIONS.md, addendum J). State is shown by a full-row tint, a uniform outline, a pill or words. The one-sided edges kept in October 2026 were removed the same day, and the rules gate reports any new one-sided coloured edge."
+  },
+  {
+   "h": "Token changes go to Nicholas.",
+   "body": "A token in the blocks above is a locked, named decision, not a stray value — changing one is a design decision before it is a code edit."
+  },
+  {
+   "h": "Docs update in the same session as the change.",
+   "body": "This page especially: a token reference that lags the stylesheet is worse than no reference at all, because the next reader trusts it."
+  },
+  {
+   "h": "Deprecations are named, dated, then removed.",
+   "body": "A retiring token keeps working, is marked here with the date and what replaces it, and is only deleted once nothing in the build still points at it."
+  }
+ ],
+ "indexTitle": "Machine Index",
+ "indexIntro": "Every token on this page, one line each, in the form token -> value -> role — read live from :root the same way the swatches above are, so a future session can grep this block instead of parsing the stylesheet."
+}

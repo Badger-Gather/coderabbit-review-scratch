@@ -1,0 +1,884 @@
+/* ============================================================================
+   TOKENS — the one :root, and it is the only one.
+   Badger Supports Intranet. Written 11 August 2026 (REBUILD wave 1, IMP-2).
+
+   THE RULE THIS FILE EXISTS TO ENFORCE
+   ------------------------------------
+   Every design decision on this site is a custom property, declared HERE, once.
+   A component may read a property only if that property is declared at :root
+   below, or on the component's own base rule. Nothing else. The training
+   step-dot rail went invisible inside a dialog because it read --acc-ink, which
+   a module header set and a dialog does not have; every "contextual" property in
+   this file therefore carries a :root default, so the worst case is the wrong
+   colour and never no colour.
+
+   PROVENANCE. The base measurements are read out of
+   home-training-rebuild/REFERENCE-PREVIEW.html and
+   "8.11 Build Session/BSS-signin-APPROVED.html", which agree, and which
+   Decision A (00-ARCHITECTURE.md, 11 Aug 2026) names the base design system.
+   events-overhaul-v6.html's :root is deliberately NOT adopted — its 17px root,
+   radius 16/11/9, --muted:#57524F and heavier --shadow-lift would retune every
+   page on the site. Its shapes are adopted; its tuning is not. Expect ~6% size
+   shift from that file. That is intended and approved.
+
+   THREE TOKEN WORLDS COLLAPSE TO THIS ONE. 212 custom properties, measured, in
+   three sheets. Anything not below is not a decision anyone made.
+   ============================================================================ */
+
+/* THE FIRST PAINTED FRAME — 27 August 2026. ops/build_public.mjs lifts every region between
+   these markers, from intranet.css and then from this file, into an inline <style> in
+   index.html so the shell paints before any stylesheet arrives. The shell's rules read nine
+   tokens — the four brand neutrals, the two type faces, --s2, --s3 and --radius-btn — so the
+   regions below cover the sections those live in (1, 5, 6, 7) and the closing brace, and
+   nothing else: every byte in the first frame is downloaded on every visit forever. To put
+   another token in the first frame, move a marker; never paste. The extractor joins the
+   regions in file order, so what it lifts is one valid :root block. */
+/* CRITICAL-SHELL:START */
+:root {
+
+  /* ==========================================================================
+     1 · BRAND — the organisation's colours. Never a status.
+     ========================================================================== */
+  /* Q-1268 — OKLCH (kit Q-1267): every colour token in this file and in the
+     a11y.css theme blocks is now written in OKLCH. Each value is the exact
+     conversion of the hex it replaces — the measured hex pairs and every
+     contrast ratio recorded in the comments below are unchanged, and the
+     conversion is verified two ways in the build handoff (recomputed ratios
+     from the rounded OKLCH text, and rendered rgb sampled against the
+     pre-migration tree, channel-identical within rounding). The hex values
+     themselves stand in git history and in the handoff's contrast report. */
+  --red:oklch(48.75% 0.2000 29.23);              /* brand primary. The primary button, links, the focus ring. */
+  --red-dark:oklch(40.82% 0.1675 29.23);         /* the pressed/hover grade of brand red */
+  --cream:oklch(97.71% 0.0074 80.72);            /* the page — warm off-white. Ruled 27 August 2026 (option 1, Clean);
+                                 was #F2EBE1, which is now roughly the SUNKEN colour below. */
+  --cream-deep:oklch(93.90% 0.0148 80.71);       /* a sunken track, a rail, a sheet of paper inside a card. 27 Aug 2026; was #EAE0D0 */
+  --charcoal:oklch(33.88% 0.0028 17.29);         /* body ink */
+  --muted:oklch(46.08% 0.0073 43.25);            /* 6.66:1 on cream, 7.12:1 on white */
+  --white:oklch(100.00% 0.0000 0.00);
+  --line:oklch(90.97% 0.0183 78.24);             /* the hairline. One border colour on this site. 27 Aug 2026; was #E6DDD0 */
+  --rule-strong:oklch(80.06% 0.0398 76.11);      /* the hairline darkened — the ONLY reason a second rule colour
+                                 is allowed to exist. Used by --dot-line-strong and nothing else. */
+
+/* CRITICAL-SHELL:END */
+  /* ==========================================================================
+     2 · STATUS — a SEPARATE FAMILY from brand.
+
+     A destructive control references --status-danger, never --red. The brand
+     primary is already red, so a red destructive button carries no signal at
+     all. Red Hat solved this by demoting brand red to an accent and giving
+     danger its own red-orange; the structural rule is the part worth taking.
+
+     Every value below was decided by measurement, not preference. The done
+     green is #2C5B42 (white on it 7.83:1) and not #2E6B34 (6.42:1) — three
+     documents carried three answers and this is the one that measured.
+     ========================================================================== */
+  --status-danger:oklch(51.40% 0.1644 37.37);        /* white on it 6.10:1 · as ink 6.10 on white, 5.71 on cream */
+  --status-danger-dark:oklch(43.82% 0.1389 37.49);   /* pressed/hover */
+  --status-danger-ink:oklch(43.47% 0.1368 37.76);    /* danger as text on a light ground */
+  --status-danger-bg:oklch(97.19% 0.0108 17.34);
+  --status-danger-edge:oklch(78.57% 0.0650 18.64);
+
+  --status-ok:oklch(43.01% 0.0669 158.57);            /* white on it 7.83:1 · as ink 7.83/7.33/6.54 on white/cream/deep */
+  --status-ok-dark:oklch(40.54% 0.0761 154.34);       /* pressed/hover */
+  --status-ok-bg:oklch(98.05% 0.0066 160.08);
+  --status-ok-edge:oklch(86.56% 0.0378 161.41);
+
+  --status-info:oklch(46.16% 0.0904 240.95);          /* 6.99 on white, 6.54 on cream, 5.84 on cream-deep */
+  --status-info-bg:oklch(96.33% 0.0100 238.51);
+  --status-info-edge:oklch(85.30% 0.0366 236.56);
+
+  --status-warn-ink:oklch(50.78% 0.1080 73.30);      /* worst case 4.95:1 on --cream-deep. PINNED: do not adjust by
+                                     eye, do not round up, do not merge with another token. */
+  --status-warn-bg:oklch(98.62% 0.0142 84.58);
+  --status-warn-edge:oklch(84.67% 0.0611 79.98);
+
+  /* --status-info is the same hex as --own-workshops. That is intentional and the
+     names may not be merged: hues may rhyme, token names may not. Renaming the
+     Workshops hue must not repaint every informational callout on the site. */
+
+  /* ==========================================================================
+     3 · OWNERSHIP — the seven teams. Decision C, 11 August 2026.
+
+     BYTE-IDENTICAL to repo/assets/css/intranet.css. This is the winning set and
+     it is not re-derived here. Executive is #B60000, the same red as the primary
+     button — Nicholas's explicit choice, queried and kept. Blue #1F5E86 is
+     Workshops (NOT Programs; the Home preview's TINT set is retired).
+
+     Accent as ink on its own tint, measured: ws 5.31 · workshops 6.12 ·
+     craft 4.75 · eng 4.93 · biz 6.28 · exec 7.10 · other 6.60. Every one clears
+     4.5:1. NOTHING IN THE DATE BLOCK CARRIES OPACITY — the v6 prototype softened
+     .dow/.mon with opacity:.88, which drags ws to 4.17, craft to 3.86 and eng to
+     3.94. Do not reproduce that mechanism. See --acc-soft below for the
+     replacement.
+     ========================================================================== */
+  --own-ws:oklch(48.62% 0.0854 159.59);          --own-ws-tint:oklch(95.12% 0.0141 162.47);
+  --own-workshops:oklch(46.16% 0.0904 240.95);   --own-workshops-tint:oklch(95.34% 0.0135 240.96);
+  --own-craft:oklch(53.56% 0.1348 52.10);       --own-craft-tint:oklch(95.59% 0.0223 67.56);
+  --own-eng:oklch(52.21% 0.1082 79.73);         --own-eng-tint:oklch(95.96% 0.0293 87.54);
+  --own-biz:oklch(46.71% 0.1351 306.96);         --own-biz-tint:oklch(94.66% 0.0200 308.23);
+  --own-exec:oklch(45.13% 0.1852 29.23);        --own-exec-tint:oklch(95.49% 0.0163 17.44);
+  --own-other:oklch(44.24% 0.0082 53.29);       --own-other-tint:oklch(94.68% 0.0046 78.30);
+  --own-spill:oklch(33.71% 0.0518 243.91);       --own-spill-tint:oklch(71.40% 0.0655 234.50);
+  --own-spill-wash:oklch(95.01% 0.0126 236.63);  --own-spill-mid:oklch(55.81% 0.0738 243.08);  --own-spill-dot:oklch(74.63% 0.0377 236.69);
+
+  /* THE RESOLVED PAIR. An owned component sets --acc and --tint on ITSELF, from
+     the seven above. These :root defaults are what makes that safe: a component
+     that lands somewhere with no owner — inside a dialog, on the sign-in page,
+     in a skeleton — resolves to grey rather than to nothing. THIS IS THE FIX FOR
+     THE INVISIBLE STEP-DOT RAIL. Never write var(--acc, something): the fallback
+     lives here so there is one answer, not one per call site. */
+  --acc:var(--own-other);
+  --tint:var(--own-other-tint);
+  --acc-ink:var(--own-other);   /* the accent used as TEXT. Same value today; a separate name
+                                   so a future "darken accents used as ink" is one edit. */
+  /* A11Y-003 — the text that sits ON the accent, resolved here for the same reason --acc is:
+     a component that lands somewhere with no owner resolves to the readable default rather
+     than to nothing. The seven ownership hues are all dark enough for white (5.42 at the
+     tightest, #A85207), so nothing overrides this; a component whose accent comes from DATA
+     does, inline, when the measurement says white would fail. See --ink-on-acc below. */
+  --acc-on:var(--ink-on-acc);
+  /* --acc-tint is the fourth name in this pair set and it had NO :root home until
+     14 August 2026. Eight rules read it — .mod-head, .step-dot.read, .step-dot.now,
+     the date block, and now the training step card's mark panel — and every one of
+     them resolved only because app.js happened to write it inline at that call site.
+     A component that lands with no owner therefore painted its tint panel as nothing:
+     the same shape as the invisible step-dot rail this block was written to fix, one
+     property later. It is grey by default for the same reason --tint is. */
+  --acc-tint:var(--own-other-tint);
+
+  /* 3b · THE FIVE STICKY-NOTE TONES. A shoutout's colour is chosen by whoever posts it, so
+     the VALUE is data — but the five it may choose from are a palette, and a palette written
+     as ten hexes inside app.js is exactly what gates/drift.mjs's ratchet exists to stop. The
+     JS names the token, the token holds the value, and a sixth tone is one line here.
+     Ink on its own ground, measured: pink 7.03 · rose 6.42 · yellow 5.83 · green 7.03 ·
+     blue 6.55. Every one clears 4.5:1. */
+  --tone-pink:oklch(95.49% 0.0163 17.44);    --tone-pink-ink:oklch(48.75% 0.2000 29.23);
+  --tone-rose:oklch(92.44% 0.0307 30.18);    --tone-rose-ink:oklch(43.47% 0.1368 37.76);
+  --tone-yellow:oklch(94.42% 0.0592 91.45);  --tone-yellow-ink:oklch(52.21% 0.1082 79.73);
+  --tone-green:oklch(93.29% 0.0250 152.87);   --tone-green-ink:oklch(43.01% 0.0669 158.57);
+  --tone-blue:oklch(92.92% 0.0193 235.73);    --tone-blue-ink:oklch(46.16% 0.0904 240.95);
+
+  /* THE TRAP THIS BLOCK IS WRITTEN AROUND, found by measuring the rendered page
+     on 11 Aug 2026 and not by reading the rule. `--acc-ink: var(--acc)` here
+     LOOKS like an alias and is not one: a custom property's var() is substituted
+     WHERE IT IS DECLARED, so --acc-ink computed to grey at :root and inherited
+     that grey into every card, whichever team owned it. Every one of the seven
+     kickers and every weekday line measured 7.71:1 — identical, which is the
+     tell: seven different hues cannot produce one ratio. So --acc-ink is a
+     LITERAL default here, and each .own-* class in components.css sets --acc,
+     --tint AND --acc-ink together. One token may not be defined in terms of
+     another token that a descendant is going to change.
+
+     The softening that opacity:.88 used to do is done with SIZE and TRACKING —
+     there is deliberately no --acc-soft. If a softer accent is ever wanted it is
+     a measured second hex per team, declared above, never an alpha on the
+     accent: an alpha is what drags Wellness to 4.17, Craft Nights to 3.86 and
+     Engagement to 3.94. */
+
+  /* SIGN-UP STATUS — its own channel, three states. Not the ownership channel and
+     not the status channel: "the door is open / shut / there is no door".
+     Measured on white: open 7.19:1, full 8.90:1, none 7.31:1.
+
+     THE THREE `-edge` VALUES ARE PILL EDGES, NOT BORDERS, which is why none of them is
+     --line. Each is the rim of ONE status pill and is only ever read beside its own
+     `-bg` and `-ink` — .chip-status in components.css, .ev-fullmsg in intranet.css —
+     so it is tuned to that pill's ground rather than to the page.
+
+     --signup-none-edge #E6DDD0 IS the hairline value this site used before 27 August
+     2026, and it reads like a leftover. Settled 3 September 2026: it is not one, it is
+     the third member of this family, and it stays. Its two siblings are tinted to their
+     own pills (#E2C9A0 on #FFFAF0, #E0A9A9 on #FDF3F3) and could never be --line, so
+     pointing only the neutral one at --line would leave one channel with two rules.
+     Measured rather than argued: on --signup-none-bg #FAF8F4 this edge is 1.27:1 and
+     --line #E8E0D4 is 1.23:1 — the two are all but the same line, so the swap buys
+     nothing and costs the family. That is the whole case; there is no contrast defect
+     here to fix. */
+  --signup-open-ink:oklch(45.44% 0.0996 68.13);   --signup-open-bg:oklch(98.62% 0.0142 84.58);   --signup-open-edge:oklch(84.67% 0.0611 79.98);
+  --signup-full-ink:oklch(40.82% 0.1675 29.23);   --signup-full-bg:oklch(97.19% 0.0108 17.34);   --signup-full-edge:oklch(78.57% 0.0650 18.64);
+  --signup-none-ink:oklch(46.08% 0.0073 43.25);   --signup-none-bg:oklch(97.96% 0.0057 84.57);   --signup-none-edge:oklch(90.11% 0.0201 77.31);
+
+  /* ==========================================================================
+     4 · SURFACES AND INK — what a colour is FOR, not what it is.
+     A component names the role. Retinting the site is then this block.
+     ========================================================================== */
+  --surface-page:var(--cream);
+  --surface-page-evening:oklch(94.83% 0.0136 78.26);   /* after 19:00, before 06:00 — the same step down from the new paper
+                                       that #EDE1D2 was from the old one. 27 Aug 2026 */
+  --surface-card:var(--white);
+  --surface-sunken:var(--cream-deep);
+  /* THE SHELF THE SECTION ROW SITS ON. Added 20 Aug 2026 with his Option A ruling.
+     The row used --surface-sunken, the same cream-deep as several page bands, so
+     it read as a second full-weight bar rather than as something below the header.
+     Paler than the page and warmer than white: it separates from BOTH neighbours,
+     which --surface-card (pure white) does not — white would merge it upward into
+     the header. One token, one job, and the row is its only reader. */
+  --surface-shelf:oklch(98.55% 0.0057 84.57);          /* 27 Aug 2026; was #FBF7F1 */
+  --surface-quiet:oklch(97.96% 0.0057 84.57);          /* a resting pill, a table cell, a code sample */
+  --surface-foot:oklch(98.28% 0.0045 78.30);           /* a dialog footer — quieter than the body, warmer than cream. 27 Aug 2026; was #FBF9F5 */
+  --surface-skel:var(--cream-deep);
+  --surface-skel-sheen:oklch(95.51% 0.0142 74.42);
+
+  /* WAVE G — the disabled ground. Three tokens, not an opacity, because a
+     control that is off still has to be read: --ink-disabled on
+     --surface-disabled measures 7.41:1 and --edge-disabled on it is 1.43:1,
+     which is why the edge is not the only thing saying "off". The three values
+     are intranet.css's own accessibility fix from the 25 July audit, carried
+     across unchanged and now declared once. Do not replace them with opacity. */
+  --surface-disabled:oklch(92.22% 0.0211 79.09);
+  --ink-disabled:oklch(39.74% 0.0064 48.56);
+  --edge-disabled:oklch(81.03% 0.0340 79.23);
+
+  --ink:var(--charcoal);
+  --ink-muted:var(--muted);
+  --ink-strong:oklch(39.74% 0.0064 48.56);             /* 9.33 white / 7.88 cream / 7.14 deep — muted where muted is too light */
+  --ink-on-brand:var(--white);
+  --ink-on-dark:var(--white);
+  /* A11Y-003, 3 September 2026 — THE TEXT THAT SITS ON AN ACCENT, and the reason there are two
+     of them. `.step-ribbon` puts its label on `--acc`, and `--acc` is DATA: a module file's own
+     `dot`, not one of the seven ownership hues. Two of those authored bands are pale — the
+     ribbon read 1.79:1 on #E1BF4B and 2.79:1 on #A99A6F in white, both far under AA at
+     14.4px/700 — and two more in the set are close (#33A093 3.19, #7AAAC6 2.50).
+     THE HUE IS KEPT AND THE TEXT MOVES, which is his rule: colour is ownership here. The
+     default is white, and the one place a hue becomes CSS measures it (accOnVar in
+     repo/assets/js/app.js) and switches to the second token when white would fail.
+     #262423 IS MEASURED OVER EVERY AUTHORED BAND, not over the two that were reported:
+     4.85 on #33A093 · 5.55 on #A99A6F · 6.18 on #7AAAC6 · 7.59 on #98BAD5 · 8.65 on #E1BF4B,
+     and 15.45 on white. --ink (#393737) was tried first and reaches only 4.25 on #A99A6F and
+     3.71 on #33A093, which is why the body ink is not the answer and this is its own token. */
+  --ink-on-acc:var(--white);
+  --ink-on-acc-light:oklch(26.21% 0.0035 48.59);
+
+  --backdrop:rgba(57,55,55,.46);    /* ::backdrop under a modal */
+  --scrim:rgba(57,55,55,.62);       /* a full-screen overlay that is not a dialog */
+
+/* CRITICAL-SHELL:START */
+  /* ==========================================================================
+     5 · SPACING — one scale. Eight steps and four named rungs.
+     ========================================================================== */
+  /* IN REM SINCE 12 SEPTEMBER 2026 (apple-design Stage 4), and identical at the
+     16px root: .25/.375/.625/.875/1.125/1.5/2.125/3 rem IS 4/6/10/14/18/24/34/48px.
+     Nothing moves at the default; the scale now answers a student who has changed
+     their text size, which px could not. 1,521 declarations read these.
+
+     ONLY THIS LINE MOVED. --target-min and --target-ink stay px because they are
+     physical tap targets and would shrink under 44px for anyone who lowers their
+     text size, which is WCAG 2.5.5. --header-h, --header-row and --sticky-h stay
+     px because they are a MEASURED height app.js republishes at runtime. --bp-*,
+     --focus-w, --radius-* and --seam-* are not spacing.
+
+     --flow-*, --pad-card, --gutter and --gap follow this line for free — but
+     --pad-card and --gutter are clamp(var(--s3), Nvw, var(--s5)), so once the vw
+     term dominates on a wide viewport they answer the viewport rather than the
+     reader. That is stated here because the diff looks complete and is not. */
+  --s0:.25rem; --s1:.375rem; --s2:.625rem; --s3:.875rem; --s4:1.125rem; --s5:1.5rem; --s6:2.125rem; --s7:3rem;
+
+  /* THE FOUR RUNGS. Flow spacing — the space between two direct children of a
+     view — has exactly four values, named for the RELATIONSHIP they express, so
+     the person writing a page picks a meaning and never a number.
+        tight    6   a thing and its own label, kicker or caption. One object.
+        pair    10   two elements that are one unit: a heading and its intro.
+        group   18   consecutive blocks inside one section. THIS IS THE DEFAULT.
+        section 34   a real change of subject.
+     Each rung is at least 1.6x the one below, just above WCAG 1.4.8's 1.5x. */
+  --flow-tight:var(--s1);
+  --flow-pair:var(--s2);
+  --flow-group:var(--s4);
+  --flow-section:var(--s6);
+
+  /* THE CARD'S PADDING SCALES. 24px inside a card on a 320px phone leaves 244px
+     of line; 14px leaves 264px, which is a word and a half more per line. It
+     reaches 24px at 800px and stops. clamp() is used zero times in the front end
+     this replaces — this is one of the four places a value should scale rather
+     than step at a breakpoint. */
+  --pad-card:clamp(var(--s3), 3vw, var(--s5));
+  --gap:var(--s5);
+  --gutter:clamp(var(--s3), 4vw, var(--s5));   /* the page's side padding: 14px at 320, 24px from 600 up */
+  --maxw:1120px;
+  --maxw-read:62ch;                            /* a paragraph never runs wider than this */
+  /* A SINGLE-LINE FIELD'S CAP. RE-RULED 12 September 2026: a standard field FILLS ITS CELL.
+     THE HISTORY, because the same defect returned twice and the shape of it is the lesson.
+     26 August 2026 this was lifted out of a bare 340px inside components.css's
+     `input[type=text],…` rule — (0,1,1), loading after intranet.css, so every single-class rule
+     that said `width:100%` on a field set the width and lost the cap without saying so. 358
+     fields on 9 screens were painted at 340px in a row 700-1070px wide. The cap was kept as the
+     default then, on the reasoning that a field sharing its row with a 168px label column wants
+     one, and containers were expected to opt out. Three did. Everything else stayed squished.
+
+     MEASURED 12 September 2026, before this change: 60 of 239 rendered fields sat more than
+     24px narrower than the cell holding them, at 1280 AND at 768; 42 of 239 at 390 and 320.
+     Nicholas photographed the resource editor — a dialog with exactly the 168px label column
+     the old reasoning defended — and ruled the opposite: "Standard text controls use the
+     available container width." So the cap is 100% and the opt-out runs the other way.
+
+     THERE WERE TWO CAPS, AND THAT WAS THE REAL DEFECT (CLAUDE.md rule 3). `.ctl` carried
+     `max-width:460px` at components.css:580 and the element rule carried this token — same
+     file, (0,1,0) against (0,1,1), so the element rule won for a text input and `.ctl`'s 460
+     won for an email or number input, which that selector never named. A form drew a ragged
+     right edge nobody chose. BOTH RULES NOW READ THIS TOKEN, so whichever wins the cascade the
+     answer is identical, and the tie stops being a fact anybody has to know.
+     `gates/rules.mjs` RULE 6 fails if a third cap appears.
+
+     A DELIBERATELY COMPACT CONTROL SETS ITS OWN WIDTH and is unaffected: a `width` beats a
+     `max-width` of 100%. A container that wants a narrow column still sets this token and every
+     field inside inherits it — a cascade, not a specificity fight. */
+  --maxw-field:100%;
+  /* The one compact size, for a control whose VALUE is short and whose width is comprehension
+     rather than room: a count, an hour, a slot. Named so the number is written once. */
+  --maxw-field-compact:9rem;
+
+  /* ==========================================================================
+     6 · TYPE
+     ========================================================================== */
+  --font-display:'Baloo 2','Montserrat',sans-serif;
+  --font-body:'Montserrat',Arial,sans-serif;
+  --font-note:'Caveat',cursive;
+  --font-mono:ui-monospace,Menlo,Consolas,monospace;
+
+  /* The measured small-text band, five steps. Kept because 239 declaration sites
+     in intranet.css are already snapped to them. */
+  --fs-1:.72rem;    /* 11.5px — LEGACY. Below every floor. Do not use in new work. */
+  --fs-2:.78rem;    /* 12.5px */
+  --fs-3:.84rem;    /* 13.4px — LEGACY. Below the sentence floor. Do not use in new work. */
+  --fs-4:.90rem;    /* 14.4px */
+  --fs-5:.96rem;    /* 15.4px */
+  --fs-6:1.05rem;   /* 16.8px */
+
+  /* THE THREE FLOORS, by role. New components use ONLY these three, never a
+     band step directly. There are three and there is not a fourth.
+       sentence  14.4px  anything a person reads as a sentence
+       grid      12.5px  tight grid furniture — a column head, a count, a kicker
+       dateedge  11px    the weekday and month lines inside .date-block.
+                         NOTHING ELSE ON THE SITE. */
+  --fs-sentence:var(--fs-4);
+  --fs-grid:var(--fs-2);
+  --fs-dateedge:.6875rem;
+
+  /* Headings and display. h1 is the only fluid size on the site. */
+  --fs-h1:clamp(1.625rem, 1.35rem + 1.4vw, 2.25rem);   /* 26px at 320 → 36px at 1280 */
+  /* Q-1264: the kit's underline offset (kit v1.5.0 buttons-links: 3px), tokenised.
+     The three .18em sites (base link, a11y link, components) now read this token.
+     Fluid type checked against the kit at the same pass: the kit's only fluid
+     step is its display heading, and --fs-h1 above is Connect's, in the same
+     clamp form; the remaining steps are fixed rem in both systems, by design. */
+  --underline-offset:3px;
+  --fs-h2:1.625rem;    /* 26px */
+  --fs-h3:1.25rem;     /* 20px */
+  --fs-h4:1.0625rem;   /* 17px */
+  --fs-lead:var(--fs-6);
+  --fs-datenum:2rem;   /* 32px. v6's 34px at a 17px root, re-expressed at 16px. */
+  --fs-note:1.05rem;   /* the Caveat hand — a greeting, a watermark's name */
+
+  --lh-body:1.6;
+  --lh-hero:1.1;      /* h1 and h2. Leading tightens as size grows: at 26-36px, 1.18 is a gap. */
+  --lh-heading:1.18;  /* h3 and h4 */
+  --lh-tight:1.2;
+  --lh-snug:1.35;     /* between body and tight: a note, a two-line sub-line */
+  --lh-display:.96;
+
+  --fw-body:400;
+  --fw-medium:600;
+  --fw-bold:700;
+  --fw-heavy:800;
+
+  /* ------------------------------------------------------------------------
+     TRACKING, BY SIZE. apple-design §15, Stage 4, 12 September 2026.
+
+     A typeface is drawn at one optical size and stretched to every other, so the
+     letterfit that is right at 14px is loose at 36px and tight at 12px. Before
+     this the site had ONE tracking token — --track-caps, for uppercase furniture
+     — and everything else took the font's default at every size. The only two
+     negatives in 13,000 lines were literals on an inconsistent curve:
+     intranet.css:4317 set -.005em at 37.6px and :5119 set -.01em at 19.52px, so
+     the LARGER size was the looser one. Both now read from here.
+
+     Zero on body is written down rather than left undeclared, because an
+     explicit zero is a decision a reader of this file can see and an absent
+     declaration is not. --track-caps is unchanged and still owns uppercase.
+     ------------------------------------------------------------------------ */
+  --track-display:-.02em;  /* 26px and up — h1, h2, the date number */
+  --track-heading:-.01em;  /* 17-20px — h3, h4 */
+  --track-body:0;          /* anything read as a sentence. Explicitly nothing. */
+  --track-grid:.01em;      /* the 12.5px grid band, which needs the air back */
+  --track-caps:.11em;   /* the letter-spacing on an uppercase kicker. Widened from .09em, 27 Aug 2026 (option 1) */
+
+  /* ==========================================================================
+     7 · SHAPE — radii, shadows, borders, the dotted look
+     ========================================================================== */
+  /* ONE STEP LESS ROUNDING — his ruling, 27 August 2026 (option 1, Clean). Was 14 / 10 / 8. */
+  --radius:7px;         /* a card, a dialog, a panel. 7px from his bold-line settings, 10 Oct 2026; was 10px */
+  --radius-in:calc(var(--radius) - 2px);   /* Q-1268 concentric radius (kit Q-1267): the inner
+                                 radius is the outer minus the step the preview drew — formalised
+                                 as a formula, so the pair can never drift apart. */
+  --radius-sm:var(--radius-in);      /* something inside a card: 2px under --radius, as the preview drew it; was 8px */
+  /* Q-1268 icon weight (kit Q-1267): the icon stroke scale, matched to the type
+     weights — regular text carries 2 (the sprite's own weight today), controls
+     and strong labels carry the strong step. The sprite symbols hard-code
+     stroke-width="2" per path, so the strong step is a contract for new and
+     inline icons until a sprite rebuild; see the build handoff. */
+  --icon-stroke:2;
+  --icon-stroke-strong:2.5;
+  /* Q-1268 irradiation (kit Q-1267): the light-on-dark perceived-size
+     compensation token. Defined, applied nowhere: no surface in this build's
+     rendered checks passed the bar of changing nothing beyond the rule, and
+     the card holds any look change for Nicholas's preview ruling. */
+  --irradiation:0px;
+  --radius-btn:7px;     /* a button, an input. 7px from his bold-line settings, 10 Oct 2026; was 6px */
+  --radius-pill:999px;  /* a chip, a segmented control, a badge */
+  --radius-round:50%;   /* a circle */
+  /* THE OWNERSHIP MARKER. His ruling 20 August 2026: "get rid of the dots ...
+     change them to rounded squares, have this apply everywhere, in events, in
+     links." Every small square of colour that says WHO OWNS A THING reads this
+     — the section row, an event's kind, a link's team. A circle still means
+     something else on this site and keeps --radius-round: a face, a switch
+     knob, a step dot. One token, so the two families cannot drift. */
+  --radius-marker:3px;  /* a rounded square: whose thing is this */
+  --radius-findbar:12px; /* the find bar on Home — squarer than a pill, rounder than a card. 27 Aug 2026 */
+
+  /* ==========================================================================
+     WHERE YOU ARE — the page colour. His ruling 20 August 2026: one cohesive
+     look across the tabs, "try to vary the colors as well", with green for
+     Resources, yellow for Links, red for Events, purple for People and teal for
+     Training (he chose teal over a second green when the collision was put to
+     him).
+
+     THIS IS A SECOND COLOUR SYSTEM AND IT IS FENCED. Colour on this site means
+     OWNERSHIP — whose thing is this — and that has not changed. The page colour
+     is allowed on the banded head at the top of a page AND NOWHERE ELSE, which
+     was his answer when the conflict was put to him: "page colour on the top bar
+     only". Inside the page, an event still wears its directorate's colour and a
+     link still wears its team's. Two meanings, never in the same role, never on
+     the same element.
+
+     Every hue below is one this site already owns, so nothing new entered the
+     palette: --own-ws, --own-eng, --red, --own-biz, and the teal that
+     --tile-log-edge has carried since the logs pane. */
+  --page-accent:var(--red);          /* the tab headings and the rule under them */
+  --page-tint:oklch(92.44% 0.0307 30.18);               /* the band's warm end */
+  --page-ink:var(--red-dark);        /* the title */
+
+  /* QUIETER SHADOWS — 27 August 2026 (option 1, Clean). Were .07/.06 and .10/.10. */
+  --shadow:0 1px 2px rgba(57,55,55,.05), 0 6px 18px rgba(57,55,55,.05);
+  --shadow-lift:0 2px 5px rgba(57,55,55,.08), 0 12px 30px rgba(57,55,55,.09);
+  --shadow-ink:0 1px 3px rgba(57,55,55,.14);   /* a small raised disc — the pencil */
+
+  --border:1px solid var(--line);
+  /* THE FRAME COLOUR — 6 December 2026, the dark-mode redesign. Every drawn frame on
+     this site — a card's line and ledge, a button's line, a status pill's line, the
+     strong and input borders below — reads ONE colour, and this is it. In light it IS
+     the charcoal, so light rendering cannot change; the dark block in a11y.css retunes
+     THIS token to sit near the 3:1 component-boundary floor, so the frames stop
+     lighting up at text contrast (they measured 14.64:1 on the page ground) while the
+     words keep their full contrast. --bold-c below reads it, and so do the resting
+     frames that used to name the charcoal or the ink directly. Fills are not frames:
+     a chip pressed to a charcoal fill keeps a charcoal edge, because the edge there
+     matches its own fill, not the page. */
+  --outline:var(--charcoal);
+  --border-strong:1px solid var(--outline);   /* a whole border: where a colour or a width goes the browser drops it */
+  --border-input:2px solid var(--outline);    /* sign-in's field weight: an input you must not miss */
+  --border-ctl:1px solid #8A7A63;              /* a form control's own edge (CON-08, 30 November 2026):
+                                 4.16:1 on white, 3.90:1 on cream — over the 3:1 floor for the boundary
+                                 that identifies a component, where --line (1.31:1 on white) is a
+                                 decorative hairline only. gates/ctl-border.mjs holds these numbers. */
+
+  /* BOLD LINES — his settings of 10 October 2026 (NO-COLOUR-BARS round 3), sent from the preview's
+     panel: "Bold lines · Cards: 1px charcoal line, 1px ledge, 2px ledge when lifted, 7px corners, soft
+     shadow on · Cards inside cards: thin · Card hover: line turns colour · Buttons: 1px line, 1px
+     ledge, sink 1px when pressed, 7px corners, filled buttons charcoal line · Status pills: 2px
+     charcoal line · Filter chips: 1px charcoal line, no ledge". The corners are --radius and
+     --radius-btn above. A LEDGE is a hard shadow straight down in the line's own colour. A pressed
+     button sinks by --btn-sink and its ledge gives back as much, so the ledge's foot never moves.
+     Charcoal is a neutral, so RULE 9 has nothing to flag. Inside a card or a pop-up the card values go
+     back to the thin line (components.css, after .card), so nothing is double-framed. */
+  --bold-c:var(--outline);   /* the frame colour above — one token carries every bold line */
+  --card-w:1px;
+  --card-c:var(--bold-c);
+  --card-ledge:1px;
+  --card-ledge-lift:2px;
+  --card-edge:var(--card-w) solid var(--card-c);
+  --card-shadow:0 var(--card-ledge) 0 var(--card-c), var(--shadow);
+  --card-shadow-lift:0 var(--card-ledge-lift) 0 var(--card-c), var(--shadow-lift);
+  --card-shadow-float:0 var(--card-ledge) 0 var(--card-c), var(--shadow-lift);   /* a card that rests raised */
+  --btn-w:1px;
+  --btn-c:var(--bold-c);
+  --btn-ledge:1px;              /* a button that draws no box of its own sets this to 0px */
+  --btn-sink:1px;
+  --btn-fill-c:var(--btn-c);    /* the line round a filled button */
+  --pill-w:2px;
+  --pill-c:var(--bold-c);       /* a status pill's line; each status keeps its own fill and ink */
+  --chip-w:1px;
+  --chip-c:var(--bold-c);
+  /* A button outside the .btn family that draws a box of its own (the Add an Account wizard's chevrons, Admin ›
+     Training's Active switch and move arrows, the rich-text toolbar, a game's header tools) takes the button's
+     line and no ledge, as an event card's icon buttons do. A wizard's choices and the Resources page's filter
+     chips take a chip's; its filter pop-up takes a card's. */
+
+  /* THE DOTTED LOOK, defined once — his 11 Aug note: "I love the dotted line
+     look, we should use that elsewhere too." One token, so every dotted edge on
+     the site is the same edge. ONE SURFACE TREATMENT PER ELEMENT: paper grain,
+     dotted rule, strong dotted rule, perforation, ruled paper — they do not stack. */
+  --dot-line:2px dotted var(--line);
+  --dot-line-strong:3px dotted var(--rule-strong);
+
+  /* The perforation is coloured by WHAT IS BEHIND IT, not by what it divides. It
+     punches holes of the page colour through the card, so it is only correct
+     while the ground is --cream. On any other ground, re-point --seam-punch. */
+  --seam-punch:var(--cream);
+  --seam-w:16px;
+  --seam-pitch:18px;
+
+  /* Paper grain — the page behind everything. Two stacked dot gradients, 7px and 11px, from
+     the earlier Intranet preview and restored as the page ground on 14 August 2026 by his
+     ruling ("restore the dotted background ... use the prior preview implementation as the
+     source of truth"). DECLARED ONCE, HERE: `.paper` in base.css and the fixed page layer in
+     intranet.css both read these three values, so the pattern cannot drift between them. */
+  --paper-dot:rgba(57,55,55,.045);        /* the 7px layer */
+  --paper-dot-2:rgba(57,55,55,.030);      /* the 11px layer, deliberately fainter */
+  --paper-dot-img:radial-gradient(var(--paper-dot) 1px,transparent 1px),radial-gradient(var(--paper-dot-2) 1px,transparent 1px);
+  --paper-dot-size:7px 7px,11px 11px;
+  --paper-dot-pos:0 0,4px 5px;
+  --ruled-line:rgba(57,55,55,.075);
+
+/* CRITICAL-SHELL:END */
+  /* ==========================================================================
+     8 · FOCUS AND TARGETS
+     ========================================================================== */
+  --focus:var(--red);           /* every keyboard focus ring on this site is brand red.
+                                   His ruling, 9 Aug 2026: "match the rest of the site." */
+  --focus-inverse:var(--white); /* on charcoal or brand-red grounds */
+  --focus-w:3px;
+  --focus-offset:2px;
+
+  --target-min:44px;            /* EVERY interactive target. Expressed once, in base.css. */
+  --target-ink:28px;            /* the visible disc inside a 44px box — the pencil's circle */
+
+  /* ==========================================================================
+     9 · WATERMARKS — two, and they are not the same thing.
+     Item watermark answers "whose card is this". Page watermark answers
+     "where am I", and belongs only on a screen with NO owner.
+     ========================================================================== */
+  --wm-op:.10;
+  --wm-size:100px;
+  --wm-inset:26px;
+  --wm-filter:grayscale(1);
+
+  --wm-page-op:.10;
+  --wm-page-size:clamp(220px, 60vw, 360px);   /* 360px is wider than a 320px phone */
+  --wm-page-filter:none;        /* red, unfiltered — the page mark is not the item mark */
+  --wm-focus-mult:1.9;          /* brightens while a field in its column has focus */
+
+  /* THE HEADER'S HEIGHT IS A CONSTANT, and it has to be. Measured: the
+     signed-out header is 65px and the signed-in one 67px, because the nav's
+     horizontal scroller carries 2px of bottom gutter so a focus ring on a nav
+     link is not clipped by its own overflow. A 2px shift the moment somebody
+     signs in is still a shift. So the header row is pinned to the taller of the
+     two and both states are 67px, which is also what the sub-nav sticks below
+     and what scroll-padding-top is computed from. Change the row and change
+     this number in the same edit; preview/foundation-build.mjs measures all
+     three states and fails when they differ. */
+  --header-h:67px;
+  --header-row:66px;            /* the inner row; --header-h is that plus its 1px rule */
+  --sticky-h:118px;             /* header + sub-nav, for scroll-padding-top */
+
+  /* ==========================================================================
+     10 · LAYERS — a named z-index scale. Ten rungs, every one matching a layer
+     already live on this site. A component uses a name; nobody types 9999.
+     ========================================================================== */
+  --z-under:-1;      /* a decorative layer inside an element's own stacking context */
+  --z-base:0;
+  --z-raised:1;      /* content lifting above a watermark or a tint */
+  --z-card-ui:3;     /* the pencil and the bookmark on a card */
+  --z-sticky:35;     /* a sub-navigation bar */
+  --z-header:40;     /* the site header */
+  --z-fab:60;        /* a floating action button */
+  --z-overlay:80;    /* a non-dialog full-screen overlay */
+  --z-toast:90;
+  --z-dialog:120;    /* <dialog> and its backdrop */
+  --z-skip:200;      /* the skip link, above everything */
+
+  /* ==========================================================================
+     11 · MOTION. Nothing loops except a skeleton, and that stops under
+     prefers-reduced-motion. Every duration below is behind that query.
+     ========================================================================== */
+  --dur-1:120ms;     /* a hover, a colour change */
+  --dur-2:160ms;     /* a state change with movement */
+  --dur-3:200ms;     /* something opening or growing */
+  --dur-4:400ms;     /* a photograph easing larger under a hover */
+  /* SPILL semantic icon presses and the approved finite bottle/milk choreography. */
+  --dur-icon-350:350ms;
+  --dur-icon-400:400ms;
+  --dur-icon-450:450ms;
+  --dur-icon-500:500ms;
+  --dur-icon-550:550ms;
+  --dur-icon-600:600ms;
+  --dur-icon-650:650ms;
+  --dur-icon-700:700ms;
+  --dur-icon-750:750ms;
+  --delay-icon-shield:100ms;
+  --delay-icon-clipboard:150ms;
+  --delay-icon-menu-1:70ms;
+  --delay-icon-menu-2:140ms;
+  --delay-icon-grid-1:60ms;
+  --delay-icon-grid-2:180ms;
+  --delay-icon-grid-3:120ms;
+  --dur-logo-hello:3400ms;
+  --delay-logo-hello:300ms;
+  --dur-logo-glug:1100ms;
+  --dur-logo-splash:1300ms;
+  --dur-logo-seesaw:1200ms;
+  --dur-logo-pour:1800ms;
+  --dur-logo-ripple:750ms;
+  --dur-logo-drop:760ms;
+  --dur-logo-drop-stagger:60ms;
+  --dur-logo-drop-delay:40ms;
+  --dur-slide:220ms; /* the map settling after a drag; app.js waits 260ms for it */
+  --dur-shimmer:1400ms;
+  --dur-wave:1500ms;
+  --delay-wave:450ms;
+  --ease:ease;
+  --ease-out:cubic-bezier(.2,.7,.3,1);
+  --ease-in-out:cubic-bezier(.42,0,.58,1);  /* Q-1256: the symmetric move curve (kit v1.5.0 --ease-in-out); the old var(--ease) + -in-out concatenation was invalid at computed-value time */
+  /* Q-1257: the kit v1.5.0 motion token set, adopted with the kit's own names so the
+     adoption is readable against components/motion-overlay + motion-feedback. Values are
+     the kit's; where a Connect token already carries the same value it is named beside it. */
+  --motion-enter:200ms;        /* = --dur-3: popover/dialog entrance */
+  --motion-exit:160ms;         /* = --dur-2: exit, ~20% shorter than the entrance */
+  --motion-dropdown:180ms;     /* dropdown band entrance */
+  --motion-dropdown-exit:144ms;/* dropdown exit, ~20% shorter */
+  --motion-move:300ms;         /* on-screen moves */
+  --motion-pulse:280ms;        /* the one success pulse (kit band 250-300ms) */
+  --motion-stagger:30ms;       /* per-row stagger (was 32ms at three intranet.css sites) */
+  --motion-badge-trail:50ms;   /* a badge settles 50ms after its card */
+  --motion-popover-scale:.95;  /* menu/popover entrance start scale (kit token) */
+  --tooltip-delay-first:600ms; /* first tooltip of a run waits */
+  --tooltip-delay-skip:300ms;  /* tooltips inside the warm window wait less */
+  --dur-wiz-slide:350ms; /* Q-1256: wizard directional slide, direction of travel (animation-audit extension V6-4) */
+  --ease-slide:cubic-bezier(.22,.61,.36,1);  /* the map settle: fast out, soft landing */
+
+  /* ==========================================================================
+     11.5 · THE FLOATING SURFACES — the header and the pop-ups.
+
+     History, in order. 8 September 2026: Nicholas adopted apple-design §12,
+     both surfaces, not the header alone — the bar as the page cream made
+     translucent, the pop-up as --surface-card made translucent, the softened
+     rule as --rule-strong, no new colour introduced. 30 November 2026: he
+     reversed it — no glass, no translucency under words, on any surface.
+     The solid ruling is the one in force; the note on the values below
+     states it. Cards, page grounds and the dotted edges stay paper under
+     both rulings.
+
+     THE TOKEN NAMES STAY. --glass-bar, --glass-pop, --glass-blur and
+     --glass-edge are read across the sheets; the names are kept so every
+     consumer keeps reading the one place these surfaces are decided, and
+     the values are the solid ones. */
+  /* SOLID SURFACES, 30 November 2026 — Nicholas ruling: no glass, no
+     translucency under words, on any surface. The values below are the solid
+     values base.css's prefers-reduced-transparency block already named for
+     these same surfaces, promoted to the default for everyone: the bar is its
+     own opaque base, --cream (the value its unconditional rule in
+     components.css already paints); the pop-up is --surface-card; the blur
+     token is none, so the glass layer's backdrop-filter declarations resolve
+     to no blur; the softened edge is its opaque base, --rule-strong, the
+     colour the header's unconditional border already uses. The token NAMES
+     stay, so every consumer keeps reading the one place these surfaces are
+     decided. */
+  --glass-bar:var(--cream);
+  --glass-pop:var(--surface-card);
+  --glass-blur:none;
+  --glass-edge:var(--rule-strong);
+  --glass-fade:0 6px 10px -8px color-mix(in srgb, var(--charcoal) 18%, transparent);
+
+  /* THE PLATES — the second translucent family, named 23 November 2026. Five small white
+     plates carry text over a photograph, a tint or a busy ground, at five strengths that
+     grew up rule by rule with no token and no record: .55, .60, .62, .92, .95. They are
+     NOT glass — no blur, and base.css's preference blocks already force every one of them
+     solid — so they do not join the glass tokens above; they are named here so the five
+     strengths live in one place and any future tuning happens once, in the open.
+     THE VALUES ARE AS FOUND. The three light strengths sit within seven points of one
+     another and no record separates them beyond the grounds they sit on, so they are
+     kept as they are, named, rather than rationalised into one number nobody measured.
+       --glass-plate-ground  .sticky-more — the lightest: a bold-labelled pill over the
+                             page's own pale ground, its hairline border carries the edge.
+       --glass-plate-pill    .findhint a — hint pills in a row over the page ground.
+       --glass-plate-head    .page-head-meta — the count pill over the page head's tinted band.
+       --glass-plate-band    .ev-sheet-close — near-opaque: it sits on a saturated
+                             team-colour band and must read as a control.
+       --glass-plate-map     .mp-reset — over the map, the busiest ground on the site.
+     .mp-reset WAS STATED TWICE, at .94 (intranet.css) and at .95 later in the same sheet;
+     every declaration in the first rule is redeclared in the second, so .95 is what has
+     always rendered. The token sits on the second rule and the dead declaration is gone
+     from the first: the value is stated once now. */
+  /* SOLID, 30 November 2026 — the same ruling as the glass tokens above.
+     The five strengths are gone: every plate is the solid white its own base
+     colour always was, which is also the value base.css's
+     prefers-reduced-transparency block already set for every one of these
+     selectors (--surface-card, itself var(--white)). The names stay so the
+     five consumers keep reading one place. */
+  --glass-plate-ground:var(--white);
+  --glass-plate-pill:var(--white);
+  --glass-plate-head:var(--white);
+  --glass-plate-band:var(--white);
+  --glass-plate-map:var(--white);
+
+  /* ==========================================================================
+     12 · BREAKPOINTS — the named set. FOUR, and there is not a fifth.
+
+     Replaces 28 ad-hoc widths mixing min- and max-width (600, 640, 641, 700,
+     760, 800, 820, 860, 862 …). Every query in base.css and components.css uses
+     one of these four numbers and no other number. The default form is
+     mobile-first `min-width: N`. The one other form allowed is `max-width:
+     N - 0.02px` — the exclusive partner of the same breakpoint — for a rule that
+     REMOVES a wide-screen treatment on a phone (the perforated seam, the note
+     tilt, the full-height dialog sheet). The old front end hand-rolled that pair
+     as 640 / 641 and drifted; here the pair is arithmetic on one number.
+     preview/foundation-build.mjs asserts that no third number appears.
+
+     CSS cannot read a custom property inside a media query, so the literals are
+     written out in the queries and declared here for JavaScript to read via
+     getComputedStyle. If the two ever disagree, the media query is the truth and
+     this block is the bug — grep for `@media` and reconcile.
+
+       sm   480   a phone turned sideways; two things fit side by side
+       md   768   a tablet upright; the one-row form gets its label column back
+       lg  1024   a desktop; side rails and multi-track boards appear
+       xl  1280   wide; --maxw is reached and the page stops growing
+     ========================================================================== */
+  --bp-sm:480px;
+  --bp-md:768px;
+  --bp-lg:1024px;
+  --bp-xl:1280px;
+
+  /* ===== START OF YEAR, 26 August 2026 (SOY-2) =====================================
+     Promoted from SOY-PREVIEW-20260826.html, which namespaced them --soy-* and listed
+     them for promotion at port time (PREVIEW-STANDARD rule 2). Two layout thresholds,
+     not design values, which is why they are px and not a scale step: the review row's
+     name column has to hold "Resources" without wrapping while the counts beside it
+     stay on one line, and the drop target has to be a target before it has content. */
+  --soy-sheet-w:132px;
+  --soy-drop-h:104px;
+
+  /* ==========================================================================
+     13 · CARRIED FROM THE OLDER SHEET — 27 August 2026, port plan phase C.
+     intranet.css used to hold six :root blocks of its own: 168 declarations, 66 of
+     them duplicates of this file (dropped — this file loads later and had been
+     winning) and the 102 below that existed nowhere else. (A 169th, --border as a
+     colour, had already gone in phase B: this file's border meaning wins.) They are the
+     older screens' own decisions and they now live where every other decision
+     does. Names and values are untouched: this section changes no pixel.
+     ========================================================================== */
+
+  /* 13.1 · the admin tiles, the training states, the permission tiers, the sticky-note tints,
+     the resource-finder topic tones, the done/ok channel and the role layer.
+     Carried verbatim from intranet.css's first :root block (its lines 74–420 at 86aebd0),
+     which also held the brand, status, ownership, sign-up, watermark and type-band
+     tokens this file already declared — those 66 duplicates were dropped, not moved.
+     Every value below is the one that rendered before the move. The measurements and
+     rulings behind them are in that block's comments in git history; the ones that still
+     bind are restated here.
+       · --done-green is the measured done/ok channel, #2C5B42 — the same hex as --status-ok
+         above, kept under its own name because 195+ rules read it. Hues may rhyme.
+       · --warning-ink #8A5A00 is PINNED at 4.95:1 on --cream-deep. Do not adjust by eye.
+       · --info #1F5E86 replaced a #0479A8 that failed AA on cream (3.73:1).
+       · The role layer of 9 August 2026 (--surface, --text, --accent, --danger …) was ten
+         aliases for a future rebrand that nothing ever read; removed 27 August (phase J).
+         --success (read by 9 rules) and --info, --warning-ink, --text-muted-strong stay. */
+  /* F1, 4 August 2026 — referenced 3 places (.op-grants, .op-grant, .ys-step) and declared
+     nowhere, which makes each `border` shorthand invalid at computed-value time and draws no
+     border at all. It was given the locked hairline of the day, #E6DDD0.
+
+     AND IT IS AN ALIAS NOW. DS-002, 3 September 2026. --line says "the hairline. One border
+     colour on this site" and was retuned to #E8E0D4 on 27 August; this one kept the old
+     #E6DDD0, so the site had two border colours, one of them the previous value of the other,
+     and three rules drew a line a shade darker than every other line on the page for no
+     reason anybody could name. Pointing it at --line makes the sentence in --line's comment
+     true again. The NAME stays so the rules that read it keep reading something — two of
+     them now: `.ys-step` was deleted later on 3 September, because nothing rendered it. */
+  --hairline:var(--line);
+  --done-green:oklch(43.01% 0.0669 158.57);
+  --done-green-dark:oklch(40.54% 0.0761 154.34);   /* the assign button's pressed/hover grade, same pattern as --red-dark */
+  --tile-perm-edge:oklch(41.64% 0.1333 287.95);
+  --tile-perm-tint:oklch(94.31% 0.0176 296.63);
+  --tile-log-edge:oklch(48.52% 0.0795 192.54);
+  --tile-log-tint:oklch(95.12% 0.0138 191.39);
+  --tile-people-edge:oklch(40.82% 0.1675 29.23);     --tile-people-tint:oklch(95.49% 0.0163 17.44);
+  --tile-program-edge:oklch(48.94% 0.0863 79.62);    --tile-program-tint:oklch(95.05% 0.0213 85.94);
+  --tile-training-edge:oklch(46.16% 0.0904 240.95);   --tile-training-tint:oklch(95.38% 0.0118 239.91);
+  --tile-add-tint:oklch(95.20% 0.0132 159.91);        /* edge is var(--done-green) already */
+  --tile-person-edge:oklch(50.21% 0.1323 309.20);     --tile-person-tint:oklch(94.63% 0.0188 309.79);
+  --tile-announce-edge:oklch(50.78% 0.1080 73.30);   --tile-announce-tint:oklch(96.12% 0.0261 82.39);
+  --tile-signin-edge:oklch(39.74% 0.0064 48.56);     --tile-signin-tint:oklch(94.68% 0.0046 78.30);
+  --state-done-ink:oklch(39.39% 0.0773 154.74);     --state-done-bg:oklch(95.20% 0.0132 159.91);     --state-done-edge:oklch(85.26% 0.0445 158.71);     --state-done-row-bg:oklch(97.65% 0.0082 157.09);
+  --state-todo-ink:oklch(50.78% 0.1080 73.30);     --state-todo-bg:oklch(96.12% 0.0261 82.39);     --state-todo-edge:oklch(84.67% 0.0611 79.98);     --state-todo-row-bg:oklch(99.42% 0.0069 88.64);
+  --state-overdue-ink:oklch(40.82% 0.1675 29.23);  --state-overdue-bg:oklch(95.49% 0.0163 17.44);  --state-overdue-edge:oklch(78.57% 0.0650 18.64);  --state-overdue-row-bg:oklch(97.19% 0.0108 17.34);
+  --tier-super-ink:oklch(35.58% 0.1139 287.84);      --tier-super-bg:oklch(94.31% 0.0176 296.63);      --tier-super-border:oklch(81.71% 0.0593 295.97);
+  --tier-director-ink:oklch(46.16% 0.0904 240.95);   --tier-director-bg:oklch(95.38% 0.0118 239.91);   --tier-director-border:oklch(84.88% 0.0392 236.15);
+  --tint-rose:oklch(92.44% 0.0307 30.18);   --tint-rose-edge:var(--red);
+  --tint-sand:oklch(94.42% 0.0592 91.45);   --tint-sand-edge:oklch(81.32% 0.1375 92.60);
+  --tint-sage:oklch(93.29% 0.0250 152.87);   --tint-sage-edge:oklch(48.16% 0.0747 159.56);
+  --tint-sky:oklch(92.92% 0.0193 235.73);    --tint-sky-edge:oklch(39.94% 0.0828 263.73);
+  --rsT-aubergine:#5B2E7A;  --rsT-aubergine-t:#F1EAF6;
+  --rsT-brick:#93331F;      --rsT-brick-t:#F8EBE7;
+  --rsT-moss:#2F5730;       --rsT-moss-t:#E8F1E7;
+  --rsT-bronze:#6B4A16;     --rsT-bronze-t:#F4EEE1;
+  --rsT-teal:#0B5E5B;       --rsT-teal-t:#E4F0EF;
+  --rsT-indigo:#26417F;     --rsT-indigo-t:#E8ECF7;
+  --rsT-mulberry:#7A2E52;   --rsT-mulberry-t:#F7EAF0;
+  --rsT-ink:#3F3F52;        --rsT-ink-t:#ECECF2;
+  /* --border WAS DECLARED HERE AS A COLOUR (var(--line)) and in tokens.css as a full border
+     (1px solid var(--line)). One name, two kinds of thing; tokens.css loads later and won, and
+     both uses of var(--border) in this file were written against that meaning. Removed 27
+     August 2026 (port plan, phase B) so the name means one thing. */
+  --success:           var(--done-green);
+  --info:              oklch(46.16% 0.0904 240.95);   /* worst-case 5.84:1 (on --cream-deep); 6.99:1 on white, 6.54:1 on --cream */
+  --warning-ink:       oklch(50.78% 0.1080 73.30);   /* worst-case 4.95:1 (on --cream-deep) — 0.45 above the 4.5:1 AA floor. */
+  --text-muted-strong: oklch(39.74% 0.0064 48.56);   /* worst-case 7.14:1 (on --cream-deep); 9.33:1 on white, 7.88:1 on --cream */
+
+  /* 13.2 · the spacing alias.
+     --gap-section is the older name for --flow-section, kept as an alias
+     because rules were written against it. */
+  /* Kept, as an ALIAS. Everything already written against --gap-section keeps working and
+     keeps meaning the same thing; --flow-section is the name to use from here on. */
+  --gap-section:var(--flow-section);
+
+  /* 13.4 · the paper texture.
+     The two SVG tiles and the six per-surface strengths (Q34, Decided #10).
+     Baked strength × CSS opacity is the honest number: page .95×.09, cards .18×.09. */
+  --tex-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+  --tex-fleck-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cellipse cx='50' cy='130.9' rx='2.6' ry='0.67' fill-opacity='0.109' transform='rotate(35 50 130.9)'/%3E%3Cellipse cx='95.1' cy='117.4' rx='2.5' ry='0.52' fill-opacity='0.148' transform='rotate(147 95.1 117.4)'/%3E%3Cellipse cx='30.9' cy='35.6' rx='2.1' ry='0.39' fill-opacity='0.156' transform='rotate(103 30.9 35.6)'/%3E%3Cellipse cx='50.5' cy='55.3' rx='2.6' ry='0.56' fill-opacity='0.113' transform='rotate(138 50.5 55.3)'/%3E%3Cellipse cx='140.4' cy='126.5' rx='2.2' ry='0.39' fill-opacity='0.168' transform='rotate(16 140.4 126.5)'/%3E%3Cellipse cx='140' cy='40' rx='2.9' ry='0.53' fill-opacity='0.217' transform='rotate(9 140 40)'/%3E%3Cellipse cx='25.3' cy='123.2' rx='1.1' ry='0.28' fill-opacity='0.148' transform='rotate(64 25.3 123.2)'/%3E%3Cellipse cx='25.1' cy='155.2' rx='1.3' ry='0.31' fill-opacity='0.176' transform='rotate(10 25.1 155.2)'/%3E%3Cellipse cx='72.9' cy='89.2' rx='2.2' ry='0.56' fill-opacity='0.215' transform='rotate(18 72.9 89.2)'/%3E%3Cellipse cx='156.4' cy='100.2' rx='2.2' ry='0.51' fill-opacity='0.212' transform='rotate(115 156.4 100.2)'/%3E%3Cellipse cx='85' cy='0.4' rx='3.1' ry='0.69' fill-opacity='0.168' transform='rotate(172 85 0.4)'/%3E%3Cellipse cx='85' cy='160.4' rx='3.1' ry='0.69' fill-opacity='0.168' transform='rotate(172 85 160.4)'/%3E%3Cellipse cx='87.3' cy='67.1' rx='3.1' ry='0.61' fill-opacity='0.18' transform='rotate(31 87.3 67.1)'/%3E%3Cellipse cx='111.6' cy='71.3' rx='2' ry='0.59' fill-opacity='0.093' transform='rotate(6 111.6 71.3)'/%3E%3Cellipse cx='144.9' cy='7' rx='1.9' ry='0.58' fill-opacity='0.115' transform='rotate(120 144.9 7)'/%3E%3Cellipse cx='71.8' cy='32' rx='1.8' ry='0.34' fill-opacity='0.165' transform='rotate(152 71.8 32)'/%3E%3Cellipse cx='131.1' cy='96.5' rx='3.1' ry='0.52' fill-opacity='0.165' transform='rotate(33 131.1 96.5)'/%3E%3Cellipse cx='58.3' cy='161.3' rx='1.5' ry='0.32' fill-opacity='0.186' transform='rotate(150 58.3 161.3)'/%3E%3Cellipse cx='58.3' cy='1.3' rx='1.5' ry='0.32' fill-opacity='0.186' transform='rotate(150 58.3 1.3)'/%3E%3Cellipse cx='15.4' cy='71' rx='2.8' ry='0.63' fill-opacity='0.181' transform='rotate(159 15.4 71)'/%3E%3Cellipse cx='100.6' cy='42.3' rx='2.3' ry='0.42' fill-opacity='0.173' transform='rotate(69 100.6 42.3)'/%3E%3Cellipse cx='45' cy='80.6' rx='2.1' ry='0.46' fill-opacity='0.17' transform='rotate(131 45 80.6)'/%3E%3Cellipse cx='145.7' cy='72.5' rx='1.5' ry='0.42' fill-opacity='0.15' transform='rotate(122 145.7 72.5)'/%3E%3Cellipse cx='161.4' cy='141.5' rx='2.5' ry='0.7' fill-opacity='0.112' transform='rotate(21 161.4 141.5)'/%3E%3Cellipse cx='1.4' cy='141.5' rx='2.5' ry='0.7' fill-opacity='0.112' transform='rotate(21 1.4 141.5)'/%3E%3C/svg%3E");
+  --tex-page-grain-op:   .95; --tex-page-fleck-op:   .7;
+  --tex-signin-grain-op: .9;  --tex-signin-fleck-op: .65;
+  --tex-panel-grain-op:  .6;  --tex-panel-fleck-op:  .45;
+  --tex-dialog-grain-op: .45; --tex-dialog-fleck-op: .35;
+  --tex-admin-grain-op:  .4;  --tex-admin-fleck-op:  .3;
+  --tex-card-grain-op:   .18; --tex-card-fleck-op:   .12;
+  /* The sub-nav is the one surface that cannot use the two-pseudo mechanism (see its own block
+     below), so it carries ONE factor for both tiles instead of two. Set to the panel tier's grain
+     number, which is the stronger of that tier's pair, so the sub-nav is never gentler than the
+     header it sits under. */
+  --tex-subnav-op:       .6;
+
+  /* 13.5 · the Home banner.
+     Four numbers namespaced to the Home screen, on :root so a component
+     that reads them can never meet an undefined token. */
+  --home-ban-h:250px;             /* the photo band at desktop */
+  --home-ban-h-sm:190px;          /* and at phone width */
+  --home-overcard-rise:52px;      /* how far the greeting card hangs over the band */
+  --home-ban-tint:.30;            /* D6 — brand red at 30%. An ADMIN setting when one exists. */
+
+  /* 13.6 · the resource finder's bar.
+     Five layout numbers for the finder's search row (RES2), and one for the dim behind the
+     filter panel (14 September 2026, his ruling). */
+  --rf-bar-h:52px;             /* the height of the SEARCH field; the trio is deliberately smaller */
+  --rf-bar-gap:10px;
+  --rf-chip-h:44px;
+  --rf-ic-target:44px;         /* RES2: the minimum target for the three icon controls */
+  --rf-ic-disc:34px;           /* RES2: the visible disc inside that target */
+  /* THE DIM BEHIND THE OPEN FILTER PANEL. Same hue as --scrim, 0.24 against its 0.62 — and
+     the difference is the whole point rather than taste. --scrim belongs to a DIALOG, which
+     owns the screen while it is open. This panel does not: the result list repaints on every
+     tick behind it, which is why the "Show N Resources" button that used to close it was ruled
+     off. At 0.62 that list is unreadable and the panel stops being a panel. Judged on the
+     rendered result at five values, 14 September 2026. */
+  --rf-dim:rgba(57,55,55,.24);
+/* CRITICAL-SHELL:START */
+}
+/* CRITICAL-SHELL:END */

@@ -1,0 +1,2355 @@
+{
+ "about": "The off-campus places of Find That Place!, the Compass off-campus map game: one record per place, verified against the provider's own record, with the building's real OpenStreetMap outline. Built by ops/compass_offcampus_records.mjs; questions are generated from these records by ops/compass_offcampus.mjs. Approval is given in Admin, never typed here — status stays draft in the file, as with the building records.",
+ "records": {
+  "off-wisconsin-state-capitol": {
+   "id": "off-wisconsin-state-capitol",
+   "kind": "place",
+   "rid": "",
+   "place": "Wisconsin State Capitol",
+   "building": "Wisconsin State Capitol",
+   "address": "2 East Main Street",
+   "access": "",
+   "conditions": "",
+   "source": "https://legis.wisconsin.gov/about/visit",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://legis.wisconsin.gov/about/visit"
+   ],
+   "point": [
+    2307.4,
+    211.8
+   ],
+   "fp": [
+    [
+     2288.5,
+     183.3
+    ],
+    [
+     2288.5,
+     177.8
+    ],
+    [
+     2289.3,
+     150
+    ],
+    [
+     2295,
+     150
+    ],
+    [
+     2295,
+     147.8
+    ],
+    [
+     2295.8,
+     147.8
+    ],
+    [
+     2297.4,
+     147.8
+    ],
+    [
+     2297.4,
+     145.5
+    ],
+    [
+     2303.1,
+     145.5
+    ],
+    [
+     2304.7,
+     145.5
+    ],
+    [
+     2305.6,
+     145.5
+    ],
+    [
+     2307.2,
+     145.5
+    ],
+    [
+     2308.8,
+     145.5
+    ],
+    [
+     2309.6,
+     145.5
+    ],
+    [
+     2311.3,
+     145.5
+    ],
+    [
+     2312.1,
+     145.5
+    ],
+    [
+     2313.7,
+     145.5
+    ],
+    [
+     2318.6,
+     145.5
+    ],
+    [
+     2320.2,
+     145.5
+    ],
+    [
+     2320.2,
+     147.8
+    ],
+    [
+     2321,
+     147.8
+    ],
+    [
+     2322.7,
+     147.8
+    ],
+    [
+     2322.7,
+     150
+    ],
+    [
+     2328.4,
+     150
+    ],
+    [
+     2327.5,
+     178.9
+    ],
+    [
+     2327.5,
+     183.3
+    ],
+    [
+     2329.2,
+     183.3
+    ],
+    [
+     2331.6,
+     184.4
+    ],
+    [
+     2332.4,
+     184.4
+    ],
+    [
+     2334.1,
+     185.5
+    ],
+    [
+     2335.7,
+     188.9
+    ],
+    [
+     2336.5,
+     190
+    ],
+    [
+     2337.3,
+     193.3
+    ],
+    [
+     2341.4,
+     193.3
+    ],
+    [
+     2370.7,
+     193.3
+    ],
+    [
+     2370.7,
+     200
+    ],
+    [
+     2372.3,
+     200
+    ],
+    [
+     2372.3,
+     200
+    ],
+    [
+     2372.3,
+     201.1
+    ],
+    [
+     2374.8,
+     201.1
+    ],
+    [
+     2374.8,
+     207.7
+    ],
+    [
+     2374.8,
+     208.9
+    ],
+    [
+     2374.8,
+     210
+    ],
+    [
+     2374.8,
+     212.2
+    ],
+    [
+     2374.8,
+     213.3
+    ],
+    [
+     2374.8,
+     214.4
+    ],
+    [
+     2374.8,
+     216.6
+    ],
+    [
+     2374.8,
+     216.6
+    ],
+    [
+     2374.8,
+     217.7
+    ],
+    [
+     2374.8,
+     223.3
+    ],
+    [
+     2374.8,
+     224.4
+    ],
+    [
+     2371.5,
+     224.4
+    ],
+    [
+     2371.5,
+     226.6
+    ],
+    [
+     2369.1,
+     226.6
+    ],
+    [
+     2369.1,
+     232.2
+    ],
+    [
+     2339.8,
+     231.1
+    ],
+    [
+     2336.5,
+     231.1
+    ],
+    [
+     2335.7,
+     233.3
+    ],
+    [
+     2335.7,
+     234.4
+    ],
+    [
+     2335.7,
+     235.5
+    ],
+    [
+     2334.9,
+     236.6
+    ],
+    [
+     2334.1,
+     237.7
+    ],
+    [
+     2333.2,
+     238.9
+    ],
+    [
+     2332.4,
+     240
+    ],
+    [
+     2330.8,
+     240
+    ],
+    [
+     2330,
+     241.1
+    ],
+    [
+     2328.4,
+     241.1
+    ],
+    [
+     2326.7,
+     241.1
+    ],
+    [
+     2325.9,
+     241.1
+    ],
+    [
+     2325.9,
+     245.5
+    ],
+    [
+     2325.1,
+     273.3
+    ],
+    [
+     2319.4,
+     273.3
+    ],
+    [
+     2319.4,
+     275.5
+    ],
+    [
+     2317.8,
+     275.5
+    ],
+    [
+     2317.8,
+     278.8
+    ],
+    [
+     2316.1,
+     278.8
+    ],
+    [
+     2311.3,
+     278.8
+    ],
+    [
+     2310.4,
+     278.8
+    ],
+    [
+     2309.6,
+     278.8
+    ],
+    [
+     2307.2,
+     278.8
+    ],
+    [
+     2306.4,
+     278.8
+    ],
+    [
+     2304.7,
+     278.8
+    ],
+    [
+     2303.1,
+     278.8
+    ],
+    [
+     2302.3,
+     278.8
+    ],
+    [
+     2301.5,
+     278.8
+    ],
+    [
+     2298.2,
+     278.8
+    ],
+    [
+     2294.2,
+     278.8
+    ],
+    [
+     2294.2,
+     275.5
+    ],
+    [
+     2292.5,
+     275.5
+    ],
+    [
+     2292.5,
+     274.4
+    ],
+    [
+     2286.8,
+     274.4
+    ],
+    [
+     2287.6,
+     244.4
+    ],
+    [
+     2287.6,
+     238.9
+    ],
+    [
+     2285.2,
+     238.9
+    ],
+    [
+     2282.8,
+     238.9
+    ],
+    [
+     2282.8,
+     238.9
+    ],
+    [
+     2281.1,
+     237.7
+    ],
+    [
+     2279.5,
+     235.5
+    ],
+    [
+     2279.5,
+     235.5
+    ],
+    [
+     2278.7,
+     233.3
+    ],
+    [
+     2278.7,
+     231.1
+    ],
+    [
+     2272.2,
+     231.1
+    ],
+    [
+     2244.5,
+     230
+    ],
+    [
+     2244.5,
+     224.4
+    ],
+    [
+     2243.7,
+     224.4
+    ],
+    [
+     2243.7,
+     223.3
+    ],
+    [
+     2243.7,
+     222.2
+    ],
+    [
+     2240.4,
+     222.2
+    ],
+    [
+     2240.4,
+     215.5
+    ],
+    [
+     2240.4,
+     214.4
+    ],
+    [
+     2240.4,
+     213.3
+    ],
+    [
+     2240.4,
+     212.2
+    ],
+    [
+     2240.4,
+     210
+    ],
+    [
+     2240.4,
+     210
+    ],
+    [
+     2240.4,
+     207.7
+    ],
+    [
+     2240.4,
+     206.6
+    ],
+    [
+     2240.4,
+     205.5
+    ],
+    [
+     2240.4,
+     200
+    ],
+    [
+     2240.4,
+     198.9
+    ],
+    [
+     2243.7,
+     198.9
+    ],
+    [
+     2243.7,
+     197.7
+    ],
+    [
+     2243.7,
+     196.6
+    ],
+    [
+     2245.3,
+     196.6
+    ],
+    [
+     2245.3,
+     191.1
+    ],
+    [
+     2273,
+     192.2
+    ],
+    [
+     2279.5,
+     191.1
+    ],
+    [
+     2280.3,
+     188.9
+    ],
+    [
+     2281.1,
+     186.6
+    ],
+    [
+     2281.1,
+     186.6
+    ],
+    [
+     2282.8,
+     185.5
+    ],
+    [
+     2284.4,
+     184.4
+    ],
+    [
+     2284.4,
+     183.3
+    ],
+    [
+     2286.8,
+     183.3
+    ],
+    [
+     2288.5,
+     183.3
+    ]
+   ]
+  },
+  "off-madison-public-library": {
+   "id": "off-madison-public-library",
+   "kind": "place",
+   "rid": "",
+   "place": "Madison Public Library",
+   "building": "Central Library",
+   "address": "201 West Mifflin Street",
+   "access": "",
+   "conditions": "",
+   "source": "https://www.madisonpubliclibrary.org/locations",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://www.madisonpubliclibrary.org/locations"
+   ],
+   "point": [
+    2035.3,
+    332.2
+   ],
+   "fp": [
+    [
+     2021.3,
+     374.4
+    ],
+    [
+     2076.7,
+     321.1
+    ],
+    [
+     2075.1,
+     320
+    ],
+    [
+     2055.5,
+     297.7
+    ],
+    [
+     2053.1,
+     300
+    ],
+    [
+     2051.5,
+     298.8
+    ],
+    [
+     2054.7,
+     296.6
+    ],
+    [
+     2057.2,
+     294.4
+    ],
+    [
+     2049.8,
+     288.8
+    ],
+    [
+     2049,
+     287.7
+    ],
+    [
+     2047.4,
+     288.8
+    ],
+    [
+     2040.1,
+     297.7
+    ],
+    [
+     2031.1,
+     308.8
+    ],
+    [
+     2014.8,
+     324.4
+    ],
+    [
+     1992.8,
+     345.5
+    ],
+    [
+     1995.3,
+     347.7
+    ],
+    [
+     1995.3,
+     347.7
+    ],
+    [
+     1996.1,
+     348.8
+    ],
+    [
+     1996.9,
+     347.7
+    ],
+    [
+     1997.7,
+     348.8
+    ],
+    [
+     2001.8,
+     353.3
+    ],
+    [
+     1999.3,
+     354.4
+    ],
+    [
+     2001,
+     356.6
+    ],
+    [
+     2002.6,
+     354.4
+    ],
+    [
+     2005.9,
+     357.7
+    ],
+    [
+     2021.3,
+     374.4
+    ]
+   ]
+  },
+  "off-dane-county-courthouse": {
+   "id": "off-dane-county-courthouse",
+   "kind": "place",
+   "rid": "",
+   "place": "Dane County Courthouse",
+   "building": "Dane County Courthouse",
+   "address": "215 South Hamilton Street",
+   "access": "",
+   "conditions": "",
+   "source": "https://courts.danecounty.gov/",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://courts.danecounty.gov/",
+    "https://familycourtservices.danecounty.gov/other-services"
+   ],
+   "point": [
+    2328.8,
+    599.3
+   ],
+   "fp": [
+    [
+     2313.7,
+     552.1
+    ],
+    [
+     2318.6,
+     556.6
+    ],
+    [
+     2319.4,
+     555.5
+    ],
+    [
+     2336.5,
+     573.2
+    ],
+    [
+     2341.4,
+     578.8
+    ],
+    [
+     2347.1,
+     584.4
+    ],
+    [
+     2350.3,
+     581
+    ],
+    [
+     2366.6,
+     597.7
+    ],
+    [
+     2337.3,
+     625.5
+    ],
+    [
+     2335.7,
+     626.6
+    ],
+    [
+     2330,
+     632.1
+    ],
+    [
+     2325.1,
+     636.6
+    ],
+    [
+     2321.8,
+     639.9
+    ],
+    [
+     2321,
+     641
+    ],
+    [
+     2312.1,
+     648.8
+    ],
+    [
+     2312.1,
+     629.9
+    ],
+    [
+     2311.3,
+     629.9
+    ],
+    [
+     2310.4,
+     629.9
+    ],
+    [
+     2310.4,
+     631
+    ],
+    [
+     2308.8,
+     631
+    ],
+    [
+     2308.8,
+     629.9
+    ],
+    [
+     2308,
+     629.9
+    ],
+    [
+     2308.8,
+     593.2
+    ],
+    [
+     2309.6,
+     558.8
+    ],
+    [
+     2310.4,
+     558.8
+    ],
+    [
+     2310.4,
+     556.6
+    ],
+    [
+     2311.3,
+     556.6
+    ],
+    [
+     2311.3,
+     558.8
+    ],
+    [
+     2312.9,
+     558.8
+    ],
+    [
+     2313.7,
+     558.8
+    ],
+    [
+     2313.7,
+     552.1
+    ]
+   ]
+  },
+  "off-city-county-building": {
+   "id": "off-city-county-building",
+   "kind": "place",
+   "rid": "",
+   "place": "City-County Building",
+   "building": "City-County Building",
+   "address": "210 Martin Luther King Jr Boulevard",
+   "access": "",
+   "conditions": "",
+   "source": "https://www.cityofmadison.com/contact",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://www.cityofmadison.com/contact"
+   ],
+   "point": [
+    2447.9,
+    465.8
+   ],
+   "fp": [
+    [
+     2444.8,
+     524.4
+    ],
+    [
+     2449.7,
+     519.9
+    ],
+    [
+     2450.5,
+     518.8
+    ],
+    [
+     2448.9,
+     516.6
+    ],
+    [
+     2451.3,
+     515.5
+    ],
+    [
+     2452.1,
+     514.4
+    ],
+    [
+     2451.3,
+     513.3
+    ],
+    [
+     2461.9,
+     502.1
+    ],
+    [
+     2481.5,
+     483.3
+    ],
+    [
+     2483.9,
+     481
+    ],
+    [
+     2492.9,
+     472.2
+    ],
+    [
+     2494.5,
+     471
+    ],
+    [
+     2494.5,
+     469.9
+    ],
+    [
+     2503.5,
+     461
+    ],
+    [
+     2490.4,
+     447.7
+    ],
+    [
+     2488,
+     445.5
+    ],
+    [
+     2489.6,
+     443.3
+    ],
+    [
+     2480.7,
+     434.4
+    ],
+    [
+     2472.5,
+     425.5
+    ],
+    [
+     2470.9,
+     426.6
+    ],
+    [
+     2465.2,
+     421
+    ],
+    [
+     2464.4,
+     419.9
+    ],
+    [
+     2458.7,
+     414.4
+    ],
+    [
+     2454.6,
+     409.9
+    ],
+    [
+     2441.6,
+     423.3
+    ],
+    [
+     2439.9,
+     423.3
+    ],
+    [
+     2439.1,
+     424.4
+    ],
+    [
+     2427.7,
+     435.5
+    ],
+    [
+     2400.8,
+     461
+    ],
+    [
+     2400,
+     459.9
+    ],
+    [
+     2396.8,
+     463.3
+    ],
+    [
+     2396,
+     462.2
+    ],
+    [
+     2391.1,
+     465.5
+    ],
+    [
+     2390.3,
+     466.6
+    ],
+    [
+     2390.3,
+     467.7
+    ],
+    [
+     2395.1,
+     473.3
+    ],
+    [
+     2409.8,
+     487.7
+    ],
+    [
+     2413.1,
+     491
+    ],
+    [
+     2413.1,
+     491
+    ],
+    [
+     2414.7,
+     493.3
+    ],
+    [
+     2413.1,
+     495.5
+    ],
+    [
+     2413.1,
+     495.5
+    ],
+    [
+     2417.9,
+     499.9
+    ],
+    [
+     2419.6,
+     497.7
+    ],
+    [
+     2420.4,
+     498.8
+    ],
+    [
+     2421.2,
+     499.9
+    ],
+    [
+     2423.6,
+     502.1
+    ],
+    [
+     2432.6,
+     511
+    ],
+    [
+     2438.3,
+     517.7
+    ],
+    [
+     2439.1,
+     517.7
+    ],
+    [
+     2439.9,
+     518.8
+    ],
+    [
+     2443.2,
+     522.1
+    ],
+    [
+     2444,
+     523.3
+    ],
+    [
+     2444.8,
+     524.4
+    ]
+   ]
+  },
+  "off-madison-municipal-building": {
+   "id": "off-madison-municipal-building",
+   "kind": "place",
+   "rid": "",
+   "place": "Madison Municipal Building",
+   "building": "Madison Municipal Building",
+   "address": "215 Martin Luther King Jr Boulevard",
+   "access": "",
+   "conditions": "",
+   "source": "https://www.cityofmadison.com/contact",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://www.cityofmadison.com/contact"
+   ],
+   "point": [
+    2539.4,
+    378.5
+   ],
+   "fp": [
+    [
+     2546.6,
+     414.4
+    ],
+    [
+     2547.4,
+     413.3
+    ],
+    [
+     2549.9,
+     411
+    ],
+    [
+     2552.3,
+     408.8
+    ],
+    [
+     2573.5,
+     388.8
+    ],
+    [
+     2566.2,
+     381.1
+    ],
+    [
+     2554.8,
+     368.8
+    ],
+    [
+     2555.6,
+     367.7
+    ],
+    [
+     2556.4,
+     368.8
+    ],
+    [
+     2558,
+     366.6
+    ],
+    [
+     2560.5,
+     364.4
+    ],
+    [
+     2559.6,
+     364.4
+    ],
+    [
+     2560.5,
+     363.3
+    ],
+    [
+     2552.3,
+     355.5
+    ],
+    [
+     2551.5,
+     355.5
+    ],
+    [
+     2551.5,
+     355.5
+    ],
+    [
+     2549.1,
+     357.7
+    ],
+    [
+     2547.4,
+     358.8
+    ],
+    [
+     2547.4,
+     359.9
+    ],
+    [
+     2546.6,
+     361.1
+    ],
+    [
+     2537.7,
+     352.2
+    ],
+    [
+     2530.3,
+     344.4
+    ],
+    [
+     2525.4,
+     349.9
+    ],
+    [
+     2523.8,
+     351.1
+    ],
+    [
+     2511.6,
+     362.2
+    ],
+    [
+     2509.2,
+     364.4
+    ],
+    [
+     2508.3,
+     365.5
+    ],
+    [
+     2507.5,
+     366.6
+    ],
+    [
+     2505.9,
+     367.7
+    ],
+    [
+     2505.1,
+     368.8
+    ],
+    [
+     2504.3,
+     369.9
+    ],
+    [
+     2505.1,
+     371.1
+    ],
+    [
+     2506.7,
+     373.3
+    ],
+    [
+     2510.8,
+     376.6
+    ],
+    [
+     2522.2,
+     387.7
+    ],
+    [
+     2523.8,
+     391.1
+    ],
+    [
+     2527.1,
+     393.3
+    ],
+    [
+     2528.7,
+     395.5
+    ],
+    [
+     2537.7,
+     404.4
+    ],
+    [
+     2539.3,
+     405.5
+    ],
+    [
+     2546.6,
+     414.4
+    ]
+   ]
+  },
+  "off-tenant-resource-center": {
+   "id": "off-tenant-resource-center",
+   "kind": "place",
+   "rid": "tenant-resource-center",
+   "place": "Tenant Resource Center",
+   "building": "Carbon at Union Corners",
+   "address": "2510 Winnebago Street",
+   "access": "",
+   "conditions": "",
+   "source": "https://www.tenantresourcecenter.org/",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://assets.nationbuilder.com/tenantresourcecenter/pages/5608/attachments/original/1771092580/2023_Annual_Report_-_Final_-_With_Statements.pdf?1771092580",
+    "https://www.cityofmadison.com/finance/purchasing/local-businesses/?category=Finance%2C+Insurance%2C+%26+Legal"
+   ],
+   "point": [
+    5227.5,
+    -2487
+   ],
+   "fp": [
+    [
+     5197.5,
+     -2471.8
+    ],
+    [
+     5212.9,
+     -2456.3
+    ],
+    [
+     5221.9,
+     -2465.2
+    ],
+    [
+     5220.3,
+     -2466.3
+    ],
+    [
+     5237.4,
+     -2483
+    ],
+    [
+     5239,
+     -2481.8
+    ],
+    [
+     5245.5,
+     -2488.5
+    ],
+    [
+     5244.7,
+     -2489.6
+    ],
+    [
+     5252.9,
+     -2498.5
+    ],
+    [
+     5253.7,
+     -2497.4
+    ],
+    [
+     5258.6,
+     -2501.8
+    ],
+    [
+     5254.5,
+     -2505.2
+    ],
+    [
+     5252.9,
+     -2504.1
+    ],
+    [
+     5250.4,
+     -2507.4
+    ],
+    [
+     5244.7,
+     -2513
+    ],
+    [
+     5246.3,
+     -2514.1
+    ],
+    [
+     5242.3,
+     -2518.5
+    ],
+    [
+     5237.4,
+     -2514.1
+    ],
+    [
+     5239,
+     -2513
+    ],
+    [
+     5234.9,
+     -2508.5
+    ],
+    [
+     5234.1,
+     -2509.6
+    ],
+    [
+     5226.8,
+     -2503
+    ],
+    [
+     5228.4,
+     -2501.8
+    ],
+    [
+     5197.5,
+     -2471.8
+    ]
+   ]
+  },
+  "off-bethel-food-pantry": {
+   "id": "off-bethel-food-pantry",
+   "kind": "place",
+   "rid": "bethel-food-pantry",
+   "place": "Bethel Food Pantry",
+   "building": "Bethel Lutheran Church",
+   "address": "312 Wisconsin Avenue",
+   "access": "",
+   "conditions": "",
+   "source": "https://www.bethel-madison.org/ministries/serving/bethel-food-pantry/",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://www.bethel-madison.org/ministries/serving/bethel-food-pantry/"
+   ],
+   "point": [
+    2009.5,
+    -25
+   ],
+   "fp": [
+    [
+     1989.6,
+     -3.3
+    ],
+    [
+     1992.8,
+     0
+    ],
+    [
+     1992,
+     0
+    ],
+    [
+     2009.9,
+     18.9
+    ],
+    [
+     2024.6,
+     5.6
+    ],
+    [
+     2023.8,
+     4.4
+    ],
+    [
+     2049,
+     -20
+    ],
+    [
+     2032.7,
+     -36.7
+    ],
+    [
+     2035.2,
+     -37.8
+    ],
+    [
+     2029.5,
+     -43.3
+    ],
+    [
+     2025.4,
+     -47.8
+    ],
+    [
+     2022.1,
+     -45.5
+    ],
+    [
+     2019.7,
+     -47.8
+    ],
+    [
+     2018.9,
+     -46.7
+    ],
+    [
+     2015.6,
+     -51.1
+    ],
+    [
+     2016.4,
+     -52.2
+    ],
+    [
+     2014.8,
+     -53.3
+    ],
+    [
+     2012.4,
+     -55.5
+    ],
+    [
+     2010.7,
+     -54.4
+    ],
+    [
+     2003.4,
+     -62.2
+    ],
+    [
+     2001,
+     -60
+    ],
+    [
+     1996.1,
+     -65.5
+    ],
+    [
+     1995.3,
+     -64.4
+    ],
+    [
+     1993.6,
+     -66.7
+    ],
+    [
+     1994.5,
+     -66.7
+    ],
+    [
+     1993.6,
+     -67.8
+    ],
+    [
+     1992,
+     -68.9
+    ],
+    [
+     1987.1,
+     -64.4
+    ],
+    [
+     1986.3,
+     -64.4
+    ],
+    [
+     1981.4,
+     -58.9
+    ],
+    [
+     1982.2,
+     -58.9
+    ],
+    [
+     1978.2,
+     -54.4
+    ],
+    [
+     1979,
+     -53.3
+    ],
+    [
+     1979,
+     -51.1
+    ],
+    [
+     1984.7,
+     -44.4
+    ],
+    [
+     1983.1,
+     -42.2
+    ],
+    [
+     1991.2,
+     -34.4
+    ],
+    [
+     1980.6,
+     -23.3
+    ],
+    [
+     1989.6,
+     -13.3
+    ],
+    [
+     1983.9,
+     -7.8
+    ],
+    [
+     1988.8,
+     -2.2
+    ],
+    [
+     1989.6,
+     -3.3
+    ]
+   ]
+  },
+  "off-grace-food-pantry": {
+   "id": "off-grace-food-pantry",
+   "kind": "place",
+   "rid": "grace-episcopal-church-food-pantry",
+   "place": "Grace Food Pantry",
+   "building": "Grace Episcopal Church",
+   "address": "116 West Washington Avenue",
+   "access": "",
+   "conditions": "",
+   "source": "https://www.gracechurchmadison.org/grace-food-pantry",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://www.gracechurchmadison.org/grace-food-pantry"
+   ],
+   "point": [
+    2166.2,
+    298
+   ],
+   "fp": [
+    [
+     2150,
+     329.9
+    ],
+    [
+     2128.8,
+     307.7
+    ],
+    [
+     2131.3,
+     305.5
+    ],
+    [
+     2128,
+     302.2
+    ],
+    [
+     2132.9,
+     297.7
+    ],
+    [
+     2132.9,
+     296.6
+    ],
+    [
+     2145.9,
+     284.4
+    ],
+    [
+     2145.1,
+     283.3
+    ],
+    [
+     2162.2,
+     266.6
+    ],
+    [
+     2170.4,
+     275.5
+    ],
+    [
+     2171.2,
+     274.4
+    ],
+    [
+     2174.4,
+     278.8
+    ],
+    [
+     2169.6,
+     282.2
+    ],
+    [
+     2180.1,
+     293.3
+    ],
+    [
+     2184.2,
+     290
+    ],
+    [
+     2183.4,
+     288.8
+    ],
+    [
+     2184.2,
+     287.7
+    ],
+    [
+     2185,
+     288.8
+    ],
+    [
+     2185.8,
+     287.7
+    ],
+    [
+     2187.5,
+     288.8
+    ],
+    [
+     2185.8,
+     290
+    ],
+    [
+     2187.5,
+     291.1
+    ],
+    [
+     2189.1,
+     293.3
+    ],
+    [
+     2189.9,
+     292.2
+    ],
+    [
+     2190.7,
+     293.3
+    ],
+    [
+     2189.9,
+     294.4
+    ],
+    [
+     2190.7,
+     295.5
+    ],
+    [
+     2189.9,
+     295.5
+    ],
+    [
+     2189.1,
+     295.5
+    ],
+    [
+     2187.5,
+     296.6
+    ],
+    [
+     2185.8,
+     297.7
+    ],
+    [
+     2186.7,
+     298.8
+    ],
+    [
+     2185.8,
+     300
+    ],
+    [
+     2185,
+     298.8
+    ],
+    [
+     2183.4,
+     300
+    ],
+    [
+     2182.6,
+     298.8
+    ],
+    [
+     2174.4,
+     306.6
+    ],
+    [
+     2161.4,
+     293.3
+    ],
+    [
+     2160.6,
+     292.2
+    ],
+    [
+     2159.8,
+     293.3
+    ],
+    [
+     2159,
+     293.3
+    ],
+    [
+     2158.1,
+     294.4
+    ],
+    [
+     2157.3,
+     294.4
+    ],
+    [
+     2155.7,
+     294.4
+    ],
+    [
+     2155.7,
+     294.4
+    ],
+    [
+     2154.9,
+     295.5
+    ],
+    [
+     2153.3,
+     296.6
+    ],
+    [
+     2150,
+     300
+    ],
+    [
+     2149.2,
+     301.1
+    ],
+    [
+     2145.9,
+     304.4
+    ],
+    [
+     2145.9,
+     304.4
+    ],
+    [
+     2146.7,
+     305.5
+    ],
+    [
+     2156.5,
+     315.5
+    ],
+    [
+     2157.3,
+     316.6
+    ],
+    [
+     2158.1,
+     317.7
+    ],
+    [
+     2157.3,
+     318.8
+    ],
+    [
+     2161.4,
+     322.2
+    ],
+    [
+     2155.7,
+     327.7
+    ],
+    [
+     2154.1,
+     325.5
+    ],
+    [
+     2150,
+     329.9
+    ]
+   ]
+  },
+  "off-the-keep-food-pantry": {
+   "id": "off-the-keep-food-pantry",
+   "kind": "place",
+   "rid": "the-keep-food-pantry",
+   "place": "The Keep Food Pantry",
+   "building": "Luther Memorial Church",
+   "address": "1021 University Avenue",
+   "access": "",
+   "conditions": "",
+   "source": "https://www.luthermem.org/food-pantry/",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://www.luthermem.org/food-pantry/"
+   ],
+   "point": [
+    741.6,
+    407.6
+   ],
+   "fp": [
+    [
+     720.7,
+     429.9
+    ],
+    [
+     750.1,
+     429.9
+    ],
+    [
+     751.7,
+     423.3
+    ],
+    [
+     762.3,
+     423.3
+    ],
+    [
+     762.3,
+     393.3
+    ],
+    [
+     753.3,
+     393.3
+    ],
+    [
+     755.8,
+     391.1
+    ],
+    [
+     751.7,
+     384.4
+    ],
+    [
+     742.7,
+     382.2
+    ],
+    [
+     726.4,
+     384.4
+    ],
+    [
+     726.4,
+     407.7
+    ],
+    [
+     721.6,
+     407.7
+    ],
+    [
+     720.7,
+     429.9
+    ]
+   ]
+  },
+  "off-neighborhood-house-food-pantry": {
+   "id": "off-neighborhood-house-food-pantry",
+   "kind": "place",
+   "rid": "neighborhood-house-food-pantry",
+   "place": "Neighborhood House Food Pantry",
+   "building": "Neighborhood House Community Center",
+   "address": "29 South Mills Street",
+   "access": "",
+   "conditions": "",
+   "source": "https://www.neighborhoodhousemadison.org/food-pantry",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://www.neighborhoodhousemadison.org/food-pantry"
+   ],
+   "point": [
+    713.8,
+    1095.7
+   ],
+   "fp": [
+    [
+     725.6,
+     1076.5
+    ],
+    [
+     701.2,
+     1076.5
+    ],
+    [
+     702.8,
+     1115.4
+    ],
+    [
+     725.6,
+     1115.4
+    ],
+    [
+     725.6,
+     1076.5
+    ]
+   ]
+  },
+  "off-islamic-center-of-madison-food-pantry": {
+   "id": "off-islamic-center-of-madison-food-pantry",
+   "kind": "place",
+   "rid": "islamic-center-of-madison",
+   "place": "Islamic Center of Madison Food Pantry",
+   "building": "Islamic Center of Madison",
+   "address": "21 North Orchard Street",
+   "access": "",
+   "conditions": "",
+   "source": "https://www.islamiccenterofmadison.org/activities/",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://www.islamiccenterofmadison.org/activities/"
+   ],
+   "point": [
+    446.3,
+    917.5
+   ],
+   "fp": [
+    [
+     432.4,
+     909.9
+    ],
+    [
+     432.4,
+     925.4
+    ],
+    [
+     456.1,
+     925.4
+    ],
+    [
+     464.2,
+     914.3
+    ],
+    [
+     455.2,
+     909.9
+    ],
+    [
+     432.4,
+     909.9
+    ]
+   ]
+  },
+  "off-bayview-food-pantry": {
+   "id": "off-bayview-food-pantry",
+   "kind": "place",
+   "rid": "bayview-food-pantry",
+   "place": "Bayview Food Pantry",
+   "building": "Bayview Community Center",
+   "address": "103 La Mariposa Lane",
+   "access": "",
+   "conditions": "",
+   "source": "https://bayviewfoundation.org/food-pantry/",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://bayviewfoundation.org/food-pantry/"
+   ],
+   "point": [
+    1223.7,
+    1135.1
+   ],
+   "fp": [
+    [
+     1245.2,
+     1145.4
+    ],
+    [
+     1245.2,
+     1119.8
+    ],
+    [
+     1215.9,
+     1119.8
+    ],
+    [
+     1215.9,
+     1130.9
+    ],
+    [
+     1196.3,
+     1130.9
+    ],
+    [
+     1199.6,
+     1133.2
+    ],
+    [
+     1199.6,
+     1149.8
+    ],
+    [
+     1219.2,
+     1149.8
+    ],
+    [
+     1221.6,
+     1145.4
+    ],
+    [
+     1245.2,
+     1145.4
+    ]
+   ]
+  },
+  "off-st-marks-food-pantry": {
+   "id": "off-st-marks-food-pantry",
+   "kind": "place",
+   "rid": "saint-marks-food-pantry",
+   "place": "St. Mark's Food Pantry",
+   "building": "St. Mark's Lutheran Church",
+   "address": "605 Spruce Street",
+   "access": "",
+   "conditions": "",
+   "source": "https://stmarksmadison.org/food-pantry.aspx",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://stmarksmadison.org/food-pantry.aspx"
+   ],
+   "point": [
+    1623.4,
+    2658.2
+   ],
+   "fp": [
+    [
+     1611.7,
+     2644
+    ],
+    [
+     1631.2,
+     2644
+    ],
+    [
+     1631.2,
+     2647.4
+    ],
+    [
+     1639.4,
+     2651.8
+    ],
+    [
+     1639.4,
+     2661.8
+    ],
+    [
+     1631.2,
+     2666.3
+    ],
+    [
+     1631.2,
+     2671.8
+    ],
+    [
+     1606.8,
+     2670.7
+    ],
+    [
+     1606.8,
+     2660.7
+    ],
+    [
+     1616.6,
+     2660.7
+    ],
+    [
+     1616.6,
+     2652.9
+    ],
+    [
+     1611.7,
+     2651.8
+    ],
+    [
+     1611.7,
+     2644
+    ]
+   ]
+  },
+  "off-willy-street-pantry": {
+   "id": "off-willy-street-pantry",
+   "kind": "place",
+   "rid": "social-justice-center-willy-street-pantr",
+   "place": "Willy Street Pantry",
+   "building": "Social Justice Center",
+   "address": "1202 Williamson Street",
+   "access": "",
+   "conditions": "",
+   "source": "https://socialjusticecenter.org/programs/pantry/",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://socialjusticecenter.org/programs/pantry/",
+    "https://www.cityofmadison.com/council/district19/documents/d19-2025/Dane%20County%20Food%20Pantry%20Network.pdf"
+   ],
+   "point": [
+    3921,
+    -769.5
+   ],
+   "fp": [
+    [
+     3922.1,
+     -753.2
+    ],
+    [
+     3936.8,
+     -767.7
+    ],
+    [
+     3936,
+     -768.8
+    ],
+    [
+     3919.7,
+     -785.4
+    ],
+    [
+     3905,
+     -772.1
+    ],
+    [
+     3922.1,
+     -753.2
+    ]
+   ]
+  },
+  "off-wil-mar-food-pantry": {
+   "id": "off-wil-mar-food-pantry",
+   "kind": "place",
+   "rid": "wil-mar-neighborhood-center",
+   "place": "Wil-Mar Neighborhood Center Food Pantry",
+   "building": "Wil-Mar Neighborhood Center",
+   "address": "953 Jenifer Street",
+   "access": "",
+   "conditions": "",
+   "source": "https://wil-mar.org/services",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://wil-mar.org/services"
+   ],
+   "point": [
+    3704.5,
+    -355.9
+   ],
+   "fp": [
+    [
+     3689.2,
+     -357.7
+    ],
+    [
+     3703.1,
+     -371.1
+    ],
+    [
+     3712.8,
+     -361.1
+    ],
+    [
+     3713.6,
+     -361.1
+    ],
+    [
+     3719.3,
+     -355.5
+    ],
+    [
+     3717.7,
+     -353.3
+    ],
+    [
+     3718.5,
+     -352.2
+    ],
+    [
+     3710.4,
+     -344.4
+    ],
+    [
+     3709.6,
+     -345.5
+    ],
+    [
+     3704.7,
+     -341.1
+    ],
+    [
+     3689.2,
+     -357.7
+    ]
+   ]
+  },
+  "off-fritz-food-pantry": {
+   "id": "off-fritz-food-pantry",
+   "kind": "place",
+   "rid": "fritz-food-pantry-goodman-community-center",
+   "place": "Fritz Food Pantry",
+   "building": "Goodman Community Center Ironworks Building",
+   "address": "149 Waubesa Street",
+   "access": "",
+   "conditions": "",
+   "source": "https://www.goodmancenter.org/community-services/fritz-food-pantry",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://www.goodmancenter.org/community-services/fritz-food-pantry",
+    "https://www.goodmancenter.org/contact"
+   ],
+   "point": [
+    5603.2,
+    -2267.9
+   ],
+   "fp": [
+    [
+     5592.5,
+     -2339.6
+    ],
+    [
+     5603,
+     -2336.3
+    ],
+    [
+     5603.9,
+     -2329.6
+    ],
+    [
+     5611.2,
+     -2329.6
+    ],
+    [
+     5614.4,
+     -2325.2
+    ],
+    [
+     5616.9,
+     -2317.4
+    ],
+    [
+     5615.3,
+     -2243
+    ],
+    [
+     5614.4,
+     -2207.4
+    ],
+    [
+     5599.8,
+     -2197.4
+    ],
+    [
+     5590,
+     -2211.9
+    ],
+    [
+     5592.5,
+     -2339.6
+    ]
+   ]
+  },
+  "off-monroe-street-library": {
+   "id": "off-monroe-street-library",
+   "kind": "place",
+   "rid": "",
+   "place": "Monroe Street Library",
+   "building": "Monroe Street Library",
+   "address": "1705 Monroe Street",
+   "access": "",
+   "conditions": "",
+   "source": "https://www.madisonpubliclibrary.org/locations",
+   "verified": "2026-11-15",
+   "status": "draft",
+   "evidence": [
+    "https://www.madisonpubliclibrary.org/locations"
+   ],
+   "point": [
+    -220.5,
+    1184.5
+   ],
+   "fp": [
+    [
+     -232.1,
+     1178.7
+    ],
+    [
+     -216.6,
+     1196.5
+    ],
+    [
+     -208.5,
+     1189.8
+    ],
+    [
+     -221.5,
+     1176.5
+    ],
+    [
+     -224.8,
+     1172
+    ],
+    [
+     -232.1,
+     1178.7
+    ]
+   ]
+  }
+ }
+}

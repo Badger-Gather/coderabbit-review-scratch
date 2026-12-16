@@ -1,0 +1,91 @@
+{
+ "id": "report",
+ "title": "Reporting a Concern",
+ "kicker": "Start here",
+ "heroTitle": "Report a Concern",
+ "steps": [
+  "Provide Details",
+  "Routed",
+  "Reviewed & Addressed"
+ ],
+ "action": "Report a Concern",
+ "ref": "report-a-concern",
+ "anon": "You are not required to provide your name.",
+ "recorded": "<div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><p><span>Badger<span>&nbsp;</span></span><span>Supports<span>&nbsp;</span></span><span>will<span>&nbsp;</span></span><span>review<span>&nbsp;</span></span><span>your<span>&nbsp;</span></span><span>concern<span>&nbsp;</span></span><span>and<span>&nbsp;</span></span><span>work<span>&nbsp;</span></span><span>to<span>&nbsp;</span></span><span>address<span>&nbsp;</span></span><span>it<span>&nbsp;</span></span><span>promptly.</span></p></div></div></div><span></span></div></div></div></div></div></div></div></div></div></div></div></div></div><div><div></div></div>",
+ "areas": [
+  {
+   "id": "payroll",
+   "own": "biz",
+   "owner": "Business",
+   "title": "Payroll Help",
+   "contact": "c3",
+   "fallbackLabel": "Email the Directors",
+   "fallbackUrl": "mailto:directors@badgersupports.org",
+   "covers": [
+    "Missing or incorrect pay",
+    "Hours and timekeeping",
+    "Employment paperwork"
+   ]
+  },
+  {
+   "id": "general",
+   "own": "exec",
+   "owner": "Executive",
+   "title": "General Concerns",
+   "action": "Report a Concern",
+   "ref": "report-a-concern",
+   "covers": [
+    "Workplace or team concerns",
+    "A supervisor or director",
+    "Role expectations"
+   ]
+  }
+ ],
+ "openDoorTitle": "Other Reporting Options",
+ "openDoorQuote": "You are always welcome to connect with us directly. If you prefer not to use this form, you can also:",
+ "openDoor": [
+  "Email a director directly",
+  "Request a one-on-one meeting with a director",
+  "Raise the concern during a check-in or meeting debrief"
+ ],
+ "openDoorClose": "We are here to support you and believe in addressing concerns with care, transparency, and follow-through.",
+ "advisors": [
+  {
+   "id": "a1",
+   "label": "Badger Supports UHS Advisor",
+   "value": "valerie.donovan@wisc.edu",
+   "url": "mailto:valerie.donovan@wisc.edu"
+  },
+  {
+   "id": "a2",
+   "label": "Badger Supports Board Advisor",
+   "value": "nicholas@badgersupports.org",
+   "url": "mailto:nicholas@badgersupports.org"
+  }
+ ],
+ "universityTitle": "Report Directly to the University",
+ "universityNote": "Anyone may report directly to the University or Law Enforcement without first notifying Badger Supports.",
+ "university": [
+  {
+   "id": "u1",
+   "label": "Title IX — Policy on Sexual Harassment and Sexual Violence",
+   "url": "https://compliance.wisc.edu/titleix/"
+  },
+  {
+   "id": "u2",
+   "label": "Hate and Bias Reporting",
+   "url": "https://osas.wisc.edu/report-an-issue/bias-or-hate-reporting/"
+  },
+  {
+   "id": "u3",
+   "label": "Office of Student Assistance and Support",
+   "url": "https://osas.wisc.edu/report-an-issue/"
+  },
+  {
+   "id": "u4",
+   "label": "Office of Student Conduct, RSO Code of Conduct",
+   "url": "https://conduct.students.wisc.edu/registered-student-organizations/"
+  }
+ ],
+ "thanks": "<div><div><div><div><div><div><div><div><div><div><div><div><div><div><p><span>Badger<span>&nbsp;</span></span><span>Supports<span>&nbsp;</span></span><span>will<span>&nbsp;</span></span><span>support<span>&nbsp;</span></span><span>team<span>&nbsp;</span></span><span>members<span>&nbsp;</span></span><span>by<span>&nbsp;</span></span><span>addressing<span>&nbsp;</span></span><span>concerns<span>&nbsp;</span></span><span>with<span>&nbsp;</span></span><span>care,<span>&nbsp;</span></span><span>communicating&nbsp;</span><span>openly,<span>&nbsp;</span></span><span>and<span>&nbsp;</span></span><span>following<span>&nbsp;</span></span><span>through.</span></p></div></div></div><span></span></div></div></div></div></div></div></div></div></div></div></div>"
+}

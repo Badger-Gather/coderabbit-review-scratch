@@ -1,0 +1,379 @@
+/* ==========================================================================
+   TRAINING — the admin screens.  Ported 18 August 2026 from
+   _xfer/training-20260818/TRAINING-PREVIEW.html, transcribed from that file's
+   own screen.css rather than from any description of it.
+
+   NEW SELECTORS AND NEW TOKENS ONLY.  Nothing declared above is redefined:
+   every custom property here is namespaced --trn-*, and every class is
+   .trn-*, which collides with nothing in the other six stylesheets (checked
+   by grep before this file was written, not assumed).
+
+   The preview chrome — every .pv- rule, .trn-screen and .trn-head — is NOT
+   here.  It existed to let one file open offline with a tab bar over it and
+   has no meaning in the product.
+
+   SPACING.  Every gap on these screens is one of the four flow rungs declared
+   in tokens.css — tight · pair · group · section — and no number is typed for
+   one.  That is what makes the rhythm cohesive: one scale, four meanings,
+   nothing in between.
+   ========================================================================== */
+
+:root {
+  --trn-panel: 84px;      /* the tinted ownership panel down a training row's left edge */
+  --trn-row-min: 76px;    /* a row is never shorter than this, so a column of rows scans */
+  --trn-side: 264px;      /* the destination column */
+  --trn-pick: 56px;       /* one cell of the icon wall */
+  /* THE KEY CHANNEL — a third family, beside ownership and status.  A review column and a
+     stat tile are neither owned nor a status of the page; they are a legend.  Giving them
+     their own names keeps --acc meaning "who owns this" everywhere else. */
+  --trn-key-ink: var(--own-other);
+  --trn-key-tint: var(--own-other-tint);
+}
+
+/* ---------- component: TrainingItems / TrainingRecords — the pane ---------- */
+.trn-card { padding: var(--pad-card); display: grid; gap: var(--flow-group); }
+/* A GRID CHILD DEFAULTS TO min-width:auto AND REFUSES TO SHRINK BELOW ITS CONTENT. Measured at
+   320px on 18 August 2026 before this line existed: the Records pane's table has nowrap cells,
+   so the implicit column sized itself to the table's min-content — 751px — and the four stat
+   tiles above it, which wrap perfectly well on their own, were dragged out to 751px with it and
+   drawn off the right-hand edge. The table is what scrolls sideways; nothing else does. */
+.trn-card > * { min-width: 0; }
+.trn-card + .trn-card { margin-top: var(--flow-section); }
+.trn-card > .toolbar { margin: 0; }
+.trn-card > .msg:empty { display: none; }
+
+.trn-recfilters { display: flex; gap: var(--flow-pair); align-items: center; flex-wrap: wrap; }
+.trn-w-md { max-width: 260px; }
+
+/* One line per record — his instruction, 18 Aug 2026.  The table scrolls sideways rather than
+   wrapping a directorate name onto two lines. */
+.trn-mx .trn-nowrap { white-space: nowrap; }
+.trn-mx .trn-meter { display: inline-block; margin-left: var(--flow-pair); vertical-align: middle; }
+
+/* ---------- component: TrainingRow ----------
+   READ-ONLY.  The name is plain text at full width — it was a 170px input and it truncated,
+   which is the defect this row exists to fix.  Everything editable is in the wizard. */
+.trn-list { display: grid; gap: var(--flow-pair); margin: 0; padding: 0; list-style: none; }
+.trn-row { display: grid; grid-template-columns: var(--trn-pick) minmax(0, 1fr) auto;
+  gap: var(--flow-group); align-items: center; padding: var(--flow-pair) var(--s4);
+  min-height: var(--trn-row-min);
+  background: var(--surface-card); border: var(--border);
+  border-radius: var(--radius-sm); }
+/* THE TICK COLUMN. A row that carries the B-03 bulk checkbox declares FOUR columns, because
+   the checkbox is a cell of the row and not an extra child dropped into a three-column grid —
+   which is what it was: every child after the first wrapped onto a second grid row, the tile
+   slid into the 1fr column, and at 767px and below the training title was left in the 56px
+   icon column. Measured on 4 September 2026 at 390/768/1024/1280 before and after.
+   `min-content` rather than a typed width, so the column is the checkbox's own 24px target and
+   the gap beside it is the row's own rung. Rows with no tick — modvisRow() and .trn-row-plain
+   — are untouched and still declare three. */
+.trn-row-sel { grid-template-columns: min-content var(--trn-pick) minmax(0, 1fr) auto; }
+/* THE ROW'S PADDING AGAIN, ONE STEP MORE SPECIFIC (AD4OCT-7, 4 Oct 2026). intranet.css's prose rule
+   `.card > ul > li { padding-left: var(--s0) }` is (0,1,2) and beat the (0,1,0) padding above, so
+   inside a card every row's tick sat 4px from its left edge instead of --s4. Only the padding is
+   restated, so `.trn-row-sel`'s four columns still win over the three. */
+.trn-list > .trn-row { padding: var(--flow-pair) var(--s4); }
+
+/* EVERY CHILD, AND WHY position IS NOT SET HERE.  A rule that styles "every child" of a
+   container holding an absolutely-positioned decoration turns that decoration into a grid
+   item and pushes every cell one column along.  This sets min-width and nothing else. */
+.trn-row > * { min-width: 0; }
+.trn-row.is-off { background: var(--surface-quiet); }
+.trn-row.is-off .trn-name { color: var(--ink-muted); }
+
+/* base.css caps every <p> at 62ch, which is right for prose and wrong for a row's own
+   furniture — it clips a full-width band to 600px of a 1006px row.  Scoped to this screen. */
+.trn-row p, .trn-optband, .trn-kept, .trn-warn p, .trn-live p { max-width: none; }
+
+/* The track overview's purpose card is a card body too: the author's prose in
+   renderTrack's .trk-purpose and the source line under it take the card's full
+   width, not the 62ch measure (15 November 2026). The card is named by the
+   purpose body only it carries. The module pages' own bodies are rows, above. */
+.card:has(> .trk-purpose) p { max-width: none; }
+
+/* The campus drawing on the item's own tint — the same pairing the member's Training page
+   uses, so the admin list and the member's row identify an item the same way.  --tint, NOT
+   --acc-tint: components.css's .own-* classes never set --acc-tint. */
+/* --tint IS SET BY .own-* AND BY NOTHING ELSE. components.css's seven ownership classes set
+   --acc, --tint and --acc-ink; trainAccVars(), which is what an item with no stored colour
+   falls back through, writes --acc, --acc-ink and --acc-tint. So a row taking the owning
+   directorate's accent had a grey tile while its left edge carried the right hue — measured on
+   all four demo items on 18 August 2026. trnRow() now writes --tint alongside on that path;
+   this rule reads the one name both paths set. */
+.trn-tile { width: var(--trn-pick); height: var(--trn-pick); border-radius: var(--radius-sm);
+  background: var(--tint); display: grid; place-items: center; overflow: hidden; }
+.trn-tile img { max-width: 34px; max-height: 44px; object-fit: contain; }
+
+.trn-body { display: grid; gap: var(--flow-tight); }
+.trn-name { font-family: var(--font-display); font-weight: var(--fw-bold); font-size: var(--fs-h3);
+  line-height: var(--lh-tight); color: var(--ink); background: none; border: 0; padding: 0;
+  text-align: left; cursor: pointer; min-height: 0; overflow-wrap: anywhere; }
+.trn-name:hover { color: var(--red); }
+.trn-title { font-family: var(--font-display); font-weight: var(--fw-bold);
+  font-size: var(--fs-sentence); line-height: var(--lh-tight); color: var(--ink);
+  margin: 0; overflow-wrap: anywhere; }
+.trn-meta { display: flex; gap: var(--flow-tight); flex-wrap: wrap; align-items: center;
+  font-size: var(--fs-sentence); color: var(--ink-muted); margin: 0; }
+.trn-meta .sep { color: var(--muted); }
+.trn-acts { display: flex; gap: var(--flow-pair); align-items: center; }
+.trn-state { min-width: 0; border: var(--btn-w) solid var(--btn-c); }
+.trn-state.is-off { color: var(--ink-disabled); background: var(--surface-disabled);
+  border-color: var(--edge-disabled); }
+.trn-move { display: grid; gap: 2px; flex: none; }
+.trn-move > button { width: 32px; height: 26px; min-width: 32px; min-height: 26px; padding: 0;
+  display: grid; place-items: center; border: var(--btn-w) solid var(--btn-c); border-radius: var(--radius-btn);
+  background: var(--surface-card); color: var(--ink-muted); cursor: pointer; position: relative; }
+/* The hit target is 44px tall without the button being 44px tall — the row would grow by
+   two rungs otherwise. */
+.trn-move > button::after { content: ""; position: absolute; inset: -9px 0; }
+.trn-move > button:hover:not([disabled]) { border-color: var(--charcoal); color: var(--ink); }
+.trn-move > button[disabled] { background: var(--surface-disabled); color: var(--ink-disabled);
+  border-color: var(--edge-disabled); cursor: not-allowed; }
+.trn-move svg { width: 13px; height: 13px; }
+
+/* OPTIONAL — a muted band across the foot of the row, his ruling of 15 Aug: "a banner on the
+   training card, and have it be a muted color".  Grey is a neutral, never a seventh hue. */
+.trn-row.is-optional { padding-bottom: 0; }
+.trn-optband { grid-column: 1 / -1; margin: var(--flow-pair) calc(-1 * var(--s4)) 0;
+  padding: var(--flow-tight) var(--s4); background: var(--own-other-tint);
+  border-top: var(--border); color: var(--ink-muted); font-size: var(--fs-sentence);
+  font-weight: var(--fw-medium); display: flex; align-items: center; gap: var(--flow-tight);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+.trn-optband svg { width: 15px; height: 15px; }
+
+.trn-tag { display: inline-flex; align-items: center; gap: var(--flow-tight);
+  border-radius: var(--radius-pill); padding: 3px var(--s3); font-size: var(--fs-sentence);
+  font-weight: var(--fw-medium); border: 1px solid var(--acc); color: var(--acc-ink);
+  background: var(--tint); white-space: nowrap; }
+.trn-tag-plain { border-color: var(--line); color: var(--ink-muted); background: var(--surface-quiet); }
+
+/* ---------- component: TrainingSteps — the rail that makes editing quick ---------- */
+.trn-steps { display: flex; gap: var(--flow-tight); flex-wrap: wrap;
+  padding: var(--flow-group) 0 0; }
+.trn-steps > button { font-family: inherit; font-size: var(--fs-sentence);
+  font-weight: var(--fw-medium); color: var(--ink-muted); background: transparent;
+  border: var(--border); border-radius: var(--radius-pill); padding: var(--flow-tight) var(--s3);
+  min-height: 44px; cursor: pointer; }
+.trn-steps > button:hover { border-color: var(--charcoal); color: var(--ink); }
+.trn-steps > button[aria-current="step"] { background: var(--charcoal); color: var(--ink-on-dark);
+  border-color: var(--charcoal); }
+
+/* ---------- component: TrainingWizardLook — colour and drawing ---------- */
+.trn-swatches { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.trn-sw { width: 44px; height: 44px; min-width: 44px; border-radius: var(--radius-round);
+  cursor: pointer; border: 2px solid transparent; box-shadow: inset 0 0 0 2px var(--white);
+  padding: 0; }
+.trn-sw[aria-pressed="true"] { border-color: var(--charcoal); box-shadow: inset 0 0 0 3px var(--white); }
+
+/* The eleven campus drawings.  Small tiles, not a grid of full-width buttons. */
+.trn-markwall { display: flex; gap: var(--flow-tight); flex-wrap: wrap; }
+.trn-markpick { width: 58px; height: 52px; min-width: 58px; border: var(--border);
+  background: var(--surface-card); border-radius: var(--radius-sm); display: grid;
+  place-items: center; cursor: pointer; padding: var(--flow-tight); }
+.trn-markpick:hover { border-color: var(--charcoal); }
+.trn-markpick[aria-pressed="true"] { border-color: var(--charcoal);
+  box-shadow: inset 0 0 0 2px var(--charcoal); }
+.trn-markpick img { max-width: 100%; max-height: 100%; object-fit: contain;
+  filter: grayscale(1); opacity: .6; }
+.trn-markpick[aria-pressed="true"] img { filter: none; opacity: 1; }
+
+.trn-live { border: var(--dot-line); border-radius: var(--radius); padding: var(--s4);
+  background: var(--surface-quiet); margin-top: var(--flow-group);
+  display: grid; gap: var(--flow-pair); }
+.trn-live > * { margin: 0; }
+.trn-live > h4 { font-family: var(--font-body); font-size: var(--fs-sentence);
+  font-weight: var(--fw-heavy); letter-spacing: var(--track-caps); text-transform: uppercase;
+  color: var(--ink-muted); margin-bottom: var(--s2); }
+.trn-live .item-row { margin-bottom: var(--s2); }
+
+/* ---------- component: TrainingWhy — the provenance chip ---------- */
+/* WHY is not WHO.  A provenance chip that took the ownership hue put two different
+   questions in one colour — "Organisation-wide" came out red on one row and green on the
+   next for no reason a reader could use.  The three rule-based reasons are neutral; the
+   three that mean something on their own keep their own channel. */
+.trn-why { display: inline-flex; align-items: center; gap: var(--s1);
+  border-radius: var(--radius-pill); padding: 3px var(--s3); font-size: var(--fs-sentence);
+  font-weight: var(--fw-medium); white-space: nowrap;
+  border: 1px solid var(--own-other); color: var(--own-other); background: var(--own-other-tint); }
+.trn-why svg { width: 14px; height: 14px; }
+.trn-why.is-individual { border-color: var(--own-biz); color: var(--own-biz); background: var(--own-biz-tint); }
+.trn-why.is-exempt { border-color: var(--status-danger-edge); color: var(--status-danger-ink);
+  background: var(--status-danger-bg); }
+.trn-why.is-history { border-color: var(--edge-disabled); color: var(--ink-muted);
+  background: var(--own-other-tint); }
+.trn-state-done { color: var(--status-ok); font-weight: var(--fw-medium);
+  display: inline-flex; align-items: center; gap: var(--s1); font-size: var(--fs-sentence); }
+.trn-state-done svg { width: 15px; height: 15px; }
+.trn-state-due { color: var(--status-danger-ink); font-weight: var(--fw-medium); font-size: var(--fs-sentence); }
+.trn-state-exempt { color: var(--ink-muted); font-weight: var(--fw-medium); font-size: var(--fs-sentence); }
+.trn-row.is-history { background: var(--surface-quiet); }
+.trn-row.is-history .trn-panel { background: var(--own-other-tint); color: var(--ink-muted); }
+.trn-row.is-history .trn-title { color: var(--ink-muted); }
+.trn-panel { width: var(--trn-panel); min-height: 44px; border-radius: var(--radius-sm);
+  background: var(--tint); color: var(--acc-ink); display: grid; place-items: center; }
+.trn-panel svg { width: 22px; height: 22px; }
+
+/* ---------- component: TrainingWarn — warn, do not block ---------- */
+.trn-warn { display: flex; gap: var(--s3); align-items: flex-start;
+  background: var(--status-warn-bg); border: 1px solid var(--status-warn-edge);
+  border-radius: var(--radius-sm); padding: var(--s3) var(--s4);
+  font-size: var(--fs-sentence); font-weight: var(--fw-medium); color: var(--status-warn-ink);
+  margin: var(--flow-pair) 0; }
+.trn-warn svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+
+/* ---------- component: TrainingReview — the four named lists ---------- */
+.trn-rev { display: grid; grid-template-columns: 1fr; gap: var(--s3); align-items: start; }
+@media (min-width: 768px) { .trn-rev { grid-template-columns: 1fr 1fr; } }
+.trn-revcard { border: var(--border);
+  border-radius: var(--radius-sm); background: var(--surface-card); overflow: hidden; }
+.trn-revcard > summary { padding: var(--s3) var(--s4); cursor: pointer; list-style: none;
+  display: flex; align-items: center; gap: var(--s2); font-weight: var(--fw-medium);
+  min-height: var(--target-min); }
+.trn-revcard > summary::-webkit-details-marker { display: none; }
+.trn-revcard > summary > .n { font-family: var(--font-display); font-size: var(--fs-h3);
+  font-weight: var(--fw-bold); color: var(--trn-key-ink); }
+.trn-revcard > summary > .chev { margin-left: auto; color: var(--ink-muted); }
+.trn-revcard[open] > summary > .chev { transform: rotate(180deg); }
+.trn-who { padding: 0 var(--s4) var(--s3); border-top: var(--border);
+  margin: 0; padding-top: var(--s2); list-style: none; }
+.trn-who > li { list-style: none; padding: var(--s1) 0; font-size: var(--fs-sentence);
+  overflow-wrap: anywhere; }
+.trn-kept { margin: var(--s2) var(--s4) var(--s3); padding: var(--s2) var(--s3);
+  background: var(--status-warn-bg); border: 1px solid var(--status-warn-edge);
+  border-radius: var(--radius-btn); font-size: var(--fs-sentence);
+  font-weight: var(--fw-medium); color: var(--status-warn-ink); }
+.trn-rev-gain { --trn-key-ink: var(--status-ok); }
+.trn-rev-lose { --trn-key-ink: var(--status-danger-ink); }
+.trn-rev-same { --trn-key-ink: var(--own-other); }
+.trn-rev-held { --trn-key-ink: var(--own-biz); }
+
+/* ---------- component: TrainingCompletion ---------- */
+/* A stat tile has no OWNER, so it may not carry an ownership hue — that channel answers
+   "whose is this".  These are statuses, and status is its own family in tokens.css: the
+   number carries it, and the tile draws no coloured edge (addendum H, 10 October 2026). */
+.trn-stat { display: grid; gap: 2px; }
+.trn-stat-ok   { --trn-key-ink: var(--status-ok); }
+.trn-stat-due  { --trn-key-ink: var(--status-danger-ink); }
+.trn-stat-warn { --trn-key-ink: var(--status-warn-ink); }
+.trn-stat > .n { font-family: var(--font-display); font-size: 2rem; font-weight: var(--fw-bold);
+  color: var(--trn-key-ink); line-height: 1; }
+.trn-stat > * { min-width: 0; }
+/* "Furthest behind — Organizational & GSSF Compliance" is a whole phrase on a tile that is one
+   column wide at phone width. It wraps rather than setting the tile's floor. */
+.trn-stat > .l { font-size: var(--fs-sentence); color: var(--ink-muted); font-weight: var(--fw-medium);
+  overflow-wrap: anywhere; }
+.trn-mx th, .trn-mx td { text-align: left; padding: var(--s2) var(--s3); border-bottom: var(--border);
+  font-size: var(--fs-sentence); vertical-align: middle; }
+/* ONE HEADING STYLE FOR EVERY ADMIN TABLE (AD4OCT-7, 4 Oct 2026): `table.admin th` in intranet.css —
+   plain case, the display face, semibold, on cream. This was the one table in Admin with spaced
+   capitals, and the tracking alone made it 756px against a 735px card at 1280, so it scrolled. */
+.trn-mx th { font-size: var(--fs-sentence); white-space: nowrap; }
+.trn-mx tbody tr:hover { background: var(--surface-quiet); }
+.trn-mx .name { font-weight: var(--fw-medium); background: none; border: 0; padding: 0;
+  font-family: inherit; font-size: var(--fs-sentence); color: var(--red); cursor: pointer;
+  text-decoration: underline; text-underline-offset: .18em; text-align: left; min-height: 0; }
+.trn-meter { display: block; height: 10px; border-radius: var(--radius-pill);
+  background: var(--cream-deep); overflow: hidden; min-width: 96px; }
+.trn-meter > span { display: block; height: 100%; background: var(--status-ok);
+  border-radius: var(--radius-pill); }
+.trn-dot { width: 10px; height: 10px; border-radius: var(--radius-marker); display: inline-block;
+  margin-right: var(--s1); background: var(--acc); vertical-align: baseline; }
+
+/* ---------- small utilities, scoped, so no rule lives in a style attribute ----------
+   An inline style is invisible to tools/preview_check.py AND to the edit layer. */
+/* Danger as INK, not as a filled button.  A step already has one emphasised control — the
+   one in the footer — and a solid red-orange Delete outranks it. */
+.trn-quiet-danger { color: var(--status-danger-ink); }
+.trn-quiet-danger:hover { color: var(--status-danger-dark); background: var(--status-danger-bg); }
+.trn-wizbody { padding-top: var(--flow-group); }
+.trn-wizbody .form { margin-top: var(--flow-pair); }
+.trn-lede { margin-bottom: var(--flow-pair); }
+.trn-w-sm { max-width: 140px; }
+.trn-row-plain { grid-template-columns: var(--trn-panel) minmax(0, 1fr) auto; }
+.trn-dests { margin-top: var(--flow-group); }
+
+/* A wider pop-up for the person's whole training list.  components.js asks for `dlg-lg` when
+   a dialog is large and NO STYLESHEET DEFINES THAT CLASS, so size:"lg" is a no-op today.
+   This screen carries its own width rather than relying on it. */
+.trn-dlg-wide { max-width: 880px; }
+
+/* ---------- narrow.  A grid child defaults to min-width:auto, which refuses to shrink
+     below its content — that, not a missing query, is what overflows at 320px. ---------- */
+@media (max-width: 767.98px) {
+  .trn-row { grid-template-columns: var(--trn-pick) minmax(0, 1fr); row-gap: 0; }
+  /* The tick keeps its column here too. Dropping it would leave the title in the icon column
+     again, which is the defect this class exists to close. */
+  .trn-row-sel { grid-template-columns: min-content var(--trn-pick) minmax(0, 1fr); }
+  .trn-row-plain { grid-template-columns: var(--trn-panel) minmax(0, 1fr); row-gap: 0; }
+  .trn-row > .trn-acts { grid-column: 2 / -1; justify-content: flex-start; padding-top: 0; }
+  .trn-body { padding-bottom: var(--s1); }
+}
+
+/* A provenance chip carries a phrase, not a word — "Required by Directorate" is 24
+   characters and a 320px pop-up is 292px of content.  It wraps rather than pushing the row
+   off the screen; nowrap survives only where there is room for it. */
+@media (max-width: 479.98px) {
+  .trn-why { white-space: normal; overflow-wrap: anywhere; }
+  .trn-tag { white-space: normal; }
+  /* At phone width a dot separator wraps to the start of a line and reads as a bullet
+     nobody asked for.  The meta stacks instead. */
+  .trn-meta { flex-direction: column; align-items: flex-start; gap: 0; }
+  .trn-meta .sep { display: none; }
+}
+
+/* FOUND IN PRODUCTION, NOT INTRODUCED HERE, AND SCOPED TO THIS SCREEN ON HIS INSTRUCTION OF
+   18 AUGUST 2026 — no site-wide sweep this session, the priority is a clean port.  Four live
+   rules sit under the 14px floor the design system states: .wiz-step at 12.5px on the line
+   that says where you are in a wizard, .req-state at 11.5px on the pill that says whether
+   somebody has started, .ck at 13.4px and .who-h at 12.5px in the assignment panel.  The fix
+   belongs in components.css and intranet.css; these raise them where this screen shows them. */
+.dlg .wiz-step { font-size: var(--fs-sentence); }
+.trn-live .req-state { font-size: var(--fs-sentence); }
+.trn-card .ck, .trn-card .ck > span, .trn-card .link-short,
+.dlg .who-panel .ck, .dlg .who-drop .who-h { font-size: var(--fs-sentence); }
+
+/* ==========================================================================
+   SHOWN / HIDDEN SIT SIDE BY SIDE — his instruction, 16 September 2026, "have
+   it just be Shown/Hidden".
+   The labels were "Shown — members see it listed" and "Hidden — members do not
+   see it listed", and `.wiz-pick` is `display:grid`, so the Training Pages list
+   was two full-width stacked buttons per row, each carrying a sentence. Six
+   pages filled the screen. With the sentences gone the two words fit on one
+   line, and the pick is only a grid because the wizard it was borrowed from
+   asks a question with long answers — this list does not.
+   `auto-flow:column` with `1fr` tracks keeps the two buttons equal, so the
+   pressed one is not a different size from the one beside it.
+   ========================================================================== */
+.trn-acts .wiz-pick{grid-auto-flow:column;grid-auto-columns:1fr}
+.trn-acts .wiz-pick > button{text-align:center;white-space:nowrap;padding-inline:var(--s3)}
+@media (max-width:560px){
+  .trn-acts .wiz-pick{grid-auto-flow:row}
+}
+
+/* Items use the shared Admin action/find controls and their existing row/editor workflow.
+   The actions and the find box share the one .adm-bar (one-line audit, 3 December 2026),
+   so the bar keeps the shared bar gap under it and the shared .adm-find growth. */
+.trn-draft-status { margin: 0; color: var(--ink-muted); overflow-wrap: anywhere; max-width: none; }
+.trn-draft-status[hidden] { display: none; }
+.trn-assignment-rule { overflow-wrap: anywhere; max-width: none; }
+.trn-wiz .dlg-foot { flex-wrap: wrap; }
+@media (max-width: 479.98px) {
+  .trn-items .trn-task-actions { flex-wrap: wrap; }
+  .trn-wiz .dlg-foot > .start { flex-wrap: wrap; min-width: 0; }
+  .trn-wiz .dlg-foot button { max-width: 100%; white-space: normal; }
+}
+
+/* The footer keeps its intrinsic height; the native dialog body gives up the space and
+   scrolls. A body capped independently in vh can otherwise push Discard below the dialog. */
+.dlg.trn-wiz[open] { display: flex; flex-direction: column;
+  max-height: calc(100dvh - (2 * var(--s4))); overflow: hidden; }
+.trn-wiz > .dlg-head, .trn-wiz > .dlg-foot { flex: none; }
+.trn-wiz > .dlg-body { flex: 1 1 auto; min-height: 0; min-width: 0; max-height: none; }
+.trn-wiz .wiz-rail > button { min-width: var(--target-min); min-height: var(--target-min); }
+/* Actual separate targets avoid the overlapping pseudo-element hit areas between arrows. */
+.trn-items .trn-move > button { width: var(--target-min); height: var(--target-min);
+  min-width: var(--target-min); min-height: var(--target-min); }
+.trn-items .trn-move > button::after { inset: 0; }
+@media (max-width: 479.98px) {
+  .dlg.trn-wiz[open] { max-height: 100dvh; }
+}

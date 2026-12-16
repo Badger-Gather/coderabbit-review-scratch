@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Badger Supports Exit Survey</title>
+<!-- A member who has been marked graduated or fired answers the exit survey here (exitSurveyOpen and
+     exitSurveySubmit, netlify/actions/exitsurvey.mjs). 29 November 2026. They arrive from the survey
+     email or a link an admin copied to them; the token is in the fragment and leaves the address bar
+     at once. There is no sign-in: the link itself says whose survey this is, and the answer is stored
+     against that member. One answer per link — after a submission the link shows the submitted words
+     and accepts nothing more. Every word on the page comes from the server's reply (the survey's
+     words, editable in Admin › Exit Surveys); this file carries none of its own but the first moment's.
+     The form walks one section at a time — a step line and a progress bar over the section, Back
+     and Next under it, Send on the last step — the shape of the intranet's wizards, drawn by the
+     page's own script, since this page runs with no sign-in and none of the app's framework.
+     Badger Supports' own look, from public-sso.css, with invite.css for the longer form. Script and
+     styles are separate files: this site's content policy allows no inline script or style. -->
+<link rel="stylesheet" href="assets/css/public-sso.css">
+<link rel="stylesheet" href="assets/css/invite.css">
+<link rel="stylesheet" href="assets/css/exit-survey.css">
+</head>
+<body>
+<main>
+  <div class="card" aria-live="polite">
+    <div class="band">
+      <img class="logo" src="assets/img/bss-lockup-red.png" width="500" height="295" alt="Badger Supports">
+    </div>
+    <div class="body">
+      <h1 id="exit-title">Badger Supports Exit Survey</h1>
+      <p id="exit-status">One moment…</p>
+      <form id="exit-form" hidden novalidate>
+        <div id="exit-progress" hidden>
+          <p id="exit-step-line" aria-live="polite"></p>
+          <div class="exit-bar" id="exit-bar" role="progressbar" aria-label="Progress"
+            aria-valuemin="0" aria-valuemax="1" aria-valuenow="1"><div id="exit-bar-fill"></div></div>
+        </div>
+        <div id="exit-sections"></div>
+        <p id="exit-error" class="err" role="alert" hidden></p>
+        <div class="exit-nav">
+          <button type="button" id="exit-back" class="quiet" hidden>Back</button>
+          <span class="exit-nav-go">
+            <button type="button" id="exit-next" hidden>Next</button>
+            <button type="submit" id="exit-go">Submit</button>
+          </span>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+<script src="assets/js/page-text.js"></script>
+<script src="assets/js/exit-survey.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* exit-survey.css — the page where a member who has left answers the exit survey
+   (repo/exit-survey.html), 29 November 2026. Loaded after public-sso.css and invite.css and wearing
+   their look; this file adds only what a survey needs: the field rows, the oval and checkbox groups,
+   the help line under a question, and the required mark. Colours are public-sso.css's own tokens, so
+   every contrast figure there holds here. Nothing under 14px.
+   LAYOUT, 29 November 2026 (owner, on the preview screenshot: "This layout is confusing with the
+   options being middle aligned, try again"): the option rows were not rows at all. The question-label
+   rule below (.field > label, a class and an element) outweighed .opt's own display:flex (a class
+   alone), so each option label rendered as a block; inside it, public-sso.css's page-wide
+   input{width:100%} — never reset for ovals and checkboxes — drew the control's box across the whole
+   column with its glyph in the middle, and the option's words fell to the line below. The page now
+   follows the Leadership Onboarding form (onboarding.css), the intranet's member-facing form page:
+   its measure (main at 42rem), its question-label rule scoped so it cannot reach an option row, and
+   its check-row shape — a flex row on one left edge whose control keeps its own width
+   (.onb-check input{width:auto} there, .opt input here). The Other line keeps its indent under the
+   option's words and is sized to stay inside the column. Words, questions and behaviour unchanged:
+   this file is layout only. */
+main { max-width: 42rem; }
+.field { margin: 0 0 1.1rem; }
+div.field > label, .field legend { display: block; font-weight: 700; margin: 0 0 .35rem; }
+fieldset.field { border: 0; padding: 0; margin: 0 0 1.1rem; }
+.req { color: var(--red-deep); }
+.help { margin: -.15rem 0 .45rem; color: var(--muted); }
+.opt { display: flex; align-items: flex-start; gap: .6rem; font-weight: 400; margin: 0 0 .4rem; cursor: pointer; }
+.opt input { width: auto; margin: .2rem 0 0; flex: none; }
+.opt-other { width: calc(100% - 1.65rem); margin: .1rem 0 .6rem 1.65rem; }
+.intro { text-align: left; }
+.required-note { text-align: left; color: var(--muted); margin-top: .25rem; }
+.closing { text-align: left; margin-top: 1.4rem; }
+/* THE LONG BLOCKS, BROKEN UP, 29 November 2026 (later still — his word: "there are still giant
+   blocks of paragraphs"). The introduction stands at the head of the first step in a panel: a
+   cream box in this sheet's tokens — public-sso's page colour behind the words, its line around
+   them on all four sides. As first drawn it also carried the red edge down the left side that
+   the survey's own email draws; that edge is a coloured side bar, banned on Connect pages by
+   his ruling of 14 November 2026 (docs/EVENTS-DECISIONS.md, addendum J), and it came off when
+   he named it, 29 November 2026 — a surface that loses a one-sided edge states itself with a
+   uniform border on all sides, which is addendum J's own replacement and the border the panel
+   already had. The email keeps its edge: the ban does not reach email (his word, 15 November
+   2026), and the email's sheet is not this one. The paragraphs
+   sit one under another with air between them, and the required note closes the panel in the muted
+   voice it already had. A question whose words carry paragraphs (the training question) sets the
+   paragraphs after its bold first line in ordinary text — .q-text, the dress the Leadership
+   Onboarding form gives a statement. Words, questions and behaviour unchanged: dress only. */
+.intro-panel { background: var(--bg); border: 2px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem .9rem; margin: 0 0 1.3rem; }
+.intro-panel .intro { margin: 0 0 .65rem; }
+.intro-panel .required-note { margin: .55rem 0 0; }
+.q-text { font-weight: 400; margin: 0 0 .55rem; }
+/* THE STEP FLOW, 29 November 2026 (later — his word: the page "just feels like one long stroll").
+   One section on screen at a time, in the intranet wizard's shape: a step line naming the step and
+   a progress bar over the section, Back and Next under it, Send on the last step. The wizard's own
+   bar is the app's; this is the same shape in the page's own sheet, in public-sso.css's tokens.
+   Back wears invite.css's quiet button; Next and Send keep the primary button, narrowed from its
+   page-wide width to sit in the row. The Other line, hidden until its Other is picked, stays hidden
+   against any display rule of its own. */
+#exit-step-line { font-weight: 700; margin: .2rem 0 .45rem; }
+.exit-bar { height: .55rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin: 0 0 .4rem; }
+#exit-bar-fill { height: 100%; background: var(--red); width: 0; }
+.exit-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.1rem; }
+.exit-nav button { width: auto; margin-top: 0; }
+.exit-nav-go { display: inline-flex; gap: .8rem; }
+.opt-other[hidden] { display: none; }

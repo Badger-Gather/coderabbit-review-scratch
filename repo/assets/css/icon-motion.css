@@ -1,0 +1,30 @@
+/* Semantic parts leave the outer SVG box and any existing rotation/classes untouched. */
+[data-im-whole], [data-im-part] { transform-box: view-box; }
+[data-im-key="direct:sparkle"] { display:inline-block; }
+.im-logo-parent { position:relative; }
+/* Only a staged verified logo may paint beyond its photo frame as the bottle tips. */
+.img-slot.im-logo-parent { overflow:visible; }
+.im-logo-original.im-logo-active { opacity:0; }
+.im-logo-stage { visibility:hidden; position:absolute; display:block; line-height:0; pointer-events:none; user-select:none; }
+.im-logo-stage[data-im-active] { visibility:visible; }
+.im-logo-stage > .im-logo-layer { position:absolute; inset:0; width:100%; height:100%; max-width:none; margin:0; padding:0; border:0; object-fit:fill; pointer-events:none; -webkit-user-drag:none; }
+.im-logo-bottle { transform-origin: 81.25% 70.12%;
+  clip-path: polygon(0 0, 100% 0, 100% 69.51%, 83.89% 69.51%, 83.47% 69.21%, 83.33% 69.11%, 82.64% 68.9%, 81.94% 68.7%, 81.25% 68.29%, 80.56% 67.68%, 79.86% 66.67%,
+    79.17% 66.46%, 78.47% 66.87%, 77.92% 67.68%, 77.64% 68.7%, 77.78% 69.51%, 78.06% 70.73%, 78.19% 71.95%, 78.61% 73.17%, 78.89% 74.39%, 79.31% 75.61%, 79.86% 76.83%,
+    80.42% 78.05%, 80.83% 79.27%, 81.39% 80.49%, 81.67% 81.71%, 81.94% 82.93%, 82.08% 84.15%, 82.08% 85.37%, 81.94% 86.59%, 81.53% 87.8%, 81.11% 89.02%, 80.69% 90.24%,
+    80.42% 91.46%, 80.42% 92.68%, 80.83% 93.9%, 81.53% 95.12%, 82.92% 96.34%, 83.33% 97.56%, 83.89% 100%, 0 100%); }
+.im-logo-milk { transform-origin: 78.47% 67.07%;
+  clip-path: polygon(100% 69.51%, 83.89% 69.51%, 83.47% 69.21%, 83.33% 69.11%, 82.64% 68.9%, 81.94% 68.7%, 81.25% 68.29%, 80.56% 67.68%, 79.86% 66.67%, 79.17% 66.46%,
+    78.47% 66.87%, 77.92% 67.68%, 77.64% 68.7%, 77.78% 69.51%, 78.06% 70.73%, 78.19% 71.95%, 78.61% 73.17%, 78.89% 74.39%, 79.31% 75.61%, 79.86% 76.83%, 80.42% 78.05%,
+    80.83% 79.27%, 81.39% 80.49%, 81.67% 81.71%, 81.94% 82.93%, 82.08% 84.15%, 82.08% 85.37%, 81.94% 86.59%, 81.53% 87.8%, 81.11% 89.02%, 80.69% 90.24%, 80.42% 91.46%,
+    80.42% 92.68%, 80.83% 93.9%, 81.53% 95.12%, 82.92% 96.34%, 83.33% 97.56%, 83.89% 100%, 100% 100%); }
+
+.im-logo-ripple { position:absolute; left:79.28%; top:86.43%; width:22%; aspect-ratio:4 / 1; border:2px solid rgb(255 255 255 / .9); border-radius:50%; pointer-events:none; }
+.im-logo-drop { position:absolute; top:83%; width:3.4%; aspect-ratio:3 / 4; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; background:#71b0cf; pointer-events:none; }
+.im-logo-parent > .im-logo-play { position:absolute; display:block; min-width:44px; min-height:44px; padding:0; border:0; border-radius:var(--r1, 6px); background:transparent; box-shadow:none; cursor:pointer; touch-action:manipulation; }
+body.focus-outline-on .im-logo-play:focus-visible { outline:3px solid var(--focus, #2769ab); outline-offset:3px; }
+.el-editing .im-logo-original { opacity:1; }
+.el-editing .im-logo-stage, .el-editing .im-logo-play { display:none; }
+@media (prefers-reduced-motion:reduce) {
+  .im-logo-original.im-logo-active { opacity:1; }
+  .im-logo-stage, .im-logo-play { display:none; }}

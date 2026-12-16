@@ -1,0 +1,826 @@
+{
+  "id": "competencies",
+  "title": "Listening and Leadership Competencies",
+  "subtitle": "Optional Training: Listening and Leadership Competencies",
+  "purposeTitle": "Training Purpose",
+  "purposeHtml": "<p>Active, empathetic listening helps Badgers feel safe sharing their experiences and emotions. These skills can help you facilitate discussions, build rapport, and support group members.</p><p>Review the skills, reflect on the examples, and complete the checks for understanding.</p><p>Questions go to <a href=\"mailto:directors@badgersupports.org\">directors@badgersupports.org</a>.</p>",
+  "ackTitle": "Acknowledgement",
+  "ackHtml": "<p>This training is optional. Finishing it records your name for director review.</p><ul><li>I have reviewed the skills and completed the checks for understanding.</li><li>I understand that peer support is not therapy, diagnosis, treatment, or case management.</li></ul>",
+  "ackButton": "Acknowledge and Mark Done",
+  "ackNote": "Your name and this acknowledgement are recorded. Your answers are not stored.",
+  "quizTitle": "Quick Check",
+  "quizNote": "Correct answers are not required. Review the explanation for each response.",
+  "quizRetry": "",
+  "quizPassNote": "Module done.",
+  "quizPassBar": false,
+  "standardTitle": "Learning Outcomes",
+  "sittingsNote": "Training progress is saved automatically.",
+  "inPersonNote": "An in-person session covers one judgment call: when you do not accept a member’s account of their situation.",
+  "modules": [
+    {
+      "id": "listening",
+      "title": "Listening",
+      "blurb": "Recognize three levels of listening and observe group dynamics without judgment.",
+      "photo": "carillon-red.png",
+      "minutes": 8,
+      "accent": {
+        "ink": "#2A3F68",
+        "tint": "#DCEAF3",
+        "dot": "#304674"
+      },
+      "outcome": "Identify your listening level and adjust it to the moment.",
+      "standard": "You can tell which level you are listening at, and move yourself to the one the moment needs.",
+      "inPersonCount": 0,
+      "related": [],
+      "cites": [],
+      "sections": [
+        {
+          "id": "notice-your-level",
+          "title": "Notice Your Level",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> There are three levels of active listening.</p><p><strong>Level 1: Internal listening (Focused on Self)</strong><br>Listener is focused on themselves and their reactions to a speaker, an internal dialogue.</p><ul><li>&ldquo;I&rsquo;ve had the same experiences&hellip;&rdquo;</li><li>&ldquo;I don&rsquo;t agree with that,&rdquo;</li><li>&ldquo;I wonder if I&rsquo;m asking the right questions?&rdquo;</li></ul><p><strong>Level 2: Focused listening (Focused on Others)</strong><br>Deep Active Listening, focusing on other person(s) ideas, thoughts, and feelings.</p><ul><li>&ldquo;This seems to be a deep and important issue to them&rdquo;</li></ul><p><strong>Level 3: Global listening (Focused on Context)</strong><br>Situational awareness, mindfulness and conscientiousness, not only hearing what is said, but what is &ldquo;not&rdquo; said, the vibe/energy of a room, subtle cues.</p><ul><li>Conscientiousness: personality trait of being responsible, careful, or diligent</li><li>Body Language, Visual Cues, etc</li></ul><p><strong>Why it is important:</strong> Each level of listening is important and has its own place and time. We use all three levels of listening regularly. Using levels of listening can help you facilitate your weekly group by providing a safe space for Badgers to share. As a Leader, it is important to have awareness of your current level of listening as well as your group Members.</p><p>Some Leaders may find it helpful to explain levels of listening to their group Members during the first group to help set the tone and expectations for their group. In doing so create group norms so people know what to expect and how they might interact with one another.</p><p>Most group facilitation occurs at Level 2 (focused listening) and sometimes Level 3 (global listening). New group members often begin with Level 1 (internal listening) and progress to Level 2 or 3. These levels can overlap, particularly between Levels 2 and 3.</p><h3>How we use it</h3><h4>Level 1: Internal Listening (Focused on Self)</h4><p>Have you ever been in a conversation and found your mind drifting to other thoughts? This &ldquo;half-listening&rdquo; happens when we&rsquo;re focused on our own internal dialogue rather than the speaker. The key isn&rsquo;t how to do it, but when to use it. Ask yourself:</p><p>Is my mind wandering when I should be fully attentive (focused listening)? Or is this a moment where it&rsquo;s okay to focus on my own thoughts?</p><p><strong>Awareness:</strong> By recognizing when you focus inward, you can manage your attention and stay present during key moments. Splitting attention is sometimes beneficial, allowing you to stay mindful of your reactions while listening to others. Balance is crucial, as too much focus on either can make you miss important cues.</p><p><strong>Example:</strong></p><p>A member shares, &ldquo;I&rsquo;ve been feeling really anxious about my exams.&rdquo; You find yourself thinking about your own exams and the stress you felt.</p><p>You then respond, &ldquo;I remember feeling that way too. It&rsquo;s really tough.&rdquo; Here, you&rsquo;re engaging in internal listening by connecting the member&rsquo;s experience to your own, which can help build camaraderie but can also divert focus from the speaker.</p><p>Therefore, instead of sharing your own experience right away, you may respond, &ldquo;That sounds really challenging. Tell us more about what&rsquo;s been making you feel anxious.&rdquo;</p><p>This way, you shift from internal listening to focused listening, keeping the attention on the speaker and encouraging them to share more. Once they&rsquo;ve had a chance to express themselves, it may be appropriate to share a similar experience to build camaraderie.</p><h4>Level 2: Focused Listening (Focused on Others)</h4><p>Deep active listening involves concentrating on another person&rsquo;s ideas, thoughts, and feelings. This type of listening demonstrates empathy and understanding, allowing the speaker to feel heard and valued.</p><p><strong>Example:</strong></p><p>A group member shares their experience with a recent stressful event.</p><p>As the group leader, you might respond, &ldquo;I can tell this has really affected you. How are you feeling about it now?&rdquo;</p><p>This response shows that you are engaged with what the speaker is saying and encourages them to open up more about their thoughts and feelings.</p><h4>Level 3: Global Listening (Focused on the Greater Context)</h4><p>Global listening incorporates not only the speaker&rsquo;s words but also the broader context, including body language, tone, and energy in the room. It involves understanding the unspoken elements of communication and the overall group dynamics.</p><p><strong>Example:</strong></p><p><em>Observation:</em> During a group session, you notice one member becoming unusually quiet and withdrawn while another speaks about a sensitive topic. Observing the quiet member&rsquo;s body language and tone, you sense discomfort.</p><p><em>Intervention:</em> You might say, &ldquo;I&rsquo;ve noticed some tension. Does anyone want to share how they&rsquo;re feeling right now?&rdquo; This approach gently acknowledges the tension and invites group members to express their feelings, ensuring a supportive and inclusive environment.</p><p><em>Follow Up:</em> If no one shares or it feels awkward, you could share your own internal experience to open up and normalize vulnerability in the space.</p><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>L60: &ldquo;Can you tell us more about what&rsquo;s been making you feel anxious?&rdquo;</td><td>&ldquo;Tell us more about what&rsquo;s been making you feel anxious.&rdquo;</td><td>An exploration question, rewritten so &ldquo;can&rdquo; does not close it.</td></tr></tbody></table><p>[C2] rewrites: 1. Otherwise transcribed word for word.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "check-levels-of-listening",
+          "title": "Levels of Listening",
+          "mode": "purple",
+          "activity": true,
+          "steps": false,
+          "cites": [],
+          "html": "<p>Not scored &mdash; think it through, then check your reasoning against the guide&rsquo;s.</p><p><strong>Scenario 1:</strong> A group member shares their anxiety about upcoming exams, and you find yourself thinking about your own exam stress.</p><p>Question: How can you ensure that your internal listening does not detract from the group&rsquo;s focus on the speaker?</p><p><strong>Scenario 2:</strong> During a group session, you notice that one member is fidgeting and avoiding eye contact while another member discusses their experience with current events. You observe the fidgeting member&rsquo;s body language and sense their discomfort. You might say, &ldquo;I see that this topic is sensitive. Would anyone like to share their thoughts or feelings about it?&rdquo;</p><p>Question: Why is it important to address the unspoken reactions, such as fidgeting, during a group discussion?</p><p><strong>Scenario 3:</strong> A group member shares their struggle with anxiety about an upcoming presentation. As the group leader, you respond, &ldquo;It sounds like this presentation is causing you a lot of stress. Can you tell us more about what specifically is worrying you?&rdquo;</p><p>Question: Why is it important to use follow-up questions in focused listening?</p><p>1: Recognizing your internal dialogue, consciously redirecting your attention to the speaker, and validating their feelings without letting your own experiences dominate the conversation.</p><p>2: Addressing unspoken reactions helps to ensure that all group members feel seen and heard, and it can prevent underlying issues from disrupting the group&rsquo;s dynamics. It promotes an inclusive and supportive environment.</p><p>3: Follow-up questions demonstrate active engagement and empathy, encouraging the speaker to elaborate on their experiences and fostering a deeper connection and understanding.</p>",
+          "src": "2024 check for understanding: Levels of Listening"
+        },
+        {
+          "id": "listen-without-judging",
+          "title": "Listen Without Judging",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> Non-judgmental listening is when you refrain from jumping to conclusions about whether you agree or disagree with the member. Even if you strongly disagree or are offended by their attitude, you must temporarily ignore your own opinions and prejudices.</p><p><strong>Why it is important:</strong> Your biases can hinder your ability to listen effectively. Recognizing your reactions and setting them aside allows you to remain as non-judgmental as possible. Arguing with or &ldquo;educating&rdquo; the member is not your responsibility. Additionally, making no assumptions about any part of a member&rsquo;s identity: sexuality, gender, sexual orientation, religion, or race, as doing so may alienate them.</p><p><strong>How we use it:</strong> Use inclusive language to maintain rapport. When discussing a relationship problem, do not assume heterosexuality. Refer to &ldquo;partner&rdquo; instead of boyfriend/girlfriend unless the significant other&rsquo;s gender has been acknowledged. Similarly, avoid making assumptions about a member&rsquo;s beliefs, background, or experiences.</p><p><strong>Example 1:</strong></p><ul><li>Member: &ldquo;I&rsquo;m having trouble with my partner.&rdquo;</li><li>Peer Leader: &ldquo;What&rsquo;s been going on with them? Do you want to share more about it?&rdquo;</li></ul><p>(Instead of assuming and using gender-specific terms like boyfriend/girlfriend.)</p><p><strong>Example 2:</strong></p><ul><li>Member: &ldquo;I get really frustrated when people make assumptions about my background.&rdquo;</li><li>Peer Leader: &ldquo;It must be frustrating to feel misunderstood. Tell me more about what assumptions people are making and how it affects you.&rdquo;</li></ul><p>(Instead of assuming the member&rsquo;s background or the nature of the assumptions.)</p><p><strong>Example 3:</strong></p><ul><li>Member: &ldquo;I&rsquo;m feeling really isolated because of my political beliefs.&rdquo;</li><li>Peer Leader: &ldquo;It sounds like you&rsquo;re feeling isolated. Would you like to share more about your experiences and how we can support you?&rdquo;</li></ul><p>(Instead of assuming the nature of the political beliefs.)</p><p>By using inclusive language and avoiding assumptions, peer leaders can create a supportive and understanding environment where all members feel safe to share their experiences and perspectives.</p><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>L107: &ldquo;Can you tell me more about what assumptions people are making and how it affects you?&rdquo;</td><td>&ldquo;Tell me more about what assumptions people are making and how it affects you.&rdquo;</td><td>An exploration question.</td></tr><tr><td>L100: a sentence break mid-thought</td><td>The break becomes a comma</td><td>A sentence fragment followed by a fragment; words and order unchanged.</td></tr><tr><td>L104: a stray closing quotation mark</td><td>Removed</td><td>Export artefact.</td></tr></tbody></table><p>[C2] rewrites: 1.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "stay-calm",
+          "title": "Stay Calm",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> Provide the member with undivided attention. In situations where a member may verbally attack you in their anger and unhappiness, it&rsquo;s occasionally essential to set aside your own needs to focus on the member.</p><p><strong>Why it is important:</strong> Defensiveness can hinder your ability to listen effectively. Setting aside your own reactions allows you to better understand and support the member.</p><p><strong>How we use it:</strong> Stay calm and attentive, even if the member&rsquo;s words make you feel defensive. Focus on understanding their feelings and concerns without reacting emotionally.</p><p><strong>Example:</strong></p><ul><li>Member: &ldquo;You don&rsquo;t understand how hard it is for me!&rdquo;</li><li>Peer Leader: &ldquo;I want to understand and support you. What&rsquo;s been making things so hard for you?&rdquo;</li></ul><p><em>The Basic Listening Techniques card lists Defensiveness among the things to avoid, and points here. Its suggested move is the same one: redirect the focus back to the member.</em></p><p><em>Noticing that your attention has turned inward is Level 1 listening, in 1.1 Notice your level. This lesson is what you do next.</em></p><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>The heading was Focus / Mindfulness</td><td>Stay calm</td><td>The reference card already uses <em>Focusing</em> for concentrating on one subject at a time, a different skill. The new name is this lesson&rsquo;s own wording &mdash; &ldquo;Stay calm and attentive.&rdquo;</td></tr><tr><td>&ldquo;Can you share more about what&rsquo;s been making things so hard for you?&rdquo;</td><td>&ldquo;What&rsquo;s been making things so hard for you?&rdquo;</td><td>An exploration question.</td></tr></tbody></table><p>[C2] rewrites: 1. Otherwise transcribed word for word.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        }
+      ],
+      "quiz": [
+        {
+          "id": "lc2-1",
+          "q": "Taylor says, “I’m having trouble with my partner.” Which response is most effective?",
+          "options": [
+            "“Is your boyfriend giving you a hard time?”",
+            "“Tell me more about what’s been going on with your partner.”"
+          ],
+          "answer": 1,
+          "why": "Uses inclusive language without assumptions.",
+          "whyWrong": [
+            "Assumes the partner’s gender.",
+            ""
+          ],
+          "src": "This module · Listen without judging"
+        },
+        {
+          "id": "lc2-2",
+          "q": "Taylor says, “I feel like my religious views are not respected by my classmates.” Which response is most effective?",
+          "options": [
+            "“It must be tough being a Christian on campus.”",
+            "“That sounds really tough. Share more about what’s been happening and how it’s affecting you.”"
+          ],
+          "answer": 1,
+          "why": "Invites sharing without assumptions.",
+          "whyWrong": [
+            "Assumes the member’s religion.",
+            ""
+          ],
+          "src": "This module · Listen without judging"
+        },
+        {
+          "id": "lc2-3",
+          "q": "Taylor says, “I’m really struggling with my identity and how others perceive me.” Which response is most effective?",
+          "options": [
+            "“Are you talking about your gender identity?”",
+            "“That sounds challenging. Tell me more about what you’re experiencing.”"
+          ],
+          "answer": 1,
+          "why": "Acknowledges the challenge without assumptions.",
+          "whyWrong": [
+            "Assumes the nature of the identity struggle.",
+            ""
+          ],
+          "src": "This module · Listen without judging"
+        },
+        {
+          "id": "lc2-4",
+          "q": "Taylor says, “I get really frustrated when people make assumptions about my background.” Which response is most effective?",
+          "options": [
+            "“What kind of assumptions do they make about your background?”",
+            "“It must be frustrating to feel misunderstood. Tell me more about what assumptions people are making and how it affects you.”"
+          ],
+          "answer": 1,
+          "why": "Validates frustration and invites sharing.",
+          "whyWrong": [
+            "This asks a question before validating Taylor’s frustration. In this lesson, validate before questioning. See 3.2 Validate.",
+            ""
+          ],
+          "src": "This module · Listen without judging"
+        },
+        {
+          "id": "lc2-5",
+          "q": "Taylor says, “I’m feeling really isolated because of my political beliefs.” Which response is most effective?",
+          "options": [
+            "“It must be hard being a conservative on a liberal campus.”",
+            "“It sounds like you’re feeling isolated. Would you like to share more about your experiences and how we can support you?”"
+          ],
+          "answer": 1,
+          "why": "Acknowledges isolation without assumptions.",
+          "whyWrong": [
+            "Assumes the member’s political beliefs.",
+            ""
+          ],
+          "src": "This module · Listen without judging"
+        }
+      ]
+    },
+    {
+      "id": "attending-rapport",
+      "title": "Attending and Rapport",
+      "blurb": "Build safety and trust before difficult topics arise.",
+      "photo": "union-red.png",
+      "minutes": 4,
+      "accent": {
+        "ink": "#2C5B42",
+        "tint": "#DDEEE1",
+        "dot": "#346B4F"
+      },
+      "outcome": "Learn how to establish safety and rapport at the start of a conversation.",
+      "standard": "You can make someone feel it is safe to start talking, before they have said anything difficult.",
+      "inPersonCount": 0,
+      "related": [],
+      "cites": [],
+      "sections": [
+        {
+          "id": "set-your-tone",
+          "title": "Set Your Tone",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong></p><ul><li><strong>Volume:</strong> How loud you speak. Voices that are too loud or too soft can distract or discomfort group members. Aim for a conversational tone to maintain a comfortable atmosphere.</li><li><strong>Pitch:</strong> The highness or lowness of your voice. Higher pitches can sound more anxious, while lower pitches can sound more calming.</li><li><strong>Tone:</strong> The softness or gentleness of your voice. A gentle demeanor helps create a supportive and empathetic environment.</li></ul><p><strong>Why it is important:</strong> Your voice tone significantly impacts group members&rsquo; comfort and engagement. If you sound phony, impatient, overly &ldquo;motherly,&rdquo; bored, or impersonal, you risk alienating group members and hindering open communication.</p><p><strong>How we use it:</strong></p><p><strong>Negative Example:</strong></p><ul><li>Voice sounds impatient or bored: speaking quickly, flat tone. <em>Impact:</em> Group Members may feel dismissed or undervalued.</li><li>Lack of pauses / questions / etc. <em>Impact:</em> Group members may feel as if you are less understanding or open to conversation. Pauses allow a chance for communication to develop.</li></ul><p>These can create a barrier to open communication and make members hesitant to share.</p><p><strong>Positive Example:</strong> If your voice is calm and gentle, with a steady volume and warm pitch, it conveys empathy and support. Group members are more likely to feel safe and encouraged to share their thoughts and feelings, fostering a positive and open environment.</p><p><em>The note about pauses is the same idea as 4.3 Sit in the silence, from the other direction.</em></p><h4>Changed from 2024</h4><p>Nothing. This lesson is transcribed whole, including the negative examples&rsquo; impact lines. [C2] rewrites: 0.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "attend",
+          "title": "Attend",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> Attending is conveying to the member that you are focused on what they are saying and that their issue is important to you.</p><p><strong>Why it is important:</strong> In face-to-face conversations, it is easier to attend to someone naturally through eye contact, nodding, and other body language.</p><p>As a peer leader, you must convey interest and attentiveness to the group member, making them feel heard and valued.</p><p><strong>How we use it:</strong></p><ul><li>When a member is sharing a personal story, you lean slightly forward, maintain eye contact, and use verbal nods like, &ldquo;Uh-huh,&rdquo; and &ldquo;I see,&rdquo; to show that you are engaged and interested in what they are saying.</li></ul><p><em>This is where body language lives in the track. Leaning in and holding eye contact are here because the 2024 authors put them here. The sounds you make are 2.3 Nod out loud.</em></p><p><em>Reading the room&rsquo;s body language rather than showing your own is Level 3, in 1.1 Notice your level.</em></p><h4>Changed from 2024</h4><p>Nothing. [C2] rewrites: 0. The plan had been to split this lesson into a Body Language lesson and a Verbal Nods lesson. That section turned out to contain no body-language content at all &mdash; every example in it is a spoken sound. The body-language material was always here. So the split was dropped, the section was renamed to what it actually teaches, and nothing moved out of here to fill a page beside it.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "nod-out-loud",
+          "title": "Nod Out Loud",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> A verbal nod is a simple sound, word, or phrase that shows you are present and attentive.</p><p><strong>Why it is important:</strong> Verbal nods are crucial during conversations in a peer-support group, as they convey your attentiveness and engagement to the member speaking. Avoid saying &ldquo;I understand how you feel&rdquo; or &ldquo;I know how you feel,&rdquo; as you can only know how you would feel in that situation.</p><p><strong>How we use it:</strong> As a peer leader, acknowledge the member&rsquo;s statements with verbal nods such as: &ldquo;Uh-huh,&rdquo; &ldquo;yes,&rdquo; &ldquo;oh,&rdquo; &ldquo;I see.&rdquo; These responses show you are listening and encourage the speaker to continue sharing.</p><p><em>The reference card calls these minimal encouragers, under Acceptance.</em></p><p><em>Showing you are there without speaking &mdash; leaning in, eye contact &mdash; is 2.2 Attend.</em></p><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>The heading was Non-Verbal</td><td>Nod out loud</td><td>The heading said non-verbal and every example under it is a spoken sound. An earlier plan split it in two; that was dropped once it was clear there was no body-language content here to split off.</td></tr><tr><td>&ldquo;Avoid saying &lsquo;I understand&rsquo; or &lsquo;I know how you feel&rsquo;&rdquo;</td><td>&ldquo;Avoid saying &lsquo;I understand how you feel&rsquo; or &lsquo;I know how you feel&rsquo;&rdquo;</td><td>Part 1 bans &ldquo;I understand&rdquo; here, then later keys a model response built on &ldquo;I understand that you feel inadequate&rdquo; and calls it correct. The two are different sentences: one claims their experience, the other reports it. Three words make the ban true without contradicting the answer key.</td></tr></tbody></table><p>[C2] rewrites: 0.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "build-rapport",
+          "title": "Build Rapport",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> Rapport is established when groups understand each other&rsquo;s feelings and communicate well.</p><p><strong>Why it is important:</strong> When group members trust you, they are more likely to be honest and open, making your role as a peer leader more effective. Creating good rapport helps members feel they can speak without being judged, fostering an atmosphere of openness, honesty, understanding, trust, and caring.</p><p><strong>How to Build Rapport:</strong></p><p><strong>1. Show Genuine Interest</strong></p><ul><li>Example: &ldquo;Tell us more about what&rsquo;s been stressing you out lately.&rdquo;</li><li>Demonstrates that you are genuinely interested in their well-being and wondering how you might provide support</li></ul><p><strong>2. Be Empathetic</strong></p><ul><li>Example: &ldquo;It sounds like you&rsquo;ve been having a really tough time. That must be challenging.&rdquo;</li><li>Shows empathy and understanding.</li></ul><p><strong>3. Active Listening</strong></p><ul><li>Example: &ldquo;So, you&rsquo;re saying that balancing work and school has been overwhelming?&rdquo;</li><li>Signals that you are fully engaged and value their words.</li></ul><p><strong>4. Non-Judgmental Attitude</strong></p><ul><li>Example: &ldquo;Everyone&rsquo;s feelings are valid here. There&rsquo;s no right or wrong way to feel.&rdquo;</li><li>Encourages open sharing without fear of criticism and allows for a variety of opinions or views.</li></ul><p><strong>5. Consistency and Reliability</strong></p><ul><li>Example: &ldquo;We&rsquo;re here for you every week, and I&rsquo;ll support you in any way I can.&rdquo;</li><li>Builds trust through consistent support.</li></ul><p><em>Point 3&rsquo;s example is a paraphrase with a check on the end &mdash; the third and fifth techniques in 3.1 Reflect. Point 4 is the whole of 1.2 Listen without judging in one sentence.</em></p><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>&ldquo;Can you tell us more about what&rsquo;s been stressing you out lately?&rdquo;</td><td>&ldquo;Tell us more about what&rsquo;s been stressing you out lately.&rdquo;</td><td>An exploration question.</td></tr></tbody></table><p>[C2] rewrites: 1.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "open-the-conversation",
+          "title": "Open the Conversation",
+          "mode": "blue",
+          "html": "<p>A short one. Two entries from the Basic Listening Techniques card, which is where they also live.</p><p><strong>Unconditional Invitation</strong><br>Suggest that you are ready and willing to listen: e.g., &ldquo;I&rsquo;m here to listen.&rdquo;</p><p><strong>General Opening</strong><br>Encourage the member to begin by using a broad opening like, &ldquo;Is there something you&rsquo;d like to talk about?&rdquo;</p><p><em>&ldquo;Is there something you&rsquo;d like to talk about?&rdquo; can be answered with one word, and that is deliberate. It is an invitation rather than a probe, and it is one of the eight exemptions to the rule in 4.1 Ask open questions. A command-form version is heavier than the moment wants.</em></p><p><em>Once someone starts talking, 3.1 Reflect and 3.2 Validate are what keep them going.</em></p><h4>Changed from 2024</h4><p>Nothing. Both entries are one sentence each in the source and they are one sentence each here. [C2] rewrites: 0.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        }
+      ],
+      "quiz": []
+    },
+    {
+      "id": "reflecting-validation",
+      "title": "Reflecting and Validation",
+      "blurb": "Show that you heard the speaker and validate their reaction.",
+      "photo": "bascom-red.png",
+      "minutes": 10,
+      "accent": {
+        "name": "bascom",
+        "fg": "#B60000",
+        "bg": "#FBF1F1"
+      },
+      "outcome": "Learn to reflect feelings and describe how they affect the speaker.",
+      "standard": "You can show someone you heard them, and find out straight away if you heard them wrong.",
+      "inPersonCount": 0,
+      "related": [],
+      "cites": [],
+      "sections": [
+        {
+          "id": "reflect",
+          "title": "Reflect",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> Reflecting is when you repeat, restate, and interpret what the member has just said.</p><p>That one sentence covers four techniques the 2024 guides taught separately, in two documents. They are set out here as four ways of doing the same thing, differing in how much of your own reading you add.</p><h3>Repeat &mdash; Restatement</h3><p>Repeat the main idea the member is presenting to clarify.</p><ul><li>Member: &ldquo;I can&rsquo;t sleep.&rdquo;</li><li>Listener: &ldquo;You have trouble sleeping.&rdquo;</li></ul><h3>Restate &mdash; Paraphrasing</h3><p><strong>What it is:</strong> Paraphrasing is restating in your own words what you believe the member is saying.</p><p><strong>Why it is important:</strong> Paraphrasing shows that you are attentive to the member and helps clarify their message. It helps reassess the situation, ensures mutual understanding, and allows the peer leader to pinpoint a member&rsquo;s main concern.</p><p><strong>How we use it:</strong> When a member is being unclear or is getting off track, try to find the main idea and reiterate it in your own words.</p><ul><li>Member: &ldquo;I feel like my efforts at work go unnoticed, and I&rsquo;m constantly overlooked for promotions.&rdquo;</li><li>You may respond with: &ldquo;It sounds like you&rsquo;re frustrated because you feel unrecognized and undervalued at work.&rdquo;</li></ul><h3>Interpret &mdash; Reflecting</h3><p><strong>Why it is important:</strong> Reflecting shows the member that you are actively listening to what they are saying and provides an opportunity to confirm that you have heard and interpreted their words correctly.</p><p><strong>Example 1:</strong> After a member expresses frustration about not seeing progress in their therapy, you might say, &ldquo;It sounds like you&rsquo;re feeling frustrated because you haven&rsquo;t seen the progress you were hoping for.&rdquo; This repetition validates their feelings and confirms your understanding.</p><p><strong>Example 2:</strong> If a member shares a story about feeling isolated, you might respond, &ldquo;It sounds like you&rsquo;re feeling really lonely and disconnected right now, do you want to talk about it?&rdquo; This reflects the underlying emotion you perceive, even if they didn&rsquo;t explicitly say they felt lonely. Additionally, adding your interpretation helps facilitate conversation.</p><h3>Name the feeling &mdash; Reflecting Feelings</h3><p><strong>What it is:</strong> Reflecting feelings is when the listener points out the emotions that the member seems to be expressing, like a mirror.</p><p><strong>Why it is important:</strong> Reflecting feelings shows that you are listening and interested in the member&rsquo;s conversation. It helps clarify the member&rsquo;s emotions for both the member and yourself, promoting understanding and empathy.</p><p><strong>How we use it:</strong> When a member does not directly state their feelings about a situation or when you want to clarify the member&rsquo;s feelings.</p><ul><li>Member: &ldquo;I can&rsquo;t concentrate on studying, I&rsquo;m failing all of my classes, and I just don&rsquo;t know what to do to make things better.&rdquo;</li><li>Listener: &ldquo;That sounds like you&rsquo;re really stressed and overwhelmed by everything happening right now. I&rsquo;m here to listen. Tell me more about what you&rsquo;re experiencing.&rdquo;</li></ul><h3>Check whenever you have interpreted</h3><p>The last two add your reading of what someone meant, so they can be wrong. Part 2&rsquo;s own worked example shows how: a peer leader tells Alex they seem &ldquo;a little bit hopeless&rdquo; about a job interview, and the answer key&rsquo;s verdict is that &ldquo;the leader incorrectly assumed that Alex felt hopeless without confirmation.&rdquo; Its better response ends with a check.</p><ul><li>&ldquo;It sounds like you&rsquo;re very anxious and concerned about the outcome of the interview. Is that right?&rdquo;</li></ul><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>Four separate skills across two documents &mdash; Restatement, Paraphrasing, Reflecting Feelings, Reflecting</td><td>One lesson, four techniques under Part 1&rsquo;s own definition</td><td>Part 1 defines Reflecting as &ldquo;repeat, restate, and interpret&rdquo; &mdash; its own sentence describes all four. Every 2024 example survives attached to the technique it demonstrates. No wording was rewritten; only the order changed.</td></tr><tr><td>&ldquo;Can you tell me more about what you&rsquo;re experiencing?&rdquo;</td><td>&ldquo;Tell me more about what you&rsquo;re experiencing.&rdquo;</td><td>An exploration question.</td></tr></tbody></table><p>[C2] rewrites: 1.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "reflect-quick-check",
+          "title": "Paraphrasing or Reflecting Feelings?",
+          "mode": "purple",
+          "activity": true,
+          "steps": false,
+          "cites": [],
+          "html": "<p>A member says: &ldquo;I&rsquo;ve been picking up extra shifts, I&rsquo;m behind on two papers, and my roommate and I haven&rsquo;t spoken in a week.&rdquo;</p><p>A. &ldquo;So you&rsquo;re working more, you&rsquo;re behind on two papers, and things are tense at home.&rdquo;</p><p>B. &ldquo;It sounds like you&rsquo;re stretched thin and it&rsquo;s starting to wear on you.&rdquo;</p><p>Which is paraphrasing, and which is reflecting feelings?</p><p>A: A is paraphrasing. It gives back the three things the member said, in your words, without adding a reading of them.</p><p>B is reflecting feelings. Stretched thin and wearing on you are emotions the member described the causes of but never named. Both are reasonable here. B is the one to follow with &ldquo;is that right?&rdquo;</p>"
+        },
+        {
+          "id": "check-attending-paraphrasing-feelings",
+          "title": "Attending, Paraphrasing, and Reflecting Feelings",
+          "mode": "purple",
+          "activity": true,
+          "steps": false,
+          "cites": [],
+          "html": "<p>Not scored &mdash; think it through, then check your reasoning against the guide&rsquo;s.</p><p>During a peer-support group session, a member named Alex shares their experience of feeling anxious about an upcoming job interview. As the peer leader, they listened to Alex and then respond:</p><ul><li>You maintain eye contact and nod as Alex speaks.</li><li>&ldquo;It sounds like you&rsquo;re feeling anxious because you&rsquo;re worried about how the interview will go.&rdquo;</li><li>&ldquo;You&rsquo;re feeling very anxious and maybe even a little bit hopeless about your chances.&rdquo;</li></ul><p>Question: Identify what the peer leader did right and how they might improve for each skill (attending, paraphrasing, and reflecting feelings).</p><p>1: Attending. What they did right: the peer leader maintained eye contact and nodded, which shows that they are focused and attentive to Alex&rsquo;s concerns. What they did wrong: nothing went wrong with attending in this instance. The leader successfully conveyed attentiveness.</p><p>2: Paraphrasing. What they did right: the peer leader correctly identified that Alex is feeling anxious and provided a paraphrase that captures the main idea. What they did wrong: the paraphrase was somewhat generic and didn&rsquo;t fully capture the depth of Alex&rsquo;s specific concerns about the interview. A better response: &ldquo;It sounds like you&rsquo;re feeling anxious because you&rsquo;re uncertain about how the interview will go and worried you might not perform well.&rdquo;</p><p>3: Reflecting Feelings. What they did right: the peer leader acknowledged Alex&rsquo;s anxiety, which is a key emotion. What they did wrong: the leader incorrectly assumed that Alex felt hopeless without confirmation, which might not accurately reflect Alex&rsquo;s feelings. A better response: &ldquo;It sounds like you&rsquo;re very anxious and concerned about the outcome of the interview. Is that right?&rdquo;</p>",
+          "src": "2024 check for understanding: Attending, Paraphrasing, and Reflecting Feelings"
+        },
+        {
+          "id": "validate",
+          "title": "Validate",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> Validation is showing that you accept and understand the reality they are communicating and that their feelings are legitimate.</p><p><strong>Why it is important:</strong> Every time a member opens up, especially when discussing feelings, they take a risk of being accepted or rejected, they are showing vulnerability. Validating the member's viewpoint fosters good rapport and allows them to feel comfortable expressing their views.</p><p><strong>How we use it:</strong> Validations are very useful in building rapport and showing that you understand and care. To give a validation, reflect on the member's feelings and perhaps something about how those feelings are affecting them.</p><p>A question asked before anything has been validated is the one most likely to feel like an interrogation.</p><p><strong>Examples:</strong></p><ul><li><strong>Positive Example:</strong> \"It can be scary when you feel out of control like that.\" or \"It's understandable that this situation makes you feel that way\"</li><li><strong>Negative:</strong> Do not say, \"It is normal,\" as a member's feelings or actions may not be, and this can make them feel dismissed. Do not open with \"It is common\" either.</li></ul><p><strong>Nuance!</strong> Sometimes normalizing things is validating, but it is not something you want to do right out of the gate. Use it carefully. Once a member feels heard, telling them others have felt the same is its own skill.</p><p>For Example: If a member expresses anxiety about an upcoming exam, you might respond:</p><ul><li>\"I hear that you're really stressed about your exam. It's actually quite common to feel this way, especially when the pressure is high. You're not alone in this, and it's okay to feel anxious.\"</li><li>In this case, normalizing the feeling of anxiety can help the member feel understood and less isolated in their experience. Notice where it sits: the feeling is named first, and the commonality comes after.</li></ul><p>Validations are one of the more difficult techniques to learn. When validating, make your responses specific to what the member is saying.</p><p>Avoid repeating the same phrases (e.g., \"Gee, that sounds really hard\") as it can sound \"phony\" and prevent the member from feeling a genuine connection.</p><p>Good validations come from a deep understanding of the member's feelings, built on good rapport and sincerity.</p><p>It is also helpful to validate the member for sharing and reaching out at some point during the group session. That is validating the act of speaking, not the content of what was said.</p><p>Example: \"What you are going through sounds difficult, but it is great that you decided to speak today.\"</p>",
+          "activity": "",
+          "cites": [],
+          "steps": []
+        },
+        {
+          "id": "accept-their-reality",
+          "title": "Accept Their Reality",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> The member&rsquo;s reality is the way they interpret their environment, thoughts, and feelings. This interpretation may not align with an objective view.</p><p><strong>Why it is important:</strong> To build rapport and empathize with the member, you must accept and understand their reality. If a member feels like they are failing in life because they can&rsquo;t find a job, this is their reality. Telling them they are wrong before building rapport can alienate them, as it negates their reality.</p><p>For example, it might be appropriate later in the group to say,</p><p>&ldquo;From my perspective, you have many strengths and skills, but it sounds like you feel discouraged right now.&rdquo;</p><p>This statement acknowledges the member&rsquo;s feelings as real without denying their experience. The member is more likely to feel understood if the listener validates their feelings instead of trying to talk them out of them.</p><p>In some groups, it is best to accept the member&rsquo;s reality completely as much as you can. In certain circumstances, if someone is very distressed, accepting it all could be harmful. The situation determines whether or not you accept the member&rsquo;s physical reality. The key is to always accept and respect the member&rsquo;s feelings. People&rsquo;s feelings are real and must be respected.</p><p><em>Not assuming anything about who someone is, is 1.2 Listen without judging. This lesson is about not correcting what they believe about their own situation. The two run together.</em></p><p><em>Notice the word &ldquo;later&rdquo; in the example. Offering another way to see something is 5.2 Reframe, and it only works after rapport exists.</em></p><h4>Changed from 2024</h4><p>Nothing. The last four sentences stay exactly as the 2024 authors left them. They already say the hard part &mdash; feelings always, the account itself depends on the situation &mdash; and they leave the judgment deliberately unresolved, because it depends on the room. [C2] rewrites: 0.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "check-reflecting-reality-rapport",
+          "title": "Reflecting, Member’s Reality, and Rapport",
+          "mode": "purple",
+          "activity": true,
+          "steps": false,
+          "cites": [],
+          "html": "<p>Not scored &mdash; think it through, then check your reasoning against the guide&rsquo;s.</p><p>During a peer-support group session, a member named Alex shares that they feel extremely anxious about an upcoming job interview. They mention that despite having prepared extensively, they still feel inadequate and believe they will fail because they&rsquo;ve always struggled with self-confidence.</p><p>Response: &ldquo;Alex, it sounds like you&rsquo;re really anxious about the interview and worried that you might fail despite all your preparation. I understand that you feel inadequate and have always struggled with self-confidence. Those feelings are very real and valid. It takes a lot of courage to share these feelings with us, and we&rsquo;re here to support you. It&rsquo;s great that you&rsquo;re talking about this.&rdquo;</p><p>Question: Can you identify where each skill (reflecting, member&rsquo;s reality, and rapport) was used in this response? How might you respond in your own words?</p><p>1: Reflecting &mdash; &ldquo;It sounds like you&rsquo;re really anxious about the interview and worried that you might fail despite all your preparation.&rdquo; This restates Alex&rsquo;s concerns, showing that the leader is actively listening.</p><p>2: Member&rsquo;s Reality &mdash; &ldquo;I understand that you feel inadequate and have always struggled with self-confidence. Those feelings are very real and valid.&rdquo; This acknowledges Alex&rsquo;s feelings as legitimate without invalidating them.</p><p>3: Rapport &mdash; &ldquo;It takes a lot of courage to share these feelings with us, and we&rsquo;re here to support you. It&rsquo;s great that you&rsquo;re talking about this.&rdquo; This reinforces a supportive environment and strengthens the rapport, making Alex feel appreciated and understood.</p>",
+          "src": "2024 check for understanding: Reflecting, Member’s Reality, and Rapport"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "v1",
+          "q": "Is this an effective validation? “It sounds like you’re really overwhelmed with everything going on. That must be tough.”",
+          "options": [
+            "Effective validation",
+            "Ineffective validation"
+          ],
+          "answer": 0,
+          "why": "Effective. It names the member’s overwhelm and recognizes the difficulty without judgment.",
+          "whyWrong": "It reflects the feeling and recognizes the difficulty without judgment or prediction.",
+          "src": "This module · Validate"
+        },
+        {
+          "id": "v2",
+          "q": "Is this an effective validation? “This might be something you’re blowing out of proportion, but it’s good you shared.”",
+          "options": [
+            "Effective validation",
+            "Ineffective validation"
+          ],
+          "answer": 1,
+          "why": "Ineffective. It thanks the member for sharing but dismisses their feelings as an overreaction.",
+          "whyWrong": "Thanking the member for sharing is helpful, but calling their reaction disproportionate is invalidating.",
+          "src": "This module · Validate"
+        },
+        {
+          "id": "v3",
+          "q": "Is this an effective validation? “A lot of people feel this way. It’s the typical Wisco experience!”",
+          "options": [
+            "Effective validation",
+            "Ineffective validation"
+          ],
+          "answer": 1,
+          "why": "Ineffective. Generalizing the experience may minimize the member’s struggle and discourage further sharing.",
+          "whyWrong": "Normalizing can help after someone feels heard. Used first, it may feel dismissive.",
+          "src": "This module · Validate"
+        },
+        {
+          "id": "v4",
+          "q": "Is this an effective validation? “You’re feeling really anxious about this, and it’s affecting your sleep. That’s understandable.”",
+          "options": [
+            "Effective validation",
+            "Ineffective validation"
+          ],
+          "answer": 0,
+          "why": "Effective. It names the anxiety, recognizes its effect on sleep, and accepts the reaction.",
+          "whyWrong": "It names the feeling and its effect, then accepts the reaction without claiming it is typical.",
+          "src": "This module · Validate"
+        },
+        {
+          "id": "v5",
+          "q": "Is this an effective validation? “I think you’re overreacting a bit, but I understand it’s hard.”",
+          "options": [
+            "Effective validation",
+            "Ineffective validation"
+          ],
+          "answer": 1,
+          "why": "Ineffective. It calls the member’s reaction excessive, which may feel judgmental despite the attempt to show understanding.",
+          "whyWrong": "The second clause shows understanding, but the first has already judged the member’s reaction.",
+          "src": "This module · Validate"
+        },
+        {
+          "id": "v6",
+          "q": "Is this an effective validation? “It’s clear that this situation is making you frustrated. It’s okay to feel that way.”",
+          "options": [
+            "Effective validation",
+            "Ineffective validation"
+          ],
+          "answer": 0,
+          "why": "Effective. It names the frustration and accepts it without predicting an outcome.",
+          "whyWrong": "It names and accepts the frustration without predicting what happens next.",
+          "src": "This module · Validate"
+        },
+        {
+          "id": "v7",
+          "q": "Is this an effective validation? “You’re not alone; everyone goes through this kind of thing. I know you’ll get through it.”",
+          "options": [
+            "Effective validation",
+            "Ineffective validation"
+          ],
+          "answer": 1,
+          "why": "Ineffective. It generalizes the experience and predicts an outcome that cannot be known.",
+          "whyWrong": "“You’re not alone” can help after someone feels heard, but predicting the outcome closes the conversation.",
+          "src": "This module · Validate"
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "blurb": "Use open questions effectively and recognize when not to ask one.",
+      "photo": "observatory-red.png",
+      "minutes": 7,
+      "accent": {
+        "ink": "#7A5F12",
+        "tint": "#FBECC0",
+        "dot": "#E1BF4B"
+      },
+      "outcome": "Learn to ask open questions and recognize when silence is more helpful.",
+      "standard": "You can ask something that gets a paragraph back instead of a word, and know when not to ask at all.",
+      "inPersonCount": 0,
+      "related": [],
+      "cites": [],
+      "sections": [
+        {
+          "id": "ask-open-questions",
+          "title": "Ask Open Questions",
+          "mode": "blue",
+          "html": "<p><strong>Why we use them:</strong> Questions are a primary way to discover information and focus the member. Open-ended questions help clarify the situation and whatever the member is trying to communicate. They also encourage the members to talk more. Unlike close-ended questions that can be answered with a simple &ldquo;yes&rdquo; or &ldquo;no,&rdquo; open-ended questions prompt a person to elaborate and reflect on what they are saying. Open ended questions also give the facilitator a way to keep the conversation going by asking follow-up questions.</p><p><strong>How we use them:</strong> As a peer leader, use open-ended questions to probe a situation, explore issues, and, most importantly, to delve into a member&rsquo;s feelings.</p><p>There are two kinds of questions: open-ended and close-ended.</p><p><strong>Negative Examples:</strong></p><ul><li>&ldquo;Does that make you feel upset?&rdquo;</li><li>&ldquo;Do you want to talk more about that?&rdquo;</li><li>&ldquo;Can you tell me why you thought that?&rdquo;</li><li>Adding the word &ldquo;can&rdquo; makes a question closed.</li></ul><p><strong>Good Examples of Open-Ended Questions:</strong></p><ul><li>&ldquo;Tell me more about how that made you feel.&rdquo;</li><li>&ldquo;What was going through your mind when that happened?&rdquo;</li><li>&ldquo;How did that experience affect you?&rdquo;</li></ul><p>Open-ended questions include &ldquo;prompts&rdquo; designed to get the member to talk at length about a particular issue, fostering deeper understanding and connection.</p><h3>Where the rule does not apply</h3><p>The rule is about questions meant to open someone up. Some questions are inviting, or checking, and those are done better short. These stay as they are:</p><table><thead><tr><th>Phrasing</th><th>What it is doing</th></tr></thead><tbody><tr><td>&ldquo;Is there something you&rsquo;d like to talk about?&rdquo;</td><td>A General Opening. Opening a door</td></tr><tr><td>&ldquo;Has anything like this ever happened before?&rdquo;</td><td>Comparison. Checking a fact so the open follow-up has somewhere to go</td></tr><tr><td>&ldquo;Could you describe that further?&rdquo;</td><td>Exploration. Asking to go deeper</td></tr><tr><td>&ldquo;Could you explain that a little more?&rdquo;</td><td>Clarification</td></tr><tr><td>&ldquo;Are you saying that&hellip;?&rdquo;</td><td>Clarification. Its job is to be answerable yes or no</td></tr><tr><td>&ldquo;Have you considered what you might do if this happens again?&rdquo;</td><td>Plan of Action. A prompt, not a probe</td></tr><tr><td>&ldquo;Have you considered what options you have?&rdquo;</td><td>Asking Appropriate Questions. Same</td></tr><tr><td>&ldquo;Do you want to talk about it?&rdquo;</td><td>Reflecting. An offer, not a probe</td></tr></tbody></table><p>One closed example is not exempt. Description of Feeling offers &ldquo;What does it feel like when you&hellip;&rdquo; and &ldquo;Can you describe the pain?&rdquo; The first is already open, and the second is rewritten.</p><h3>Turn a closed question into a reflection</h3><p>Often the closed question is a guess you already have, and saying the guess works better than asking it. Part 1&rsquo;s own answer key gives the swap:</p><ul><li>Instead of &ldquo;Did that make you feel upset?&rdquo; &mdash; &ldquo;It sounds like that made you feel upset.&rdquo;</li><li>Instead of &ldquo;Are you feeling better now?&rdquo; &mdash; &ldquo;How are you feeling now?&rdquo;</li></ul><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>&ldquo;Tell me more about how that made you feel?&rdquo;</td><td>Full stop instead of a question mark</td><td>A question mark on a command. The only punctuation change in the file, flagged rather than silent.</td></tr><tr><td>&ldquo;Can you tell me more about how that made you feel?&rdquo;, keyed good</td><td>&ldquo;Tell me more about how that made you feel.&rdquo;, still keyed good</td><td>The guide&rsquo;s own rule and its own answer key contradicted each other on this exact sentence.</td></tr><tr><td>The rule stood alone</td><td>Followed by the exemption table</td><td>The rule reaches exploration questions only. Without the table a reader meets seven apparent violations on the reference card and reasonably concludes the rule is not real.</td></tr></tbody></table><p>[C2] rewrites: 1.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "open-questions-quick-check",
+          "title": "What Does A Make Available?",
+          "mode": "purple",
+          "activity": true,
+          "steps": false,
+          "cites": [],
+          "html": "<p>Someone has just told you a group project went badly.</p><p>A. &ldquo;Are you feeling better about it now?&rdquo;</p><p>B. &ldquo;How are you feeling about it now?&rdquo;</p><p>Both ask the same thing. What does A make available that B does not?</p><p>A: A can be answered &ldquo;yeah.&rdquo; It offers a one-word exit, and someone unsure how they feel will usually take it.</p><p>B has no short answer available. Part 1&rsquo;s answer key makes exactly this swap, and its reason is that the closed version &ldquo;doesn&rsquo;t promote further discussion.&rdquo;</p>"
+        },
+        {
+          "id": "ask-the-right-question",
+          "title": "Ask the Right Question",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> Asking appropriate questions helps the member know you are listening and allows them to explore their feelings and options.</p><p><strong>Examples:</strong></p><ul><li>&ldquo;Tell me more about that.&rdquo;</li><li>&ldquo;How do you feel about that?&rdquo;</li><li>&ldquo;Who else knows about this?&rdquo;</li><li>&ldquo;What have you tried so far?&rdquo;</li><li>&ldquo;Who has helped before?&rdquo;</li><li>&ldquo;Have you considered what options you have?&rdquo;</li></ul><p><strong>How we use it:</strong> These questions encourage the member to elaborate on their situation and feelings, fostering a deeper understanding. By helping them identify potential solutions on their own, they are more likely to find the strategies satisfying and effective, and more likely to use them.</p><p><strong>Example:</strong></p><ul><li>Member: &ldquo;I&rsquo;ve been really stressed out lately.&rdquo;</li><li>Peer Leader: &ldquo;How do you feel about that? What have you tried so far to manage your stress?&rdquo;</li></ul><h3>These six are options, not a sequence</h3><p>The Basic Listening Techniques card lists Persistent Questioning among the things to avoid: too many questions can make the member feel defensive and unwilling to discuss their problem further, and silence can be more helpful. Both are true. Pick the one that fits the moment; working down the list is the thing the card is warning about. 4.3 Sit in the silence is the alternative to asking another one.</p><p><em>&ldquo;Have you considered what options you have?&rdquo; can be answered with one word, and that is deliberate. It is a prompt rather than a probe, and one of the eight exemptions in 4.1.</em></p><p><em>A question asked before anything has been validated is the one most likely to feel like an interrogation &mdash; see 3.2 Validate.</em></p><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>&ldquo;Can you tell me more about that?&rdquo;</td><td>&ldquo;Tell me more about that.&rdquo;</td><td>An exploration question.</td></tr><tr><td>The six questions stood alone</td><td>Followed by the Persistent Questioning note</td><td>The card forbids too many questions while this lesson hands out six. Without the note a reader meets two rules that cancel.</td></tr></tbody></table><p>[C2] rewrites: 1.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "sit-in-the-silence",
+          "title": "Sit in the Silence",
+          "mode": "blue",
+          "html": "<p>A short one. One entry from the Basic Listening Techniques card, and the reason another entry exists.</p><p><strong>Silence</strong><br>Be comfortable with silence and allow the members time to open up at their own pace. Saying nothing is better than filling the silence with unnecessary comments.</p><p>The card also lists Persistent Questioning among the things to avoid, and its reason is this lesson: &ldquo;Too many questions can make the member feel defensive and unwilling to discuss their problem further. Silence can be more helpful.&rdquo;</p><p><em>2.1 Set your tone makes the same point from the other side: a lack of pauses can make members feel you are less open to conversation, because pauses allow a chance for communication to develop.</em></p><h4>Changed from 2024</h4><p>Nothing. Two sentences in the source and two here. [C2] rewrites: 0.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "avoid-solving-it",
+          "title": "Avoid Solving It",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> Peer leaders may want to intervene and provide quick solutions, but this approach doesn&rsquo;t allow members to fully express their problems or their feelings about the situation.</p><p><strong>Why it is important:</strong> People rarely want advice, even when they ask for it. Often, they seek support or confirmation for solutions they&rsquo;ve already considered. If the listener assumes they know what the member should do, it can deceive the listener and cut off genuine understanding. Providing unsolicited solutions can prevent the member from exploring their feelings and reaching their own conclusions.</p><p><strong>How we use it:</strong> Instead of offering solutions, listen and help Badgers explore their emotions. After thoroughly exploring emotions, ask members what options they see and how comfortable they are with each option. Steer the conversation so that fellow Badgers can suggest possible solutions. Solutions proposed by the member will feel more personal and are more likely to be implemented.</p><p><strong>Example:</strong></p><ul><li>Member: &ldquo;I&rsquo;m really struggling with my coursework and don&rsquo;t know what to do.&rdquo;</li><li>Peer Leader: &ldquo;That sounds really tough. Tell me more about how it&rsquo;s affecting you. What options have you considered so far?&rdquo;</li></ul><h3>When a suggestion is fine</h3><p>The other two guides look like they disagree with this lesson. The Basic Listening Techniques card lists Suggest Cooperation and Plan of Action as things to do, and its own answer key marks &ldquo;What do you feel about joining a new club or group to meet people?&rdquo; &mdash; a suggestion the member never raised &mdash; as effective. Part 1 lists &ldquo;providing practical advice or tips&rdquo; among the ways fellow members can help.</p><p><strong>Two things separate a suggestion that helps from one that shuts the conversation down.</strong></p><p><strong>Sequence.</strong> This lesson&rsquo;s own instruction is <em>after thoroughly exploring emotions</em>. The suggestion that gets marked down in Part 2&rsquo;s check &mdash; &ldquo;Why don&rsquo;t you try using a planner to organize your time better?&rdquo; &mdash; arrives before anything has been explored. The one the card marks effective arrives after a whole conversation about feeling isolated.</p><p><strong>Ownership.</strong> The plan is the member&rsquo;s. Suggest Cooperation is phrased as &ldquo;perhaps we can figure out what you might want to do,&rdquo; which offers to work it out together rather than handing over the answer.</p><p>Neither guide is wrong. They are describing the same move at different points in a conversation.</p><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>&ldquo;Can you tell me more about how it&rsquo;s affecting you?&rdquo;</td><td>&ldquo;Tell me more about how it&rsquo;s affecting you.&rdquo;</td><td>An exploration question.</td></tr><tr><td>Nothing addressed the clash with the card and with Part 1</td><td>The &ldquo;When a suggestion is fine&rdquo; section</td><td>Two keyed answers in the 2024 material point in opposite directions on structurally identical moves. Both survive; the sequence-and-ownership test is what reconciles them.</td></tr></tbody></table><p>[C2] rewrites: 1. This is the one place in the track where a resolution reconciles two 2024 answer keys rather than correcting either. 6.1 Sum up and plan and 6.2 Support each other both carry a pointer here.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l1q3-1",
+          "q": "Is this an open or closed question? “Tell me more about how that made you feel.”",
+          "options": [
+            "Open",
+            "Closed"
+          ],
+          "answer": 0,
+          "why": "Open. It invites the member to elaborate on their feelings.",
+          "whyWrong": "This requires more than a yes-or-no answer, so it is open.",
+          "src": "This module · Ask open questions"
+        },
+        {
+          "id": "l1q3-2",
+          "q": "Is this an open or closed question? “Did that make you feel upset?”",
+          "options": [
+            "Open",
+            "Closed"
+          ],
+          "answer": 1,
+          "why": "Closed. It can be answered with yes or no. A reflection keeps the conversation open: “It sounds like that made you feel upset.”",
+          "whyWrong": "This can be answered with one word, so it is closed. Try a reflection: “It sounds like that made you feel upset.”",
+          "src": "This module · Ask open questions"
+        },
+        {
+          "id": "l1q3-3",
+          "q": "Is this an open or closed question? “What was going through your mind when that happened?”",
+          "options": [
+            "Open",
+            "Closed"
+          ],
+          "answer": 0,
+          "why": "Open. It invites the member to reflect on their thoughts.",
+          "whyWrong": "This requires the member to describe their thoughts, so it is open.",
+          "src": "This module · Ask open questions"
+        },
+        {
+          "id": "l1q3-4",
+          "q": "Is this an open or closed question? “Do you want to talk more about that?”",
+          "options": [
+            "Open",
+            "Closed"
+          ],
+          "answer": 1,
+          "why": "Closed. It requires only a yes-or-no response and does not invite more detail.",
+          "whyWrong": "This can be answered with one word, so it is closed.",
+          "src": "This module · Ask open questions"
+        },
+        {
+          "id": "l1q3-5",
+          "q": "Is this an open or closed question? “How did that experience affect you?”",
+          "options": [
+            "Open",
+            "Closed"
+          ],
+          "answer": 0,
+          "why": "Open. It invites the member to explain the experience’s impact.",
+          "whyWrong": "This requires the member to explain an effect, so it is open.",
+          "src": "This module · Ask open questions"
+        },
+        {
+          "id": "l1q3-6",
+          "q": "Is this an open or closed question? “Are you feeling better now?”",
+          "options": [
+            "Open",
+            "Closed"
+          ],
+          "answer": 1,
+          "why": "Closed. It can be answered with yes or no. Ask, “How are you feeling now?” to keep it open.",
+          "whyWrong": "This can be answered with one word, so it is closed. “How are you feeling now?” asks the same thing openly.",
+          "src": "This module · Ask open questions"
+        },
+        {
+          "id": "l1q3-7",
+          "q": "Is this an open or closed question? “What are some of the challenges you’ve been facing recently?”",
+          "options": [
+            "Open",
+            "Closed"
+          ],
+          "answer": 0,
+          "why": "Open. It invites the member to describe current challenges.",
+          "whyWrong": "This requires the member to describe challenges, so it is open.",
+          "src": "This module · Ask open questions"
+        },
+        {
+          "id": "l2q4-1",
+          "q": "Casey says balancing a part-time job, coursework, and personal life feels overwhelming. Which response is most effective?",
+          "options": [
+            "“You should drop some of your extracurricular activities. That will give you more time to study.”",
+            "“It sounds like you’re dealing with a lot right now. Tell me more about what’s been the most challenging for you.”",
+            "“I understand. Maybe you just need to work harder and push through it.”",
+            "“Why don’t you try using a planner to organize your time better?”"
+          ],
+          "answer": 1,
+          "why": "The response avoids a quick solution, acknowledges Casey’s experience, and invites them to identify the most difficult part.",
+          "whyWrong": [
+            "This offers a solution before understanding Casey’s situation and may feel dismissive.",
+            "",
+            "This dismisses Casey’s strain and implies they are not already working hard enough.",
+            "This prescribes a solution before exploring Casey’s feelings and needs."
+          ],
+          "src": "This module · Avoid solving it"
+        }
+      ]
+    },
+    {
+      "id": "harder-moments",
+      "title": "Harder Moments",
+      "blurb": "Respond when a conversation stalls.",
+      "photo": "redgym-red.png",
+      "minutes": 10,
+      "accent": {
+        "ink": "#0F5C57",
+        "tint": "#D9F0EC",
+        "dot": "#33A093"
+      },
+      "outcome": "Learn how to refocus a conversation during challenging moments.",
+      "standard": "You have something to do when a conversation stops moving.",
+      "inPersonCount": 0,
+      "related": [],
+      "cites": [],
+      "sections": [
+        {
+          "id": "say-theyre-not-alone",
+          "title": "Say They’re Not Alone",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> Norming is a way to affirm the members&rsquo; reality by reassuring them that their feelings and experiences are shared by others.</p><p><strong>Why it is important:</strong> Norming helps members feel comfortable and validates their views. This can build rapport and encourage members to open up more, which aids in thoroughly discussing and addressing their problems.</p><p><strong>How we use it:</strong> When a member is overwhelmed by an emotion and feels alone in their experience, we use norming to assure them they are not alone. It can also be used to dispel myths about resources such as psychological services and tutoring.</p><p><strong>Note:</strong> The goal is not to invalidate the member&rsquo;s experience but to let them know they are not alone and that others have successfully navigated similar experiences.</p><p><strong>Example:</strong></p><ul><li>Member: &ldquo;I just feel so stupid at Wisconsin. I had no idea that it was going to be this hard.&rdquo;</li><li>Peer Leader: &ldquo;I get it, starting here can be really tough. A lot of people feel the same way. What specifically has been difficult for you?&rdquo;</li></ul><p>Notice the order in that reply. The feeling is met first, the commonality comes second, and the last question brings it back to this member. <strong>Norming works after someone feels heard and not before</strong> &mdash; which is why <strong>Validate</strong> comes first in this track.</p><p><strong>Good Phrases:</strong> &ldquo;It is understandable,&rdquo; &ldquo;It is common,&rdquo; &ldquo;It is reasonable.&rdquo;</p><p><strong>Avoid:</strong> &ldquo;It is normal,&rdquo; as being depressed or other behaviors may not be considered typical for how this person has responded to similar stressors in the past.</p><h3>Norming is not reassurance</h3><p>The Basic Listening Techniques card lists Reassurance among the things to avoid, with the examples <em>&ldquo;I wouldn&rsquo;t worry about that&rdquo;</em> and <em>&ldquo;Everything will be all right.&rdquo;</em> Norming looks like reassurance and is not. The difference is tense.</p><p><strong>Reassurance predicts the future.</strong> It tells someone how their situation turns out, which you do not know.</p><p><strong>Norming reports the present.</strong> Other people have felt this. That is a fact about now, and it leaves the conversation open.</p><p>The same test explains a response Part 1 marks ineffective: <em>&ldquo;You&rsquo;re not alone; everyone goes through this kind of thing, I know you&rsquo;ll get through it.&rdquo;</em> The first half is norming. The last five words are a prediction.</p><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>The example stood alone</td><td>Followed by two sentences naming the order inside it, and pointing back to <strong>Validate</strong></td><td><strong>C1.</strong> Part 1 restricts normalizing and Part 2 teaches it. The timing rule is the resolution and both lessons carry half of it. Nothing in the example itself was altered</td></tr><tr><td>Nothing addressed the clash with Reassurance</td><td>A short section on the tense test</td><td><strong>C8.</strong> Reassurance is a DON&rsquo;T on the card while this lesson&rsquo;s whole move is &ldquo;they are not alone.&rdquo; Without the distinction a reader meets two rules that cancel</td></tr><tr><td>Nothing addressed Part 1&rsquo;s verdict on &ldquo;You&rsquo;re not alone&rdquo;</td><td>One paragraph naming which five words make it fail</td><td><strong>C13.</strong> Part 1&rsquo;s answer key marks the sentence ineffective; Part 2 prescribes the first half of it. This is the sharpest collision in the source material</td></tr></tbody></table><p>[C2] rewrites: 0. The lesson body is otherwise transcribed word for word.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "norming-quick-check",
+          "title": "Norming or Reassurance?",
+          "mode": "purple",
+          "activity": true,
+          "steps": false,
+          "cites": [],
+          "html": "<p>Someone tells you they have been struggling since a family member got ill.</p><p>A. &ldquo;That&rsquo;s a lot to be carrying. Plenty of people here are dealing with something at home that nobody sees. What&rsquo;s been hardest?&rdquo;</p><p>B. &ldquo;That&rsquo;s really hard, but families get through these things. You&rsquo;ll be okay.&rdquo;</p><p>Which is norming and which is reassurance?</p><p>A: A is norming. It meets the feeling, says something true about other people now, and comes back to this person &mdash; the same three-part shape as the Wisconsin example above.</p><p>B is reassurance. &ldquo;Families get through these things&rdquo; and &ldquo;you&rsquo;ll be okay&rdquo; are claims about how it turns out. The listening card lists Reassurance among the things to avoid, because it can convey that the member&rsquo;s feelings are not important.</p>"
+        },
+        {
+          "id": "reframe",
+          "title": "Reframe",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> Reframing is rephrasing what the member has said in a more positive light.</p><p><strong>Why it is important:</strong></p><ul><li><strong>Negative:</strong> Members may focus on the negative aspects of their situations and ignore the positives.</li><li><strong>Positive:</strong> Providing a different perspective can help members see other options and opportunities available to them.</li><li><strong>Neutral:</strong> Neutral statements tend to be more accurate and fair, which can be beneficial.</li></ul><p><strong>How we use it:</strong> Reframing offers a more positive way to evaluate internal or external events. Suggest looking at the situation from an outsider&rsquo;s perspective or from the viewpoint of a family member or friend.</p><p><strong>Example:</strong></p><ul><li>Member: &ldquo;I think my friend confronted me because she hates me.&rdquo;</li><li>Peer Leader: &ldquo;I can see how feeling like your friend hates you would be really painful. How do you feel about the possibility that she confronted you because she truly cares about you and wants to support you?&rdquo;</li></ul><p><em>The Basic Listening Techniques card lists <strong>Agreement and Disagreement</strong> among the things to avoid, because agreeing or disagreeing turns the conversation into a discussion of your views rather than theirs. Reframing is not that. Look at the shape of the example: it acknowledges the pain first, then offers a possibility for the member to weigh. It never asserts that the friend cares.</em></p><p><em>Reframing works after rapport exists, for the same reason 3.3 Accept their reality says correcting someone early can alienate them.</em></p><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>Nothing addressed the clash with the card</td><td>One cross-reference naming the difference</td><td><strong>C10.</strong> Without it, a reader learns not to offer their view and then meets a lesson that appears to do exactly that. The 2024 example already gets this right; the note says why</td></tr></tbody></table><p>[C2] rewrites: 0.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "nth-degree",
+          "title": "Nth Degree",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> A technique used to challenge the member to consider the best and worst outcomes of a situation.</p><p><strong>Why we use it:</strong> Members may fear facing a situation due to the dread of possible outcomes. By considering the worst possible outcome, it may not seem as scary anymore. Considering the best possible outcome forces them to think optimistically and not focus solely on negative possibilities.</p><p><strong>How we use it:</strong> The Nth degree is useful when a member is worried about an outcome. Ask questions like, &ldquo;What is the best thing that could possibly happen?&rdquo; and &ldquo;What is the worst thing that could possibly happen?&rdquo; Then, ask, &ldquo;What do you think will most likely happen, and how can you best prepare for that outcome?&rdquo;</p><p><strong>Remember:</strong> Do not forget to ask for the most likely outcome.</p><p><strong>Example:</strong></p><ul><li>Member: &ldquo;I&rsquo;m really worried about failing my final exam.&rdquo;</li><li>Peer Leader: &ldquo;What is the best thing that could possibly happen if you take this exam?&rdquo;</li><li>Member: &ldquo;I could pass with a good grade.&rdquo;</li><li>Peer Leader: &ldquo;And what is the worst thing that could happen?&rdquo;</li><li>Member: &ldquo;I might fail.&rdquo;</li><li>Peer Leader: &ldquo;What do you think is the most likely outcome, and how can you best prepare for that?&rdquo;</li></ul><p><em>All three questions here open with &ldquo;what,&rdquo; so they cannot be answered with one word. That is 4.1 Ask open questions doing its work &mdash; and the third one is the step the 2024 check shows a leader skipping.</em></p><h4>Changed from 2024</h4><p>Nothing in the lesson. [C2] rewrites: 0.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "refocus",
+          "title": "Refocus",
+          "mode": "blue",
+          "html": "<p><strong>What it is:</strong> Identifying a member&rsquo;s mixed message and exploring other ways of perceiving their situation.</p><p><strong>Why it is important:</strong> When a member is going around in circles with no resolution, bringing this to their attention can help focus the group. Also, if the member is not being cooperative and keeps repeating the same thing without considering alternatives, they might need self-reflection before continuing to share.</p><p><strong>How we use it:</strong> Calmly address the member and point out what concerns you about the group.</p><p><strong>Example:</strong></p><ul><li>Member: &ldquo;I keep trying different study methods, but none of them work.&rdquo;</li><li>Peer Leader: &ldquo;It sounds like you&rsquo;ve been trying hard to find a study method that works for you, but it&rsquo;s been frustrating. What kind of support or ideas were you hoping to get from sharing tonight?&rdquo;</li></ul><h3>The line between naming the loop and naming the person</h3><p>Part 2&rsquo;s own check has a peer leader say: <em>&ldquo;We&rsquo;ve talked about a lot of strategies tonight, and it seems like you&rsquo;re not open to trying new approaches. What were you hoping to get out of sharing tonight?&rdquo;</em></p><p>The answer key credits the leader for identifying the circular nature of the conversation and for being <em>&ldquo;clear and transparent about why the person is stuck.&rdquo;</em> Then it adds that the response <em>&ldquo;could be perceived as combative and potentially shutting down further sharing,&rdquo;</em> and offers a better one:</p><ul><li>&ldquo;Jordan, it sounds like you&rsquo;re really struggling to find a method that works for you. Can we explore together why these strategies haven&rsquo;t been effective and what you might be open to trying next?&rdquo;</li></ul><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>The lesson was called <strong>Redirection</strong>, and its own check called it <strong>Confrontation</strong></td><td><strong>Refocus</strong></td><td><strong>C3</strong>, ruled by Nicholas and upheld at D29. The Basic Listening Techniques card already uses <em>Redirection</em> for a different skill &mdash; handing a question back so the member answers it. &ldquo;Confrontation&rdquo; appears nowhere in the track, including in the check title, which becomes <strong>Refocus and the Nth Degree</strong></td></tr></tbody></table><p>[C2] rewrites: 0. Step 4&rsquo;s &ldquo;Can we explore together&hellip;?&rdquo; is kept under the existing Exploration exemption &mdash; it is a proposal, and a proposal is meant to be answerable with a word. The lesson body is otherwise transcribed word for word.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "refocus-quick-check",
+          "title": "Which Response Refocuses?",
+          "mode": "purple",
+          "activity": true,
+          "steps": false,
+          "cites": [],
+          "html": "<p>Someone has described the same argument with a housemate three times in twenty minutes, reaching the same place each time.</p><p>A. &ldquo;You keep coming back to this one, and I don&rsquo;t think you&rsquo;re really hearing what people are suggesting.&rdquo;</p><p>B. &ldquo;We&rsquo;ve been round this a few times tonight, and I can hear how stuck it feels. What were you hoping to get from bringing it here?&rdquo;</p><p>Which one refocuses?</p><p>A: B refocuses. It names the pattern, says back the effort, and asks what the member came for &mdash; the same shape as the study-methods example above.</p><p>A names the person. Part 2&rsquo;s answer key flags that shape as the one that shuts further sharing down. The observation underneath A may be accurate; accuracy is not the part that fails.</p>"
+        },
+        {
+          "id": "check-refocus-nth-degree",
+          "title": "Refocus and the Nth Degree",
+          "mode": "purple",
+          "activity": true,
+          "steps": false,
+          "cites": [],
+          "html": "<p>Not scored &mdash; think it through, then check your reasoning against the guide&rsquo;s.</p><p><strong>Scenario 1: Refocus.</strong> During a peer-support group session, a member named Jordan keeps talking about how they can&rsquo;t seem to find any effective study methods. The conversation has been going in circles for a while, and no resolution has been reached.</p><p>Peer Leader Response: &ldquo;We&rsquo;ve talked about a lot of strategies tonight, and it seems like you&rsquo;re not open to trying new approaches. What were you hoping to get out of sharing tonight?&rdquo;</p><p>Question: Identify what the peer leader did well and what they could have done better in this use of Refocus.</p><p><strong>Scenario 2: Nth Degree.</strong> In a peer-support group, a member named Alex shares their anxiety about an upcoming job interview, expressing fear of failure.</p><p>Peer Leader Response: &ldquo;What is the best thing that could possibly happen if you go to this interview?&rdquo; Alex responds, &ldquo;I could get the job.&rdquo; The leader then asks, &ldquo;And what is the worst thing that could happen?&rdquo; Alex replies, &ldquo;I might make a fool of myself and not get the job.&rdquo; The leader then asks, &ldquo;Well, have you prepared enough?&rdquo;</p><p>Question: Identify what the peer leader did well and what they could have done better in this use of the Nth degree technique.</p><p>1: Refocus. What the peer leader did well: the peer leader identified the circular nature of the conversation and pointed out that Jordan might not be open to new approaches. This helps to bring attention to the issue and can help refocus the discussion. The peer leader was also clear and transparent about why the person is stuck. What the peer leader could have done better: the response could be perceived as combative and potentially shutting down further sharing. A more supportive approach might be: &ldquo;Jordan, it sounds like you&rsquo;re really struggling to find a method that works for you. Can we explore together why these strategies haven&rsquo;t been effective and what you might be open to trying next?&rdquo;</p><p>2: Nth Degree. What the peer leader did well: the peer leader successfully guided Alex through considering the best and worst possible outcomes, helping them to visualize the range of possibilities. What the peer leader could have done better: the peer leader missed asking about the most likely outcome and how Alex can best prepare for it &mdash; and &ldquo;Well, have you prepared enough?&rdquo; is a closed question, which invites a yes rather than a plan. This step is crucial for practical planning and reducing anxiety. A better approach might be: &ldquo;What do you think is the most likely outcome, and how can you best prepare for that? What steps can you take to increase your confidence for the interview?&rdquo;</p>",
+          "src": "2024 check for understanding, retitled Refocus and the Nth Degree (C3)"
+        },
+        {
+          "id": "call-in-call-out",
+          "title": "Call In, Call Out",
+          "mode": "blue",
+          "html": "<p>A short one. The 2024 guides define these two and stop there.</p><p><strong>Calling in</strong><br>A communication method used when an individual wants to speak with another person, publicly or privately, about their behavior in a compassionate and patient way.</p><p><strong>Calling out</strong><br>A communication method generally focused on pointing out a mistake or disagreement instead of rectifying the damage caused.</p><p><em>Speaking to someone about their behaviour without putting the problem inside them is 5.4 Refocus, and its worked example is the closest thing in the track to calling someone in.</em></p><h4>Changed from 2024</h4><p>Nothing. <strong>D31:</strong> the section ships as its two definitions. The 2024 file carries a comment on this section reading &ldquo;Examples&rdquo; &mdash; somebody meant to add them and did not. The earlier plan was to write them. That was dropped: this is the one section in the whole track with no 2024 examples to inherit, so anything written here would be the most invented material in it, and a short true section beats a long invented one. The comment itself is removed. If Wellness &amp; Support want examples later, they are the right people to write them. [C2] rewrites: 0.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        }
+      ],
+      "quiz": [
+        {
+          "id": "l2q2-1",
+          "q": "Alex says, “I feel like I’m constantly failing at everything I do here.” Which response is most effective?",
+          "options": [
+            "“Many students feel the same way when they first start here. Maybe you’re just not managing your time well enough.”",
+            "“It’s understandable to feel stressed with all the demands. Could it be that you’re actually handling a lot and that stress is a sign of your dedication and hard work?”",
+            "“Feeling overwhelmed is common among students. Why don’t you take a break and stop worrying so much?”"
+          ],
+          "answer": 1,
+          "why": "The response uses norming to acknowledge that stress is common and reframing to recognize Alex’s dedication and effort.",
+          "whyWrong": [
+            "The response attempts to normalize Alex’s feelings but ends with a critique that may be demotivating.",
+            "",
+            "The response attempts to normalize Alex’s feelings but dismisses the concern by telling Alex to stop worrying."
+          ],
+          "src": "This module · Say they’re not alone & Reframe"
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Closing a Conversation",
+      "blurb": "Learn how to end a conversation clearly and supportively.",
+      "photo": "arch-red.png",
+      "minutes": 3,
+      "accent": {
+        "ink": "#4F4F7D",
+        "tint": "#E4E4F2",
+        "dot": "#4F4F7D"
+      },
+      "outcome": "Learn how to end a conversation clearly and supportively.",
+      "standard": "You can end a conversation somewhere, rather than having it stop.",
+      "inPersonCount": 0,
+      "related": [],
+      "cites": [],
+      "sections": [
+        {
+          "id": "sum-up-and-plan",
+          "title": "Sum Up and Plan",
+          "mode": "blue",
+          "html": "<p>A short one. Three entries from the Basic Listening Techniques card, which is where they also live. They belong together because they are what the end of a conversation looks like.</p><p><strong>Suggest Cooperation</strong><br>Offer to help the member work out their problem; e.g., &ldquo;Perhaps we can figure out what you might want to do about that situation.&rdquo;</p><p><strong>Summarization</strong><br>Sum up what has been discussed: e.g., &ldquo;You&rsquo;ve decided that&hellip;&rdquo;</p><p><strong>Plan of Action</strong><br>Encourage the member to formulate a plan of action they might follow: e.g., &ldquo;Have you considered what you might do if this happens again?&rdquo;</p><p><em>Read those three phrasings closely. Suggest Cooperation offers to work it out together rather than handing over the answer. Summarization gives back what the member decided, not what you would have decided. Plan of Action asks them to formulate it. <strong>The plan is theirs at every step</strong>, which is why none of this contradicts 4.4 Avoid solving it.</em></p><p><em>&ldquo;Have you considered what you might do if this happens again?&rdquo; can be answered with one word, and that is deliberate. It is a prompt rather than a probe, and one of the eight exemptions in 4.1.</em></p><h4>Changed from 2024</h4><p>Nothing. Three one-line entries in the source and three here (D43). [C2] rewrites: 0.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "support-each-other",
+          "title": "Support Each Other",
+          "mode": "blue",
+          "html": "<p>This one is not about what you do. It is about what everyone else in the room can do, and it is the answer to a question the 2024 guide asks after a worked example: <em>what does support look like?</em></p><p>The example is Alex, who has told the group they are anxious about a job interview and feel inadequate despite preparing.</p><p>Alex&rsquo;s fellow Badgers might be able to offer support by:</p><ul><li>Sharing their own experiences with similar feelings of anxiety and self-doubt.</li><li>Providing practical advice or tips for managing interview stress.</li><li>Offering words of encouragement.</li></ul><p>They can also help by reminding Alex of their strengths and past successes, creating a positive and supportive environment that reinforces their confidence.</p><p>Additionally, they can offer to practice mock interviews with them to help build their confidence and reduce anxiety.</p><h3>Why advice is on that list</h3><p><em>&ldquo;Providing practical advice or tips&rdquo;</em> sits second, and 4.4 Avoid solving it says people rarely want advice even when they ask for it. Both are true, and the difference is where in the conversation they happen.</p><p>Everything on this list comes <strong>after</strong> Alex has been heard &mdash; after the reflecting, the validation and the questions in the worked example that precedes it. Advice offered there is a group responding to someone whose situation they now understand. Advice offered first is a group deciding it already knows.</p><p>The other difference is who is speaking. A member offering what worked for them is peer support doing exactly what it exists for. A facilitator doing the same thing steers the room.</p><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>Filed as part of the check on Reflecting, Member&rsquo;s Reality and Rapport</td><td>Its own lesson</td><td>It is teaching content, not a check. It says what good support looks like from the group, which nothing else in the track covers, and it was only in a quiz because it followed one</td></tr><tr><td>Pronoun disagreement inside one paragraph (Alex referred to as &ldquo;they&rdquo; throughout, then &ldquo;his confidence&rdquo;/&ldquo;build his confidence&rdquo;)</td><td>&ldquo;their confidence&rdquo; throughout</td><td>Pronoun disagreement inside one paragraph</td></tr><tr><td>&ldquo;they can offer to practice mock interviews with their to help&rdquo;</td><td>&ldquo;with them to help&rdquo;</td><td>A dropped word</td></tr><tr><td>Nothing addressed advice appearing here and being warned against in Part 2</td><td>The &ldquo;Why advice is on that list&rdquo; section</td><td><strong>C16</strong>, ruled at D22. Same resolution as 4.4 Avoid solving it, stated once from each side</td></tr></tbody></table><p>[C2] rewrites: 0.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        }
+      ],
+      "quiz": []
+    },
+    {
+      "id": "basic-listening-techniques",
+      "title": "Basic Listening Techniques",
+      "blurb": "Review the 18 recommended techniques and 11 practices to avoid in the 2024 order.",
+      "photo": "sciencehall-red.png",
+      "minutes": 6,
+      "accent": {
+        "ink": "#6B5A2E",
+        "tint": "#EFE7D2",
+        "dot": "#A99A6F"
+      },
+      "outcome": "Identify listening techniques and distinguish them from similar unhelpful responses.",
+      "standard": "You can name which technique you just used, and which DON’T it is easy to confuse it with.",
+      "inPersonCount": 0,
+      "related": [],
+      "cites": [],
+      "sections": [
+        {
+          "id": "blt-dos",
+          "title": "DOs",
+          "mode": "blue",
+          "html": "<p>Additional DOs and DON&rsquo;Ts for Peer Leaders in a Peer-Support Group.</p><p>One page, in the 2024 order. The twenty-nine names are the 2024 names. Six of these have their own lesson; the rest live only here. Lines in <em>italics</em> are 2026 cross-references and are the only additions.</p><h3>DOs</h3><p><strong>1. Acceptance</strong><br>Show that you hear and follow their flow of thought by using words and phrases like &ldquo;Yes,&rdquo; &ldquo;uh-huh,&rdquo; &ldquo;I hear what you&rsquo;re saying.&rdquo; These are called minimal encouragers, which are small actions or phrases that keep the conversation going.</p><p><em>See also 2.4 Nod out loud.</em></p><p><strong>2. Unconditional Invitation</strong><br>Suggest that you are ready and willing to listen: e.g., &ldquo;I&rsquo;m here to listen.&rdquo;</p><p><em>Taught in 2.6 Open the conversation.</em></p><p><strong>3. General Opening</strong><br>Encourage the member to begin by using a broad opening like, &ldquo;Is there something you&rsquo;d like to talk about?&rdquo;</p><p><em>Taught in 2.6 Open the conversation. The question is closed on purpose &mdash; it is an invitation, and one of the eight exemptions to the rule in 4.1.</em></p><p><strong>4. Encouragement to Continue</strong><br>Use responses like &ldquo;Go on,&rdquo; &ldquo;Really?&rdquo; &ldquo;What happened next?&rdquo;</p><p><strong>5. Place the Event in Time or Sequence</strong><br>Help place the event in perspective by asking, &ldquo;What seemed to lead up to this?&rdquo; &ldquo;When did this happen?&rdquo;</p><p><strong>6. Silence</strong><br>Be comfortable with silence and allow the members time to open up at their own pace. Saying nothing is better than filling the silence with unnecessary comments.</p><p><em>Taught in 4.3 Sit in the silence.</em></p><p><strong>7. Make Observations</strong><br>Verbalize what you perceive without asking questions that might cut off communication: &ldquo;Something seems to be bothering you,&rdquo; &ldquo;You sound angry.&rdquo;</p><p><strong>8. Description of Feeling</strong><br>Encourage the member to describe their feelings: e.g., &ldquo;What does it feel like when you&hellip;&rdquo; &ldquo;What does the pain feel like?&rdquo;</p><p><strong>9. Comparison</strong><br>Ask the member to think of similarities and differences in their experience: &ldquo;Has anything like this ever happened before?&rdquo; &ldquo;How did you handle it last time compared to today?&rdquo;</p><p><em>The first question is closed on purpose &mdash; it checks a fact so the open follow-up has somewhere to go. One of the eight exemptions in 4.1.</em></p><p><strong>10. Restatement</strong><br>Repeat the main idea the member is presenting to clarify: e.g., Member: &ldquo;I can&rsquo;t sleep.&rdquo; / Listener: &ldquo;You have trouble sleeping.&rdquo;</p><p><em>This is the first of the four techniques in 3.1 Reflect.</em></p><p><strong>11. Redirection</strong><br>Help the member accept their own feelings and responsibility by using reflective questioning: Member: &ldquo;Do you think I should talk to my boyfriend?&rdquo; / Peer Leader: &ldquo;What do you think is the best thing to do?&rdquo; or &ldquo;How do you feel about talking to him?&rdquo;</p><p><em>Not the same as 5.4 Refocus. This one hands a question back so the member answers it. Refocus names a conversation that has stopped moving. Part 2 called both of them Redirection; this one keeps the name.</em></p><p><strong>12. Focusing</strong><br>Concentrate on a single subject at a time, especially after the member has vented. e.g., &ldquo;Let&rsquo;s look at one thing at a time&hellip;&rdquo; &ldquo;This point is important. Why don&rsquo;t we look at that first?&rdquo;</p><p><em>Not the same as 1.3 Stay calm, which Part 2 headed &ldquo;Focus / Mindfulness.&rdquo; This one is about the conversation having one subject. That one is about setting your own reaction aside.</em></p><p><strong>13. Exploration</strong><br>Try to explore the subject in more depth without pressuring the member to get a clearer picture: e.g., &ldquo;Tell me more about that.&rdquo; &ldquo;Could you describe that further?&rdquo;</p><p><em>The second phrasing asks permission to go deeper, so it is one of the eight exemptions in 4.1.</em></p><p><strong>14. Clarification</strong><br>If you do not understand something the member has said or if it seems vague, ask for clarification: e.g., &ldquo;I&rsquo;m not sure I understand.&rdquo; &ldquo;Could you explain that a little more?&rdquo; &ldquo;Are you saying that&hellip;?&rdquo;</p><p><em>Both questions are exemptions in 4.1. The last one&rsquo;s whole job is to be answerable yes or no.</em></p><p><strong>15. Encouragement to Evaluate</strong><br>Encourage the member to explore their experience: e.g., &ldquo;What do you feel about&hellip;?&rdquo;</p><p><strong>16. Suggest Cooperation</strong><br>Offer to help the member work out their problem; e.g., &ldquo;Perhaps we can figure out what you might want to do about that situation.&rdquo;</p><p><em>Taught in 6.1 Sum up and plan. Note the shape: it offers to work it out together rather than offering the answer. That is the line 4.4 Avoid solving it draws.</em></p><p><strong>17. Summarization</strong><br>Sum up what has been discussed: e.g., &ldquo;You&rsquo;ve decided that&hellip;&rdquo;</p><p><em>Taught in 6.1 Sum up and plan.</em></p><p><strong>18. Plan of Action</strong><br>Encourage the member to formulate a plan of action they might follow: e.g., &ldquo;Have you considered what you might do if this happens again?&rdquo;</p><p><em>Taught in 6.1 Sum up and plan. The question is a prompt rather than a probe, and one of the eight exemptions in 4.1.</em></p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "blt-donts",
+          "title": "DON’Ts: Avoid",
+          "mode": "blue",
+          "html": "<h3>DON&rsquo;Ts &mdash; Avoid</h3><p><strong>1. Reassurance</strong><br>Reassuring words can convey that the member&rsquo;s feelings are not important, potentially stifling their concerns: e.g., &ldquo;I wouldn&rsquo;t worry about that,&rdquo; &ldquo;Everything will be all right.&rdquo;</p><p><em>This is not the same as 5.1 Say they&rsquo;re not alone. Reassurance predicts the future. Norming reports the present.</em></p><p><strong>2. Approval</strong><br>Indicating that what the member says or feels is good limits their expression and may cause them to seek praise rather than explore their feelings.</p><p><em>3.2 Validate does say it is helpful to thank someone for speaking up. That praises the act of speaking. This entry is about praising the content of what was said.</em></p><p><strong>3. Rejection</strong><br>Refusing to consider or showing contempt for the member&rsquo;s ideas or behavior will limit their ability to open up: e.g., &ldquo;I don&rsquo;t want to hear about that,&rdquo; &ldquo;That&rsquo;s a stupid idea.&rdquo;</p><p><strong>4. Disapproval</strong><br>Judging or denouncing the member&rsquo;s behaviors or thoughts can cut off communication: e.g., &ldquo;You should not have done that,&rdquo; &ldquo;You shouldn&rsquo;t feel/think that.&rdquo;</p><p><strong>5. Agreement and Disagreement</strong><br>Agreeing or disagreeing with the member turns the conversation into a discussion of your views, rather than theirs: e.g., &ldquo;That&rsquo;s right,&rdquo; &ldquo;That&rsquo;s wrong,&rdquo; &ldquo;I don&rsquo;t believe that.&rdquo;</p><p><em>5.2 Reframe is not this. Reframing offers a possibility for the member to weigh; it never asserts one.</em></p><p><strong>6. Persistent Questioning</strong><br>Too many questions can make the member feel defensive and unwilling to discuss their problem further. Silence can be more helpful.</p><p><em>4.2 Ask the right question supplies six questions. They are options to pick from, not a sequence to work through &mdash; this entry is why.</em></p><p><strong>7. Challenging</strong><br>Demanding proof from the member pushes them to defend their viewpoint: e.g., &ldquo;You really don&rsquo;t want to do that,&rdquo; &ldquo;You really don&rsquo;t mean that.&rdquo;</p><p><strong>8. Defensiveness</strong><br>Defending yourself if the member is abusive or aggressive can escalate the situation. Instead, redirect the focus back to the member: e.g., &ldquo;This seems really upsetting for you.&rdquo;</p><p><em>Taught in 1.3 Stay calm.</em></p><p><strong>9. Requesting Explanations</strong><br>Asking the member to explain why they feel a certain way can cut off their exploration of thoughts or feelings: e.g., &ldquo;Why do you think/feel that way?&rdquo;</p><p><strong>10. Putting Down Feelings</strong><br>Belittling the member&rsquo;s feelings shows a lack of empathy.</p><p>For example:</p><ul><li>Member: &ldquo;I&rsquo;ll never find another boyfriend.&rdquo;</li><li>Peer Leader: &ldquo;You&rsquo;re young. You&rsquo;ll find someone else.&rdquo;</li></ul><p>Instead, try:</p><ul><li>Peer Leader: &ldquo;It sounds like you&rsquo;re feeling really sad and hopeless right now. Tell me more about what you&rsquo;re going through.&rdquo;</li></ul><p><strong>11. Using Denial</strong><br>Refusing to acknowledge a problem exists stops communication: e.g., Member: &ldquo;I&rsquo;m worthless.&rdquo; / Listener: &ldquo;You can&rsquo;t really mean that.&rdquo;</p><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>DO 8: &ldquo;Can you describe the pain?&rdquo;</td><td>&ldquo;What does the pain feel like?&rdquo;</td><td><strong>C2.</strong> An exploration question, and the entry already offers an open first phrasing</td></tr><tr><td>DON&rsquo;T 10: &ldquo;Can you tell me more about what you&rsquo;re going through?&rdquo;</td><td>&ldquo;Tell me more about what you&rsquo;re going through.&rdquo;</td><td><strong>C2.</strong> An exploration question</td></tr><tr><td>No cross-references</td><td>17 italic lines</td><td><strong>C4, C8, C9, C10, C20</strong>, plus the two name collisions (Redirection/Refocus, Focusing/Stay calm) and the six entries that are also lessons. A reader who meets Reassurance here and Norming in module 5 otherwise meets two rules that cancel</td></tr></tbody></table><p>[C2] rewrites: 2. All 18 DOs and all 11 DON&rsquo;Ts appear by name with their 2024 examples. Nothing was reordered, regrouped or renamed.<p><strong>Where the eight exemptions live.</strong> Six of them are on this page &mdash; DO 3, DO 9, DO 13, DO 14 (twice) and DO 18. Each carries its exception in the italic line, so a reader coming here from 4.1 does not see six apparent violations of a rule they just learned. The other two are in Part 2&rsquo;s Asking Appropriate Questions and Part 1&rsquo;s Reflecting.</p></p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        }
+      ],
+      "quiz": [
+        {
+          "id": "lcq3-1",
+          "q": "During a group session, Sara says she feels overwhelmed by coursework and constantly behind. Which response is least helpful?",
+          "options": [
+            "“I hear you. It’s really tough to keep up sometimes.”",
+            "“Why do you think you’re struggling so much?”",
+            "“Tell me more about what you’re finding challenging.”"
+          ],
+          "answer": 1,
+          "why": "This is Requesting Explanations, one of the DON’Ts. Asking why may make Sara defensive and discourage further sharing.",
+          "whyWrong": [
+            "This is Acceptance, one of the DOs. It acknowledges Sara’s feelings with empathy.",
+            "",
+            "This is Exploration, one of the DOs. It invites Sara to share more."
+          ],
+          "src": "Reference: Basic Listening Techniques"
+        },
+        {
+          "id": "lcq3-2",
+          "q": "Mike explains that a recent breakup has affected his self-esteem. Which response is least helpful?",
+          "options": [
+            "“It sounds like you’re really hurting right now. What does it feel like when you think about the breakup?”",
+            "“You’ll get over it soon. Everyone does.”",
+            "“Has anything like this ever happened before? How did you handle it last time?”"
+          ],
+          "answer": 1,
+          "why": "This is Reassurance, one of the DON’Ts. It minimizes Mike’s feelings and predicts an outcome instead of staying with his experience.",
+          "whyWrong": [
+            "This is Description of Feeling, one of the DOs. It acknowledges Mike’s pain and invites him to explore it.",
+            "",
+            "This is Comparison, one of the DOs. It invites Mike to reflect on past experiences and coping strategies."
+          ],
+          "src": "Reference: Basic Listening Techniques"
+        },
+        {
+          "id": "lcq3-3",
+          "q": "Jamie says they feel isolated and disconnected from friends. Which response is least helpful?",
+          "options": [
+            "“Focusing on this will not help. You should go out and make new friends.”",
+            "“It sounds like you’re feeling really isolated and lonely. I’m here to listen.”",
+            "“What do you feel about joining a new club or group to meet people?”"
+          ],
+          "answer": 0,
+          "why": "This is Rejection and Disapproval, two of the DON’Ts. It dismisses Jamie’s feelings and offers advice instead of listening.",
+          "whyWrong": [
+            "",
+            "This is Unconditional Invitation, one of the DOs. It acknowledges Jamie’s feelings and offers to listen.",
+            "This uses Encouragement to Evaluate and Suggest Cooperation, two of the DOs. Because Jamie has already been heard, the response can invite them to consider options."
+          ],
+          "src": "Reference: Basic Listening Techniques"
+        }
+      ]
+    },
+    {
+      "id": "theoretical-frameworks",
+      "title": "Theoretical Frameworks",
+      "blurb": "Review Kolb’s experiential learning model and Tuckman’s stages of group development.",
+      "photo": "musichall-red.png",
+      "minutes": 4,
+      "accent": {
+        "ink": "#075A78",
+        "tint": "#D8EDF5",
+        "dot": "#0479A8"
+      },
+      "outcome": "Use group-development stages to understand group dynamics.",
+      "standard": "You can place what is happening in a group inside a stage, without needing to name it out loud.",
+      "inPersonCount": 0,
+      "related": [],
+      "cites": [],
+      "sections": [
+        {
+          "id": "kolbs-model",
+          "title": "Kolb’s Model of Experiential Learning",
+          "mode": "blue",
+          "html": "<p>Background rather than a lesson. Neither of these is a move you make in a conversation; both describe what is happening around one. Useful to anyone running a group across a semester.</p><h3>Kolb&rsquo;s Model of Experiential Learning</h3><ul><li><strong>Concrete Experience:</strong> Engaging in the activity.</li><li><strong>Reflective Observation:</strong> Discussing what happened during the activity.</li><li><strong>Abstract Conceptualization:</strong> Applying the insights from the activity to other areas of life.</li><li><strong>Active Experimentation:</strong> Implementing new behaviors based on these insights.</li></ul><p><strong>Example in Practice:</strong></p><ul><li><strong>Concrete Experience:</strong> Members participate in mindfulness exercises.</li><li><strong>Reflective Observation:</strong> After the exercises, members discuss their experiences and feelings.</li><li><strong>Abstract Conceptualization:</strong> They identify how mindfulness can reduce stress in various life situations.</li><li><strong>Active Experimentation:</strong> Members commit to practicing mindfulness techniques in their daily routines and share their progress in future meetings.</li></ul>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        },
+        {
+          "id": "tuckmans-stages",
+          "title": "Tuckman’s Stages of Group Development",
+          "mode": "blue",
+          "html": "<h3>Tuckman&rsquo;s Stages of Group Development</h3><ul><li><strong>Forming:</strong> Group members get to know each other.</li><li><strong>Storming:</strong> Conflicts and challenges arise as people express different views.</li><li><strong>Tuckman&rsquo;s Norming:</strong> The group starts to work more cohesively.</li><li><strong>Performing:</strong> The group works effectively towards shared goals.</li><li><strong>Adjourning:</strong> The group disbands after achieving its goals, which can be an emotional phase requiring closure.</li></ul><p><strong>Example in Practice:</strong></p><ul><li><strong>Forming:</strong> Members introduce themselves and share their reasons for joining the group.</li><li><strong>Storming:</strong> Some members disagree on the best strategies to raise awareness, leading to discussions and conflicts.</li><li><strong>Tuckman&rsquo;s Norming:</strong> The group establishes common goals and agrees on a strategy to move forward.</li><li><strong>Performing:</strong> The group successfully implements a campus-wide mental health campaign.</li><li><strong>Adjourning:</strong> After the campaign, the group holds a final meeting to celebrate their success, reflect on their journey, and say goodbye, providing emotional closure.</li></ul><h4>Changed from 2024</h4><table><thead><tr><th>Was</th><th>Now</th><th>Why</th></tr></thead><tbody><tr><td>Tuckman&rsquo;s third stage was labelled <strong>Norming</strong></td><td><strong>Tuckman&rsquo;s Norming</strong></td><td><strong>C7.</strong> Part 2 teaches Norming as a skill and, eleven headings later, teaches a Tuckman stage with the same name meaning something entirely different. Two words keep them apart. The skill is 5.1 Say they&rsquo;re not alone</td></tr><tr><td>The whole block sat <strong>between</strong> the Norming and Reframing check&rsquo;s question and its answers</td><td>Its own reference page</td><td>A reader working through that check hit two pages of unrelated theory before reaching the answers</td></tr></tbody></table><p>[C2] rewrites: 0. Both frameworks and both worked examples are otherwise transcribed whole.</p>",
+          "activity": false,
+          "cites": [],
+          "steps": false
+        }
+      ],
+      "quiz": []
+    }
+  ]
+}

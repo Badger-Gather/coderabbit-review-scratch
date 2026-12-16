@@ -1,0 +1,1987 @@
+{
+ "id": "compliance",
+ "title": "Organizational & GSSF Compliance",
+ "subtitle": "Staff Training: Organizational & GSSF Compliance",
+ "heroPhoto": "hero-craftnight.jpg",
+ "heroAlt": "Lilly Martin at a laptop",
+ "purposeTitle": "Training Purpose",
+ "purposeHtml": "<p>This training establishes requirements for consistent operations, student support, organizational protection, and GSSF compliance.</p>",
+ "ackTitle": "Acknowledgement",
+ "ackHtml": "<p>At the end of training, each employee should acknowledge that they:</p><ul><li>Received access to the governing documents</li><li>Understand their position description</li><li>Understand what work may be billed</li><li>Understand timekeeping requirements</li><li>Understand attendance and program-documentation requirements</li><li>Know where organizational files must be stored</li><li>Understand official email and media procedures</li><li>Understand privacy and peer-support boundaries</li><li>Understand purchasing and property rules</li><li>Know how to report a concern</li><li>Understand that violations may affect good standing or continued employment</li></ul>",
+ "ackButton": "I Acknowledge",
+ "ackNote": "Acknowledgment is self-reported and recorded for the current academic year.",
+ "modules": [
+  {
+   "id": "overview",
+   "title": "Start Here",
+   "blurb": "Governing documents, the GSSF, how decisions get made, and the mission the funding is tied to.",
+   "photo": "mod-overview.jpg",
+   "minutes": 3,
+   "sections": [
+    {
+     "id": "s6",
+     "title": "Our Governing Documents",
+     "mode": "blue",
+     "html": "<p>Badger Supports is governed by internal and external policies.</p><p>These include (in order of control):</p><ul><li><a href=\"https://policy.wisc.edu/\" target=\"_blank\" rel=\"noopener\">UW-Madison Policy </a>- applicable Federal, State Laws</li><li><a href=\"https://policy.wisc.edu/library/UW-2115\" target=\"_blank\" rel=\"noopener\">ASM Policy</a></li><li><a href=\"http://policy.badgersupports.org\" target=\"_blank\" rel=\"noopener\">Badger Supports Constitution</a></li><li><a href=\"http://policy.badgersupports.org\" target=\"_blank\" rel=\"noopener\">Badger Supports Bylaws</a></li><li><a href=\"http://policy.badgersupports.org\" target=\"_blank\" rel=\"noopener\">Governing Board policies</a></li><li>Internal guides and procedures</li><li>Employee position descriptions</li></ul><p>*University requirements take priority when they conflict with an internal rule</p><p>*The most restrictive policies should be applied first.</p><p>Find our internal governing documents at <a href=\"http://policy.badgersupports.org\" target=\"_blank\" rel=\"noopener\">policy.badgersupports.org</a></p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "Badger Supports Governing Documents",
+       "url": "https://policy.badgersupports.org"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s8",
+     "title": "Student Decision-Making",
+     "mode": "purple",
+     "html": "<p>Decisions in Badger Supports are made by the Governing Board (composed of Directors and Associate Directors) and Executive Board (Executive Director &amp; Managing Director).</p><p>As an employee, you should to follow decisions made by the Governing Board and Executive Board within their respective authority. These leadership bodies are entrusted with the stewardship of Badger Supports and make decisions by considering the organization’s mission and strategic priorities, financial stewardship, grant compliance, and risk management, and the best interests of the students we serve.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s81",
+     "title": "Advisors",
+     "mode": "purple",
+     "html": "<p>Badger Supports currently has two advisors: a Faculty Advisor and Alumni Advisor. Both serve important roles in supporting continuity, leadership development, and responsible peer support practices.</p><p>The Faculty Advisor also reviews, supports, and approves Peer Support training.</p><p>Faculty Advisor: <a href=\"https://www.uhs.wisc.edu/staff/donovan-valerie/\" target=\"_blank\" rel=\"noopener\">Val Donovan</a></p><p>Alumni Advisor: <a href=\"https://www.badgersupports.org/about/our-team/advisors/ba-nicholas-sinn\" target=\"_blank\" rel=\"noopener\">Nicholas Sinn</a></p><p>Advisors work closely with the Executive Board and Governing Board. Any Badger Supports leader may reach out to advisors with questions or requests for support.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false,
+     "fig": {
+      "src": "",
+      "alt": "",
+      "brief": "A portrait of the UHS Advisor, who is the advisor the organisation actually has — not the Faculty Advisor post, which is vacant. Head and shoulders, their own choice of photo, used with their permission. If they would rather not appear, leave this slot empty: a section with no picture is fine and an unwilling portrait is not.",
+      "caption": ""
+     }
+    },
+    {
+     "id": "s7",
+     "title": "General Student Services Fund (GSSF) Overview",
+     "mode": "green",
+     "html": "<ul><li>Grant program funded by <a href=\"https://bursar.wisc.edu/tuition-and-fees/segregated-fees\" target=\"_blank\" rel=\"noopener\">Student Segregated Fees</a> (Seg Fees)<ul><li>“Seg Fees” also fund student services like UHS, RecWell, the Wisconsin Union, the bus pass program, and more.</li></ul></li><li>Allocated by the <a href=\"https://asm.wisc.edu/ssfc/\" target=\"_blank\" rel=\"noopener\">Student Services Finance Committee</a> (SSFC), a branch of the Associated Students of Madison (ASM), our student government</li><li>Groups reapply each fall for funding the following academic year</li><li>Funds supplies, equipment, student salaries, and more</li><li>“The purpose of the GSSF is to enhance students’ educational experience by providing comprehensive budgets to Registered Student Organizations that identify gaps in campus programming and organize educational Core Programs that can contribute to the campus’ marketplace of ideas, facilitate experiential learning, or provide leadership development opportunities that are open to all UW-Madison students.”</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s9",
+     "title": "Open Door Policy!",
+     "mode": "green",
+     "html": "<p>When something is unclear, ask the designated Director!</p><p>We are here to support you personally and professionally, every step of the way.</p><p>Our Director team has a strong open-door policy, meaning we prioritize transparency and open dialogue among all team members.  Feedback is always welcome, and there are no “dumb questions”.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s10",
+     "title": "Our Mission",
+     "mode": "green",
+     "html": "<p><strong>Mission</strong>Badger Supports fosters a stronger, more connected UW–Madison by centering peer-to-peer connection. The organization empowers students to support themselves, show up for one another, and build bridges to campus resources and communities of support.</p><ul><li>Our funding exists to <strong>serve all UW–Madison students</strong> and <strong>advance our approved mission</strong>, so organizational time, funds, and supplies should be <strong>used only for work that advances that mission.</strong></li><li>Student Segregated Fees are allocated through a viewpoint-neutral process, so GSSF-funded work must be carried out in a manner that remains accessible to all students, regardless of their backgrounds, identities, beliefs, or lived experiences.</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    }
+   ],
+   "related": [
+    [
+     "programming",
+     "Programming"
+    ],
+    [
+     "documentation",
+     "Responsibility & Documentation"
+    ]
+   ],
+   "cites": [
+    {
+     "id": "c1",
+     "label": "Badger Supports Governing Documents",
+     "url": "https://policy.badgersupports.org"
+    }
+   ],
+   "outcome": "Badger Supports is governed by internal and external policies.",
+   "inPersonCount": 1,
+   "accent": {
+    "ink": "#8F0000",
+    "tint": "#FADFDA",
+    "dot": "#B60000"
+   },
+   "standard": "You should be able to say which document outranks which when two rules disagree, and name the fund the money comes from.",
+   "quiz": [
+    {
+     "id": "q1",
+     "q": "A Governing Board policy says one thing and a UW–Madison policy says another. Which governs?",
+     "options": [
+      "The Governing Board policy, because it is closer to the work",
+      "The Badger Supports Constitution, because it is our founding document",
+      "Whichever was written most recently",
+      "UW–Madison policy"
+     ],
+     "answer": 3,
+     "why": "Puts University requirements above internal rules: “University requirements take priority when they conflict with an internal rule.” The Constitution and Board policy sit below UW and ASM policy in the order of control.",
+     "whyWrong": "Incorrect. University and ASM requirements control when they conflict with internal governing documents or Board policy.",
+     "src": "This module · Our Governing Documents"
+    },
+    {
+     "id": "q2",
+     "q": "An Associate Director and the Executive Director disagree about whether to run a new program. Where does the decision sit?",
+     "options": [
+      "With the Governing Board and Executive Board",
+      "With the Director whose directorate owns the program",
+      "With whoever is signing for the money",
+      "With a vote of the staff affected"
+     ],
+     "answer": 0,
+     "why": "Decisions are made by the Governing Board, which is Directors and Associate Directors, and the Executive Board, which is the Executive Director and Managing Director. Individuals do not decide alone, and neither does the budget holder.",
+     "whyWrong": "Incorrect. A decision to run a new program belongs to the Governing Board and Executive Board, not one individual or budget holder.",
+     "src": "This module · Student Decision-Making"
+    },
+    {
+     "id": "q3",
+     "q": "Which of these would fail the GSSF test?",
+     "options": [
+      "Tabling on Library Mall during a school day for Stress Awareness Month",
+      "Running a Craft Night open to any UW–Madison student",
+      "Buying supplies for a Requestable Workshop",
+      "Using Canva Pro paid for by the grant to design flyers for another student org"
+     ],
+     "answer": 3,
+     "why": "GSSF-funded activity has to serve all UW–Madison students, advance the approved mission, and support broad student access. Work for another organisation fails the mission test even when the tool was already paid for. The other three are approved core programming.",
+     "whyWrong": "Incorrect. GSSF-funded activity must serve UW–Madison students, advance the approved mission, and support broad student access; work for another organization fails the mission requirement.",
+     "src": "This module · Our Mission"
+    },
+    {
+     "id": "q4",
+     "q": "Who reviews and approves Peer Support training?",
+     "options": [
+      "The Faculty Advisor",
+      "The Alumni Advisor",
+      "The Executive Director",
+      "The Governing Board"
+     ],
+     "answer": 0,
+     "why": "The Faculty Advisor reviews, supports and approves Peer Support training. Both advisors work closely with the Executive Board and the Governing Board, and any Badger Supports leader may reach out to either of them.",
+     "whyWrong": "Badger Supports has two advisors and they hold different responsibilities. Advisors says which one reviews and approves Peer Support training.",
+     "src": "This module · Advisors"
+    }
+   ]
+  },
+  {
+   "id": "eligibility",
+   "title": "Employment eligibility & Scope of your work",
+   "blurb": "Staying eligible, accommodations, what your position covers, and what good standing means.",
+   "photo": "mod-eligibility.jpg",
+   "minutes": 6,
+   "sections": [
+    {
+     "id": "s13",
+     "title": "To Remain Eligible for Employment under Badger Supports' Policy, You Should:",
+     "mode": "purple",
+     "html": "<ul><li>Be enrolled at least half-time [6 credits], and otherwise satisfy the minimum enrollment standard required for student employment</li><li>Remain in good academic, conduct, and University standing</li><li>Complete required University &amp; Badger Supports onboarding processes</li></ul><p>See the policy: <a href=\"http://policy.badgersupports.org\" target=\"_blank\" rel=\"noopener\">policy.badgersupports.org</a></p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "Badger Supports Employment Policy",
+       "url": "https://policy.badgersupports.org"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s14",
+     "title": "Disability Accommodations",
+     "mode": "purple",
+     "html": "<p>If you have a disability or a pregnancy-related condition that makes it difficult to work, you can request support in the form of a Reasonable Accommodation.</p><p>Interested in an accommodation for a disability? You have options.</p><ul><li>First: Connect with the Executive or Managing Director of Badger Supports – we’ll help you explore options.</li><li>Employee Disability Resources (EDR) Office: 608-263-2407 or <a href=\"mailto:employee.access@wisc.edu\" target=\"_blank\" rel=\"noopener\">employee.access@wisc.edu</a></li><li>Campus-wide hub for information on the disability accommodation process</li><li>Divisional Disability Representative (DDR) for the Vice Chancellor of Student Affairs (VCSA). : <strong>Angel Luis Cartagena, </strong><a href=\"mailto:angel.cartagena@wisc.edu\" target=\"_blank\" rel=\"noopener\">angel.cartagena@wisc.edu</a></li><li>Trained staff member who helps to handle reasonable accommodation and leave requests in a way that follows the legal requirements.</li></ul><p>UW-Madison’s policies for Disability Accommodations (UW-144)  <a href=\"https://policy.wisc.edu/library/UW-144\" target=\"_blank\" rel=\"noopener\">https://policy.wisc.edu/library/UW-144</a></p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW-144 Disability Accommodations",
+       "url": "https://policy.wisc.edu/library/UW-144"
+      },
+      {
+       "id": "c2",
+       "label": "Employee Disability Resources (EDR) Office",
+       "url": "https://employeedisabilities.wisc.edu/"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s15",
+     "title": "Religious Accommodations",
+     "mode": "purple",
+     "html": "<p>If you plan to participate in a religious observance while you are typically scheduled to work (i.e. an assigned Peer Support Group or directorate meeting), contact the Director in charge of that meeting or program.</p><p>Badger Supports will accommodate time off for religious observances. Early notice is encouraged to ensure proper coverage and planning.</p><p>Learn more about religious accommodations in <a href=\"https://policy.wisc.edu/library/UW-5061\" target=\"_blank\" rel=\"noopener\">UW-5061</a></p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW-5061 Religious Observances",
+       "url": "https://policy.wisc.edu/library/UW-5061"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s86",
+     "title": "Work-Related Injuries & Worker's Compensation",
+     "mode": "purple",
+     "html": "<p>All work-related injuries and illnesses must be reported within 24 hours of the occurrence of injury or illness.</p><p>If you are injured while working:</p><p>Within 24 hours of the incident, submit the <a href=\"https://businessservices.wisc.edu/wp-content/uploads/sites/546/2019/04/Employee-Work-Injury-and-Ilness-Report.pdf\" target=\"_blank\" rel=\"noopener\">Employee’s Work Injury and Illness Report (PDF)</a> to {c12}, our professional staff supervisor for Badger Supports.</p><p>Learn more about Worker’s Compensation: <a href=\"https://businessservices.wisc.edu/managing-risk/workers-compensation/#:~:text=Worker%27s%20compensation%20topics\" target=\"_blank\" rel=\"noopener\">https://businessservices.wisc.edu/managing-risk/workers-compensation/#:~:text=Worker%27s%20compensation%20topics</a></p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s16",
+     "title": "Probationary Period for new staff",
+     "mode": "purple",
+     "html": "<ul><li>All staff are subject to a one-semester probationary period</li><li>During that period, the staff member’s performance, reliability, role fit, and good standing may be reviewed in light of the needs of the organization.</li><li>Continued employment always depends on:<ul><li>Organizational need</li><li>Continued eligibility</li><li>Satisfactory performance</li><li>Good standing</li></ul></li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s17",
+     "title": "Suspension and Removal",
+     "mode": "purple",
+     "html": "<p>Most concerns get worked out through a conversation. In rarer cases, a safety risk, a confidentiality or timekeeping-falsification issue, or repeated unmet commitments, a role may be paused or ended.</p><p>Suspension or removal may be appropriate in circumstances including, but not limited to:</p><ul><li>Loss of eligibility for employment or failure to maintain good standing with the organization or the University.</li><li>Failure to satisfactorily perform assigned responsibilities, meet reasonable performance expectations, or comply with organizational policies, governing documents, or standards of conduct.</li><li>Conduct that compromises, or could reasonably compromise, the safety, wellbeing, privacy, or trust of participants, volunteers, staff, or the organization, including breaches of confidentiality.</li><li>Misuse of organizational funds, property, equipment, or other resources, including international falsification of timekeeping, payroll, or other employment records.<ul><li>Honest mistakes should be reported promptly so they can be corrected.</li></ul></li><li>Failure to comply with applicable laws, University requirements, grant conditions, or financial controls, or any other circumstance that makes continued employment impracticable.</li></ul><p>Employees should understand:</p><ul><li>A temporary suspension may be used while a matter is reviewed.</li><li>In limited circumstances, an emergency suspension may be necessary.</li><li>Whenever practicable, employees will receive notice and an opportunity to respond before a removal decision is made.</li><li>Reappointment and continued employment are determined based on organizational needs, performance, and available resources.</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s18",
+     "title": "Leaves of Absence",
+     "mode": "purple",
+     "html": "<p>Staff may request a temporary leave of absence for many reasons, including:</p><ul><li>Studying abroad</li><li>Temporary changes in schedule or availability</li><li>Personal, family, or physical health, or mental health challenges</li></ul><p>Badger Supports understands that academic, personal, and life circumstances change. Staff are encouraged to communicate anticipated absences as early as possible so that leadership can work with them to plan for responsibilities, maintain continuity, and determine whether a temporary leave of absence is appropriate.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s19",
+     "title": "What to know about your position:",
+     "mode": "blue",
+     "html": "<p>Your Badger Supports position includes the following:</p><p>Service title: The title that appears on your paycheck (“Student Help”)</p><p>GSSF title: The title of your position in Badger Supports’ GSSF budget (i.e. Facilitator)</p><p>Badger Supports working title: The position(s) on your internal Position Description(s) (i.e. Peer Facilitator &amp; Programs Coordinator)</p><p>Directorate: Your functional area or “team” within Badger Supports (i.e. Programs)</p><p>Supervisor: Generally one or more of the Directors in your Directorate. Find this in your position description.</p><p>Position description: Outlines your job duties. Position descriptions were provided to you alongside your position offer.</p><p>Hour allocation: Number of paid weekly hours you are allocated in Badger Supports’ GSSF budget. Find this in your position description.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s20",
+     "title": "Position Duties & Scope of Work",
+     "mode": "blue",
+     "html": "<p>You should:</p><ul><li>Complete work that falls within your approved position description</li><li>Follow reasonable assignments from your Director</li><li>Obtain approval before taking on substantial Badger Supports duties outside your normal position</li></ul><p>You should not:</p><ul><li>Direct another employee to perform work outside their approved role</li><li>Represent yourself to internal or external parties as holding a role, title, or authority that you do not hold</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s21",
+     "title": "Good Standing Requirements",
+     "mode": "blue",
+     "html": "<p>To remain eligible for leadership at Badger Supports, staff and volunteers are expected to:</p><ul><li>Complete assigned responsibilities reliably</li><li>Attend agreed upon shifts, programs, and meetings</li><li>Arrive prepared and on time</li><li>Communicate promptly when unable to complete a responsibility</li><li>Complete required training</li><li>Follow organizational policies and role-specific procedures</li><li>Treat participants, employees, volunteers, and campus partners respectfully</li><li>Cooperate with reasonable supervision and performance feedback</li><li>Remain eligible for student employment as applicable</li></ul><p>When an employee may be falling out of good standing, Badger Supports will generally begin with communication, clarification, and support when appropriate.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s22",
+     "title": "Attendance & Communication",
+     "mode": "blue",
+     "html": "<ul><li>When you are unable to attend or complete an assigned commitment, communicate promptly with the appropriate Director</li><li>Provide advance notice whenever reasonably possible</li><li>Respond to organizational messages within a reasonable or agreed-upon timeframe</li><li>Review assigned materials before meetings, programs, or shifts</li><li>Provide accurate progress updates</li><li>Complete handoffs before an absence, leave, or departure</li></ul><p>Repeated missed commitments or poor communication may affect good standing.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    }
+   ],
+   "related": [
+    [
+     "payroll",
+     "Payroll"
+    ],
+    [
+     "reporting",
+     "Reporting Concerns"
+    ]
+   ],
+   "cites": [
+    {
+     "id": "c1",
+     "label": "Badger Supports Employment Policy",
+     "url": "https://policy.badgersupports.org"
+    },
+    {
+     "id": "c2",
+     "label": "UW-144 Disability Accommodations",
+     "url": "https://policy.wisc.edu/library/UW-144"
+    },
+    {
+     "id": "c3",
+     "label": "Employee Disability Resources (EDR) Office",
+     "url": "https://employeedisabilities.wisc.edu/"
+    },
+    {
+     "id": "c4",
+     "label": "UW-5061 Religious Observances",
+     "url": "https://policy.wisc.edu/library/UW-5061"
+    }
+   ],
+   "outcome": "Complete work that falls within your approved position description",
+   "inPersonCount": 1,
+   "accent": {
+    "ink": "#2C5B42",
+    "tint": "#DDEEE1",
+    "dot": "#346B4F"
+   },
+   "standard": "You should be able to say what keeps you eligible, who to contact for an accommodation, and what falls inside your position.",
+   "quiz": [
+    {
+     "id": "q1",
+     "q": "You need a workplace accommodation for a disability. Who does the training recommend you contact first?",
+     "options": [
+      "The McBurney Disability Resource Center",
+      "Your own directorate's Director",
+      "University Health Services",
+      "The Executive or Managing Director of Badger Supports"
+     ],
+     "answer": 3,
+     "why": "Lists three routes, starting with the Executive or Managing Director, then the Employee Disability Resources office at 608-263-2407, then the Divisional Disability Representative. McBurney handles student academic accommodations, which is a different process from an employee accommodation.",
+     "whyWrong": "Incorrect. Employee disability accommodations follow a different process from student academic accommodations. Start with the Executive or Managing Director, then use the listed University routes.",
+     "src": "This module · Disability Accommodations"
+    },
+    {
+     "id": "q2",
+     "q": "A religious observance falls on your assigned Peer Support Group. What does the training ask?",
+     "options": [
+      "Contact the Director in charge of that meeting or program",
+      "Swap with another facilitator without notifying the Director",
+      "Mark yourself unavailable on the sign-up sheet",
+      "Submit a request through Workday"
+     ],
+     "answer": 0,
+     "why": "Contact the Director in charge of that meeting or program. Badger Supports will accommodate the time off, and early notice is what makes coverage possible. Workday is for hours, not for absence requests.",
+     "whyWrong": "Incorrect. Contact the Director responsible for the meeting or program early enough to arrange coverage. Workday records hours; it does not process absence requests.",
+     "src": "This module · Religious Accommodations"
+    },
+    {
+     "id": "q3",
+     "q": "Which of these on its own puts good standing at risk?",
+     "options": [
+      "Working the low end of your allocated hours",
+      "Missing one shift and telling the Director the day before",
+      "Not attending an optional professional development session",
+      "Repeated missed commitments with no communication"
+     ],
+     "answer": 3,
+     "why": "Repeated missed commitments or poor communication may affect good standing. One absence handled with prompt notice is exactly what the same section asks for, the hour range is guidance rather than a floor, and optional development is optional.",
+     "whyWrong": "Incorrect. One absence with prompt notice follows the expected process; repeated missed commitments or poor communication may affect good standing.",
+     "src": "This module · Good Standing Requirements and Attendance & Communication"
+    },
+    {
+     "id": "q4",
+     "q": "You turn your ankle carrying supplies into a Craft Night. What does the training ask of you?",
+     "options": [
+      "Mention it to your Director at the next team meeting",
+      "Report it only if you end up missing a shift",
+      "Report it within 24 hours and send the Work Injury and Illness Report to the listed supervisor",
+      "Log it in Workday alongside your hours for that day"
+     ],
+     "answer": 2,
+     "why": "All work-related injuries and illnesses must be reported within 24 hours of the occurrence. Inside that window the Employee's Work Injury and Illness Report goes to the listed supervisor for Badger Supports. The duty does not depend on how badly it turned out, and Workday handles hours rather than injuries.",
+     "whyWrong": "Incorrect. Report work-related injuries within 24 hours and submit the required form to the listed supervisor.",
+     "src": "This module · Work-Related Injuries & Worker's Compensation"
+    }
+   ]
+  },
+  {
+   "id": "programming",
+   "title": "Programming",
+   "blurb": "Approval before promising anything, alcohol, purchasing, participant privacy, and accessibility.",
+   "photo": "mod-programming.jpg",
+   "minutes": 4,
+   "sections": [
+    {
+     "id": "s25",
+     "title": "Core Programming and GSSF Priorities",
+     "mode": "blue",
+     "html": "<p>The SSFC evaluates Badger Supports partially by evaluating the success of our approved core programming.</p><ul><li>Our approved core programs include:<ul><li>Peer Support Groups</li><li>Requestable Workshops</li><li>Craft Nights</li><li>Stress Awareness Month</li><li>Navigating Housing in Madison</li><li>Volunteer Training</li></ul></li><li>Our approved supportive programs include:<ul><li>Employee training</li><li>Resource Referral Cards</li></ul></li><li>New initiatives should not displace core programming</li><li>Employees should not independently create major new programs that require unapproved spending or staffing</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s26",
+     "title": "Program Planning and Approval",
+     "mode": "blue",
+     "html": "<p>There are lots of things to consider before Badger Supports can promote or conduct a program, including whether:</p><ul><li>The program advances the Badger Supports mission</li><li>The program fits within an approved service or initiative</li><li>The appropriate Director has approved the program</li><li>Funding is available under the correct budget line</li><li>A space has been reserved</li><li>Required staffing and trained facilitators are available</li><li>Necessary accessibility and safety needs have been considered</li><li>Required purchasing and co-sponsorship documents have been completed</li><li>Communications have been submitted by the applicable deadline</li><li>The event has been posted on <a href=\"http://today.wisc.edu\" target=\"_blank\" rel=\"noopener\">today.wisc.edu</a></li><li>Attendance and evaluation methods are ready</li></ul><p><strong>Employees should not promise a program, partnership, payment, or purchase before receiving approval.</strong></p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s28",
+     "title": "Activities centered on alcohol",
+     "mode": "green",
+     "html": "<ul><li>Per our Constitution, Badger Supports resources should not be used for activities primarily centered on alcohol.</li><li>Badger Supports communication channels (ex. Text group chats with members of the organization) should not be used to coordinate events involving alcohol.</li></ul><p>Learn more:</p><p><a href=\"https://policy.wisc.edu/library/UW-2003\" target=\"_blank\" rel=\"noopener\">UW-2003</a>, policy on RSO events</p><p>Badger Supports Constitution, Bylaws, &amp; Policy: <a href=\"http://policy.badgersupports.org\" target=\"_blank\" rel=\"noopener\">policy.badgersupports.org</a></p><p>Learn more about Alcohol and Other Drug Prevention at UW-Madison: <a href=\"https://www.uhs.wisc.edu/prevention/substance-misuse-prevention/\" target=\"_blank\" rel=\"noopener\">https://www.uhs.wisc.edu/prevention/substance-misuse-prevention/</a></p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW-2003 Registered Student Organization Events",
+       "url": "https://policy.wisc.edu/library/UW-2003"
+      },
+      {
+       "id": "c2",
+       "label": "Badger Supports Constitution, Bylaws & Policy",
+       "url": "https://policy.badgersupports.org"
+      },
+      {
+       "id": "c3",
+       "label": "Alcohol and Other Drug Prevention at UW-Madison",
+       "url": "https://www.uhs.wisc.edu/prevention/substance-misuse-prevention/"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s30",
+     "title": "Purchasing and Reimbursements",
+     "mode": "blue",
+     "html": "<p>Reimbursement for Badger Supports expenses requires advance approval from ASM staff. <strong>Employees should generally not make purchases on behalf of Badger Supports or expect reimbursement. </strong><strong>Never personally commit Badger Supports to a contract or payment.</strong></p><p>If you are a trained Authorized Signer AND you are instructed or approved by the Business Development team to make a purchase:</p><ul><li>Do not mix personal and organizational purchases in one transaction</li><li>Obtain itemized receipts</li><li>Upload receipts and required documentation promptly</li><li>Submit reimbursement requests within the required 90-day time frame (<a href=\"https://kb.wisc.edu/asm/107919\" target=\"_blank\" rel=\"noopener\">UW-3024, UW-2115</a>)</li><li>Provide all information and documentation requested by the Business Development team</li><li>Reporting missing receipts, refunds, duplicate charges, or purchasing errors immediately</li><li>Understanding that verbal approval does not replace required financial paperwork</li></ul>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW-3024 Expense Reimbursement",
+       "url": "https://policy.wisc.edu/library/UW-3024"
+      },
+      {
+       "id": "c2",
+       "label": "UW-2115 General Student Services Fund",
+       "url": "https://policy.wisc.edu/library/UW-2115"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s31",
+     "title": "Privacy and Participant Information",
+     "mode": "green",
+     "html": "<p>To support our mission of providing peer support, Badger Supports student leaders should always respect participant privacy.</p><p>Avoid:</p><ul><li>Taking photos or recording during peer-support groups</li><li>Sharing participant stories or identifying details without authorization or consent</li><li>Recording unnecessary personal details about participants</li></ul><p>Always:</p><ul><li>Obtain consent before taking photographs</li><li>Keep personnel, application, complaint, and incident records restricted</li><li>Share sensitive information only with those responsible for responding</li><li>Understand that Badger Supports cannot promise absolute confidentiality as safety or University reporting requirements may apply</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s32",
+     "title": "Accessibility",
+     "mode": "blue",
+     "html": "<p>Badger Supports programs must be “open to all students” to be eligible for the GSSF program.</p><p>Badger Supports should make every effort to:</p><ul><li>Ensure students are not excluded because of disability</li><li>Select accessible rooms and program formats</li><li>Label food with allergen information</li><li>Respond appropriately to reasonable accommodation requests</li><li>Follow UW-Madison’s <a href=\"https://it.wisc.edu/learn/make-it-accessible/how-to-follow-uw-madisons-new-digital-accessibility-policy/\" target=\"_blank\" rel=\"noopener\">Digital Accessibility Policy </a>for digital materials</li><li>Provide electronic alternatives when needed</li></ul><p>These considerations are typically evaluated by the Programs and Engagement teams. If you notice a concern or have a suggestion to improve accessibility, please voice it to a Director.</p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW-519 Digital Accessibility",
+       "url": "https://policy.wisc.edu/library/UW-519"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s82",
+     "title": "Name Tags",
+     "mode": "blue",
+     "html": "<p>Badger Supports leaders have access to magnetic plated name tags and single-use sticker name tags.</p><p>Plated name tags should <strong>only</strong> be used for formal organizational settings, tabling, meetings, public events, presentations, trainings, or other contexts where visible role identification is appropriate.</p><p>Single-use sticker name tags should be used when facilitating peer support spaces, including Peer Support Groups, Craft Nights, Workshops, and one-on-one peer support settings.</p><p>This helps to prevent the appearance of hierarchy in situations that call for a supportive, relational atmosphere.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false,
+     "fig": {
+      "src": "fig-name-tags.jpg",
+      "alt": "Two Badger Supports leaders sitting together in a peer support space. One wears a single-use sticker name tag on her sweatshirt.",
+      "brief": "A picture is in this slot. It shows the sticker tag being worn in a peer support space, chosen by Nicholas on 21 August 2026 over the plain-background version this brief used to ask for. Replace it only with his agreement.",
+      "caption": "",
+      "place": "right"
+     }
+    },
+    {
+     "id": "check-programs",
+     "title": "Core or Supportive Program?",
+     "mode": "purple",
+     "activity": true,
+     "steps": false,
+     "unfinished": false,
+     "cites": [],
+     "kind": "sort",
+     "intro": "Sort each program into its approved category.",
+     "buckets": [
+      {
+       "id": "core",
+       "label": "Approved Core Programs"
+      },
+      {
+       "id": "supp",
+       "label": "Approved Supportive Programs"
+      }
+     ],
+     "pairs": [
+      {
+       "id": "p1",
+       "text": "Peer Support Groups",
+       "bucket": "core"
+      },
+      {
+       "id": "p2",
+       "text": "Requestable Workshops",
+       "bucket": "core"
+      },
+      {
+       "id": "p3",
+       "text": "Craft Nights",
+       "bucket": "core"
+      },
+      {
+       "id": "p4",
+       "text": "Stress Awareness Month",
+       "bucket": "core"
+      },
+      {
+       "id": "p5",
+       "text": "Navigating Housing in Madison",
+       "bucket": "core"
+      },
+      {
+       "id": "p6",
+       "text": "Volunteer Training",
+       "bucket": "core"
+      },
+      {
+       "id": "p7",
+       "text": "Employee Training",
+       "bucket": "supp"
+      },
+      {
+       "id": "p8",
+       "text": "Resource Referral Cards",
+       "bucket": "supp"
+      }
+     ],
+     "sourceNote": "Both headings and all eight programs are preserved from the source."
+    }
+   ],
+   "related": [
+    [
+     "space",
+     "Space & Inventory"
+    ],
+    [
+     "communications",
+     "Communications"
+    ]
+   ],
+   "cites": [
+    {
+     "id": "c1",
+     "label": "UW-2003 Registered Student Organization Events",
+     "url": "https://policy.wisc.edu/library/UW-2003"
+    },
+    {
+     "id": "c2",
+     "label": "Badger Supports Constitution, Bylaws & Policy",
+     "url": "https://policy.badgersupports.org"
+    },
+    {
+     "id": "c3",
+     "label": "UW-3024 Expense Reimbursement",
+     "url": "https://policy.wisc.edu/library/UW-3024"
+    },
+    {
+     "id": "c4",
+     "label": "UW-2115 General Student Services Fund",
+     "url": "https://policy.wisc.edu/library/UW-2115"
+    },
+    {
+     "id": "c5",
+     "label": "UW–Madison Digital Accessibility Policy",
+     "url": "https://policy.wisc.edu/library/UW-519"
+    }
+   ],
+   "outcome": "Employees should not promise a program, partnership, payment, or purchase before receiving approval.",
+   "inPersonCount": 2,
+   "accent": {
+    "ink": "#2A3F68",
+    "tint": "#DCEAF3",
+    "dot": "#304674"
+   },
+   "standard": "You should be able to say what needs approval before you promise it, and who approves it.",
+   "quiz": [
+    {
+     "id": "q1",
+     "q": "A friend who leads another RSO offers to cover a third of the cost of a joint Craft Night. What has to happen first?",
+     "options": [
+      "A written agreement between the two organisations",
+      "Approval, before anything is promised to them",
+      "Confirmation that their share covers the supplies",
+      "Nothing, because they are paying part of it"
+     ],
+     "answer": 1,
+     "why": "Confirm approval before committing Badger Supports to a program, partnership, payment, or purchase.",
+     "whyWrong": "Incorrect. Another organization’s contribution does not change the approval requirement. Obtain approval before making any commitment.",
+     "src": "This module · Program Planning and Approval"
+    },
+    {
+     "id": "q2",
+     "q": "Two staff want to meet at the Terrace to revise a workshop. Which part of the alcohol rule applies?",
+     "options": [
+      "It is not allowed, because alcohol is served there",
+      "It is allowed only if no hours are billed",
+      "Nothing is wrong with it; the activity is not centred on alcohol",
+      "It is allowed only with a Director present"
+     ],
+     "answer": 2,
+     "why": "Is about activities primarily centred on alcohol and about using Badger Supports channels to coordinate them. A working meeting at a venue that happens to serve alcohol is not an activity centred on alcohol.",
+     "whyWrong": "Incorrect. The rule concerns activities centered on alcohol, not ordinary work conducted at a venue that also serves alcohol.",
+     "src": "This module · Activities centered on alcohol"
+    },
+    {
+     "id": "q3",
+     "q": "You are a trained Authorized Signer and Business Development approved a purchase. Which is required?",
+     "options": [
+      "A verbal go-ahead from the Director who asked",
+      "Itemized receipts, uploaded promptly, within the 90-day window",
+      "Keeping the personal and organisational items on one receipt for the record",
+      "Submitting within the same academic year"
+     ],
+     "answer": 1,
+     "why": "Obtain itemized receipts, upload them promptly, submit within the required 90-day time frame under UW-3024 and UW-2115, and never mix personal and organisational purchases. Verbal approval does not replace the paperwork.",
+     "whyWrong": "Incorrect. Approval and reimbursement documentation are separate requirements. Submit itemized receipts promptly and within the 90-day deadline.",
+     "src": "This module · Purchasing and Reimbursements"
+    },
+    {
+     "id": "q4",
+     "q": "You are facilitating a Peer Support Group. Which name tag?",
+     "options": [
+      "A magnetic plated name tag",
+      "Either one",
+      "A single-use sticker name tag",
+      "No name tag"
+     ],
+     "answer": 2,
+     "why": "Sticker name tags are for peer support spaces: Peer Support Groups, Craft Nights, Workshops and one-on-one settings. Plated tags are for formal settings where visible role identification is appropriate. Keeping them apart prevents the appearance of hierarchy in a room that calls for a supportive, relational atmosphere.",
+     "whyWrong": "Incorrect. Use sticker name tags in peer-support settings and plated name tags in formal settings where visible role identification is appropriate.",
+     "src": "This module · Name Tags"
+    }
+   ]
+  },
+  {
+   "id": "payroll",
+   "title": "Payroll",
+   "blurb": "Workday, the Accountability Tracker, what may and may not be billed, and weekly hour limits.",
+   "photo": "mod-payroll.jpg",
+   "minutes": 9,
+   "sections": [
+    {
+     "id": "s34",
+     "title": "Logging Hours in Workday",
+     "mode": "green",
+     "html": "<ul><li>Log and submit hours promptly (on the same day that you worked them!) Do not wait until the end of a week or pay period. This supports accuracy and efficiency.</li><li>Go to MyUW: <a href=\"http://my.wisc.edu\" target=\"_blank\" rel=\"noopener\">my.wisc.edu</a></li><li>Search “Workday” in search bar</li><li>Click “Add to home”</li><li>Go to Workday (recommend bookmarking this page)</li><li>Left hand bar: Personal &gt; Time</li><li>“This Week”</li><li>If you have multiple student jobs, double check that you are entering time for the correct position (i.e. “BS Facilitator”)</li><li>Click on calendar and enter Time In &amp; Time Out. Include AM/PM.<ul><li>Do not estimate, inflate, round up, or enter future hours</li></ul></li><li>“Out Reason” = “Out”</li><li>Comments are not required, but you can use them to leave a note to yourself or to the Director of Business Development who will review your timesheet</li><li>Ensure that date &amp; time are accurate</li><li>Click “Ok”</li><li>Click “Review”, ensure hours are accurate</li><li>Click “Submit”</li></ul>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "MyUW, where Workday lives",
+       "url": "https://my.wisc.edu"
+      }
+     ],
+     "steps": true
+    },
+    {
+     "id": "s35",
+     "title": "Submitting Hours",
+     "mode": "green",
+     "html": "<ul><li>Avoid submitting future hours, even if you’re confident that you will work them. Submitting hours should be the last task of your work session.</li><li>We recommend submitting your hours right away! You can delete and edit hours after submission, so there’s no downside for you.</li><li>Deadline to submit hours: 4:00 PM on Friday at the end of each 2-week Pay Period<ul><li>If you plan to work between Friday evening - Saturday evening, submit those hours by Sunday night.</li><li>You will typically receive a reminder email from the ASM financial staff, but it is your responsibility to ensure that hours are submitted.</li></ul></li></ul><p>See the Pay Period schedule at: <a href=\"http://payperiod.badgersupports.org\" target=\"_blank\" rel=\"noopener\">payperiod.badgersupports.org</a></p><p>Hours will be evaluated by Badger Supports’ Director of Business Development for approval by the Monday following the end of a Pay Period. If they have questions or find discrepancies, they will reach out to you via email. Checking your email daily ensures that your work will be paid on time.</p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "Pay Period Schedule",
+       "url": "https://payperiod.badgersupports.org"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s36",
+     "title": "Submitting Hours: Be Aware!",
+     "mode": "green",
+     "html": "<p>Late entries (submitting a timesheet for a prior pay period) require additional documentation, can result in delayed or missed payment for the employee, and result in a Wage Policy Violation for Badger Supports.</p><p>Because of this, we always recommend entering and submitting hours immediately after working them.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s37",
+     "title": "Deleting Hours",
+     "mode": "green",
+     "html": "<p>If you make a mistake, correct it promptly by deleting the time and re-entering the correct time.</p><p>Before submitting: click on striped gray/white box, then click “Delete”</p><p>After submitting: Click on gray box, then click “Delete”</p><p>If you notice a mistake after the timesheet is due or after you’ve been paid, reach out to the Director of Business Development, who will connect you with the appropriate ASM staff member to resolve the issue.</p><p>*Remember: working to resolve honest mistakes is always the right choice. Badger Supports and ASM staff will work with you to find the best solution.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": true,
+     "fig": {
+      "src": "",
+      "alt": "",
+      "brief": "Show the Workday delete control before and after timesheet submission in one side-by-side image, with each state labeled. Use a fictional or redacted employee name and remove navigation, position, and compensation details.",
+      "caption": ""
+     }
+    },
+    {
+     "id": "s88",
+     "title": "Questions? Running into issues with Workday?",
+     "mode": "green",
+     "html": "<p>Connect with {c3}</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s39",
+     "title": "Badger Supports Accountability Tracker",
+     "mode": "green",
+     "html": "<p>Immediately go to the Badger Supports Accountability Tracker: <a href=\"http://payroll.badgersupports.org\" target=\"_blank\" rel=\"noopener\">payroll.badgersupports.org</a></p><p>*Recommend you bookmark this too</p><p>On the landing page, click the link next to your name, or navigate using the tabs on the bottom of the sheet. *Double check that you are on your own page!</p><p>Find the correct date and enter the same number of hours that you entered on Workday. *Workday rounds hours to the nearest 0.25 hours. Ensure that the entry on the Accountability Tracker matches the entry on Workday.</p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "Badger Supports Accountability Tracker",
+       "url": "https://payroll.badgersupports.org"
+      }
+     ],
+     "steps": true,
+     "fig": {
+      "src": "",
+      "alt": "",
+      "brief": "Show the Accountability Tracker landing page with the member list, links, and sheet tabs. Replace or blur every real name and retain enough tabs to make the navigation clear.",
+      "caption": ""
+     }
+    },
+    {
+     "id": "s40",
+     "title": "Badger Supports Accountability Tracker",
+     "mode": "green",
+     "html": "<p>The purpose of the accountability form is to document that employees worked on GSSF-approved tasks throughout the entire time reported.</p><p><em>Location Where Work Occurred </em>should, at minimum, include the <strong>city and state</strong> where work occurred. Additional details may be entered, but are not required.</p><p><em>Descriptions of Tasks Performed</em> should always include the following elements:</p><p><strong>[Action Word]</strong><strong> + </strong><strong>[Program]</strong><strong> +</strong><strong> [At least 2-3 tasks]</strong><strong>. </strong></p><p><strong>Action Word: </strong>What you did</p><p><strong>Program: </strong>Always include the GSSF-approved program you contributed to.</p><p><strong>At least 2-3 tasks:</strong><strong> </strong>Include <strong>all tasks worked on</strong>, including what you worked on in the <em>beginning</em>, <em>middle</em>, and <em>end</em> of each time entry.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s41",
+     "title": "Badger Supports Accountability Tracker",
+     "mode": "green",
+     "html": "<table class=\"tbl-cols\"><tbody><tr><th scope=\"col\"><p><strong>Action Word Examples</strong></p><p><em>Not an exhaustive list</em></p></th><th scope=\"col\"><p><strong>Program List</strong></p><p><em>Badger Supports’ </em><em>GSSF-approved programs</em></p></th></tr><tr><td><p>Facilitated</p><p>Prepared</p><p>Managed</p><p>Drafted</p><p>Revised</p><p>Collaborated</p><p>Engaged</p><p>Updated</p><p>Distributed</p><p>Arranged</p><p>Welcomed</p><p>Delivered</p></td><td><p>Peer Support Groups</p><p><em>Also called Peer Support Drop-In Hours</em></p><p>Craft Nights</p><p>Requestable Workshops</p><p>Navigating Housing in Madison</p><p>Employee Training</p><p>Volunteer Training</p><p>Stress Awareness Month</p><p>Resource Referral Cards</p></td></tr></tbody></table>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s42",
+     "title": "Work that may be billed:",
+     "mode": "green",
+     "html": "<p>Timekeeping has a lot of rules because it protects your pay and our funding. You don't have to memorize all of this, when in doubt, ask the Business Development Director.</p><p>In general, work that may be billed includes:</p><ul><li>Facilitating approved programs (i.e. assigned Peer Support Groups, approved Workshops &amp; Craft Nights)</li><li>Staffing approved tabling and outreach activities</li><li>Preparing materials for an approved student-facing program</li><li>Completing approved program planning and follow-up (i.e. a directorate meeting consisting of program planning)</li><li>Responding to student requests within the employee’s assigned role</li><li>Maintaining attendance, financial, or compliance records required for an approved service</li><li>Creating approved communications promoting GSSF-funded services</li><li>Completing required supervision, training, or documentation connected to the employee’s position</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s43",
+     "title": "Work that generally may NOT be billed:",
+     "mode": "green",
+     "html": "<ul><li>Social leadership retreats</li><li>Fundraising</li><li>Travel time</li><li>Time at conferences or staff development seminars</li><li>Optional professional development</li><li>Activities conducted for another student organization</li><li>Participation in Badger Supports programs when not assigned<ul><li>I.e. attending a Craft Night (rather than facilitating it)</li></ul></li><li>Hours that overlap with another student job<ul><li>I.e. if you work at the front desk at Memorial Library, you cannot log hours for Badger Supports at the same time</li></ul></li><li>Hours worked outside of the United States (<a href=\"https://policy.wisc.edu/library/UW-5087\" target=\"_blank\" rel=\"noopener\">UW-5087</a>)</li></ul><p>See GSSF policy (UW-2115): <a href=\"https://policy.wisc.edu/library/UW-2115\" target=\"_blank\" rel=\"noopener\">https://policy.wisc.edu/library/UW-2115</a></p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "GSSF policy UW-2115",
+       "url": "https://policy.wisc.edu/library/UW-2115"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s45",
+     "title": "Program Hours vs. Overhead Hours",
+     "mode": "green",
+     "html": "<p>Program Hours: paid hours dedicated to the planning, preparing, and/or executing of a specific, GSSF-approved program.</p><p>For example:</p><ul><li>Drafting or revising materials for a program (i.e. slides, posters, social media posts, signage, agendas, how-to guides, etc)</li><li>Conducting outreach to promote a program</li><li>Facilitating a program</li><li>Preparing materials or cleaning up after a program</li></ul><p>Overhead hours: Paid hours that are not directly tied to a specific GSSF-approved program.</p><p>For example:</p><ul><li>Sending general emails &amp; reminders to the team</li><li>Organizing our office space</li><li>Staff meetings not dedicated to preparing a program</li></ul><p><strong>Both program hours and overhead hours can be paid. However, our goal is to keep administrative work connected to student-facing programs, </strong>as excessive overhead hours may affect future GSSF funding.</p><p>If work hours are connected to a program, it is best practice to reflect that in your accountability form.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s48",
+     "title": "Maximum Weekly Hours for Student Employees",
+     "mode": "green",
+     "html": "<p>Badger Supports internal hour allocation: found in your Position Description (ex. 5-7 hours per week).</p><ul><li>Lower number: general guidance for the minimum hours you should work in a week</li><li>Higher number: the maximum number of hours you are permitted to work in a week</li><li>Built-in flexibility: If you believe you will work more than your allocated weekly hours (but fewer than 20 hours) in a given week, reach out to the Director of Business Development. Generally, occasional exceptions can be accommodated.</li></ul><p><strong>GSSF policy: GSSF employees may not work more than 8 hours in a single day or 20 hours in a single week. </strong></p><p>Failure to adhere to this policy may affect the Badger Supports’ ability to continue receiving grant funding.</p><p>*Exceptions can be granted via a Wage Exemption Form approved by SSFC leadership. If you believe you may need to work more than 8 hours in an upcoming day or 20 hours in an upcoming week contact the Business Development Director at least 2-3 weeks in advance.</p><p>UW-Madison policy: All Student Hourly employees must work fewer than 29.5 hours per week <strong>across all UW System jobs</strong>. If an employee works for multiple divisions or at another institution, all hours worked/reported must be combined and stay below the 29.5-hour weekly limit.</p><p>Additionally, in accordance with university policy, international students are limited to working a maximum of 20 hours per week across all campus employment.</p><p>These are legal requirements per the Affordable Care Act.</p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW-2115 General Student Services Fund",
+       "url": "https://policy.wisc.edu/library/UW-2115"
+      }
+     ],
+     "steps": false,
+     "fig": {
+      "src": "",
+      "alt": "",
+      "brief": "Show only the weekly-hour allocation heading and range from a fictional Position Description, such as “5–7 hours per week.” Exclude names, position titles, and pay rates.",
+      "caption": ""
+     }
+    },
+    {
+     "id": "check-billable",
+     "title": "Which Work Is Billable?",
+     "mode": "purple",
+     "activity": true,
+     "steps": false,
+     "unfinished": false,
+     "cites": [],
+     "kind": "sort",
+     "intro": "Sort each item into its original category.",
+     "buckets": [
+      {
+       "id": "yes",
+       "label": "Billable Work"
+      },
+      {
+       "id": "no",
+       "label": "Work Generally Not Billable"
+      }
+     ],
+     "pairs": [
+      {
+       "id": "p1",
+       "text": "Facilitating approved programs (e.g., assigned Peer Support Groups, approved Workshops, or Craft Nights)",
+       "bucket": "yes"
+      },
+      {
+       "id": "p2",
+       "text": "Staffing approved tabling and outreach activities",
+       "bucket": "yes"
+      },
+      {
+       "id": "p3",
+       "text": "Preparing materials for an approved student-facing program",
+       "bucket": "yes"
+      },
+      {
+       "id": "p4",
+       "text": "Completing approved program planning and follow-up (e.g., a directorate meeting focused on program planning)",
+       "bucket": "yes"
+      },
+      {
+       "id": "p5",
+       "text": "Responding to student requests within the employee’s assigned role",
+       "bucket": "yes"
+      },
+      {
+       "id": "p6",
+       "text": "Maintaining attendance, financial, or compliance records required for an approved service",
+       "bucket": "yes"
+      },
+      {
+       "id": "p7",
+       "text": "Creating approved communications promoting GSSF-funded services",
+       "bucket": "yes"
+      },
+      {
+       "id": "p8",
+       "text": "Completing required supervision, training, or documentation connected to the employee’s position",
+       "bucket": "yes"
+      },
+      {
+       "id": "p9",
+       "text": "Social leadership retreats",
+       "bucket": "no"
+      },
+      {
+       "id": "p10",
+       "text": "Fundraising",
+       "bucket": "no"
+      },
+      {
+       "id": "p11",
+       "text": "Travel time",
+       "bucket": "no"
+      },
+      {
+       "id": "p12",
+       "text": "Time at conferences or staff development seminars",
+       "bucket": "no"
+      },
+      {
+       "id": "p13",
+       "text": "Optional professional development",
+       "bucket": "no"
+      },
+      {
+       "id": "p14",
+       "text": "Activities conducted for another student organization",
+       "bucket": "no"
+      },
+      {
+       "id": "p15",
+       "text": "Participation in Badger Supports programs when not assigned (e.g., attending a Craft Night rather than facilitating it)",
+       "bucket": "no"
+      },
+      {
+       "id": "p16",
+       "text": "Hours that overlap with another student job",
+       "bucket": "no"
+      },
+      {
+       "id": "p17",
+       "text": "Hours worked outside of the United States",
+       "bucket": "no"
+      }
+     ],
+     "sourceNote": "Both headings and all 17 items are preserved from the source."
+    },
+    {
+     "id": "check-hours-kind",
+     "title": "Program or Overhead Hours?",
+     "mode": "green",
+     "activity": true,
+     "steps": false,
+     "unfinished": false,
+     "cites": [],
+     "kind": "sort",
+     "intro": "Sort each example as program or overhead hours.",
+     "buckets": [
+      {
+       "id": "prog",
+       "label": "Program Hours"
+      },
+      {
+       "id": "over",
+       "label": "Overhead Hours"
+      }
+     ],
+     "pairs": [
+      {
+       "id": "p1",
+       "text": "Drafting or revising program materials (e.g., slides, posters, social media posts, signage, agendas, or guides)",
+       "bucket": "prog"
+      },
+      {
+       "id": "p2",
+       "text": "Conducting outreach to promote a program",
+       "bucket": "prog"
+      },
+      {
+       "id": "p3",
+       "text": "Facilitating a program",
+       "bucket": "prog"
+      },
+      {
+       "id": "p4",
+       "text": "Preparing materials or cleaning up after a program",
+       "bucket": "prog"
+      },
+      {
+       "id": "p5",
+       "text": "Sending general team emails and reminders",
+       "bucket": "over"
+      },
+      {
+       "id": "p6",
+       "text": "Organizing our office space",
+       "bucket": "over"
+      },
+      {
+       "id": "p7",
+       "text": "Staff meetings not dedicated to preparing a program",
+       "bucket": "over"
+      }
+     ],
+     "sourceNote": "Both definitions and all seven examples are preserved from the source."
+    }
+   ],
+   "related": [
+    [
+     "eligibility",
+     "Employment eligibility & Scope of your work"
+    ],
+    [
+     "documentation",
+     "Responsibility & Documentation"
+    ]
+   ],
+   "cites": [
+    {
+     "id": "c1",
+     "label": "MyUW, where Workday lives",
+     "url": "https://my.wisc.edu"
+    },
+    {
+     "id": "c2",
+     "label": "Pay Period Schedule",
+     "url": "https://payperiod.badgersupports.org"
+    },
+    {
+     "id": "c3",
+     "label": "Badger Supports Accountability Tracker",
+     "url": "https://payroll.badgersupports.org"
+    },
+    {
+     "id": "c4",
+     "label": "GSSF policy UW-2115",
+     "url": "https://policy.wisc.edu/library/UW-2115"
+    },
+    {
+     "id": "c5",
+     "label": "UW-2115 General Student Services Fund",
+     "url": "https://policy.wisc.edu/library/UW-2115"
+    }
+   ],
+   "outcome": "Log and submit hours promptly (on the same day that you worked them!)",
+   "inPersonCount": 5,
+   "accent": {
+    "ink": "#4F4F7D",
+    "tint": "#E4E4F2",
+    "dot": "#4F4F7D"
+   },
+   "standard": "You should be able to log and submit an entry unprompted, say whether a given task may be billed, and state your own weekly cap.",
+   "quiz": [
+    {
+     "id": "q1",
+     "q": "You facilitate a Peer Support Group on Tuesday evening. When should the entry go in?",
+     "options": [
+      "The same day you worked it",
+      "By the Friday the pay period closes",
+      "Any time before the Monday review",
+      "Whenever you next open Workday"
+     ],
+     "answer": 0,
+     "why": "Log and submit hours promptly, on the same day that you worked them. The Friday 4:00 PM deadline in this module is the outside limit, not the target, and the Monday review is when the Director of Business Development checks them.",
+     "whyWrong": "Incorrect. Enter and submit hours on the day worked. The Friday 4:00 PM deadline is the final deadline, not the routine submission time.",
+     "src": "This module · Logging Hours in Workday and Submitting Hours"
+    },
+    {
+     "id": "q2",
+     "q": "You are scheduled to staff an event on Saturday and the pay period closed Friday at 4:00 PM. What does the training say?",
+     "options": [
+      "Enter them Friday in advance so nothing is missed",
+      "Add them to the following period",
+      "Email the Director of Business Development instead",
+      "Submit those hours by Sunday night"
+     ],
+     "answer": 3,
+     "why": "Weekend work after the period closes has its own instruction: if you plan to work between Friday evening and Saturday evening, submit those hours by Sunday night. The same section rules out entering future hours, so putting Saturday in on Friday is the wrong half of the rule. The reminder from ASM financial staff does not move the responsibility — the section says ensuring hours are submitted is yours.",
+     "whyWrong": "Incorrect. Submit weekend hours worked after the Friday deadline by Sunday night; do not enter future hours in advance.",
+     "src": "This module · Submitting Hours"
+    },
+    {
+     "id": "q3",
+     "q": "Which of these may be billed?",
+     "options": [
+      "Maintaining attendance records required for an approved service",
+      "Travel time to a tabling event on the far side of campus",
+      "Attending a Craft Night you did not sign up to staff",
+      "An hour at the leadership retreat"
+     ],
+     "answer": 0,
+     "why": "Record-keeping required for an approved service is billable. Travel time, participation when not assigned, and social leadership retreats are all on the may-NOT-be-billed list.",
+     "whyWrong": "Incorrect. Required record-keeping for an approved service may be billed; travel, unassigned participation, and social retreats generally may not be billed.",
+     "src": "This module · Work that may be billed and Work that generally may NOT be billed"
+    }
+   ]
+  },
+  {
+   "id": "documentation",
+   "title": "Responsibility & Documentation",
+   "blurb": "Program records, reporting, conflicts of interest, and keeping files where the org can reach them.",
+   "photo": "mod-documentation.jpg",
+   "minutes": 4,
+   "sections": [
+    {
+     "id": "s53",
+     "title": "Documenting our programs",
+     "mode": "blue",
+     "html": "<p>As a GSSF organization, we are responsible for keeping detailed records about our programs, including things like:</p><ul><li>Date, time, and location</li><li>Program title and description</li><li>Connection to the Badger Supports mission</li><li>Attendance counts</li><li>Supplies used</li><li>Expenses incurred</li><li>Partner or co-sponsor information</li><li>Program agenda or activity outline</li><li>Student feedback or evaluation results</li><li>Explanation of cancellations or major changes</li></ul><p><strong>This responsibility is shared, and tracking will generally be led by the Director leading a particular program. </strong></p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s55",
+     "title": "Financial & Program Reporting",
+     "mode": "purple",
+     "html": "<p>Employees may be required to contribute to reports, including:</p><ul><li>Student participation reports</li><li>Mid-year and annual GSSF reports</li><li>Budget utilization reviews</li><li>Program summaries</li><li>Current-year expenditure reports</li><li>Inventory records</li><li>Outcome and evaluation reports</li><li>Documentation requested by the GSSF Advisor or SSFC</li></ul><p>Employees must:</p><ul><li>Provide complete and accurate information</li><li>Meet internal submission deadlines</li><li>Preserve supporting documentation</li><li>Respond promptly to reasonable requests for clarification</li><li>Notify leadership when records are missing or inaccurate</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s56",
+     "title": "Responsible financial management",
+     "mode": "purple",
+     "html": "<p>Responsible financial management is part of Badger Supports’ continued GSSF Grant eligibility. As employees, it is our shared responsibility to use approved resources responsibly.</p><ul><li>Alert the Business Development team when:<ul><li>A program will cost more or less than expected</li><li>A program will not occur or supplies will not be needed</li><li>A budget line may be underused<ul><li>Underutilized funds may affect Badger Supports’ ability to receive grant funding for the upcoming year</li></ul></li></ul></li><li>Spending should be grounded in actual student participation and program needs</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s57",
+     "title": "Conflicts of Interest",
+     "mode": "green",
+     "html": "<p>We recognize  that involvement in Badger Supports often grows through relationships, referrals, shared service, and prior collaboration. Friendship, mentorship, prior involvement in another organization, or personal familiarity shall not by itself constitute a conflict of interest.</p><p>A conflict of interest arises when a person’s judgment on behalf of Badger Supports may reasonably be affected by outside interests. To protect decision-making at Badger Supports, student leaders should disclose actual or reasonably perceived conflicts of interests in situations that involve:</p><ul><li>Hiring<ul><li>Supervision</li><li>Discipline</li><li>Purchasing</li><li>Funding</li><li>Partnerships</li><li>Appointments</li></ul></li><li>These conflicts of interest might involve:<ul><li>Personal interests</li><li>Financial interests</li><li>Romantic relationships</li><li>Family relationships</li><li>Another organization</li><li>A close personal relationship</li></ul></li></ul><p>Leaders may be asked to recuse themselves from discussion, evaluation, recommendation, or voting when they have an actual or perceived conflict of interest.</p><p>Badger Supports positions should not be used to obtain an improper advantage for oneself, a friend, a romantic partner, a family member, another organization, or an outside business</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s83",
+     "title": "UW-Madison Policy on Consensual Relationships",
+     "mode": "blue",
+     "html": "<p>As employees of UW-Madison, Badger Supports staff should abide by UW-Madison’s policy on Consensual Relationships.</p><p>This policy states that <strong>consensual relationships between employees are not appropriate when one employee has authority, power, or influence over the other.</strong></p><p>This policy applies to <strong>past or present </strong>relationships that are romantic, physically intimate, or sexual in nature where both parties consent or consented.</p><p>To be in compliance with this policy, the employee who holds authority, power, or influence should:</p><ul><li>Immediately report the relationship to their supervisor or department chair</li><li>Cooperate in actions taken to eliminate any actual or potential conflicts of interest and to mitigate adverse effects on the other employee. (Note that these actions are not considered discipline and will be made in a manner that minimizes impact on both parties).</li></ul><p><strong>Note: the obligation to report and seek mitigation falls to the employee with </strong><strong>authority</strong><strong> or influence.</strong></p><p>See <a href=\"https://policy.wisc.edu/library/UW-5048\" target=\"_blank\" rel=\"noopener\">UW-5048</a> for more information</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s59",
+     "title": "Protecting Organizational Records",
+     "mode": "green",
+     "html": "<p>Work created for Badger Supports is organizational material. As an employee, it is your responsibility to ensure that organizational records can be accessed by those who need them, even after one individual graduates or leaves the organization. These practices also help keep Badger Supports in compliance with record-keeping and reporting requirements set by ASM and UW-Madison.</p><p>All Badger Supports files should be stored in the official Shared Drive, NOT your personal Drive: <a href=\"http://drive.badgersupports.org\" target=\"_blank\" rel=\"noopener\">drive.badgersupports.org</a></p><ul><li>This includes drafts, templates, records, and final materials<ul><li>Place materials in the appropriate folder (ask if you’re not sure!)</li><li>If you’re unsure where a file belongs, it should still be moved into the shared Drive.</li></ul></li><li>Keep general access set to Restricted unless a file is approved for public distribution<ul><li>Avoid individual sharing outside the authorized Google Group unless necessary and approved</li></ul></li></ul><p>Transfer all files and account access before leaving a position.</p><p>Report accidental deletion, unauthorized access, or improper sharing immediately</p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "Badger Supports Shared Drive",
+       "url": "https://drive.badgersupports.org"
+      }
+     ],
+     "steps": false
+    }
+   ],
+   "related": [
+    [
+     "payroll",
+     "Payroll"
+    ],
+    [
+     "programming",
+     "Programming"
+    ]
+   ],
+   "cites": [
+    {
+     "id": "c1",
+     "label": "Badger Supports Shared Drive",
+     "url": "https://drive.badgersupports.org"
+    }
+   ],
+   "outcome": "Work created for Badger Supports is organizational material.",
+   "inPersonCount": 1,
+   "accent": {
+    "ink": "#7A5F12",
+    "tint": "#FBECC0",
+    "dot": "#E1BF4B"
+   },
+   "standard": "You should be able to say what gets recorded about a program, who leads the recording, and where the files live.",
+   "quiz": [
+    {
+     "id": "q1",
+     "q": "Who leads record-keeping for a program?",
+     "options": [
+      "Whoever staffed it that evening",
+      "The Director of Business Development",
+      "The Programs Coordinator on shift",
+      "The Director leading that program"
+     ],
+     "answer": 3,
+     "why": "Program record-keeping is shared, with the Director leading that program responsible for coordinating it.",
+     "whyWrong": "Incorrect. Program record-keeping is shared, with the program’s Director leading it.",
+     "src": "This module · Documenting our programs"
+    },
+    {
+     "id": "q2",
+     "q": "Your roommate manages the craft shop where Badger Supports buys supplies, and offers a discount. What is it?",
+     "options": [
+      "A conflict of interest to disclose before anything is bought",
+      "A cost saving to take and note on the receipt",
+      "Proceed because the organization receives a discount",
+      "Proceed if someone else serves as Authorized Signer"
+     ],
+     "answer": 0,
+     "why": "The 27 July draft says friendship, mentorship or prior involvement is not by itself a conflict, and that one arises when judgement on behalf of Badger Supports may reasonably be affected by an outside interest. A roommate on the other side of an organisational purchase is a personal interest, disclosed and decided by someone else.",
+     "whyWrong": "Incorrect. A personal interest affecting an organizational purchase must be disclosed and reviewed by someone without that interest.",
+     "src": "This module · Conflicts of Interest"
+    },
+    {
+     "id": "q3",
+     "q": "Where do the materials you made for a Requestable Workshop belong?",
+     "options": [
+      "Your own Drive, shared with the team",
+      "Wherever the directorate agreed at the time",
+      "The designated Shared Drive location",
+      "Your personal Microsoft Office account"
+     ],
+     "answer": 2,
+     "why": "Work created for Badger Supports is organisational material, and program records must be stored in the designated Shared Drive location. A Canva account or a personal Drive is not that location.",
+     "whyWrong": "Incorrect. Work created for Badger Supports is an organizational record with one designated home. A personal account is not it, and a directorate cannot agree a different one.",
+     "src": "This module · Protecting Organizational Records"
+    },
+    {
+     "id": "q4",
+     "q": "Two employees are in a relationship and one of them supervises the other. Who has to report it?",
+     "options": [
+      "Both of them, together",
+      "The employee with authority, power or influence",
+      "The employee being supervised",
+      "Neither, once the relationship has ended"
+     ],
+     "answer": 1,
+     "why": "The obligation to report and to seek mitigation falls to the employee who holds authority or influence. The policy reaches past relationships as well as present ones, and the steps taken afterwards are not discipline.",
+     "whyWrong": "Incorrect. The employee with authority or influence must report the relationship and seek mitigation; the requirement also applies to past relationships.",
+     "src": "This module · UW-Madison Policy on Consensual Relationships"
+    }
+   ]
+  },
+  {
+   "id": "communications",
+   "title": "Communications",
+   "blurb": "Email, signatures, brand, public-facing materials, postering and chalking, and media requests.",
+   "photo": "mod-communications.jpg",
+   "minutes": 9,
+   "sections": [
+    {
+     "id": "s61",
+     "title": "Sending Emails",
+     "mode": "green",
+     "html": "<p>Following the Badger Supports email guide helps ensure that communications are consistent and accessible by those who need them, even after an individual has graduated or left the organization.</p><ul><li>Copy directors@badgersupports.org on organizational messages<ul><li>Forward messages to the shared account if it was accidentally omitted</li></ul></li><li>Send emails from <a href=\"mailto:directors@badgersupports.org\" target=\"_blank\" rel=\"noopener\">directors@badgersupports.org</a> or your Wisc email, not a personal @gmail address.</li><li>Using clear and accurate subject lines</li><li>Do not make commitments outside of your authority.</li><li>Keep correspondence professional and respectful</li><li>Do not forward internal communications outside Badger Supports without authorization<ul><li>This includes email chains. Before adding someone to an email chain, make sure previous messages do not contain internal Badger Supports information. If necessary, start a new email or remove the prior thread before including additional recipients.</li></ul></li></ul><p>These steps help protect student, personnel, and financial information while preserving records of communication for current and future leaders.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false,
+     "fig": {
+      "src": "",
+      "alt": "",
+      "brief": "Create an email-compose screenshot showing only the To, Cc, and Subject fields, with directors@badgersupports.org in Cc. Use fictional To and Subject content; omit real member addresses, signatures, and message text.",
+      "caption": ""
+     }
+    },
+    {
+     "id": "s62",
+     "title": "Email signature",
+     "mode": "purple",
+     "html": "<p>Use an approved email signature for Badger Supports business.</p><p>View the guide at <a href=\"http://signature.badgersupports.org\" target=\"_blank\" rel=\"noopener\">signature.badgersupports.org</a> to learn:</p><ul><li>How to create a signature</li><li>Approved formatting</li></ul>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "Email Signature Guide",
+       "url": "https://signature.badgersupports.org"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s63",
+     "title": "Our Brand: style.badgersupports.org",
+     "mode": "green",
+     "html": "<p>Following Badger Supports’ brand conventions when talking, writing, or creating on behalf of Badger Supports helps prevent confusion and keep our organization recognizable and professional.</p><ul><li>Always use the full name “Badger Supports” (do not abbreviate to BS)<ul><li>In informal internal settings (such as quick note-taking or texting), it may be appropriate to abbreviate to “BSS” (Badger SupportS)</li></ul></li><li>Receive approval before publishing or printing materials</li><li>Do not create unofficial accounts, logos, merchandise, or public-facing materials in the Badger Supports name</li><li>Do not use UW-Madison logos, mascots, or graphics in communications (i.e. the Motion W, Bucky Badger)</li><li>Refer questions about brand use to the Executive Board or Engagement leadership</li></ul>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "Badger Supports Style Guide",
+       "url": "https://style.badgersupports.org"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s64",
+     "title": "Public-Facing Materials",
+     "mode": "blue",
+     "html": "<p>The Engagement Team and Executive Team should approve and distribute public-facing materials (social media posts, flyers, email blasts, etc).</p><p>All public-facing materials should follow the Style Guide (<a href=\"http://style.badgersupports.org\" target=\"_blank\" rel=\"noopener\">style.badgersupports.org</a>), including:</p><ul><li>Use approved logos, colors, fonts, templates, etc.</li><li><strong>Include the ASM funding logo and disclaimer</strong></li><li>Include an accommodation statement<ul><li>For example: “To request a disability-related accommodation, contact accessibility@badgersupports.org. To guarantee arrangements, please request at least 3 days before the event. We will attempt to implement late requests but cannot guarantee they will be met.”</li></ul></li><li>Follow <a href=\"https://it.wisc.edu/learn/make-it-accessible/how-to-follow-uw-madisons-new-digital-accessibility-policy/\" target=\"_blank\" rel=\"noopener\">digital accessibility guidelines </a></li><li>Clearly and prominently name Badger Supports as the hosting RSO</li><li>Indicate that attendance is limited to students, faculty, and staff</li><li>Provide a written link beneath QR code</li></ul>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "Badger Supports Style Guide",
+       "url": "https://style.badgersupports.org"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s84",
+     "title": "ASM Logo & Disclaimer",
+     "mode": "green",
+     "html": "<p>Printed and digital materials created with ASM resources must include the ASM logo and disclaimer statement.</p><p>This includes posters, social media posts, videos, slides, etc.</p><p><strong>ASM resources include printing costs, development costs, and paid employee time. </strong>All printed and digital materials created or reviewed by paid employees must include the logo and disclaimer.</p><p>The logo and disclaimer may be any color, but it must be readable.</p><p>All multimedia must contain the ASM Logo and Disclaimer and display them for at least five consecutive seconds at the beginning, end, or during the credits of the publication.</p><p>Size and Location Requirements</p><ul><li>On an 8.5 inch by 11 inch (8.5\" x 11\") sheet of paper, the ASM Logo and Disclaimer must not be less than three-fourths of an inch (3/4”) in height.</li><li>On banners, the ASM Logo and Disclaimer must be seen from 10 feet away.</li><li>In booklets, magazines, and brochures the ASM Logo and Disclaimer must be on the front cover, back cover, inside cover, or dedicated acknowledgement page</li></ul><p>Electronic Placement</p><ul><li>Social Media: The bio of each GSSF social media page must include \"Funded in part by the Associated Students of Madison.\"</li></ul><p>Exceptions: Business Cards and stickers smaller by 2” x 5” do not require the logo and disclaimer</p><p>If the ASM Logo and Disclaimer are unable to be included on the item or media, the SSFC must approve the exemption in writing prior to the order, service, or publication of the item or media.</p><p>Find the logo &amp; disclaimer: <a href=\"https://asm.wisc.edu/asm-logo-disclaimer/\" target=\"_blank\" rel=\"noopener\">https://asm.wisc.edu/asm-logo-disclaimer/</a></p><p>GSSF policy III: <a href=\"https://policy.wisc.edu/library/UW-2115\" target=\"_blank\" rel=\"noopener\">https://policy.wisc.edu/library/UW-2115</a></p>",
+     "activity": false,
+     "cites": [],
+     "steps": false,
+     "fig": {
+      "src": "",
+      "alt": "",
+      "brief": "Show the current ASM logo and required disclaimer at the size and proportions specified in current ASM guidance. Exclude UW marks and Bucky.",
+      "caption": ""
+     }
+    },
+    {
+     "id": "s87",
+     "title": "AI Generated Imagery and Text",
+     "mode": "async",
+     "html": "<p>Badger Supports is rooted in human connection, community care, and the lived experiences of students. AI-generated materials—especially when misused—can appear impersonal or misleading. To maintain the integrity of our voice, and to avoid confusion or misrepresentation of our work, the following guidelines govern the appropriate use of AI.</p><p><strong>General Principles</strong></p><ul><li><strong>Transparency and Accountability</strong><ul><li>AI may be used for brainstorming, drafting, or organizing ideas, but the final product must always be your own.</li><li>All final drafts (communications, materials, or posts) must be personally written or substantially revised by a Badger Supports member.</li></ul></li><li><strong>First Draft, Last Draft Rule</strong><ul><li>If AI is used at any stage of content creation, the first and last drafts must be the product of your own thinking. AI should assist, not replace, your voice, insight, or creativity.</li></ul></li></ul><p><strong>Prohibited Uses</strong></p><ul><li><strong>Image and Visual Representation</strong><ul><li>AI must never be used to generate photographs, representations of Badger Supports events, peer-support groups, or people associated with the organization.</li><li>All visual documentation must reflect real, lived experiences—captured by Badger Supports or its members.</li><li>AI-generated imagery may not be used in promotional content, slideshows, or storytelling materials that depict organizational life.</li></ul></li><li><strong>Graphic Design</strong><ul><li>Logos, branded visuals, flyers, and design templates must be created or adapted manually using approved tools. AI-generated designs are prohibited to maintain consistent branding and quality.</li><li>Exceptions may apply when using AI to support technical adjustments (e.g., background removal, color correction), but these edits must enhance—not fabricate—real images.</li></ul></li></ul><p><strong>Permitted Uses (with Caution)</strong></p><ul><li><strong>Writing Support</strong><ul><li>AI may be used to outline ideas, draft agendas, or rephrase logistical content (e.g., meeting summaries, policy documents).</li><li>When using AI in this way, you must revise, personalize, and align the tone with Badger Supports' values: supportive, student-centered, and human.</li></ul></li><li><strong>Brainstorming and Research</strong><ul><li>AI may be used to gather examples, outline strategies, or support creative planning (e.g., event ideas, fundraising messages).</li><li>Members should critically assess any content generated to ensure accuracy, tone, and relevance.</li></ul></li></ul><p><strong>Tone and Brand Voice</strong></p><ul><li>Badger Supports values communication that is personal, empathetic, and community-driven. AI-generated content often lacks nuance, emotional depth, and authenticity.</li><li>Any use of AI must be accompanied by thoughtful editing that reinforces warmth, clarity, and respect for our audience.</li></ul><p>See the policy: <a href=\"http://ai.badgersupports.org\" target=\"_blank\" rel=\"noopener\">ai.badgersupports.org</a></p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s65",
+     "title": "Postering Policies",
+     "mode": "purple",
+     "html": "<ul><li>Posters may <strong>only</strong> be placed on <strong>designated clearly-marked bulletin boards</strong> in campus buildings</li><li>Only <strong>one copy</strong> of a posting is allowed in each designated space</li><li>Maximum size: 11”x17”</li><li>Posters may <strong>not</strong> be placed on walls, non-public bulletin boards, telephone poles, light poles, garbage cans, sidewalks, stairs/steps, benches, fences, trees, buildings, or Bascom Hill, or any other public or private property (i.e. bus stops, alleys, buildings) - UW-6013, <a href=\"https://library.municode.com/wi/madison/codes/code_of_ordinances?nodeId=COORMAWIVOIICH20--31_CH23OFAGPUPO_23.02ADPUPRPRPR\" target=\"_blank\" rel=\"noopener\">Madison ordinance 23.02</a></li><li>Students and community members may not remove, cover, or tamper with postings posted by another person or organization.</li><li>Posting in residence halls, Memorial Union, or Union South must be approved through a separate process with University Housing or the Wisconsin Union.<ul><li>Residence Halls/UW Housing: requires prior approval 2 weeks ahead of posting</li></ul></li></ul><p><a href=\"https://policy.wisc.edu/library/UW-6013\" target=\"_blank\" rel=\"noopener\">UW-6013</a>: Expressive Activity</p><p>Madison ordinance 23.02</p>",
+     "activity": false,
+     "cites": [],
+     "steps": true
+    },
+    {
+     "id": "s66",
+     "title": "Chalking Policy",
+     "mode": "purple",
+     "html": "<p>Chalking is permitted on university sidewalks and university streets subject to the following restrictions:</p><ul><li>Chalking may only be done with water soluble materials. No paint, oil-based chalk, indelible marks, or spray chalk may be used.<ul><li>Chalking is prohibited on university buildings, courtyard areas, vertical surfaces, planters, doors, trash receptacles, steps, fountains, benches, tables, signs, poles, columns, bus stops, light posts, trees, arches of bridge walkways, the Lakeshore Path, underneath overhangs or any covering, or any location where precipitation cannot wash away the chalk.</li><li>Students, faculty, staff, and members of the public must not remove or tamper with chalking done by another person or organization.</li><li>If natural conditions have not removed chalk from university sidewalks and streets, highly chalked areas will be cleaned on a weekly basis.</li></ul></li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": true
+    },
+    {
+     "id": "s67",
+     "title": "Media Requests and Official Statements",
+     "mode": "green",
+     "html": "<p>As a student organization that receives funding from Student Segregated Fees and puts on large public events, Badger Supports may receive requests for interviews, official statements, or other media.</p><p>If you receive a formal or informal request to give a statement on behalf of Badger Supports or representing the views of Badger Supports:</p><p>Immediately forward the request to the Executive Director or Managing Director or refer the requester to <a href=\"mailto:directors@badgersupports.org\" target=\"_blank\" rel=\"noopener\">directors@badgersupports.org</a></p><p>Do not:</p><ul><li>Speak on behalf of Badger Supports without authorization</li><li>Conflate your personal views with official organizational positions</li><li>Speculate about organizational disputes, employees, participants, funding, or incidents</li></ul><p>Do:</p><ul><li>Protect confidential and sensitive information</li><li>Preserve relevant communications (i.e. copy <a href=\"mailto:directors@badgersupports.org\" target=\"_blank\" rel=\"noopener\">directors@badgersupports.org</a> on email communications)</li><li>Follow up with all media request by coordinating immediately with the Executive or Managing director.</li><li>Understand that official positions or statements issued in the name of Badger Supports require approval through the appropriate governance process</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    }
+   ],
+   "related": [
+    [
+     "programming",
+     "Programming"
+    ],
+    [
+     "overview",
+     "Start Here"
+    ]
+   ],
+   "cites": [
+    {
+     "id": "c1",
+     "label": "Email Signature Guide",
+     "url": "https://signature.badgersupports.org"
+    },
+    {
+     "id": "c2",
+     "label": "Badger Supports Style Guide",
+     "url": "https://style.badgersupports.org"
+    },
+    {
+     "id": "c3",
+     "label": "Badger Supports Style Guide",
+     "url": "https://style.badgersupports.org"
+    }
+   ],
+   "outcome": "Copy directors@badgersupports.org on organizational messages",
+   "inPersonCount": 1,
+   "accent": {
+    "ink": "#075A78",
+    "tint": "#D8EDF5",
+    "dot": "#0479A8"
+   },
+   "standard": "You should be able to say who may speak for Badger Supports, and what to do when a reporter emails you.",
+   "quiz": [
+    {
+     "id": "q1",
+     "q": "A student journalist asks about the Student Mental Health Hub. What should you do?",
+     "options": [
+      "Respond only to the factual questions",
+      "Send the public mission statement",
+      "Forward it to an authorized representative",
+      "Refer the journalist to UHS"
+     ],
+     "answer": 2,
+     "why": "Media requests must be forwarded to the Executive Director, Managing Director, or directors@badgersupports.org. Only authorized representatives may respond on behalf of Badger Supports.",
+     "whyWrong": "Incorrect. Responding to any part of a media request is still an organizational response. Forward the request to an authorized representative.",
+     "src": "This module · Media Requests and Official Statements"
+    },
+    {
+     "id": "q2",
+     "q": "Where may a Craft Night poster go?",
+     "options": [
+      "A residence hall noticeboard, if a resident puts it up",
+      "A designated, clearly-marked bulletin board",
+      "Inside Memorial Union, on any public board",
+      "A light pole on a busy path"
+     ],
+     "answer": 1,
+     "why": "Posters go only on designated, clearly-marked bulletin boards, and posting in residence halls, Memorial Union or Union South goes through a separate process with University Housing or the Wisconsin Union.",
+     "whyWrong": "Incorrect. Residence halls and Wisconsin Union spaces require separate approval, and posters may not be placed on light poles. Review Postering Policies.",
+     "src": "This module · Postering Policies"
+    },
+    {
+     "id": "q3",
+     "q": "You want to chalk a sidewalk for Stress Awareness Month. What is allowed?",
+     "options": [
+      "Spray chalk, since it washes off in the rain",
+      "Water-soluble chalk on a university sidewalk in the open",
+      "Chalk under an arch so it survives the weather",
+      "Chalk on the planters outside the SAC"
+     ],
+     "answer": 1,
+     "why": "Water-soluble materials only, and nothing under an overhang or covering, on planters, steps, or any surface where precipitation cannot wash it away. Spray chalk is named as prohibited.",
+     "whyWrong": "Incorrect. Only water-soluble chalk on uncovered, rain-exposed pavement is allowed; spray chalk and covered or non-pavement surfaces are prohibited.",
+     "src": "This module · Chalking Policy"
+    },
+    {
+     "id": "q4",
+     "q": "Which of these still needs the ASM logo and disclaimer?",
+     "options": [
+      "A business card",
+      "A sticker smaller than 2 by 5 inches",
+      "An Instagram post designed on paid employee time",
+      "Nothing digital, only print"
+     ],
+     "answer": 2,
+     "why": "ASM resources include printing costs, development costs and paid employee time, so a post made on the clock carries the logo and disclaimer like anything printed. Business cards and stickers under 2 by 5 inches are the named exceptions, and any other exemption needs SSFC approval in writing before the order.",
+     "whyWrong": "Incorrect. ASM resources include paid employee time. Business cards and stickers under 2 by 5 inches are exceptions; other exemptions require written SSFC approval.",
+     "src": "This module · ASM Logo & Disclaimer"
+    },
+    {
+     "id": "q5",
+     "q": "Which of these does the AI policy rule out completely?",
+     "options": [
+      "Using AI to outline a meeting agenda that you then rewrite",
+      "Generating an image of a peer support group for a promotional post",
+      "Using AI to remove the background from a real event photo",
+      "Asking AI for Craft Night ideas that you assess before using"
+     ],
+     "answer": 1,
+     "why": "AI must never be used to generate photographs or representations of Badger Supports events, peer-support groups, or people associated with the organisation — visual documentation has to reflect real, lived experiences. Outlining, brainstorming and technical adjustments to a real image are permitted, with your own revision and judgment applied.",
+     "whyWrong": "Incorrect. AI may support brainstorming, outlining, and technical edits to real images, but it may not generate representations of events, peer-support groups, or associated people.",
+     "src": "This module · AI Generated Imagery and Text"
+    }
+   ]
+  },
+  {
+   "id": "space",
+   "title": "Space & Inventory",
+   "blurb": "The Student Mental Health Hub, key access, SAC rules, equipment, and room reservations.",
+   "photo": "mod-space.jpg",
+   "minutes": 5,
+   "sections": [
+    {
+     "id": "s71",
+     "title": "Student Mental Health Hub",
+     "mode": "green",
+     "html": "<ul><li>Office space in the Student Activity Center</li><li>Managed by our partners at UHS-Prevention</li><li>Shared with the American Foundation for Suicide Prevention (AFSP)<ul><li>Respect AFSP’s materials. Do not move, use, or remove anything that belongs to AFSP.</li><li>If you aren’t sure if something belongs to Badger Supports, ask!</li></ul></li><li>We hold internal meetings, Peer Support Groups, &amp; outreach events (like our Open House) here!</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s72",
+     "title": "Student Mental Health Hub Access",
+     "mode": "green",
+     "html": "<p>All staff have key access to the Student Mental Health Hub (SAC, 3rd floor, Rm. 3203)</p><p>To enter the Hub, ask the front desk staff to unlock the room or go to room 3902 and use your Wiscard to retrieve Key 49 from the KeyWatcher.</p><p>Always return the key before leaving the SAC.</p><p>Locked out? Find directions for entry at <a href=\"http://locked.badgersupports.org\" target=\"_blank\" rel=\"noopener\">locked.badgersupports.org</a></p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "Locked Out of the Hub",
+       "url": "https://locked.badgersupports.org"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s73",
+     "title": "Student Mental Health Hub Key Access",
+     "mode": "blue",
+     "html": "<p>Do not:</p><ul><li>Copy or lend the office key</li><li>Leave the office unlocked when unattended for extended periods of time</li><li>Allow access to unauthorized individuals<ul><li>If you have concerns about an individual in the SAC or SMHH, contact the SAC Front Desk</li></ul></li><li>Leave sensitive records visible (i.e. financial information, participant information)</li><li>Use space for unauthorized personal, commercial, or residential purposes<ul><li>Badger Supports leaders and their UW-Madison student guests may use the S-MHH as a study space when it is unoccupied. Badger Supports leaders are responsible for ensuring their guests adhere to S-MHH expectations.</li></ul></li></ul><p>Do:</p><ul><li>Store supplies and equipment safely</li><li>Maintain accessible walkways and exits</li><li>Respect rules governing the Student Activity Center and Student Mental Health Hub (UW-2021)</li><li>Report damage, safety hazards, or maintenance problems</li><li>Immediately report a lost key to the Executive or Managing Director</li></ul>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW-2021 Student Activity Center",
+       "url": "https://policy.wisc.edu/library/UW-2021"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s74",
+     "title": "SAC Facility Use",
+     "mode": "purple",
+     "html": "<ul><li>Use of the SAC is limited to:<ul><li>UW-Madison students, faculty, and staff</li><li>Non-UW-Madison visitors escorted and accompanied by a UW-Madison student, faculty, or staff member</li></ul></li><li>Carry your Wiscard and present it to SAC staff if you are asked. Failure to provide a Wiscard will result in removal from the SAC.</li><li>The SAC prohibits: Excessive noise, Activities that may be considered hazardous or obstructive, Solicitation, Candles/incense, Glitter, Animals, unless in compliance with <a href=\"https://policy.wisc.edu/library/UW-145\" target=\"_blank\" rel=\"noopener\">UW-145 Service Animals</a> and <a href=\"https://policy.wisc.edu/library/UW-148\" target=\"_blank\" rel=\"noopener\">UW-148 Emotional Support Animals</a>, Bicycles, roller blades, skateboards, scooters, or other similar items, Large items, Appliances, Leafletting</li><li>Pre-made bought or homemade food may be brought into the SAC. Food and food related items must be appropriately cleaned up and disposed of in proper receptacles.<ul><li>Note that outside food is not allowed in the Wisconsin Unions (<a href=\"https://union.wisc.edu/host-your-event/rates-policies\" target=\"_blank\" rel=\"noopener\">Union Policy</a>)</li></ul></li><li>Leave common areas how you found them, including returning furniture to its original location.</li></ul><p>See the full SAC policies (<a href=\"https://policy.wisc.edu/library/UW-2021\" target=\"_blank\" rel=\"noopener\">UW-2021</a>)</p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW-145 Service Animals",
+       "url": "https://policy.wisc.edu/library/UW-145"
+      },
+      {
+       "id": "c2",
+       "label": "UW-148 Emotional Support Animals",
+       "url": "https://policy.wisc.edu/library/UW-148"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s75",
+     "title": "Equipment, Supplies & Inventory",
+     "mode": "purple",
+     "html": "<p>The majority of our equipment and supplies are funded by the GSSF program or the University. Some equipment is on loan from individuals.</p><p>To protect our property:</p><ul><li>Record equipment and supplies purchased with GSSF or University funds</li><li>Use supplies only for authorized organizational purposes</li><li>Report lost, stolen, or damaged property</li><li>Do not sell, donate, modify, lend, or dispose of property without approval</li><li>Return all property at the end of employment</li></ul><p>GSSF-funded, University-funded, and loaned property does not belong to individual students. Leaders may use and borrow materials with permission from a Director, and equipment should be returned promptly and in their original condition.</p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s76",
+     "title": "Room Reservations",
+     "mode": "purple",
+     "html": "<ul><li>Only designated positions who have received the proper training may reserve rooms for Badger Supports</li></ul><p>When we are using reserved space:</p><ul><li>Follow rules regarding capacity, food, furniture, accessibility, and Audio-Visual equipment (AV)</li><li>Return rooms to their required condition</li><li>Return borrowed AV equipment promptly</li><li>Do not share AV access codes</li><li>Report charges, damage, or reservation problems promptly</li><li>Do not sign a contract or accept financial responsibility without authority</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s85",
+     "title": "SAC Room Reservation Strike System",
+     "mode": "purple",
+     "html": "<ul><li>To avoid receiving a strike, groups should:<ul><li>Show up for reservations between 15 minutes before and 20 minutes after the reservation start time</li><li>Minimally occupy the space for at least 75% of the reservation time (typically 4+ people)</li><li>Cancel unneeded reservations at least 12 hours in advance</li><li>Remove all materials and individuals by the end of the reservation time</li><li>Adhere to minimum and maximum occupancy limits</li><li>Leave rooms in the condition they were found</li></ul></li></ul><p>Three strikes in a semester will result in all remaining reservations for the semester being cancelled and a prohibition on any additional reservations for the remainder of the semester.</p><p>SAC Policy (UW-2021): <a href=\"https://policy.wisc.edu/library/UW-2021\" target=\"_blank\" rel=\"noopener\">https://policy.wisc.edu/library/UW-2021</a></p>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "check-key",
+     "title": "Key Access: Do or Do Not?",
+     "mode": "green",
+     "activity": true,
+     "steps": false,
+     "unfinished": false,
+     "cites": [],
+     "kind": "sort",
+     "intro": "Sort each key-access item as Do or Do Not.",
+     "buckets": [
+      {
+       "id": "do",
+       "label": "Do"
+      },
+      {
+       "id": "dont",
+       "label": "Do Not"
+      }
+     ],
+     "pairs": [
+      {
+       "id": "p1",
+       "text": "Copy or lend the office key",
+       "bucket": "dont"
+      },
+      {
+       "id": "p2",
+       "text": "Leave the office unlocked when unattended for extended periods of time",
+       "bucket": "dont"
+      },
+      {
+       "id": "p3",
+       "text": "Allow access to unauthorized individuals",
+       "bucket": "dont"
+      },
+      {
+       "id": "p4",
+       "text": "Leave sensitive records visible, including financial or participant information",
+       "bucket": "dont"
+      },
+      {
+       "id": "p5",
+       "text": "Use space for unauthorized personal, commercial, or residential purposes",
+       "bucket": "dont"
+      },
+      {
+       "id": "p6",
+       "text": "Store supplies and equipment safely",
+       "bucket": "do"
+      },
+      {
+       "id": "p7",
+       "text": "Maintain accessible walkways and exits",
+       "bucket": "do"
+      },
+      {
+       "id": "p8",
+       "text": "Respect rules governing the Student Activity Center and Student Mental Health Hub (UW-2021)",
+       "bucket": "do"
+      },
+      {
+       "id": "p9",
+       "text": "Report damage, safety hazards, or maintenance problems",
+       "bucket": "do"
+      },
+      {
+       "id": "p10",
+       "text": "Immediately report a lost key to the Executive or Managing Director",
+       "bucket": "do"
+      }
+     ],
+     "sourceNote": "Both headings and all ten items are preserved from the source."
+    }
+   ],
+   "related": [
+    [
+     "programming",
+     "Programming"
+    ],
+    [
+     "reporting",
+     "Reporting Concerns"
+    ]
+   ],
+   "cites": [
+    {
+     "id": "c1",
+     "label": "Locked Out of the Hub",
+     "url": "https://locked.badgersupports.org"
+    },
+    {
+     "id": "c2",
+     "label": "UW-2021 Student Activity Center",
+     "url": "https://policy.wisc.edu/library/UW-2021"
+    },
+    {
+     "id": "c3",
+     "label": "UW-145 Service Animals",
+     "url": "https://policy.wisc.edu/library/UW-145"
+    },
+    {
+     "id": "c4",
+     "label": "UW-148 Emotional Support Animals",
+     "url": "https://policy.wisc.edu/library/UW-148"
+    }
+   ],
+   "outcome": "Always return the key before leaving the SAC.",
+   "inPersonCount": 0,
+   "accent": {
+    "ink": "#6B5A2E",
+    "tint": "#EFE7D2",
+    "dot": "#A99A6F"
+   },
+   "standard": "You should be able to say what you may and may not do with a key, and how to book a room.",
+   "quiz": [
+    {
+     "id": "q1",
+     "q": "You step out of the Hub for an hour and a colleague is due later. What does the training say about the key?",
+     "options": [
+      "Leave it with the SAC front desk for them",
+      "Lock it; do not leave the office unattended and unlocked",
+      "Prop the door, since someone is coming",
+      "Lend them your key for the afternoon"
+     ],
+     "answer": 1,
+     "why": "Do not list covers all three wrong answers: do not leave the office unlocked when unattended for extended periods, do not allow access to unauthorized individuals, and do not copy or lend the office key.",
+     "whyWrong": "Incorrect. Do not leave the office unlocked, allow unauthorized access, or copy or lend the office key.",
+     "src": "This module · Student Mental Health Hub Key Access"
+    },
+    {
+     "id": "q2",
+     "q": "A friend who does not attend UW–Madison wants to meet you in the SAC. What applies?",
+     "options": [
+      "No, the SAC is limited to UW–Madison students, faculty and staff",
+      "Yes, the SAC is a public building",
+      "Only if they sign in at the front desk",
+      "They may come if you escort and accompany them"
+     ],
+     "answer": 3,
+     "why": "Use of the SAC is limited to UW–Madison students, faculty and staff, and to non-UW visitors escorted and accompanied by one of them. Carry your Wiscard and present it if asked.",
+     "whyWrong": "Incorrect. Non-UW visitors may enter the SAC only when escorted and accompanied by a UW–Madison student, faculty member, or staff member.",
+     "src": "This module · SAC Facility Use"
+    },
+    {
+     "id": "q3",
+     "q": "You may use the Student Mental Health Hub as a study space when it is unoccupied. What comes with that?",
+     "options": [
+      "You are responsible for any guest you bring meeting the same expectations",
+      "Nothing, as long as you leave it as you found it",
+      "Only Directors may do this",
+      "You must book it through Room Reservations first"
+     ],
+     "answer": 0,
+     "why": "Badger Supports leaders and their UW–Madison student guests may use the S-MHH as a study space when it is unoccupied, and leaders are responsible for ensuring their guests adhere to S-MHH expectations.",
+     "whyWrong": "Incorrect. Leaders may use the unoccupied Hub as study space and are responsible for ensuring their student guests follow Hub expectations.",
+     "src": "This module · Student Mental Health Hub Key Access"
+    },
+    {
+     "id": "q4",
+     "q": "Your team has a SAC room booked and finds it is not needed. By when should the reservation be cancelled?",
+     "options": [
+      "At least 2 hours in advance",
+      "Any time before it starts",
+      "At least 12 hours in advance",
+      "It does not need cancelling"
+     ],
+     "answer": 2,
+     "why": "Unneeded reservations are cancelled at least 12 hours ahead. Three strikes in a semester cancels every remaining reservation for that semester and blocks new ones for the rest of it.",
+     "whyWrong": "Incorrect. A room nobody needs has to be released early enough for another group to book it, so an unneeded reservation is cancelled well before it starts. Cancelling late, or not cancelling at all, counts as a strike.",
+     "src": "This module · SAC Room Reservation Strike System"
+    }
+   ]
+  },
+  {
+   "id": "reporting",
+   "title": "Reporting Concerns",
+   "blurb": "What to report, how to report it, the RSO Code of Conduct, hazing, and where to go outside the org.",
+   "photo": "mod-reporting.jpg",
+   "minutes": 6,
+   "sections": [
+    {
+     "id": "s78",
+     "title": "Reporting Mistakes & Compliance Concerns",
+     "mode": "green",
+     "html": "<p>Promptly reporting mistakes and concerns helps our team work together to resolve issues.</p><p>Employees should promptly report:</p><ul><li>Timekeeping mistakes</li><li>Suspected falsification of hours</li><li>Unapproved spending</li><li>Missing receipts</li><li>Misuse of supplies or equipment</li><li>Data loss or improper file sharing</li><li>Lost keys</li><li>Safety incidents</li><li>Harassment or discrimination</li><li>Conflicts of interest</li><li>Incorrect attendance records</li><li>Unauthorized public statements</li><li>Possible policy violations</li></ul><p>Employees should:</p><ul><li>Correct mistakes rather than conceal them</li><li>Preserve relevant records</li><li>Provide factual information</li><li>Cooperate with authorized follow-up</li><li>Avoid retaliation</li><li>Ask before acting when unsure</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "s79",
+     "title": "Harassment, Discrimination, and Conduct Concerns",
+     "mode": "green",
+     "html": "<p>Badger Supports prohibits harassment, discrimination, bullying, abuse, and retaliation.</p><p>If you have a concern that unwelcome behavior is occurring, you have options.</p><ul><li>Internal Reporting: You may provide feedback and report concerns internally at <a href=\"http://internal.badgersupports.org\" target=\"_blank\" rel=\"noopener\">internal.badgersupports.org</a><ul><li>Reports can be made anonymously or with your name attached</li><li>You will have an opportunity to indicate whether you would like direct follow-up</li></ul></li><li>Escalation to a Director: you are welcome to contact any Badger Supports Director directly via email or request a one-on-one meeting to discuss a concern.<ul><li>This is intended as an opportunity for escalation, not confrontation</li></ul></li><li>Anyone may report directly to the University or Law Enforcement without first notifying Badger Supports<ul><li><strong>UHS Mental Health Crisis Line: </strong>608-265-5600 (option 9)</li><li><strong>Title IX Reporting: </strong><a href=\"https://compliance.wisc.edu/titleix/\" target=\"_blank\" rel=\"noopener\">Policy on Sexual Harassment and Sexual Violence</a></li><li><strong>Hate &amp; Bias Reporting: </strong><a href=\"https://osas.wisc.edu/report-an-issue/bias-or-hate-reporting/\" target=\"_blank\" rel=\"noopener\">Student Support Information about Harassment, Discrimination &amp; Bias</a></li><li><strong>Office of Student Assistance &amp; Support:</strong> <a href=\"https://osas.wisc.edu/report-an-issue/\" target=\"_blank\" rel=\"noopener\">Share a Concern</a></li><li><strong>Office of Student Conduct:</strong> <a href=\"https://conduct.students.wisc.edu/registered-student-organizations/\" target=\"_blank\" rel=\"noopener\">RSO Code of Conduct</a></li></ul></li></ul>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "Internal Reporting and Feedback",
+       "url": "https://internal.badgersupports.org"
+      },
+      {
+       "id": "c2",
+       "label": "Title IX — Policy on Sexual Harassment and Sexual Violence",
+       "url": "https://compliance.wisc.edu/titleix/"
+      },
+      {
+       "id": "c3",
+       "label": "Report Hate and Bias",
+       "url": "https://osas.wisc.edu/"
+      },
+      {
+       "id": "c4",
+       "label": "Office of Student Assistance and Support",
+       "url": "https://osas.wisc.edu/"
+      },
+      {
+       "id": "c5",
+       "label": "Office of Student Conduct, RSO Code of Conduct",
+       "url": "https://conduct.students.wisc.edu/"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "s80",
+     "title": "Harassment, Discrimination, and Conduct Concerns",
+     "mode": "green",
+     "html": "<p>Do not:</p><ul><li>Interfere with or discourage a report</li><li>Retaliate against a person who raises a concern</li></ul><p>Do:</p><ul><li>Preserve relevant records</li><li>Cooperate with authorized University Agents</li><li>Document factual information rather than assumptions or diagnoses</li></ul>",
+     "activity": false,
+     "cites": [],
+     "steps": false
+    },
+    {
+     "id": "rso",
+     "title": "Our Responsibilities as a Registered Student Organization (RSO)",
+     "mode": "purple",
+     "html": "<p>As leaders of a Registered Student Organization on campus, you have a responsibility to understand and uphold the RSO Code of Conduct, including:</p><ul><li>Ensuring that no student is excluded from membership, officer positions, or participation on the basis of their race, color, creed other than commitment to the beliefs of the organization, religion, national origin, disability, ancestry, age, sexual orientation, pregnancy, marital status, parental status, sex, or gender identity or expression unless exempt under Title IX.</li><li>Avoiding reckless actions, discriminatory harassment, violation of the law, damage to or theft of property, disruptive conduct, hazing, alcohol- and drug-related misconduct, sexual misconduct, and academic misconduct</li><li>Cooperating and providing information to University agents acting within their authority</li></ul><p>See the complete RSO Code of Conduct (UW-2002): <a href=\"https://policy.wisc.edu/library/UW-2002\" target=\"_blank\" rel=\"noopener\">https://policy.wisc.edu/library/UW-2002</a></p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW-2002 RSO Code of Conduct",
+       "url": "https://policy.wisc.edu/library/UW-2002"
+      }
+     ],
+     "steps": true
+    },
+    {
+     "id": "hazing",
+     "title": "Hazing",
+     "mode": "purple",
+     "html": "<p>Badger Supports and UW-Madison prohibit hazing.</p><p>UW-Madison defines hazing as any intentional, knowing, or reckless act against an individual that endangers the physical, mental, emotional, or psychological health of that individual for the purposes of initiation or admission into, affiliation with, or the maintenance of membership in any organization or group, and that causes or creates a risk of physical or psychological injury, regardless of the individual’s willingness to participate.</p><p>Allegations of hazing may be reported to the University via the <a href=\"https://cm.maxient.com/reportingform.php?UnivofWisconsinMadison&amp;layout_id=15\" target=\"_blank\" rel=\"noopener\">Hazing Incident Report</a> or to Badger Supports via <a href=\"http://internal.badgersupports.org\" target=\"_blank\" rel=\"noopener\">internal.badgersupports.org</a></p><p>Learn more about UW-Madison’s policy on Hazing (UW-2001): <a href=\"https://policy.wisc.edu/library/UW-2001\" target=\"_blank\" rel=\"noopener\">https://policy.wisc.edu/library/UW-2001</a></p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW-2001 Hazing",
+       "url": "https://policy.wisc.edu/library/UW-2001"
+      },
+      {
+       "id": "c2",
+       "label": "Badger Supports Feedback and Concern Form",
+       "url": "https://internal.badgersupports.org"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "conduct",
+     "title": "Responsibility for Member & Attendee Conduct",
+     "mode": "blue",
+     "html": "<p>Badger Supports may be held responsible for the actions of both Registered Members (our staff &amp; volunteers) and participants attending our events.</p><p>This is especially true if Badger Supports leaders fail to report, control, respond, or take reasonable action against a violation of the Code of Conduct, or if leaders choose to protect one or more individual offenders of the Code of Conduct.</p><p>“Event” is defined to include all internal and public meetings in any location. Under this definition, every Badger Supports activity is an event.</p><p>As a general rule: if you see something, say something. If you notice something that may violate the RSO Code of Conduct, or simply something that makes you pause, don’t ignore it. Share your concern with the Executive or Managing Director or report it to the University.</p><p>Not sure how to report? The Office of Student Assistance and Support (OSAS) is a great place to start: <a href=\"http://osas.wisc.edu\" target=\"_blank\" rel=\"noopener\">osas.wisc.edu</a></p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "Office of Student Assistance and Support",
+       "url": "https://osas.wisc.edu/"
+      }
+     ],
+     "steps": false
+    },
+    {
+     "id": "amnesty",
+     "title": "Amnesty Through Responsible Action",
+     "mode": "blue",
+     "html": "<p>As a representative of an RSO, if you notice an emergency at an RSO event, it is your responsibility to promptly call 911. UW-Madison’s Amnesty Through Responsible Action policy outlines protections for both the caller and the person in need of medical attention.</p><p>How it works:</p><p>Caller: When a student <strong>calls on behalf of an impaired individual,</strong> <strong>remains with that individual until assistance arrives</strong>, <strong>fully cooperates with emergency responders</strong>, and <strong>attends any follow-up meeting(s)</strong> requested by university staff, the caller will not be subject to disciplinary actions as outlined in Non-Academic Misconduct (<a href=\"https://docs.legis.wisconsin.gov/code/admin_code/uws/17.pdf\" target=\"_blank\" rel=\"noopener\">UWS 17</a> and/or <a href=\"https://docs.legis.wisconsin.gov/code/admin_code/uws/18.pdf\" target=\"_blank\" rel=\"noopener\">UWS 18</a>), sanctions from the Division of University Housing, or citation by the UW–Madison Police Department for their personal consumption of alcohol (e.g., underage drinking) and/or other drugs.</p><p>Failure to call for assistance in an alcohol- and/or other drug-related emergency is a very serious matter and will be considered an “aggravating circumstance” factored into potential disciplinary action against the RSO and the student.</p><p>Person in need of medical attention: The student will be required to meet with a staff member from the Office of Student Conduct and Community Standards (OSCCS) to discuss the incident and to connect with appropriate resources and support. If the student qualifies for this program, they will not receive official sanctions through the disciplinary procedures outlined in <a href=\"https://docs.legis.wisconsin.gov/code/admin_code/uws/17.pdf\" target=\"_blank\" rel=\"noopener\">UWS 17</a> and/or <a href=\"https://docs.legis.wisconsin.gov/code/admin_code/uws/18.pdf\" target=\"_blank\" rel=\"noopener\">UWS 18</a> provided they complete required education and follow-up meetings, and sanctions from UWPD will be paused.</p><p>Learn more about Amnesty Through Responsible Action (UW-2006): <a href=\"https://policy.wisc.edu/library/UW-2006\" target=\"_blank\" rel=\"noopener\">https://policy.wisc.edu/library/UW-2006</a></p>",
+     "activity": false,
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW-2006 Amnesty Through Responsible Action",
+       "url": "https://policy.wisc.edu/library/UW-2006"
+      }
+     ],
+     "steps": false
+    }
+   ],
+   "related": [
+    [
+     "eligibility",
+     "Employment eligibility & Scope of your work"
+    ],
+    [
+     "documentation",
+     "Responsibility & Documentation"
+    ]
+   ],
+   "cites": [
+    {
+     "id": "c1",
+     "label": "Internal Reporting and Feedback",
+     "url": "https://internal.badgersupports.org"
+    },
+    {
+     "id": "c2",
+     "label": "Title IX — Policy on Sexual Harassment and Sexual Violence",
+     "url": "https://compliance.wisc.edu/titleix/"
+    },
+    {
+     "id": "c3",
+     "label": "Report Hate and Bias",
+     "url": "https://osas.wisc.edu/"
+    },
+    {
+     "id": "c4",
+     "label": "Office of Student Assistance and Support",
+     "url": "https://osas.wisc.edu/"
+    },
+    {
+     "id": "c5",
+     "label": "Office of Student Conduct, RSO Code of Conduct",
+     "url": "https://conduct.students.wisc.edu/"
+    },
+    {
+     "id": "c6",
+     "label": "UW-2002 RSO Code of Conduct",
+     "url": "https://policy.wisc.edu/library/UW-2002"
+    },
+    {
+     "id": "c7",
+     "label": "UW-2001 Hazing",
+     "url": "https://policy.wisc.edu/library/UW-2001"
+    },
+    {
+     "id": "c8",
+     "label": "UW-2006 Amnesty Through Responsible Action",
+     "url": "https://policy.wisc.edu/library/UW-2006"
+    }
+   ],
+   "outcome": "Promptly reporting mistakes and concerns helps our team work together to resolve issues.",
+   "inPersonCount": 0,
+   "accent": {
+    "ink": "#8F0000",
+    "tint": "#F6E0DC",
+    "dot": "#B60000"
+   },
+   "standard": "You should be able to name where a concern goes, what the RSO Code of Conduct requires of you, and who to call in an emergency.",
+   "quiz": [
+    {
+     "id": "q1",
+     "q": "Jordan finds an incorrect time entry after the payroll deadline. What should Jordan do?",
+     "options": [
+      "Reach out to the Director of Business Development to correct it",
+      "Adjust the next entry down by an hour to even it out",
+      "Leave it; the amount is small",
+      "Delete the entry in Workday yourself"
+     ],
+     "answer": 0,
+     "why": "Contact the Director of Business Development if you find a timesheet error after the deadline or payment. They will help coordinate the correction with ASM.",
+     "whyWrong": "Incorrect. Corrections after the payroll deadline must be coordinated through the Director of Business Development; do not offset or conceal the error in another entry.",
+     "src": "This module · Deleting Hours and Reporting Mistakes & Compliance Concerns"
+    },
+    {
+     "id": "q2",
+     "q": "Someone tells you they are going to raise a concern about another leader. What must you not do?",
+     "options": [
+      "Write down what you were told",
+      "Tell the Executive or Managing Director",
+      "Discourage them from reporting it",
+      "Refer them to internal.badgersupports.org"
+     ],
+     "answer": 2,
+     "why": "Do not interfere with or discourage a report, preserve relevant records, document factual information, and avoid retaliation. Recording facts and routing it on are the right moves.",
+     "whyWrong": "Incorrect. Do not discourage or interfere with a report. Preserve records, document facts, route the concern appropriately, and avoid retaliation.",
+     "src": "This module · Harassment, Discrimination, and Conduct Concerns"
+    },
+    {
+     "id": "q3",
+     "q": "Someone needs medical help at a Badger Supports event and alcohol is involved. What does Amnesty Through Responsible Action protect?",
+     "options": [
+      "Everyone at the event, including Badger Supports",
+      "The caller and the person in need, not the organisation",
+      "Only the person who needs help",
+      "Only the caller, if they are sober"
+     ],
+     "answer": 1,
+     "why": "The caller is protected from non-academic misconduct action and citation, and the person in need meets with the Office of Student Conduct rather than being sanctioned. There is no organisational amnesty, and failing to call is treated as an aggravating circumstance against the RSO and the student.",
+     "whyWrong": "Incorrect. Amnesty protects the caller and the person needing assistance, not the organization; failing to call may be treated as an aggravating circumstance.",
+     "src": "This module · Amnesty Through Responsible Action"
+    }
+   ]
+  }
+ ],
+ "inPersonNote": "Compliance Training includes 19 modules: 8 on this site and 11 presented during Fall Training.",
+ "standardTitle": "Learning Outcomes",
+ "sittingsNote": "Training progress is saved automatically.",
+ "quizTitle": "Quick Check",
+ "quizNote": "Required: Answer every question correctly to complete the module. You can retry any question.",
+ "quizPassNote": "Module Done.",
+ "quizRetry": "Incorrect. Review the explanation and try again."
+}

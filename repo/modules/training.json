@@ -1,0 +1,107 @@
+{
+ "title": "Training & Challenges",
+ "note": "Your requirements are based on your role and may be adjusted individually by a director.",
+ "help": "View remaining training items and their due dates.",
+ "requirements": [
+  {
+   "id": "compliance",
+   "title": "Organizational & GSSF Compliance",
+   "note": "",
+   "sheetColumn": "",
+   "module": "compliance",
+   "assign": {
+    "areas": [],
+    "levels": [
+     "Director",
+     "Staff"
+    ]
+   },
+   "seed": true,
+   "due": "08-31",
+   "category": "Safety and compliance",
+   "add": [
+    "egardner5@wisc.edu"
+   ]
+  },
+  {
+   "id": "brand",
+   "title": "Brand and Style Basics",
+   "note": "Review Badger Supports Brand & Style Basics",
+   "sheetColumn": "",
+   "assign": {
+    "areas": [
+     "engagement",
+     "programs"
+    ]
+   },
+   "seed": true,
+   "due": "08-31",
+   "url": "#/module/style-guide",
+   "module": "style-guide",
+   "add": [
+    "jmlee38@wisc.edu",
+    "ljheideman@wisc.edu",
+    "sinn@badgersupports.org"
+   ]
+  },
+  {
+   "id": "skills-guide",
+   "title": "Canva Skills Guide",
+   "note": "Learn how to use Canva.",
+   "sheetColumn": "",
+   "module": "skills-guide",
+   "assign": {
+    "areas": [
+     "engagement",
+     "programs"
+    ]
+   },
+   "seed": true,
+   "due": "08-31",
+   "add": [
+    "jmlee38@wisc.edu",
+    "ljheideman@wisc.edu",
+    "sinn@badgersupports.org"
+   ]
+  },
+  {
+   "id": "ai-use",
+   "title": "AI Use Policy",
+   "note": "Review and acknowledge the policy.",
+   "sheetColumn": "",
+   "module": "ai-policy",
+   "url": "#/module/ai-policy",
+   "assign": {
+    "everyone": true,
+    "exceptAreas": [
+     "spill"
+    ]
+   },
+   "seed": true,
+   "completeFrom": {
+    "notice": "ai-use"
+   }
+  },
+  {
+   "id": "spill-ai-use",
+   "title": "Badger SPILL AI Policy",
+   "note": "Read and sign the policy on generative AI in Spill responses.",
+   "sheetColumn": "",
+   "module": "spill-ai-policy",
+   "url": "#/module/spill-ai-policy",
+   "assign": {
+    "spill": true
+   },
+   "seed": true,
+   "completeFrom": {
+    "notice": "spill-ai-use"
+   },
+   "add": [
+    "sinn@badgersupports.org",
+    "jmlee38@wisc.edu"
+   ]
+  }
+ ],
+ "addNote": "Directors can add requirements from the Admin panel and assign them to team members.",
+ "presetNote": "Role defaults renew each July 1. A director can change assignments or waive a requirement for the year."
+}

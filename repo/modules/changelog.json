@@ -1,0 +1,713 @@
+{
+  "id": "changelog",
+  "title": "Version History",
+  "scheme": "Versions have three numbers. The middle number goes up for substantial new work, the last one for fixes and maintenance, and the first one only for a change that means people have to do something differently. v1.0.0 is the first release the organisation went live on; everything below it was built before launch. Not every package or deployment gets a version — only a release worth telling people about.",
+  "policy": "Every version names what changed for members, what changed for directors, and what was fixed.",
+  "releases": [
+    {
+      "v": "v1.3.0",
+      "date": "28 November 2026",
+      "title": "Hiring, the onboarding form, Files, and a fresher look",
+      "tone": "major",
+      "members": [
+        "The onboarding form a new member completes is here, in the words of the form it replaces.",
+        "Files live inside Links: the files and folders the directors share sit in the same list as the links.",
+        "The frosted-glass look is even on every page, the header included.",
+        "Buttons and other small controls are at least 44 pixels in each direction, so they are easier to tap.",
+        "A closed event no longer shows a Sign-Up Opened line in its details.",
+        "The leaderboard's tabs share one row."
+      ],
+      "admins": [
+        "Hiring runs as a pipeline: an application moves through stages, and each applicant carries their notes and awards.",
+        "Applicants can be brought in from a file instead of typed in one at a time.",
+        "The roster can be edited in place, without a separate import."
+      ],
+      "fixed": [
+        "A large onboarding photo could be stored and then read back as no photo at all; uploads are now shrunk to size as they arrive."
+      ]
+    },
+    {
+      "label": "v1.5.0",
+      "date": "2–7 November 2026",
+      "title": "Hiring, public profiles and Admin workflows (retrospective development)",
+      "tone": "major",
+      "members": [
+        "A private application-progress page shows application decisions, file and recommendation status, and required training.",
+        "Your Badger SPILL form status is shown here — required, completed and optional forms, with links to Badger SPILL. Answers and uploads stay in Badger SPILL.",
+        "Public team profiles, with photos and team ordering, are delivered from here.",
+        "Portraits load faster, and the links into Badger SPILL are clearer."
+      ],
+      "admins": [
+        "Hiring queues are organised by process and application cycle, and carry acceptance and rejection review, email approval, training assignment and attendance controls.",
+        "Website-form submissions carry an owner and a due date.",
+        "Goals and their updates can be exported as a workbook.",
+        "Contacts, issue reports, resource suggestions and Wall notes have clearer finding and review tools.",
+        "The task screens for events, website forms, dropdown choices, the Org Chart, training and announcements are improved."
+      ],
+      "fixed": [
+        "An unfinished form review or edit is kept when you navigate away and come back.",
+        "Shared saves protect changes made by different administrators.",
+        "A role-change preview that has gone stale can no longer undo a later change.",
+        "Goals, People groups and the Org Chart agree with each other.",
+        "Account-creation guidance, resource editing and connection-health reporting are improved."
+      ]
+    },
+    {
+      "label": "v1.4.0",
+      "date": "30–31 October 2026",
+      "title": "Sign-in, clearer administration and record protection (retrospective development)",
+      "tone": "major",
+      "members": [
+        "Sign-in is email-first, with Google.",
+        "A public Status page shows the state of the website and the email service.",
+        "Account emails reflect the sign-in methods available.",
+        "Goals Progress opens on the people who have goals."
+      ],
+      "admins": [
+        "A private Health view reports the state of the service connections.",
+        "Email administration sits on one page, including bulk removal.",
+        "Event work is split into Manage Events, Volunteers and Event Setup.",
+        "Message Volunteers is a guided task.",
+        "Individual-account and website-form administration sit in clearer sections of their own.",
+        "Recognition, content, training and backup tasks are reorganised.",
+        "Backup downloads, restore points and restoration are kept apart."
+      ],
+      "fixed": [
+        "My Account shows the saved profile and title.",
+        "Merging accounts preserves the records, and a repeated press cannot run the merge twice.",
+        "Overlapping account, wording, training and event edits are protected.",
+        "An unchanged restore preserves the account flags.",
+        "A late response can no longer save changes against the wrong account.",
+        "Permission checks use the person's current access tier.",
+        "The last super administrator cannot be removed."
+      ]
+    },
+    {
+      "label": "v1.3.0 (retrospective)",
+      "date": "20–25 October 2026",
+      "title": "Volunteer sign-ups, invitations and website forms (retrospective development)",
+      "tone": "major",
+      "members": [
+        "Volunteer sign-ups are here, with roles, fixed shifts, flexible windows and the places remaining.",
+        "Volunteer confirmation, change and reminder emails, where the sender is set up for them.",
+        "Events can be shared.",
+        "Resources have Suggest an Update.",
+        "Account invitations go out by link or email.",
+        "Sign-in controls, password visibility and nearby error messages are improved."
+      ],
+      "admins": [
+        "Volunteer staffing views, CSV exports, reusable presets and a backup workbook.",
+        "Volunteer messaging, with editable volunteer-email wording.",
+        "Website staff, volunteer and recommendation-letter submissions arrive here.",
+        "A submitted answer can be reviewed, and its sender invited.",
+        "An Email Log, with Email IDs.",
+        "A posted announcement can be edited while keeping its identity.",
+        "Member Type and Role Level are separate, and Dropdown Options has its own administration.",
+        "Add One Person and Import Several are separate."
+      ],
+      "fixed": [
+        "Simultaneous resource edits are protected field by field.",
+        "Correcting an announcement no longer resends it or reopens a dismissed pop-up.",
+        "Retries after a temporary email failure are improved.",
+        "Safari dropdown positioning and interaction are corrected.",
+        "Repeated loading on sign-in, Events and Change History visits is reduced."
+      ]
+    },
+    {
+      "v": "v1.2.0",
+      "date": "16 October 2026",
+      "title": "Events, goals by role, Badger SPILL, email, and a new look for cards and pop-ups",
+      "tone": "major",
+      "members": [
+        "Cards and buttons have a thin charcoal outline with a small ledge under it, and no card, row or tile carries a coloured edge bar.",
+        "Every pop-up, and the campus map on Resources, opens under the same heading style, in the colour of the team it comes from.",
+        "The privacy and terms agreement opens as a pop-up in the middle of the screen instead of a page of its own.",
+        "The heart in the logo's red hand is white.",
+        "On a computer screen, the Badger Supports name stays beside the logo in the header.",
+        "An event's Details pop-up lists its Responsibilities above Sign Up.",
+        "Links that open in a new tab, such as Sign Up, show the outside-link arrow and say so to screen readers.",
+        "The Events month view has a Print button that prints the month on one page.",
+        "Report a Bug at the bottom of every page opens a form that goes to the site's super admins. Every training question shows its Question ID and a flag that opens the same form.",
+        "The footer links to Badger Supports' Instagram and LinkedIn.",
+        "People in Badger SPILL are shown in SPILL blue on People and on the org chart, whose colour key now names Badger SPILL.",
+        "The org chart's top row shows the Managing Director, the Executive Director and the associate directors, and a red dashed line shows who also reports to the Managing Director.",
+        "If you are in Badger SPILL, My Account shows your Badger SPILL status and, once Badger SPILL issues one, your supporter ID.",
+        "Badger SPILL signs you in with your Connect account, on a sign-in page in Badger SPILL's own look.",
+        "Agreeing to the Badger SPILL AI Policy on Badger SPILL also completes it here.",
+        "If you have a payroll slot, Home reminds you on Fridays, until 4:00 PM, that hours are due in Workday, with a button to the Pay Period Schedule.",
+        "Payroll training has a section on who to contact with questions about Workday.",
+        "The close buttons on the Peer Support Group and workshop pop-ups are bigger and easier to tap.",
+        "Eleven lines of instructions under buttons and fields are gone, including on the training acknowledgment, the search and the photo crop.",
+        "A first visit downloads about 88 KB less: the index of the site's wording loads only for someone editing, and the stylesheets are minified.",
+        "If you are active in Badger SPILL, the photo you upload to Connect also shows on Badger SPILL."
+      ],
+      "admins": [
+        "Admin › Content › Search All Text finds any words on the site and opens them to edit, and edit mode's Search all text opens it. For super admins.",
+        "Events: an event can be given a publish date and stays hidden from members until that day.",
+        "Events: rooms are saved and picked from buttons under Where in the Event Wizard, and Admin › Events › Event Rooms keeps the list.",
+        "Events: a repeat can skip dates, an overlapping event is named under Scheduling Conflict, and Admin › Events shows who hid an event and when.",
+        "Bulk Add takes pasted rows. Each row is previewed first, a skipped row says why, and the list before is kept as a restore point.",
+        "Admin › Events › Event Settings, for super admins: card size, highlight and watermark strength, watermark size and colour, weekly meetings in the month, weekends, and a drawing per area, each naming its default, with Reset.",
+        "Goals: only the Director and Staff role groups have goals until a super admin turns on another role or a person. Turning goals off keeps every goal.",
+        "Goals: each goal carries one of twelve icons, chosen by a director, and Home's Your Goals card draws each goal with its icon, colour and progress.",
+        "Add Goals' Download Template is a workbook with Colour and Icon columns, an example row and an Options tab, and the paste box reads them.",
+        "Add an Account has Generate, which makes a six-digit starting password and copies it.",
+        "Admin › People › Email prepares a welcome for each new account, once a super admin turns welcomes on, and announcements for chosen members. Each is read in a review and sent only on Send.",
+        "While welcomes are on, Import Roster, Add an Account and the Start of Year Wizard open the welcome review for the accounts they create.",
+        "The automatic emails say Connect.",
+        "Admin › Maintenance › Issue Reports lists what members report, for super admins.",
+        "Merging two accounts keeps the kept account's password.",
+        "A person's Admin page shows their Badger SPILL status and supporter ID, and Admin › People's search finds the ID.",
+        "The six Badger SPILL roles are the only SPILL roles, and People's SPILL filter reads In Badger SPILL, Student Supporter and Coordinator.",
+        "SPILL Admin, given by a super admin on a person's Admin page, lets an account sign in to Badger SPILL without a SPILL role. Two accounts can hold it at once.",
+        "Organizational Design's Colour list has Blue · Badger SPILL for a directorate. For super admins.",
+        "Admin › Content › Resources has the Badger SPILL Resource List, where directors choose the resources Badger SPILL may show.",
+        "The Start of Year Wizard's People sheet sets each member's SPILL roles, and None removes them. Its help tab says what every column is, with an example and whether it is needed.",
+        "Admin › People's Role filter has Additional Permissions, listing each holder and theirs.",
+        "The five tiles that open outside sites take their address from Link Addresses, so changing one there moves the tile.",
+        "A file with a Name column and an Instagram or LinkedIn column adds members' profile links by name.",
+        "The Badger SPILL Resource List has Select All and Clear All, for every resource or every match of a search.",
+        "An account Badger SPILL creates for a new Student Supporter starts as a Volunteer and SPILL Student Supporter in Badger SPILL. It can sign in straight away and appears on People once Badger SPILL marks the person active. Suspending a Student Supporter on Badger SPILL switches off their Connect account.",
+        "Admin › People › Email Opens shows how often each kind of email is opened and when each was sent, never who opened one. Only super admins on the Email Senders list in Admin › Email can open it."
+      ],
+      "fixed": [
+        "A goal due today is no longer closed as Not Completed in the evening; a goal's day follows the Central Time Zone.",
+        "Goals on the Training page and a person's page are no longer pushed to the right.",
+        "The Event Wizard asks for a location before it closes, instead of losing what was typed.",
+        "A long announcement stays within the screen, with only its message scrolling.",
+        "Eagle Heights Community Center is drawn on the Campus Map.",
+        "On a phone, the org chart's zoom buttons sit above the chart instead of over a card.",
+        "The Resources page's filter chips and filter pop-up draw their outline.",
+        "Edit mode's search and the hidden-text finder find every word on the Events page.",
+        "A footer link no longer wraps onto the next row on a phone.",
+        "Importing the events spreadsheet keeps the colour an event type or role was given, instead of putting it back to its team's colour.",
+        "The Start of Year review counts only the people a file makes inactive. A sheet uploaded back unchanged no longer says anyone is set to inactive.",
+        "Restoring the copy kept from before the last restore, or restoring after a restore that did not finish, no longer replaces that kept copy."
+      ]
+    },
+    {
+      "v": "v1.1.0",
+      "date": "6 October 2026",
+      "title": "Badger Supports Connect: goals, newsletters, Learning Games and the org chart",
+      "tone": "major",
+      "members": [
+        "The site is now called Badger Supports Connect.",
+        "Announcements & Newsletters keeps every message sent to the leaders list, each with a short summary and its highlights.",
+        "Learning Games is one page for the games: Who's That Badger? matches the faces of Badger Supports to names, roles and directorates.",
+        "Each game's home leads with one main button, Choose a Mode holds every way to play, and How to Play in the game's header walks you through it in three short steps.",
+        "Leaving a round part-way asks what you want: Keep Playing, Save & Leave, or End Round. A saved round waits for you while the tab stays open.",
+        "Points and coins are one shared wallet, and badges and leaderboards show what you have earned.",
+        "The org chart is its own page. It opens around you and your supervisor, and Back returns to where you came from.",
+        "Your profile can show your Instagram and LinkedIn, if you add them.",
+        "A link with a search in it, like a shared Resources search, opens that same search.",
+        "When something cannot be saved because of a fault on our side, the message carries a reference a director can look up."
+      ],
+      "admins": [
+        "Staff goals: a member's goals and their progress are kept on their page and shown to directors. They are not shown to members yet.",
+        "Organizational Design can be edited as a structure: add, rename, move, reorder, group and connect boxes, with a preview, a review of what saving will change, and Undo. Leaving with unsaved changes asks first.",
+        "Admin › People › Org Chart sets who reports to whom, with person-specific exceptions and a setup wizard.",
+        "Recognition has wizards for setting up the games, badges and features, and a four-step wizard for adding a badge.",
+        "Change History shows what each change was before and after, arranged around the tasks you do.",
+        "Start of Year covers the whole intranet's yearly files and never loses a contact, a training note or a built-in's own words.",
+        "The Edit button stays in the bottom-right corner of the screen.",
+        "Badger Compass, a resource-finding game, joins Who's That Badger? in Learning Games; a super admin approves its questions in Recognition › Badger Compass."
+      ],
+      "fixed": [
+        "Starting a round on a phone no longer jumps the page.",
+        "With How to Play open, pressing a number no longer answers the question underneath.",
+        "The home link, the account link and the org chart's headings are named for screen readers.",
+        "A newsletter import that failed and was then fixed no longer shows as an error."
+      ]
+    },
+    {
+      "label": "v1.0.6",
+      "date": "10–16 September 2026",
+      "title": "Interface consistency and reliability (retrospective development)",
+      "tone": "patch",
+      "members": [
+        "Reduced transparency and increased contrast are supported.",
+        "Searches and selected views are kept while you navigate.",
+        "Touch feedback is improved, and a touch that slides off a control cancels cleanly.",
+        "Headers, pop-ups and editing surfaces follow one pattern.",
+        "Weekly Meetings keeps its own scope, apart from the calendar view.",
+        "People, individual profiles and directorate navigation are refined.",
+        "Event opening, filter behaviour and keyboard controls are improved."
+      ],
+      "admins": [
+        "Recovery procedures cover deployment problems and the loss of all super-admin access.",
+        "Automated repository checks, and fuller operational documentation.",
+        "Narrowly scoped feature-use recording covers the specified concerns and resource actions.",
+        "Account, contact, link, training and announcement editing are improved.",
+        "Change History keeps previous values and useful list details."
+      ],
+      "fixed": [
+        "A list edit can no longer overwrite another director's changes.",
+        "Absorbed account information and photos are preserved through a merge.",
+        "Backup coverage, consent restoration and permission preservation are corrected.",
+        "Saved links are validated more strongly.",
+        "Differences between the demo and the server are corrected.",
+        "Checks distinguish failures, warnings and checks that could not run."
+      ]
+    },
+    {
+      "label": "v1.0.5",
+      "date": "4–7 September 2026",
+      "title": "Backups, restoration and accurate records (retrospective development)",
+      "tone": "patch",
+      "admins": [
+        "Backup and restore flows are completed and exercised against a populated database.",
+        "The safety copy kept before a restoration can be downloaded.",
+        "Restore previews and progress reporting are improved.",
+        "Large administrative lists load incrementally.",
+        "Change History describes actual edits, and no longer records page views."
+      ],
+      "fixed": [
+        "Training-record filtering and requirement-reason editing are corrected.",
+        "Sign-outs are preserved when an older backup is restored.",
+        "A restore preview no longer reports changes where nothing would change.",
+        "Saved links, contacts, workshops and training wording are preserved during recovery.",
+        "Unreadable release labels and training separators are corrected.",
+        "Small spreadsheet-upload descriptions are stored without retaining their contents.",
+        "Restored permission reductions apply immediately."
+      ]
+    },
+    {
+      "v": "v1.0.4",
+      "date": "3 September 2026",
+      "title": "Error states, the weekly meetings view, and readable small print",
+      "tone": "patch",
+      "members": [
+        "A keyboard user's first Tab now lands on Skip to Content instead of the middle of the page.",
+        "When the events list cannot be loaded, the page says so and offers a retry instead of saying there are no events.",
+        "A page that breaks now shows a short message, a Reload button, and a reference number a director can look up, instead of an empty column.",
+        "Weekly meetings have their own address, so the view can be linked, bookmarked, and sent to someone.",
+        "A shoutout is stored in full up to the 400 characters the box has always allowed.",
+        "The Skills Guide has a heading a screen reader can land on.",
+        "The time under an event's date and the room on a weekly meeting row are readable against the directorate colour behind them.",
+        "The privacy notice no longer says the site requests web fonts from Google; the fonts are served by the site itself.",
+        "Version History is no longer returned by search to members; it stays a directors' page."
+      ],
+      "admins": [
+        "Open Agendas on a weekly meeting card opens the agendas folder, and Edit Meeting, which did nothing, is gone.",
+        "The payroll address on the help page and in the job aid is taken from the links list, so changing it there changes it everywhere.",
+        "The outstanding-work count on a directorate tile is legible again.",
+        "The workbook button and the action behind it are gone from the roster panel; there is no workbook behind this site."
+      ],
+      "fixed": [
+        "Every hairline on the site is the same colour again; three panels were drawing a shade darker than the rest.",
+        "Signing out can never be refused by the spending limiter, and a limiter exemption naming an action that does not exist now stops the site from starting.",
+        "The script that could create a permanent super admin on the live site, and write its password into a file that travels with the code, has been removed."
+      ],
+      "open": [
+        "Two headings on the compliance page draw white text on a pale band and are hard to read.",
+        "Weekly meetings still have no editor; a director adds one in Event Settings."
+      ]
+    },
+    {
+      "v": "v1.0.3",
+      "date": "31 August 2026",
+      "title": "Wording, links, and the reset window",
+      "tone": "patch",
+      "members": [
+        "Six pieces of wording that printed their own markup on the page now read as words.",
+        "The introduction on the Links page is a working link rather than plain text.",
+        "Reworded a quick-check question that could be read two ways.",
+        "The sign-out card reads “Sign Out. Your progress is saved.”"
+      ],
+      "admins": [
+        "A Links entry may be a plain e-mail address. The SPILL response coordinator's row is one, and saving the Links editor had been refusing the whole page because of it."
+      ],
+      "fixed": [
+        "The check on how long a password reset code lasts now measures the window it is meant to measure."
+      ]
+    },
+    {
+      "v": "v1.0.2",
+      "date": "31 August 2026",
+      "title": "Stored text cannot run as code",
+      "tone": "patch",
+      "fixed": [
+        "A resource name a director types can no longer run as code on a member's screen."
+      ]
+    },
+    {
+      "v": "v1.0.1",
+      "date": "30 August 2026",
+      "title": "Sign-in, permissions, and the roster round trip",
+      "tone": "patch",
+      "members": [
+        "A password reset code stops working twelve hours after it is issued.",
+        "Signing in from a remembered device follows the same country rule as the sign-in form.",
+        "A downloaded spreadsheet opens as words; a cell can no longer be read as a formula.",
+        "The SPILL Response Coordinator's desk opens."
+      ],
+      "admins": [
+        "A director can no longer reset another director's password.",
+        "A director can no longer set another director's password through a roster upload.",
+        "Changing page wording is a super admin's job.",
+        "A colour or a size set on a page is saved as the one that was chosen.",
+        "A roster downloaded and uploaded again keeps handles exactly as they were typed.",
+        "A training item called “Prototype” behaves like every other training item.",
+        "A directorate card can only link where the site itself would."
+      ],
+      "fixed": [
+        "One request could blank every member's training record.",
+        "A script address could be stored on a directorate card.",
+        "The site now carries a content-security policy in report-only mode: the browser reports a violation instead of blocking the page, while the policy is tuned before it is enforced."
+      ]
+    },
+    {
+      "label": "v1.0.0 Update 1",
+      "date": "21–27 August 2026",
+      "title": "Annual setup, SPILL and consistent design (retrospective development)",
+      "tone": "major",
+      "members": [
+        "Badger SPILL is a directorate, with its page, people and policy.",
+        "Search across page content and typed words is improved.",
+        "Walkthrough highlighting and account-level preferences are improved.",
+        "Page headings, colours and loading placeholders are consistent in more places.",
+        "The Skills Guide is in the shared design system."
+      ],
+      "admins": [
+        "Guided account creation.",
+        "The start-of-year checklist is replaced by a review-and-apply wizard.",
+        "Annual setup requires a restore point before it applies changes.",
+        "Spreadsheet handling covers events, meetings, groups, types and roles.",
+        "Editable wording covers navigation, forms, resource cards and generated sentences.",
+        "Shared design settings and components are unified."
+      ],
+      "fixed": [
+        "Roster export and re-import are corrected.",
+        "Contact and resource spreadsheet downloads are repaired.",
+        "Account setup can no longer delete an existing account before refusing the replacement.",
+        "Spreadsheet time handling is improved, and SPILL links are kept when supporting data cannot load."
+      ]
+    },
+    {
+      "v": "v1.0.0",
+      "date": "20 August 2026",
+      "title": "Go-live",
+      "tone": "major",
+      "members": [
+        "Released the intranet at `home.badgersupports.org`.",
+        "Added sign-in with either Badger Supports address and server-side restriction of sign-in traffic to the United States."
+      ],
+      "admins": [
+        "Prepared the go-live handover package."
+      ],
+      "open": [
+        "39 visible-string keys are emitted from more than one location; editing one key can affect another. The permanent re-key has not run.",
+        "The three rebuilt Events administration screens contain 78 fixed wording keys that were editable in the screens they replaced.",
+        "The event-role migration has not run. Setup, Teardown, Supplies, and Greeter remain hidden on existing events instead of being migrated to General Help.",
+        "The Phishing and Listening and Leadership training cards remain hidden pending content updates."
+      ]
+    },
+    {
+      "v": "v0.7.0",
+      "date": "2–20 August 2026",
+      "title": "Directorate pages, Events, Training, Links, Resources, Reporting, and performance",
+      "tone": "minor",
+      "members": [
+        "Added dedicated pages for Wellness & Support, Business Development, Engagement, Programs, and Executive, each using its directorate color and fully expanded content.",
+        "Made Executive leadership names, roles, and addresses roster-driven so leadership handoffs require roster updates rather than page edits.",
+        "Added the Wall of Support as a native intranet component; the source sheet's Show field controls note visibility.",
+        "Rebuilt Links as a board that prioritizes the member's directorate, groups links by directorate color, and places links behind alphabetical toggles. The page was reduced from 73 short links to 27 displayed items.",
+        "Rebuilt Resources with a one-row search bar, topic rail, floating filters, side-by-side map, and 304 resource records.",
+        "Rebuilt Events with a month calendar, upcoming-events rail, event-type colors, weekly meetings, and event-detail views.",
+        "Replaced the three-route Reporting a Concern picker with one reporting form and two reader-visibility explanations.",
+        "Rebuilt the Programs page around the program diary and four workshops presented in a pop-up.",
+        "Rebuilt Home with a welcome banner, rearrangeable cards, Coming Up picker, guided tour, and inline shoutout submission.",
+        "Rewrote the sign-in page after the UW Office of Cybersecurity phishing flag; added the Badger Supports Password label, emphasized security language, and collapsed help text.",
+        "Replaced Privacy, Terms, and Accessibility content with the organization's 22-section notice, transcribed from the source.",
+        "Published the AI Use Policy in the intranet, assigned it as training, and added Phishing training.",
+        "Changed announcements to expand through a View announcement control and display the author name.",
+        "Reduced the sign-in path by 680 KB and 18 round trips; shell paint was approximately 0.5 seconds in the recorded test.",
+        "Rewrote 1,960 wording entries and removed helper text across the site.",
+        "Removed dead-end states from site search.",
+        "Replaced `Loading` text with skeleton placeholders that match the pending content layout.",
+        "Reduced logo asset size from 256 KB to 59 KB and added a visible loading hand during sign-in."
+      ],
+      "admins": [
+        "Rebuilt Admin as a 22-pane side-rail interface and removed the landing page and count bubbles.",
+        "Rebuilt Training into Training Items and Training Records. Training items display as read-only rows with an edit workflow and support an illustration, color, owner, order, and optional flag.",
+        "Added an assignment workflow that previews who will gain, lose, or retain a training assignment before changes are applied.",
+        "Added per-person training pop-ups with assignment reasons and a Training Records view with four computed metrics and one row per person.",
+        "Enabled removal of all visible training requirements, including built-in requirements.",
+        "Added Events administration for Bulk Add, event colors, event types, event roles, and weekly meetings.",
+        "Added workshop creation from the Programs page; workshops are hidden instead of deleted, and the server rejects saves that would leave no workshop visible.",
+        "Added a sixth assignable director permission.",
+        "Added super-admin controls for resource cards and for link visibility, ownership, and display names.",
+        "Added image replacement by approved Google or Badger Supports URL; 13 site images were moved to Drive-hosted sources.",
+        "Added legal-notice versioning, director preview, export, and editing/published states.",
+        "Added permanent aliases for renamed wording keys so saved wording persists across rebuilds.",
+        "Added a wording finder for text that appears only in dialogs, warnings, and collapsed sections.",
+        "Added a copy-review spreadsheet exporter.",
+        "Added 12-month sign-in-log retention with automatic trimming."
+      ],
+      "fixed": [
+        "Resolved hairline rendering on round pencil and icon buttons caused by duplicate stylesheet declarations 1,300 lines apart.",
+        "Resolved month-calendar full-screen lightbox styling caused by a two-letter class-name collision.",
+        "Corrected the Home search field from a 340px field inside a 1072px bar.",
+        "Repaired 11 broken images.",
+        "Fixed two photo-upload paths that could lose data.",
+        "Fixed saved wording reverting by merging both save paths instead of replacing stored data.",
+        "Separated a wording key that was shared by five Skills Guide lessons and caused cross-lesson edits.",
+        "Corrected one failing link-contrast case and reduced 21 undersized text instances to 5.",
+        "Fixed directorate link colors that could inherit Executive red when a card had a color but no text color.",
+        "Fixed an external contact rendering as `No One Assigned` despite an assigned record.",
+        "Corrected three shared-contact-row elements that were below the site's minimum text size.",
+        "Changed the Organization Advisor row to resolve to the Alumni Advisor from the roster when no organization advisor is named.",
+        "Fixed event import errors and support for spreadsheet-formatted time values.",
+        "Fixed image-slot rendering that could produce a black rectangle without an error.",
+        "Fixed a deployment skip rule that could incorrectly prevent a site build.",
+        "Updated site-wide search for the current links-file structure and prevented untitled links from being indexed.",
+        "Fixed training-requirement removal so it no longer creates residual records.",
+        "Stopped training uploads from reading four unused roster columns."
+      ],
+      "open": [
+        "The three rebuilt Events administration screens contain 78 fixed wording keys that were editable in the screens they replaced.",
+        "The event-role migration has not run. Setup, Teardown, Supplies, and Greeter remain hidden on existing events instead of being migrated to General Help.",
+        "The Phishing and Listening and Leadership training cards remain hidden pending content updates."
+      ]
+    },
+    {
+      "v": "v0.6.0",
+      "date": "2 August 2026",
+      "title": "Account merge and Listening & Leadership training",
+      "tone": "minor",
+      "members": [
+        "Added sign-in with either Badger Supports address to the same account, including account merging while preserving the previous address as a valid sign-in.",
+        "Added optional Listening and Leadership Competencies training by combining the 2024 listening and leadership guides into one organization-wide track.",
+        "Changed optional training so module completion does not require every check to be correct; explanations remain available and attempts are unlimited.",
+        "Added a dedicated training-completion page with typed-name acknowledgment and recorded-name display.",
+        "Fixed Back and Next navigation across all training steps; four steps had opened a broken tab instead of advancing.",
+        "Removed the compliance-training note describing the source of its wording."
+      ],
+      "admins": [
+        "Consolidated each person's details, account, permission, and training into one administration screen.",
+        "Added inline editing through a pencil control beside each editable person value.",
+        "Added account merging that fills blank fields, combines permissions, and moves progress only when the retained account has no existing answer.",
+        "Added expected graduation, weekly hours, and PSG to person records.",
+        "Removed the incomplete `Facilitation basics` requirement and retained the ability to add scoped requirements with due dates from Admin."
+      ],
+      "fixed": [
+        "Fixed training paragraphs splitting inside URLs and breaking Back and Next navigation.",
+        "Fixed nested links that closed early and consumed following content.",
+        "Fixed expected-graduation rendering by sending the field through both backend paths.",
+        "Separated permission checks for three actions that had been evaluated through one shared rule."
+      ],
+      "open": [
+        "The completion badge for optional training is approved but not implemented.",
+        "Twenty-one additional Listening and Leadership skills and nine checks are written but not implemented."
+      ]
+    },
+    {
+      "v": "v0.5.0",
+      "date": "30 July 2026",
+      "title": "Authentication, onboarding, roster administration, and audit logging",
+      "tone": "minor",
+      "members": [
+        "Rebuilt sign-in with server-side password validation and cross-device persistent sessions.",
+        "Added a Help page linked from the bottom of every page.",
+        "Added a five-step first-sign-in walkthrough that can be skipped and reopened.",
+        "Changed training contacts to resolve by role rather than by a named person.",
+        "Added directorate-card content summaries on Home, reducing access to the Skills Guide from two clicks to one.",
+        "Improved page-load performance; the recorded Skills Guide load time decreased from approximately 20 seconds to under 0.5 seconds."
+      ],
+      "admins": [
+        "Added full-roster upload from one file with old/new value comparison and per-row approval.",
+        "Added single-person creation and correction without a roster re-upload.",
+        "Added a 14-step start-of-year checklist in four groups with direct links to the relevant screens and an annual July reset.",
+        "Added a searchable, spreadsheet-exportable audit log recording actor, time, change, and prior value.",
+        "Moved named contact configuration into Admin rather than training content."
+      ],
+      "fixed": [
+        "Added support for seven roster graduation-year formats.",
+        "Stopped storing four unused training columns from the roster.",
+        "Separated the two numeric formats stored in the payroll column by value type rather than column heading.",
+        "Fixed an admin badge count that displayed 141 for a 41-person roster because first digits were being summed.",
+        "Fixed campus Wi-Fi sign-ins that could lock out users sharing an IP address.",
+        "Fixed contact-list saves dropping the identifier referenced by other pages."
+      ],
+      "open": [
+        "Backup and restore is not implemented.",
+        "`home.badgersupports.org` still requires DNS routing to the site."
+      ]
+    },
+    {
+      "v": "v0.4.0",
+      "date": "28–29 July 2026",
+      "title": "Resources, compliance rebuild, packaging, and training editing",
+      "tone": "minor",
+      "members": [
+        "Expanded the Resources page from 50 to 92 records, including campus services, Madison agencies, 21 food pantries, and national crisis lines.",
+        "Added resource filters for cost, confidentiality, in-person availability, and campus location, with result counts displayed before selection.",
+        "Pinned crisis numbers above filtering so they remain visible regardless of filter state.",
+        "Expanded resource search to descriptions and phone numbers in addition to names.",
+        "Added preferred-name display across the directory, profiles, contact cards, and shoutouts while retaining roster names on profiles for payroll matching.",
+        "Added five compliance-training sections covering advisors, name tags, consensual relationships, the ASM logo and disclaimer, and the SAC strike system.",
+        "Reworded 16 sections to match the newer source draft.",
+        "Removed 11 sections designated for in-person instruction from the site.",
+        "Standardized quick-check structure and added explanations for incorrect answers.",
+        "Updated all 64 compliance-training sections to match the author's final draft with no recorded wording differences.",
+        "Merged two sections, reworded five sections, and added four links. One section remained withheld pending a contact detail.",
+        "Restored the author's two-column reference as a table after it had been flattened into 24 stacked sentences.",
+        "Added image and caption support to training sections.",
+        "Expanded the training quick checks to 31 questions."
+      ],
+      "admins": [
+        "Added Admin → Resources editing for individual records and full-table CSV export/import.",
+        "Added import previews showing added, changed, and removed records, including field-level changes and row-specific validation errors.",
+        "Changed resource persistence so saved data overrides the packaged resource list without requiring redeployment.",
+        "Moved the resource workbook ID from site files to a backend Script Property and changed Admin to accept the workbook address.",
+        "Created the handover package; no member- or director-facing site behavior changed in this version.",
+        "Added a three-command workflow for importing a new training draft instead of manually retyping content.",
+        "Verified 62 training sections against the source file with no recorded wording differences.",
+        "Added inline training-text editing. Edited sections display `Revised by the organisation`; Reset restores the source text and removes the revision label.",
+        "Added full quick-check editing for questions, options, explanations, correct answer, and order.",
+        "Changed member-preview mode so quiz previews do not write progress records."
+      ],
+      "fixed": [
+        "Separated opening hours from web-address fields for three resources and added `24/7` display to crisis-line records.",
+        "Removed `Learn More: Here` remnants from 16 descriptions and retained the associated links on resource cards.",
+        "Moved 10 phone numbers from description text into dedicated phone fields so they can be searched and tapped.",
+        "Changed package file-list generation to derive from packed contents and validate the result against the exclusion list.",
+        "Added clean-room package validation by unpacking into a new directory and rebuilding.",
+        "Released the package with the build lock cleared to prevent startup blocking.",
+        "Corrected three handover documents: two were one version behind, and one incorrectly described a browser-side permission check as server-side.",
+        "Fixed both quizzes revealing the correct answer after any attempt.",
+        "Changed the correct-answer message from `— this one` to `Correct!`.",
+        "Corrected five source labels that pointed to the wrong location.",
+        "Fixed tables being stripped from saved content.",
+        "Fixed over-length edits being dropped while the save operation reported success.",
+        "Aligned demo content validation with live-site validation.",
+        "Restricted one demo administration action that had been accessible to all users.",
+        "Fixed edited modules serving stale questions until reload."
+      ],
+      "open": [
+        "The color legend from the source deck remains excluded because it described the author's teaching plan rather than reader-facing content."
+      ]
+    },
+    {
+      "v": "v0.3.0",
+      "date": "27 July 2026",
+      "title": "Events and directorate administration",
+      "tone": "minor",
+      "members": [
+        "Added an Events tab with upcoming events, help-needed information, and sign-up links.",
+        "Added event shift descriptions, estimated duration, contact information, and first-shift guidance.",
+        "Added Add to calendar downloads and Copy link sharing.",
+        "Added full-event state with gray styling, `Sign-ups full` status, and retained time and location details.",
+        "Added an Events-tab count for events published since the member last opened the tab.",
+        "Added past-event history grouped by academic year.",
+        "Added event-type colors to event cards while retaining text labels for type.",
+        "Kept full and past events gray so event state takes precedence over event type color.",
+        "Added configurable cards and grouped sections to directorate pages."
+      ],
+      "admins": [
+        "Added publish, edit, duplicate, mark-full, and take-down controls in Admin → Events.",
+        "Added super-admin editing for Event types and Roles, with in-use records protected from deletion and available to hide instead.",
+        "Added 30-day event-photo deletion and Events-pane status for the daily cleanup process.",
+        "Added `super`, `director`, and `member` permission tiers to the Intranet Roster.",
+        "Added an Add an event row to the Events tab for directors, with shortcuts to Events settings and Admin.",
+        "Added six fixed event-type color options in Admin → Events; roles remain uncolored.",
+        "Added editable global labels for `Sign up`, `Add to calendar`, `Copy link`, `Sign-ups full`, `Help wanted`, and `Roles` on event cards.",
+        "Added a notice that permission-tier changes take effect at the user's next sign-in.",
+        "Moved directorate-page editing to each directorate page, with controls for cards, sections, links, and color bands.",
+        "Enforced directorate-page edit scope server-side: directors can edit their own directorate and super admins can edit any directorate."
+      ],
+      "fixed": [
+        "Moved enforcement of all three permission tiers to the server; browser-only enforcement had made several live administration panes unreachable.",
+        "Aligned announcement-image size limits between the panel and server so oversized images are rejected rather than silently discarded.",
+        "Replaced the server text-sanitization blocklist with an allowlist matching the browser sanitizer.",
+        "Changed profile-photo lookup on the sign-in path from reading the full image store to reading one cell.",
+        "Set Central Time in `netlify/actions/events.mjs` for Add to calendar generation, removing dependence on an editor setting.",
+        "Moved shoutouts and permission-tier changes from demo-only behavior into the backend.",
+        "Fixed unauthorized shoutout removal attempts so the interface reports that the shoutout cannot be removed.",
+        "Standardized Events terminology to `Event types` and `Roles`; retired `Event tags`, `help-wanted tags`, and `work tags`.",
+        "Added a version index to the Changes page."
+      ],
+      "open": [
+        "The Events new-item count remains browser-specific, so a second device can show events already read on another device."
+      ]
+    },
+    {
+      "v": "v0.2.0",
+      "date": "25–26 July 2026",
+      "title": "Compliance training, learning, permissions, and design system",
+      "tone": "minor",
+      "members": [
+        "Added the first compliance-training implementation as eight modules with step-by-step content.",
+        "Added campus resources in a sticky-note layout.",
+        "Added the initial Raise something flow with three reporting routes.",
+        "Updated the compliance track to the 2026-07-25 draft, including four new RSO sections, 11 rewritten sections, and two completed placeholders.",
+        "Added six retrieval steps based on the source lists.",
+        "Placed Announcements and Training side by side on Home.",
+        "Added the Skills Guide with 40 Canva lessons, seven sub-modules, and recorded training progress.",
+        "Added three-question checks to each compliance module, with all three answers required for completion.",
+        "Added status-based training-row colors, button controls, and access to prior academic-year training records.",
+        "Added a shoutout wall and replaced the photo strip with an Instagram feed.",
+        "Added a secondary navigation row for page sections.",
+        "Added `Keep me signed in on this device` using a 30-day token that rotates on each use.",
+        "Published Privacy and Terms pages and linked them from every page.",
+        "Removed the compliance audit layer, including findings, risk labels, and review states.",
+        "Changed citations to reference locations within the intranet rather than source-deck slides.",
+        "Added profile pages for all team members and linked names to profiles.",
+        "Expanded campus-resource search across name, description, and phone number and removed collapsed `show more` content.",
+        "Grouped and colored people by role to match the public team page while retaining text labels with color."
+      ],
+      "admins": [
+        "Added training assignment by role, directorate, or individual, including deadlines.",
+        "Reorganized Admin into seven route-specific tiles.",
+        "Added graduation dates to roster records.",
+        "Added three permission tiers, with super-admin access across Admin and director access scoped to the assigned directorate.",
+        "Added a super-admin-only Permissions pane and protection against removing the last super admin.",
+        "Added a roster dashboard with active count, graduation-year counts, and term, directorate, and role-level breakdowns.",
+        "Added CSV roster import with documented required/optional headers, preview, and row-level validation errors.",
+        "Added editable training names and descriptions that update across all displays.",
+        "Made `Who to reach out to` editable in Admin and role-based so contact cards follow role handoffs.",
+        "Corrected training requirements so every requirement has a completable path."
+      ],
+      "fixed": [
+        "Changed training progress records to academic-year scope with an annual July 1 reset.",
+        "Changed author references to use role titles instead of pronouns.",
+        "Removed smooth scrolling and hover-lift effects.",
+        "Blocked module-backed requirements from being marked complete without completing the module, with checks in both the UI and backend.",
+        "Removed the broken Onboarding reading requirement and linked the style-guide requirement to the style guide.",
+        "Collapsed the Related block and changed step navigation to open at the top of the next step.",
+        "Converted all training email addresses and phone numbers into links.",
+        "Removed 11-click ordering exercises from training.",
+        "Changed long extracted training paragraphs to split at source-defined boundaries without wording changes.",
+        "Added accessibility fixes for disabled-button contrast, inline link targets, 320px reflow, and reduced-motion transitions.",
+        "Standardized site spacing by mapping 324 hand-entered pixel values to one spacing scale and replacing 13 inline styles.",
+        "Corrected section spacing where container gaps had no measurable effect.",
+        "Reduced Admin navigation so all 10 panes fit and changed the mobile menu to wrap instead of hiding Training, My account, and Admin."
+      ],
+      "open": [
+        "The demo seed contains the real roster and must be replaced with fictional records or kept private before a public repository push.",
+        "The member-facing copy register review is incomplete."
+      ]
+    },
+    {
+      "v": "v0.1.0",
+      "date": "Before 25 July 2026",
+      "title": "Foundation",
+      "tone": "minor",
+      "members": [
+        "Added server-side sign-in using a `wisc.edu` address and password.",
+        "Added a page for each of the five directorates.",
+        "Added the people directory with team membership, role, and contact information.",
+        "Added the training tracker showing assigned, completed, and outstanding training.",
+        "Added the Skills Guide implementation with self-paced cards and quick checks."
+      ],
+      "admins": [
+        "Added the initial application shell with the header, navigation, and first page.",
+        "Changed sign-in eligibility from a hand-maintained list to roster-based access, with departed members retained as inactive records.",
+        "Implemented directorate pages from a shared registry rather than five separately coded pages.",
+        "Added the editing layer that allowed directors to change site wording without code changes.",
+        "Changed progress tracking to academic-year scope with a July 1 reset instead of a manually cleared running total.",
+        "Implemented the Skills Guide as a separate module with its own stylesheet and progress records."
+      ]
+    }
+  ]
+}

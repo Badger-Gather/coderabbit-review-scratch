@@ -1,0 +1,102 @@
+/* THE THREE TYPEFACES, SERVED FROM THIS REPO INSTEAD OF FROM GOOGLE.
+ *
+ * D2, 11 August 2026. Until today index.html asked fonts.googleapis.com for Montserrat,
+ * Baloo 2 and Caveat. That worked for members and failed silently everywhere else: the build
+ * container cannot reach Google, so every headless screenshot and every browser gate rendered
+ * the site in the fallback face and nobody could check a design against its approved reference.
+ * A stylesheet on somebody else's server also told Google the address of every member who
+ * opened the intranet, on every page load.
+ *
+ * The faces below are the same ones embedded in the approved sign-in reference
+ * (8.11 Build Session/BSS-signin-APPROVED.html), lifted out of its base64 and written to
+ * assets/fonts/ as real .woff2 files. Two weights that reference did not carry —
+ * Montserrat 800 and Baloo 2 400 — were taken from Google Fonts and cut down to the same
+ * 232-codepoint set, so that removing the remote stylesheet changes nothing anyone can see.
+ * Both are genuinely used: Montserrat 800 by sixteen rules in intranet.css, Baloo 2 400 by
+ * .formula, which is a <p> and therefore inherits weight 400.
+ *
+ * WHY REAL FILES AND NOT BASE64. Every other url() in this project's CSS is a data: URL,
+ * because the folded preview is one file with no network. Fonts are the exception worth
+ * making: a browser downloads only the faces a page actually uses, so a typical page pulls
+ * three of these eight rather than all 182 KB, and it caches them separately from the CSS.
+ * Inlining them would put all eight into every page load and undo part of what A3 bought back
+ * on 5 August (first paint 13.1 s -> 3.1 s). repo/scripts/fold_preview.py turns these url()s
+ * into data: URLs when it folds the preview, so the single-file preview stays self-contained.
+ *
+ * ADDING A WEIGHT: put the .woff2 in assets/fonts/ and add a block here. Do not add a second
+ * @font-face for a family in intranet.css — the families are NAMED there, in --font-display,
+ * --font-body and --font-note, and SOURCED here. One home each.
+ *
+ * font-display:swap is the behaviour this page has always had — it was on the Google URL — so
+ * text still paints in the fallback face and swaps when the file lands. Nothing blanks.
+ */
+
+/* -- Montserrat — --font-body, and the whole page's default -------------------------------- */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/montserrat-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/montserrat-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/montserrat-700.woff2") format("woff2");
+}
+/* 800 is not in the approved reference. Sixteen rules in intranet.css ask for it — the small
+   letter-spaced uppercase labels (.req-state, .qz-n, .mail-meta, .ct-tag, .acct-k, .rk-word …).
+   Without it they would fall back to 700 and quietly get lighter. */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/montserrat-800.woff2") format("woff2");
+}
+
+/* -- Baloo 2 — --font-display: every h1-h4, card and tile title ----------------------------- */
+/* 400 is not in the approved reference either, and .formula is a <p>: it inherits 400 and
+   would otherwise be served the 600 face and render heavier than it does today. */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/baloo2-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/baloo2-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/baloo2-700.woff2") format("woff2");
+}
+
+/* -- Caveat — --font-note: the handwritten kicker, .thanks, .ans-h, .ev-kind ---------------- */
+/* 600 ONLY, which is exactly what the Google URL asked for. Four rules use Caveat without
+   setting a weight and one asks for 700; all of them already resolve to this single face
+   today, so one file is parity rather than a cut. */
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/caveat-600.woff2") format("woff2");
+}

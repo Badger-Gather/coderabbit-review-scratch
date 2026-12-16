@@ -1,0 +1,8247 @@
+{
+ "about": "Find That Building! building records (FTB-1, his addendum of 4 October 2026, §7; widened by AM12-16, his answer of 6 October 2026: “I also want more Find a Building and Pin Point options”, and by his answers to the AM12 report that evening, AM13). Each record is one building in the university’s own building directory (maps.wisc.edu, read through its public API on the date in `verified`): its official name, building number and street address, and the names the same official record also gives it (`aliases`, from its own name fields only — Irving and Dorothy Levy Hall is named as its record’s description names it, because the name field inverts it). `fp` is the building’s outline in the offline campus map (repo/modules/campus-map.json, metres), matched by one of two rules (ops/compass_buildings_research.mjs): the university’s map point for the building (`point`) falls inside this outline and inside no other; or, where the point falls inside none, the nearest outline within 10 metres carries the building’s own name in OpenStreetMap (`outline` names it and the gap). No other record here claims the same outline, and no other building in the directory has its point in it — except 333 East Campus Mall’s, University Square, which also holds 702 and 724 W. Johnson St., two directory entries named only by their addresses and not in the game. A building that matched neither rule, or whose official record flags its outline, was left out rather than guessed (Carillon Tower, Health Sciences Learning Center; Adams, Merit and Smith Residence Halls, Agricultural Hall, Rennebohm Hall). Every record is a student-facing building, chosen by hand as FTB-1 asked: the 40 records of 5 October; the 40 of 6 October, each of which the registrar’s fall list of general-assignment classrooms names, or the directory tags or describes as a residence hall, a place to eat, a library, a museum, an arts venue or an athletics venue; and the 17 he added that evening — North Hall, South Hall, Washburn Observatory, Service Memorial Institute, the Engineering Centers Building, the Police and Security Facility, Signe Skott Cooper Hall, and Kronshage’s ten houses. Left out although a tag admits them, by his answer: conference hotels (Lowell Center, Fluno Center), teams’ own buildings (Kellner Family Athletic Center, Nicholas-Johnson Pavilion, Porter Boathouse), and research buildings whose only such tag is a library (Hasler Laboratory of Limnology, Wisconsin Primate Center, Taylor Hall, Goodnight Hall). 333 East Campus Mall, whose official name is its street address, is asked on the open map only — its own find and pin, by that name — and never named in a name question (his answer: “Include it”, under the rule that no question gives a street address and asks which building it is). Every record ships as a DRAFT: like a Compass location record, it counts as reviewed only while a super admin’s approval stands, and that approval lapses by itself if these fields change. Buildings are not resources: no record names one, and a building answer never moves resource progress. No photos.",
+ "records": {
+  "bld-333-east-campus-mall": {
+   "id": "bld-333-east-campus-mall",
+   "kind": "building",
+   "place": "333 East Campus Mall",
+   "building": "333 East Campus Mall",
+   "address": "333 East Campus Mall",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0467",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0467",
+   "mapId": 525,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0467",
+    "https://maps.wisc.edu/api/v1/map_objects/525.json"
+   ],
+   "point": [
+    1121,
+    467.9
+   ],
+   "fp": [
+    [
+     1104.3,
+     391.1
+    ],
+    [
+     1103.5,
+     445.5
+    ],
+    [
+     1097.8,
+     445.5
+    ],
+    [
+     1097.8,
+     456.6
+    ],
+    [
+     1101.9,
+     456.6
+    ],
+    [
+     1101.9,
+     462.2
+    ],
+    [
+     1104.3,
+     462.2
+    ],
+    [
+     1102.7,
+     491
+    ],
+    [
+     1210.2,
+     494.4
+    ],
+    [
+     1209.4,
+     414.4
+    ],
+    [
+     1212.6,
+     414.4
+    ],
+    [
+     1212.6,
+     391.1
+    ],
+    [
+     1104.3,
+     391.1
+    ]
+   ]
+  },
+  "bld-agricultural-engineering-building": {
+   "id": "bld-agricultural-engineering-building",
+   "kind": "building",
+   "place": "Agricultural Engineering Building",
+   "building": "Agricultural Engineering Building",
+   "address": "460 Henry Mall",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0080",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0080",
+   "mapId": 337,
+   "aliases": [
+    "Agricultural Engineering"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0080",
+    "https://maps.wisc.edu/api/v1/map_objects/337.json"
+   ],
+   "point": [
+    149.2,
+    202.2
+   ],
+   "fp": [
+    [
+     158,
+     178.9
+    ],
+    [
+     158,
+     225.5
+    ],
+    [
+     140.9,
+     225.5
+    ],
+    [
+     140.9,
+     221.1
+    ],
+    [
+     138.4,
+     221.1
+    ],
+    [
+     138.4,
+     213.3
+    ],
+    [
+     140.9,
+     213.3
+    ],
+    [
+     138.4,
+     183.3
+    ],
+    [
+     140.9,
+     183.3
+    ],
+    [
+     140.9,
+     178.9
+    ],
+    [
+     158,
+     178.9
+    ]
+   ]
+  },
+  "bld-animal-science-building": {
+   "id": "bld-animal-science-building",
+   "kind": "building",
+   "place": "Animal Science Building",
+   "building": "Animal Science Building",
+   "address": "1675 Observatory Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0118",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0118",
+   "mapId": 342,
+   "aliases": [
+    "Animal Science"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0118",
+    "https://maps.wisc.edu/api/v1/map_objects/342.json"
+   ],
+   "point": [
+    -227.9,
+    55.7
+   ],
+   "fp": [
+    [
+     -249.2,
+     37.8
+    ],
+    [
+     -249.2,
+     35.6
+    ],
+    [
+     -259.8,
+     35.6
+    ],
+    [
+     -259.8,
+     88.9
+    ],
+    [
+     -237,
+     92.2
+    ],
+    [
+     -237,
+     63.3
+    ],
+    [
+     -221.5,
+     63.3
+    ],
+    [
+     -221.5,
+     58.9
+    ],
+    [
+     -216.6,
+     58.9
+    ],
+    [
+     -216.6,
+     63.3
+    ],
+    [
+     -212.6,
+     64.4
+    ],
+    [
+     -184.1,
+     63.3
+    ],
+    [
+     -184.1,
+     35.6
+    ],
+    [
+     -210.1,
+     34.4
+    ],
+    [
+     -214.2,
+     35.6
+    ],
+    [
+     -214.2,
+     40
+    ],
+    [
+     -221.5,
+     38.9
+    ],
+    [
+     -221.5,
+     34.4
+    ],
+    [
+     -241.9,
+     34.4
+    ],
+    [
+     -241.9,
+     38.9
+    ],
+    [
+     -249.2,
+     37.8
+    ]
+   ]
+  },
+  "bld-armory-and-gymnasium": {
+   "id": "bld-armory-and-gymnasium",
+   "kind": "building",
+   "place": "Armory and Gymnasium (Red Gym)",
+   "building": "Armory and Gymnasium (Red Gym)",
+   "address": "716 Langdon St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0020",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0020",
+   "mapId": 343,
+   "aliases": [
+    "Armory and Gymnasium",
+    "Red Gym"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0020",
+    "https://maps.wisc.edu/api/v1/map_objects/343.json"
+   ],
+   "point": [
+    1144.2,
+    31.3
+   ],
+   "fp": [
+    [
+     1163,
+     4.4
+    ],
+    [
+     1160.5,
+     8.9
+    ],
+    [
+     1162.1,
+     57.8
+    ],
+    [
+     1158.9,
+     61.1
+    ],
+    [
+     1130.4,
+     60
+    ],
+    [
+     1127.9,
+     56.7
+    ],
+    [
+     1130.4,
+     33.3
+    ],
+    [
+     1121.4,
+     32.2
+    ],
+    [
+     1122.2,
+     18.9
+    ],
+    [
+     1130.4,
+     18.9
+    ],
+    [
+     1128.8,
+     2.2
+    ],
+    [
+     1159.7,
+     1.1
+    ],
+    [
+     1163,
+     4.4
+    ]
+   ]
+  },
+  "bld-art-lofts": {
+   "id": "bld-art-lofts",
+   "kind": "building",
+   "place": "Art Lofts",
+   "building": "Art Lofts",
+   "address": "111 N. Frances St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0220",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0220",
+   "mapId": 521,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0220",
+    "https://maps.wisc.edu/api/v1/map_objects/521.json"
+   ],
+   "point": [
+    1396.4,
+    838.2
+   ],
+   "fp": [
+    [
+     1354.3,
+     874.3
+    ],
+    [
+     1399.9,
+     886.5
+    ],
+    [
+     1456.1,
+     832.1
+    ],
+    [
+     1456.1,
+     828.8
+    ],
+    [
+     1424.4,
+     827.7
+    ],
+    [
+     1430.9,
+     801
+    ],
+    [
+     1406.5,
+     795.4
+    ],
+    [
+     1405.6,
+     802.1
+    ],
+    [
+     1364.1,
+     792.1
+    ],
+    [
+     1356.8,
+     823.2
+    ],
+    [
+     1364.9,
+     824.3
+    ],
+    [
+     1354.3,
+     874.3
+    ]
+   ]
+  },
+  "bld-atmospheric-oceanic-space-sciences": {
+   "id": "bld-atmospheric-oceanic-space-sciences",
+   "kind": "building",
+   "place": "Atmospheric, Oceanic and Space Sciences Building",
+   "building": "Atmospheric, Oceanic and Space Sciences Building",
+   "address": "1225 W. Dayton St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0156",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0156",
+   "mapId": 344,
+   "aliases": [
+    "Atmospheric, Oceanic and Space Sciences"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0156",
+    "https://maps.wisc.edu/api/v1/map_objects/344.json"
+   ],
+   "point": [
+    453.3,
+    651.5
+   ],
+   "fp": [
+    [
+     437.3,
+     641
+    ],
+    [
+     439,
+     637.7
+    ],
+    [
+     446.3,
+     637.7
+    ],
+    [
+     446.3,
+     634.3
+    ],
+    [
+     460.9,
+     634.3
+    ],
+    [
+     460.9,
+     637.7
+    ],
+    [
+     467.5,
+     637.7
+    ],
+    [
+     469.9,
+     641
+    ],
+    [
+     467.5,
+     665.5
+    ],
+    [
+     460.9,
+     665.5
+    ],
+    [
+     460.9,
+     668.8
+    ],
+    [
+     445.5,
+     668.8
+    ],
+    [
+     445.5,
+     665.5
+    ],
+    [
+     438.1,
+     665.5
+    ],
+    [
+     437.3,
+     641
+    ]
+   ]
+  },
+  "bld-babcock-hall": {
+   "id": "bld-babcock-hall",
+   "kind": "building",
+   "place": "Babcock Hall",
+   "building": "Babcock Hall",
+   "address": "1605 Linden Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0106",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0106",
+   "mapId": 345,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0106",
+    "https://maps.wisc.edu/api/v1/map_objects/345.json"
+   ],
+   "point": [
+    -100.2,
+    199.7
+   ],
+   "fp": [
+    [
+     -37.5,
+     182.2
+    ],
+    [
+     -37.5,
+     190
+    ],
+    [
+     -34.2,
+     190
+    ],
+    [
+     -34.2,
+     212.2
+    ],
+    [
+     -94.5,
+     211.1
+    ],
+    [
+     -94.5,
+     217.7
+    ],
+    [
+     -88,
+     218.9
+    ],
+    [
+     -90.4,
+     233.3
+    ],
+    [
+     -114,
+     233.3
+    ],
+    [
+     -114,
+     223.3
+    ],
+    [
+     -157.2,
+     223.3
+    ],
+    [
+     -157.2,
+     177.8
+    ],
+    [
+     -102.6,
+     178.9
+    ],
+    [
+     -102.6,
+     182.2
+    ],
+    [
+     -96.1,
+     182.2
+    ],
+    [
+     -94.5,
+     174.4
+    ],
+    [
+     -49.7,
+     175.5
+    ],
+    [
+     -49.7,
+     182.2
+    ],
+    [
+     -37.5,
+     182.2
+    ]
+   ]
+  },
+  "bld-bakke-recreation-and-wellbeing-center": {
+   "id": "bld-bakke-recreation-and-wellbeing-center",
+   "kind": "building",
+   "place": "Bakke Recreation & Wellbeing Center",
+   "building": "Bakke Recreation & Wellbeing Center",
+   "address": "1976 Observatory Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0081",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0081",
+   "mapId": 722,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0081",
+    "https://maps.wisc.edu/api/v1/map_objects/722.json"
+   ],
+   "point": [
+    -608.9,
+    -48.4
+   ],
+   "fp": [
+    [
+     -694.7,
+     -56.7
+    ],
+    [
+     -688.2,
+     -65.5
+    ],
+    [
+     -659.7,
+     -74.4
+    ],
+    [
+     -636,
+     -94.4
+    ],
+    [
+     -539.1,
+     -94.4
+    ],
+    [
+     -539.1,
+     -53.3
+    ],
+    [
+     -547.3,
+     -53.3
+    ],
+    [
+     -547.3,
+     -7.8
+    ],
+    [
+     -618.1,
+     -7.8
+    ],
+    [
+     -636,
+     -23.3
+    ],
+    [
+     -645,
+     -21.1
+    ],
+    [
+     -651.5,
+     -5.6
+    ],
+    [
+     -691.4,
+     -6.7
+    ],
+    [
+     -694.7,
+     -56.7
+    ]
+   ]
+  },
+  "bld-bardeen-medical-laboratories": {
+   "id": "bld-bardeen-medical-laboratories",
+   "kind": "building",
+   "place": "Bardeen Medical Laboratories",
+   "building": "Bardeen Medical Laboratories",
+   "address": "1215 Linden Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0451B",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0451B",
+   "mapId": 515,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0451B",
+    "https://maps.wisc.edu/api/v1/map_objects/515.json"
+   ],
+   "point": [
+    446.5,
+    194.6
+   ],
+   "fp": [
+    [
+     447.1,
+     210
+    ],
+    [
+     432.4,
+     210
+    ],
+    [
+     432.4,
+     180
+    ],
+    [
+     463.4,
+     182.2
+    ],
+    [
+     462.6,
+     198.9
+    ],
+    [
+     447.1,
+     198.9
+    ],
+    [
+     447.1,
+     210
+    ]
+   ]
+  },
+  "bld-barnard-residence-hall": {
+   "id": "bld-barnard-residence-hall",
+   "kind": "building",
+   "place": "Barnard Residence Hall",
+   "building": "Barnard Residence Hall",
+   "address": "970 University Ave.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0560",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0560",
+   "mapId": 347,
+   "aliases": [
+    "Barnard Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0560",
+    "https://maps.wisc.edu/api/v1/map_objects/347.json"
+   ],
+   "point": [
+    836.6,
+    324.6
+   ],
+   "fp": [
+    [
+     823.4,
+     300
+    ],
+    [
+     853.5,
+     300
+    ],
+    [
+     853.5,
+     316.6
+    ],
+    [
+     840.5,
+     315.5
+    ],
+    [
+     839.6,
+     333.3
+    ],
+    [
+     852.7,
+     333.3
+    ],
+    [
+     852.7,
+     348.8
+    ],
+    [
+     823.4,
+     348.8
+    ],
+    [
+     823.4,
+     300
+    ]
+   ]
+  },
+  "bld-bascom-hall": {
+   "id": "bld-bascom-hall",
+   "kind": "building",
+   "place": "Bascom Hall",
+   "building": "Bascom Hall",
+   "address": "500 Lincoln Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0050",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0050",
+   "mapId": 348,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0050",
+    "https://maps.wisc.edu/api/v1/map_objects/348.json"
+   ],
+   "point": [
+    664.9,
+    139.3
+   ],
+   "fp": [
+    [
+     645,
+     122.2
+    ],
+    [
+     664.5,
+     124.4
+    ],
+    [
+     664.5,
+     122.2
+    ],
+    [
+     675.1,
+     122.2
+    ],
+    [
+     676.8,
+     110
+    ],
+    [
+     658.8,
+     107.8
+    ],
+    [
+     662.1,
+     90
+    ],
+    [
+     701.2,
+     96.7
+    ],
+    [
+     699.6,
+     108.9
+    ],
+    [
+     693.9,
+     108.9
+    ],
+    [
+     691.4,
+     125.5
+    ],
+    [
+     694.7,
+     125.5
+    ],
+    [
+     693.9,
+     132.2
+    ],
+    [
+     702,
+     133.3
+    ],
+    [
+     699.6,
+     146.6
+    ],
+    [
+     691.4,
+     145.5
+    ],
+    [
+     690.6,
+     151.1
+    ],
+    [
+     688.2,
+     151.1
+    ],
+    [
+     685.7,
+     167.8
+    ],
+    [
+     689.8,
+     168.9
+    ],
+    [
+     688.2,
+     182.2
+    ],
+    [
+     662.1,
+     178.9
+    ],
+    [
+     649.1,
+     174.4
+    ],
+    [
+     620.6,
+     170
+    ],
+    [
+     627.1,
+     118.9
+    ],
+    [
+     645,
+     122.2
+    ]
+   ]
+  },
+  "bld-birge-hall": {
+   "id": "bld-birge-hall",
+   "kind": "building",
+   "place": "Birge Hall",
+   "building": "Birge Hall",
+   "address": "430 Lincoln Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0054",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0054",
+   "mapId": 354,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0054",
+    "https://maps.wisc.edu/api/v1/map_objects/354.json"
+   ],
+   "point": [
+    706.1,
+    241
+   ],
+   "fp": [
+    [
+     754.1,
+     231.1
+    ],
+    [
+     751.7,
+     246.6
+    ],
+    [
+     754.1,
+     248.9
+    ],
+    [
+     752.5,
+     262.2
+    ],
+    [
+     747.6,
+     262.2
+    ],
+    [
+     746,
+     268.8
+    ],
+    [
+     732.1,
+     265.5
+    ],
+    [
+     733.8,
+     257.7
+    ],
+    [
+     731.3,
+     257.7
+    ],
+    [
+     730.5,
+     251.1
+    ],
+    [
+     725.6,
+     251.1
+    ],
+    [
+     717.5,
+     257.7
+    ],
+    [
+     707.7,
+     256.6
+    ],
+    [
+     702,
+     247.7
+    ],
+    [
+     702.8,
+     238.9
+    ],
+    [
+     679.2,
+     234.4
+    ],
+    [
+     679.2,
+     238.9
+    ],
+    [
+     675.1,
+     238.9
+    ],
+    [
+     685.7,
+     241.1
+    ],
+    [
+     686.5,
+     253.3
+    ],
+    [
+     680.8,
+     252.2
+    ],
+    [
+     681.6,
+     248.9
+    ],
+    [
+     672.7,
+     247.7
+    ],
+    [
+     670.2,
+     264.4
+    ],
+    [
+     654.8,
+     261.1
+    ],
+    [
+     660.5,
+     220
+    ],
+    [
+     706.1,
+     222.2
+    ],
+    [
+     754.1,
+     231.1
+    ]
+   ]
+  },
+  "bld-bradley-residence-hall": {
+   "id": "bld-bradley-residence-hall",
+   "kind": "building",
+   "place": "Bradley Residence Hall",
+   "building": "Bradley Residence Hall",
+   "address": "650 Elm Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0506",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0506",
+   "mapId": 356,
+   "aliases": [
+    "Bradley Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0506",
+    "https://maps.wisc.edu/api/v1/map_objects/356.json"
+   ],
+   "point": [
+    -320.7,
+    -145.5
+   ],
+   "fp": [
+    [
+     -293.2,
+     -146.6
+    ],
+    [
+     -295.6,
+     -135.5
+    ],
+    [
+     -315.2,
+     -135.5
+    ],
+    [
+     -315.2,
+     -131.1
+    ],
+    [
+     -349.4,
+     -131.1
+    ],
+    [
+     -347.7,
+     -142.2
+    ],
+    [
+     -324.9,
+     -142.2
+    ],
+    [
+     -324.9,
+     -172.2
+    ],
+    [
+     -320.1,
+     -173.3
+    ],
+    [
+     -313.5,
+     -173.3
+    ],
+    [
+     -313.5,
+     -147.8
+    ],
+    [
+     -293.2,
+     -146.6
+    ]
+   ]
+  },
+  "bld-brogden-psychology-building": {
+   "id": "bld-brogden-psychology-building",
+   "kind": "building",
+   "place": "Brogden Psychology Building",
+   "building": "Brogden Psychology Building",
+   "address": "1202 W. Johnson St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0470",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0470",
+   "mapId": 449,
+   "aliases": [
+    "Brogden Psychology"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0470",
+    "https://maps.wisc.edu/api/v1/map_objects/449.json"
+   ],
+   "point": [
+    511.6,
+    446.2
+   ],
+   "fp": [
+    [
+     480.5,
+     435.5
+    ],
+    [
+     515.5,
+     432.2
+    ],
+    [
+     515.5,
+     404.4
+    ],
+    [
+     538.3,
+     404.4
+    ],
+    [
+     538.3,
+     439.9
+    ],
+    [
+     532.6,
+     439.9
+    ],
+    [
+     532.6,
+     446.6
+    ],
+    [
+     540.8,
+     446.6
+    ],
+    [
+     540.8,
+     459.9
+    ],
+    [
+     518.8,
+     459.9
+    ],
+    [
+     522,
+     462.2
+    ],
+    [
+     518.8,
+     478.8
+    ],
+    [
+     480.5,
+     475.5
+    ],
+    [
+     480.5,
+     435.5
+    ]
+   ]
+  },
+  "bld-camp-randall-stadium": {
+   "id": "bld-camp-randall-stadium",
+   "kind": "building",
+   "place": "Camp Randall Stadium",
+   "building": "Camp Randall Stadium",
+   "address": "1440 Monroe St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0022",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0022",
+   "mapId": 470,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0022",
+    "https://maps.wisc.edu/api/v1/map_objects/470.json"
+   ],
+   "point": [
+    -13.8,
+    729.2
+   ],
+   "fp": [
+    [
+     83.1,
+     755.4
+    ],
+    [
+     83.1,
+     739.9
+    ],
+    [
+     90.4,
+     739.9
+    ],
+    [
+     90.4,
+     735.4
+    ],
+    [
+     83.1,
+     735.4
+    ],
+    [
+     74.9,
+     685.5
+    ],
+    [
+     82.3,
+     682.1
+    ],
+    [
+     78.2,
+     672.1
+    ],
+    [
+     71.7,
+     674.3
+    ],
+    [
+     54.6,
+     641
+    ],
+    [
+     26.9,
+     614.4
+    ],
+    [
+     -2.4,
+     603.2
+    ],
+    [
+     -33.4,
+     605.5
+    ],
+    [
+     -67.6,
+     621
+    ],
+    [
+     -61.1,
+     631
+    ],
+    [
+     -70.9,
+     639.9
+    ],
+    [
+     -82.3,
+     632.1
+    ],
+    [
+     -88.8,
+     638.8
+    ],
+    [
+     -101.8,
+     665.5
+    ],
+    [
+     -108.3,
+     692.1
+    ],
+    [
+     -103.4,
+     703.2
+    ],
+    [
+     -107.5,
+     739.9
+    ],
+    [
+     -104.2,
+     786.5
+    ],
+    [
+     -108.3,
+     787.7
+    ],
+    [
+     -92,
+     835.4
+    ],
+    [
+     -78.2,
+     833.2
+    ],
+    [
+     -64.3,
+     846.5
+    ],
+    [
+     -46.4,
+     853.2
+    ],
+    [
+     -43.2,
+     848.8
+    ],
+    [
+     12.2,
+     848.8
+    ],
+    [
+     44.8,
+     821
+    ],
+    [
+     68.4,
+     831
+    ],
+    [
+     72.5,
+     822.1
+    ],
+    [
+     66.8,
+     819.9
+    ],
+    [
+     77.4,
+     784.3
+    ],
+    [
+     84.7,
+     785.4
+    ],
+    [
+     86.3,
+     775.4
+    ],
+    [
+     81.4,
+     774.3
+    ],
+    [
+     83.1,
+     755.4
+    ]
+   ]
+  },
+  "bld-carson-gulley-center": {
+   "id": "bld-carson-gulley-center",
+   "kind": "building",
+   "place": "Carson Gulley Center",
+   "building": "Carson Gulley Center",
+   "address": "1515 Tripp Cir.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0565",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0565",
+   "mapId": 359,
+   "aliases": [
+    "Carson Gulley Commons"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0565",
+    "https://maps.wisc.edu/api/v1/map_objects/359.json"
+   ],
+   "point": [
+    94.4,
+    -61.7
+   ],
+   "fp": [
+    [
+     96.1,
+     -77.8
+    ],
+    [
+     79.8,
+     -77.8
+    ],
+    [
+     79.8,
+     -43.3
+    ],
+    [
+     82.3,
+     -41.1
+    ],
+    [
+     96.1,
+     -43.3
+    ],
+    [
+     96.1,
+     -51.1
+    ],
+    [
+     109.9,
+     -51.1
+    ],
+    [
+     112.4,
+     -54.4
+    ],
+    [
+     109.9,
+     -76.7
+    ],
+    [
+     96.1,
+     -77.8
+    ]
+   ]
+  },
+  "bld-chadbourne-residence-hall": {
+   "id": "bld-chadbourne-residence-hall",
+   "kind": "building",
+   "place": "Chadbourne Residence Hall",
+   "building": "Chadbourne Residence Hall",
+   "address": "420 N. Park St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0557",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0557",
+   "mapId": 360,
+   "aliases": [
+    "Chadbourne Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0557",
+    "https://maps.wisc.edu/api/v1/map_objects/360.json"
+   ],
+   "point": [
+    919.4,
+    310.4
+   ],
+   "fp": [
+    [
+     928.4,
+     280
+    ],
+    [
+     939,
+     290
+    ],
+    [
+     930,
+     304.4
+    ],
+    [
+     930,
+     306.6
+    ],
+    [
+     935.7,
+     306.6
+    ],
+    [
+     935.7,
+     312.2
+    ],
+    [
+     930,
+     312.2
+    ],
+    [
+     930,
+     315.5
+    ],
+    [
+     938.2,
+     329.9
+    ],
+    [
+     928.4,
+     338.8
+    ],
+    [
+     918.6,
+     321.1
+    ],
+    [
+     916.2,
+     320
+    ],
+    [
+     914.6,
+     325.5
+    ],
+    [
+     906.4,
+     321.1
+    ],
+    [
+     910.5,
+     316.6
+    ],
+    [
+     908.1,
+     315.5
+    ],
+    [
+     888.5,
+     314.4
+    ],
+    [
+     891.8,
+     303.3
+    ],
+    [
+     908.9,
+     303.3
+    ],
+    [
+     918.6,
+     297.7
+    ],
+    [
+     928.4,
+     280
+    ]
+   ]
+  },
+  "bld-chamberlin-hall": {
+   "id": "bld-chamberlin-hall",
+   "kind": "building",
+   "place": "Chamberlin Hall",
+   "building": "Chamberlin Hall",
+   "address": "1150 University Ave.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0055",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0055",
+   "mapId": 361,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0055",
+    "https://maps.wisc.edu/api/v1/map_objects/361.json"
+   ],
+   "point": [
+    574.9,
+    302.7
+   ],
+   "fp": [
+    [
+     548.9,
+     256.6
+    ],
+    [
+     548.9,
+     267.7
+    ],
+    [
+     531.8,
+     267.7
+    ],
+    [
+     531.8,
+     291.1
+    ],
+    [
+     526.1,
+     290
+    ],
+    [
+     526.1,
+     298.8
+    ],
+    [
+     531.8,
+     298.8
+    ],
+    [
+     530.2,
+     329.9
+    ],
+    [
+     623,
+     332.2
+    ],
+    [
+     623,
+     272.2
+    ],
+    [
+     609.2,
+     272.2
+    ],
+    [
+     608.4,
+     294.4
+    ],
+    [
+     604.3,
+     294.4
+    ],
+    [
+     604.3,
+     288.8
+    ],
+    [
+     569.3,
+     287.7
+    ],
+    [
+     569.3,
+     256.6
+    ],
+    [
+     548.9,
+     256.6
+    ]
+   ]
+  },
+  "bld-chamberlin-house": {
+   "id": "bld-chamberlin-house",
+   "kind": "building",
+   "place": "Chamberlin House (Kronshage)",
+   "building": "Chamberlin House (Kronshage)",
+   "address": "665 Elm Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0571",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0571",
+   "mapId": 362,
+   "aliases": [
+    "Chamberlin House"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0571",
+    "https://maps.wisc.edu/api/v1/map_objects/362.json"
+   ],
+   "point": [
+    -233.6,
+    -184.3
+   ],
+   "fp": [
+    [
+     -250,
+     -190
+    ],
+    [
+     -216.6,
+     -190
+    ],
+    [
+     -216.6,
+     -178.9
+    ],
+    [
+     -250,
+     -178.9
+    ],
+    [
+     -250,
+     -190
+    ]
+   ]
+  },
+  "bld-chazen-museum-of-art": {
+   "id": "bld-chazen-museum-of-art",
+   "kind": "building",
+   "place": "Chazen Museum of Art",
+   "building": "Chazen Museum of Art",
+   "address": "750 University Ave",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0524",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0524",
+   "mapId": 650,
+   "aliases": [
+    "Chazen Museum"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0524",
+    "https://maps.wisc.edu/api/v1/map_objects/650.json"
+   ],
+   "point": [
+    1124.4,
+    302.1
+   ],
+   "fp": [
+    [
+     1106.8,
+     312.2
+    ],
+    [
+     1084.8,
+     312.2
+    ],
+    [
+     1084.8,
+     325.5
+    ],
+    [
+     1148.3,
+     326.6
+    ],
+    [
+     1151.6,
+     286.6
+    ],
+    [
+     1148.3,
+     286.6
+    ],
+    [
+     1149.1,
+     275.5
+    ],
+    [
+     1145,
+     275.5
+    ],
+    [
+     1145,
+     272.2
+    ],
+    [
+     1107.6,
+     274.4
+    ],
+    [
+     1106.8,
+     312.2
+    ]
+   ]
+  },
+  "bld-chemistry-building": {
+   "id": "bld-chemistry-building",
+   "kind": "building",
+   "place": "Chemistry Building",
+   "building": "Chemistry Building",
+   "address": "1101 University Ave.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0047",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0047",
+   "mapId": 363,
+   "aliases": [
+    "Chemistry"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0047",
+    "https://maps.wisc.edu/api/v1/map_objects/363.json"
+   ],
+   "point": [
+    630.1,
+    435.4
+   ],
+   "fp": [
+    [
+     673.5,
+     383.3
+    ],
+    [
+     671.9,
+     413.3
+    ],
+    [
+     667.8,
+     413.3
+    ],
+    [
+     667.8,
+     416.6
+    ],
+    [
+     671.9,
+     416.6
+    ],
+    [
+     671.9,
+     427.7
+    ],
+    [
+     668.6,
+     427.7
+    ],
+    [
+     671.1,
+     445.5
+    ],
+    [
+     667.8,
+     445.5
+    ],
+    [
+     667.8,
+     457.7
+    ],
+    [
+     673.5,
+     457.7
+    ],
+    [
+     671.9,
+     476.6
+    ],
+    [
+     655.6,
+     481
+    ],
+    [
+     652.3,
+     477.7
+    ],
+    [
+     653.1,
+     468.8
+    ],
+    [
+     631.2,
+     468.8
+    ],
+    [
+     631.2,
+     475.5
+    ],
+    [
+     589.6,
+     475.5
+    ],
+    [
+     589.6,
+     477.7
+    ],
+    [
+     581.5,
+     478.8
+    ],
+    [
+     575,
+     478.8
+    ],
+    [
+     574.1,
+     474.4
+    ],
+    [
+     574.1,
+     479.9
+    ],
+    [
+     573.3,
+     475.5
+    ],
+    [
+     566.8,
+     475.5
+    ],
+    [
+     567.6,
+     437.7
+    ],
+    [
+     590.4,
+     434.4
+    ],
+    [
+     594.5,
+     437.7
+    ],
+    [
+     594.5,
+     446.6
+    ],
+    [
+     606.7,
+     446.6
+    ],
+    [
+     613.2,
+     435.5
+    ],
+    [
+     616.5,
+     438.8
+    ],
+    [
+     615.7,
+     446.6
+    ],
+    [
+     624.6,
+     446.6
+    ],
+    [
+     623,
+     413.3
+    ],
+    [
+     601,
+     413.3
+    ],
+    [
+     601,
+     385.5
+    ],
+    [
+     620.6,
+     382.2
+    ],
+    [
+     631.2,
+     385.5
+    ],
+    [
+     673.5,
+     383.3
+    ]
+   ]
+  },
+  "bld-cole-residence-hall": {
+   "id": "bld-cole-residence-hall",
+   "kind": "building",
+   "place": "Cole Residence Hall",
+   "building": "Cole Residence Hall",
+   "address": "625 Elm Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0555",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0555",
+   "mapId": 365,
+   "aliases": [
+    "Cole Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0555",
+    "https://maps.wisc.edu/api/v1/map_objects/365.json"
+   ],
+   "point": [
+    -201.6,
+    -84.9
+   ],
+   "fp": [
+    [
+     -236.2,
+     -88.9
+    ],
+    [
+     -238.6,
+     -77.8
+    ],
+    [
+     -194.6,
+     -76.7
+    ],
+    [
+     -194.6,
+     -81.1
+    ],
+    [
+     -165.3,
+     -81.1
+    ],
+    [
+     -167,
+     -92.2
+    ],
+    [
+     -206,
+     -94.4
+    ],
+    [
+     -206,
+     -88.9
+    ],
+    [
+     -236.2,
+     -88.9
+    ]
+   ]
+  },
+  "bld-computer-sciences": {
+   "id": "bld-computer-sciences",
+   "kind": "building",
+   "place": "Computer Sciences",
+   "building": "Computer Sciences",
+   "address": "1210 W. Dayton St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0155",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0155",
+   "mapId": 366,
+   "aliases": [
+    "Computer Sciences and Statistics"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0155",
+    "https://maps.wisc.edu/api/v1/map_objects/366.json"
+   ],
+   "point": [
+    470,
+    569.4
+   ],
+   "fp": [
+    [
+     427.6,
+     519.9
+    ],
+    [
+     525.3,
+     564.4
+    ],
+    [
+     525.3,
+     569.9
+    ],
+    [
+     521.2,
+     569.9
+    ],
+    [
+     520.4,
+     602.1
+    ],
+    [
+     481.3,
+     602.1
+    ],
+    [
+     481.3,
+     588.8
+    ],
+    [
+     469.9,
+     588.8
+    ],
+    [
+     469.9,
+     602.1
+    ],
+    [
+     429.2,
+     601
+    ],
+    [
+     430.8,
+     562.1
+    ],
+    [
+     428.4,
+     562.1
+    ],
+    [
+     427.6,
+     519.9
+    ]
+   ]
+  },
+  "bld-conover-house": {
+   "id": "bld-conover-house",
+   "kind": "building",
+   "place": "Conover House (Kronshage)",
+   "building": "Conover House (Kronshage)",
+   "address": "1650 Kronshage Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0574C",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0574C",
+   "mapId": 414,
+   "aliases": [
+    "Kronshage Hall-Conover House"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0574C",
+    "https://maps.wisc.edu/api/v1/map_objects/414.json"
+   ],
+   "point": [
+    -177.8,
+    -168.6
+   ],
+   "fp": [
+    [
+     -196.3,
+     -163.3
+    ],
+    [
+     -162.1,
+     -163.3
+    ],
+    [
+     -158.8,
+     -164.4
+    ],
+    [
+     -158.8,
+     -172.2
+    ],
+    [
+     -162.1,
+     -174.4
+    ],
+    [
+     -196.3,
+     -174.4
+    ],
+    [
+     -196.3,
+     -163.3
+    ]
+   ]
+  },
+  "bld-conrad-a-elvehjem-building": {
+   "id": "bld-conrad-a-elvehjem-building",
+   "kind": "building",
+   "place": "Conrad A. Elvehjem Building",
+   "building": "Conrad A. Elvehjem Building",
+   "address": "800 University Ave.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0544",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0544",
+   "mapId": 375,
+   "aliases": [
+    "Elvehjem Building"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0544",
+    "https://maps.wisc.edu/api/v1/map_objects/375.json"
+   ],
+   "point": [
+    1065,
+    299.4
+   ],
+   "fp": [
+    [
+     1066.9,
+     273.3
+    ],
+    [
+     1044.9,
+     273.3
+    ],
+    [
+     1044.1,
+     324.4
+    ],
+    [
+     1084.8,
+     325.5
+    ],
+    [
+     1085.6,
+     274.4
+    ],
+    [
+     1066.9,
+     273.3
+    ]
+   ]
+  },
+  "bld-dejope-residence-hall": {
+   "id": "bld-dejope-residence-hall",
+   "kind": "building",
+   "place": "Dejope Residence Hall",
+   "building": "Dejope Residence Hall",
+   "address": "640 Elm Drive",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0567",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0567",
+   "mapId": 534,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0567",
+    "https://maps.wisc.edu/api/v1/map_objects/534.json"
+   ],
+   "point": [
+    -429,
+    -127.8
+   ],
+   "fp": [
+    [
+     -498.4,
+     -180
+    ],
+    [
+     -496.8,
+     -187.7
+    ],
+    [
+     -487,
+     -184.4
+    ],
+    [
+     -465,
+     -163.3
+    ],
+    [
+     -456.9,
+     -148.9
+    ],
+    [
+     -452.8,
+     -151.1
+    ],
+    [
+     -440.6,
+     -171.1
+    ],
+    [
+     -380.3,
+     -135.5
+    ],
+    [
+     -393.4,
+     -116.6
+    ],
+    [
+     -384.4,
+     -112.2
+    ],
+    [
+     -363.2,
+     -112.2
+    ],
+    [
+     -344.5,
+     -106.7
+    ],
+    [
+     -347.7,
+     -97.8
+    ],
+    [
+     -353.4,
+     -100
+    ],
+    [
+     -354.3,
+     -94.4
+    ],
+    [
+     -358.3,
+     -93.3
+    ],
+    [
+     -400.7,
+     -94.4
+    ],
+    [
+     -453.6,
+     -90
+    ],
+    [
+     -453.6,
+     -94.4
+    ],
+    [
+     -457.7,
+     -95.5
+    ],
+    [
+     -454.4,
+     -102.2
+    ],
+    [
+     -467.5,
+     -103.3
+    ],
+    [
+     -466.6,
+     -123.3
+    ],
+    [
+     -474.8,
+     -144.4
+    ],
+    [
+     -486.2,
+     -140
+    ],
+    [
+     -491.1,
+     -148.9
+    ],
+    [
+     -480.5,
+     -154.4
+    ],
+    [
+     -485.4,
+     -160
+    ],
+    [
+     -483.8,
+     -161.1
+    ],
+    [
+     -502.5,
+     -172.2
+    ],
+    [
+     -498.4,
+     -180
+    ]
+   ]
+  },
+  "bld-discovery-building": {
+   "id": "bld-discovery-building",
+   "kind": "building",
+   "place": "Discovery Building",
+   "building": "Discovery Building",
+   "address": "330 N. Orchard",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0212",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0212",
+   "mapId": 648,
+   "aliases": [
+    "Wisconsin Institutes for Discovery"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0212",
+    "https://maps.wisc.edu/api/v1/map_objects/648.json"
+   ],
+   "point": [
+    361.8,
+    410.5
+   ],
+   "fp": [
+    [
+     302.1,
+     417.7
+    ],
+    [
+     327.4,
+     424.4
+    ],
+    [
+     325.8,
+     428.8
+    ],
+    [
+     366.5,
+     446.6
+    ],
+    [
+     368.1,
+     443.3
+    ],
+    [
+     406.4,
+     465.5
+    ],
+    [
+     406.4,
+     374.4
+    ],
+    [
+     379.5,
+     374.4
+    ],
+    [
+     379.5,
+     376.6
+    ],
+    [
+     302.1,
+     375.5
+    ],
+    [
+     302.1,
+     417.7
+    ]
+   ]
+  },
+  "bld-education-building": {
+   "id": "bld-education-building",
+   "kind": "building",
+   "place": "Education Building",
+   "building": "Education Building",
+   "address": "1000 Bascom Mall",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0400",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0400",
+   "mapId": 372,
+   "aliases": [
+    "Education"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0400",
+    "https://maps.wisc.edu/api/v1/map_objects/372.json"
+   ],
+   "point": [
+    832.2,
+    94.7
+   ],
+   "fp": [
+    [
+     803.8,
+     116.6
+    ],
+    [
+     806.3,
+     74.4
+    ],
+    [
+     842.1,
+     76.7
+    ],
+    [
+     842.1,
+     65.5
+    ],
+    [
+     857.6,
+     66.7
+    ],
+    [
+     857.6,
+     117.8
+    ],
+    [
+     803.8,
+     116.6
+    ]
+   ]
+  },
+  "bld-educational-sciences": {
+   "id": "bld-educational-sciences",
+   "kind": "building",
+   "place": "Educational Sciences",
+   "building": "Educational Sciences",
+   "address": "1025 W. Johnson St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0154",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0154",
+   "mapId": 373,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0154",
+    "https://maps.wisc.edu/api/v1/map_objects/373.json"
+   ],
+   "point": [
+    750.2,
+    529.6
+   ],
+   "fp": [
+    [
+     796.5,
+     538.8
+    ],
+    [
+     796.5,
+     547.7
+    ],
+    [
+     767.2,
+     547.7
+    ],
+    [
+     767.2,
+     519.9
+    ],
+    [
+     749.2,
+     519.9
+    ],
+    [
+     751.7,
+     521
+    ],
+    [
+     750.1,
+     555.5
+    ],
+    [
+     715,
+     556.6
+    ],
+    [
+     715,
+     553.2
+    ],
+    [
+     703.6,
+     553.2
+    ],
+    [
+     704.5,
+     508.8
+    ],
+    [
+     805.4,
+     509.9
+    ],
+    [
+     805.4,
+     535.5
+    ],
+    [
+     796.5,
+     535.5
+    ],
+    [
+     796.5,
+     538.8
+    ]
+   ]
+  },
+  "bld-engineering-centers-building": {
+   "id": "bld-engineering-centers-building",
+   "kind": "building",
+   "place": "Engineering Centers Building",
+   "building": "Engineering Centers Building",
+   "address": "1550 Engineering Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0481",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0481",
+   "mapId": 376,
+   "aliases": [
+    "Engineering Centers"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0481",
+    "https://maps.wisc.edu/api/v1/map_objects/376.json"
+   ],
+   "point": [
+    -74.7,
+    430.1
+   ],
+   "fp": [
+    [
+     -101.8,
+     391.1
+    ],
+    [
+     -103.4,
+     469.9
+    ],
+    [
+     -100.2,
+     469.9
+    ],
+    [
+     -100.2,
+     476.6
+    ],
+    [
+     -49.7,
+     478.8
+    ],
+    [
+     -47.2,
+     382.2
+    ],
+    [
+     -71.7,
+     382.2
+    ],
+    [
+     -101.8,
+     391.1
+    ]
+   ]
+  },
+  "bld-engineering-hall": {
+   "id": "bld-engineering-hall",
+   "kind": "building",
+   "place": "Engineering Hall",
+   "building": "Engineering Hall",
+   "address": "1415 Engineering Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0408",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0408",
+   "mapId": 378,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0408",
+    "https://maps.wisc.edu/api/v1/map_objects/378.json"
+   ],
+   "point": [
+    177.1,
+    536
+   ],
+   "fp": [
+    [
+     100.2,
+     497.7
+    ],
+    [
+     136,
+     497.7
+    ],
+    [
+     136,
+     494.4
+    ],
+    [
+     141.7,
+     494.4
+    ],
+    [
+     141.7,
+     491
+    ],
+    [
+     213.4,
+     492.1
+    ],
+    [
+     213.4,
+     495.5
+    ],
+    [
+     219.1,
+     495.5
+    ],
+    [
+     219.1,
+     498.8
+    ],
+    [
+     254.9,
+     499.9
+    ],
+    [
+     254.9,
+     514.4
+    ],
+    [
+     228.8,
+     514.4
+    ],
+    [
+     228.8,
+     529.9
+    ],
+    [
+     260.6,
+     529.9
+    ],
+    [
+     260.6,
+     546.6
+    ],
+    [
+     228.8,
+     545.5
+    ],
+    [
+     228.8,
+     559.9
+    ],
+    [
+     254.9,
+     561
+    ],
+    [
+     254.1,
+     578.8
+    ],
+    [
+     99.4,
+     576.6
+    ],
+    [
+     99.4,
+     558.8
+    ],
+    [
+     121.3,
+     558.8
+    ],
+    [
+     121.3,
+     544.4
+    ],
+    [
+     99.4,
+     544.4
+    ],
+    [
+     100.2,
+     527.7
+    ],
+    [
+     122.2,
+     528.8
+    ],
+    [
+     122.2,
+     516.6
+    ],
+    [
+     100.2,
+     515.5
+    ],
+    [
+     100.2,
+     497.7
+    ]
+   ]
+  },
+  "bld-field-house": {
+   "id": "bld-field-house",
+   "kind": "building",
+   "place": "Field House",
+   "building": "Field House",
+   "address": "1450 Monroe St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0029",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0029",
+   "mapId": 383,
+   "aliases": [
+    "UW Field House"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0029",
+    "https://maps.wisc.edu/api/v1/map_objects/383.json"
+   ],
+   "point": [
+    -14.7,
+    884.9
+   ],
+   "fp": [
+    [
+     12.2,
+     848.8
+    ],
+    [
+     15.5,
+     851
+    ],
+    [
+     16.3,
+     918.7
+    ],
+    [
+     13,
+     921
+    ],
+    [
+     -43.2,
+     921
+    ],
+    [
+     -43.2,
+     918.7
+    ],
+    [
+     -47.2,
+     918.7
+    ],
+    [
+     -46.4,
+     851
+    ],
+    [
+     -43.2,
+     851
+    ],
+    [
+     -43.2,
+     848.8
+    ],
+    [
+     12.2,
+     848.8
+    ]
+   ]
+  },
+  "bld-gilman-house": {
+   "id": "bld-gilman-house",
+   "kind": "building",
+   "place": "Gilman House (Kronshage)",
+   "building": "Gilman House (Kronshage)",
+   "address": "1610 Kronshage Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0569",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0569",
+   "mapId": 390,
+   "aliases": [
+    "Gilman House"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0569",
+    "https://maps.wisc.edu/api/v1/map_objects/390.json"
+   ],
+   "point": [
+    -37.7,
+    -162.6
+   ],
+   "fp": [
+    [
+     -43.2,
+     -180
+    ],
+    [
+     -43.2,
+     -145.5
+    ],
+    [
+     -31.8,
+     -145.5
+    ],
+    [
+     -31.8,
+     -180
+    ],
+    [
+     -43.2,
+     -180
+    ]
+   ]
+  },
+  "bld-gordon-dining-and-event-center": {
+   "id": "bld-gordon-dining-and-event-center",
+   "kind": "building",
+   "place": "Gordon Dining and Event Center",
+   "building": "Gordon Dining and Event Center",
+   "address": "770 W. Dayton St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=1249",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "1249",
+   "mapId": 669,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=1249",
+    "https://maps.wisc.edu/api/v1/map_objects/669.json"
+   ],
+   "point": [
+    1151.3,
+    598.7
+   ],
+   "fp": [
+    [
+     1114.1,
+     577.7
+    ],
+    [
+     1211,
+     582.1
+    ],
+    [
+     1210.2,
+     593.2
+    ],
+    [
+     1198.8,
+     593.2
+    ],
+    [
+     1198.8,
+     619.9
+    ],
+    [
+     1125.5,
+     616.6
+    ],
+    [
+     1122.2,
+     619.9
+    ],
+    [
+     1101.1,
+     618.8
+    ],
+    [
+     1102.7,
+     585.5
+    ],
+    [
+     1100.2,
+     585.5
+    ],
+    [
+     1100.2,
+     578.8
+    ],
+    [
+     1114.1,
+     577.7
+    ]
+   ]
+  },
+  "bld-grainger-hall": {
+   "id": "bld-grainger-hall",
+   "kind": "building",
+   "place": "Grainger Hall",
+   "building": "Grainger Hall",
+   "address": "975 University Ave.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0140",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0140",
+   "mapId": 394,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0140",
+    "https://maps.wisc.edu/api/v1/map_objects/394.json"
+   ],
+   "point": [
+    890.5,
+    431.9
+   ],
+   "fp": [
+    [
+     836.4,
+     385.5
+    ],
+    [
+     834.8,
+     468.8
+    ],
+    [
+     852.7,
+     469.9
+    ],
+    [
+     852.7,
+     474.4
+    ],
+    [
+     860,
+     475.5
+    ],
+    [
+     860,
+     469.9
+    ],
+    [
+     870.6,
+     469.9
+    ],
+    [
+     875.5,
+     483.3
+    ],
+    [
+     888.5,
+     487.7
+    ],
+    [
+     888.5,
+     483.3
+    ],
+    [
+     894.2,
+     484.4
+    ],
+    [
+     894.2,
+     476.6
+    ],
+    [
+     888.5,
+     476.6
+    ],
+    [
+     889.3,
+     457.7
+    ],
+    [
+     898.3,
+     448.8
+    ],
+    [
+     915.4,
+     448.8
+    ],
+    [
+     924.3,
+     457.7
+    ],
+    [
+     924.3,
+     477.7
+    ],
+    [
+     918.6,
+     477.7
+    ],
+    [
+     918.6,
+     484.4
+    ],
+    [
+     928.4,
+     488.8
+    ],
+    [
+     939.8,
+     484.4
+    ],
+    [
+     945.5,
+     471
+    ],
+    [
+     947.1,
+     419.9
+    ],
+    [
+     939,
+     414.4
+    ],
+    [
+     945.5,
+     403.3
+    ],
+    [
+     943.1,
+     388.8
+    ],
+    [
+     929.2,
+     384.4
+    ],
+    [
+     912.9,
+     401.1
+    ],
+    [
+     912.9,
+     394.4
+    ],
+    [
+     881.2,
+     391.1
+    ],
+    [
+     871.4,
+     393.3
+    ],
+    [
+     871.4,
+     397.7
+    ],
+    [
+     861.6,
+     397.7
+    ],
+    [
+     858.4,
+     388.8
+    ],
+    [
+     850.2,
+     382.2
+    ],
+    [
+     842.9,
+     381.1
+    ],
+    [
+     842.9,
+     385.5
+    ],
+    [
+     836.4,
+     385.5
+    ]
+   ]
+  },
+  "bld-hamel-music-center": {
+   "id": "bld-hamel-music-center",
+   "kind": "building",
+   "place": "Hamel Music Center",
+   "building": "Hamel Music Center",
+   "address": "740 University Ave",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0585",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0585",
+   "mapId": 701,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0585",
+    "https://maps.wisc.edu/api/v1/map_objects/701.json"
+   ],
+   "point": [
+    1182.6,
+    326.1
+   ],
+   "fp": [
+    [
+     1157.3,
+     294.4
+    ],
+    [
+     1152.4,
+     352.2
+    ],
+    [
+     1160.5,
+     352.2
+    ],
+    [
+     1165.4,
+     355.5
+    ],
+    [
+     1212.6,
+     354.4
+    ],
+    [
+     1211.8,
+     327.7
+    ],
+    [
+     1208.6,
+     327.7
+    ],
+    [
+     1208.6,
+     295.5
+    ],
+    [
+     1157.3,
+     294.4
+    ]
+   ]
+  },
+  "bld-helen-c-white-hall": {
+   "id": "bld-helen-c-white-hall",
+   "kind": "building",
+   "place": "Helen C. White Hall",
+   "building": "Helen C. White Hall",
+   "address": "600 N. Park St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0018",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0018",
+   "mapId": 490,
+   "aliases": [
+    "College Library"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0018",
+    "https://maps.wisc.edu/api/v1/map_objects/490.json"
+   ],
+   "point": [
+    908.3,
+    -10.8
+   ],
+   "fp": [
+    [
+     948.8,
+     26.7
+    ],
+    [
+     948.8,
+     17.8
+    ],
+    [
+     943.9,
+     17.8
+    ],
+    [
+     944.7,
+     13.3
+    ],
+    [
+     955.3,
+     13.3
+    ],
+    [
+     956.1,
+     -33.3
+    ],
+    [
+     945.5,
+     -33.3
+    ],
+    [
+     945.5,
+     -37.8
+    ],
+    [
+     871.4,
+     -38.9
+    ],
+    [
+     871.4,
+     -35.6
+    ],
+    [
+     867.3,
+     -35.6
+    ],
+    [
+     865.7,
+     21.1
+    ],
+    [
+     870.6,
+     21.1
+    ],
+    [
+     870.6,
+     24.4
+    ],
+    [
+     898.3,
+     24.4
+    ],
+    [
+     898.3,
+     21.1
+    ],
+    [
+     903.2,
+     21.1
+    ],
+    [
+     903.2,
+     -5.6
+    ],
+    [
+     926,
+     -5.6
+    ],
+    [
+     926,
+     3.3
+    ],
+    [
+     948.8,
+     26.7
+    ]
+   ]
+  },
+  "bld-holt-center": {
+   "id": "bld-holt-center",
+   "kind": "building",
+   "place": "Holt Center (Kronshage)",
+   "building": "Holt Center (Kronshage)",
+   "address": "1650 Kronshage Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0574H",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0574H",
+   "mapId": 413,
+   "aliases": [
+    "Kronshage Hall-Holt Commons"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0574H",
+    "https://maps.wisc.edu/api/v1/map_objects/413.json"
+   ],
+   "point": [
+    -156.7,
+    -133.9
+   ],
+   "fp": [
+    [
+     -145,
+     -154.4
+    ],
+    [
+     -145,
+     -162.2
+    ],
+    [
+     -158.8,
+     -162.2
+    ],
+    [
+     -158.8,
+     -146.6
+    ],
+    [
+     -153.9,
+     -146.6
+    ],
+    [
+     -153.9,
+     -142.2
+    ],
+    [
+     -167.8,
+     -142.2
+    ],
+    [
+     -167.8,
+     -135.5
+    ],
+    [
+     -176.7,
+     -135.5
+    ],
+    [
+     -176.7,
+     -117.8
+    ],
+    [
+     -167.8,
+     -114.4
+    ],
+    [
+     -142.5,
+     -115.5
+    ],
+    [
+     -142.5,
+     -128.9
+    ],
+    [
+     -145.8,
+     -128.9
+    ],
+    [
+     -145.8,
+     -141.1
+    ],
+    [
+     -138.4,
+     -146.6
+    ],
+    [
+     -138.4,
+     -154.4
+    ],
+    [
+     -145,
+     -154.4
+    ]
+   ]
+  },
+  "bld-humphrey-house": {
+   "id": "bld-humphrey-house",
+   "kind": "building",
+   "place": "Humphrey House (Kronshage)",
+   "building": "Humphrey House (Kronshage)",
+   "address": "640 Babcock Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0136",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0136",
+   "mapId": 406,
+   "aliases": [
+    "Humphrey Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0136",
+    "https://maps.wisc.edu/api/v1/map_objects/406.json"
+   ],
+   "point": [
+    -37.8,
+    -100.4
+   ],
+   "fp": [
+    [
+     -43.2,
+     -117.8
+    ],
+    [
+     -43.2,
+     -83.3
+    ],
+    [
+     -32.6,
+     -83.3
+    ],
+    [
+     -32.6,
+     -117.8
+    ],
+    [
+     -43.2,
+     -117.8
+    ]
+   ]
+  },
+  "bld-ingraham-hall": {
+   "id": "bld-ingraham-hall",
+   "kind": "building",
+   "place": "Ingraham Hall",
+   "building": "Ingraham Hall",
+   "address": "1155 Observatory Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0056",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0056",
+   "mapId": 407,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0056",
+    "https://maps.wisc.edu/api/v1/map_objects/407.json"
+   ],
+   "point": [
+    581,
+    123.4
+   ],
+   "outline": {
+    "osm": "way/38855397",
+    "name": "Ingraham Hall",
+    "gap": 1
+   },
+   "fp": [
+    [
+     598.6,
+     150
+    ],
+    [
+     594.5,
+     150
+    ],
+    [
+     592.1,
+     165.5
+    ],
+    [
+     579.8,
+     164.4
+    ],
+    [
+     582.3,
+     147.8
+    ],
+    [
+     575.8,
+     147.8
+    ],
+    [
+     573.3,
+     163.3
+    ],
+    [
+     553,
+     160
+    ],
+    [
+     554.6,
+     145.5
+    ],
+    [
+     550.5,
+     144.4
+    ],
+    [
+     550.5,
+     130
+    ],
+    [
+     577.4,
+     134.4
+    ],
+    [
+     580.7,
+     132.2
+    ],
+    [
+     584.7,
+     105.5
+    ],
+    [
+     561.1,
+     102.2
+    ],
+    [
+     559.5,
+     78.9
+    ],
+    [
+     605.9,
+     87.8
+    ],
+    [
+     604.3,
+     96.7
+    ],
+    [
+     606.7,
+     96.7
+    ],
+    [
+     598.6,
+     150
+    ]
+   ]
+  },
+  "bld-jones-house": {
+   "id": "bld-jones-house",
+   "kind": "building",
+   "place": "Jones House (Kronshage)",
+   "building": "Jones House (Kronshage)",
+   "address": "655 Elm Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0572",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0572",
+   "mapId": 408,
+   "aliases": [
+    "Jones House"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0572",
+    "https://maps.wisc.edu/api/v1/map_objects/408.json"
+   ],
+   "point": [
+    -260.6,
+    -157.3
+   ],
+   "fp": [
+    [
+     -266.3,
+     -174.4
+    ],
+    [
+     -266.3,
+     -140
+    ],
+    [
+     -254.9,
+     -140
+    ],
+    [
+     -254.9,
+     -174.4
+    ],
+    [
+     -266.3,
+     -174.4
+    ]
+   ]
+  },
+  "bld-jorns-house": {
+   "id": "bld-jorns-house",
+   "kind": "building",
+   "place": "Jorns House (Kronshage)",
+   "building": "Jorns House (Kronshage)",
+   "address": "650 Babcock Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0137",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0137",
+   "mapId": 409,
+   "aliases": [
+    "Jorns Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0137",
+    "https://maps.wisc.edu/api/v1/map_objects/409.json"
+   ],
+   "point": [
+    -67.2,
+    -125.1
+   ],
+   "fp": [
+    [
+     -50.5,
+     -131.1
+    ],
+    [
+     -83.9,
+     -131.1
+    ],
+    [
+     -83.9,
+     -120
+    ],
+    [
+     -50.5,
+     -120
+    ],
+    [
+     -50.5,
+     -131.1
+    ]
+   ]
+  },
+  "bld-kohl-center": {
+   "id": "bld-kohl-center",
+   "kind": "building",
+   "place": "The Kohl Center",
+   "building": "The Kohl Center",
+   "address": "601 W. Dayton St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0225",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0225",
+   "mapId": 411,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0225",
+    "https://maps.wisc.edu/api/v1/map_objects/411.json"
+   ],
+   "point": [
+    1278.7,
+    798.2
+   ],
+   "fp": [
+    [
+     1209.4,
+     807.7
+    ],
+    [
+     1211.8,
+     779.9
+    ],
+    [
+     1229.7,
+     749.9
+    ],
+    [
+     1229.7,
+     735.4
+    ],
+    [
+     1237.1,
+     743.2
+    ],
+    [
+     1257.4,
+     732.1
+    ],
+    [
+     1286.7,
+     728.8
+    ],
+    [
+     1308.7,
+     733.2
+    ],
+    [
+     1327.5,
+     743.2
+    ],
+    [
+     1336.4,
+     743.2
+    ],
+    [
+     1334,
+     869.9
+    ],
+    [
+     1316.1,
+     858.8
+    ],
+    [
+     1294.9,
+     867.6
+    ],
+    [
+     1275.3,
+     867.6
+    ],
+    [
+     1254.2,
+     863.2
+    ],
+    [
+     1227.3,
+     852.1
+    ],
+    [
+     1228.1,
+     811
+    ],
+    [
+     1209.4,
+     809.9
+    ],
+    [
+     1209.4,
+     807.7
+    ]
+   ]
+  },
+  "bld-labahn-arena": {
+   "id": "bld-labahn-arena",
+   "kind": "building",
+   "place": "LaBahn Arena",
+   "building": "LaBahn Arena",
+   "address": "105 East Campus Mall",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0227",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0227",
+   "mapId": 651,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0227",
+    "https://maps.wisc.edu/api/v1/map_objects/651.json"
+   ],
+   "point": [
+    1129.4,
+    755.7
+   ],
+   "fp": [
+    [
+     1124.7,
+     716.6
+    ],
+    [
+     1110,
+     713.2
+    ],
+    [
+     1096.2,
+     746.6
+    ],
+    [
+     1096.2,
+     749.9
+    ],
+    [
+     1102.7,
+     753.2
+    ],
+    [
+     1095.4,
+     769.9
+    ],
+    [
+     1095.4,
+     781
+    ],
+    [
+     1101.9,
+     791
+    ],
+    [
+     1133.6,
+     804.3
+    ],
+    [
+     1152.4,
+     759.9
+    ],
+    [
+     1165.4,
+     765.4
+    ],
+    [
+     1177.6,
+     741
+    ],
+    [
+     1124.7,
+     716.6
+    ]
+   ]
+  },
+  "bld-lathrop-hall": {
+   "id": "bld-lathrop-hall",
+   "kind": "building",
+   "place": "Lathrop Hall",
+   "building": "Lathrop Hall",
+   "address": "1050 University Ave.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0032",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0032",
+   "mapId": 416,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0032",
+    "https://maps.wisc.edu/api/v1/map_objects/416.json"
+   ],
+   "point": [
+    772.3,
+    323.1
+   ],
+   "fp": [
+    [
+     733.8,
+     310
+    ],
+    [
+     765.5,
+     312.2
+    ],
+    [
+     765.5,
+     307.7
+    ],
+    [
+     779.4,
+     307.7
+    ],
+    [
+     779.4,
+     313.3
+    ],
+    [
+     811.1,
+     311.1
+    ],
+    [
+     810.3,
+     336.6
+    ],
+    [
+     794,
+     336.6
+    ],
+    [
+     794,
+     334.4
+    ],
+    [
+     733.8,
+     335.5
+    ],
+    [
+     733.8,
+     310
+    ]
+   ]
+  },
+  "bld-law-building": {
+   "id": "bld-law-building",
+   "kind": "building",
+   "place": "Law Building",
+   "building": "Law Building",
+   "address": "975 Bascom Mall",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0430",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0430",
+   "mapId": 417,
+   "aliases": [
+    "Law"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0430",
+    "https://maps.wisc.edu/api/v1/map_objects/417.json"
+   ],
+   "point": [
+    832.4,
+    227.5
+   ],
+   "fp": [
+    [
+     849.4,
+     194.4
+    ],
+    [
+     850.2,
+     208.9
+    ],
+    [
+     865.7,
+     208.9
+    ],
+    [
+     865.7,
+     235.5
+    ],
+    [
+     873.8,
+     235.5
+    ],
+    [
+     873.8,
+     257.7
+    ],
+    [
+     830.7,
+     257.7
+    ],
+    [
+     830.7,
+     267.7
+    ],
+    [
+     826.6,
+     267.7
+    ],
+    [
+     825.8,
+     246.6
+    ],
+    [
+     818.5,
+     246.6
+    ],
+    [
+     816.8,
+     255.5
+    ],
+    [
+     793.2,
+     252.2
+    ],
+    [
+     796.5,
+     234.4
+    ],
+    [
+     802.2,
+     235.5
+    ],
+    [
+     805.4,
+     211.1
+    ],
+    [
+     786.7,
+     208.9
+    ],
+    [
+     788.3,
+     195.5
+    ],
+    [
+     807.9,
+     198.9
+    ],
+    [
+     807.1,
+     194.4
+    ],
+    [
+     849.4,
+     194.4
+    ]
+   ]
+  },
+  "bld-leopold-residence-hall": {
+   "id": "bld-leopold-residence-hall",
+   "kind": "building",
+   "place": "Leopold Residence Hall",
+   "building": "Leopold Residence Hall",
+   "address": "1635 Kronshage Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0576",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0576",
+   "mapId": 672,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0576",
+    "https://maps.wisc.edu/api/v1/map_objects/672.json"
+   ],
+   "point": [
+    -126.2,
+    -102.2
+   ],
+   "fp": [
+    [
+     -112.4,
+     -137.8
+    ],
+    [
+     -127,
+     -136.6
+    ],
+    [
+     -127,
+     -95.5
+    ],
+    [
+     -154.7,
+     -96.7
+    ],
+    [
+     -157.2,
+     -81.1
+    ],
+    [
+     -107.5,
+     -82.2
+    ],
+    [
+     -107.5,
+     -90
+    ],
+    [
+     -113.2,
+     -90
+    ],
+    [
+     -112.4,
+     -137.8
+    ]
+   ]
+  },
+  "bld-levy-hall": {
+   "id": "bld-levy-hall",
+   "kind": "building",
+   "place": "Irving and Dorothy Levy Hall",
+   "building": "Irving and Dorothy Levy Hall",
+   "address": "232 N Park St",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=1069",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "1069",
+   "mapId": 740,
+   "aliases": [
+    "Levy Hall, Irving & Dorothy"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=1069",
+    "https://maps.wisc.edu/api/v1/map_objects/740.json"
+   ],
+   "point": [
+    890,
+    534.1
+   ],
+   "fp": [
+    [
+     929.2,
+     515.5
+    ],
+    [
+     928.4,
+     557.7
+    ],
+    [
+     854.3,
+     555.5
+    ],
+    [
+     855.1,
+     514.4
+    ],
+    [
+     929.2,
+     515.5
+    ]
+   ]
+  },
+  "bld-mack-house": {
+   "id": "bld-mack-house",
+   "kind": "building",
+   "place": "Mack House (Kronshage)",
+   "building": "Mack House (Kronshage)",
+   "address": "1630 Kronshage Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0570",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0570",
+   "mapId": 421,
+   "aliases": [
+    "Mack House"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0570",
+    "https://maps.wisc.edu/api/v1/map_objects/421.json"
+   ],
+   "point": [
+    -77.7,
+    -154.6
+   ],
+   "fp": [
+    [
+     -60.3,
+     -160
+    ],
+    [
+     -95.3,
+     -160
+    ],
+    [
+     -95.3,
+     -148.9
+    ],
+    [
+     -60.3,
+     -148.9
+    ],
+    [
+     -60.3,
+     -160
+    ]
+   ]
+  },
+  "bld-mechanical-engineering-building": {
+   "id": "bld-mechanical-engineering-building",
+   "kind": "building",
+   "place": "Mechanical Engineering Building",
+   "building": "Mechanical Engineering Building",
+   "address": "1513 University Ave.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0407",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0407",
+   "mapId": 427,
+   "aliases": [
+    "Mechanical Engineering"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0407",
+    "https://maps.wisc.edu/api/v1/map_objects/427.json"
+   ],
+   "point": [
+    4.2,
+    425.4
+   ],
+   "fp": [
+    [
+     39.1,
+     454.4
+    ],
+    [
+     39.9,
+     386.6
+    ],
+    [
+     28.5,
+     385.5
+    ],
+    [
+     28.5,
+     382.2
+    ],
+    [
+     -13,
+     382.2
+    ],
+    [
+     -18.7,
+     382.2
+    ],
+    [
+     -18.7,
+     385.5
+    ],
+    [
+     -30.1,
+     385.5
+    ],
+    [
+     -31.8,
+     464.4
+    ],
+    [
+     -16.3,
+     464.4
+    ],
+    [
+     -17.1,
+     468.8
+    ],
+    [
+     23.6,
+     469.9
+    ],
+    [
+     24.4,
+     464.4
+    ],
+    [
+     39.1,
+     465.5
+    ],
+    [
+     39.1,
+     454.4
+    ]
+   ]
+  },
+  "bld-medical-sciences-center": {
+   "id": "bld-medical-sciences-center",
+   "kind": "building",
+   "place": "Medical Sciences Center",
+   "building": "Medical Sciences Center",
+   "address": "1300 University Ave.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0450",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0450",
+   "mapId": 429,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0450",
+    "https://maps.wisc.edu/api/v1/map_objects/429.json"
+   ],
+   "point": [
+    425.5,
+    294.6
+   ],
+   "fp": [
+    [
+     358.3,
+     329.9
+    ],
+    [
+     345.3,
+     328.8
+    ],
+    [
+     345.3,
+     301.1
+    ],
+    [
+     371.4,
+     301.1
+    ],
+    [
+     371.4,
+     297.7
+    ],
+    [
+     375.4,
+     297.7
+    ],
+    [
+     375.4,
+     287.7
+    ],
+    [
+     370.6,
+     287.7
+    ],
+    [
+     370.6,
+     275.5
+    ],
+    [
+     374.6,
+     274.4
+    ],
+    [
+     374.6,
+     264.4
+    ],
+    [
+     385.2,
+     264.4
+    ],
+    [
+     390.9,
+     272.2
+    ],
+    [
+     408.8,
+     274.4
+    ],
+    [
+     405.6,
+     252.2
+    ],
+    [
+     409.6,
+     247.7
+    ],
+    [
+     424.3,
+     247.7
+    ],
+    [
+     423.5,
+     275.5
+    ],
+    [
+     449.5,
+     275.5
+    ],
+    [
+     449.5,
+     265.5
+    ],
+    [
+     490.3,
+     267.7
+    ],
+    [
+     488.6,
+     331.1
+    ],
+    [
+     475.6,
+     331.1
+    ],
+    [
+     475.6,
+     315.5
+    ],
+    [
+     441.4,
+     313.3
+    ],
+    [
+     358.3,
+     314.4
+    ],
+    [
+     358.3,
+     329.9
+    ]
+   ]
+  },
+  "bld-memorial-library": {
+   "id": "bld-memorial-library",
+   "kind": "building",
+   "place": "Memorial Library",
+   "building": "Memorial Library",
+   "address": "728 State St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0015",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0015",
+   "mapId": 431,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0015",
+    "https://maps.wisc.edu/api/v1/map_objects/431.json"
+   ],
+   "point": [
+    1182.6,
+    137.6
+   ],
+   "fp": [
+    [
+     1141,
+     171.1
+    ],
+    [
+     1142.6,
+     100
+    ],
+    [
+     1224.9,
+     102.2
+    ],
+    [
+     1224.9,
+     116.6
+    ],
+    [
+     1218.3,
+     116.6
+    ],
+    [
+     1217.5,
+     136.6
+    ],
+    [
+     1214.3,
+     136.6
+    ],
+    [
+     1224,
+     137.8
+    ],
+    [
+     1222.4,
+     177.8
+    ],
+    [
+     1189.8,
+     176.6
+    ],
+    [
+     1189.8,
+     171.1
+    ],
+    [
+     1141,
+     171.1
+    ]
+   ]
+  },
+  "bld-memorial-union": {
+   "id": "bld-memorial-union",
+   "kind": "building",
+   "place": "Memorial Union",
+   "building": "Memorial Union",
+   "address": "800 Langdon St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0008",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0008",
+   "mapId": 432,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0008",
+    "https://maps.wisc.edu/api/v1/map_objects/432.json"
+   ],
+   "point": [
+    1025,
+    19.9
+   ],
+   "fp": [
+    [
+     974.8,
+     -28.9
+    ],
+    [
+     980.5,
+     -28.9
+    ],
+    [
+     980.5,
+     -36.7
+    ],
+    [
+     1005,
+     -36.7
+    ],
+    [
+     1008.2,
+     22.2
+    ],
+    [
+     1020.4,
+     20
+    ],
+    [
+     1021.3,
+     16.7
+    ],
+    [
+     1029.4,
+     12.2
+    ],
+    [
+     1044.9,
+     17.8
+    ],
+    [
+     1045.7,
+     -3.3
+    ],
+    [
+     1086.4,
+     -2.2
+    ],
+    [
+     1084.8,
+     51.1
+    ],
+    [
+     1048.9,
+     50
+    ],
+    [
+     1047.3,
+     55.5
+    ],
+    [
+     1013.1,
+     54.4
+    ],
+    [
+     1012.3,
+     48.9
+    ],
+    [
+     1000.9,
+     50
+    ],
+    [
+     1000.9,
+     52.2
+    ],
+    [
+     985.4,
+     52.2
+    ],
+    [
+     983.8,
+     48.9
+    ],
+    [
+     974,
+     47.8
+    ],
+    [
+     974,
+     37.8
+    ],
+    [
+     978.1,
+     37.8
+    ],
+    [
+     978.1,
+     6.7
+    ],
+    [
+     974,
+     6.7
+    ],
+    [
+     974.8,
+     -28.9
+    ]
+   ]
+  },
+  "bld-microbial-sciences": {
+   "id": "bld-microbial-sciences",
+   "kind": "building",
+   "place": "Microbial Sciences",
+   "building": "Microbial Sciences",
+   "address": "1550 Linden Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0060",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0060",
+   "mapId": 551,
+   "aliases": [
+    "Microbial Sciences Building"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0060",
+    "https://maps.wisc.edu/api/v1/map_objects/551.json"
+   ],
+   "point": [
+    42,
+    94.7
+   ],
+   "outline": {
+    "osm": "way/38855860",
+    "name": "Microbial Sciences Building",
+    "gap": 0.2
+   },
+   "fp": [
+    [
+     -0.8,
+     94.4
+    ],
+    [
+     1.6,
+     51.1
+    ],
+    [
+     13,
+     51.1
+    ],
+    [
+     13,
+     40
+    ],
+    [
+     19.5,
+     40
+    ],
+    [
+     19.5,
+     37.8
+    ],
+    [
+     50.5,
+     37.8
+    ],
+    [
+     49.7,
+     58.9
+    ],
+    [
+     31.8,
+     58.9
+    ],
+    [
+     33.4,
+     67.8
+    ],
+    [
+     36.6,
+     67.8
+    ],
+    [
+     43.2,
+     102.2
+    ],
+    [
+     48,
+     102.2
+    ],
+    [
+     48,
+     95.5
+    ],
+    [
+     96.9,
+     95.5
+    ],
+    [
+     103.4,
+     97.8
+    ],
+    [
+     103.4,
+     115.5
+    ],
+    [
+     82.3,
+     120
+    ],
+    [
+     82.3,
+     127.8
+    ],
+    [
+     87.1,
+     127.8
+    ],
+    [
+     87.1,
+     137.8
+    ],
+    [
+     80.6,
+     137.8
+    ],
+    [
+     80.6,
+     143.3
+    ],
+    [
+     47.2,
+     143.3
+    ],
+    [
+     47.2,
+     137.8
+    ],
+    [
+     38.3,
+     137.8
+    ],
+    [
+     38.3,
+     127.8
+    ],
+    [
+     45.6,
+     126.6
+    ],
+    [
+     41.5,
+     110
+    ],
+    [
+     39.1,
+     114.4
+    ],
+    [
+     -0.8,
+     114.4
+    ],
+    [
+     -0.8,
+     94.4
+    ]
+   ]
+  },
+  "bld-moore-hall-agronomy": {
+   "id": "bld-moore-hall-agronomy",
+   "kind": "building",
+   "place": "Moore Hall - Agronomy",
+   "building": "Moore Hall - Agronomy",
+   "address": "1575 Linden Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0087A",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0087A",
+   "mapId": 531,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0087A",
+    "https://maps.wisc.edu/api/v1/map_objects/531.json"
+   ],
+   "point": [
+    72.5,
+    207.2
+   ],
+   "fp": [
+    [
+     67.6,
+     180
+    ],
+    [
+     79,
+     181.1
+    ],
+    [
+     79,
+     231.1
+    ],
+    [
+     65.2,
+     231.1
+    ],
+    [
+     67.6,
+     180
+    ]
+   ]
+  },
+  "bld-morgridge-hall": {
+   "id": "bld-morgridge-hall",
+   "kind": "building",
+   "place": "Morgridge Hall",
+   "building": "Morgridge Hall",
+   "address": "1205 University Avenue",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0215",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0215",
+   "mapId": 729,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0215",
+    "https://maps.wisc.edu/api/v1/map_objects/729.json"
+   ],
+   "point": [
+    464.5,
+    418.3
+   ],
+   "fp": [
+    [
+     432.4,
+     378.8
+    ],
+    [
+     496,
+     378.8
+    ],
+    [
+     500,
+     383.3
+    ],
+    [
+     511.4,
+     382.2
+    ],
+    [
+     522.8,
+     398.8
+    ],
+    [
+     475.6,
+     431
+    ],
+    [
+     475.6,
+     472.2
+    ],
+    [
+     432.4,
+     472.2
+    ],
+    [
+     432.4,
+     378.8
+    ]
+   ]
+  },
+  "bld-mosse-humanities-building": {
+   "id": "bld-mosse-humanities-building",
+   "kind": "building",
+   "place": "Mosse Humanities Building",
+   "building": "Mosse Humanities Building",
+   "address": "455 N. Park St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0469",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0469",
+   "mapId": 405,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0469",
+    "https://maps.wisc.edu/api/v1/map_objects/405.json"
+   ],
+   "point": [
+    1013.5,
+    269.7
+   ],
+   "fp": [
+    [
+     987,
+     336.6
+    ],
+    [
+     1037.5,
+     337.7
+    ],
+    [
+     1040,
+     201.1
+    ],
+    [
+     990.3,
+     200
+    ],
+    [
+     987,
+     336.6
+    ]
+   ]
+  },
+  "bld-music-hall": {
+   "id": "bld-music-hall",
+   "kind": "building",
+   "place": "Music Hall",
+   "building": "Music Hall",
+   "address": "925 Bascom Mall",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0485",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0485",
+   "mapId": 436,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0485",
+    "https://maps.wisc.edu/api/v1/map_objects/436.json"
+   ],
+   "point": [
+    905.6,
+    219.6
+   ],
+   "fp": [
+    [
+     882.8,
+     210
+    ],
+    [
+     904.8,
+     210
+    ],
+    [
+     904.8,
+     206.6
+    ],
+    [
+     929.2,
+     206.6
+    ],
+    [
+     927.6,
+     230
+    ],
+    [
+     898.3,
+     230
+    ],
+    [
+     898.3,
+     233.3
+    ],
+    [
+     882.8,
+     233.3
+    ],
+    [
+     882.8,
+     210
+    ]
+   ]
+  },
+  "bld-nancy-nicholas-hall": {
+   "id": "bld-nancy-nicholas-hall",
+   "kind": "building",
+   "place": "Nancy Nicholas Hall",
+   "building": "Nancy Nicholas Hall",
+   "address": "1300 Linden Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0085",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0085",
+   "mapId": 404,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0085",
+    "https://maps.wisc.edu/api/v1/map_objects/404.json"
+   ],
+   "point": [
+    303.8,
+    98.2
+   ],
+   "fp": [
+    [
+     386,
+     86.7
+    ],
+    [
+     386,
+     115.5
+    ],
+    [
+     370.6,
+     114.4
+    ],
+    [
+     370.6,
+     102.2
+    ],
+    [
+     367.3,
+     102.2
+    ],
+    [
+     367.3,
+     105.5
+    ],
+    [
+     336.3,
+     105.5
+    ],
+    [
+     336.3,
+     102.2
+    ],
+    [
+     332.3,
+     102.2
+    ],
+    [
+     332.3,
+     115.5
+    ],
+    [
+     316.8,
+     115.5
+    ],
+    [
+     316.8,
+     110
+    ],
+    [
+     309.5,
+     114.4
+    ],
+    [
+     267.1,
+     114.4
+    ],
+    [
+     267.1,
+     110
+    ],
+    [
+     260.6,
+     110
+    ],
+    [
+     260.6,
+     114.4
+    ],
+    [
+     234.5,
+     114.4
+    ],
+    [
+     234.5,
+     83.3
+    ],
+    [
+     250,
+     80
+    ],
+    [
+     281,
+     83.3
+    ],
+    [
+     303,
+     82.2
+    ],
+    [
+     309.5,
+     82.2
+    ],
+    [
+     310.3,
+     87.8
+    ],
+    [
+     316.8,
+     87.8
+    ],
+    [
+     316.8,
+     81.1
+    ],
+    [
+     332.3,
+     81.1
+    ],
+    [
+     332.3,
+     87.8
+    ],
+    [
+     386,
+     86.7
+    ]
+   ]
+  },
+  "bld-nicholas-recreation-center": {
+   "id": "bld-nicholas-recreation-center",
+   "kind": "building",
+   "place": "Nicholas Recreation Center",
+   "building": "Nicholas Recreation Center",
+   "address": "797 W Dayton St",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0026",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0026",
+   "mapId": 713,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0026",
+    "https://maps.wisc.edu/api/v1/map_objects/713.json"
+   ],
+   "point": [
+    1159.2,
+    673.8
+   ],
+   "fp": [
+    [
+     1121.4,
+     699.9
+    ],
+    [
+     1097.8,
+     698.8
+    ],
+    [
+     1098.6,
+     671
+    ],
+    [
+     1095.4,
+     669.9
+    ],
+    [
+     1095.4,
+     645.5
+    ],
+    [
+     1147.5,
+     641
+    ],
+    [
+     1220.8,
+     648.8
+    ],
+    [
+     1220,
+     705.4
+    ],
+    [
+     1127.1,
+     703.2
+    ],
+    [
+     1127.1,
+     699.9
+    ],
+    [
+     1121.4,
+     699.9
+    ]
+   ]
+  },
+  "bld-noland-hall": {
+   "id": "bld-noland-hall",
+   "kind": "building",
+   "place": "Noland Hall",
+   "building": "Noland Hall",
+   "address": "250 N. Mills St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0402",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0402",
+   "mapId": 439,
+   "aliases": [
+    "Noland Zoology",
+    "Noland Zoology Building"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0402",
+    "https://maps.wisc.edu/api/v1/map_objects/439.json"
+   ],
+   "point": [
+    648.6,
+    563.1
+   ],
+   "fp": [
+    [
+     668.6,
+     546.6
+    ],
+    [
+     670.2,
+     573.2
+    ],
+    [
+     667.8,
+     573.2
+    ],
+    [
+     667.8,
+     581
+    ],
+    [
+     627.1,
+     579.9
+    ],
+    [
+     627.9,
+     545.5
+    ],
+    [
+     668.6,
+     546.6
+    ]
+   ]
+  },
+  "bld-north-hall": {
+   "id": "bld-north-hall",
+   "kind": "building",
+   "place": "North Hall",
+   "building": "North Hall",
+   "address": "1050 Bascom Mall",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0052",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0052",
+   "mapId": 440,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0052",
+    "https://maps.wisc.edu/api/v1/map_objects/440.json"
+   ],
+   "point": [
+    778.5,
+    100.7
+   ],
+   "fp": [
+    [
+     769.6,
+     116.6
+    ],
+    [
+     782.6,
+     118.9
+    ],
+    [
+     787.5,
+     84.4
+    ],
+    [
+     774.5,
+     82.2
+    ],
+    [
+     769.6,
+     116.6
+    ]
+   ]
+  },
+  "bld-nutritional-sciences": {
+   "id": "bld-nutritional-sciences",
+   "kind": "building",
+   "place": "Nutritional Sciences",
+   "building": "Nutritional Sciences",
+   "address": "1415 Linden Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0449",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0449",
+   "mapId": 441,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0449",
+    "https://maps.wisc.edu/api/v1/map_objects/441.json"
+   ],
+   "point": [
+    290.9,
+    197.8
+   ],
+   "fp": [
+    [
+     307.8,
+     225.5
+    ],
+    [
+     306.2,
+     230
+    ],
+    [
+     293.2,
+     230
+    ],
+    [
+     292.4,
+     203.3
+    ],
+    [
+     285.9,
+     203.3
+    ],
+    [
+     284.2,
+     196.6
+    ],
+    [
+     256.5,
+     194.4
+    ],
+    [
+     256.5,
+     182.2
+    ],
+    [
+     311.1,
+     178.9
+    ],
+    [
+     307.8,
+     225.5
+    ]
+   ]
+  },
+  "bld-ogg-residence-hall": {
+   "id": "bld-ogg-residence-hall",
+   "kind": "building",
+   "place": "Ogg Residence Hall",
+   "building": "Ogg Residence Hall",
+   "address": "835 W. Dayton St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=1243",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "1243",
+   "mapId": 550,
+   "aliases": [
+    "Ogg Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=1243",
+    "https://maps.wisc.edu/api/v1/map_objects/550.json"
+   ],
+   "point": [
+    1015.6,
+    673.6
+   ],
+   "outline": {
+    "osm": "way/107584430",
+    "name": "Ogg Residence Hall",
+    "gap": 2.5
+   },
+   "fp": [
+    [
+     1035.1,
+     644.3
+    ],
+    [
+     977.3,
+     643.2
+    ],
+    [
+     977.3,
+     649.9
+    ],
+    [
+     974,
+     649.9
+    ],
+    [
+     974,
+     661
+    ],
+    [
+     977.3,
+     663.2
+    ],
+    [
+     1021.3,
+     664.3
+    ],
+    [
+     1021.3,
+     675.5
+    ],
+    [
+     977.3,
+     679.9
+    ],
+    [
+     974.8,
+     682.1
+    ],
+    [
+     975.6,
+     693.2
+    ],
+    [
+     978.1,
+     693.2
+    ],
+    [
+     978.9,
+     699.9
+    ],
+    [
+     1022.1,
+     694.3
+    ],
+    [
+     1066.9,
+     696.6
+    ],
+    [
+     1069.3,
+     685.5
+    ],
+    [
+     1066.9,
+     676.6
+    ],
+    [
+     1024.5,
+     675.5
+    ],
+    [
+     1025.3,
+     664.3
+    ],
+    [
+     1033.5,
+     664.3
+    ],
+    [
+     1037.5,
+     657.7
+    ],
+    [
+     1030.2,
+     653.2
+    ],
+    [
+     1035.1,
+     652.1
+    ],
+    [
+     1035.1,
+     644.3
+    ]
+   ]
+  },
+  "bld-phillips-residence-hall": {
+   "id": "bld-phillips-residence-hall",
+   "kind": "building",
+   "place": "Phillips Residence Hall",
+   "building": "Phillips Residence Hall",
+   "address": "1950 Willow Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0507",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0507",
+   "mapId": 386,
+   "aliases": [
+    "Phillips Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0507",
+    "https://maps.wisc.edu/api/v1/map_objects/386.json"
+   ],
+   "point": [
+    -446.9,
+    -216.9
+   ],
+   "fp": [
+    [
+     -452,
+     -245.5
+    ],
+    [
+     -452,
+     -214.4
+    ],
+    [
+     -474.8,
+     -214.4
+    ],
+    [
+     -476.4,
+     -203.3
+    ],
+    [
+     -427.6,
+     -203.3
+    ],
+    [
+     -427.6,
+     -207.7
+    ],
+    [
+     -422.7,
+     -207.7
+    ],
+    [
+     -420.2,
+     -218.9
+    ],
+    [
+     -439.8,
+     -220
+    ],
+    [
+     -439.8,
+     -245.5
+    ],
+    [
+     -452,
+     -245.5
+    ]
+   ]
+  },
+  "bld-plant-sciences": {
+   "id": "bld-plant-sciences",
+   "kind": "building",
+   "place": "Plant Sciences",
+   "building": "Plant Sciences",
+   "address": "1575 Linden Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0087C",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0087C",
+   "mapId": 532,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0087C",
+    "https://maps.wisc.edu/api/v1/map_objects/532.json"
+   ],
+   "point": [
+    22.2,
+    225.5
+   ],
+   "fp": [
+    [
+     14.7,
+     234.4
+    ],
+    [
+     15.5,
+     216.6
+    ],
+    [
+     29.3,
+     216.6
+    ],
+    [
+     29.3,
+     234.4
+    ],
+    [
+     14.7,
+     234.4
+    ]
+   ]
+  },
+  "bld-police-and-security-facility": {
+   "id": "bld-police-and-security-facility",
+   "kind": "building",
+   "place": "Police and Security Facility",
+   "building": "Police and Security Facility",
+   "address": "1429 Monroe St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0550",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0550",
+   "mapId": 444,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0550",
+    "https://maps.wisc.edu/api/v1/map_objects/444.json"
+   ],
+   "point": [
+    207.1,
+    827.6
+   ],
+   "fp": [
+    [
+     185.7,
+     817.7
+    ],
+    [
+     177.5,
+     825.4
+    ],
+    [
+     205.2,
+     857.6
+    ],
+    [
+     236.2,
+     832.1
+    ],
+    [
+     219.1,
+     809.9
+    ],
+    [
+     223.1,
+     806.5
+    ],
+    [
+     219.1,
+     801
+    ],
+    [
+     212.6,
+     803.2
+    ],
+    [
+     208.5,
+     798.8
+    ],
+    [
+     185.7,
+     817.7
+    ]
+   ]
+  },
+  "bld-rhetas-market": {
+   "id": "bld-rhetas-market",
+   "kind": "building",
+   "place": "Rheta’s Market",
+   "building": "Rheta’s Market",
+   "address": "970 University Ave.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0562",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0562",
+   "mapId": 734,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0562",
+    "https://maps.wisc.edu/api/v1/map_objects/734.json"
+   ],
+   "point": [
+    863.8,
+    295.2
+   ],
+   "fp": [
+    [
+     891.8,
+     282.2
+    ],
+    [
+     891.8,
+     307.7
+    ],
+    [
+     888.5,
+     307.7
+    ],
+    [
+     888.5,
+     315.5
+    ],
+    [
+     865.7,
+     315.5
+    ],
+    [
+     865.7,
+     307.7
+    ],
+    [
+     852.7,
+     306.6
+    ],
+    [
+     853.5,
+     300
+    ],
+    [
+     827.4,
+     300
+    ],
+    [
+     827.4,
+     281.1
+    ],
+    [
+     891.8,
+     282.2
+    ]
+   ]
+  },
+  "bld-russell-laboratories": {
+   "id": "bld-russell-laboratories",
+   "kind": "building",
+   "place": "Russell Laboratories",
+   "building": "Russell Laboratories",
+   "address": "1630 Linden Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0114",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0114",
+   "mapId": 453,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0114",
+    "https://maps.wisc.edu/api/v1/map_objects/453.json"
+   ],
+   "point": [
+    -88.2,
+    123.8
+   ],
+   "outline": {
+    "osm": "way/37516020",
+    "name": "Russell Laboratories",
+    "gap": 2.8
+   },
+   "fp": [
+    [
+     -145,
+     122.2
+    ],
+    [
+     -145,
+     125.5
+    ],
+    [
+     -138.4,
+     125.5
+    ],
+    [
+     -138.4,
+     137.8
+    ],
+    [
+     -70.9,
+     140
+    ],
+    [
+     -70.9,
+     127.8
+    ],
+    [
+     -59.5,
+     127.8
+    ],
+    [
+     -59.5,
+     133.3
+    ],
+    [
+     -40.7,
+     133.3
+    ],
+    [
+     -40.7,
+     113.3
+    ],
+    [
+     -61.9,
+     115.5
+    ],
+    [
+     -61.9,
+     97.8
+    ],
+    [
+     -82.3,
+     97.8
+    ],
+    [
+     -82.3,
+     116.6
+    ],
+    [
+     -77.4,
+     116.6
+    ],
+    [
+     -78.2,
+     126.6
+    ],
+    [
+     -97.7,
+     126.6
+    ],
+    [
+     -97.7,
+     113.3
+    ],
+    [
+     -114,
+     113.3
+    ],
+    [
+     -114,
+     120
+    ],
+    [
+     -138.4,
+     118.9
+    ],
+    [
+     -138.4,
+     122.2
+    ],
+    [
+     -145,
+     122.2
+    ]
+   ]
+  },
+  "bld-school-of-social-work-building": {
+   "id": "bld-school-of-social-work-building",
+   "kind": "building",
+   "place": "School of Social Work Building",
+   "building": "School of Social Work Building",
+   "address": "1350 University Ave.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0453",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0453",
+   "mapId": 455,
+   "aliases": [
+    "School of Social Work"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0453",
+    "https://maps.wisc.edu/api/v1/map_objects/455.json"
+   ],
+   "point": [
+    349.8,
+    254.1
+   ],
+   "fp": [
+    [
+     355.9,
+     282.2
+    ],
+    [
+     355.1,
+     286.6
+    ],
+    [
+     343.7,
+     286.6
+    ],
+    [
+     343.7,
+     250
+    ],
+    [
+     327.4,
+     250
+    ],
+    [
+     328.2,
+     236.6
+    ],
+    [
+     372.2,
+     236.6
+    ],
+    [
+     372.2,
+     251.1
+    ],
+    [
+     355.9,
+     251.1
+    ],
+    [
+     355.9,
+     282.2
+    ]
+   ]
+  },
+  "bld-science-hall": {
+   "id": "bld-science-hall",
+   "kind": "building",
+   "place": "Science Hall",
+   "building": "Science Hall",
+   "address": "550 N. Park St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0053",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0053",
+   "mapId": 457,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0053",
+    "https://maps.wisc.edu/api/v1/map_objects/457.json"
+   ],
+   "point": [
+    926.7,
+    81.1
+   ],
+   "fp": [
+    [
+     938.2,
+     97.8
+    ],
+    [
+     939,
+     88.9
+    ],
+    [
+     943.1,
+     88.9
+    ],
+    [
+     943.1,
+     74.4
+    ],
+    [
+     939,
+     73.3
+    ],
+    [
+     939.8,
+     64.4
+    ],
+    [
+     944.7,
+     64.4
+    ],
+    [
+     944.7,
+     50
+    ],
+    [
+     905.6,
+     48.9
+    ],
+    [
+     906.4,
+     66.7
+    ],
+    [
+     909.7,
+     64.4
+    ],
+    [
+     926.8,
+     64.4
+    ],
+    [
+     926.8,
+     72.2
+    ],
+    [
+     920.3,
+     73.3
+    ],
+    [
+     919.5,
+     87.8
+    ],
+    [
+     927.6,
+     90
+    ],
+    [
+     926.8,
+     97.8
+    ],
+    [
+     909.7,
+     96.7
+    ],
+    [
+     905.6,
+     94.4
+    ],
+    [
+     904,
+     112.2
+    ],
+    [
+     943.1,
+     112.2
+    ],
+    [
+     943.9,
+     97.8
+    ],
+    [
+     938.2,
+     97.8
+    ]
+   ]
+  },
+  "bld-sellery-residence-hall": {
+   "id": "bld-sellery-residence-hall",
+   "kind": "building",
+   "place": "Sellery Residence Hall",
+   "building": "Sellery Residence Hall",
+   "address": "821 W. Johnson St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=1245",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "1245",
+   "mapId": 459,
+   "aliases": [
+    "Sellery Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=1245",
+    "https://maps.wisc.edu/api/v1/map_objects/459.json"
+   ],
+   "point": [
+    1017.3,
+    550.5
+   ],
+   "fp": [
+    [
+     1080.7,
+     536.6
+    ],
+    [
+     1078.3,
+     547.7
+    ],
+    [
+     1054.6,
+     546.6
+    ],
+    [
+     1054.6,
+     554.4
+    ],
+    [
+     1028.6,
+     551
+    ],
+    [
+     1022.9,
+     568.8
+    ],
+    [
+     995.2,
+     567.7
+    ],
+    [
+     995.2,
+     591
+    ],
+    [
+     983,
+     593.2
+    ],
+    [
+     981.3,
+     591
+    ],
+    [
+     979.7,
+     551
+    ],
+    [
+     982.2,
+     549.9
+    ],
+    [
+     978.1,
+     549.9
+    ],
+    [
+     978.1,
+     526.6
+    ],
+    [
+     982.2,
+     526.6
+    ],
+    [
+     985.4,
+     517.7
+    ],
+    [
+     994.4,
+     517.7
+    ],
+    [
+     996.8,
+     527.7
+    ],
+    [
+     1009,
+     527.7
+    ],
+    [
+     1009.9,
+     522.1
+    ],
+    [
+     1019.6,
+     522.1
+    ],
+    [
+     1019.6,
+     527.7
+    ],
+    [
+     1039.2,
+     527.7
+    ],
+    [
+     1039.2,
+     532.1
+    ],
+    [
+     1079.1,
+     533.3
+    ],
+    [
+     1080.7,
+     536.6
+    ]
+   ]
+  },
+  "bld-service-memorial-institute": {
+   "id": "bld-service-memorial-institute",
+   "kind": "building",
+   "place": "Service Memorial Institute",
+   "building": "Service Memorial Institute",
+   "address": "470 N. Charter St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0451A",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0451A",
+   "mapId": 428,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0451A",
+    "https://maps.wisc.edu/api/v1/map_objects/428.json"
+   ],
+   "point": [
+    455,
+    240.5
+   ],
+   "fp": [
+    [
+     490.3,
+     248.9
+    ],
+    [
+     491.1,
+     258.8
+    ],
+    [
+     474.8,
+     258.8
+    ],
+    [
+     474.8,
+     266.6
+    ],
+    [
+     449.5,
+     265.5
+    ],
+    [
+     449.5,
+     275.5
+    ],
+    [
+     423.5,
+     275.5
+    ],
+    [
+     424.3,
+     234.4
+    ],
+    [
+     430.8,
+     234.4
+    ],
+    [
+     432.4,
+     210
+    ],
+    [
+     447.1,
+     210
+    ],
+    [
+     447.1,
+     220
+    ],
+    [
+     455.2,
+     220
+    ],
+    [
+     454.4,
+     227.7
+    ],
+    [
+     474.8,
+     227.7
+    ],
+    [
+     474.8,
+     223.3
+    ],
+    [
+     490.3,
+     223.3
+    ],
+    [
+     490.3,
+     248.9
+    ]
+   ]
+  },
+  "bld-sewell-social-sciences": {
+   "id": "bld-sewell-social-sciences",
+   "kind": "building",
+   "place": "Sewell Social Sciences",
+   "building": "Sewell Social Sciences",
+   "address": "1180 Observatory Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0046",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0046",
+   "mapId": 466,
+   "aliases": [
+    "Sewell Social Sciences Building"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0046",
+    "https://maps.wisc.edu/api/v1/map_objects/466.json"
+   ],
+   "point": [
+    589.7,
+    7.9
+   ],
+   "fp": [
+    [
+     597.8,
+     16.7
+    ],
+    [
+     636.9,
+     23.3
+    ],
+    [
+     634.4,
+     42.2
+    ],
+    [
+     583.9,
+     33.3
+    ],
+    [
+     580.7,
+     53.3
+    ],
+    [
+     552.2,
+     48.9
+    ],
+    [
+     555.4,
+     27.8
+    ],
+    [
+     566.8,
+     28.9
+    ],
+    [
+     566.8,
+     25.6
+    ],
+    [
+     565.2,
+     17.8
+    ],
+    [
+     555.4,
+     16.7
+    ],
+    [
+     557.9,
+     0
+    ],
+    [
+     583.1,
+     3.3
+    ],
+    [
+     588,
+     -20
+    ],
+    [
+     576.6,
+     -21.1
+    ],
+    [
+     577.4,
+     -24.4
+    ],
+    [
+     575,
+     -24.4
+    ],
+    [
+     578.2,
+     -48.9
+    ],
+    [
+     609.2,
+     -44.4
+    ],
+    [
+     609.2,
+     -41.1
+    ],
+    [
+     614.9,
+     -40
+    ],
+    [
+     610.8,
+     -18.9
+    ],
+    [
+     599.4,
+     -21.1
+    ],
+    [
+     597.8,
+     -8.9
+    ],
+    [
+     601.8,
+     -8.9
+    ],
+    [
+     597.8,
+     16.7
+    ]
+   ]
+  },
+  "bld-showerman-house": {
+   "id": "bld-showerman-house",
+   "kind": "building",
+   "place": "Showerman House (Kronshage)",
+   "building": "Showerman House (Kronshage)",
+   "address": "1650 Kronshage Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0574S",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0574S",
+   "mapId": 412,
+   "aliases": [
+    "Kronshage Hall-Showerman House"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0574S",
+    "https://maps.wisc.edu/api/v1/map_objects/412.json"
+   ],
+   "point": [
+    -133.6,
+    -168.9
+   ],
+   "fp": [
+    [
+     -107.5,
+     -163.3
+    ],
+    [
+     -107.5,
+     -175.5
+    ],
+    [
+     -158.8,
+     -175.5
+    ],
+    [
+     -158.8,
+     -162.2
+    ],
+    [
+     -107.5,
+     -163.3
+    ]
+   ]
+  },
+  "bld-signe-skott-cooper-hall": {
+   "id": "bld-signe-skott-cooper-hall",
+   "kind": "building",
+   "place": "Signe Skott Cooper Hall",
+   "building": "Signe Skott Cooper Hall",
+   "address": "701 Highland Ave",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0044",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0044",
+   "mapId": 689,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0044",
+    "https://maps.wisc.edu/api/v1/map_objects/689.json"
+   ],
+   "point": [
+    -1267.2,
+    -102.4
+   ],
+   "fp": [
+    [
+     -1281.9,
+     -120
+    ],
+    [
+     -1281.9,
+     -111.1
+    ],
+    [
+     -1252.5,
+     -111.1
+    ],
+    [
+     -1252.5,
+     -151.1
+    ],
+    [
+     -1243.6,
+     -151.1
+    ],
+    [
+     -1243.6,
+     -156.6
+    ],
+    [
+     -1238.7,
+     -156.6
+    ],
+    [
+     -1238.7,
+     -151.1
+    ],
+    [
+     -1225.7,
+     -151.1
+    ],
+    [
+     -1227.3,
+     -72.2
+    ],
+    [
+     -1320.1,
+     -74.4
+    ],
+    [
+     -1320.1,
+     -112.2
+    ],
+    [
+     -1311.2,
+     -112.2
+    ],
+    [
+     -1311.2,
+     -120
+    ],
+    [
+     -1281.9,
+     -120
+    ]
+   ]
+  },
+  "bld-slichter-residence-hall": {
+   "id": "bld-slichter-residence-hall",
+   "kind": "building",
+   "place": "Slichter Residence Hall",
+   "building": "Slichter Residence Hall",
+   "address": "625 Babcock Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0558",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0558",
+   "mapId": 462,
+   "aliases": [
+    "Slichter Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0558",
+    "https://maps.wisc.edu/api/v1/map_objects/462.json"
+   ],
+   "point": [
+    23.8,
+    -58.8
+   ],
+   "fp": [
+    [
+     36.6,
+     -41.1
+    ],
+    [
+     36.6,
+     -28.9
+    ],
+    [
+     19.5,
+     -28.9
+    ],
+    [
+     19.5,
+     -32.2
+    ],
+    [
+     14.7,
+     -32.2
+    ],
+    [
+     15.5,
+     -85.5
+    ],
+    [
+     19.5,
+     -85.5
+    ],
+    [
+     19.5,
+     -87.8
+    ],
+    [
+     36.6,
+     -87.8
+    ],
+    [
+     36.6,
+     -76.7
+    ],
+    [
+     28.5,
+     -76.7
+    ],
+    [
+     27.7,
+     -41.1
+    ],
+    [
+     36.6,
+     -41.1
+    ]
+   ]
+  },
+  "bld-soils-building": {
+   "id": "bld-soils-building",
+   "kind": "building",
+   "place": "Soils Building",
+   "building": "Soils Building",
+   "address": "1525 Observatory Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0074B",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0074B",
+   "mapId": 410,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0074B",
+    "https://maps.wisc.edu/api/v1/map_objects/410.json"
+   ],
+   "point": [
+    98.2,
+    9.2
+   ],
+   "fp": [
+    [
+     80.6,
+     -1.1
+    ],
+    [
+     79.8,
+     18.9
+    ],
+    [
+     116.5,
+     18.9
+    ],
+    [
+     116.5,
+     -1.1
+    ],
+    [
+     80.6,
+     -1.1
+    ]
+   ]
+  },
+  "bld-south-hall": {
+   "id": "bld-south-hall",
+   "kind": "building",
+   "place": "South Hall",
+   "building": "South Hall",
+   "address": "1055 Bascom Mall",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0051",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0051",
+   "mapId": 467,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0051",
+    "https://maps.wisc.edu/api/v1/map_objects/467.json"
+   ],
+   "point": [
+    763.6,
+    200.5
+   ],
+   "fp": [
+    [
+     759.8,
+     182.2
+    ],
+    [
+     754.9,
+     216.6
+    ],
+    [
+     768,
+     218.9
+    ],
+    [
+     772.9,
+     184.4
+    ],
+    [
+     759.8,
+     182.2
+    ]
+   ]
+  },
+  "bld-steenbock-library": {
+   "id": "bld-steenbock-library",
+   "kind": "building",
+   "place": "Steenbock Library",
+   "building": "Steenbock Library",
+   "address": "550 Babcock Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0079",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0079",
+   "mapId": 471,
+   "aliases": [
+    "Steenbock Memorial Library"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0079",
+    "https://maps.wisc.edu/api/v1/map_objects/471.json"
+   ],
+   "point": [
+    -70.7,
+    54.4
+   ],
+   "fp": [
+    [
+     -48,
+     32.2
+    ],
+    [
+     -48,
+     43.3
+    ],
+    [
+     -41.5,
+     43.3
+    ],
+    [
+     -41.5,
+     46.7
+    ],
+    [
+     -48,
+     46.7
+    ],
+    [
+     -48,
+     77.8
+    ],
+    [
+     -94.5,
+     76.7
+    ],
+    [
+     -93.7,
+     31.1
+    ],
+    [
+     -48,
+     32.2
+    ]
+   ]
+  },
+  "bld-sterling-hall": {
+   "id": "bld-sterling-hall",
+   "kind": "building",
+   "place": "Sterling Hall",
+   "building": "Sterling Hall",
+   "address": "475 N. Charter St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0057",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0057",
+   "mapId": 472,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0057",
+    "https://maps.wisc.edu/api/v1/map_objects/472.json"
+   ],
+   "point": [
+    564.2,
+    228.5
+   ],
+   "outline": {
+    "osm": "way/39201158",
+    "name": "Sterling Hall",
+    "gap": 4.1
+   },
+   "fp": [
+    [
+     532.6,
+     187.7
+    ],
+    [
+     531.8,
+     250
+    ],
+    [
+     587.2,
+     252.2
+    ],
+    [
+     588,
+     250
+    ],
+    [
+     623.8,
+     250
+    ],
+    [
+     623.8,
+     234.4
+    ],
+    [
+     549.7,
+     232.2
+    ],
+    [
+     549.7,
+     206.6
+    ],
+    [
+     562.7,
+     206.6
+    ],
+    [
+     562.7,
+     188.9
+    ],
+    [
+     532.6,
+     187.7
+    ]
+   ]
+  },
+  "bld-sullivan-residence-hall": {
+   "id": "bld-sullivan-residence-hall",
+   "kind": "building",
+   "place": "Sullivan Residence Hall",
+   "building": "Sullivan Residence Hall",
+   "address": "635 Elm Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0556",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0556",
+   "mapId": 475,
+   "aliases": [
+    "Sullivan Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0556",
+    "https://maps.wisc.edu/api/v1/map_objects/475.json"
+   ],
+   "point": [
+    -245.2,
+    -111.5
+   ],
+   "outline": {
+    "osm": "way/37550632",
+    "name": "Sullivan Hall",
+    "gap": 0.7
+   },
+   "fp": [
+    [
+     -215,
+     -124.4
+    ],
+    [
+     -213.4,
+     -112.2
+    ],
+    [
+     -250.8,
+     -112.2
+    ],
+    [
+     -250.8,
+     -86.7
+    ],
+    [
+     -263,
+     -84.4
+    ],
+    [
+     -264.7,
+     -120
+    ],
+    [
+     -262.2,
+     -120
+    ],
+    [
+     -262.2,
+     -124.4
+    ],
+    [
+     -215,
+     -124.4
+    ]
+   ]
+  },
+  "bld-swenson-house": {
+   "id": "bld-swenson-house",
+   "kind": "building",
+   "place": "Swenson House (Kronshage)",
+   "building": "Swenson House (Kronshage)",
+   "address": "645 Elm Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0573",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0573",
+   "mapId": 476,
+   "aliases": [
+    "Swenson House"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0573",
+    "https://maps.wisc.edu/api/v1/map_objects/476.json"
+   ],
+   "point": [
+    -224.3,
+    -148.4
+   ],
+   "fp": [
+    [
+     -241.1,
+     -153.3
+    ],
+    [
+     -207.7,
+     -153.3
+    ],
+    [
+     -207.7,
+     -143.3
+    ],
+    [
+     -241.1,
+     -143.3
+    ],
+    [
+     -241.1,
+     -153.3
+    ]
+   ]
+  },
+  "bld-teacher-education": {
+   "id": "bld-teacher-education",
+   "kind": "building",
+   "place": "Teacher Education",
+   "building": "Teacher Education",
+   "address": "225 N. Mills St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0153",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0153",
+   "mapId": 478,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0153",
+    "https://maps.wisc.edu/api/v1/map_objects/478.json"
+   ],
+   "point": [
+    724.9,
+    587.9
+   ],
+   "fp": [
+    [
+     739.5,
+     609.9
+    ],
+    [
+     711,
+     611
+    ],
+    [
+     702.8,
+     599.9
+    ],
+    [
+     700.4,
+     599.9
+    ],
+    [
+     702.8,
+     566.6
+    ],
+    [
+     711.8,
+     566.6
+    ],
+    [
+     711.8,
+     563.2
+    ],
+    [
+     730.5,
+     563.2
+    ],
+    [
+     730.5,
+     567.7
+    ],
+    [
+     744.4,
+     567.7
+    ],
+    [
+     747.6,
+     599.9
+    ],
+    [
+     743.5,
+     599.9
+    ],
+    [
+     743.5,
+     608.8
+    ],
+    [
+     739.5,
+     609.9
+    ]
+   ]
+  },
+  "bld-tripp-residence-hall": {
+   "id": "bld-tripp-residence-hall",
+   "kind": "building",
+   "place": "Tripp Residence Hall",
+   "building": "Tripp Residence Hall",
+   "address": "1510 Tripp Cir.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0563",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0563",
+   "mapId": 479,
+   "aliases": [
+    "Tripp Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0563",
+    "https://maps.wisc.edu/api/v1/map_objects/479.json"
+   ],
+   "point": [
+    124.9,
+    -154.9
+   ],
+   "outline": {
+    "osm": "way/173710621",
+    "name": "Tripp Residence Hall",
+    "gap": 7.7
+   },
+   "fp": [
+    [
+     92.8,
+     -178.9
+    ],
+    [
+     92.8,
+     -138.9
+    ],
+    [
+     101,
+     -138.9
+    ],
+    [
+     98.5,
+     -127.8
+    ],
+    [
+     107.5,
+     -127.8
+    ],
+    [
+     107.5,
+     -135.5
+    ],
+    [
+     109.9,
+     -135.5
+    ],
+    [
+     109.9,
+     -127.8
+    ],
+    [
+     146.6,
+     -127.8
+    ],
+    [
+     146.6,
+     -140
+    ],
+    [
+     152.3,
+     -140
+    ],
+    [
+     152.3,
+     -160
+    ],
+    [
+     140.1,
+     -160
+    ],
+    [
+     140.1,
+     -142.2
+    ],
+    [
+     109.9,
+     -142.2
+    ],
+    [
+     109.9,
+     -138.9
+    ],
+    [
+     105.9,
+     -138.9
+    ],
+    [
+     105.9,
+     -162.2
+    ],
+    [
+     163.7,
+     -163.3
+    ],
+    [
+     163.7,
+     -176.6
+    ],
+    [
+     109.9,
+     -176.6
+    ],
+    [
+     109.9,
+     -166.6
+    ],
+    [
+     105.9,
+     -166.6
+    ],
+    [
+     105.9,
+     -178.9
+    ],
+    [
+     92.8,
+     -178.9
+    ]
+   ]
+  },
+  "bld-turner-house": {
+   "id": "bld-turner-house",
+   "kind": "building",
+   "place": "Turner House (Kronshage)",
+   "building": "Turner House (Kronshage)",
+   "address": "1620 Kronshage Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0568",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0568",
+   "mapId": 480,
+   "aliases": [
+    "Turner House"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0568",
+    "https://maps.wisc.edu/api/v1/map_objects/480.json"
+   ],
+   "point": [
+    -53.1,
+    -203.5
+   ],
+   "fp": [
+    [
+     -35.8,
+     -208.9
+    ],
+    [
+     -70,
+     -208.9
+    ],
+    [
+     -70,
+     -197.7
+    ],
+    [
+     -35.8,
+     -197.7
+    ],
+    [
+     -35.8,
+     -208.9
+    ]
+   ]
+  },
+  "bld-union-south": {
+   "id": "bld-union-south",
+   "kind": "building",
+   "place": "Union South",
+   "building": "Union South",
+   "address": "1308 W Dayton St",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0088",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0088",
+   "mapId": 647,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0088",
+    "https://maps.wisc.edu/api/v1/map_objects/647.json"
+   ],
+   "point": [
+    360.5,
+    527
+   ],
+   "fp": [
+    [
+     311.1,
+     469.9
+    ],
+    [
+     387.7,
+     505.5
+    ],
+    [
+     386,
+     509.9
+    ],
+    [
+     390.1,
+     512.1
+    ],
+    [
+     392.5,
+     507.7
+    ],
+    [
+     403.9,
+     512.1
+    ],
+    [
+     403.9,
+     532.1
+    ],
+    [
+     408,
+     532.1
+    ],
+    [
+     407.2,
+     589.9
+    ],
+    [
+     377.1,
+     589.9
+    ],
+    [
+     377.1,
+     576.6
+    ],
+    [
+     371.4,
+     558.8
+    ],
+    [
+     363.2,
+     547.7
+    ],
+    [
+     351,
+     538.8
+    ],
+    [
+     331.5,
+     532.1
+    ],
+    [
+     303,
+     529.9
+    ],
+    [
+     302.1,
+     489.9
+    ],
+    [
+     311.9,
+     489.9
+    ],
+    [
+     311.1,
+     469.9
+    ]
+   ]
+  },
+  "bld-van-hise-hall": {
+   "id": "bld-van-hise-hall",
+   "kind": "building",
+   "place": "Van Hise Hall",
+   "building": "Van Hise Hall",
+   "address": "1220 Linden Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0482",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0482",
+   "mapId": 481,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0482",
+    "https://maps.wisc.edu/api/v1/map_objects/481.json"
+   ],
+   "point": [
+    464.3,
+    113.6
+   ],
+   "fp": [
+    [
+     459.3,
+     146.6
+    ],
+    [
+     457.7,
+     118.9
+    ],
+    [
+     417,
+     117.8
+    ],
+    [
+     417,
+     95.5
+    ],
+    [
+     464.2,
+     95.5
+    ],
+    [
+     464.2,
+     82.2
+    ],
+    [
+     478.9,
+     80
+    ],
+    [
+     483.8,
+     84.4
+    ],
+    [
+     482.9,
+     101.1
+    ],
+    [
+     496,
+     101.1
+    ],
+    [
+     496.8,
+     144.4
+    ],
+    [
+     459.3,
+     146.6
+    ]
+   ]
+  },
+  "bld-van-vleck-hall": {
+   "id": "bld-van-vleck-hall",
+   "kind": "building",
+   "place": "Van Vleck Hall",
+   "building": "Van Vleck Hall",
+   "address": "480 Lincoln Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0048",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0048",
+   "mapId": 482,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0048",
+    "https://maps.wisc.edu/api/v1/map_objects/482.json"
+   ],
+   "point": [
+    615.9,
+    199.2
+   ],
+   "fp": [
+    [
+     632,
+     185.5
+    ],
+    [
+     617.3,
+     181.1
+    ],
+    [
+     618.1,
+     177.8
+    ],
+    [
+     604.3,
+     175.5
+    ],
+    [
+     574.1,
+     175.5
+    ],
+    [
+     571.7,
+     200
+    ],
+    [
+     574.1,
+     200
+    ],
+    [
+     574.1,
+     216.6
+    ],
+    [
+     627.9,
+     216.6
+    ],
+    [
+     629.5,
+     222.2
+    ],
+    [
+     645,
+     223.3
+    ],
+    [
+     646.6,
+     217.7
+    ],
+    [
+     657.2,
+     217.7
+    ],
+    [
+     658.8,
+     208.9
+    ],
+    [
+     671.9,
+     208.9
+    ],
+    [
+     666.2,
+     190
+    ],
+    [
+     631.2,
+     190
+    ],
+    [
+     632,
+     185.5
+    ]
+   ]
+  },
+  "bld-veterinary-medicine-south": {
+   "id": "bld-veterinary-medicine-south",
+   "kind": "building",
+   "place": "Veterinary Medicine South",
+   "building": "Veterinary Medicine South",
+   "address": "2015 Linden Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0093",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0093",
+   "mapId": 484,
+   "aliases": [
+    "Veterinary Medicine",
+    "Veterinary Medicine Building"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0093",
+    "https://maps.wisc.edu/api/v1/map_objects/484.json"
+   ],
+   "point": [
+    -630.8,
+    162.4
+   ],
+   "fp": [
+    [
+     -704.5,
+     140
+    ],
+    [
+     -713.4,
+     140
+    ],
+    [
+     -714.2,
+     172.2
+    ],
+    [
+     -667,
+     172.2
+    ],
+    [
+     -667,
+     197.7
+    ],
+    [
+     -580.7,
+     197.7
+    ],
+    [
+     -580.7,
+     173.3
+    ],
+    [
+     -552.2,
+     173.3
+    ],
+    [
+     -552.2,
+     141.1
+    ],
+    [
+     -569.3,
+     141.1
+    ],
+    [
+     -569.3,
+     127.8
+    ],
+    [
+     -590.4,
+     127.8
+    ],
+    [
+     -591.3,
+     141.1
+    ],
+    [
+     -627.9,
+     141.1
+    ],
+    [
+     -627.9,
+     133.3
+    ],
+    [
+     -641.7,
+     133.3
+    ],
+    [
+     -704.5,
+     133.3
+    ],
+    [
+     -704.5,
+     140
+    ]
+   ]
+  },
+  "bld-vilas-hall": {
+   "id": "bld-vilas-hall",
+   "kind": "building",
+   "place": "Vilas Hall",
+   "building": "Vilas Hall",
+   "address": "821 University Ave.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0545",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0545",
+   "mapId": 485,
+   "aliases": [
+    "Vilas Communication Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0545",
+    "https://maps.wisc.edu/api/v1/map_objects/485.json"
+   ],
+   "point": [
+    1029.1,
+    439.4
+   ],
+   "fp": [
+    [
+     989.5,
+     407.7
+    ],
+    [
+     991.1,
+     454.4
+    ],
+    [
+     986.2,
+     454.4
+    ],
+    [
+     985.4,
+     491
+    ],
+    [
+     1040.8,
+     488.8
+    ],
+    [
+     1041.6,
+     456.6
+    ],
+    [
+     1044.9,
+     456.6
+    ],
+    [
+     1044.9,
+     453.3
+    ],
+    [
+     1054.6,
+     453.3
+    ],
+    [
+     1054.6,
+     446.6
+    ],
+    [
+     1074.2,
+     446.6
+    ],
+    [
+     1075,
+     421
+    ],
+    [
+     1083.1,
+     418.8
+    ],
+    [
+     1084,
+     388.8
+    ],
+    [
+     1035.9,
+     386.6
+    ],
+    [
+     1035.9,
+     401.1
+    ],
+    [
+     1012.3,
+     401.1
+    ],
+    [
+     1012.3,
+     384.4
+    ],
+    [
+     992.7,
+     384.4
+    ],
+    [
+     989.5,
+     407.7
+    ]
+   ]
+  },
+  "bld-washburn-observatory": {
+   "id": "bld-washburn-observatory",
+   "kind": "building",
+   "place": "Washburn Observatory",
+   "building": "Washburn Observatory",
+   "address": "1401 Observatory Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0510",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0510",
+   "mapId": 443,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0510",
+    "https://maps.wisc.edu/api/v1/map_objects/443.json"
+   ],
+   "point": [
+    291,
+    47.3
+   ],
+   "fp": [
+    [
+     276.9,
+     54.4
+    ],
+    [
+     294.8,
+     54.4
+    ],
+    [
+     294.8,
+     51.1
+    ],
+    [
+     303.8,
+     54.4
+    ],
+    [
+     309.5,
+     52.2
+    ],
+    [
+     310.3,
+     35.6
+    ],
+    [
+     299.7,
+     35.6
+    ],
+    [
+     299.7,
+     46.7
+    ],
+    [
+     287.5,
+     45.5
+    ],
+    [
+     281.8,
+     41.1
+    ],
+    [
+     276.1,
+     45.5
+    ],
+    [
+     268.8,
+     45.5
+    ],
+    [
+     268.8,
+     54.4
+    ],
+    [
+     276.9,
+     54.4
+    ]
+   ]
+  },
+  "bld-waters-residence-hall": {
+   "id": "bld-waters-residence-hall",
+   "kind": "building",
+   "place": "Waters Residence Hall",
+   "building": "Waters Residence Hall",
+   "address": "1200 Observatory Dr.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0559",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0559",
+   "mapId": 374,
+   "aliases": [
+    "Elizabeth Waters Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0559",
+    "https://maps.wisc.edu/api/v1/map_objects/374.json"
+   ],
+   "point": [
+    452.6,
+    -38.8
+   ],
+   "outline": {
+    "osm": "way/37751511",
+    "name": "Waters Residence Hall",
+    "gap": 6.1
+   },
+   "fp": [
+    [
+     421.9,
+     -15.6
+    ],
+    [
+     423.5,
+     -34.4
+    ],
+    [
+     398.2,
+     -36.7
+    ],
+    [
+     399.1,
+     -47.8
+    ],
+    [
+     395.8,
+     -48.9
+    ],
+    [
+     395.8,
+     -54.4
+    ],
+    [
+     368.9,
+     -56.7
+    ],
+    [
+     366.5,
+     -67.8
+    ],
+    [
+     369.7,
+     -70
+    ],
+    [
+     403.1,
+     -67.8
+    ],
+    [
+     403.9,
+     -50
+    ],
+    [
+     433.3,
+     -47.8
+    ],
+    [
+     432.4,
+     -34.4
+    ],
+    [
+     471.5,
+     -31.1
+    ],
+    [
+     472.3,
+     -43.3
+    ],
+    [
+     501.7,
+     -41.1
+    ],
+    [
+     504.9,
+     -58.9
+    ],
+    [
+     539.1,
+     -56.7
+    ],
+    [
+     539.1,
+     -53.3
+    ],
+    [
+     541.6,
+     -52.2
+    ],
+    [
+     541.6,
+     -45.5
+    ],
+    [
+     538.3,
+     -45.5
+    ],
+    [
+     537.5,
+     -42.2
+    ],
+    [
+     510.6,
+     -44.4
+    ],
+    [
+     509.8,
+     -38.9
+    ],
+    [
+     506.6,
+     -37.8
+    ],
+    [
+     505.7,
+     -26.7
+    ],
+    [
+     479.7,
+     -28.9
+    ],
+    [
+     478.9,
+     -11.1
+    ],
+    [
+     421.9,
+     -15.6
+    ]
+   ]
+  },
+  "bld-weeks-hall-for-geological-sciences": {
+   "id": "bld-weeks-hall-for-geological-sciences",
+   "kind": "building",
+   "place": "Weeks Hall for Geological Sciences",
+   "building": "Weeks Hall for Geological Sciences",
+   "address": "1215 W. Dayton St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0521",
+   "verified": "2026-10-06",
+   "status": "draft",
+   "uwId": "0521",
+   "mapId": 389,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0521",
+    "https://maps.wisc.edu/api/v1/map_objects/389.json"
+   ],
+   "point": [
+    512.1,
+    672.2
+   ],
+   "fp": [
+    [
+     481.3,
+     636.6
+    ],
+    [
+     539.1,
+     637.7
+    ],
+    [
+     538.3,
+     709.9
+    ],
+    [
+     509,
+     709.9
+    ],
+    [
+     507.4,
+     698.8
+    ],
+    [
+     495.2,
+     698.8
+    ],
+    [
+     483.8,
+     687.7
+    ],
+    [
+     484.6,
+     676.6
+    ],
+    [
+     491.9,
+     669.9
+    ],
+    [
+     480.5,
+     657.7
+    ],
+    [
+     481.3,
+     636.6
+    ]
+   ]
+  },
+  "bld-wendt-commons": {
+   "id": "bld-wendt-commons",
+   "kind": "building",
+   "place": "Wendt Commons",
+   "building": "Wendt Commons",
+   "address": "215 N. Randall Ave.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0404",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0404",
+   "mapId": 489,
+   "aliases": [],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0404",
+    "https://maps.wisc.edu/api/v1/map_objects/489.json"
+   ],
+   "point": [
+    313.3,
+    570.2
+   ],
+   "fp": [
+    [
+     297.3,
+     543.3
+    ],
+    [
+     318.4,
+     544.4
+    ],
+    [
+     333.1,
+     559.9
+    ],
+    [
+     332.3,
+     583.2
+    ],
+    [
+     319.2,
+     596.6
+    ],
+    [
+     298.1,
+     595.5
+    ],
+    [
+     296.4,
+     593.2
+    ],
+    [
+     297.3,
+     543.3
+    ]
+   ]
+  },
+  "bld-wisconsin-historical-society": {
+   "id": "bld-wisconsin-historical-society",
+   "kind": "building",
+   "place": "Wisconsin Historical Society",
+   "building": "Wisconsin Historical Society",
+   "address": "816 State St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=0016",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "0016",
+   "mapId": 401,
+   "aliases": [
+    "State Historical Society"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=0016",
+    "https://maps.wisc.edu/api/v1/map_objects/401.json"
+   ],
+   "point": [
+    1013.9,
+    132.3
+   ],
+   "fp": [
+    [
+     1046.5,
+     101.1
+    ],
+    [
+     1045.7,
+     165.5
+    ],
+    [
+     1013.1,
+     165.5
+    ],
+    [
+     1013.1,
+     157.8
+    ],
+    [
+     977.3,
+     157.8
+    ],
+    [
+     978.1,
+     105.5
+    ],
+    [
+     1012.3,
+     106.7
+    ],
+    [
+     1012.3,
+     100
+    ],
+    [
+     1046.5,
+     101.1
+    ]
+   ]
+  },
+  "bld-witte-residence-hall": {
+   "id": "bld-witte-residence-hall",
+   "kind": "building",
+   "place": "Witte Residence Hall",
+   "building": "Witte Residence Hall",
+   "address": "615 W. Johnson St.",
+   "access": "",
+   "conditions": "",
+   "source": "https://maps.wisc.edu/?initObj=1246",
+   "verified": "2026-10-05",
+   "status": "draft",
+   "uwId": "1246",
+   "mapId": 491,
+   "aliases": [
+    "Witte Hall"
+   ],
+   "evidence": [
+    "https://maps.wisc.edu/?initObj=1246",
+    "https://maps.wisc.edu/api/v1/map_objects/491.json"
+   ],
+   "point": [
+    1266.9,
+    556.5
+   ],
+   "fp": [
+    [
+     1269.6,
+     538.8
+    ],
+    [
+     1268.8,
+     582.1
+    ],
+    [
+     1263.9,
+     582.1
+    ],
+    [
+     1263.9,
+     586.6
+    ],
+    [
+     1270.5,
+     586.6
+    ],
+    [
+     1270.5,
+     597.7
+    ],
+    [
+     1263.9,
+     597.7
+    ],
+    [
+     1263.9,
+     614.4
+    ],
+    [
+     1254.2,
+     616.6
+    ],
+    [
+     1250.9,
+     614.4
+    ],
+    [
+     1251.7,
+     582.1
+    ],
+    [
+     1247.7,
+     582.1
+    ],
+    [
+     1247.7,
+     537.7
+    ],
+    [
+     1242.8,
+     541
+    ],
+    [
+     1238.7,
+     528.8
+    ],
+    [
+     1241.1,
+     525.5
+    ],
+    [
+     1272.1,
+     524.4
+    ],
+    [
+     1318.5,
+     528.8
+    ],
+    [
+     1315.2,
+     539.9
+    ],
+    [
+     1285.1,
+     538.8
+    ],
+    [
+     1285.1,
+     545.5
+    ],
+    [
+     1274.5,
+     545.5
+    ],
+    [
+     1274.5,
+     538.8
+    ],
+    [
+     1269.6,
+     538.8
+    ]
+   ]
+  }
+ }
+}

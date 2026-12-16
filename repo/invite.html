@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Set up your account · Badger Supports Connect</title>
+<!-- A person a director invited makes their own account here (inviteOpen and inviteFinish, netlify/actions/invites.mjs).
+     INVITE-21OCT, 23 October 2026. They arrive from the invitation email or a link the director copied to them; the
+     token is in the fragment and leaves the address bar at once. The director already chose the role, so that part is
+     shown and cannot be changed here; the person adds their own details, an optional photo and a password. Nothing is
+     made until they press the button: until then there is no account, no password and no session for the address.
+     Badger Supports' own look, from public-sso.css, with invite.css for the longer form. Script and styles are
+     separate files: this site's content policy allows no inline script, and its build refuses inline style blocks.
+     THE AGREEMENT IS THE BUTTON: its words and the sentence above it name the Privacy and Terms, and pressing it records
+     the acceptance at the current notice version (recordAcceptance in finishInvite). -->
+<link rel="stylesheet" href="assets/css/public-sso.css">
+<link rel="stylesheet" href="assets/css/invite.css">
+</head>
+<body>
+<main>
+  <div class="card" aria-live="polite">
+    <div class="band">
+      <img class="logo" src="assets/img/bss-lockup-red.png" width="500" height="295" alt="Badger Supports">
+    </div>
+    <div class="body">
+      <h1 id="invite-title">Set up your Badger Supports Connect account</h1>
+      <p id="invite-status">One moment…</p>
+      <form id="invite-form" hidden novalidate>
+        <p class="who" data-copy-composite="invite:account-will-be invite:account-end">This account will be <strong id="invite-address"></strong>.</p>
+        <p class="small" id="invite-not-you">Not you? Close this page. Nothing is made until you finish.</p>
+
+        <h2 id="invite-h-role">Your role</h2>
+        <dl id="invite-role" class="role"></dl>
+
+        <h2 id="invite-h-about">About you</h2>
+        <p class="small" id="invite-optional-note">Each of these is optional.</p>
+        <div id="invite-fields"></div>
+
+        <h2 id="invite-h-photo">Photo</h2>
+        <label for="invite-photo">Profile photo (optional)</label>
+        <input id="invite-photo" name="photo" type="file" accept="image/jpeg,image/png">
+        <div id="invite-photo-show" class="photo" hidden>
+          <img id="invite-photo-img" alt="Your photo as others will see it" width="120" height="120">
+          <button type="button" id="invite-photo-remove" class="quiet">Remove Photo</button>
+        </div>
+        <p id="invite-photo-error" class="err" role="alert" hidden></p>
+
+        <h2 id="invite-h-password">Password</h2>
+        <label for="invite-pass" data-copy-composite="invite:password-before invite:password-after">Password (at least <span id="invite-min">8</span> characters)</label>
+        <input id="invite-pass" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <label for="invite-pass2">Password again</label>
+        <input id="invite-pass2" name="password2" type="password" autocomplete="new-password" minlength="8" required>
+
+        <p class="agree" data-copy-composite="invite:agree-before invite:agree-link invite:agree-end">By pressing the button you agree to Connect’s
+          <a href="/#/module/legal" target="_blank" rel="noopener">Privacy and Terms</a>.</p>
+        <p id="invite-error" class="err" role="alert" hidden></p>
+        <button type="submit" id="invite-go">Agree and Create My Account</button>
+      </form>
+      <p id="invite-next" hidden>
+        <a id="invite-open" href="/">Open Connect</a>
+      </p>
+    </div>
+  </div>
+</main>
+<script src="assets/js/page-text.js"></script>
+<script src="assets/js/invite.js"></script>
+</body>
+</html>

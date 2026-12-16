@@ -1,0 +1,39 @@
+name: Content gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  content:
+    name: Registry, modules, images
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+
+      # Checks that the registry, the module JSON files, the images on disk and the renderers
+      # in app.js all agree. No dependencies — the repo has none and this keeps it that way.
+      # P1 fails the job; P2 is printed and annotated but does not.
+      - name: Content gate
+        run: python3 tools/validate_content.py .
+
+      # The calibration proves the gate can still fail. A gate nobody has watched go red is
+      # decoration; this runs it against twelve deliberately broken copies, three of which
+      # must stay green.
+      - name: Calibrate the gate
+        run: python3 tools/cal_validate.py .
+
+      # The preview is how every change gets reviewed. If the fold breaks, nothing else here
+      # would notice.
+      - name: Fold the preview
+        run: python3 scripts/fold_preview.py . /tmp/preview.html

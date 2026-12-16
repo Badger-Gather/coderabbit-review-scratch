@@ -1,0 +1,22 @@
+# Never commit these — the repo is public.
+.clasprc.json
+.clasp.json.local
+*.pem
+*.key
+.env
+.env.*
+
+# Local noise
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Generated. The folded preview is built from this repo, never committed to it.
+*_PREVIEW.html
+preview/
+_site/
+test-results/
+playwright-report/

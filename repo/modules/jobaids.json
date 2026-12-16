@@ -1,0 +1,156 @@
+{
+ "id": "jobaids",
+ "title": "Quick Reference",
+ "disclaimer": "Use these job aids as quick references. The compliance training and governing documents remain authoritative. If they conflict, follow the training and notify the Director of Business Development.",
+ "aids": [
+  {
+   "id": "description",
+   "title": "Write a Task Description",
+   "for": "Completing the Accountability Tracker",
+   "type": "builder",
+   "formula": "[Action] + [Program] + [At least 2–3 tasks]",
+   "rules": [
+    "Action: State what you did.",
+    "Program: Name the GSSF-approved program you supported.",
+    "Tasks: List at least 2–3 tasks and include work completed throughout the time entry."
+   ],
+   "actionWords": [
+    "Facilitated",
+    "Prepared",
+    "Managed",
+    "Drafted",
+    "Revised",
+    "Collaborated",
+    "Engaged",
+    "Updated",
+    "Distributed",
+    "Arranged",
+    "Welcomed",
+    "Delivered"
+   ],
+   "actionWordsNote": "Examples only; not an exhaustive list.",
+   "programs": [
+    "Peer Support Groups",
+    "Craft Nights",
+    "Requestable Workshops",
+    "Navigating Housing in Madison",
+    "Employee Training",
+    "Volunteer Training",
+    "Stress Awareness Month",
+    "Resource Referral Cards"
+   ],
+   "programsNote": "GSSF-Approved Badger Supports Programs",
+   "locationNote": "Enter at least the city and state where the work occurred. Additional location details are optional.",
+   "example": {
+    "weak": "Attended Craft Night.",
+    "why": "“Attended” does not show whether you participated or facilitated. Use a specific action verb, name the program, and list at least 2–3 tasks you completed.",
+    "better": "Prepared materials and space, operated participant check-in table, and facilitated conversations during Painting Craft Night."
+   },
+   "link": {
+    "label": "Accountability Tracker",
+    "ref": "accountability-tracker"
+   }
+  },
+  {
+   "id": "billable",
+   "title": "Can I Bill This Time?",
+   "for": "Information to know before you bill for time.",
+   "type": "lookup",
+   "intro": "Timekeeping Requirements. Accurate timekeeping is required to maintain complete payroll and funding records.",
+   "yesTitle": "Generally Billable",
+   "yes": [
+    "Facilitating approved programs (for example, assigned Peer Support Groups, Workshops, or Craft Nights)",
+    "Staffing approved tabling and outreach activities",
+    "Preparing materials for an approved student-facing program",
+    "Completing approved program planning and follow-up (for example, a directorate meeting focused on program planning)",
+    "Responding to student requests within the employee’s assigned role",
+    "Maintaining attendance, financial, or compliance records required for an approved service",
+    "Creating approved communications promoting GSSF-funded services",
+    "Completing required supervision, training, or documentation connected to the employee’s position"
+   ],
+   "noTitle": "Generally Not Billable",
+   "no": [
+    "Social leadership retreats",
+    "Fundraising",
+    "Travel time",
+    "Time at conferences or staff development seminars",
+    "Optional professional development",
+    "Activities conducted for another student organization",
+    "Participating in Badger Supports programs when not assigned (for example, attending rather than facilitating a Craft Night)"
+   ],
+   "cite": {
+    "label": "UW-2115 GSSF Policy",
+    "ref": "uw-2115"
+   }
+  },
+  {
+   "id": "hours",
+   "title": "How Many Hours Can I Work?",
+   "for": "Planning Weekly Hours",
+   "type": "calc",
+   "rules": [
+    "GSSF policy: GSSF employees may not work more than 8 hours in one day or 20 hours in one week.",
+    "UW–Madison policy: Student Hourly employees must work fewer than 29.5 hours per week across all UW System jobs. Combine hours from every division and institution when applying this limit.",
+    "International students may work no more than 20 hours per week across all campus employment, in accordance with University policy.",
+    "These limits include legal requirements under the Affordable Care Act."
+   ],
+   "allocationNote": "Your Badger Supports weekly allocation appears in your Position Description (for example, 5–7 hours per week).",
+   "flexNote": "If you expect to exceed your allocated weekly hours but remain below 20 hours, contact the Director of Business Development. Occasional exceptions may be available.",
+   "exemptionNote": "SSFC leadership may approve exceptions through a Wage Exemption Form. If you expect to work more than 8 hours in a day or 20 hours in a week, contact the Director of Business Development at least 2–3 weeks in advance.",
+   "cite": {
+    "label": "UW-2115 GSSF Policy",
+    "ref": "uw-2115"
+   },
+   "mostRestrictive": "Apply the most restrictive limit first.",
+   "mostRestrictiveNote": "If this limit is higher than a worked example for the same situation, use the lower limit and confirm it with the Director of Business Development."
+  },
+  {
+   "id": "program",
+   "title": "Before You Commit to a Program",
+   "for": "Planning a Workshop, Craft Night, or Tabling Event",
+   "type": "checklist",
+   "intro": "Before promoting or running a program, confirm that:",
+   "items": [
+    "The program advances the Badger Supports mission",
+    "The program fits within an approved service or initiative",
+    "The appropriate Director has approved the program",
+    "Funding is available under the correct budget line",
+    "A space has been reserved",
+    "Required staffing and trained facilitators are available",
+    "Necessary accessibility and safety needs have been considered",
+    "Required purchasing and co-sponsorship documents have been completed",
+    "Communications have been submitted by the applicable deadline",
+    "Attendance and evaluation methods are ready"
+   ],
+   "closing": "Confirm approval before committing Badger Supports to a program, partnership, payment, or purchase.",
+   "cite": {
+    "label": "Badger Supports Governing Documents",
+    "ref": "governing-documents"
+   }
+  },
+  {
+   "id": "accessibility",
+   "title": "Program Accessibility",
+   "for": "Public Materials and Events",
+   "type": "checklist",
+   "intro": "GSSF-funded programs must be open to all students. Make every reasonable effort to:",
+   "items": [
+    "Ensure students are not excluded because of disability",
+    "Select accessible rooms and program formats",
+    "Label food with allergen information",
+    "Respond appropriately to reasonable accommodation requests",
+    "Follow UW-Madison’s Digital Accessibility Policy for digital materials",
+    "Provide electronic alternatives when needed",
+    "Include an accommodation statement",
+    "Provide a written link beneath QR code"
+   ],
+   "copyTitle": "Accommodation Statement",
+   "copyText": "To request a disability-related accommodation, contact accessibility@badgersupports.org. To guarantee arrangements, please request at least 3 days before the event.",
+   "copyNote": "On Instagram, include this statement in the caption rather than the graphic.",
+   "cite": {
+    "label": "Badger Supports Style Guide",
+    "ref": "brand-style-guide"
+   }
+  }
+ ]
+}

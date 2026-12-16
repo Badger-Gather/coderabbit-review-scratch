@@ -1,0 +1,382 @@
+/* ============================================================================
+   ACCESSIBILITY SETTINGS — the styles behind assets/js/a11y.js (30 Nov 2026).
+   Loaded LAST in index.html, after icon-motion.css, and listed last in the
+   fold, so these rules win ties against the sheets they adjust. Everything
+   here is keyed off the attributes and classes a11y.js puts on the html
+   element; with nothing chosen, not one rule below matches and the site is
+   byte-for-byte the site it was. Colours go through the tokens in
+   tokens.css wherever a token exists — this sheet retunes tokens, it does
+   not repaint components.
+   ============================================================================ */
+
+/* ---- text size: the layout is rem-based, so the root size is the scale.
+   base.css sets the root at 100% under :where(), which carries no
+   specificity; the attribute selector below wins on its own. */
+html[data-a11y-text="125"] { font-size: 125%; }
+html[data-a11y-text="150"] { font-size: 150%; }
+
+/* ---- dark theme: the surface and ink tokens, turned down. Components
+   that hard-code a light colour keep it — see the build handoff for the
+   list this does not reach.
+
+   REDESIGNED 6 December 2026 (Nicholas: the dark mode "just looks like an
+   ugly high contrast" — the same direction he gave SPILL the same evening,
+   and the same treatment). Measured before: every card line and ledge,
+   button line and pill line reads --bold-c, which is the charcoal — and
+   the charcoal flips to the body ink here, so every frame on the site lit
+   up at 14.64:1 on the page ground, the text's own contrast. The grounds
+   also stepped unevenly (8.4 / 11.6 / 13.7 / 15.9 lightness) and
+   --ink-strong was literal #FFFFFF. Now:
+     - the frames read --outline (tokens.css), set here to #8D8172 —
+       4.10:1 on the page ground, 3.19:1 on a card: at the 3:1 floor for a
+       component boundary, far below the words' 13.64:1;
+     - the grounds are one warm family (hues 33–37°, the cream's own
+       family) on an even ladder: sunken 10, page 13.5, shelf 17.3, card
+       20.2, disabled 23.5 lightness;
+     - --ink-strong is a soft warm white, not #FFFFFF;
+     - the brand red is lightened and desaturated one step for the dark
+       (#B60000 → #C11F1F, white on it 6.03:1) instead of sitting at the
+       light theme's full strength on a near-black ground; the link and
+       focus lifts below already did this for their own readers and are
+       unchanged. */
+html[data-a11y-theme="dark"] {
+  color-scheme: dark;
+  --cream: oklch(25.88% 0.0109 73.44);
+  --cream-deep: oklch(21.97% 0.0089 75.15);
+  --white: oklch(33.23% 0.0175 78.01);
+  --charcoal: oklch(95.38% 0.0119 79.78);
+  --muted: oklch(81.38% 0.0200 80.10);
+  --line: oklch(50.13% 0.0205 72.86);
+  --rule-strong: oklch(65.22% 0.0296 78.08);
+  --outline: oklch(60.97% 0.0264 73.43);
+  --red: oklch(52.25% 0.1957 27.41);
+  --red-dark: oklch(45.68% 0.1712 27.41);
+  --surface-page: oklch(25.88% 0.0109 73.44);
+  --surface-page-evening: oklch(25.88% 0.0109 73.44);
+  --surface-card: oklch(33.23% 0.0175 78.01);
+  --surface-sunken: oklch(21.97% 0.0089 75.15);
+  --surface-shelf: oklch(30.10% 0.0164 75.00);
+  --surface-quiet: oklch(30.10% 0.0164 75.00);
+  --surface-foot: oklch(30.10% 0.0164 75.00);
+  --surface-skel: oklch(21.97% 0.0089 75.15);
+  --surface-skel-sheen: oklch(30.10% 0.0164 75.00);
+  --surface-disabled: oklch(36.75% 0.0206 79.12);
+  --ink: oklch(95.38% 0.0119 79.78);
+  --ink-muted: oklch(81.38% 0.0200 80.10);
+  --ink-strong: oklch(97.38% 0.0126 86.83);
+  --ink-disabled: oklch(75.41% 0.0234 80.66);
+  --focus: oklch(83.76% 0.0898 29.23);
+  /* The words on the brand and accent fills are pinned back to white
+     (30 November 2026): their grounds do not flip, so the pair the tokens
+     name in light has to be restated here. --ink-on-dark is NOT pinned --
+     its ground, --charcoal, flips with it and that pair already works
+     there; three of its readers sit on hue grounds that do not flip and
+     are named in the white list below instead.
+     --text-muted-strong was never retuned for dark and read 1.57:1 on a
+     card; it now sits one step under --muted. */
+  --ink-on-brand: oklch(100.00% 0.0000 0.00);
+  --ink-on-acc: oklch(100.00% 0.0000 0.00);
+  --text-muted-strong: oklch(74.54% 0.0240 78.17);
+}
+/* Links are brand red by token; on the dark grounds that red is too dark
+   to read, so the link colour — not the brand colour buttons use — lifts. */
+html[data-a11y-theme="dark"] a:not(.btn-primary):not(.btn-danger) { color: #FF9D94; }
+html[data-a11y-theme="dark"] .rs-finder #find-q:focus-visible { outline-color: var(--focus); }
+html[data-a11y-theme="dark"] a:hover:not(.btn-primary):not(.btn-danger) { color: #FFB4A8; }
+
+/* ---- dark theme: the coloured inks, and the words on coloured fills
+   (30 November 2026). The token block above turns the surfaces and the
+   neutral inks; it cannot lift the coloured inks, because those tokens
+   are also fills -- --red is a button ground with white words on it as
+   well as a word colour, and the pale status grounds do not flip, so the
+   dark inks that sit on them must stay dark. Measured before this block,
+   axe across nine member pages with dark chosen in the panel: 52
+   contrast failures, every one in three shapes -- a coloured ink read on
+   a dark surface, a word colour read out of var(--white) after --white
+   had become the card surface, or the link lift painting over a filled
+   button (fixed above). So the fixes sit at the readers:
+     - words the components set in var(--white) on a fill that does not
+       flip are named and held white. --white itself stays the card
+       surface; the charcoal fills are left out on purpose, because they
+       flip light and their flipped words already pair with them.
+     - a hue read as a word colour on a dark surface is lightened where
+       it is read, by one mix: 45% of the hue to 55% white. That is the
+       smallest round mix that takes the darkest hue in the data (the
+       SPILL navy, #1E3A50) past 5:1 on the card; every directorate,
+       ownership and page hue was checked at it. The same hues on their
+       own pale tints are not touched -- those pairs already pass. */
+html[data-a11y-theme="dark"] :is(
+  a.safety-exit, .btn-go, :where(button, .btn)[data-armed="1"], .you-ini,
+  .chip-alt[aria-pressed="true"], .evr-hl, .ev-hero-when,
+  .ev-hero.is-mine .ev-hero-kicker, .ev-ag-today,
+  .wiz-node[data-state="done"] .pip, .wiz-node[data-state="now"] .pip,
+  .ev-choice .mark, .ev-step.is-done .num, .ev-sheet-band .hl, .pop-stamp,
+  .step-dot.now, .dp-area .dp-rrr-mark, .mc-group-count,
+  .dp-area.own-spill .spill-hub-primary-action,
+  .skip-link, .ann-banner, .ann-banner a, .card-badge, .adm-g-count,
+  div.tab-head > h2, .people-group, .dp-area .dp-sech > h2,
+  .goal-adm h2 .goal-num,
+  .hero-inner, .hero-inner h1, .hero-inner p,
+  .hero-inner .kicker,
+  .dp-area .psg-tile:hover .psg-tile-go,
+  .dp-area .psg-tile:focus-visible .psg-tile-go
+) { color: #FFFFFF; }
+html[data-a11y-theme="dark"] :is(
+  .area-card[style*="--acc"] .area-card-title,
+  .area-card[style*="--acc"] .area-more,
+  .mod-head .kicker, .mod-head-out, .mod-outcome, .step-of,
+  .card.init-summary h2, #hp-box .adm-g-title, #ob-box .adm-g-title,
+  .item-check.req-icon .ic, .lk .lk-viewall,
+  .cu-dlg .cu-facts b, div.tab-head > .lk-count,
+  .mod-head-out .ic, .init-summary .init-links a, .init-summary .init-src a,
+  .lk-kids-dlg .lk-kid .ic, .lk .lk-kid .ic,
+  .lk .lk-pin:not(:hover), .dp-area .dp-add:not(:hover),
+  .dp-area .dp-res-act, .dp-area .dp-doc-go, .dp-area .dp-feat-hits .ic,
+  .dp-area .dp-mrow .ic, .dp-area .dp-crow .ic, .dp-area .psg-tile-day,
+  .dp-wdlg .dp-wdlg-s h3, .dp-area .dp-ev-tag, .gp-group-h, .gpp-dir
+) { color: color-mix(in srgb, var(--acc-ink, var(--ink)) 45%, #FFFFFF); }
+/* The Recognize-Respond-Refer card is the one reversed pair: its detail
+   line reads --ink-strong, which dark retunes to white, on the area tint,
+   which does not flip. At rest the line takes the fixed dark ink; on
+   hover the card ground becomes the dark card surface, where white is
+   right again, and its hue words take the mix instead. */
+html[data-a11y-theme="dark"] .dp-area .dp-rrr:not(:hover) .dp-rrr-d { color: #242222; }
+html[data-a11y-theme="dark"] .dp-area .dp-rrr:hover .dp-rrr-t,
+html[data-a11y-theme="dark"] .dp-area .dp-rrr:hover .dp-rrr-go {
+  color: color-mix(in srgb, var(--acc-ink, var(--ink)) 45%, #FFFFFF); }
+html[data-a11y-theme="dark"] .dir-link:not(:hover):not(:focus-visible) .dir-link-ic {
+  color: color-mix(in srgb, var(--acc-ink, var(--ink)) 45%, #FFFFFF); }
+html[data-a11y-theme="dark"] .pop-head.pop-own {
+  --pop-ink: color-mix(in srgb, var(--acc-ink, var(--ink)) 45%, #FFFFFF); }
+/* The five page-title inks take the same mix, page by page, with the
+   default (the events red) on the body for every other page. */
+html[data-a11y-theme="dark"] body {
+  --page-ink: color-mix(in srgb, #8F0000 45%, #FFFFFF); }
+html[data-a11y-theme="dark"] body[data-page="resources"] {
+  --page-ink: color-mix(in srgb, #245B3F 45%, #FFFFFF); }
+html[data-a11y-theme="dark"] body[data-page="events"] {
+  --page-ink: color-mix(in srgb, #8F0000 45%, #FFFFFF); }
+html[data-a11y-theme="dark"] body[data-page="links"] {
+  --page-ink: color-mix(in srgb, #6E4D00 45%, #FFFFFF); }
+html[data-a11y-theme="dark"] body[data-page="people"] {
+  --page-ink: color-mix(in srgb, #59327A 45%, #FFFFFF); }
+html[data-a11y-theme="dark"] body[data-page="training"] {
+  --page-ink: color-mix(in srgb, #0B5451 45%, #FFFFFF); }
+/* The red word colours that are not a page or owner hue: the kicker and
+   the footer's report button take the lifted link red, the same answer
+   the links already had. */
+html[data-a11y-theme="dark"] .kicker { color: #FF9D94; }
+html[data-a11y-theme="dark"] .site-footer .foot-btn { color: #FF9D94; }
+html[data-a11y-theme="dark"] .site-footer .foot-btn:hover { color: #FFB4A8; }
+/* The page head's meta plate is a pale plate in both themes (the solid-
+   surfaces build owns the plate itself); its words take the fixed dark
+   ink that already reads 7:1 on it, links included. */
+/* 6 December 2026, the dark-mode rebuild: the three rules below used to pin
+   #242222 here on the belief that this plate stays pale in dark. It does not:
+   --glass-plate-head is var(--white), which flips with the surfaces, so the
+   pin put dark ink on a dark plate (measured 1.08:1, an axe color-contrast
+   failure on the Resources page). The plate is a card-toned surface in dark,
+   so its words take the page ink like every other card's: 12.4:1 on the card
+   tone. Light is untouched — these rules only exist inside the dark block. */
+html[data-a11y-theme="dark"] .page-head-meta { color: var(--ink); }
+html[data-a11y-theme="dark"] a.page-head-meta:not(.btn-primary):not(.btn-danger),
+html[data-a11y-theme="dark"] .page-head-meta a:not(.btn-primary):not(.btn-danger) { color: var(--ink); }
+/* A muted line inside a message box sat on the box's pale ground at
+   1.63:1; inside a message, a line takes the message's own ink, which
+   is measured against that ground. */
+html[data-a11y-theme="dark"] :is(.msg-error, .msg-warn, .msg-ok, .msg-info) .muted { color: inherit; }
+/* The same shape in the error state: .state-error paints the pale danger
+   ground and names its heading's ink, but its lines keep .empty's muted
+   ink, which has flipped light. The box takes its own ink throughout. */
+html[data-a11y-theme="dark"] .state-error { color: var(--status-danger-ink); }
+
+/* ---- higher contrast: darker ink, darker rules, a darker link red,
+   in the light theme; near-black grounds and near-white ink in dark. */
+html.a11y-contrast {
+  --charcoal: oklch(0.00% 0.0000 0.00);
+  --ink: oklch(0.00% 0.0000 0.00);
+  --muted: oklch(35.57% 0.0065 48.53);
+  --ink-muted: oklch(35.57% 0.0065 48.53);
+  --ink-strong: oklch(21.97% 0.0037 48.55);
+  --line: oklch(59.01% 0.0395 79.45);
+  --rule-strong: oklch(49.39% 0.0384 77.15);
+  --red: oklch(40.82% 0.1675 29.23);
+  --red-dark: oklch(33.80% 0.1387 29.23);
+}
+html[data-a11y-theme="dark"].a11y-contrast {
+  --cream: oklch(0.00% 0.0000 0.00);
+  --surface-page: oklch(0.00% 0.0000 0.00);
+  --surface-page-evening: oklch(0.00% 0.0000 0.00);
+  --surface-card: oklch(15.91% 0.0000 0.00);
+  --surface-sunken: oklch(0.00% 0.0000 0.00);
+  --charcoal: oklch(100.00% 0.0000 0.00);
+  --ink: oklch(100.00% 0.0000 0.00);
+  --muted: oklch(91.42% 0.0174 84.59);
+  --ink-muted: oklch(91.42% 0.0174 84.59);
+  --line: oklch(72.91% 0.0253 79.70);
+  --outline: oklch(85.97% 0.0234 84.59);
+}
+html[data-a11y-theme="dark"].a11y-contrast a:not(.btn-primary):not(.btn-danger) { color: #FFC4BC; }
+
+/* Q-1257 INSTANT THEME SWITCH (kit switchTheme pattern): while a11y.js holds
+   .k-theme-switching on <html> for the switch frame, no transition runs, so
+   the new theme paints at once instead of every control cross-fading to it.
+   The class is removed on the next frames (with a timer backstop), so it can
+   never leave transitions off — reduced-motion and focus behaviour are the
+   sheets' own, untouched by this rule. */
+html.k-theme-switching *, html.k-theme-switching *::before, html.k-theme-switching *::after {
+  transition: none !important;
+}
+
+/* ---- reduce motion, chosen in the panel: the same treatment base.css
+   gives the system preference, applied on the person's word instead. */
+html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---- comfortable spacing: one preset at the WCAG 1.4.12 tolerance
+   values — line height 1.5, letter spacing 0.12em, word spacing 0.16em —
+   so a layout that survives the criterion survives the preset. */
+html.a11y-spacing body {
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
+}
+
+/* ---- underline all links: base.css underlines prose links and takes
+   the underline off links laid out as controls; this puts it back on
+   every one of them. */
+html.a11y-links a {
+  text-decoration: underline !important;
+  text-underline-offset: var(--underline-offset);
+}
+
+/* ---- stronger focus outline: the one focus treatment in base.css reads
+   --focus-w and --focus-offset, so the stronger box is those two tokens
+   turned up, not a second treatment. */
+html.a11y-focus {
+  --focus-w: 5px;
+  --focus-offset: 3px;
+}
+
+/* ---- the floating button: far bottom-LEFT, on every page. The right
+   corner is taken (Safety Exit, edit launcher), toasts are centred, and
+   --fab-lift — the token the edit launcher already rides — raises this
+   button over the Skills Guide's bottom lesson bar. */
+.a11y-fab {
+  position: fixed;
+  left: max(20px, calc(env(safe-area-inset-left, 0px) + 12px));
+  bottom: calc(var(--fab-edge-b, 20px) + var(--fab-lift, 0px));
+  z-index: var(--z-fab, 60);
+  width: 48px; height: 48px;
+  min-width: 48px; min-height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  background: #2B2928;
+  color: #FFFFFF;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-lift, 0 2px 10px rgb(0 0 0 / .22));
+}
+.a11y-fab:hover { background: #171514; }
+
+/* The footer's last line ends above the button's band, the same clearance
+   the edit launcher's band gives the right corner. The band is the default,
+   not the destiny: footFabCheck() in app.js measures the footer against this
+   button and the right corner's controls together and sets foot-fab-clear
+   when no footer line comes near any of them, and then neither band is paid
+   for — the measured clearance AM7-1 gave the edit launcher, extended to
+   this corner on 8 December 2026, so a member whose footer never reaches
+   this corner no longer pays 74px of blank page for it. While editing, the
+   band stays exactly as it always has: the check does not run then, so no
+   verdict reached before editing began may suppress it. */
+body.el-editing .site-footer-in, body:not(.foot-fab-clear) .site-footer-in { padding-bottom: calc(var(--fab-clear, 76px) + var(--fab-lift, 0px)); }
+
+/* A toast is centred; at phone widths it is wide enough to reach the
+   left corner, so it rests above the button's band, mirroring the rule
+   intranet.css already keeps for the edit launcher. */
+@media (max-width: 719px) {
+  .toast { bottom: calc(var(--fab-clear, 76px) + var(--fab-lift, 0px)); }
+}
+
+/* ---- the panel: a native dialog, so the top layer, the inert
+   background, Escape and focus return come from the element. */
+.a11y-dlg {
+  border: 0; padding: 0; background: transparent;
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+}
+.a11y-dlg::backdrop { background: rgb(28 24 22 / .5); }
+.a11y-box {
+  background: var(--surface-card);
+  color: var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lift);
+  padding: var(--s5);
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+}
+.a11y-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: var(--s3); margin-bottom: var(--s2);
+}
+.a11y-head h2 { margin: 0; }
+.a11y-x {
+  flex: none; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink);
+  font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.a11y-x:hover { background: var(--surface-sunken); }
+.a11y-note { margin: 0 0 var(--s4); color: var(--ink-muted); }
+.a11y-group {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: var(--s3) var(--s4); margin: 0 0 var(--s4);
+}
+.a11y-group legend {
+  font-weight: var(--fw-bold, 700); padding: 0 var(--s1);
+}
+.a11y-row {
+  display: flex; align-items: center; gap: var(--s3);
+  min-height: 44px; cursor: pointer;
+}
+.a11y-row input { flex: none; }
+/* input.a11y-switch, not .a11y-switch: base.css sizes every checkbox at
+   20px under an attribute selector of the same weight, and this sheet wins
+   that tie only by naming the element too (it also loads last). */
+input.a11y-switch {
+  appearance: none; -webkit-appearance: none;
+  width: 48px; height: 28px; min-height: 28px; margin: 0;
+  border-radius: 999px; border: 2px solid var(--ink-muted);
+  background: var(--surface-sunken); position: relative; cursor: pointer;
+  transition: background .15s ease;
+}
+input.a11y-switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--ink-muted);
+  transition: transform .15s ease, background .15s ease;
+}
+/* Q-1256: the a11y switch knob travels on transform like the .sw knob in
+   components.css, stretching to scaleX(1.12) at mid-travel; the keyframe runs
+   exist only under no-preference. */
+@keyframes a11y-knob-on { 0% { transform: translateX(0) scaleX(1); } 50% { transform: translateX(10px) scaleX(1.12); } 100% { transform: translateX(20px) scaleX(1); } }
+@keyframes a11y-knob-off { 0% { transform: translateX(20px) scaleX(1); } 50% { transform: translateX(10px) scaleX(1.12); } 100% { transform: translateX(0) scaleX(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  input.a11y-switch.knob-run:not(:checked)::after { animation: a11y-knob-off .15s ease-in-out; }
+  input.a11y-switch.knob-run:checked::after { animation: a11y-knob-on .15s ease-in-out; } }
+input.a11y-switch:checked { background: var(--red); border-color: var(--red); }
+input.a11y-switch:checked::after { transform: translateX(20px); background: #FFFFFF; }
+.a11y-foot { margin-top: var(--s2); }
+.a11y-status { min-height: 1.5em; margin: var(--s3) 0 0; color: var(--ink-muted); }
+.a11y-links-row { margin: var(--s3) 0 0; }
+.a11y-sep { color: var(--ink-muted); }
+
+@media print {
+  .a11y-fab { display: none; }
+}

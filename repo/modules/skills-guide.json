@@ -1,0 +1,1984 @@
+{
+ "id": "skills-guide",
+ "title": "Skills Guide",
+ "intro": "Explore seven modules and 40 skills. Start with Module 1 or search for a specific task.",
+ "ui": {
+  "outcome": "Learning Outcome",
+  "when": "When to use it",
+  "before": "Before you start",
+  "steps": "Steps",
+  "tip": "Tip",
+  "note": "Note",
+  "required": "Required",
+  "notuse": "Skip This When",
+  "why": "Why it works",
+  "work": "See it in our work",
+  "worksub": "Select a Badger Supports example to enlarge it.",
+  "check": "Quick check",
+  "progress": "Your progress",
+  "jump": "Jump to a skill",
+  "search": "Search skills",
+  "mark": "Mark Complete",
+  "marked": "Done",
+  "prev": "Previous",
+  "next": "Next",
+  "empty": "No matching skills.",
+  "overview": "Overview",
+  "allskills": "All {n} skills",
+  "backToOverview": "View All Modules",
+  "startHere": "Start here",
+  "continue": "Continue",
+  "review": "Review",
+  "module": "Module",
+  "skills": "skills",
+  "done": "done",
+  "filterAll": "All levels",
+  "browse": "Browse every skill",
+  "recommend": "New to Canva? Start with Module 1, then continue in order. You can also open any skill directly.",
+  "emptyLevel": "No skills are available at this level.",
+  "access": "Need Canva Access? Contact a member of the Business Development Team.",
+  "overall": "overall",
+  "allDone": "All skills complete. Revisit any lesson at any time.",
+  "badLink": "This skill link is no longer available. View all skills.",
+  "minutes": "min",
+  "total": "{mods} modules · {skills} skills · about {mins} minutes in total, in sittings of 15 to 20"
+ },
+ "levels": [
+  {
+   "id": "l1",
+   "name": "Starter",
+   "tag": "Everything needed to create and publish one piece"
+  },
+  {
+   "id": "l2",
+   "name": "Core",
+   "tag": "Frequently used tools and techniques"
+  },
+  {
+   "id": "l3",
+   "name": "Level-up",
+   "tag": "Advanced formats and refinements"
+  }
+ ],
+ "paths": [
+  {
+   "id": "flyer",
+   "label": "Create a Flyer",
+   "blurb": "Create a print-ready flyer and send it for printing.",
+   "items": [
+    "custom-size",
+    "templates",
+    "text-basics",
+    "brand-colors",
+    "accommodation-statement",
+    "asm-logo",
+    "qr-code",
+    "accessibility",
+    "approval",
+    "export"
+   ],
+   "time": "about 30 min"
+  },
+  {
+   "id": "post",
+   "label": "Create a Social Post",
+   "blurb": "Size a post for the feed and complete approval before publishing.",
+   "items": [
+    "templates",
+    "text-basics",
+    "brand-colors",
+    "safe-zones",
+    "accommodation-statement",
+    "asm-logo",
+    "accessibility",
+    "approval"
+   ],
+   "time": "about 25 min"
+  },
+  {
+   "id": "photo",
+   "label": "Use an Event Photo",
+   "blurb": "Move an approved event photo from the Drive into a design.",
+   "items": [
+    "drive-photos",
+    "photos",
+    "corners",
+    "background-remover",
+    "accessibility"
+   ],
+   "time": "about 15 min"
+  }
+ ],
+ "principles": [
+  {
+   "key": "hierarchy",
+   "name": "Hierarchy",
+   "bss": "Prioritize the title, date, location, and host from most to least prominent."
+  },
+  {
+   "key": "contrast",
+   "name": "Contrast",
+   "bss": "Use charcoal #393737 on cream #F2EBE1 and check every color combination for legibility."
+  },
+  {
+   "key": "alignment",
+   "name": "Alignment and proximity",
+   "bss": "Align elements and group related content."
+  },
+  {
+   "key": "whitespace",
+   "name": "Whitespace",
+   "bss": "Leave enough space for the headline to attract attention first."
+  },
+  {
+   "key": "consistency",
+   "name": "Consistency",
+   "bss": "Use the Brand Kit and templates so every piece belongs to the same system."
+  },
+  {
+   "key": "color",
+   "name": "Color",
+   "bss": "Use the approved hex palette and match program colors to the topic."
+  },
+  {
+   "key": "typography",
+   "name": "Typography",
+   "bss": "Use More Sugar for headlines and Montserrat for all other text."
+  }
+ ],
+ "imgDims": {
+  "DOGS.jpg": [
+   600,
+   750
+  ],
+  "READ.webp": [
+   814,
+   344
+  ],
+  "SAFE.webp": [
+   360,
+   640
+  ],
+  "STICKER.jpg": [
+   264,
+   264
+  ],
+  "T_CRAFT.jpg": [
+   560,
+   560
+  ],
+  "WEEK.jpg": [
+   560,
+   700
+  ],
+  "WORK2.jpg": [
+   640,
+   800
+  ],
+  "accessibility.webp": [
+   805,
+   1200
+  ],
+  "apps.webp": [
+   781,
+   1200
+  ],
+  "artist.webp": [
+   792,
+   1200
+  ],
+  "asm.webp": [
+   772,
+   1200
+  ],
+  "bgremover.webp": [
+   1200,
+   981
+  ],
+  "brandkit.webp": [
+   901,
+   1200
+  ],
+  "brandtemplates.webp": [
+   826,
+   1200
+  ],
+  "colors.webp": [
+   1200,
+   806
+  ],
+  "corners.webp": [
+   1200,
+   650
+  ],
+  "duotone.webp": [
+   1200,
+   668
+  ],
+  "editphoto.webp": [
+   1200,
+   626
+  ],
+  "eraser.webp": [
+   1200,
+   926
+  ],
+  "fonts.webp": [
+   1200,
+   731
+  ],
+  "fontweight.webp": [
+   1200,
+   745
+  ],
+  "frames.webp": [
+   629,
+   1200
+  ],
+  "gdrive.webp": [
+   704,
+   1010
+  ],
+  "outline.webp": [
+   1200,
+   741
+  ],
+  "position.webp": [
+   1200,
+   646
+  ],
+  "qrcustomize.webp": [
+   738,
+   1138
+  ],
+  "resize.webp": [
+   725,
+   1200
+  ],
+  "shapeeffects.webp": [
+   1200,
+   754
+  ],
+  "size.webp": [
+   660,
+   290
+  ],
+  "strokes.webp": [
+   1200,
+   694
+  ],
+  "texteffects.webp": [
+   1200,
+   645
+  ],
+  "transparency.webp": [
+   1200,
+   723
+  ],
+  "waves.webp": [
+   1200,
+   818
+  ],
+  "work-dropin.jpg": [
+   720,
+   960
+  ],
+  "work-hoofers.jpg": [
+   900,
+   299
+  ],
+  "work-openhouse.jpg": [
+   760,
+   984
+  ],
+  "work-peergroup.jpg": [
+   720,
+   960
+  ],
+  "work-programs.jpg": [
+   720,
+   1075
+  ],
+  "work-uhs.jpg": [
+   720,
+   932
+  ],
+  "work-welcomeback.jpg": [
+   900,
+   277
+  ],
+  "work-wiscwelcome.jpg": [
+   720,
+   932
+  ]
+ },
+ "items": [
+  {
+   "id": "get-started",
+   "title": "Open the Team Canva",
+   "level": "Starter",
+   "time": "5 min",
+   "outcome": "Open a design and locate the primary Canva tools.",
+   "when": "Use on your first visit or whenever you need to confirm that you are using the correct account.",
+   "before": "Sign in to the Badger Supports Canva team at canva.badgersupports.org.",
+   "steps": [
+    "Go to canva.badgersupports.org and open a design.",
+    "Use the left rail to open **Templates**, **Elements**, **Text**, **Brand**, and **Apps**.",
+    "Use the top search bar to find a shape, photo, or layout by name.",
+    "Open **Apps** for team add-ons, including QR Code, Google Drive, and Instagram.",
+    "Add pages with the **+** at the bottom. To export a finished design, select **Share → Download**."
+   ],
+   "note": {
+    "kind": "tip",
+    "body": "Canva changes frequently, so a control may move after a screenshot is taken. Look for the same panel name."
+   },
+   "example": {
+    "img": "apps.webp",
+    "cap": "Apps panel with the team’s add-ons"
+   },
+   "try": {
+    "label": "Open the Team Canva",
+    "url": "https://canva.badgersupports.org"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-openhouse.jpg",
+     "cap": "Student Mental Health Hub Open House flyer"
+    },
+    {
+     "id": "w2",
+     "img": "work-dropin.jpg",
+     "cap": "Drop-in events quarter sheet"
+    },
+    {
+     "id": "w3",
+     "img": "work-programs.jpg",
+     "cap": "Programs overview poster"
+    }
+   ],
+   "also": [
+    "canva",
+    "tour",
+    "interface",
+    "panels",
+    "left rail",
+    "first time"
+   ],
+   "module": "around"
+  },
+  {
+   "id": "brand-kit",
+   "title": "Open the Brand Kit",
+   "level": "Starter",
+   "time": "3 min",
+   "outcome": "Start with the current logos, colors, fonts, and templates already loaded.",
+   "when": "Use at the start of every design, before adding content.",
+   "before": "The Brand Kit is available to everyone signed in to the Badger Supports Canva team.",
+   "principle": "consistency",
+   "steps": [
+    "In the left rail, select **Brand**.",
+    "Open the **Badger Supports** Brand Kit.",
+    "Use the current logos, colors, fonts, and templates stored in the kit.",
+    "Drag the hand logo from the kit onto the design. It loads at full resolution with a transparent background."
+   ],
+   "example": {
+    "img": "brandkit.webp",
+    "cap": "Brand → Badger Supports Brand Kit"
+   },
+   "try": {
+    "label": "Open the Badger Supports Canva Team",
+    "url": "https://canva.badgersupports.org"
+   },
+   "mcq": {
+    "q": "Where are the current logos, colors, and fonts stored?",
+    "options": [
+     "The Brand Kit, under Brand",
+     "Wherever you saved them",
+     "A screenshot someone shared"
+    ],
+    "answer": 0,
+    "why": "The Brand Kit stores the approved assets together so designs remain consistent over time.",
+    "whyWrong": "Saved copies and screenshots can become outdated. Use the current assets in **Brand → Brand Kit**.",
+    "src": "Find your way around Canva · Start from the Brand Kit"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-dropin.jpg",
+     "cap": "Drop-in events quarter sheet"
+    },
+    {
+     "id": "w2",
+     "img": "work-programs.jpg",
+     "cap": "Programs overview poster"
+    },
+    {
+     "id": "w3",
+     "img": "work-wiscwelcome.jpg",
+     "cap": "Wisconsin Welcome programming poster"
+    }
+   ],
+   "also": [
+    "logo",
+    "wordmark",
+    "brand",
+    "assets",
+    "hand logo"
+   ],
+   "module": "around"
+  },
+  {
+   "id": "brand-colors",
+   "title": "Use Approved Brand Colors",
+   "level": "Starter",
+   "time": "3 min",
+   "outcome": "Select an approved palette color and match the program color to the topic.",
+   "when": "Use whenever you select a color for a Badger Supports design.",
+   "principle": "color",
+   "steps": [
+    "Open the **Color** panel and scroll to **Badger Supports**.",
+    "Use the primary colors: red #B60000, cream #F2EBE1, and charcoal #393737.",
+    "Use green for Peer Groups, blue for Workshops, and purple for Craft Nights. These are the topic colors referenced throughout the guide.",
+    "Select the Brand Kit swatch to apply the exact hex value."
+   ],
+   "example": {
+    "img": "colors.webp",
+    "cap": "Primary and program-specific brand colors"
+   },
+   "mcq": {
+    "q": "Which program color should you use for a peer-support piece?",
+    "options": [
+     "Blue",
+     "Green",
+     "Purple"
+    ],
+    "answer": 1,
+    "why": "Use green for Peer Groups. Program colors help identify the event type before the details are read.",
+    "whyWrong": "Use green for Peer Groups, blue for Workshops, and purple for Craft Nights.",
+    "src": "Find your way around Canva · Use the brand colors"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-openhouse.jpg",
+     "cap": "Student Mental Health Hub Open House flyer"
+    },
+    {
+     "id": "w2",
+     "img": "work-dropin.jpg",
+     "cap": "Drop-in events quarter sheet"
+    }
+   ],
+   "also": [
+    "hex",
+    "palette",
+    "swatch",
+    "peer groups",
+    "workshops",
+    "craft nights",
+    "program color",
+    "topic color",
+    "red",
+    "cream",
+    "charcoal"
+   ],
+   "module": "around"
+  },
+  {
+   "id": "drive-photos",
+   "title": "Find Event Photos in Drive",
+   "level": "Starter",
+   "time": "3 min",
+   "outcome": "Add an approved photo from a past event directly to a design.",
+   "when": "Use when a design needs a real photo from a Badger Supports event.",
+   "before": "Event photos are stored in the Badger Supports shared drive. Ask an Engagement director if you need access.",
+   "steps": [
+    "In the left rail, select **Apps**, search for **Google Drive**, and open the app.",
+    "Select the **Badger Supports** shared drive rather than My Drive.",
+    "Find the relevant folder, such as ENG: Event Photos.",
+    "Select **Folders** or **See all** to browse event folders.",
+    "Select a photo to add it directly to the design."
+   ],
+   "example": {
+    "img": "gdrive.webp",
+    "cap": "Event photos in the Badger Supports shared drive"
+   },
+   "mcq": {
+    "q": "Where are the team’s event photos stored?",
+    "options": [
+     "My Drive",
+     "Your downloads folder",
+     "The Badger Supports shared drive"
+    ],
+    "answer": 2,
+    "why": "The Badger Supports shared drive keeps photos accessible to the full team over time.",
+    "whyWrong": "Files kept in a personal Drive or a downloads folder are not reliably available to the rest of the team, and they leave with the person who saved them.",
+    "src": "Find your way around Canva · Find event photos in Drive"
+   },
+   "also": [
+    "google drive",
+    "shared drive",
+    "event photos",
+    "folder",
+    "pictures"
+   ],
+   "module": "around"
+  },
+  {
+   "id": "templates",
+   "title": "Start with a Brand Template",
+   "level": "Starter",
+   "time": "4 min",
+   "outcome": "Adapt an approved template for the piece you need.",
+   "when": "Use for most designs. Templates are faster than blank pages and already follow the brand.",
+   "before": "Brand templates are available to everyone signed in to the Badger Supports Canva team.",
+   "principle": "consistency",
+   "steps": [
+    "In the left rail, select **Brand → Brand Templates**, or go to templates.badgersupports.org.",
+    "Duplicate the template that most closely matches your project.",
+    "Replace the text, photo, and date with your content.",
+    "Keep the template’s layout and colors so the design remains recognizable as Badger Supports."
+   ],
+   "note": {
+    "kind": "tip",
+    "body": "If no template fits, create the design you need and notify an Engagement director. It may become a future template."
+   },
+   "example": {
+    "img": "brandtemplates.webp",
+    "cap": "The Brand Templates set"
+   },
+   "try": {
+    "label": "Open Brand Templates",
+    "url": "https://templates.badgersupports.org"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-dropin.jpg",
+     "cap": "Drop-in events quarter sheet"
+    },
+    {
+     "id": "w2",
+     "img": "work-uhs.jpg",
+     "cap": "UHS staff intro flyer"
+    },
+    {
+     "id": "w3",
+     "img": "work-wiscwelcome.jpg",
+     "cap": "Wisconsin Welcome programming poster"
+    }
+   ],
+   "also": [
+    "brand template",
+    "start from",
+    "duplicate",
+    "layout"
+   ],
+   "module": "around"
+  },
+  {
+   "id": "org-name",
+   "title": "Write the Organization Name Correctly",
+   "level": "Starter",
+   "time": "2 min",
+   "outcome": "Use the organization’s full, correctly capitalized name on every public piece.",
+   "when": "Use whenever the organization name appears as typed text rather than the wordmark.",
+   "steps": [
+    "Write the full name as Badger Supports, with both words capitalized.",
+    "Use the full name on every public-facing piece.",
+    "Use BSS only as internal shorthand.",
+    "Use the approved wordmark from the Brand Kit or type the name in Montserrat."
+   ],
+   "mcq": {
+    "q": "A footer has limited space. Which change is not allowed?",
+    "options": [
+     "Shortening it to BS",
+     "Setting it smaller than the rest of the footer",
+     "Using the wordmark instead of typed text"
+    ],
+    "answer": 0,
+    "why": "Use the full name Badger Supports on all public-facing materials. Do not shorten it to BS.",
+    "whyWrong": "You may adjust the size or use the approved wordmark, but the public-facing name must remain Badger Supports.",
+    "src": "Sound and look like us · Write the name correctly"
+   },
+   "also": [
+    "abbreviation",
+    "initials",
+    "bs",
+    "bss",
+    "wordmark",
+    "spelling",
+    "capitalisation",
+    "capitalization"
+   ],
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-welcomeback.jpg",
+     "cap": "Welcome Back event banner",
+     "wide": true
+    }
+   ],
+   "module": "look"
+  },
+  {
+   "id": "uw-marks",
+   "title": "Use Approved Badger Supports Marks",
+   "level": "Starter",
+   "time": "3 min",
+   "outcome": "Use only approved marks and know where to find them.",
+   "when": "Use whenever adding a logo, badge, mascot, or campus graphic.",
+   "steps": [
+    "Use approved assets from **Brand → Icons** and the Brand Kit, including the hand logo, wordmark, and ASM funding logo.",
+    "Do not use a UW logo, mascot, or crest, including one visible in a photo. Ordinary photos of campus buildings or rooms are allowed.",
+    "Use the cleared campus line art in the Brand Kit. Send other University imagery to Engagement for review.",
+    "Ask before using any mark that is not in the Brand Kit."
+   ],
+   "rule": {
+    "title": "Do Not Use Unapproved UW Marks",
+    "body": "UW–Madison marks, including the Motion W, Bucky Badger, and related graphics, belong to the University and may imply endorsement when used. Direct brand questions to Engagement leadership or the Executive Board."
+   },
+   "mcq": {
+    "q": "A co-host sends a logo that is not in Brand → Icons. What should you do first?",
+    "options": [
+     "Place it, it's their own logo",
+     "Check with Engagement that the co-sponsorship is on file",
+     "Redraw it in our brand colors"
+    ],
+    "answer": 1,
+    "why": "Ask Engagement to confirm that the co-sponsorship and permission are documented before using the logo.",
+    "whyWrong": "Receiving a logo does not establish permission, and recoloring it is still use. Confirm approval with Engagement first.",
+    "src": "Sound and look like us · Use our marks, not the university's"
+   },
+   "also": [
+    "trademark",
+    "bucky",
+    "motion w",
+    "mascot",
+    "crest",
+    "wisconsin",
+    "university logo",
+    "partner logo",
+    "co-sponsor"
+   ],
+   "example": {
+    "img": "asm.webp",
+    "cap": "Approved marks in Brand → Icons"
+   },
+   "module": "look",
+   "rulePosition": "before"
+  },
+  {
+   "id": "text-basics",
+   "title": "Add and size text",
+   "level": "Starter",
+   "time": "4 min",
+   "outcome": "Set headlines and body text in the approved typefaces at readable sizes.",
+   "when": "Use whenever text is added or edited.",
+   "principle": "typography",
+   "steps": [
+    "Add a text box with **T**, or select existing text in a template.",
+    "Use More Sugar for headlines and Montserrat for all other text.",
+    "Choose both typefaces from the Badger Supports fonts.",
+    "Use at least 70 pt for headlines and 30 pt for body text on screen graphics."
+   ],
+   "example": {
+    "img": "fonts.webp",
+    "cap": "More Sugar and Montserrat typefaces"
+   },
+   "mcq": {
+    "q": "How should you make one word stand out?",
+    "options": [
+     "A third, more decorative font",
+     "All caps with a drop shadow",
+     "Montserrat Bold"
+    ],
+    "answer": 2,
+    "why": "Use Montserrat Bold. Font weight adds emphasis without introducing another typeface.",
+    "whyWrong": "A new decorative font or added effect creates another visual system. Use an approved font weight instead.",
+    "src": "Sound and look like us · Add and size text"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-openhouse.jpg",
+     "cap": "Student Mental Health Hub Open House flyer"
+    },
+    {
+     "id": "w2",
+     "img": "work-uhs.jpg",
+     "cap": "UHS staff intro flyer"
+    }
+   ],
+   "also": [
+    "font",
+    "typeface",
+    "more sugar",
+    "montserrat",
+    "headline",
+    "body text",
+    "point size",
+    "how big"
+   ],
+   "module": "look"
+  },
+  {
+   "id": "font-weight",
+   "title": "Adjust Font Weight",
+   "level": "Starter",
+   "time": "2 min",
+   "outcome": "Use font weight to establish the page hierarchy.",
+   "when": "Use when a headline needs emphasis or supporting text competes with it.",
+   "steps": [
+    "Select the text, then open the font menu, such as Montserrat.",
+    "Choose Light, Regular, Medium, SemiBold, Bold, or Black from the weight list.",
+    "Use a heavier weight for the headline and lighter weights for supporting text.",
+    "Bold one or two words within a block when emphasis is needed."
+   ],
+   "example": {
+    "img": "fontweight.webp",
+    "cap": "Font weights from Light through Black"
+   },
+   "also": [
+    "bold",
+    "light",
+    "black",
+    "semibold",
+    "emphasis"
+   ],
+   "module": "look"
+  },
+  {
+   "id": "elements",
+   "title": "Add illustrations and icons",
+   "level": "Starter",
+   "time": "3 min",
+   "outcome": "Use approved illustrations and simple icons consistently.",
+   "when": "Use when a design needs an illustration or supporting icon.",
+   "steps": [
+    "In the left rail, select **Elements** and search for @irasutoya.",
+    "Open a result’s **⋯** menu and select **View more by irasutoya** to browse the full set.",
+    "Add simple line icons for details such as the date, location, and link.",
+    "Use one illustration style throughout each design."
+   ],
+   "example": {
+    "img": "artist.webp",
+    "cap": "@irasutoya illustration set"
+   },
+   "try": {
+    "label": "Open the Team Canva",
+    "url": "https://canva.badgersupports.org"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-peergroup.jpg",
+     "cap": "Peer support group welcome flyer"
+    },
+    {
+     "id": "w2",
+     "img": "work-openhouse.jpg",
+     "cap": "Student Mental Health Hub Open House flyer"
+    }
+   ],
+   "also": [
+    "illustration",
+    "icon",
+    "irasutoya",
+    "graphics",
+    "clip art"
+   ],
+   "module": "look"
+  },
+  {
+   "id": "custom-size",
+   "title": "Choose the Correct Canvas Size",
+   "level": "Starter",
+   "time": "2 min",
+   "outcome": "Choose the correct canvas dimensions before building the design.",
+   "when": "Set the size before building. Use pixels for screens and inches for print.",
+   "steps": [
+    "Select **Create a design**, then **Custom size**.",
+    "Confirm the dimensions at the top of the editor, such as 8.5 in × 11 in.",
+    "Instagram post: 1080 × 1350 px. Instagram story: 1080 × 1920 px. Flyer: 8.5 × 11 in.",
+    "Use pixels for screens and inches for print. Set the unit before building because changing it later rescales every element."
+   ],
+   "example": {
+    "img": "size.webp",
+    "cap": "Design dimensions shown at the top of the editor"
+   },
+   "mcq": {
+    "q": "Which unit should you use for an Instagram post?",
+    "options": [
+     "Pixels",
+     "Inches",
+     "Either works"
+    ],
+    "answer": 0,
+    "why": "Use pixels because the design will appear on a screen.",
+    "whyWrong": "Use inches for print and pixels for screen-based designs.",
+    "src": "Build a piece from scratch · Start at the right size"
+   },
+   "also": [
+    "dimensions",
+    "canvas",
+    "px",
+    "inches",
+    "instagram size",
+    "story size",
+    "flyer size",
+    "resolution"
+   ],
+   "module": "build"
+  },
+  {
+   "id": "textured-bg",
+   "title": "Create a Textured Background",
+   "level": "Starter",
+   "time": "4 min",
+   "when": "Use for the background of most Badger Supports designs.",
+   "principle": "color",
+   "steps": [
+    "Set the page background to the topic color.",
+    "In **Elements**, search for paper texture or grain, then place it over the background at low opacity.",
+    "Place one @irasutoya illustration behind the text and reduce its opacity.",
+    "Check the design at thumbnail size, where the texture should add depth without distracting from the text."
+   ],
+   "example": {
+    "img": "T_CRAFT.jpg",
+    "cap": "Paper texture in the topic color with one faded illustration"
+   },
+   "mcq": {
+    "q": "What background appears on most Badger Supports designs?",
+    "options": [
+     "A flat color fill",
+     "A paper or grain texture in the topic color",
+     "A stock photo"
+    ],
+    "answer": 1,
+    "why": "Use a paper or grain texture in the topic color to preserve depth at thumbnail size.",
+    "whyWrong": "A flat fill may work in print, but texture helps a screen design retain depth at thumbnail size.",
+    "src": "Build a piece from scratch · Build a textured background"
+   },
+   "also": [
+    "texture",
+    "grain",
+    "paper",
+    "background"
+   ],
+   "module": "build"
+  },
+  {
+   "id": "transparency",
+   "title": "Adjust Transparency",
+   "level": "Starter",
+   "time": "2 min",
+   "outcome": "Reduce an element’s opacity so overlaid text remains readable.",
+   "when": "Use when a background shape, illustration, or photo competes with the text.",
+   "steps": [
+    "Select the element.",
+    "In the toolbar, select the checkerboard transparency icon.",
+    "Move the slider down to make the element more transparent.",
+    "Use lower opacity for illustrations or images placed behind text."
+   ],
+   "example": {
+    "img": "transparency.webp",
+    "cap": "Transparency control in the toolbar"
+   },
+   "also": [
+    "opacity",
+    "fade",
+    "see through"
+   ],
+   "module": "build"
+  },
+  {
+   "id": "waves",
+   "title": "Add a Wave Band",
+   "level": "Core",
+   "time": "2 min",
+   "outcome": "Add a divider or footer band in the topic color.",
+   "when": "Use when a design needs a divider or decorative footer.",
+   "steps": [
+    "In **Elements**, search for wave and open **Graphics**.",
+    "Add a wave or curved band to the page.",
+    "Recolor it to the topic color.",
+    "Move the band behind the content and use it as a divider or footer without competing with the text."
+   ],
+   "example": {
+    "img": "waves.webp",
+    "cap": "Wave band recolored with an approved brand color"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-openhouse.jpg",
+     "cap": "Student Mental Health Hub Open House flyer"
+    }
+   ],
+   "also": [
+    "wave",
+    "divider",
+    "band",
+    "footer shape"
+   ],
+   "module": "build"
+  },
+  {
+   "id": "align-layers",
+   "title": "Arrange, Align, and Layer Elements",
+   "level": "Core",
+   "time": "4 min",
+   "outcome": "Align elements, even out spacing, and set the stacking order.",
+   "when": "Use when a design feels uneven. Check alignment and spacing before adding or changing elements.",
+   "principle": "alignment",
+   "steps": [
+    "Select the elements, then choose **Position → Arrange**.",
+    "Align the elements to a shared edge or center, then make the gaps consistent.",
+    "Use **Forward**, **Backward**, **To front**, and **To back** to set the stacking order.",
+    "Use the **Layers** tab to review the full stack on a complex page."
+   ],
+   "example": {
+    "img": "position.webp",
+    "cap": "Position → Arrange controls alignment, order, and layers"
+   },
+   "mcq": {
+    "q": "A row of details looks uneven. What should you try first?",
+    "options": [
+     "Add more color",
+     "Make the text bigger",
+     "Line them up and even out the gaps"
+    ],
+    "answer": 2,
+    "why": "Align the elements and make the spacing consistent. Uneven edges and gaps create visual disorder.",
+    "whyWrong": "Adding color or increasing type size adds more visual weight. Align the elements and even out the gaps first.",
+    "src": "Build a piece from scratch · Arrange, align, and layer"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-programs.jpg",
+     "cap": "Programs overview poster"
+    },
+    {
+     "id": "w2",
+     "img": "work-dropin.jpg",
+     "cap": "Drop-in events quarter sheet"
+    }
+   ],
+   "also": [
+    "align",
+    "spacing",
+    "layers",
+    "arrange",
+    "position",
+    "messy",
+    "order",
+    "stack"
+   ],
+   "module": "build"
+  },
+  {
+   "id": "adv-layouts",
+   "title": "Organize Complex Information",
+   "level": "Level-up",
+   "time": "5 min",
+   "when": "Use for event schedules, carousels, or other content with several equal items.",
+   "principle": "whitespace",
+   "steps": [
+    "Group the content into equal rounded panels, with one item per panel.",
+    "Arrange the panels in a clear reading order beginning at the top left.",
+    "Use consistent spacing between panels.",
+    "Use panels to make a long list easy to scan while scrolling."
+   ],
+   "example": {
+    "img": "WEEK.jpg",
+    "cap": "Multiple items arranged in equal panels"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-wiscwelcome.jpg",
+     "cap": "Wisconsin Welcome programming poster"
+    },
+    {
+     "id": "w2",
+     "img": "work-programs.jpg",
+     "cap": "Programs overview poster"
+    },
+    {
+     "id": "w3",
+     "img": "work-dropin.jpg",
+     "cap": "Drop-in events quarter sheet"
+    }
+   ],
+   "also": [
+    "carousel",
+    "panels",
+    "week of events",
+    "grid",
+    "lots of information"
+   ],
+   "module": "build"
+  },
+  {
+   "id": "accommodation-statement",
+   "title": "Add the Accommodation Statement",
+   "level": "Starter",
+   "time": "3 min",
+   "outcome": "Add the approved accommodation statement to every public-facing piece.",
+   "when": "Use on every public-facing flyer, post, sign, or email blast.",
+   "steps": [
+    "Add a text box below the event details near the bottom of the design.",
+    "Paste this statement exactly: \"To request a disability-related accommodation, contact accessibility@badgersupports.org. To guarantee arrangements, please request at least 3 days before the event.\" Do not change the address, lead time, or wording.",
+    "Set the statement in Montserrat at the same size as the event details. Use at least 30 pt on a screen graphic.",
+    "Place the statement on cream or charcoal and use the accessibility checker to confirm contrast."
+   ],
+   "rule": {
+    "title": "Use the Exact Approved Statement",
+    "body": "Use the approved accommodation statement exactly as written on every public-facing piece. The email address and three-day lead time must remain unchanged. Adjust the size and color as needed without rewriting the statement."
+   },
+   "mcq": {
+    "q": "Which accommodation statement should you use?",
+    "options": [
+     "The approved statement, used exactly as written",
+     "Write it in your own words to fit the space",
+     "The version on the last flyer you saw"
+    ],
+    "answer": 0,
+    "why": "Use the approved statement exactly as written because it contains the official email address and lead time.",
+    "whyWrong": "Do not rewrite the statement or copy an older version. Use the current approved wording with the official email address and lead time.",
+    "src": "Get it out the door · Add the accommodation statement"
+   },
+   "also": [
+    "accommodation",
+    "accessibility statement",
+    "disability",
+    "access",
+    "required text",
+    "disclaimer"
+   ],
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-openhouse.jpg",
+     "cap": "Student Mental Health Hub Open House flyer"
+    },
+    {
+     "id": "w2",
+     "img": "work-dropin.jpg",
+     "cap": "Drop-in events quarter sheet"
+    }
+   ],
+   "module": "ship",
+   "rulePosition": "before"
+  },
+  {
+   "id": "asm-logo",
+   "title": "Add the ASM Logo and Disclaimer",
+   "level": "Starter",
+   "time": "3 min",
+   "outcome": "Credit GSSF funding correctly on every funded public-facing piece.",
+   "when": "Use on every public-facing flyer, post, sign, or email blast.",
+   "steps": [
+    "In the left rail, select **Brand → Icons**, then place the ASM asset near the bottom edge.",
+    "Keep the logo and disclaimer together and scale them as one asset.",
+    "Confirm that the disclaimer remains legible after every layout or size change.",
+    "If the disclaimer is unreadable, enlarge the asset and reduce another element."
+   ],
+   "rule": {
+    "title": "Keep the Logo and Disclaimer Together",
+    "body": "Every public-facing piece must include the ASM funding logo and its disclaimer at a legible size. The asset credits the Student Segregated Fees allocated by the Student Services Finance Committee, a branch of the Associated Students of Madison."
+   },
+   "example": {
+    "img": "asm.webp",
+    "cap": "ASM funding logo in Brand → Icons"
+   },
+   "mcq": {
+    "q": "After resizing a flyer into a Story, the ASM disclaimer is unreadable. What should you do?",
+    "options": [
+     "Leave it, the logo is still there",
+     "Scale the logo and line back up until the line reads",
+     "Delete the line and keep the logo"
+    ],
+    "answer": 1,
+    "why": "Scale the logo and disclaimer together until both are legible.",
+    "whyWrong": "The disclaimer must remain legible. Scale the full asset up and make room elsewhere in the layout.",
+    "src": "Get it out the door · Add the ASM logo and disclaimer"
+   },
+   "also": [
+    "asm",
+    "funding",
+    "disclaimer",
+    "grant",
+    "gssf",
+    "seg fees",
+    "credit",
+    "associated students"
+   ],
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-programs.jpg",
+     "cap": "Programs overview poster"
+    },
+    {
+     "id": "w2",
+     "img": "work-dropin.jpg",
+     "cap": "Drop-in events quarter sheet"
+    }
+   ],
+   "module": "ship",
+   "rulePosition": "before"
+  },
+  {
+   "id": "accessibility",
+   "title": "Check Design Accessibility",
+   "level": "Starter",
+   "time": "3 min",
+   "when": "Use as the final review before a design is published.",
+   "principle": "contrast",
+   "steps": [
+    "Select **File**, then **Accessibility**, then **Check design accessibility**.",
+    "Review the checker’s contrast and alt-text findings, then correct them in the open panel.",
+    "Set text semantics so screen readers identify headings correctly.",
+    "Reduce motion when the design contains substantial movement."
+   ],
+   "rule": {
+    "title": "Meet Accessibility Requirements",
+    "body": "Text must have at least 4.5:1 contrast against its background. Large text—18 pt or larger, or 14 pt bold or larger—must have at least 3:1 contrast. These contrast thresholds do not replace the 30 pt house minimum for body text on screen. Digital materials must follow the UW–Madison Digital Accessibility Policy, and GSSF-funded programs must remain open to all students. Add alt text to every image by selecting the image, then **Alt text**. Ask Engagement for help with issues you cannot resolve."
+   },
+   "example": {
+    "img": "accessibility.webp",
+    "cap": "File → Accessibility → Check design accessibility"
+   },
+   "mcq": {
+    "q": "Where is Canva’s accessibility checker?",
+    "options": [
+     "Under Share",
+     "Canva doesn't have one",
+     "File → Accessibility"
+    ],
+    "answer": 2,
+    "why": "Select **File → Accessibility → Check design accessibility**. The checker reports contrast issues and missing alt text.",
+    "whyWrong": "Canva does have an accessibility checker. It is not in the sharing controls — those decide who can open a design, not what the design does for a screen reader.",
+    "src": "Get it out the door · Check accessibility"
+   },
+   "also": [
+    "contrast",
+    "alt text",
+    "wcag",
+    "screen reader",
+    "checker",
+    "ratio",
+    "legibility"
+   ],
+   "module": "ship",
+   "rulePosition": "before",
+   "outcome": "Run the accessibility checker and resolve identified issues before publication."
+  },
+  {
+   "id": "share-comment",
+   "title": "Share a Design for Review",
+   "level": "Starter",
+   "time": "2 min",
+   "when": "Use before publication when the design needs review or feedback.",
+   "steps": [
+    "Select **Share**, then copy the link or add a teammate.",
+    "Keep link access restricted unless the design is approved for public distribution.",
+    "Ask reviewers to pin comments directly to the relevant element in Canva.",
+    "Save drafts and finished designs to drive.badgersupports.org rather than a personal Drive so the team retains access."
+   ],
+   "note": {
+    "kind": "tip",
+    "body": "For prepublication feedback, share the design link and identify what you want reviewed."
+   },
+   "example": {
+    "img": "WORK2.jpg",
+    "cap": "Canva design shared for review"
+   },
+   "try": {
+    "label": "Open the Shared Drive",
+    "url": "https://drive.badgersupports.org"
+   },
+   "also": [
+    "share",
+    "review",
+    "comment",
+    "feedback",
+    "shared drive",
+    "restricted",
+    "save",
+    "where do files go"
+   ],
+   "module": "ship"
+  },
+  {
+   "id": "approval",
+   "title": "Get Approval Before Publishing",
+   "level": "Starter",
+   "time": "3 min",
+   "outcome": "Send a finished design through the required review and publishing process.",
+   "when": "Use for every public-facing flyer, post, email blast, or sign.",
+   "steps": [
+    "Finish the design and run the accessibility checker.",
+    "Select **Share**, copy the link, and send it to Engagement with the purpose and destination.",
+    "Send print pieces through the same review before printing.",
+    "Engagement and the Executive team approve and distribute public-facing materials. Do not publish the piece yourself."
+   ],
+   "note": {
+    "kind": "tip",
+    "body": "Send early designs for review as part of the standard publishing process. For review questions, statements, or interview requests, contact directors@badgersupports.org."
+   },
+   "try": {
+    "label": "Open the Style Guide",
+    "url": "https://style.badgersupports.org"
+   },
+   "mcq": {
+    "q": "A flyer is ready for a 50-copy print run. What should happen first?",
+    "options": [
+     "Send the link to Engagement, because printing is publishing too",
+     "Print them, review is for social posts",
+     "Print a test copy, then send that for review"
+    ],
+    "answer": 0,
+    "why": "Send the design for review before printing. Printing counts as publishing, and changes are easier before the full run.",
+    "whyWrong": "Review must happen before the print run. A paid proof is too late to discover required changes.",
+    "src": "Get it out the door · Get it approved before it goes out"
+   },
+   "also": [
+    "approve",
+    "approval",
+    "sign off",
+    "who approves",
+    "engagement",
+    "publish",
+    "before it goes out",
+    "media request"
+   ],
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-wiscwelcome.jpg",
+     "cap": "Wisconsin Welcome programming poster"
+    },
+    {
+     "id": "w2",
+     "img": "work-uhs.jpg",
+     "cap": "UHS staff intro flyer"
+    }
+   ],
+   "module": "ship",
+   "before": "All public materials must follow the Style Guide at style.badgersupports.org."
+  },
+  {
+   "id": "export",
+   "title": "Export the Correct File Type",
+   "level": "Starter",
+   "time": "2 min",
+   "outcome": "Download the design in the format required by its destination.",
+   "when": "Use after approval, before sending a design online or to a printer.",
+   "steps": [
+    "Select **Share → Download**.",
+    "For screens, including Instagram or webpage graphics, choose **PNG**.",
+    "For print or an emailed slide deck, choose **PDF Print**.",
+    "For print, confirm that the file is set to 300 dpi."
+   ],
+   "example": {
+    "img": "STICKER.jpg",
+    "cap": "Print designs exported as PDF Print at 300 dpi"
+   },
+   "mcq": {
+    "q": "Which file type should you send to a printer?",
+    "options": [
+     "PNG",
+     "PDF Print",
+     "JPG, small size"
+    ],
+    "answer": 1,
+    "why": "Use PDF Print because it preserves the resolution and color required for printing.",
+    "whyWrong": "PNG and JPG are screen formats and may appear soft in print. Use PDF Print.",
+    "src": "Get it out the door · Export the right file"
+   },
+   "also": [
+    "download",
+    "png",
+    "pdf",
+    "dpi",
+    "print",
+    "file format",
+    "save as"
+   ],
+   "module": "ship"
+  },
+  {
+   "id": "postering",
+   "title": "Post a Printed Flyer",
+   "level": "Starter",
+   "time": "3 min",
+   "outcome": "Post an approved flyer in permitted locations and formats.",
+   "when": "Use after the flyer is approved and printed.",
+   "steps": [
+    "Use clearly marked, designated bulletin boards. Unmarked departmental boards are not public posting areas.",
+    "Place one copy in each designated area.",
+    "Do not post on walls, buildings, poles, benches, bins, fences, trees, sidewalks, stairs, or Bascom Hill.",
+    "Obtain separate approval from University Housing or the Wisconsin Union before posting in residence halls, Memorial Union, or Union South."
+   ],
+   "note": {
+    "kind": "note",
+    "body": "Do not place posters on sidewalks. Chalking requires water-soluble chalk on rain-exposed surfaces. Never remove, cover, or tamper with another posting."
+   },
+   "mcq": {
+    "q": "You have ten flyers for a busy building. Where should you place them?",
+    "options": [
+     "One on every board you can find, including the departmental ones",
+     "Several on the biggest board so it gets seen",
+     "One copy per designated area"
+    ],
+    "answer": 2,
+    "why": "Place one copy in each designated area to extend reach and keep the boards usable.",
+    "whyWrong": "Use only designated posting areas and place one copy in each. Multiple copies or unauthorized boards may cause the flyers to be removed.",
+    "src": "Get it out the door · Put up a printed flyer"
+   },
+   "also": [
+    "poster",
+    "postering",
+    "flyer",
+    "bulletin board",
+    "chalking",
+    "chalk",
+    "where can i put",
+    "tape"
+   ],
+   "module": "ship"
+  },
+  {
+   "id": "photos",
+   "title": "Add and Edit Photos",
+   "level": "Starter",
+   "time": "4 min",
+   "outcome": "Add an approved event photo and crop it around the subject.",
+   "when": "Use when a design features a real Badger Supports event photo.",
+   "steps": [
+    "Add the photo to the page, select it, and choose **Edit**.",
+    "Use **Edit** for adjustments, filters, cropping, and Background Remover. Use **Effects** for shadows and outlines.",
+    "Crop around the subject and apply a consistent corner radius if needed.",
+    "Check that the subject remains clear at thumbnail size."
+   ],
+   "example": {
+    "img": "editphoto.webp",
+    "cap": "Select a photo, then open Edit for photo tools"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-openhouse.jpg",
+     "cap": "Student Mental Health Hub Open House flyer"
+    },
+    {
+     "id": "w2",
+     "img": "work-dropin.jpg",
+     "cap": "Drop-in events quarter sheet"
+    }
+   ],
+   "note": {
+    "kind": "note",
+    "title": "Use Approved Photos",
+    "body": "Use photos from the shared event-photo folder because they are cleared for publication. Send personal or texted photos to Engagement for review before using them."
+   },
+   "also": [
+    "image",
+    "picture",
+    "crop",
+    "consent",
+    "permission",
+    "privacy",
+    "people",
+    "faces"
+   ],
+   "module": "photos"
+  },
+  {
+   "id": "background-remover",
+   "title": "Remove a photo background",
+   "level": "Core",
+   "time": "4 min",
+   "outcome": "Remove a photo background and layer the subject into a design.",
+   "when": "Use when a person or object needs to appear on a new background.",
+   "principle": "whitespace",
+   "steps": [
+    "Select the photo, then **Edit**, then **Background Remover**.",
+    "Review the automatic background removal.",
+    "Move the cutout onto the design.",
+    "Create depth by placing larger shapes behind the subject and smaller elements in front."
+   ],
+   "note": {
+    "kind": "note",
+    "body": "Background Remover may lose fine details or low-contrast edges, such as hair against a pale wall. Zoom in and review the edge before continuing."
+   },
+   "notUse": "Do not use this on the hand logo. Add the transparent version from the Brand Kit.",
+   "example": {
+    "img": "bgremover.webp",
+    "cap": "Background Remover in the photo Edit panel"
+   },
+   "try": {
+    "label": "Open the Team Canva",
+    "url": "https://canva.badgersupports.org"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-openhouse.jpg",
+     "cap": "Student Mental Health Hub Open House flyer"
+    },
+    {
+     "id": "w2",
+     "img": "work-peergroup.jpg",
+     "cap": "Peer support group welcome flyer"
+    }
+   ],
+   "also": [
+    "cut out",
+    "cutout",
+    "remove background",
+    "transparent",
+    "bg remover"
+   ],
+   "module": "photos"
+  },
+  {
+   "id": "eraser",
+   "title": "Erase Part of a Photo",
+   "level": "Core",
+   "time": "3 min",
+   "outcome": "Remove one object from a photo without changing the remaining image.",
+   "when": "Use to remove a stray object or unwanted background detail.",
+   "steps": [
+    "Select the photo, then open **Eraser** in the toolbar.",
+    "Use **Magic Eraser** to brush over and remove a detected object.",
+    "Use **Pixel Eraser** for precise manual removal along detailed edges.",
+    "Zoom in and clean up any remaining edge artifacts."
+   ],
+   "example": {
+    "img": "eraser.webp",
+    "cap": "Magic Eraser and Pixel Eraser"
+   },
+   "mcq": {
+    "q": "Which eraser should you use to clean up a detailed edge by hand?",
+    "options": [
+     "Pixel Eraser",
+     "Magic Eraser",
+     "Neither handles edges"
+    ],
+    "answer": 0,
+    "why": "Use Pixel Eraser for precise manual control along an edge.",
+    "whyWrong": "Removing a whole detected object in one go is the opposite of cleaning up an edge by hand, and hand control over individual pixels is exactly what one of these tools offers.",
+    "src": "Put photos to work · Erase part of a photo"
+   },
+   "also": [
+    "erase",
+    "magic eraser",
+    "pixel eraser",
+    "delete part"
+   ],
+   "module": "photos"
+  },
+  {
+   "id": "recolor",
+   "title": "Recolor with the Brand Palette",
+   "level": "Core",
+   "time": "3 min",
+   "when": "Use when an illustration or suitable photo should match the topic color.",
+   "principle": "color",
+   "steps": [
+    "For a shape or illustration, select its color swatch and choose the topic color.",
+    "For a photo, select **Edit → Filters → Duotone**.",
+    "Set Highlights and Shadows to two approved brand colors.",
+    "Confirm that the subject remains recognizable at thumbnail size."
+   ],
+   "notUse": "Do not use Duotone when accurate skin tones are important. The effect reduces the image to two colors.",
+   "example": {
+    "img": "duotone.webp",
+    "cap": "Duotone effect using two brand colors"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-programs.jpg",
+     "cap": "Programs overview poster"
+    },
+    {
+     "id": "w2",
+     "img": "work-wiscwelcome.jpg",
+     "cap": "Wisconsin Welcome programming poster"
+    }
+   ],
+   "also": [
+    "duotone",
+    "recolour",
+    "filter",
+    "tint",
+    "skin tone"
+   ],
+   "module": "photos"
+  },
+  {
+   "id": "frames",
+   "title": "Fit a Photo into a Frame",
+   "level": "Core",
+   "time": "2 min",
+   "outcome": "Display a photo in a shape without altering the source file.",
+   "when": "Use when a photo needs a shape other than a rectangle.",
+   "steps": [
+    "In **Elements**, open **Frames**.",
+    "Add a frame shape, such as a circle, arch, or heart.",
+    "Drag the photo into the frame to crop it to that shape.",
+    "Resize or reposition the frame while the photo remains masked inside it."
+   ],
+   "example": {
+    "img": "frames.webp",
+    "cap": "Photo placed inside a shaped frame"
+   },
+   "also": [
+    "frame",
+    "mask",
+    "crop to shape",
+    "circle photo"
+   ],
+   "module": "photos"
+  },
+  {
+   "id": "color-overlay",
+   "title": "Place Text over a Photo",
+   "level": "Core",
+   "time": "3 min",
+   "when": "Use when text must remain readable over a busy photo.",
+   "principle": "contrast",
+   "steps": [
+    "Set the photo as the page background.",
+    "Place a rectangle over the photo or apply the photo’s color overlay.",
+    "Apply a brand color at 30–50% opacity so the photo remains visible without competing with the text.",
+    "Place the text above the overlay, then use the accessibility checker to confirm contrast."
+   ],
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-openhouse.jpg",
+     "cap": "Student Mental Health Hub Open House flyer"
+    }
+   ],
+   "also": [
+    "overlay",
+    "text over photo",
+    "readable on photo",
+    "scrim"
+   ],
+   "module": "photos"
+  },
+  {
+   "id": "text-effects",
+   "title": "Add text effects",
+   "level": "Core",
+   "time": "3 min",
+   "when": "Use when a label or date needs contrast over a photo.",
+   "steps": [
+    "Select the text, then **Effects**.",
+    "Use **Background** to place a rounded color panel behind the text.",
+    "Use **Outline** to keep text readable over a busy photo.",
+    "Use **Curve** to bend text along an arc."
+   ],
+   "example": {
+    "img": "texteffects.webp",
+    "cap": "Outline and Background text effects"
+   },
+   "also": [
+    "outline text",
+    "curve",
+    "text background",
+    "effects"
+   ],
+   "module": "details"
+  },
+  {
+   "id": "shape-effects",
+   "title": "Add a Shadow or Glow",
+   "level": "Core",
+   "time": "3 min",
+   "outcome": "Add depth to a shape without making the effect dominant.",
+   "when": "Use when a flat shape needs depth without another element.",
+   "steps": [
+    "Select the shape, then **Effects**.",
+    "Compare **Drop**, **Glow**, and **Echo** against the full design.",
+    "Set the direction, offset, and brand color.",
+    "Use low opacity and soft blur so the depth is more noticeable than the effect."
+   ],
+   "example": {
+    "img": "shapeeffects.webp",
+    "cap": "Drop, Glow, and Echo effects"
+   },
+   "also": [
+    "shadow",
+    "glow",
+    "drop shadow",
+    "echo",
+    "depth"
+   ],
+   "module": "details"
+  },
+  {
+   "id": "outline",
+   "title": "Outline an Element",
+   "level": "Core",
+   "time": "2 min",
+   "outcome": "Add a clean edge that separates an element from its background.",
+   "when": "Use when an icon, arrow, or shape disappears into a busy background.",
+   "steps": [
+    "Select the element, then open **Effects**.",
+    "Choose **Outline**.",
+    "Set the outline size and choose an approved brand color.",
+    "Use outlines to separate arrows, icons, and shapes from busy backgrounds."
+   ],
+   "example": {
+    "img": "outline.webp",
+    "cap": "Effects → Outline with a brand color"
+   },
+   "also": [
+    "stroke",
+    "edge",
+    "border on element"
+   ],
+   "module": "details"
+  },
+  {
+   "id": "strokes",
+   "title": "Add a border",
+   "level": "Core",
+   "time": "2 min",
+   "when": "Use when a shape or panel needs a defined edge.",
+   "steps": [
+    "Select the shape.",
+    "Select the border-style control in the toolbar.",
+    "Choose a line style and set the stroke weight.",
+    "Apply a border color from the brand palette."
+   ],
+   "example": {
+    "img": "strokes.webp",
+    "cap": "Border style and stroke-weight controls"
+   },
+   "also": [
+    "border",
+    "line style",
+    "stroke weight"
+   ],
+   "module": "details"
+  },
+  {
+   "id": "corners",
+   "title": "Round the corners",
+   "level": "Core",
+   "time": "2 min",
+   "outcome": "Round panel or image corners consistently across a design.",
+   "when": "Use when a photo or panel looks sharper than the surrounding elements.",
+   "steps": [
+    "Select the shape.",
+    "Select the corner-rounding control in the toolbar.",
+    "Adjust the radius with the slider.",
+    "Use the same radius on every panel in a set."
+   ],
+   "example": {
+    "img": "corners.webp",
+    "cap": "Corner-rounding control"
+   },
+   "also": [
+    "rounded",
+    "radius",
+    "round corners"
+   ],
+   "module": "details"
+  },
+  {
+   "id": "pen-tool",
+   "title": "Draw with the Pen Tool",
+   "level": "Level-up",
+   "time": "3 min",
+   "outcome": "Draw a custom arrow, underline, or highlight.",
+   "when": "Use when Elements does not include the mark you need.",
+   "steps": [
+    "In **Elements**, open **Lines & shapes** and select **Draw**.",
+    "Choose a brush and an approved brand color.",
+    "Draw the mark in one pass and retain a natural hand-drawn variation.",
+    "Move the mark behind or in front of the text based on what it indicates."
+   ],
+   "example": {
+    "img": "READ.webp",
+    "cap": "Hand-drawn mark directing attention"
+   },
+   "also": [
+    "draw",
+    "pen",
+    "brush",
+    "arrow",
+    "underline",
+    "highlight"
+   ],
+   "module": "details"
+  },
+  {
+   "id": "qr-code",
+   "title": "Create a QR Code",
+   "level": "Core",
+   "time": "3 min",
+   "outcome": "Add a branded, scannable QR code to a printed design.",
+   "when": "Use when a printed flyer or sign should link to an online resource.",
+   "steps": [
+    "In the left rail, select **Apps → QR code**.",
+    "Paste the short destination link, such as join.badgersupports.org.",
+    "Open **Customize** and set the foreground color, background color, and margin.",
+    "Generate the code, then print the destination link directly below it."
+   ],
+   "note": {
+    "kind": "note",
+    "body": "Include the printed destination link with every QR code. It is part of the same public-facing checklist as the ASM logo and accommodation statement."
+   },
+   "example": {
+    "img": "qrcustomize.webp",
+    "cap": "QR code foreground, background, and margin controls"
+   },
+   "mcq": {
+    "q": "What should accompany every printed QR code?",
+    "options": [
+     "Just the code",
+     "The link, printed underneath",
+     "A second code"
+    ],
+    "answer": 1,
+    "why": "Print the destination link below the code so people can identify or enter it without scanning.",
+    "whyWrong": "A printed link supports people who cannot or prefer not to scan and identifies the destination.",
+    "src": "Reach further · Make a QR code"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-openhouse.jpg",
+     "cap": "Student Mental Health Hub Open House flyer"
+    },
+    {
+     "id": "w2",
+     "img": "work-dropin.jpg",
+     "cap": "Drop-in events quarter sheet"
+    }
+   ],
+   "also": [
+    "qr",
+    "scan",
+    "short link",
+    "link under code"
+   ],
+   "module": "further"
+  },
+  {
+   "id": "resize",
+   "title": "Resize for Another Format",
+   "level": "Core",
+   "time": "4 min",
+   "outcome": "Adapt an approved design to another format without rebuilding it.",
+   "when": "Use when a flyer must also become a Story, post, or other format.",
+   "steps": [
+    "Select **Resize**, then choose Social media, Print, or Custom size.",
+    "Choose **Copy & resize** to preserve the original design.",
+    "Review and adjust the layout after Canva rescales the elements.",
+    "Recheck safe zones for the new format. For a Story, keep the top ~220 px and bottom ~450 px clear."
+   ],
+   "note": {
+    "kind": "note",
+    "body": "Increase text that becomes too small after resizing a print design for social media. Body text on screen must remain at least 30 pt."
+   },
+   "example": {
+    "img": "resize.webp",
+    "cap": "Resize → Select a New Size → Copy & Resize"
+   },
+   "try": {
+    "label": "Open the Team Canva",
+    "url": "https://canva.badgersupports.org"
+   },
+   "work": [
+    {
+     "id": "w1",
+     "img": "work-welcomeback.jpg",
+     "cap": "Welcome Back event banner",
+     "wide": true
+    },
+    {
+     "id": "w2",
+     "img": "work-hoofers.jpg",
+     "cap": "Badger Supports × Wisconsin Hoofers banner",
+     "wide": true
+    }
+   ],
+   "also": [
+    "resize",
+    "reformat",
+    "magic switch",
+    "another size"
+   ],
+   "module": "further"
+  },
+  {
+   "id": "safe-zones",
+   "title": "Keep Story Content in the Safe Zone",
+   "level": "Core",
+   "time": "3 min",
+   "outcome": "Keep essential Story content clear of Instagram interface elements.",
+   "when": "Use for every Instagram Story.",
+   "principle": "hierarchy",
+   "steps": [
+    "Create a 1080 × 1920 px Story.",
+    "Keep text and logos outside the top ~220 px and bottom ~450 px, where Instagram displays interface elements.",
+    "Place all essential content in the center safe zone.",
+    "Finish with a clear call to action."
+   ],
+   "example": {
+    "img": "SAFE.webp",
+    "cap": "Shaded bands showing where Instagram overlays its interface"
+   },
+   "mcq": {
+    "q": "Why should the top and bottom of an Instagram Story remain clear?",
+    "options": [
+     "It looks cleaner",
+     "Stories load faster",
+     "Instagram's buttons and caption sit over those areas"
+    ],
+    "answer": 2,
+    "why": "Instagram places buttons and caption elements over those areas, which may cover design content.",
+    "whyWrong": "The safe zones prevent Instagram’s buttons and caption from covering important content.",
+    "src": "Reach further · Keep story text in the safe zone"
+   },
+   "also": [
+    "safe zone",
+    "story",
+    "instagram story",
+    "220",
+    "450",
+    "1080",
+    "1920",
+    "cut off"
+   ],
+   "module": "further"
+  },
+  {
+   "id": "animations",
+   "title": "Animate a story",
+   "level": "Level-up",
+   "time": "3 min",
+   "outcome": "Add subtle motion without distracting from the message.",
+   "when": "Use when a Story or Reel benefits from limited motion.",
+   "steps": [
+    "Select an element or the full page, then choose **Animate**.",
+    "Choose a subtle entrance, such as **Rise** or **Fade**.",
+    "Use a slow animation so the message remains readable at a glance.",
+    "Download an MP4 for a Reel or publish the design as an animated Story."
+   ],
+   "notUse": "Do not animate print designs or text-heavy pieces. Movement can distract from the message.",
+   "example": {
+    "img": "DOGS.jpg",
+    "cap": "Subtle animation on an Instagram Story"
+   },
+   "try": {
+    "label": "Open the Team Canva",
+    "url": "https://canva.badgersupports.org"
+   },
+   "also": [
+    "animate",
+    "motion",
+    "reel",
+    "mp4",
+    "video"
+   ],
+   "module": "further"
+  },
+  {
+   "id": "slides",
+   "title": "Create Announcement Slides",
+   "level": "Level-up",
+   "time": "4 min",
+   "outcome": "Create a short slide deck that remains readable from the back of a lecture hall.",
+   "when": "Use for a class visit or brief announcement.",
+   "steps": [
+    "Select **Create a design → Presentation (16:9)**.",
+    "Use one clear headline, essential details, and a short link.",
+    "Limit the set to three or four slides for a roughly 30-second class visit.",
+    "Present the slides live or download them as a PDF."
+   ],
+   "note": {
+    "kind": "note",
+    "body": "Size slide text like a poster so it is readable from the back of the room."
+   },
+   "also": [
+    "presentation",
+    "deck",
+    "class visit",
+    "announcement"
+   ],
+   "module": "further"
+  }
+ ],
+ "modules": [
+  {
+   "id": "around",
+   "n": 1,
+   "title": "Navigate Canva",
+   "kicker": "Start here",
+   "blurb": "Open the Badger Supports Canva team, find the Brand Kit, and start with an approved template.",
+   "art": "i-core"
+  },
+  {
+   "id": "look",
+   "n": 2,
+   "title": "Use the Badger Supports Style",
+   "kicker": "Brand Style",
+   "blurb": "Use the approved name, marks, typefaces, and illustrations consistently.",
+   "art": "i-brand"
+  },
+  {
+   "id": "build",
+   "n": 3,
+   "title": "Build from Scratch",
+   "blurb": "Set the canvas size, build the background, and establish a clear visual hierarchy.",
+   "art": "i-build",
+   "kicker": "Create Your First Piece"
+  },
+  {
+   "id": "ship",
+   "n": 4,
+   "title": "Prepare for Publication",
+   "kicker": "Ready to Publish",
+   "blurb": "Confirm the four required elements and complete the approval process.",
+   "art": "i-ship"
+  },
+  {
+   "id": "photos",
+   "n": 5,
+   "title": "Work with Photos",
+   "blurb": "Prepare real event photos, clean up edges, and keep overlaid text readable.",
+   "art": "i-camera",
+   "kicker": "Use Real Photos Well"
+  },
+  {
+   "id": "details",
+   "n": 6,
+   "title": "Refine the Details",
+   "blurb": "Refine corners, shadows, and spacing to finish the piece.",
+   "art": "i-detail",
+   "kicker": "Finishing Pass"
+  },
+  {
+   "id": "further",
+   "n": 7,
+   "title": "Explore More Formats",
+   "blurb": "Create Stories, QR codes, resized designs, motion graphics, and slides.",
+   "art": "i-levelup",
+   "kicker": "Beyond Flyers"
+  }
+ ]
+}

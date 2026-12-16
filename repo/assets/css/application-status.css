@@ -1,0 +1,44 @@
+/* Applicant-only status. Uses the existing standalone-page type, colors and controls. */
+main{max-width:42rem}
+.body{text-align:left}
+h1{text-align:center}
+h2{font:700 1.25rem/1.3 "Baloo 2","Montserrat",system-ui,sans-serif;margin:1.2rem 0 .5rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.app-status-summary{font-weight:700}
+.app-status-next{margin:.2rem 0 0}
+.app-status-box{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:1rem 1.1rem;margin:1rem 0}
+.app-status-box h2{margin-top:0}
+.app-status-box dl:last-child,.app-status-box ul:last-child{margin-bottom:0}
+.app-status-next-box{background:rgba(182,0,0,.07);border-color:var(--red-deep)}
+.app-status-next-box .app-status-next{font-size:1.15rem;font-weight:700}
+.app-status-next-date{font-size:1.15rem;font-weight:700;margin:.35rem 0 0}
+.app-status-list{list-style:none;margin:.5rem 0;padding:0;--todo-bg:#FBF1DF;--todo-edge:#E2C9A0;--todo-ink:#8A5A00}
+.app-status-list li{padding:.6rem 0;border-bottom:1px solid var(--line)}
+.app-status-list strong{display:block}
+.app-status-meta{overflow-wrap:anywhere}
+#app-status-record dl{margin:.75rem 0}
+#app-status-record dt{font-weight:700;margin-top:.8rem}
+#app-status-record dd{margin:.2rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#app-status-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+#app-status-actions button{width:auto;margin:0}
+#app-status-actions .quiet{background:var(--card);color:var(--red-deep);border:2px solid var(--red-deep);box-shadow:none}
+#app-status-access{border-top:1px solid var(--line);margin-top:1.2rem;padding-top:.5rem}
+#app-status-message,#app-status-request-message{overflow-wrap:anywhere}
+/* Checklist icons, coloured by status (Nicholas's ruling, 23 November 2026): the
+   item's own icon in an outlined disc; a finished item gains the filled done disc
+   at the row's right edge; an outstanding item's disc takes the app's
+   still-to-come state colours — the --state-todo-* channel (.st-todo, .state-off)
+   at the same values, carried on the list's own rule above because the fold
+   publishes tokens.css only at the app's versioned path, and this page runs on
+   the standalone sheet's tokens. */
+.app-status-list li{display:flex;align-items:center;gap:.75rem}
+.app-status-check-ic{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border:2px solid var(--outline);border-radius:50%;flex:0 0 auto;color:var(--ink)}
+.app-status-check-ic.app-status-todo{background:var(--todo-bg);border-color:var(--todo-edge);color:var(--todo-ink)}
+.app-status-check-ic .ic{width:20px;height:20px}
+.app-status-check-text{flex:1 1 auto}
+.app-status-done{display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--ok);color:#fff;flex:0 0 auto}
+.app-status-done .ic{width:16px;height:16px}
+/* The button row as one consistent row (Nicholas's ruling, 23 November 2026):
+   Open Connect takes the quiet button's exact shape, so the row is one filled
+   button and two matching outlined buttons. */
+#app-status-actions a#app-status-connect{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.75rem 1.1rem;border:2px solid var(--red-deep);border-radius:999px;background:var(--card);color:var(--red-deep);text-decoration:none;box-shadow:none}
+#app-status-actions a#app-status-connect:hover{text-decoration:none}

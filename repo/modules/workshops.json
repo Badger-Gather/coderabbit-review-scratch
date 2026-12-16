@@ -1,0 +1,112 @@
+{
+  "id": "workshops",
+  "title": "Workshops",
+  "provenance": "Transcribed from badgersupports.org/request-a-workshop and its Behind the Workshop pages on 16 August 2026. Every word below is the public page's own wording. When a public page changes, this file is re-transcribed rather than rewritten, so the two never say different things to the same student.",
+  "intro": "Badger Supports provides free workshops on mental health, conflict resolution, allyship, and other topics.",
+  "eligibility": "Available to individuals or student organizations, residence halls, classrooms, and campus departments that primarily serve student audiences.",
+  "accessibility": "Badger Supports value inclusion and access for all participants and are pleased to provide reasonable accommodations for any Badger Support Workshops. Please contact accessibility@badgersupports.org to make a reasonable accommodation request. Requests must be submitted 5 days prior to the workshop.",
+  "accessibilityEmail": "accessibility@badgersupports.org",
+  "requestEntry": "request",
+  "publicEntry": "bss-request-workshop",
+  "items": [
+    {
+      "id": "support-networks",
+      "title": "Building Support Networks",
+      "tagline": "Strengthen the support systems within your group and beyond",
+      "icon": "i-users",
+      "outcomes": [
+        "Identify and grow your personal and group support systems",
+        "Build a culture of care, trust, and connection",
+        "Practice reaching out and showing up for one another"
+      ],
+      "behindUrl": "https://www.badgersupports.org/request-a-workshop/behind-the-workshop/support-networks",
+      "madeBy": "Hannah Olson",
+      "madeByRole": "Programs Coordinator, 2025",
+      "madeWith": "in collaboration with the 2025-2026 Badger Supports Programs Team",
+      "line": "Creating a foundation for personal growth, resilience, and long-term success.",
+      "quote": "Coming into college, I had heard some cliche advice about growing support networks, but I didn't know how to implement it. After completing this workshop, I hope participants are able to identify different types of support in their own lives and use the advice to grow their own support networks. Everyone needs to know that it is okay to ask for support in all different aspects of their lives and to learn how to do so from the workshop.",
+      "slideTitle": "The Circle of Support",
+      "slideNote": "It visually represents how different types of support connect to form your overall network, placing you at the center and showing the many people, communities, and resources that surround and strengthen you.",
+      "contributors": [
+        "Lucy Heideman — Managing Director, Programs Director, 2025",
+        "Liana Dilauro — Programs Coordinator, 2025",
+        "Michelle Ren — Programs Coordinator, 2025",
+        "Nicholas Sinn — Executive Director, 2025"
+      ]
+    },
+    {
+      "id": "stress-management-self-care",
+      "title": "Stress Management & Self Care",
+      "tagline": "Support your group's well-being by building shared tools and habits",
+      "icon": "i-heart",
+      "outcomes": [
+        "Understand stress and burnout and how they show up across your group",
+        "Learn realistic self-care strategies and practical ways to build healthy habits",
+        "Build group norms that respect boundaries and avoid burnout"
+      ],
+      "behindUrl": "https://www.badgersupports.org/request-a-workshop/behind-the-workshop/stress-management-self-care",
+      "madeBy": "Michelle Ren",
+      "madeByRole": "Programs Coordinator, 2025",
+      "madeWith": "in collaboration with the 2025-2026 Badger Supports Programs Team",
+      "line": "Combating stress through consistent, practical self-care.",
+      "quote": "If there is one thing that I hope participants take away, it is that the best self care strategies are not excessively complicated, expensive, or 'aesthetic.' Instead, self care should take the form of consistent and practical activities that 'fuel' us to engage with stressors in our lives. To this end, self care strategies can be relaxing, but they can also be productive or energizing.",
+      "slideTitle": "Not a Quick Fix",
+      "slideNote": "It emphasises that self care cannot resolve all problems but aids in managing them and preventing burnout.",
+      "contributors": [
+        "Lucy Heideman — Managing Director, Programs Director, 2025",
+        "Liana Dilauro — Programs Coordinator, 2025",
+        "Hannah Olson — Programs Coordinator, 2025",
+        "Nicholas Sinn — Executive Director, 2025"
+      ]
+    },
+    {
+      "id": "self-advocacy",
+      "title": "Self Advocacy",
+      "tagline": "Empower your group members to speak up and support one another",
+      "icon": "i-shield",
+      "outcomes": [
+        "Practice self advocacy skills that improve communication and confidence",
+        "Know your rights and how to advocate for them",
+        "Strengthen your group's ability to navigate challenges together"
+      ],
+      "behindUrl": "",
+      "behindNote": "No Behind the Workshop page has been written for this one yet.",
+      "madeBy": "",
+      "madeByRole": "",
+      "madeWith": "",
+      "line": "",
+      "quote": "",
+      "slideTitle": "",
+      "slideNote": "",
+      "contributors": [],
+      "behindNoteWhy": "Measured 16 August 2026: the address the other three follow returns Not Found. That measurement is for the brief, not for the page."
+    },
+    {
+      "id": "navigating-housing",
+      "title": "Navigating Housing",
+      "tagline": "",
+      "icon": "i-home",
+      "outcomes": [
+        "Feel equipped to explore housing options, compare locations, and make informed choices",
+        "Get comfortable asking landlords and property managers the questions that matter",
+        "Learn the essentials of tenant rights so you can advocate when something doesn't feel right",
+        "Build teamwork skills that help with shared decisions, budgets, and healthy roommate dynamics"
+      ],
+      "behindUrl": "https://www.badgersupports.org/request-a-workshop/behind-the-workshop/navigating-housing",
+      "madeBy": "Nicholas Sinn",
+      "madeByRole": "Board Alumni Advisor",
+      "madeWith": "in partnership with the 2025-2026 Badger Supports Programs Team, delivered by Lucy Heideman",
+      "line": "",
+      "quote": "",
+      "slideTitle": "Can you spot the bedroom window",
+      "slideNote": "A floor plan from his sophomore year. Floor plans show what photographs and staged tours hide — natural light, airflow, whether a closet opens, an interior bedroom, an unclear fire exit.",
+      "contributors": [
+        "Lucy Heideman — Managing Director, Programs Director, 2025",
+        "Erin Warner — Associate Director of UW Housing, 2025"
+      ],
+      "taglineAbsent": "The public page gives this workshop no tagline. Nothing is invented in its place.",
+      "quoteAbsent": "The public page paraphrases him rather than quoting a block. No quotation is assembled."
+    }
+  ],
+  "taglineNote": "Taglines are stored because the public page carries them, and are rendered NOWHERE: his ruling of 16 August 2026 is no description or helper text on the workshop cards."
+}

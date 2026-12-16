@@ -1,0 +1,197 @@
+{
+ "title": "Who to Contact",
+ "note": "Find who handles common Badger Supports questions and requests.",
+ "contacts": [
+  {
+   "id": "c1",
+   "need": "Report a Concern or Mistake",
+   "area": "executive",
+   "match": [
+    "managing director",
+    "executive director"
+   ],
+   "ref": "report-a-concern",
+   "urlLabel": "Open Feedback Form",
+   "tone": "urgent",
+   "role": "the Managing Director",
+   "kind": ""
+  },
+  {
+   "id": "c2",
+   "need": "Media Requests",
+   "area": "executive",
+   "match": [
+    "executive director",
+    "managing director"
+   ],
+   "tone": "comms",
+   "role": "the Executive Director",
+   "kind": ""
+  },
+  {
+   "id": "c3",
+   "need": "Payroll and Timekeeping",
+   "area": "business",
+   "match": [
+    "financial director",
+    "business",
+    "operations"
+   ],
+   "tone": "money",
+   "role": "the Director of Business Development",
+   "kind": ""
+  },
+  {
+   "id": "c5",
+   "need": "Workshop Requests",
+   "area": "programs",
+   "match": [
+    "workshop",
+    "programs"
+   ],
+   "tone": "program",
+   "role": "the Director of Programs",
+   "kind": ""
+  },
+  {
+   "id": "c6",
+   "need": "Craft Night Requests",
+   "area": "programs",
+   "match": [
+    "craft",
+    "programs"
+   ],
+   "tone": "program",
+   "role": "the Director of Programs",
+   "kind": ""
+  },
+  {
+   "id": "c7",
+   "need": "Partnerships and Sponsorships",
+   "area": "business",
+   "match": [
+    "business"
+   ],
+   "tone": "help",
+   "role": "the Director of Business Development",
+   "kind": ""
+  },
+  {
+   "id": "c8",
+   "need": "Peer Support and Facilitation",
+   "area": "wellness",
+   "match": [
+    "Education"
+   ],
+   "tone": "help",
+   "role": "Director of Education",
+   "kind": ""
+  },
+  {
+   "id": "c17",
+   "need": "Professional Development",
+   "area": "wellness",
+   "match": [
+    "advancement"
+   ],
+   "tone": "help",
+   "role": "the Director of Advancement",
+   "kind": "",
+   "_note": "Added 15 September 2026 on Nicholas's instruction: Wellness & Support has three directors and only one of them was reachable from the directorate page. Matched on \"advancement\", which appears in exactly one roster title. Her own description of the post, from badgersupports.org: she strengthens the systems that support peer facilitators, lead peer facilitators and peer support groups."
+  },
+  {
+   "id": "c18",
+   "need": "Skill Building and In-Service Training",
+   "area": "wellness",
+   "match": [
+    "director of development",
+    "development"
+   ],
+   "tone": "help",
+   "role": "the Director of Development",
+   "kind": "",
+   "_note": "Added 15 September 2026, with c17. \"director of development\" comes FIRST because the bare word also appears in \"Director of Business Development\", and matchContact() ranks an earlier keyword above a later one. Her own description of the post, from badgersupports.org: in-service training, leadership growth, and resources that strengthen facilitation and communication."
+  },
+  {
+   "id": "c9",
+   "need": "Brand, Design, and Social Media",
+   "area": "engagement",
+   "match": [
+    "engagement",
+    "communication"
+   ],
+   "tone": "comms",
+   "role": "the Director of Engagement",
+   "kind": ""
+  },
+  {
+   "id": "c12",
+   "need": "Work-Related Injury or Illness",
+   "area": "business",
+   "match": [],
+   "kind": "external",
+   "label": "Elena Quintero",
+   "role": "the listed Badger Supports supervisor",
+   "url": "",
+   "urlLabel": "",
+   "tone": "urgent",
+   "_note": "UW staff, not on the roster. Confirmed as the supervisor of record by Nicholas on 16 October 2026 (his answer to the waiting list); check again at the start of each year. The address is deliberately not committed to this file; set it here in the running site if it should be a link."
+  },
+  {
+   "id": "c13",
+   "need": "Board Advisor",
+   "area": "executive",
+   "match": [
+    "board advisor",
+    "alumni advisor"
+   ],
+   "kind": "",
+   "role": "the Board Advisor",
+   "tone": "help",
+   "_note": "Resolved from the roster by title. Board Advisor and Alumni Advisor are the same post — both titles are matched, and the roster spelling stays as payroll has it. The UHS advisor is a different contact and belongs in its own row."
+  },
+  {
+   "id": "c14",
+   "need": "SPILL",
+   "area": "spill",
+   "match": [
+    "Managing"
+   ],
+   "url": "mailto:confidentialbounce@gmail.com",
+   "urlLabel": "Email the Coordinator",
+   "tone": "urgent",
+   "role": "the SPILL Response Coordinator",
+   "kind": "",
+   "label": "A Spill that Raises a Safety Concern"
+  },
+  {
+   "id": "c15",
+   "need": "Becoming a Student Supporter",
+   "area": "spill",
+   "match": [
+    "managing"
+   ],
+   "url": "https://docs.google.com/document/d/1u3RlD7lHRUs3kwti-NMVi1zaI8xdEEV2TU-JI4jXOvs/edit",
+   "urlLabel": "Read the Overview",
+   "tone": "help",
+   "role": "the SPILL Membership Coordinator",
+   "kind": ""
+  },
+  {
+   "id": "c16",
+   "need": "The SPILL Website or its Forms",
+   "area": "spill",
+   "match": [
+    "spill technical coordinator",
+    "technical coordinator",
+    "technical",
+    "spill"
+   ],
+   "url": "https://thebadgerspill.com",
+   "urlLabel": "Open the Site",
+   "tone": "comms",
+   "role": "the SPILL Technical Coordinator",
+   "kind": ""
+  }
+ ]
+}

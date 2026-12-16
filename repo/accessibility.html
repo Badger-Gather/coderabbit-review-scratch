@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Badger Supports Connect's Accessibility Statement: the standard the site is built to, how it is checked, its known limits, and how to report a barrier.">
+<title>Accessibility Statement · Badger Supports</title>
+<!-- The public Accessibility Statement page: Connect's statement, readable signed out. The application's files are
+     served to a signed-in member only (netlify/functions/app-scripts.mjs), so the legal page the application draws
+     (#/module/legal) cannot be the signed-out answer; this page can. It prints the statement from the same published
+     file the application reads — modules/legal.json, published to the CDN precisely so a signed-out visitor can read
+     it — so the words here and the words a member sees are one text, kept in one place, and edited in the one editor
+     (the statement is part of the legal document a director edits). When that read fails, the page says so and gives
+     the address the statement itself names; it never invents a statement the file did not send. It keeps nothing
+     about the visitor. Badger Supports' own look, from public-sso.css, with accessibility.css for the statement's
+     text. Script and styles are separate files: this site's content policy allows no inline script, and its build
+     refuses inline style blocks. -->
+<link rel="stylesheet" href="assets/css/public-sso.css">
+<link rel="stylesheet" href="assets/css/accessibility.css">
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="band">
+      <img class="logo" src="assets/img/bss-lockup-red.png" width="500" height="295" alt="Badger Supports">
+    </div>
+    <div class="body">
+      <h1 id="a11y-title">Accessibility Statement</h1>
+      <div id="a11y-doc" aria-live="polite">
+        <p class="a11y-loading">Reading the statement…</p>
+      </div>
+      <p class="a11y-failed" id="a11y-failed" hidden>This page could not read the statement just now. To report an
+        accessibility barrier, request a reasonable accommodation, or obtain information in another format, email
+        <a href="mailto:accessibility@badgersupports.org">accessibility@badgersupports.org</a>.</p>
+      <p class="a11y-open"><a href="/">Open Connect</a></p>
+    </div>
+  </div>
+</main>
+<noscript><p class="small">This page needs JavaScript to print the statement. To report an accessibility barrier, email accessibility@badgersupports.org.</p></noscript>
+<script src="assets/js/accessibility.js"></script>
+</body>
+</html>

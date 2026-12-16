@@ -1,0 +1,273 @@
+{
+ "id": "links",
+ "title": "Links",
+ "note": "Find all links at links.badgersupports.org",
+ "noteRef": "links-directory",
+ "_comment": [
+  "`noteRef` names the registry entry the NOTE points at, so the head sentence is a real",
+  "clickable link and the address still has exactly one copy. Drop it and the note paints as",
+  "a plain paragraph — which is what it must never again do by holding an <a> in its text.",
+  "",
+  "ONE ITEM PER TILE. `ref` names a link-registry entry; `children` names the entries folded",
+  "inside it — the board hides those and the list shows them. An item with `group:true` is a",
+  "tile with no destination of its own and carries its own title.",
+  "",
+  "Rewritten 15 August 2026 from the OPS Links Directory (Links tab, the source of truth for",
+  "every short link). categories/tasks/prominent are GONE: the board groups by owning team and",
+  "the list is alphabetical. Colour comes from the registry entry’s `owner`.",
+  "",
+  "`rank` orders the board within a section and is AUTHORED, NOT MEASURED — nothing on this",
+  "board is ordered by what people use, and the wizard is what replaces the guess.",
+  "",
+  "Corrected 16 September 2026. This note used to add 'the site records no click data (framework",
+  "rule 9) and never will', and both halves of that are now wrong. On his instruction that day",
+  "the site records four acts BY NAME, listed in section 2.F of the privacy notice: pressing",
+  "Concerns on Home, pressing Report a Concern, opening a resource from the resource finder, and",
+  "the words typed into that finder's search box. The kinds are USAGE_KINDS in",
+  "netlify/actions/usage.mjs. NONE of them is a link on this board — nothing here is recorded —",
+  "and the half of rule 5 that still stands is the one that matters: a record is written when",
+  "somebody ACTS, never when something is merely shown. `rank` stays authored."
+ ],
+ "defaultView": "board",
+ "items": [
+  {
+   "id": "payroll",
+   "icon": "i-clock",
+   "owner": "everyone",
+   "rank": 0,
+   "ref": "accountability-tracker",
+   "children": [
+    "pay-period-schedule"
+   ]
+  },
+  {
+   "id": "drive",
+   "icon": "i-book",
+   "owner": "everyone",
+   "rank": 1,
+   "ref": "shared-drive"
+  },
+  {
+   "id": "cal",
+   "icon": "i-calendar",
+   "owner": "everyone",
+   "rank": 2,
+   "ref": "cal"
+  },
+  {
+   "id": "agenda",
+   "icon": "i-users",
+   "owner": "everyone",
+   "rank": 3,
+   "ref": "agenda"
+  },
+  {
+   "id": "style",
+   "icon": "i-image",
+   "owner": "engagement",
+   "rank": 4,
+   "ref": "brand-style-guide",
+   "children": [
+    "team-canva",
+    "canva-templates",
+    "email-signature-guide",
+    "printing-folder",
+    "event-photos"
+   ]
+  },
+  {
+   "id": "comms",
+   "icon": "i-chart",
+   "owner": "engagement",
+   "rank": 5,
+   "ref": "comms-dashboard",
+   "children": [
+    "commwb"
+   ]
+  },
+  {
+   "id": "forms",
+   "icon": "i-pencil",
+   "owner": "everyone",
+   "rank": 6,
+   "group": true,
+   "title": "Team forms",
+   "children": [
+    "onboarding-form",
+    "exit",
+    "report-a-concern",
+    "updates",
+    "recommend",
+    "author",
+    "feedback"
+   ]
+  },
+  {
+   "id": "policy",
+   "icon": "i-shield",
+   "owner": "everyone",
+   "rank": 7,
+   "ref": "governing-documents",
+   "children": [
+    "ai"
+   ]
+  },
+  {
+   "id": "budgets",
+   "icon": "i-chart",
+   "owner": "business",
+   "rank": 8,
+   "ref": "budgets"
+  },
+  {
+   "id": "housing",
+   "icon": "i-home",
+   "owner": "programs",
+   "rank": 9,
+   "ref": "housing",
+   "children": [
+    "toolkit"
+   ]
+  },
+  {
+   "id": "vol",
+   "icon": "i-users",
+   "owner": "wellness",
+   "rank": 10,
+   "ref": "vol"
+  },
+  {
+   "id": "references",
+   "icon": "i-book",
+   "owner": "wellness",
+   "rank": 11,
+   "ref": "references"
+  },
+  {
+   "id": "request",
+   "icon": "i-plus",
+   "owner": "programs",
+   "rank": 12,
+   "ref": "request",
+   "children": [
+    "workshops"
+   ]
+  },
+  {
+   "id": "pass",
+   "icon": "i-key",
+   "owner": "everyone",
+   "rank": 13,
+   "ref": "pass"
+  },
+  {
+   "id": "craft",
+   "icon": "i-heart",
+   "owner": "craft",
+   "rank": 14,
+   "ref": "craft"
+  },
+  {
+   "id": "join",
+   "icon": "i-users",
+   "owner": "programs",
+   "rank": 15,
+   "ref": "join",
+   "children": [
+    "apply",
+    "house"
+   ]
+  },
+  {
+   "id": "mhh",
+   "icon": "i-shield",
+   "owner": "programs",
+   "rank": 16,
+   "ref": "mhh",
+   "children": [
+    "access",
+    "locked-out-of-the-hub"
+   ]
+  },
+  {
+   "id": "res",
+   "icon": "i-heart",
+   "owner": "wellness",
+   "rank": 17,
+   "ref": "res"
+  },
+  {
+   "id": "links",
+   "icon": "i-link",
+   "owner": "everyone",
+   "rank": 18,
+   "ref": "links-directory"
+  },
+  {
+   "id": "bizwb",
+   "icon": "i-briefcase",
+   "owner": "business",
+   "rank": 19,
+   "ref": "bizwb"
+  },
+  {
+   "id": "insta",
+   "icon": "i-heart",
+   "owner": "engagement",
+   "rank": 20,
+   "ref": "instagram",
+   "children": [
+    "linkedin"
+   ]
+  },
+  {
+   "id": "cards",
+   "icon": "i-mail",
+   "owner": "programs",
+   "rank": 21,
+   "ref": "cards"
+  },
+  {
+   "id": "referral",
+   "icon": "i-mail",
+   "owner": "wellness",
+   "rank": 22,
+   "ref": "referral"
+  },
+  {
+   "id": "spaces",
+   "icon": "i-pin",
+   "owner": "programs",
+   "rank": 23,
+   "group": true,
+   "title": "Our spaces",
+   "children": [
+    "hearts",
+    "usq",
+    "sac",
+    "mendota"
+   ]
+  },
+  {
+   "id": "fb",
+   "icon": "i-check",
+   "owner": "wellness",
+   "rank": 24,
+   "ref": "fb"
+  },
+  {
+   "id": "exec",
+   "icon": "i-briefcase",
+   "owner": "executive",
+   "rank": 25,
+   "ref": "exec"
+  },
+  {
+   "id": "win",
+   "icon": "i-star",
+   "owner": "everyone",
+   "rank": 26,
+   "ref": "win"
+  }
+ ]
+}

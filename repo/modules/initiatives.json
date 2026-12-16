@@ -1,0 +1,215 @@
+{
+ "id": "initiatives",
+ "title": "Initiatives",
+ "provenance": "Transcribed from badgersupports.org on 27 July 2026. When a public page changes, this page is re-transcribed rather than rewritten, so the two never say different things to the same student.",
+ "items": [
+  {
+   "id": "referral-cards",
+   "title": "Resource Referral Cards",
+   "area": "programs",
+   "accent": {
+    "ink": "#B60000",
+    "tint": "#FADFDA",
+    "dot": "#B60000"
+   },
+   "url": "https://www.badgersupports.org/initiatives/referral-cards",
+   "lede": "Resource Referral Cards are a new initiative from Badger Supports that make it easier to find help on and off campus.",
+   "body": [
+    "Each card highlights a specific type of support, such as mental health, housing, or academics, and includes a QR code that links directly to more detailed resources online."
+   ],
+   "sections": [
+    {
+     "h": "Financial Help",
+     "p": "This resource card reminds students of financial support available on campus, including scholarships, need based aid, and urgent assistance."
+    },
+    {
+     "h": "Navigating Housing",
+     "p": "This resource card helps students identify and access housing related support across multiple stages of the housing process.",
+     "links": [
+      { "label": "Navigating Housing Resources", "url": "https://www.badgersupports.org/request-a-workshop/behind-the-workshop/navigating-housing" }
+     ]
+    },
+    {
+     "h": "333 East Campus Mall",
+     "p": "The Student Services Tower resource card directs Badgers to a centralized directory of services located within the eleven story Student Services Tower at 333 East Campus Mall.",
+     "links": [
+      { "label": "Student Services Tower Directory", "url": "https://www.badgersupports.org/initiatives/student-activity-center" }
+     ]
+    },
+    {
+     "h": "Basic Needs",
+     "p": "The Basic Needs resource card connects students to UW's Basic Needs website, which consolidates information on food security, housing stability, financial assistance, and related supports.",
+     "links": [
+      { "label": "UW Basic Needs Website", "url": "https://basicneeds.students.wisc.edu" }
+     ]
+    }
+   ],
+   "links": [
+    { "label": "Propose a new resource card", "url": "https://forms.gle/eYdEzbosWkjfUQyN8" }
+   ]
+  },
+  {
+   "id": "housing-hub",
+   "title": "Navigating Madison Housing",
+   "area": "programs",
+   "accent": {
+    "ink": "#304674",
+    "tint": "#DCEAF3",
+    "dot": "#304674"
+   },
+   "url": "https://www.badgersupports.org/initiatives/housing-hub",
+   "lede": "Thinking about off-campus housing next year? Welcome to Badger Supports' Housing Hub, a place to get a head start on Madison's early and fast-paced leasing season.",
+   "body": [
+    "We'll cover key timelines, common mistakes to avoid, and what to look for before signing a lease. You'll also learn how to budget, explore roommate options, and ask questions in a peer-led, low-pressure setting."
+   ],
+   "list": {
+    "h": "Topics we cover",
+    "items": ["Budgeting", "Leases", "Timelines", "Pitfalls", "Roommates", "Campus Resource(s)"]
+   },
+   "where": {
+    "h": "Where and when",
+    "place": "Student Activity Center, 333 East Campus Mall, Room 3158",
+    "hours": "Tuesdays & Thursdays 10:00am–6:00pm"
+   },
+   "sections": [
+    {
+     "h": "The Housing Toolkit",
+     "p": "Download it, or pick one up at the Student Mental Health Hub.",
+     "links": [
+      { "label": "Download the Housing Toolkit", "url": "https://drive.google.com/file/d/139i5QjCjKE7pSfHubXFm08wqW8Q7JQJn/view?usp=share_link" },
+      { "label": "Student Mental Health Hub", "url": "https://www.badgersupports.org/about/mh-hub" }
+     ]
+    },
+    {
+     "h": "The resources the page points at",
+     "links": [
+      { "label": "Madison Gas & Electric — estimate energy costs", "url": "https://www.mge.com/my-account/energy-service/estimate-energy-costs" },
+      { "label": "Alliant Energy — average energy use", "url": "https://www.alliantenergy.com/account-and-billing/average-energy-use" },
+      { "label": "City of Madison neighbourhood map", "url": "https://www.cityofmadison.com/dpced/planning/neighborhoods/436/" },
+      { "label": "Student bus pass pickup", "url": "https://transportation.wisc.edu/commuter-solutions/bus/student-bus-pass-program/" },
+      { "label": "Campus Area Housing listings", "url": "https://campusareahousing.wisc.edu/listing" },
+      { "label": "Tenant Resource Center — find housing", "url": "https://www.tenantresourcecenter.org/find_housing" },
+      { "label": "Roommate agreement form (Tenant Resource Center)", "url": "https://d3n8a8pro7vhmx.cloudfront.net/tenantresourcecenter/pages/58/attachments/original/1380043053/roommate_agreement_form.pdf?1380043053" }
+     ]
+    }
+   ],
+   "links": [
+    { "label": "Join a peer-support group", "url": "https://www.badgersupports.org/join/join-a-group" },
+    { "label": "Request a workshop", "url": "https://www.badgersupports.org/request-a-workshop" }
+   ]
+  },
+  {
+   "id": "ribbons",
+   "title": "Colors of Support — Solidarity Ribbons",
+   "area": "wellness",
+   "accent": {
+    "ink": "#B60000",
+    "tint": "#FADFDA",
+    "dot": "#B60000"
+   },
+   "url": "https://www.badgersupports.org/initiatives/ribbons-౨ৎ",
+   "lede": "Colors of Support is a campus-wide ribbon initiative by Badger Supports that brings visibility, connection, and care to UW–Madison.",
+   "body": [
+    "Each ribbon represents a different cause or experience—from mental health and recovery to pride, advocacy, and awareness.",
+    "By picking up and wearing a ribbon, you show solidarity and remind others they are not alone. Display it on your backpack, jacket, or laptop to help fill campus with color and compassion.",
+    {
+     "id": "pickup",
+     "text": "Free ribbons are available at the Student Mental Health Hub, the Student Activity Center, and at some Badger Supports events. Take one, share one, and help spread visible support across campus.",
+     "own": true
+    }
+   ],
+   "sections": [
+    {
+     "h": "Ribbon pickup",
+     "p": "Student orgs, departments, and campus units are welcome to host a ribbon station.",
+     "links": [
+      { "label": "Request a ribbon station near you", "url": "https://forms.gle/GgfggAR7nRVSXrZPA" }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dogs-on-call",
+   "title": "Dogs on Call",
+   "area": "programs",
+   "accent": {
+    "ink": "#B60000",
+    "tint": "#FADFDA",
+    "dot": "#B60000"
+   },
+   "url": "https://www.badgersupports.org/initiatives/dogs-on-call",
+   "lede": "Dogs on Call events are brought to you by Dogs on Call, Inc, and UHS-Prevention.",
+   "body": [],
+   "links": [
+    { "label": "Dogs on Call, Inc", "url": "https://dogsoncall.org" }
+   ]
+  },
+  {
+   "id": "little-hearts",
+   "title": "Little Hearts",
+   "area": "wellness",
+   "url": "https://www.badgersupports.org/initiatives/little-hearts",
+   "lede": "Spreading Kindness, One Heart at a Time",
+   "body": [
+    "Badger Supports is proud to partner with The Little Heart Project — a community-driven initiative that places small hearts in public spaces as random acts of kindness, with the deeper goal of reducing mental illness stigma and preventing suicide."
+   ],
+   "sections": [
+    {
+     "h": "Find us at the Student Activity Center",
+     "p": "We've placed The Little Hearts in the Student Activity Center (SAC). Drop by the Student Mental Health Hub to pick up a heart or a tag, leave a heart for someone else, or learn more about how you can help spread hope and connection across the UW–Madison campus."
+    },
+    {
+     "h": "Join the movement",
+     "items": [
+      "See it. Snap it. Post it. Feel the love. The Little Heart Project encourages you to find a heart, share its story on social media, and help raise awareness.",
+      "Want to get hands-on? The Little Heart Project provides patterns, tags, and resources for creating your own hearts.",
+      "Feeling like you or someone you know could use more support? The project's own site carries a Resources tab with trusted help and information."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-house",
+   "title": "Student Mental Health Open House",
+   "area": "executive",
+   "accent": {
+    "ink": "#346B4F",
+    "tint": "#DDEEE1",
+    "dot": "#346B4F"
+   },
+   "url": "https://www.badgersupports.org/initiatives/open-house",
+   "held": "27 February 2026",
+   "lede": "Badger Supports, the American Foundation for Suicide Prevention at UW–Madison, and EndOverdose, with partners at University Health Services, hosted the first Student Mental Health Hub Open House on 27 February 2026.",
+   "body": [
+    "Students and student-supporting staff came in to explore the space, learn what we offer, and connect with support resources."
+   ],
+   "sections": [
+    {
+     "h": "What ran on the day",
+     "items": [
+      "Resume Review, 1:00–2:00pm — drop-in feedback from a trained peer or a professional, and questions about grad school and career paths.",
+      "Ask KK Kothe, MPH, 2:00–3:00pm — careers in public health and mental health, one to one.",
+      "Bucky Badger, 4:15–5:00pm.",
+      "Ask a Provider with Corinne Werner PsyD, 5:30–7:00pm — research on social media and mental health, and working in the field.",
+      "Ask an MSW student and Counseling Service trainee with Olivia Field, 5:30–7:00pm — training and providing services at UHS, implementing change at an agency, and nature-based wellbeing."
+     ]
+    },
+    {
+     "h": "What was on the tables",
+     "items": [
+      "Adopt a Stress-Cow, or Mini-Duck.",
+      "Do You Love Your ResHall: magnets and buttons.",
+      "RRRR Prevention giveaways.",
+      "Colors of Support, solidarity ribbon making.",
+      "Garden and Wall of Support.",
+      "Free at the Student Mental Health Hub: resource referral cards, Little Hearts crochet hearts, and the Navigating Madison Housing worksheet."
+     ]
+    }
+   ],
+   "links": [
+    { "label": "Directions to the Student Mental Health Hub", "url": "https://www.badgersupports.org/about/mh-hub" }
+   ]
+  }
+ ],
+ "accessNote": "If you need an accommodation to attend an event, email accessibility@badgersupports.org."
+}

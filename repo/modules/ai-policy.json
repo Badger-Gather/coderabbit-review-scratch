@@ -1,0 +1,49 @@
+{
+ "id": "ai-use",
+ "title": "Badger Supports AI Use Policy and Guidelines",
+ "note": "What AI may and may not be used for in Badger Supports work.",
+ "updated": "August 7, 2026 · Version 1.0",
+ "version": "1.0",
+ "effective": "2026-08-07",
+ "reviewNote": "",
+ "sections": [
+  {
+   "id": "purpose",
+   "tone": "info",
+   "h": "Purpose and Rationale",
+   "html": "<p>Badger Supports recognizes the potential of artificial intelligence (AI) and large language models to improve workflow efficiency, particularly for student leaders managing academic and organizational responsibilities. While AI can be a helpful tool for brainstorming, organizing, or accelerating work, it presents distinct risks when used in ways that compromise the authenticity, warmth, and student-centered tone of the organization.</p><p>Badger Supports is rooted in human connection, community care, and the lived experiences of students. AI-generated materials, especially when misused, can appear impersonal or misleading. To maintain the integrity of our voice, and to avoid confusion or misrepresentation of our work, the following guidelines govern the appropriate use of AI.</p>"
+  },
+  {
+   "id": "principles",
+   "tone": "rules",
+   "h": "General Principles",
+   "html": "<p><strong>1. Transparency and Accountability</strong></p><ul><li>AI may be used for brainstorming, drafting, or organizing ideas, but the final product must always be your own.</li><li>All final drafts (communications, materials, or posts) must be personally written or substantially revised by a Badger Supports member.</li></ul><p><strong>2. First Draft, Last Draft Rule</strong></p><ul><li>If AI is used at any stage of content creation, the first and last drafts must be the product of your own thinking. AI should assist, not replace, your voice, insight, or creativity.</li></ul>"
+  },
+  {
+   "id": "prohibited",
+   "tone": "rules",
+   "h": "Prohibited Uses",
+   "html": "<p><strong>1. Image and Visual Representation</strong></p><ul><li>AI must never be used to generate photographs, representations of Badger Supports events, peer-support groups, or people associated with the organization.</li><li>All visual documentation must reflect real, lived experiences, captured by Badger Supports or its members.</li><li>AI-generated imagery may not be used in promotional content, slideshows, or storytelling materials that depict organizational life.</li></ul><p><strong>2. Graphic Design</strong></p><ul><li>Logos, branded visuals, flyers, and design templates must be created or adapted manually using approved tools. AI-generated designs are prohibited to maintain consistent branding and quality.</li><li>Exceptions may apply when using AI to support technical adjustments (e.g., background removal, color correction), but these edits must enhance—not fabricate—real images.</li></ul>"
+  },
+  {
+   "id": "permitted",
+   "tone": "info",
+   "h": "Permitted Uses (with Caution)",
+   "html": "<p><strong>1. Writing Support</strong></p><ul><li>AI may be used to outline ideas, draft agendas, or rephrase logistical content (e.g., meeting summaries, policy documents).</li><li>When using AI in this way, you must revise, personalize, and align the tone with Badger Supports' values: supportive, student-centered, and human.</li></ul><p><strong>2. Brainstorming and Research</strong></p><ul><li>AI may be used to gather examples, outline strategies, or support creative planning (e.g., event ideas, fundraising messages).</li><li>Members should critically assess any content generated to ensure accuracy, tone, and relevance.</li></ul>"
+  },
+  {
+   "id": "tone",
+   "tone": "info",
+   "h": "Tone and Brand Voice",
+   "html": "<ul><li>Badger Supports values communication that is personal, empathetic, and community-driven. AI-generated content often lacks nuance, emotional depth, and authenticity.</li><li>Any use of AI must be accompanied by thoughtful editing that reinforces warmth, clarity, and respect for our audience.</li></ul>"
+  },
+  {
+   "id": "administration",
+   "tone": "rules",
+   "h": "Policy Administration",
+   "html": "<ul><li>Applies to all members, leaders, and contributors to Badger Supports.</li><li>Violations may result in requests to revise content, removal of improperly generated materials, or review by the management team.</li><li>When in doubt, ask: Does this sound like a real person, writing for real students?</li></ul>"
+  }
+ ],
+ "termsTitle": "",
+ "terms": []
+}

@@ -1,0 +1,79 @@
+/* spill-sso.css — the two stand-alone Badger SPILL pages: sign-in (repo/spill-sso.html) and first password
+   (repo/spill-welcome.html). A separate file because this site's build refuses inline <style> in HTML
+   (ops/build_public.mjs).
+   SPILL-SSO-PAGE, 10 October 2026: Badger SPILL's own look (badgerspill.org: cream ground, ink outlines, sky blue
+   and pink, Atkinson Hyperlegible), drawn by the Badger SPILL session. These pages belong to Badger SPILL's
+   sign-in, so they wear its colours rather than the intranet's; --sky is the same mid blue as the intranet's own
+   Badger SPILL panel (--own-spill-tint, components.css). Every text colour measured with the WCAG formula: the
+   lowest is --ink on --sky, the button, at 4.81:1. Taken over with three changes: no text under 14px (the
+   step names, step numbers and the line under the card were 12.5px, 12px and 13.6px), the waiting dots shown and
+   hidden by the script instead of a :has() rule (it cannot tell waiting from a resting message), and the band and
+   .body wrapper on spill-welcome.html, whose card has no padding of its own any more. The font's licence is
+   beside it in assets/fonts/. */
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root { --ink: #2a374b; --bg: #f2ebe1; --card: #fffaf3; --sky: #7aaac6; --pink: #e6a0ca; --link: #1f5a80; --bad: #a1262b; --ok: #256a46; --muted: #4a5568; }
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body { margin: 0; min-height: 100vh; font: 18px/1.5 "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+  background: radial-gradient(circle at 12% 18%, rgba(230,160,202,.28) 0 14rem, transparent 14.1rem),
+              radial-gradient(circle at 88% 82%, rgba(122,170,198,.30) 0 16rem, transparent 16.1rem), var(--bg);
+  display: grid; place-items: center; padding: 1rem; }
+main { width: 100%; max-width: 30rem; }
+.card { background: var(--card); border: 3px solid var(--ink); border-radius: 22px; overflow: hidden; box-shadow: 0 6px 0 var(--ink), 0 26px 50px -24px rgba(42,55,75,.55); }
+.band { background: var(--sky); border-bottom: 3px solid var(--ink); display: grid; place-items: center; padding: 1.1rem 1rem .9rem;
+  background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.18) 0 12px, transparent 12px 24px); }
+.logo { width: 132px; height: 132px; object-fit: contain; display: block; filter: drop-shadow(0 3px 0 rgba(42,55,75,.25)); }
+.steps { list-style: none; margin: 0; padding: 1rem 1rem .2rem; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; font-size: .875rem; font-weight: 700; line-height: 1.2; color: var(--muted); }
+.steps::before { content: ""; position: absolute; top: calc(1rem + .78rem - 1px); left: 16.7%; right: 16.7%; height: 2px; background: rgba(42,55,75,.3); }
+.steps li { display: flex; flex-direction: column; align-items: center; gap: .3rem; text-align: center; position: relative; padding: 0 .2rem; }
+.dot { display: inline-grid; place-items: center; width: 1.55rem; height: 1.55rem; border-radius: 50%; border: 2px solid currentColor; font-size: .875rem; background: var(--card); }
+.steps .done { color: var(--ok); }
+.steps .done .dot { background: var(--ok); border-color: var(--ok); color: #fff; }
+.steps .now { color: var(--ink); }
+.steps .now .dot { background: var(--pink); border-color: var(--ink); }
+.body { padding: .6rem 1.5rem 1.2rem; text-align: center; }
+h1 { font-size: 1.45rem; line-height: 1.25; margin: .4rem 0 .35rem; }
+p { margin: .5rem 0; }
+#spill-sso-status, #spill-welcome-status { color: var(--muted); }
+/* The waiting dots: shown by spill-sso.js only while the page waits (show()'s `wait`), so they never hop under a
+   form somebody is typing into or a message that needs them to act. They stop under reduced motion. */
+.loader { display: flex; justify-content: center; gap: .5rem; margin: 1rem 0 .4rem; }
+.loader span { width: .85rem; height: .85rem; border-radius: 50%; border: 2px solid var(--ink); background: var(--sky); animation: hop 1.1s ease-in-out infinite; }
+.loader span:nth-child(2) { background: var(--pink); animation-delay: .15s; }
+.loader span:nth-child(3) { animation-delay: .3s; }
+@keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-.6rem); } }
+@media (prefers-reduced-motion: reduce) { .loader span { animation: none; } }
+form { text-align: left; margin-top: .6rem; }
+label { display: block; font-weight: 700; margin: .9rem 0 .25rem; }
+input { width: 100%; font: inherit; padding: .65rem .8rem; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); }
+input:focus, button:focus, a:focus { outline: 3px solid var(--link); outline-offset: 2px; }
+button { width: 100%; margin-top: 1.1rem; font: inherit; font-weight: 700; padding: .7rem 1.1rem; border: 3px solid var(--ink); border-radius: 999px; background: var(--sky); color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--ink); }
+button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.err { color: var(--bad); font-weight: 700; }
+.small { font-size: .875rem; color: var(--muted); text-align: center; margin-top: 1rem; }
+a { color: var(--link); font-weight: 700; }
+/* The eye inside the password field (sso-door.js, SIGNIN-PARITY): a button of its own, so it takes none of the Sign in
+   button's shape — no width, margin, fill, border or shadow from the rule above. */
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 3.5rem; }
+.pw-toggle { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 40px; margin: 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--ink); box-shadow: none; }
+.pw-toggle:hover, .pw-toggle:active { background: rgba(0,0,0,.06); transform: translateY(-50%); box-shadow: none; }
+.pw-toggle svg { display: block; }
+button:disabled { cursor: progress; }
+[hidden] { display: none !important; }
+/* GOOGLE-SIGNIN, 30 October 2026 — while Google is the route the logo is the button that reveals the password row for
+   this visit (sso-door.js, signin()). It takes none of the Sign in button's shape, keeps the logo's size and drop
+   shadow, and is at least 44px each way. The quote is Connect's shared list, drawn as text; nothing when there is none.
+   spill-welcome.html shares this file and uses neither class. */
+.logo-slot { display: block; }
+.logo-btn { display: block; width: auto; min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 16px; background: transparent; box-shadow: none; cursor: pointer; color: inherit; }
+.logo-btn:hover, .logo-btn:active { background: transparent; transform: none; box-shadow: none; }
+.logo-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.quote { margin: 1rem 0 0; text-align: center; font-size: 1rem; font-style: italic; color: var(--ink); overflow-wrap: anywhere; }
+/* GOOGLE-SIGNIN, 30 Oct 2026: the reset line, under Sign in and before the password note; data-pw-only keeps it to the
+   password route, and after the button keeps the tab order email, password, Show Password, Sign in. */
+.forgot { margin-top: .75rem; }
+
+/* Entry controls retain their touch targets. */
+button,.btn,[role="button"]{min-height:44px}

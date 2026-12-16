@@ -1,0 +1,522 @@
+/* ============================================================================
+   BASE — reset, document type, headings, links, focus, motion, targets.
+   Badger Supports Intranet. Written 11 August 2026 (REBUILD wave 1, IMP-2).
+
+   Load order is tokens.css → base.css → components.css → pages.css.
+   Nothing here is a component. Nothing here declares a colour, a size or a
+   duration as a literal: every value is a token from tokens.css.
+
+   THE TWO DEFECTS THIS FILE EXISTS TO CLOSE
+   -----------------------------------------
+   1. events-overhaul-v6.html has exactly ONE :focus rule in 29,924 bytes of CSS.
+      A keyboard user cannot see where they are. Focus is handled here, once, for
+      everything interactive, and every component inherits it.
+   2. Forty-plus rendered controls measure under 44px across the prototypes. The
+      minimum target is expressed HERE, once, so a component has to opt out on
+      purpose rather than fall under it by accident.
+   ============================================================================ */
+
+/* ============================================================================
+   THE LEGACY GATE — added by WAVE D, 11 August 2026, when this file was wired
+   into repo/index.html for the first time.
+
+   WHY IT EXISTS. This file is a DOCUMENT-LEVEL RESET: it styles h1–h6, p, ul,
+   ol, img, svg, table, hr, a, button and select by element name. intranet.css,
+   which loads after it, wins every property the two both declare — but a reset
+   does most of its work in properties the old stylesheet never declares at all,
+   and those land. Measured in headless Chromium at 1280 and 390 across ten
+   routes: with this file ungated, EVERY ONE of the twenty screens changed
+   height. `p { max-width: var(--maxw-read) }` alone re-wrapped the Legal page
+   from 16,827 px to 20,140 px. That is not a cascade problem that ordering
+   fixes; it is two design systems trying to lay out the same document.
+
+   WHAT IT DOES. Everything below is nested inside `:where(html:not(.bsi-legacy))`.
+   `:where()` contributes ZERO specificity, so every rule keeps exactly the
+   specificity it was written with and intranet.css still wins on .card, .btn
+   and .chip by source order — proven, not assumed: see REBUILD/D-REPORT.md.
+
+   HOW IT TURNS ON. repo/index.html carries `class="bsi-legacy"` on <html> for
+   as long as app.js renders the pages. The wave that mounts BSI.shell and hands
+   routing over DELETES THAT ONE CLASS, and the whole system comes on at once.
+   The gate is written on the LEGACY marker rather than a new-shell marker on
+   purpose: a page that carries no marker — preview/foundation.html, and every
+   page the rebuild ships — gets the design system by default, so nobody can
+   forget to opt in.
+
+   The `html` rule is hand-gated below rather than nested, because a nested
+   `html` selector resolves to `html html` and would match nothing.
+   ============================================================================ */
+
+/* ---------------------------------------------------------------- reset --- */
+
+html:where(:not(.bsi-legacy)) {
+  /* box-sizing is here as well as in the universal rule below, because that one
+     is nested and therefore reaches every DESCENDANT of <html> but not <html>
+     itself. intranet.css's own `*{box-sizing:border-box}` says the same thing
+     with a lower specificity, so this can only ever agree with it. */
+  box-sizing: border-box;
+  font-size: 100%;                  /* 16px unless the person has changed it. Never overridden. */
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+  /* An in-page anchor must not land under the sticky header and sub-nav. The
+     old front end measured this at runtime with measureSticky(); here it is a
+     token, because the header's height is now a constant by design. */
+  scroll-padding-top: calc(var(--sticky-h) + var(--s2));
+}
+
+:where(html:not(.bsi-legacy)) {
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: var(--fw-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.is-evening { background: var(--surface-page-evening); }
+
+/* THE WASH — his ruling, 27 August 2026. The five pages that own a colour open with a soft
+   wash of it and settle to paper by 430px. One rule; the body[data-page] tokens intranet.css
+   already sets (--page-tint, per page) do the rest, so a sixth coloured page is one line
+   there and none here. Transcribed from the preview he chose, `fixed` included: on iOS the
+   attachment is ignored and the wash scrolls with the page, which reads the same at the top.
+   The paper grain is body::before and is unaffected. Signed-out chrome has no owner and no
+   data-page, so the sign-in, notice and legal screens never wash. */
+body[data-page="resources"], body[data-page="links"], body[data-page="events"],
+body[data-page="people"], body[data-page="training"] {
+  /* Longhands, not the shorthand the preview used: the shorthand resets background-color to
+     transparent, and a fixed tile is the viewport's size, so anything painted beyond one
+     viewport (a full-page capture, a print) showed the html ground instead of paper. The
+     colour from `body { background: var(--surface-page) }` above stays underneath; on screen
+     the two forms are identical. */
+  background-image: linear-gradient(180deg in oklch,
+    color-mix(in oklch, var(--page-tint) 30%, var(--cream)) 0,
+    var(--cream) 430px);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+ul[class], ol[class] { list-style: none; }
+
+img, svg, video, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+
+input, button, textarea, select { font: inherit; color: inherit; }
+textarea { resize: vertical; }
+
+table { border-collapse: collapse; width: 100%; }
+
+hr { border: 0; border-top: var(--border); margin: var(--flow-section) 0; }
+
+code, kbd, samp, pre { font-family: var(--font-mono); font-size: var(--fs-sentence); }
+
+/* ----------------------------------------------------------------- type --- */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--track-heading);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* TRACKING AND LEADING BOTH TIGHTEN AS SIZE GROWS — apple-design §15, Stage 4. h1 and h2
+   run 26-36px, where the body letterfit is visibly loose and 1.18 leading is a gap; h3 and
+   h4 run 17-20px and keep the heading values above. */
+h1, h2 { letter-spacing: var(--track-display); line-height: var(--lh-hero); }
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); }
+h5, h6 { font-size: var(--fs-sentence); font-family: var(--font-body); font-weight: var(--fw-bold); }
+
+p { max-width: var(--maxw-read); }
+
+/* ---- THE MEASURE IS FOR PROSE, NOT FOR A DOCUMENT THAT MIXES PROSE AND LISTS ----------------
+   Added 12 September 2026, on his screenshot of the Privacy Notice.
+
+   WHAT HE SAW: a tall empty box beside every paragraph on #/module/legal and nothing beside the
+   bullet lists. Measured at 1024, 1280, 1440, 1728 and 1920 — identical at all five: paragraphs
+   591px, lists and headings 1004px, card 1072px. 413px of dead column, at every width, because
+   the rule above measures a <p> and nothing measures a <ul>.
+
+   THIS FILE PREDICTED IT. The header, line 29: "`p { max-width: var(--maxw-read) }` alone
+   re-wrapped the Legal page from 16,827 px to 20,140 px." That was measured when this reset was
+   gated behind `class="bsi-legacy"`. WAVE F deleted that class on 11 August 2026 and turned the
+   system on deliberately — so the re-wrap became live, and the legal document is the one surface
+   nobody opted out afterwards. training.css:82 opted out the training rows and
+   intranet.css:4351 the sign-in footer, whose comment says it exactly: "The measure is right for
+   prose and wrong for a two-line footer."
+
+   WHY THIS IS A PRINCIPLE AND NOT A LIST OF SURFACES. A list of class names is a list that goes
+   stale, and the sweep found the same defect on nine routes under seven different class names —
+   three of which resolve only to `.card`, which every card on the site carries. The condition is
+   not "this screen": it is "this block holds paragraphs AND a list, and only the paragraphs are
+   measured". `:has()` says that, so nothing has to be enumerated and a document written next
+   year is covered without an edit.
+
+   A HEADING BESIDE A PARAGRAPH IS NOT THIS DEFECT and is deliberately not matched. An h1-h4, a
+   card head or a <summary> is supposed to run full width with measured prose beneath it — that
+   is what a reading measure is FOR. Only a sibling list or table triggers the opt-out.
+
+   MEASURED ACROSS ALL 66 ROUTES, before and after: paragraphs stranded beside a wider list fell
+   from 265 to 4, and 1,068 of 1,340 paragraphs KEPT their measure — including the Home hero,
+   which still reads 625px. A rule that had stripped the measure everywhere would have shown
+   1,340 and would have been wrong.
+
+   THE TWO IT DOES NOT REACH, named rather than left to be found: three paragraphs in a
+   <details> on #/module/report — now covered, `details` is in the list — and one on
+   #/module/skills-guide whose list is a grandchild rather than a child. Reaching that one needs
+   a descendant `:has(ul)`, which matches almost every container on the site and would take the
+   measure off all 1,340. One paragraph is the better trade and this line is the record of it.
+
+   IF `:has()` IS NOT SUPPORTED the rule does not apply and the page renders exactly as it does
+   today — the current shipped state, not a broken one. Safari 15.4 and Chrome 105; this site
+   already requires color-mix(), which is Safari 16.2. */
+:where(div, section, article, details, li, blockquote):has(> ul, > ol, > dl) > p {
+  max-width: none;
+}
+
+/* ---- ONE WIDTH FOR THE WHOLE LEGAL DOCUMENT -------------------------------------------------
+   Added 16 September 2026, on his report: "double check and fix all of the width issues on
+   privacy and terms".
+
+   MEASURED ON THE LIVE SITE at 1920, before this rule: 78 paragraphs at 591px and 59 at 1004px,
+   in one document, inside a 1072px card whose headings and lists are all 1004px. The predictor
+   was exact, and it is the rule directly above: a section that contains a bullet list has its
+   paragraphs un-measured, and a section without one keeps the 62ch measure. Sections 2, 4, 5, 7
+   and 9 of the Privacy Notice have lists; 1, 3, 6, 8 and 10 to 12 do not. So the column changed
+   width twenty-five times as he scrolled, and section 3 — the longest stretch of unbroken prose
+   in the document — was the narrowest thing on the page.
+
+   THE RULE ABOVE IS RIGHT AND IS NOT CHANGED. Its condition is "prose stranded beside a wider
+   list", which is a real defect and was worth the sweep that found it on nine routes. What it
+   cannot see is that a LEGAL DOCUMENT is one block of reading whose sections happen to differ,
+   so applying the condition per section produces a correct answer 41 times and an incoherent
+   page once. A document decides its measure as a document.
+
+   WHY WIDE RATHER THAN NARROW. His ruling of 12 September 2026 was against the dead column
+   beside measured paragraphs — 413px of it, at every width he was shown. Clamping the lists to
+   62ch instead would be the better line length and would re-open exactly that. The card is
+   capped at 1072px on its own, so "wide" here is 1004px, not the viewport.
+   Scoped by the document's own two container classes so no other surface loses its measure. */
+.legal-doc p, .notice-doc p { max-width: none; }
+
+/* THE SENTENCE FLOOR. Anything a person reads as a sentence is at least 14.4px.
+   There are exactly three floors on this site and they are named in tokens.css.
+   Nothing below is allowed to set a font-size at all — it names a floor. */
+.t-sentence { font-size: var(--fs-sentence); }
+.t-grid     { font-size: var(--fs-grid); font-weight: var(--fw-heavy);
+              letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--ink-muted); }
+.t-lead     { font-size: var(--fs-lead); color: var(--ink-muted); max-width: var(--maxw-read); }
+.t-muted    { color: var(--ink-muted); }
+.t-note     { font-family: var(--font-note); font-size: var(--fs-note); color: var(--red-dark); }
+
+/* Flow: the space between two sections comes from the parent's gap, never from a
+   margin on either child. Per-element bottom margins were the cause of the
+   "scrunched" complaint — two adjacent rules each set half of one boundary. */
+.flow           { display: grid; gap: var(--flow-group); }
+.flow-tight     { display: grid; gap: var(--flow-tight); }
+.flow-pair      { display: grid; gap: var(--flow-pair); }
+.flow-section   { display: grid; gap: var(--flow-section); }
+
+.page {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* ---------------------------------------------------------------- links --- */
+
+a { color: var(--red); text-decoration: underline; text-underline-offset: var(--underline-offset); }
+
+/* ==========================================================================
+   THERE IS NO :visited RULE ON THIS SITE, and that is deliberate. Removed
+   20 August 2026 on his instruction: "get rid of the behaviour where a
+   clicked link shows up as red."
+
+   What it did: `a:visited { color: var(--red-dark) }` repainted every anchor a
+   member had ever followed a darker red, so the same list of links came out in
+   two colours depending on one person's browsing history — and no two people
+   saw the same page. Browsers REFUSE to report a :visited colour to script as
+   a history-leak defence, so getComputedStyle reads it as clean and no
+   contrast sweep, no screenshot diff and no gate on this site could ever see
+   it. Both times it was caught it was caught by eye, and it cost two separate
+   defensive patches (the hero button and the overcard button) that existed
+   only to hold their own colour against it.
+
+   A link's colour now says WHAT IT IS, not WHERE YOU HAVE BEEN. Nothing is
+   lost: a visited link keeps its underline, its hover, its focus ring and its
+   aria-current marker, which is how this site says "you are here" already.
+
+   :hover stays. It is a live state — it answers "will this respond if I press
+   it" — and it is gone the moment the pointer moves. The exclusions below are
+   unchanged and still load-bearing: .btn-primary and .btn-danger declare their
+   own white-on-fill colour and the link rule sat at higher specificity than a
+   single-class component rule, so it repainted them.
+   ========================================================================== */
+a:hover:not(.btn-primary):not(.btn-danger) { color: var(--red-dark); }
+
+/* A link that is laid out as a block or a control does not wear an underline,
+   because its shape already says it is a control. It still wears a focus ring. */
+a.btn, a.chip, a.card, a.tile, a[class*="-link"] { text-decoration: none; }
+a.btn:hover:not(.btn-primary):not(.btn-danger), a.chip:hover, a.tile:hover { color: inherit; }
+
+/* ---------------------------------------------------------------- focus --- */
+
+/* ONE focus treatment, on everything that takes focus. Brand red, 3px, offset 2.
+   :focus-visible only — a mouse click does not draw a ring, a Tab key does.
+   The :focus fallback is for engines without :focus-visible; it is immediately
+   suppressed for pointer focus by the :focus:not(:focus-visible) rule below.
+
+   THE OPT-IN (30 November 2026, migration 078). The treatment is drawn only while the
+   person's own choice is on — My Account › Focus Outline, "Show a box around the item I
+   am on", off by default — which the shell stands as body.focus-outline-on from the
+   sign-in, boot and me answers (app.js › applyFocusOutline). Every rule in these
+   stylesheets that draws an outline on focus carries the same prefix; a new focus rule
+   written without it draws for everybody and breaks the choice. While the choice is off
+   a real control keeps the browser's own keyboard indication, which no rule here takes
+   away. The operating system's own settings are not the site's to gate: the
+   forced-colors and prefers-contrast blocks further down stand as they are. */
+body.focus-outline-on :focus { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-offset); }
+:focus:not(:focus-visible) { outline: none; }
+body.focus-outline-on :focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: var(--focus-offset); }
+
+/* ANNOUNCEMENT TARGETS WEAR NO RING WHILE THE CHOICE IS OFF. These are not controls: the
+   page region the router lands on, a pop-up's body, a page's heading and the done blocks
+   are focused so a screen reader starts there, and a browser left to itself can still
+   ring them on a keyboard-opened page. The :not(.focus-outline-on) scope keeps this rule
+   out of the way of the treatment above when the person has chosen the box. */
+body:not(.focus-outline-on) #view:focus,
+body:not(.focus-outline-on) .rs-dlg-body:focus,
+body:not(.focus-outline-on) .dlg-body:focus,
+body:not(.focus-outline-on) #view h1:focus,
+body:not(.focus-outline-on) #view h2:focus,
+body:not(.focus-outline-on) .rpt-done:focus,
+body:not(.focus-outline-on) .sug-done:focus { outline: none; }
+
+/* On a charcoal or brand-red ground a red ring is invisible. These flip it. */
+.on-dark :focus-visible,
+.on-brand :focus-visible,
+[data-ground="dark"] :focus-visible { outline-color: var(--focus-inverse); }
+
+/* A focused thing must not be clipped by an ancestor's overflow. Anything that
+   scrolls horizontally gets breathing room so the ring is not sliced off. */
+.scroll-x { overflow-x: auto; padding-bottom: var(--focus-offset); scrollbar-width: thin; }
+
+/* The skip link — the first focusable thing on every page. */
+.skip-link {
+  position: absolute; left: -9999px; top: 0; z-index: var(--z-skip);
+  background: var(--red); color: var(--ink-on-brand);
+  padding: var(--s2) var(--s3); border-radius: 0 0 var(--radius-btn) 0;
+  font-weight: var(--fw-bold); text-decoration: none; min-height: var(--target-min);
+  display: inline-flex; align-items: center;
+}
+.skip-link:focus, .skip-link:focus-visible { left: 0; }
+
+/* --------------------------------------------------------------- targets --- */
+
+/* THE 44px RULE, EXPRESSED ONCE. Every interactive element on this site is at
+   least 44x44 CSS px. Components inherit this and only ever add padding.
+   The visible ink may be smaller — a 28px pencil disc inside a 44px box is
+   correct; a 28px pencil is not. Grow the box, keep the ink. */
+button, [role="button"], summary,
+input[type="button"], input[type="submit"], input[type="reset"],
+select, a.btn, a.chip, label.ck-row {
+  min-height: var(--target-min);
+}
+button, [role="button"], summary, a.btn, a.chip { min-width: var(--target-min); }
+
+/* An inline link inside a paragraph is exempt: WCAG 2.5.8's own exception for a
+   target in a sentence. Everything that is not in a sentence is not exempt. */
+p a, li a, td a, .t-sentence a { min-height: 0; min-width: 0; }
+
+/* A checkbox or radio is 20px by design and sits inside a 44px label. The label
+   is the target; the box is the ink. */
+input[type="checkbox"], input[type="radio"] {
+  width: 20px; height: 20px; accent-color: var(--red); flex: 0 0 auto; min-height: 0;
+}
+
+/* -------------------------------------------------------- screen readers --- */
+
+.vh {
+  position: absolute !important; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0);
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.vh-focusable:not(:focus):not(:focus-within) {
+  position: absolute !important; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* The one live region every page carries. A toast writes here; a skeleton
+   finishing writes here. Empty until something happens. v6 has zero of these,
+   which is why its toast() was never announced. */
+.live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- paper --- */
+
+/* The page's ground is paper: two stacked dot gradients at 7px and 11px. One
+   surface treatment per element — a card on this ground does not also get grain. */
+.paper {
+  background-image: var(--paper-dot-img);
+  background-size: var(--paper-dot-size);
+  background-position: var(--paper-dot-pos);
+}
+
+/* --------------------------------------------------------------- motion --- */
+
+/* Everything that moves is behind this query, and the reduced state is a case
+   that gets checked, not assumed. A looping animation on a screen someone is
+   trying to type into is a defect. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }}
+
+/* ------------------------------------------ transparency and contrast --- */
+
+/* THESE TWO ARE HERE BEFORE THE THING THEY SERVE, and that is the point of the
+   ordering rather than an accident of it. apple-design §14 became MANDATORY on
+   8 September 2026 when Nicholas adopted §12's glass for the header and the edit
+   pop-up. Both queries appeared ZERO times in the tree before this. The moment a
+   translucent surface lands without them, the site is worse for every student who
+   has set either preference, and nobody finds out — so they are written first.
+
+   `.site-header` and `.dlg` BELOW ARE INERT TODAY. Neither is translucent yet;
+   Stage 6 makes them so. They are named here because the whole reason this stage
+   is ordered ahead of that one is that a rule written afterwards is a rule
+   somebody has to remember to write.
+
+   `!important` IS THE HOUSE PATTERN FOR A PREFERENCE OVERRIDE HERE, not emphasis.
+   repo/index.html loads intranet.css at 150, tokens at 171, base.css at 172 and
+   components.css at 173, so a flat class selector in this file is beaten by the
+   same selector in components.css. The reduced-motion block immediately above
+   carries !important on every declaration for exactly that reason.
+
+   WHAT IS DELIBERATELY NOT TOUCHED, so nobody "finishes" this later:
+     · THE SCRIMS AND THE FOUR ::backdrop RULES. They carry no text and they exist
+       to let the page show through. Reduced transparency asks for legible text,
+       not for an opaque modal.
+     · THE OPACITY STRENGTH DIALS — the texture pseudo-layers reading --tex-*-op,
+       the watermarks at --wm-op, the sub-nav fade. Those are how strongly a
+       treatment is applied, not translucency, and setting them to 1 would repaint
+       the site for somebody who asked for LESS transparency. */
+
+@media (prefers-reduced-transparency: reduce) {
+  /* the plates that carry text over a photograph, a tint or a busy ground */
+  /* EVERY SURFACE THE GLASS BLOCK TOUCHES IS LISTED HERE. Extended 12 September 2026 with the
+     eight pop-up surfaces that joined `.dlg`, and again 14 September 2026 with the five found
+     by probing the rendered page rather than the sheet. Extended a third time 23 November
+     2026 with the three the evenness audit found (the email card and the Project
+     Dashboard's two surfaces), and with `.rs-showbar`, the resource dialog's fade bar,
+     which was named in NO preference block — under reduced transparency it stayed a fade
+     while everything around it went solid. A preference override that covers some
+     of a treatment and not the rest is worse than none: it leaves a person who asked for less
+     transparency reading half a site through glass and wondering which half.
+     THE NAMES HERE ARE BARE CLASSES ON PURPOSE. `!important` in the author origin beats a
+     non-important rule whatever its specificity, so `.psg-dlg` here wins against
+     `dialog.psg-dlg` (0,1,1) at intranet.css:6358 without having to restate the qualifier —
+     and a preference block that has to track another sheet's specificity is one that will
+     drift out of step with it. */
+  .sticky-more, .page-head-meta, .findhint a, .mp-canvas .mp-reset, .ev-sheet-close,
+  .site-header, .rs-showbar,
+  .dlg, .ev-dlg, .popup-box, .search-box, .nav-menu, .ap-drop, .ev-peek, .rf-pop, .rs-dlg-in,
+  .psg-dlg, .dp-wdlg, .crop-box, .adm-search-results, .spot-box, .mailpop, .pd-menu,
+  .pd-hover {
+    background-color: var(--surface-card) !important;
+    -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+  }
+  /* `.rs-showbar`'s fade is a GRADIENT — a background-image, not a colour — so the forced
+     background-color above would sit under a gradient still fading to nothing. The image
+     goes too, or the bar this block just made solid fades out over its own foot. */
+  .rs-showbar { background-image: none !important; }
+  /* the hairlines drawn in rgba resolve to the one border colour this site has */
+  .sticky-more, .page-head-meta { border-color: var(--line) !important; }}
+
+@media (prefers-contrast: more) {
+  .sticky-more, .page-head-meta, .findhint a, .mp-canvas .mp-reset, .ev-sheet-close,
+  .site-header, .rs-showbar,
+  .dlg, .ev-dlg, .popup-box, .search-box, .nav-menu, .ap-drop, .ev-peek, .rf-pop, .rs-dlg-in,
+  .psg-dlg, .dp-wdlg, .crop-box, .adm-search-results, .spot-box, .mailpop, .pd-menu,
+  .pd-hover {
+    background-color: var(--white) !important;
+    -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+  }
+  /* the fade bar's gradient goes here too — see the reduced-transparency block above */
+  .rs-showbar { background-image: none !important; }
+  /* BORDER-COLOUR ONLY, NEVER `border`. `.findhint a` wears `border: var(--dot-line)`
+     and the dotted edge is a signature this design system protects — a blanket
+     `border: 1px solid` would erase it on the one screen it names itself for. This
+     darkens the edge and leaves the style alone. */
+  .card, .tile, .dlg, .btn, .chip, .seg, .sticky-more, .page-head-meta, .findhint a,
+  .site-header { border-color: var(--charcoal) !important; }
+  /* !important HERE FOR THE SAME REASON AS EVERY OTHER DECLARATION IN THIS BLOCK, and it was
+     the one line that went without it. gates/prefs.mjs measured the ring at 3px with the rule
+     present, parsed and matching — the CSSOM showed it resolved as `& :focus-visible` inside
+     the media rule — so the cascade was being lost rather than the rule being missing. A
+     preference override is exactly the case !important is for, which is why the reduced-motion
+     block above carries it on every line. */
+  :focus-visible { outline-width: 4px !important; }
+}
+
+/* ---------------------------------------------------------------- print --- */
+
+@media print {
+  body { background: var(--white); }
+  .skip-link, .toolbar, .btn, .wm, .wm-page, .bm, .pop-rib, .pop-land-box { display: none !important; }
+  /* TOK-1, his ruling of 16 October 2026: the printed card's edge is the site's darker rule, not a flat grey. */
+  .card, .tile { box-shadow: none; border: 1px solid var(--rule-strong); break-inside: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: var(--fs-grid); }
+}
+
+/* ------------------------------------------------------ forced colours --- */
+
+/* Windows High Contrast throws every colour away, including the focus ring and
+   every border drawn with a background. These two put them back. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid CanvasText; outline-offset: 2px; }
+  /* FORCED COLOURS throws every author background away, so a translucent panel becomes an
+     unbordered rectangle of Canvas over Canvas — invisible. Every glassed surface gets a real
+     border here.
+     `!important`, ADDED 14 SEPTEMBER 2026, AND IT IS NOT TIDINESS. Measured through CDP media
+     emulation, not read: without it this rule reached eleven of the fourteen surfaces and lost
+     on three — `.dlg` to `components.css:432`'s own `border: 0` at the same (0,1,0) but in a
+     LATER sheet (index.html:173 against :172), and `dialog.ev-dlg` and `dialog.psg-dlg` to
+     their own (0,1,1) rules outright. So the three biggest dialogs on the site rendered as
+     invisible rectangles in Windows High Contrast while this block sat here looking correct,
+     and the comment above used to justify itself by saying `.dlg` "always had one" — `.dlg` has
+     `border: 0`. This is the same hole, in the same file, as the focus-ring line documented
+     twenty lines up: a preference override is exactly the case `!important` is for, and every
+     other declaration in these blocks already carries it. */
+  .dlg, .ev-dlg, .popup-box, .search-box, .nav-menu, .ap-drop, .ev-peek, .rf-pop, .rs-dlg-in,
+  .psg-dlg, .dp-wdlg, .crop-box, .adm-search-results, .spot-box, .mailpop, .pd-menu,
+  .pd-hover { border: 1px solid CanvasText !important; }
+  /* THE SIX PAPER CONTROLS KEEP THE PLAIN RULE, split back out 14 September 2026. `!important` on
+     this shorthand forces `border-style: solid` too, and `.chip-layer[aria-pressed="false"]`'s
+     dashed edge in components.css is the only pressed/unpressed cue that survives forced colours —
+     the fill and the tick are both thrown away. None of these six is glass, so none needed it, and
+     without it each keeps the border rule it already had here before that date. */
+  .card, .btn, .chip, .seg, .tile, .toolbar { border: 1px solid CanvasText; }
+}
+
+}   /* ------------------------------------------- end of the legacy gate --- */

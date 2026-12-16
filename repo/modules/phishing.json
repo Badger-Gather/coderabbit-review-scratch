@@ -1,0 +1,694 @@
+{
+ "id": "phishing",
+ "title": "Avoid Phishing",
+ "subtitle": "Staff Training: Check the Sender, Content, and Tone",
+ "purposeTitle": "What You Will Learn",
+ "purposeHtml": "<p>Use the three checks introduced in the Badger Supports compliance training whenever a message seems unexpected or asks you to take action: check the sender, check the content, and check the tone.</p><p>After completing this training, you should be able to:</p><ul><li>Check the sender by inspecting the full email address and comparing it with a known contact.</li><li>Check the content by evaluating the requested action and any link destinations.</li><li>Check the tone for urgency, pressure, secrecy, or an unusual incentive.</li><li>Verify uncertain requests directly with the Executive Team or another appropriate contact through an established channel.</li><li>Report suspicious messages and respond promptly if you have already interacted with one.</li></ul><p>Use all three checks. A familiar address, routine request, or calm tone alone does not establish that a message is safe.</p><p>For training questions, contact <a href=\"mailto:directors@badgersupports.org\">directors@badgersupports.org</a>. For account security or help assessing a message, contact the DoIT Help Desk at 608-264-4357.</p>",
+ "source": "Scenarios adapted from the supplied Badger Supports training materials. Names and message details are used for training and do not identify current staff. Cybersecurity guidance reviewed against UW–Madison resources on September 3, 2026.",
+ "sittingsNote": "Training progress is saved automatically.",
+ "quizTitle": "Quick Check",
+ "quizNote": "Answer each question and review the feedback. If an answer is incorrect, use the explanation to guide your next attempt.",
+ "quizPassNote": "Module complete.",
+ "quizRetry": "Review the feedback, then try the unanswered or incorrect questions again.",
+ "quizPassBar": true,
+ "standardTitle": "Learning Outcomes",
+ "ackTitle": "Training Acknowledgement",
+ "ackButton": "Acknowledge and Complete Training",
+ "ackHtml": "<p>Before acknowledging completion, confirm that you can apply the following practices:</p><ul><li>I reviewed all six practice messages and their explanations.</li><li>I can inspect a sender’s full address and understand that a familiar name or address does not prove a message is safe.</li><li>I know how to verify unexpected requests through a trusted contact method.</li><li>I know how to report suspicious messages to UW–Madison and notify directors@badgersupports.org when Badger Supports is involved.</li><li>I will not share passwords, send gift-card codes, or provide sensitive financial information in response to an unverified message.</li><li>I know to report promptly if I have already interacted with a suspicious message.</li></ul><p>Selecting the acknowledgement button records your completion for director review.</p>",
+ "ackNote": "Your name and this acknowledgement are recorded. Your answers are not stored.",
+ "modsTitle": "Training Modules",
+ "modsText": "Work through the modules in order the first time. The final module explains how to report and respond.",
+ "modules": [
+  {
+   "id": "ph-messages",
+   "title": "Two Phishing Case Studies",
+   "blurb": "Apply the sender, content, and tone checks to an introductory message and a gift-card request adapted from Badger Supports’ training materials.",
+   "photo": "capitol-red.png",
+   "minutes": 7,
+   "outcome": "Identify the sender-address check that would have exposed both attempts.",
+   "standard": "You can open the sender details on any message and say whether the address matches who it claims to be.",
+   "accent": {
+    "ink": "#2A3F68",
+    "tint": "#DCEAF3",
+    "dot": "#304674"
+   },
+   "related": [
+    [
+     "ph-inbox",
+     "Three Practice Messages"
+    ],
+    [
+     "ph-what-to-do",
+     "Report and Respond"
+    ]
+   ],
+   "cites": [
+    {
+     "id": "c1",
+     "label": "UW–Madison: Beware the phish",
+     "url": "https://it.wisc.edu/top-story/dont-touch-that-phish/"
+    }
+   ],
+   "sections": [
+    {
+     "id": "why-this-exists",
+     "title": "Why Phishing Awareness Matters",
+     "mode": "blue",
+     "html": "<p>Phishing often takes advantage of a familiar name and a reasonable desire to help. A message may look routine while directing you toward an unsafe action.</p><p>The source materials describe two attempts to impersonate a Badger Supports leader. One began with a brief request to talk. The other requested nine $200 gift cards, photographs of their codes, and bank information for a promised reimbursement.</p><p>In the account described, a member replied but did not purchase the cards or provide the requested financial information. Reporting the messages helped the organization respond. If you have already replied, you can still take useful action: stop the exchange and report what happened.</p>",
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW–Madison: Beware the phish",
+       "url": "https://it.wisc.edu/top-story/dont-touch-that-phish/"
+      }
+     ]
+    },
+    {
+     "id": "the-quiet-one",
+     "title": "Recognizing a Conversation Starter",
+     "mode": "blue",
+     "html": "<p>A phishing attempt may begin with a polite question such as “Are you available?” It may contain no link, attachment, deadline, or spelling error. The sender may wait for a reply before asking for money or information.</p><p>Check whether the full sender address matches a contact you already know. If a familiar name appears with an unexpected address, verify the message through an established contact method before responding.</p><p>Spam filters reduce unwanted messages, but suspicious emails can still reach your inbox. Folder placement alone does not determine whether a message is safe.</p>",
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW–Madison: Learn how to recognize and report phishing",
+       "url": "https://it.wisc.edu/learn/learn-how-to-recognize-and-report-phishing/"
+      }
+     ]
+    },
+    {
+     "id": "expand-the-address",
+     "title": "Check the Sender",
+     "mode": "blue",
+     "html": "<p>Before responding to an unexpected message, inspect the full email address behind the display name. Check the reply-to address as well, if one is shown. A display name, profile photo, or signature can be copied.</p><ul><li><strong>Gmail on a computer:</strong> Open the message and select the details arrow near the recipient line beneath the sender’s name.</li><li><strong>Gmail on a phone:</strong> Tap the sender or recipient details in the message header to expand the addresses.</li><li><strong>Apple Mail on a phone:</strong> Tap the sender’s name to view the address.</li><li><strong>Outlook:</strong> Select the sender’s name to view the address or contact details.</li></ul><p>Labels and controls may vary by app version. If you cannot find the full address, ask for help before responding.</p><p>Compare the address with one you obtained independently, such as a saved contact or an earlier verified conversation. An address that looks correct is useful evidence, but the account could still be compromised.</p><p>In the online exercises, open the sender details to unlock the answer choices.</p>",
+     "cites": []
+    },
+    {
+     "id": "mail-quiet",
+     "title": "Message 1: Initial Contact",
+     "mode": "purple",
+     "activity": true,
+     "steps": false,
+     "cites": [],
+     "kind": "mail",
+     "intro": "Training scenario: Priya Venkatesan is a fictional Alumni Advisor. Her known address for this exercise is priya.venkatesan@wisc.edu. Inspect the message’s sender details before choosing a response.",
+     "mail": {
+      "folder": "Inbox",
+      "when": "Tuesday 9:41 AM",
+      "fromName": "Priya Venkatesan",
+      "fromAddress": "officedesk.mail119@bk.ru",
+      "replyTo": "",
+      "to": "you",
+      "cc": "",
+      "subject": "Quick question",
+      "threadNote": "",
+      "bodyHtml": "<p>Hello,</p><p>I hope you are doing well. I would like to discuss something with you. Could you let me know when you are available?</p><p>Kind regards,<br>Priya Venkatesan<br>Alumni Advisor, Badger Supports</p>",
+      "links": []
+     },
+     "expandLabel": "Show sender details",
+     "collapseLabel": "Hide sender details",
+     "lockNote": "Inspect the sender details before selecting an answer.",
+     "lookedNote": "Sender details are open. Check the address, content, and tone before selecting an answer.",
+     "question": "The sender’s address differs from Priya’s known address. What is the best next step?",
+     "options": [
+      "Reply to find out what the sender needs.",
+      "Do not reply. Report the suspicious message to UW–Madison and notify the directors through a trusted contact method.",
+      "Delete the message without reporting it because it has no link or attachment.",
+      "Reply and ask the sender to confirm that they are Priya."
+     ],
+     "answer": 1,
+     "why": "The displayed name is familiar, but the full sender address does not match Priya’s known campus address. Treat the message as suspicious, report it to UW–Madison, and notify directors@badgersupports.org. If verification is needed, contact Priya through the established address or another trusted method.",
+     "whyWrong": [
+      "A brief reply can begin the exchange the sender is seeking. Verify an unexpected identity through a trusted contact method instead of continuing the suspicious conversation.",
+      "",
+      "Deleting the message alone does not alert the people who can investigate or warn other recipients. Report it first and follow any guidance you receive.",
+      "Asking the same sender to confirm their identity does not provide independent verification. Use contact information you already trust."
+     ],
+     "src": "Review: Recognizing a Conversation Starter and Check the Sender."
+    },
+    {
+     "id": "the-expensive-one",
+     "title": "Recognizing a Gift-Card Scam",
+     "mode": "blue",
+     "html": "<p>The second case involves a request to buy nine $200 gift cards, totaling $1,800. The sender asks for photographs of the codes and receipts, bank details for reimbursement, and same-day action. A promised personal incentive adds pressure to comply.</p><p>The request to purchase gift cards and send their codes is a strong sign of fraud. Once someone has the codes, they may be able to spend the balance without possessing the cards.</p><p>Do not buy the cards or provide the requested information. An unexpected email does not authorize a purchase or reimbursement. Verify purchasing questions with the Business Development team through an established contact method.</p><p>The missing copy to directors@badgersupports.org and the unfamiliar sender address are additional warning signs. Neither the presence nor absence of a copied address proves that a message is legitimate.</p>",
+     "cites": []
+    },
+    {
+     "id": "mail-giftcards",
+     "title": "Message 2: Gift Cards",
+     "mode": "purple",
+     "activity": true,
+     "steps": false,
+     "cites": [],
+     "kind": "mail",
+     "intro": "Training scenario: Review the gift-card request and inspect the sender details. Priya’s known address in this exercise is priya.venkatesan@wisc.edu.",
+     "mail": {
+      "folder": "Inbox",
+      "when": "Thursday 9:22 AM",
+      "fromName": "Priya Venkatesan",
+      "fromAddress": "priya.venkatesan.bsupports@gmail.com",
+      "replyTo": "",
+      "to": "you",
+      "cc": "",
+      "subject": "Team incentive — need your help this morning",
+      "threadNote": "",
+      "bodyHtml": "<p>Good morning,</p><p>I am arranging gift cards for a team incentive and need your help today. Please check whether there is a Sephora or Macy’s near you and purchase nine $200 gift cards, for a total of $1,800.</p><p>After purchasing them, uncover the codes on the back and email me clear photographs of each code and the receipts. Please also send your bank details so I can arrange reimbursement.</p><p>There will be a special incentive for your help. I plan to distribute the cards today, so let me know when you are on your way.</p><p>Thank you,<br>Priya Venkatesan<br>Alumni Advisor, Badger Supports</p>",
+      "links": []
+     },
+     "expandLabel": "Show sender details",
+     "collapseLabel": "Hide sender details",
+     "lockNote": "Inspect the sender details before selecting an answer.",
+     "lookedNote": "Sender details are open. Check the address, content, and tone before selecting an answer.",
+     "question": "Which feature most strongly indicates a gift-card scam?",
+     "options": [
+      "The message comes from a personal Gmail address.",
+      "The sender asks you to buy $1,800 in gift cards and email photographs of the codes.",
+      "The sender requests a response that day.",
+      "The message does not copy directors@badgersupports.org."
+     ],
+     "answer": 1,
+     "why": "The request to buy gift cards and send the codes matches a common scam. The codes can give the sender access to the money on the cards. Do not make the purchase or send financial information; report the message and notify the directors.",
+     "whyWrong": [
+      "An unexpected personal address is a warning sign, but it is not the strongest evidence here. The request to buy gift cards and send their codes identifies the scam pattern.",
+      "",
+      "A same-day deadline can appear in legitimate work. In this message, urgency adds pressure to the more significant warning sign: the gift-card purchase and code request.",
+      "A missing copied address may justify checking a message, but a scammer can also copy that address. Focus on the requested action and verify through a trusted channel."
+     ],
+     "src": "Review: Recognizing a Gift-Card Scam."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "ph1-1",
+     "q": "An unexpected message uses a director’s name. Which check should you make before responding?",
+     "options": [
+      "Check only whether the spelling and grammar are correct.",
+      "Inspect the full sender address and compare it with a known contact address.",
+      "Check only whether the message is in the inbox or spam folder.",
+      "Assume it is safe if it contains no links or attachments."
+     ],
+     "answer": 1,
+     "why": "Inspecting the full address can reveal a mismatch hidden by a familiar display name. Compare it with independently obtained contact information, then consider whether the request fits the context. A matching address alone is not a guarantee.",
+     "whyWrong": [
+      "Phishing messages can be well written. Spelling and grammar may offer clues, but they do not establish who sent the message.",
+      "",
+      "Filters can miss phishing messages or flag legitimate ones. Folder placement does not replace checking the sender and the request.",
+      "Some scams begin with a simple request to talk. A message does not need a link or attachment to be part of a phishing attempt."
+     ],
+     "src": "Review: Check the Sender."
+    },
+    {
+     "id": "ph1-2",
+     "q": "You replied to a suspicious message yesterday. What should you do now?",
+     "options": [
+      "Keep the exchange private because the reply has already been sent.",
+      "Stop replying, report the message to UW–Madison, and tell the directors what happened if Badger Supports is involved.",
+      "Send a final reply explaining that you recognize the scam.",
+      "Wait to see whether money is lost before reporting it."
+     ],
+     "answer": 1,
+     "why": "Prompt reporting is still useful after a reply. Stop the exchange and explain what you sent or opened so the appropriate team can assess the situation and help limit further exposure.",
+     "whyWrong": [
+      "You do not need to resolve the situation alone. Reporting allows the appropriate people to help and check whether other recipients are affected.",
+      "",
+      "A final reply does not make the exchange safer. Stop responding and use the established reporting channels.",
+      "You do not need proof of a loss to report a suspicious message. Early reporting gives the response team more time to act."
+     ],
+     "src": "Review: Why Phishing Awareness Matters. Response steps appear in Module 3."
+    },
+    {
+     "id": "ph1-3",
+     "q": "What shared warning sign appears in the two case studies?",
+     "options": [
+      "Both messages contain obvious spelling errors.",
+      "Both use a familiar leader’s name with an unrelated sender address.",
+      "Both were safely intercepted by the spam filter.",
+      "Both require the recipient to open a misleading link."
+     ],
+     "answer": 1,
+     "why": "Both cases illustrate impersonation through a familiar display name and an unrelated email address. Inspecting the full address helps reveal the mismatch.",
+     "whyWrong": [
+      "The messages do not rely on obvious writing mistakes. Clear, polite language can make an impersonation attempt more convincing.",
+      "",
+      "Spam filtering is not the shared warning sign. A suspicious message may reach an inbox and still require reporting.",
+      "Neither case depends on a misleading link. The sender uses conversation and a payment request to pursue the scam."
+     ],
+     "src": "Review: Recognizing a Conversation Starter and Recognizing a Gift-Card Scam."
+    }
+   ]
+  },
+  {
+   "id": "ph-inbox",
+   "title": "Three Practice Messages",
+   "blurb": "Evaluate a routine timesheet reminder, an unexpected invoice, and a sign-up request. Practice choosing a safe next step for each.",
+   "photo": "lady-red.png",
+   "minutes": 8,
+   "outcome": "Distinguish a genuine urgent message from a calm-looking phishing attempt.",
+   "standard": "You can check where a link goes without opening it, and you know why a wisc.edu address is a good sign rather than a guarantee.",
+   "accent": {
+    "ink": "#0F5C57",
+    "tint": "#D9F0EC",
+    "dot": "#33A093"
+   },
+   "related": [
+    [
+     "ph-messages",
+     "Two Phishing Case Studies"
+    ],
+    [
+     "ph-what-to-do",
+     "Report and Respond"
+    ]
+   ],
+   "cites": [
+    {
+     "id": "c1",
+     "label": "UW–Madison: Learn how to recognize and report phishing",
+     "url": "https://it.wisc.edu/learn/learn-how-to-recognize-and-report-phishing/"
+    }
+   ],
+   "sections": [
+    {
+     "id": "not-everything",
+     "title": "Check the Content and Tone",
+     "mode": "blue",
+     "html": "<p>Check the content: Ask whether the request fits the sender’s role, your responsibilities, and the process you normally use. Pause before acting on an unexpected request for payment, account access, or sensitive information.</p><p>Check the tone: Notice pressure to act quickly, keep a request secret, or help someone with a personal favor. A promised reward can also encourage you to skip verification. Urgency is a warning sign, but legitimate work may have deadlines; a polite message can also be fraudulent.</p><p>Use these checks together with the sender check. To verify something uncertain, start a separate message to a known address, call a number you already trust, or speak with the person directly. You can check directly with a member of the Executive Team. Do not use contact details supplied only in the suspicious message.</p><p>For routine account tasks, open the service through your usual bookmark or a trusted university website.</p>",
+     "cites": []
+    },
+    {
+     "id": "mail-timesheets",
+     "title": "Message 3: Timesheet Reminder",
+     "mode": "purple",
+     "activity": true,
+     "steps": false,
+     "cites": [],
+     "kind": "mail",
+     "intro": "Training scenario: Nadia is your established payroll contact, and you recognize the address shown as her usual address. The timesheet reminder is expected. Inspect the details and choose a safe way to complete the task. The deadline is part of this exercise, not a current payroll notice.",
+     "mail": {
+      "folder": "Inbox",
+      "when": "Sunday 4:12 PM",
+      "fromName": "Nadia Petrossian",
+      "fromAddress": "nadiapetr@wisc.edu",
+      "replyTo": "",
+      "to": "Badger Supports student staff",
+      "cc": "directors@badgersupports.org",
+      "subject": "Timesheet reminder: review your hours by 11:59 PM tonight",
+      "threadNote": "",
+      "bodyHtml": "<p>Hello everyone,</p><p>Please review and submit your hours by 11:59 PM tonight. Use your usual bookmark or open Workday through MyUW, and check that your completed shifts are recorded, including any Craft Night coverage added at short notice.</p><p>If an entry is missing and you cannot correct it, contact me through our usual payroll channel so I can help coordinate the correction with ASM. Late submissions may delay processing.</p><p>The payroll module on our intranet also explains how to review and correct entries.</p><p>Thank you for your help with Saturday’s tabling event.</p><p>Nadia Petrossian<br>Director of Business Development<br>Badger Supports</p>",
+      "links": []
+     },
+     "expandLabel": "Show sender details",
+     "collapseLabel": "Hide sender details",
+     "lockNote": "Inspect the sender details before selecting an answer.",
+     "lookedNote": "Sender details are open. Check the address, content, and tone before selecting an answer.",
+     "question": "Given the scenario, what is the safest practical response?",
+     "options": [
+      "Report the message as phishing solely because it includes a same-day deadline.",
+      "Open the payroll system through your usual bookmark or MyUW, review your hours, and use your established payroll contact if you need help.",
+      "Ignore the reminder until you can meet with Nadia in person next week.",
+      "Assume the message is safe solely because directors@badgersupports.org is copied."
+     ],
+     "answer": 1,
+     "why": "The exercise identifies an expected request from an established contact. You can complete it by opening the payroll system independently and reviewing your own records. The deadline, sender address, and copied address provide context; none proves legitimacy on its own.",
+     "whyWrong": [
+      "Legitimate work can have a same-day deadline. Evaluate the full context and use a trusted route to the payroll system rather than treating urgency alone as proof of phishing.",
+      "",
+      "You can review your records safely through the system you normally use. If anything is unclear, contact your established payroll contact instead of leaving the issue unaddressed.",
+      "A copied address can be added by anyone sending a message. It does not authenticate the sender or authorize the request."
+     ],
+     "src": "Review: Check the Content and Tone."
+    },
+    {
+     "id": "links-not-text",
+     "title": "Inspecting Link Destinations",
+     "mode": "blue",
+     "html": "<p>The words displayed in a link may differ from the address it opens. Inspecting that address can reveal a mismatch, but it does not establish that the destination is safe.</p><ul><li>On a computer, hover over a link without selecting it to display the destination address.</li><li>On a phone, use the option that displays the link address without opening the page. Some press-and-hold controls load a webpage preview; avoid that preview when checking a suspicious link.</li><li>If you cannot inspect the address safely, leave the link alone. Open the known service independently or ask the DoIT Help Desk for guidance.</li></ul><p>Read the complete website address, not just a familiar name within it. For example, https://badgersupports.org.example.net/invoice belongs to example.net, not badgersupports.org. The familiar name at the beginning is part of a longer hostname.</p><p>Do not open unexpected attachments or scan QR codes to investigate a suspicious request. Verify through a trusted contact method first.</p><p>Links in the online exercises show simulated destinations and should not open external pages.</p>",
+     "cites": []
+    },
+    {
+     "id": "mail-invoice",
+     "title": "Message 4: Vendor Invoice",
+     "mode": "purple",
+     "activity": true,
+     "steps": false,
+     "cites": [],
+     "kind": "mail",
+     "intro": "Training scenario: You have not confirmed this order or invoice. Inspect the sender, reply-to address, and simulated link destination before choosing a response.",
+     "mail": {
+      "folder": "Inbox",
+      "when": "Wednesday 2:07 PM",
+      "fromName": "Grant Merrifield — Northsprig Print & Promo",
+      "fromAddress": "g.merrifield@northsprig-print.com",
+      "replyTo": "accounts@northsprig-billing.net",
+      "to": "you",
+      "cc": "",
+      "subject": "Invoice INV-4471 — banners for Saturday (past due)",
+      "threadNote": "",
+      "bodyHtml": "<p>Hello,</p><p>Our records show that invoice INV-4471 for two retractable banners remains unpaid. Payment is needed before we can release the banners for Saturday’s event.</p><p>You can pay the invoice here: {{l1}}</p><p>If you prefer, pay by card at the counter and send us the receipt. We will credit the payment to your organization’s account within five business days.</p><p>Reply to this message with any questions for our accounts team.</p><p>Best regards,<br>Grant Merrifield<br>Accounts, Northsprig Print &amp; Promo</p>",
+      "links": [
+       {
+        "id": "l1",
+        "text": "northsprig-print.com/invoices/4471",
+        "target": "https://northsprig-billing.net/pay/inv4471",
+        "note": "The visible link and destination use different domains. Verify the billing arrangement independently before proceeding."
+       }
+      ]
+     },
+     "expandLabel": "Show sender details",
+     "collapseLabel": "Hide sender details",
+     "lockNote": "Inspect the sender details before selecting an answer.",
+     "lookedNote": "Sender details are open. Check the address, content, and tone before selecting an answer.",
+     "question": "What should you do before taking any action on this invoice?",
+     "options": [
+      "Open the payment link to see whether the invoice looks authentic.",
+      "Pay with your own card and request reimbursement later.",
+      "Do not pay or open the link. Verify the order with the Business Development team through a known contact method and report the suspicious message.",
+      "Reply to the message and ask the sender to confirm the billing details."
+     ],
+     "answer": 2,
+     "why": "The invoice is unexpected, and its sender, reply-to address, and payment destination do not align. A different billing domain is not proof of fraud by itself, but these details require independent verification. Do not pay or open the link. Report the message to UW–Madison and contact the Business Development team through an established channel.",
+     "whyWrong": [
+      "Opening the link is not necessary to verify the order and may expose you to an unsafe page. Use a known organizational contact or an independently verified vendor contact.",
+      "An unexpected email does not authorize you to spend personal funds or guarantee reimbursement. Follow the approved purchasing process and confirm the invoice first.",
+      "",
+      "Replying keeps you in contact with the unverified sender. Use an address or phone number obtained independently to confirm the order and payment instructions."
+     ],
+     "src": "Review: Inspecting Link Destinations and Check the Content and Tone."
+    },
+    {
+     "id": "good-sign-not-guarantee",
+     "title": "Understanding the Limits of a Familiar Address",
+     "mode": "blue",
+     "html": "<p>An address ending in @wisc.edu or @badgersupports.org may be consistent with the person named, but it does not establish that the message is safe. A legitimate account can be compromised, and displayed sender information can be misleading.</p><p>Signatures, profile photos, logos, and copied recipients are also easy to imitate. Use them as context, not as proof of identity or approval.</p><p>Ask whether the requested action fits the person’s role and the organization’s normal process. Verify unusual requests independently, especially those involving passwords, payment, or sensitive information.</p>",
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW–Madison: Learn how to recognize and report phishing",
+       "url": "https://it.wisc.edu/learn/learn-how-to-recognize-and-report-phishing/"
+      },
+      {
+       "id": "c2",
+       "label": "UW–Madison: Current scam alerts",
+       "url": "https://it.wisc.edu/scam-alerts/"
+      }
+     ]
+    },
+    {
+     "id": "mail-netid",
+     "title": "Message 5: Sign-Up Form",
+     "mode": "purple",
+     "activity": true,
+     "steps": false,
+     "cites": [],
+     "kind": "mail",
+     "intro": "Training scenario: The message appears to come from a familiar campus contact. Inspect the sender details and simulated link destination, then consider the request to provide a password.",
+     "mail": {
+      "folder": "Inbox",
+      "when": "Monday 8:03 AM",
+      "fromName": "Rosa Villalobos",
+      "fromAddress": "rosavill@wisc.edu",
+      "replyTo": "",
+      "to": "you",
+      "cc": "",
+      "subject": "Tabling shift sign-up — please complete before Friday",
+      "threadNote": "",
+      "bodyHtml": "<p>Good morning,</p><p>I am collecting sign-ups for resource-fair tabling shifts. Please complete the form before Friday so I can finalize the schedule.</p><p>The form is here: {{l1}}</p><p>The first fields ask for your NetID and password to confirm that you are a current student. The university handles that check. It should take about a minute.</p><p>If Friday does not work for you, let me know and I will hold a place.</p><p>With thanks,<br>Rosa Villalobos<br>Faculty Advisor</p>",
+      "links": [
+       {
+        "id": "l1",
+        "text": "docs.google.com/forms/tabling-signup",
+        "target": "https://wisc-student-verify.formhub-secure.com/login",
+        "note": "The displayed Google Forms address does not match the destination. Do not enter credentials at the simulated destination."
+       }
+      ]
+     },
+     "expandLabel": "Show sender details",
+     "collapseLabel": "Hide sender details",
+     "lockNote": "Inspect the sender details before selecting an answer.",
+     "lookedNote": "Sender details are open. Check the address, content, and tone before selecting an answer.",
+     "question": "The message shows a campus address but asks you to submit your password through an unrelated site. What should you do?",
+     "options": [
+      "Complete the form because the name and campus address look familiar.",
+      "Fill out the other fields, leave the password blank, and reply to ask about it.",
+      "Do not open or complete the form. Report the message and, if needed, contact the named person through another trusted method.",
+      "Open the form to check whether it uses university branding."
+     ],
+     "answer": 2,
+     "why": "The unexpected destination and request to collect your password make this unsafe to follow. Do not submit any information. Report the message to UW–Madison and notify the directors. A legitimate service may use a verified university sign-in page; that is different from disclosing your password in a sign-up form or email.",
+     "whyWrong": [
+      "A familiar account may be compromised. Evaluate what the message asks you to do; the address does not make an unrelated password-collection page safe.",
+      "Do not submit even part of a suspicious form. Stop interacting with it and use a separate trusted contact method if you need to verify the request.",
+      "",
+      "Logos and page design can be copied. You already have enough reason to stop: the destination does not match the displayed link, and the message asks for a password in a sign-up form."
+     ],
+     "src": "Review: Understanding the Limits of a Familiar Address."
+    }
+   ],
+   "quiz": [
+    {
+     "id": "ph2-1",
+     "q": "What can you conclude when a message appears to come from a genuine @wisc.edu account?",
+     "options": [
+      "The message is safe because every campus email is approved before delivery.",
+      "The address provides context, but the request still needs to be evaluated because the account may be compromised.",
+      "There is no reason to inspect the sender address.",
+      "The message must be fraudulent because it uses a campus address."
+     ],
+     "answer": 1,
+     "why": "A campus account can send legitimate messages, but it can also be misused after compromise. Consider the request, the destination of any links, and whether the message fits an expected process.",
+     "whyWrong": [
+      "Messages are not guaranteed safe simply because they come from a campus account. A compromised account can send a convincing phishing message.",
+      "",
+      "Inspecting the full address remains useful because it can reveal impersonation or a mismatch. It is one part of the assessment, not the only test.",
+      "A campus address does not establish fraud either. Evaluate the message and verify anything unexpected through a trusted channel."
+     ],
+     "src": "Review: Understanding the Limits of a Familiar Address."
+    },
+    {
+     "id": "ph2-2",
+     "q": "How should you inspect a suspicious link’s destination?",
+     "options": [
+      "Open the link and then read the browser’s address bar.",
+      "Assume the visible link text is the destination.",
+      "Display the address without opening the webpage; if your app cannot do that safely, leave the link alone and seek help.",
+      "Paste the link into a search engine and open the first result."
+     ],
+     "answer": 2,
+     "why": "On a computer, hovering can display the destination without opening it. On a phone, use an address-only view and avoid loading a webpage preview. If that option is unavailable or unclear, verify the request another way.",
+     "whyWrong": [
+      "Opening the page exposes you to the destination before you have checked it. Display the address without navigating there, or seek help.",
+      "Link text is chosen by the sender and may conceal a different destination. Inspect the actual address and verify unexpected requests independently.",
+      "",
+      "Search results do not confirm the safety of the original link. Use a known service address or ask for help rather than opening search results to investigate it."
+     ],
+     "src": "Review: Inspecting Link Destinations."
+    },
+    {
+     "id": "ph2-3",
+     "q": "Which request is consistent with routine Badger Supports work and can be completed through an established system?",
+     "options": [
+      "Purchase gift cards immediately and email the codes for reimbursement.",
+      "Send bank details by replying to an unexpected payment message.",
+      "Open your usual payroll system independently and review your recorded hours.",
+      "Send your NetID password to a director to confirm your student status."
+     ],
+     "answer": 2,
+     "why": "Reviewing your own hours through the payroll system you normally use is a routine task. The other options ask you to disclose sensitive information or bypass verification and purchasing safeguards.",
+     "whyWrong": [
+      "An urgent gift-card purchase and code request is a scam warning sign. Do not comply; report the message and verify any purchasing question through the Business Development team.",
+      "An unexpected payment email is not a safe channel for disclosing bank details. Verify the request independently and use an approved financial process.",
+      "",
+      "Do not send your NetID password to another person. A director or advisor does not need your password to verify your role or student status."
+     ],
+     "src": "Review: Check the Content and Tone."
+    }
+   ]
+  },
+  {
+   "id": "ph-what-to-do",
+   "title": "Report and Respond",
+   "blurb": "Apply all three checks, report suspicious messages, and take action if you have already interacted with one.",
+   "photo": "animals-red.png",
+   "minutes": 6,
+   "outcome": "Report suspicious messages and respond appropriately if you already replied.",
+   "standard": "You can report a message to the organization and to the university, and you can tell someone who has already replied exactly what to do next.",
+   "accent": {
+    "ink": "#4F4F7D",
+    "tint": "#E4E4F2",
+    "dot": "#4F4F7D"
+   },
+   "related": [
+    [
+     "ph-messages",
+     "Two Phishing Case Studies"
+    ],
+    [
+     "ph-inbox",
+     "Three Practice Messages"
+    ]
+   ],
+   "cites": [
+    {
+     "id": "c1",
+     "label": "UW–Madison: Learn how to recognize and report phishing",
+     "url": "https://it.wisc.edu/learn/learn-how-to-recognize-and-report-phishing/"
+    }
+   ],
+   "sections": [
+    {
+     "id": "the-alert",
+     "title": "Applying the Compliance Training’s Three Checks",
+     "mode": "blue",
+     "html": "<p>Use the same three checks introduced in the Badger Supports compliance training. Consider them together before responding or taking action.</p><p>Check the sender: Inspect the full address and any reply-to address. Expected organizational channels include directors@badgersupports.org and established @wisc.edu addresses. Compare the sender with a contact you already know; a familiar name, signature, profile photo, or copied address is not proof.</p><p>Check the content: Consider what the message asks you to do. Stop if an unexpected request asks for money, gift-card codes, passwords, or sensitive personal information. Verify payment and information requests through the established organizational process.</p><p>Check the tone: Pressure, secrecy, incentives, and urgent deadlines are reasons to pause. A calm, polite message can also be phishing. Evaluate the request even when the tone feels familiar.</p><p>If you remain unsure, contact a member of the Executive Team through an established address, a known phone number, or an in-person conversation. Do not use the suspicious message itself to verify the sender.</p><p>This is updated training guidance based on the earlier organizational alert and the compliance-training slide, not a verbatim copy of the alert.</p>",
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW–Madison Cybersecurity Awareness Training",
+       "url": "https://it.wisc.edu/about/division-of-information-technology/enterprise-information-security-services/office-of-cybersecurity/cybersecurity-awareness-training/"
+      }
+     ]
+    },
+    {
+     "id": "where-to-send-it",
+     "title": "Reporting Suspicious Messages",
+     "mode": "blue",
+     "html": "<p>Report a suspicious message so the appropriate team can review it. You do not need to prove that it is a scam before asking for help.</p><p>1. Stop interacting with the message. Do not reply, open attachments, follow links, or scan QR codes to investigate it.<br>2. Report it to UW–Madison. In supported Outlook versions, use <strong>Report Suspicious</strong>. If that option is unavailable, forward the original message to report-spam@doit.wisc.edu.<br>3. If Badger Supports is involved, separately notify directors@badgersupports.org. Explain the request and whether you replied, opened anything, or shared information. Avoid adding passwords, full bank details, or other unnecessary sensitive information to the notification.</p><p>Reporting to UW–Madison and notifying the directors serve different purposes: the university can assess the security issue, and Badger Supports can coordinate its organizational response. Do not assume that reporting to one automatically notifies the other.</p><p>For advice or help, contact the DoIT Help Desk at 608-264-4357 or use its official website: https://it.wisc.edu/services/help-desk/.</p>",
+     "cites": [
+      {
+       "id": "c1",
+       "label": "UW–Madison: Learn how to recognize and report phishing",
+       "url": "https://it.wisc.edu/learn/learn-how-to-recognize-and-report-phishing/"
+      },
+      {
+       "id": "c2",
+       "label": "DoIT Help Desk",
+       "url": "https://it.wisc.edu/services/help-desk/"
+      }
+     ]
+    },
+    {
+     "id": "already-replied",
+     "title": "Responding After You Have Interacted",
+     "mode": "green",
+     "html": "<p>If you have already replied or interacted with a suspicious message, act promptly. You can still reduce further exposure and help others respond.</p><p>Start here:</p><ul><li>Stop the exchange. Do not send another reply, payment, code, or document.</li><li>Report the original message to UW–Madison and notify directors@badgersupports.org if Badger Supports is involved.</li><li>Explain what happened: whether you replied, clicked a link, opened or downloaded an attachment, submitted information, or approved a sign-in request. Keep the original message available for the response team.</li></ul><p>If you entered your NetID password or approved an unexpected sign-in:</p><ul><li>Contact the DoIT Help Desk immediately at 608-264-4357.</li><li>If you entered your password, change it through UW–Madison’s official account-management process, reached independently of the message. Ask the Help Desk for assistance if you cannot do so safely.</li><li>Follow the Help Desk’s instructions for securing the account. Do not assume a password change alone resolves every form of account access.</li></ul><p>If you opened a suspicious link or attachment:</p><ul><li>Stop interacting with it and contact the DoIT Help Desk. Describe what you opened and whether anything downloaded or asked for credentials.</li><li>Follow its guidance for checking the device and account.</li></ul><p>If you sent money, gift-card codes, or financial information:</p><ul><li>Contact the relevant bank, payment provider, or gift-card issuer immediately using its official contact information.</li><li>Keep receipts and transaction details, and ask what steps are available to protect the account or recover funds.</li><li>Notify the directors if Badger Supports was involved. Do not send them passwords or full financial account numbers.</li></ul><p>Reporting is the priority. A reply does not automatically mean an account was compromised, but it is not enough to conclude that nothing was exposed.</p>",
+     "cites": [
+      {
+       "id": "c1",
+       "label": "DoIT Help Desk",
+       "url": "https://it.wisc.edu/services/help-desk/"
+      }
+     ]
+    },
+    {
+     "id": "mail-second-message",
+     "title": "Message 6: Follow-Up",
+     "mode": "purple",
+     "activity": true,
+     "steps": false,
+     "cites": [],
+     "kind": "mail",
+     "intro": "Training scenario: You have already replied twice to the gift-card request but have not purchased the cards or provided the requested financial information. Review the follow-up, inspect the sender details, and choose your next step.",
+     "mail": {
+      "folder": "Inbox",
+      "when": "Thursday 9:33 AM",
+      "fromName": "Priya Venkatesan",
+      "fromAddress": "priya.venkatesan.bsupports@gmail.com",
+      "replyTo": "",
+      "to": "you",
+      "cc": "",
+      "subject": "Re: Team incentive — need your help this morning",
+      "threadNote": "Earlier in this exercise, you replied twice; one reply was sent Thursday at 9:28 AM.",
+      "bodyHtml": "<p>Thank you. Please go after your activities today and let me know what time you expect to finish, so I know when to look for the card details.</p><p>Priya</p>",
+      "links": []
+     },
+     "expandLabel": "Show sender details",
+     "collapseLabel": "Hide sender details",
+     "lockNote": "Inspect the sender details before selecting an answer.",
+     "lookedNote": "Sender details are open. Check the address, content, and tone before selecting an answer.",
+     "question": "You recognize the scam after sending two replies. What should you do next?",
+     "options": [
+      "Send one final reply explaining that you will not participate.",
+      "Stop replying, report the message to UW–Madison, and notify the directors about the exchange.",
+      "Take no further action because you have not sent money or financial information.",
+      "Use an organizational payment card instead of your own money."
+     ],
+     "answer": 1,
+     "why": "Stop the conversation and report it, even though you have not purchased the cards or provided the requested financial information. Include what you sent in your replies so the response team can assess any exposure and help warn others.",
+     "whyWrong": [
+      "No further reply is needed. End the exchange and use trusted reporting channels.",
+      "",
+      "An attempted scam is worth reporting before a financial loss occurs. Reporting also helps the response team assess the information already exchanged.",
+      "Changing the payment method does not make the request legitimate. Do not purchase the cards with personal or organizational funds."
+     ],
+     "src": "Review: Responding After You Have Interacted."
+    },
+    {
+     "id": "never-asks",
+     "title": "Recognizing Requests You Should Not Follow",
+     "mode": "blue",
+     "html": "<p>The compliance training’s content check asks you to pause when a message requests money, gift cards, passwords, or personal information. Apply that guidance to the action being requested.</p><p>Do not follow an unexpected request to:</p><ul><li>Buy gift cards and send photographs, numbers, or redemption codes.</li><li>Make a payment or use personal funds before the request is verified and the required purchasing approvals are in place.</li><li>Send passwords, sign-in codes, full card numbers, or bank details by email.</li><li>Enter your NetID password into a sign-up form or an unverified website.</li><li>Pay dues or membership fees to participate in Badger Supports, or make an urgent financial contribution to satisfy a purported leader’s request.</li><li>Bypass approval or keep a payment request secret from the people responsible for oversight.</li></ul><p>Routine work may legitimately involve your name, availability, or other necessary information. Verify that the request is expected, appropriate for the task, and uses an approved channel. University services may also require authentication on a verified sign-in page; that does not authorize anyone to collect your password in an email or form.</p><p>Purchasing questions should go to the Business Development team through an established contact method. An unexpected promise of reimbursement is not approval to spend.</p><p>If a request seems suspicious, stop, report it to UW–Madison, and notify directors@badgersupports.org when Badger Supports is involved. You can also verify it directly with a member of the Executive Team through a trusted channel.</p>",
+     "cites": []
+    }
+   ],
+   "quiz": [
+    {
+     "id": "ph3-1",
+     "q": "Where should you report a suspicious message involving Badger Supports?",
+     "options": [
+      "Notify only directors@badgersupports.org.",
+      "Report it only to UW–Madison.",
+      "Report it to UW–Madison and separately notify directors@badgersupports.org.",
+      "Choose either destination and assume the other will be notified automatically."
+     ],
+     "answer": 2,
+     "why": "Use both channels when Badger Supports is involved. Report Suspicious in supported Outlook versions, or forwarding to report-spam@doit.wisc.edu, alerts the university. A separate notification to directors@badgersupports.org allows the organization to respond.",
+     "whyWrong": [
+      "Notifying the directors supports the organizational response, but it does not replace reporting the suspicious message to the university’s security team.",
+      "The university can assess the security issue, but Badger Supports also needs to know about an attempt involving its members or operations.",
+      "",
+      "Do not assume either channel automatically notifies the other. Make the university report and the organizational notification separately."
+     ],
+     "src": "Review: Reporting Suspicious Messages."
+    },
+    {
+     "id": "ph3-2",
+     "q": "Someone replied twice before recognizing a scam. Which statement is most accurate?",
+     "options": [
+      "There is no need to review what was sent because it was only a reply.",
+      "They should stop replying and report what happened so any exposure can be assessed and further harm reduced.",
+      "It is too late for reporting to be useful.",
+      "They should send one last message to end the conversation politely."
+     ],
+     "answer": 1,
+     "why": "Reporting remains useful after a reply. What matters next is stopping the exchange and explaining what was sent or opened. The response team can assess the situation without assuming either that an account was compromised or that no information was exposed.",
+     "whyWrong": [
+      "A reply may include information from its text, signature, or quoted conversation. The response team needs an accurate account of what was shared.",
+      "",
+      "It is still useful to report. The response team may be able to reduce further exposure and alert other recipients.",
+      "You do not owe a suspicious sender a closing message. Stop responding and report the exchange."
+     ],
+     "src": "Review: Responding After You Have Interacted."
+    },
+    {
+     "id": "ph3-3",
+     "q": "Which request should you stop and report rather than carry out?",
+     "options": [
+      "Check the shared calendar through your usual account before reserving a room.",
+      "Buy gift cards urgently and email their redemption codes to a person claiming to be a director.",
+      "Respond to a routine scheduling question from an established contact.",
+      "Use the approved sign-up process to provide your availability for tabling."
+     ],
+     "answer": 1,
+     "why": "The urgent gift-card purchase and code request matches a common scam. Do not comply. Report the message and verify any organizational question through a trusted contact method.",
+     "whyWrong": [
+      "Checking the shared calendar through an established system is a routine task. It does not involve disclosing credentials or bypassing purchasing approval.",
+      "",
+      "A routine scheduling question can be legitimate. Check the sender, content, and tone, and verify anything unexpected.",
+      "Providing availability through an approved process can be legitimate. A sign-up form should not collect your NetID password."
+     ],
+     "src": "Review: Recognizing Requests You Should Not Follow."
+    }
+   ]
+  }
+ ]
+}

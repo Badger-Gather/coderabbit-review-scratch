@@ -1,0 +1,438 @@
+{
+ "home": {
+  "heroPhoto": "hero-hub.jpg",
+  "heroTitle": "Welcome to Badger Supports Connect!",
+  "heroText": "Your one stop shop to share information, communicate, and collaborate.",
+  "areasTitle": "Directorates",
+  "galleryTitle": "Photos",
+  "galleryText": "Craft Nights, Workshops, and the Hub.",
+  "heroAlt": "The Badger Supports counter in the Student Mental Health Hub, with a neon sign, free stickers and a peer support groups poster",
+  "quicknav": [
+   {
+    "id": "people",
+    "label": "People",
+    "href": "#/module/people"
+   },
+   {
+    "id": "links",
+    "label": "Links",
+    "href": "#/module/links"
+   },
+   {
+    "id": "resources",
+    "label": "Resources",
+    "href": "#/resources"
+   },
+   {
+    "id": "events",
+    "label": "Events",
+    "href": "#/events"
+   },
+   {
+    "id": "report",
+    "label": "Concerns",
+    "href": "#/module/report"
+   },
+   {
+    "id": "style-guide",
+    "label": "Brand and Style Guide",
+    "href": "#/module/style-guide"
+   }
+  ],
+  "cards": [
+   {
+    "id": "ann-home",
+    "label": "Announcements & Newsletters",
+    "full": false
+   },
+   {
+    "id": "home-events",
+    "label": "Coming Up",
+    "full": false
+   },
+   {
+    "id": "home-areas",
+    "label": "Directorates",
+    "full": true
+   },
+   {
+    "id": "home-resources",
+    "label": "Resources",
+    "full": false
+   },
+   {
+    "id": "home-shouts",
+    "label": "Shout-Outs",
+    "full": false
+   },
+   {
+    "id": "home-report",
+    "label": "Concerns",
+    "full": true
+   },
+   {
+    "id": "home-ig",
+    "label": "Instagram",
+    "full": true
+   }
+  ],
+  "instagram": {
+   "handle": "badgersupports",
+   "url": "https://www.instagram.com/badgersupports/"
+  },
+  "linkedin": {
+   "url": "https://www.linkedin.com/company/badger-supports/"
+  }
+ },
+ "areas": [
+  {
+   "id": "engagement",
+   "title": "Engagement",
+   "blurb": "Brand, design, social media, and the photo library.",
+   "photo": "area-engagement.jpg",
+   "photoAlt": "Students talking at a Badger Supports open house",
+   "intro": "Engagement manages the brand guide, Canva templates, photo library, and organizational channels.",
+   "icon": "i-image",
+   "accent": {
+    "ink": "#8A6100",
+    "tint": "#FAF1DC",
+    "dot": "#8A6100"
+   }
+  },
+  {
+   "id": "programs",
+   "title": "Programs",
+   "blurb": "Workshop and Craft Night planning, supplies, staffing, and attendance.",
+   "photo": "area-programs.jpg",
+   "photoAlt": "Students painting small plant pots at a table",
+   "intro": "Programs manages Workshop and Craft Night planning, staffing, supplies, and reporting.",
+   "icon": "i-calendar",
+   "accent": {
+    "ink": "#A85207",
+    "tint": "#FBEEE1",
+    "dot": "#A85207"
+   }
+  },
+  {
+   "id": "wellness",
+   "title": "Wellness & Support",
+   "blurb": "Peer-support groups, facilitator practice, and facilitator support.",
+   "photo": "area-wellness.jpg",
+   "photoAlt": "Students seated around a table at a peer support group",
+   "intro": "Wellness & Support oversees peer-support groups, referral procedures, and facilitator support.",
+   "icon": "i-heart",
+   "accent": {
+    "ink": "#2C5B42",
+    "tint": "#DDEEE1",
+    "dot": "#346B4F"
+   }
+  },
+  {
+   "id": "business",
+   "title": "Business Development",
+   "blurb": "Payroll and hours, purchasing, compliance, records, and partnerships.",
+   "photo": "area-business.jpg",
+   "photoAlt": "Three Badger Supports members beside a cake in the office",
+   "intro": "Business Development oversees payroll, purchasing, GSSF compliance, records, and partnerships.",
+   "icon": "i-briefcase",
+   "accent": {
+    "ink": "#2A3F68",
+    "tint": "#DCEAF3",
+    "dot": "#304674"
+   }
+  },
+  {
+   "id": "spill",
+   "title": "Badger SPILL",
+   "navLabel": "SPILL",
+   "blurb": "Anonymous written peer support, answered by trained Student Supporters.",
+   "photo": "area-spill.png",
+   "photoAlt": "The Badger SPILL mark — a cow leaning out of a tipped milk bottle",
+   "intro": "Training, resources and tools for Badger SPILL.",
+   "icon": "i-jug",
+   "accent": {
+    "ink": "#1E3A50",
+    "tint": "#E7F0F6",
+    "dot": "#7AAAC6"
+   }
+  },
+  {
+   "id": "executive",
+   "title": "Executive",
+   "blurb": "Governance, all-hands, media requests, and more.",
+   "photo": "area-executive.jpg",
+   "photoAlt": "Two Badger Supports leaders sitting on the floor with a laptop",
+   "intro": "The Executive Board sets direction and maintains governing documents, meeting records, and official organizational communications.",
+   "icon": "i-users",
+   "accent": {
+    "ink": "#a40000",
+    "tint": "#FBECEC",
+    "dot": "#a40000"
+   }
+  }
+ ],
+ "modules": [
+  {
+   "id": "style-guide",
+   "area": "engagement",
+   "title": "Brand & Style Guide",
+   "desc": "Review brand colors, fonts, logos, voice, and examples.",
+   "type": "guide",
+   "status": "live",
+   "data": "modules/style-guide.json",
+   "ref": "brand-style-guide"
+  },
+  {
+   "id": "skills-guide",
+   "area": "engagement",
+   "title": "Skills Guide",
+   "desc": "Learn the Canva skills used by the team through step-by-step instructions and examples.",
+   "type": "skills",
+   "status": "live",
+   "data": "modules/skills-guide.json"
+  },
+  {
+   "id": "links",
+   "area": "engagement",
+   "title": "Links",
+   "desc": "Team links for Canva, templates, photos, printing, Drive, and more.",
+   "type": "links",
+   "status": "live",
+   "data": "modules/links.json"
+  },
+  {
+   "id": "people",
+   "area": "executive",
+   "title": "People",
+   "desc": "View current team members, roles, and contacts.",
+   "type": "directory",
+   "status": "live"
+  },
+  {
+   "id": "competencies",
+   "area": "wellness",
+   "title": "Listening and Leadership Competencies",
+   "desc": "Optional peer-support training on listening, rapport, reflection, validation, questions, and challenging moments.",
+   "type": "track",
+   "data": "modules/competencies.json",
+   "hidden": true
+  },
+  {
+   "id": "training",
+   "area": "business",
+   "title": "Training & Challenges",
+   "desc": "View required training, what is left, and due dates for the current academic year.",
+   "type": "training",
+   "status": "live",
+   "data": "modules/training.json",
+   "home": true
+  },
+  {
+   "id": "resources",
+   "area": "wellness",
+   "title": "Resources",
+   "desc": "Search campus, Madison, and national resources for crisis support, food, housing, finances, health, belonging, and more.",
+   "type": "finder",
+   "status": "live",
+   "data": "modules/resources.json",
+   "home": true,
+   "route": "#/resources"
+  },
+  {
+   "id": "compliance",
+   "area": "business",
+   "title": "Organizational & GSSF Compliance",
+   "desc": "",
+   "type": "track",
+   "status": "live",
+   "data": "modules/compliance.json"
+  },
+  {
+   "id": "phishing",
+   "area": "business",
+   "title": "Avoid Phishing",
+   "desc": "Apply the sender, content, and tone checks to six practice messages, and learn how to report and respond.",
+   "type": "track",
+   "data": "modules/phishing.json",
+   "hidden": true
+  },
+  {
+   "id": "report",
+   "area": "executive",
+   "title": "Report a Concern",
+   "desc": "Report mistakes, concerns, or feedback anonymously or by name, and find external reporting options.",
+   "type": "report",
+   "status": "live",
+   "data": "modules/report.json"
+  },
+  {
+   "id": "workshop-guide",
+   "area": "programs",
+   "title": "Workshop Guide",
+   "desc": "The workshop planning sheet: what each workshop covers, who runs it, and what it needs.",
+   "type": "external",
+   "status": "live",
+   "ref": "workshop-guide"
+  },
+  {
+   "id": "workshop-request",
+   "area": "programs",
+   "title": "Request a Workshop",
+   "desc": "Ask for a workshop for your group, class, or floor.",
+   "type": "external",
+   "status": "live",
+   "ref": "workshops"
+  },
+  {
+   "id": "workshops-view",
+   "area": "programs",
+   "title": "View Workshops",
+   "desc": "Every workshop Badger Supports runs, on the public website.",
+   "type": "external",
+   "status": "live",
+   "ref": "bss-request-workshop"
+  },
+  {
+   "id": "craft-nights",
+   "area": "programs",
+   "title": "View Craft Nights",
+   "desc": "Craft night dates and what each one makes, on the public website.",
+   "type": "external",
+   "status": "live",
+   "ref": "craft"
+  },
+  {
+   "id": "initiatives",
+   "area": "programs",
+   "title": "Initiatives",
+   "desc": "Information on Referral Cards, the Housing Hub, Colors of Support, Dogs on Call, Little Hearts, and the open house.",
+   "type": "initiatives",
+   "status": "live",
+   "data": "modules/initiatives.json",
+   "hidden": true
+  },
+  {
+   "id": "jobaids",
+   "area": "business",
+   "title": "Quick Reference",
+   "desc": "Procedures for task descriptions, billable hours, weekly limits, program checks, and accessibility.",
+   "type": "jobaids",
+   "status": "live",
+   "data": "modules/jobaids.json"
+  },
+  {
+   "id": "shoutouts",
+   "area": "executive",
+   "title": "Shoutouts",
+   "desc": "Recognize a team member.",
+   "type": "shoutouts",
+   "status": "live",
+   "data": "modules/shoutouts.json"
+  },
+  {
+   "id": "policies",
+   "area": "executive",
+   "title": "Policies",
+   "desc": "The policies that govern Badger Supports.",
+   "type": "policies",
+   "status": "live"
+  },
+  {
+   "id": "help",
+   "area": "",
+   "title": "Help",
+   "desc": "Common questions and guidance for Connect.",
+   "type": "help",
+   "status": "live",
+   "data": "modules/help.json",
+   "hidden": true
+  },
+  {
+   "id": "legal",
+   "area": "",
+   "title": "Privacy Notice and Terms",
+   "desc": "Privacy, access, and terms of use.",
+   "type": "legal",
+   "status": "live",
+   "data": "modules/legal.json",
+   "hidden": true
+  },
+  {
+   "id": "ai-policy",
+   "area": "business",
+   "title": "AI Use Policy",
+   "desc": "Review and sign the AI Use Policy.",
+   "type": "notice-doc",
+   "status": "live",
+   "data": "modules/ai-policy.json"
+  },
+  {
+   "id": "spill-ai-policy",
+   "area": "spill",
+   "title": "Badger SPILL AI Policy",
+   "desc": "Read and sign the policy on generative AI in Spill responses.",
+   "type": "notice-doc",
+   "status": "live",
+   "data": "modules/spill-ai-policy.json"
+  },
+  {
+   "id": "changelog",
+   "area": "",
+   "title": "Version History",
+   "desc": "Release changes and open items.",
+   "type": "changelog",
+   "status": "live",
+   "data": "modules/changelog.json",
+   "adminOnly": true,
+   "hidden": true
+  },
+  {
+   "id": "design-system",
+   "area": "",
+   "title": "Design System",
+   "desc": "Design tokens, layouts, interaction states, and governance standards.",
+   "type": "design-system",
+   "status": "live",
+   "data": "modules/design-system.json",
+   "hidden": true
+  }
+ ],
+ "gallery": [
+  {
+   "id": "g1",
+   "photo": "g1.jpg",
+   "caption": "Craft night at the Hub",
+   "alt": "Students making slime at a long table, with a Peer Support Groups sign"
+  },
+  {
+   "id": "g2",
+   "photo": "g2.jpg",
+   "caption": "Painting at a craft night",
+   "alt": "Two students painting at a table"
+  },
+  {
+   "id": "g3",
+   "photo": "g3.jpg",
+   "caption": "Craft night in the office",
+   "alt": "A student at a table with craft supplies and a red bag"
+  },
+  {
+   "id": "g4",
+   "photo": "g4.jpg",
+   "caption": "The Wall of Support",
+   "alt": "The Wall of Support display in the Student Mental Health Hub"
+  },
+  {
+   "id": "g5",
+   "photo": "g5.jpg",
+   "caption": "Planning in the office",
+   "alt": "A student writing on the office whiteboard"
+  },
+  {
+   "id": "g6",
+   "photo": "g6.jpg",
+   "caption": "The team in the office",
+   "alt": "Seven Badger Supports members standing in the office, each holding a small box"
+  }
+ ]
+}

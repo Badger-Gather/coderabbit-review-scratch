@@ -1,0 +1,32 @@
+/* status.css — the public Status page (repo/status.html). Loaded after public-sso.css and wearing its look; this file adds
+   only the banner and the list of parts. A state is a mark and a word in its own ink, never colour alone. Colours are
+   public-sso.css's own tokens plus two inks for paused and unknown, each chosen for text on --card. Nothing under 14px. */
+main { max-width: 42rem; }
+.body { text-align: left; }
+h1 { text-align: center; }
+.st-banner { display: flex; align-items: flex-start; gap: .8rem; margin: 1rem 0 .4rem; padding: .9rem 1rem; border: 2px solid var(--line); border-radius: 14px; background: #fff; }
+.st-banner h2 { font: 700 1.25rem/1.25 "Baloo 2", "Montserrat", system-ui, sans-serif; margin: 0; }
+.st-banner p { margin: .2rem 0 0; color: var(--muted); }
+.st-mark { flex: none; display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 3px solid currentColor; font-weight: 700; line-height: 1; }
+.st-banner.is-operational { border-color: var(--ok); }
+.st-banner.is-operational .st-mark { color: var(--ok); }
+.st-banner.is-degraded { border-color: var(--bad); }
+.st-banner.is-degraded .st-mark { color: var(--bad); }
+.st-banner.is-unknown .st-mark, .st-banner.is-checking .st-mark { color: var(--muted); border-style: dashed; }
+.st-checked { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; color: var(--muted); }
+.st-checked button.quiet { width: auto; margin: 0; padding: .5rem 1rem; background: var(--card); color: var(--red-deep); border: 2px solid var(--red-deep); box-shadow: none; }
+.st-checked button.quiet:hover { background: var(--bg); }
+.st-parts-h { font: 700 1.1rem/1.25 "Baloo 2", "Montserrat", system-ui, sans-serif; margin: 1.2rem 0 .5rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.st-parts { list-style: none; margin: 0; padding: 0; }
+.st-part { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; padding: .7rem 0; border-bottom: 1px dotted #cdbba2; }
+.st-words { min-width: 0; flex: 1 1 14rem; }
+.st-words h3 { font-size: 1rem; margin: 0; }
+.st-words p { margin: .1rem 0 0; color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+.st-pill { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; white-space: nowrap; }
+.st-pill-mark { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 2px solid currentColor; font-size: .875rem; line-height: 1; }
+.st-part.is-operational .st-pill { color: var(--ok); }
+.st-part.is-paused .st-pill { color: #1f5e86; }
+.st-part.is-degraded .st-pill { color: var(--bad); }
+.st-part.is-unknown .st-pill { color: var(--muted); }
+.st-part.is-unknown .st-pill-mark { border-style: dashed; }
+.st-open { text-align: center; margin-top: 1rem; }

@@ -1,0 +1,18 @@
+/* accessibility.css — the public Accessibility Statement page (repo/accessibility.html). Loaded after public-sso.css
+   and wearing its look; this file adds only the statement's text layout: left-aligned reading text in the card the
+   sign-in pages use, the statement's own headings in the house display font, and its links in the house ink.
+   Nothing under 14px. */
+main { max-width: 42rem; }
+.body { text-align: left; }
+h1 { text-align: center; }
+.a11y-loading { color: var(--muted); }
+.a11y-section { margin-top: 1.4rem; }
+.a11y-section h2 { font: 700 1.15rem/1.25 "Baloo 2", "Montserrat", system-ui, sans-serif; margin: 0 0 .4rem; }
+.a11y-html p { margin: .55rem 0; line-height: 1.55; }
+.a11y-html h4 { font-size: 1rem; margin: .9rem 0 .3rem; }
+.a11y-html ul, .a11y-html ol { margin: .55rem 0; padding-left: 1.4rem; line-height: 1.55; }
+.a11y-html li { margin: .25rem 0; }
+.a11y-html a { color: var(--red-deep); text-decoration: underline; }
+.a11y-failed { margin-top: 1.2rem; line-height: 1.55; }
+.a11y-failed a { color: var(--red-deep); text-decoration: underline; }
+.a11y-open { text-align: center; margin-top: 1.4rem; }

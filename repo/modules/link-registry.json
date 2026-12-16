@@ -1,0 +1,658 @@
+{
+ "_comment": [
+  "ONE SOURCE OF TRUTH FOR EVERY URL THE SITE USES. A link lives here once; everywhere else",
+  "references it by id. Before this, 19 URLs appeared in more than one file — style.badgersupports.org",
+  "in six, policy.badgersupports.org in four — so changing one left the others quietly wrong.",
+  "",
+  "EXEMPT, and deliberately so: URLs inside modules/compliance.json and modules/skills-guide.json.",
+  "That is authored content and the build does not rewrite it. gates/drift.mjs watches them",
+  "instead and reports when an authored URL stops matching its registry twin, naming both",
+  "locations, so a human can take it to the author.",
+  "",
+  "NOT IN HERE, and they never should be: http://www.w3.org/2000/svg is an XML namespace.",
+  "It appears twice and is not a link anyone follows. A registry that swept up every",
+  "repeated http string would nag about it forever. (https://ipapi.co/json/ stood here",
+  "beside it until 13 November 2026, as the geolocation endpoint the sign-in check",
+  "called; C-15 removed that call.)"
+ ],
+ "version": 2,
+ "updated": "2026-08-15",
+ "entries": [
+  {
+   "id": "public-site",
+   "label": "Public Website",
+   "short": "badgersupports.org",
+   "url": "https://badgersupports.org",
+   "owner": "engagement",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "brand-style-guide",
+   "label": "Brand & Style Guide",
+   "short": "style.badgersupports.org",
+   "url": "https://style.badgersupports.org",
+   "owner": "engagement",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "this-intranet",
+   "label": "Badger Supports Connect",
+   "short": "home.badgersupports.org",
+   "url": "https://home.badgersupports.org",
+   "owner": "engagement",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "instagram",
+   "label": "Instagram",
+   "short": "insta.badgersupports.org",
+   "url": "https://insta.badgersupports.org",
+   "owner": "engagement",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "team-canva",
+   "label": "Team Canva",
+   "short": "canva.badgersupports.org",
+   "url": "https://canva.badgersupports.org",
+   "owner": "engagement",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "canva-templates",
+   "label": "Canva Templates",
+   "short": "templates.badgersupports.org",
+   "url": "https://templates.badgersupports.org",
+   "owner": "engagement",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "event-photos",
+   "label": "Event Photos",
+   "short": "photos.badgersupports.org",
+   "url": "https://photos.badgersupports.org",
+   "owner": "engagement",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "printing-folder",
+   "label": "Printing Folder",
+   "short": "printing.badgersupports.org",
+   "url": "https://printing.badgersupports.org",
+   "owner": "engagement",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "email-signature-guide",
+   "label": "Email Signature Guide",
+   "short": "signature.badgersupports.org",
+   "url": "https://signature.badgersupports.org",
+   "owner": "engagement",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "comms-dashboard",
+   "label": "Communications Dashboard",
+   "short": "comms.badgersupports.org",
+   "url": "https://comms.badgersupports.org",
+   "owner": "engagement",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "shared-drive",
+   "label": "Shared Drive",
+   "short": "drive.badgersupports.org",
+   "url": "https://drive.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "team-handbook",
+   "label": "Team Handbook",
+   "short": "handbook.badgersupports.org",
+   "url": "https://handbook.badgersupports.org",
+   "owner": "executive",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "onboarding-form",
+   "label": "Onboarding Form",
+   "short": "onboarding.badgersupports.org",
+   "url": "https://onboarding.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "links-directory",
+   "label": "Links Directory",
+   "short": "links.badgersupports.org",
+   "url": "https://links.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "governing-documents",
+   "label": "Governing Documents",
+   "short": "policy.badgersupports.org",
+   "url": "https://policy.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "accountability-tracker",
+   "label": "Accountability Tracker",
+   "short": "payroll.badgersupports.org",
+   "url": "https://payroll.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "pay-period-schedule",
+   "label": "Pay Period Schedule",
+   "short": "payperiod.badgersupports.org",
+   "url": "https://payperiod.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "report-a-concern",
+   "label": "Report a Concern",
+   "short": "internal.badgersupports.org",
+   "url": "https://internal.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "locked-out-of-the-hub",
+   "label": "Locked Out of the Hub",
+   "short": "locked.badgersupports.org",
+   "url": "https://locked.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "workday-via-myuw",
+   "label": "MyUW (Workday)",
+   "short": "my.wisc.edu",
+   "url": "https://my.wisc.edu",
+   "owner": "business",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "calendar",
+   "label": "Calendar",
+   "short": "calendar.badgersupports.org",
+   "url": "https://calendar.badgersupports.org",
+   "owner": "executive",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "uw-titleix",
+   "label": "UW Title IX",
+   "short": "compliance.wisc.edu/titleix",
+   "url": "https://compliance.wisc.edu/titleix/",
+   "owner": "wellness",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "uw-conduct",
+   "label": "Student Conduct",
+   "short": "conduct.students.wisc.edu",
+   "url": "https://conduct.students.wisc.edu/",
+   "owner": "wellness",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "uw-mcburney",
+   "label": "McBurney Disability Resource Center",
+   "short": "mcburney.wisc.edu",
+   "url": "https://mcburney.wisc.edu",
+   "owner": "wellness",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "uw-osas",
+   "label": "Office of Student Assistance and Support",
+   "short": "osas.wisc.edu",
+   "url": "https://osas.wisc.edu/",
+   "owner": "wellness",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "uw-2115",
+   "label": "UW-2115",
+   "short": "policy.wisc.edu/library/UW-2115",
+   "url": "https://policy.wisc.edu/library/UW-2115",
+   "owner": "business",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "uw-519",
+   "label": "UW-519",
+   "short": "policy.wisc.edu/library/UW-519",
+   "url": "https://policy.wisc.edu/library/UW-519",
+   "owner": "business",
+   "lastChecked": "2026-07-27"
+  },
+  {
+   "id": "bss-housing-hub",
+   "label": "Housing Hub",
+   "short": "badgersupports.org/initiatives/housing-hub",
+   "url": "https://www.badgersupports.org/initiatives/housing-hub",
+   "owner": "wellness",
+   "lastChecked": "2026-08-01",
+   "note": "Shared Link - Used on the Initiatives and Resources pages."
+  },
+  {
+   "id": "bss-mh-hub",
+   "label": "Student Mental Health Hub",
+   "short": "badgersupports.org/about/mh-hub",
+   "url": "https://www.badgersupports.org/about/mh-hub",
+   "owner": "wellness",
+   "lastChecked": "2026-08-01",
+   "note": "Shared Link - Used on the Initiatives and Resources pages."
+  },
+  {
+   "id": "bss-dogs-on-call",
+   "label": "Dogs on Call",
+   "short": "badgersupports.org/initiatives/dogs-on-call",
+   "url": "https://www.badgersupports.org/initiatives/dogs-on-call",
+   "owner": "programs",
+   "lastChecked": "2026-08-01",
+   "note": "Shared Link - Used on the Initiatives and Resources pages."
+  },
+  {
+   "id": "bss-little-hearts",
+   "label": "Little Hearts Project",
+   "short": "badgersupports.org/initiatives/little-hearts",
+   "url": "https://www.badgersupports.org/initiatives/little-hearts",
+   "owner": "programs",
+   "lastChecked": "2026-08-01",
+   "note": "Shared Link - Used on the Initiatives and Resources pages."
+  },
+  {
+   "id": "bss-join-a-group",
+   "label": "Join a Peer Support Group",
+   "short": "badgersupports.org/join/join-a-group",
+   "url": "https://www.badgersupports.org/join/join-a-group",
+   "owner": "programs",
+   "lastChecked": "2026-08-01",
+   "note": "Shared Link - Used on the Initiatives and Resources pages."
+  },
+  {
+   "id": "bss-request-workshop",
+   "label": "Request a Workshop",
+   "short": "badgersupports.org/request-a-workshop",
+   "url": "https://www.badgersupports.org/request-a-workshop",
+   "owner": "programs",
+   "lastChecked": "2026-08-01",
+   "note": "Shared Link - Used on the Initiatives and Resources pages."
+  },
+  {
+   "id": "uw-basic-needs",
+   "label": "UW Basic Needs",
+   "short": "basicneeds.students.wisc.edu",
+   "url": "https://basicneeds.students.wisc.edu",
+   "owner": "wellness",
+   "lastChecked": "2026-08-01",
+   "note": "Shared Link - Used on the Initiatives and Resources pages."
+  },
+  {
+   "id": "uw-bus-pass",
+   "label": "Student Bus Pass",
+   "short": "transportation.wisc.edu student bus pass",
+   "url": "https://transportation.wisc.edu/commuter-solutions/bus/student-bus-pass-program/",
+   "owner": "business",
+   "lastChecked": "2026-08-01",
+   "note": "Shared Link - Used on the Initiatives and Resources pages."
+  },
+  {
+   "id": "cal",
+   "label": "Calendar",
+   "short": "cal.badgersupports.org",
+   "url": "https://cal.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "agenda",
+   "label": "Meeting Agendas",
+   "short": "agenda.badgersupports.org",
+   "url": "https://agenda.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "commwb",
+   "label": "Communications Workbook",
+   "short": "commwb.badgersupports.org",
+   "url": "https://commwb.badgersupports.org",
+   "owner": "engagement",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "exit",
+   "label": "Exit Survey",
+   "short": "exit.badgersupports.org",
+   "url": "https://exit.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "updates",
+   "label": "Updates Form",
+   "short": "updates.badgersupports.org",
+   "url": "https://updates.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "recommend",
+   "label": "Recommendation Form",
+   "short": "recommend.badgersupports.org",
+   "url": "https://recommend.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "author",
+   "label": "Author Form",
+   "short": "author.badgersupports.org",
+   "url": "https://author.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "feedback",
+   "label": "Feedback Form",
+   "short": "feedback.badgersupports.org",
+   "url": "https://feedback.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "ai",
+   "label": "AI Use Policy and Guidelines",
+   "short": "ai.badgersupports.org",
+   "url": "https://ai.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "budgets",
+   "label": "GSSF Purchasing Tracker",
+   "short": "budgets.badgersupports.org",
+   "url": "https://budgets.badgersupports.org",
+   "owner": "business",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "housing",
+   "label": "Housing Hub",
+   "short": "housing.badgersupports.org",
+   "url": "https://housing.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "toolkit",
+   "label": "Housing Toolkit",
+   "short": "toolkit.badgersupports.org",
+   "url": "https://toolkit.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "vol",
+   "label": "Volunteer Dashboard",
+   "short": "vol.badgersupports.org",
+   "url": "https://vol.badgersupports.org",
+   "owner": "wellness",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "references",
+   "label": "Training References",
+   "short": "references.badgersupports.org",
+   "url": "https://references.badgersupports.org",
+   "owner": "wellness",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "request",
+   "label": "Workshop Request Form",
+   "short": "request.badgersupports.org",
+   "url": "https://request.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "workshops",
+   "label": "Workshops Request",
+   "short": "workshops.badgersupports.org",
+   "url": "https://workshops.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "workshop-guide",
+   "label": "Workshop Guide",
+   "short": "Google Sheet",
+   "url": "https://docs.google.com/spreadsheets/d/1SK5wPi7mp3hO4k8s4r3lxJ_RV28ehQXzqmvhWps9H4g/edit",
+   "owner": "programs"
+  },
+  {
+   "id": "pass",
+   "label": "Password / Access Sheet",
+   "short": "pass.badgersupports.org",
+   "url": "https://pass.badgersupports.org",
+   "owner": "executive",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "craft",
+   "label": "Craft Nights",
+   "short": "craft.badgersupports.org",
+   "url": "https://craft.badgersupports.org",
+   "owner": "craft",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "join",
+   "label": "Join a Group",
+   "short": "join.badgersupports.org",
+   "url": "https://join.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "apply",
+   "label": "Get Involved",
+   "short": "apply.badgersupports.org",
+   "url": "https://apply.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "house",
+   "label": "Open House",
+   "short": "house.badgersupports.org",
+   "url": "https://house.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "mhh",
+   "label": "Mental Health Hub",
+   "short": "mhh.badgersupports.org",
+   "url": "https://mhh.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "access",
+   "label": "MHH Access List",
+   "short": "access.badgersupports.org",
+   "url": "https://access.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "res",
+   "label": "Health Resources",
+   "short": "res.badgersupports.org",
+   "url": "https://res.badgersupports.org",
+   "owner": "wellness",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "bizwb",
+   "label": "Business Workbook",
+   "short": "bizwb.badgersupports.org",
+   "url": "https://bizwb.badgersupports.org",
+   "owner": "business",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "linkedin",
+   "label": "LinkedIn",
+   "short": "linkedin.badgersupports.org",
+   "url": "https://linkedin.badgersupports.org",
+   "owner": "engagement",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "cards",
+   "label": "Referral Cards Form",
+   "short": "cards.badgersupports.org",
+   "url": "https://cards.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "referral",
+   "label": "Resource Referral Form",
+   "short": "referral.badgersupports.org",
+   "url": "https://referral.badgersupports.org",
+   "owner": "wellness",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "hearts",
+   "label": "Little Hearts",
+   "short": "hearts.badgersupports.org",
+   "url": "https://hearts.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "link-77",
+   "url": "https://forms.gle/qodcT8pg2tYWw7R8A",
+   "label": "Engagement Content Request Form",
+   "owner": "",
+   "short": "contentrequest.badgersupports.org",
+   "lastChecked": ""
+  },
+  {
+   "id": "usq",
+   "label": "University Square",
+   "short": "usq.badgersupports.org",
+   "url": "https://usq.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "sac",
+   "label": "Student Activity Center",
+   "short": "sac.badgersupports.org",
+   "url": "https://sac.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "mendota",
+   "label": "Mendota Lodge Directions",
+   "short": "mendota.badgersupports.org",
+   "url": "https://mendota.badgersupports.org",
+   "owner": "programs",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "fb",
+   "label": "Day One Feedback Form",
+   "short": "fb.badgersupports.org",
+   "url": "https://fb.badgersupports.org",
+   "owner": "wellness",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "exec",
+   "label": "Exec Ops Spreadsheets",
+   "short": "exec.badgersupports.org",
+   "url": "https://exec.badgersupports.org",
+   "owner": "executive",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "win",
+   "label": "WIN Page",
+   "short": "win.badgersupports.org",
+   "url": "https://win.badgersupports.org",
+   "owner": "everyone",
+   "lastChecked": "2026-08-15"
+  },
+  {
+   "id": "spill-submit",
+   "label": "Submit a SPILL",
+   "short": "thebadgerspill.com",
+   "url": "https://thebadgerspill.com",
+   "owner": "spill",
+   "onCard": true
+  },
+  {
+   "id": "spill-own-forms",
+   "label": "Open Your Forms",
+   "short": "Badger SPILL",
+   "url": "https://badgerspill.org/portal/#/myforms",
+   "owner": "spill"
+  },
+  {
+   "id": "spill-coverage",
+   "label": "Coverage & Comfort",
+   "short": "Google Form",
+   "url": "https://forms.gle/QdsvQPLexxNFHTh78",
+   "owner": "spill"
+  },
+  {
+   "id": "spill-resource-experience",
+   "label": "Resource Experience",
+   "short": "Google Form",
+   "url": "https://forms.gle/NCM51HxEV43qkFDW8",
+   "owner": "spill"
+  },
+  {
+   "id": "spill-supporter-overview",
+   "label": "Student Supporter Overview",
+   "short": "Google Doc",
+   "url": "https://docs.google.com/document/d/1u3RlD7lHRUs3kwti-NMVi1zaI8xdEEV2TU-JI4jXOvs/edit",
+   "owner": "spill",
+   "onCard": true
+  },
+  {
+   "id": "spill-email-src",
+   "label": "Email the Response Coordinator",
+   "short": "confidentialbounce@gmail.com",
+   "url": "mailto:confidentialbounce@gmail.com",
+   "owner": "spill",
+   "onCard": true
+  },
+  {
+   "id": "link-79",
+   "url": "https://contentrequest.badgersupports.org",
+   "label": "Content-Request",
+   "owner": "Engagement",
+   "short": "Content Request",
+   "lastChecked": ""
+  }
+ ]
+}

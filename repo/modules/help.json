@@ -1,0 +1,220 @@
+{
+  "id": "help",
+  "title": "Help",
+  "note": "Common Questions. Contact the directors if your question is not listed.",
+  "askTitle": "Common Questions",
+  "sections": [
+    {
+      "id": "hours",
+      "tone": "money",
+      "h": "Where Do I Log My Hours?",
+      "html": "<p>All Badger Supports Staff must log their hours in two places, on Workday and on the Badger Supports Accountability Tracker. Additional information can be found in the compliance training.</p>",
+      "go": [
+        {
+          "ref": "accountability-tracker",
+          "label": "Open Payroll"
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "tone": "help",
+      "h": "Find a Resource for Someone",
+      "html": "<p>Resources. Search by need, name, or service. For crisis support, call or text 988 or call UHS at 608-265-5600, option 9.</p>",
+      "go": [
+        {
+          "href": "#/resources",
+          "label": "View Resources"
+        }
+      ]
+    },
+    {
+      "id": "safety-exit",
+      "tone": "help",
+      "h": "Leaving This Site Quickly",
+      "html": "<p>The <strong>Safety Exit</strong> button at the top of every page leaves Connect straight away: it opens Google in a new tab and replaces this tab with Google too, so the Back button does not bring Connect back. Pressing Escape three times does the same. There is no confirmation to stop at, and Connect does not record that you used it.</p><p>The button replaces the page you are on, but pages you visited before it can still be in your browser's history, and it cannot change what a shared device or network shows. If you need to leave less of a trace on a device, a private or incognito window keeps less on it.</p>"
+    },
+    {
+      "id": "training",
+      "tone": "training",
+      "h": "What Training Do I Need to Complete?",
+      "html": "<p>The Training page lists what is required of you, what you have finished, and when each one is due. All training resets on July 1st.</p>",
+      "go": [
+        {
+          "href": "#/module/training",
+          "label": "View Training"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "tone": "info",
+      "h": "Who Handles This?",
+      "html": "<p>Team pages explain each directorate’s responsibilities and list current role holders. Business Development handles payroll and hours; Executive handles concerns and media requests. The People page combines the full directory.</p>",
+      "go": [
+        {
+          "href": "#/home",
+          "label": "View Teams"
+        },
+        {
+          "href": "#/module/people",
+          "label": "View People"
+        }
+      ]
+    },
+    {
+      "id": "password",
+      "tone": "info",
+      "h": "Reset a Forgotten Password",
+      "html": "<p>Ask a director to reset your password. The temporary password is shown once and should be shared directly with you.</p><p>Change your password under My Account. New passwords must be at least 8 characters. After you set one, the starting password no longer works.</p>",
+      "go": [
+        {
+          "href": "#/account",
+          "label": "Open My Account"
+        }
+      ]
+    },
+    {
+      "id": "july",
+      "tone": "info",
+      "h": "What Happens on July 1?",
+      "html": "<p>The new academic year begins July 1. The previous year’s training record is archived, and a new record opens.</p><p>Requirements carry forward until a director removes or updates them. Archived records are not deleted.</p>"
+    },
+    {
+      "id": "raise",
+      "tone": "urgent",
+      "h": "Where Do I Raise a Concern?",
+      "html": "<p>Open Raise Something and select whether the concern involves people and safety, money or hours, or University policy. The page directs you to the appropriate form.</p>",
+      "go": [
+        {
+          "href": "#/module/report",
+          "label": "Open Raise Something"
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "tone": "info",
+      "h": "What the Words Mean",
+      "html": "<p><b>Directorate.</b> One of the six teams Badger Supports is organised into: Engagement, Programs, Wellness &amp; Support, Business Development, Badger SPILL, and Executive. Each has its own page, and a director can assign training to a whole directorate at once.</p><p><b>PSG.</b> Short for Peer Support Group. The PSG slot on your roster row is the day and time of the group you are assigned to.</p><p><b>Badger SPILL.</b> The anonymous written peer support service. A message sent to it is answered by a trained Student Supporter. It has its own page and its own AI policy.</p>",
+      "go": [
+        {
+          "href": "#/home",
+          "label": "View Teams"
+        }
+      ]
+    }
+  ],
+  "adminTitle": "For Directors",
+  "adminNote": "The following tasks require a director account. Some require super-admin access.",
+  "admin": [
+    {
+      "id": "a-training",
+      "tone": "training",
+      "h": "Assign Training",
+      "html": "<p>Use Admin → Training Plan to assign requirements to everyone, a role level, or selected directorates. Use One Person to add or waive a requirement for one account without changing the plan.</p><p>To add training, enter its name, link, and audience.</p>",
+      "go": [
+        {
+          "href": "#/admin/training",
+          "label": "Open Training Plan"
+        }
+      ]
+    },
+    {
+      "id": "a-roster",
+      "tone": "people",
+      "h": "Import the Roster",
+      "html": "<p>Download the template, complete it, and upload the file. Similar column names are matched automatically. Review and select changes before applying them.</p><p>Unrecognized columns are ignored. Blank cells do not replace existing roster information.</p>",
+      "go": [
+        {
+          "href": "#/admin/import",
+          "label": "Open Import"
+        }
+      ]
+    },
+    {
+      "id": "a-person",
+      "tone": "people",
+      "h": "Add or Update One Person",
+      "html": "<p>Use One Person to add someone midyear or correct roster information. Enter the email address to see whether the account already exists.</p><p>Mark former team members inactive instead of deleting them so their records remain intact.</p>",
+      "go": [
+        {
+          "href": "#/admin/addperson",
+          "label": "Open One Person"
+        }
+      ]
+    },
+    {
+      "id": "a-links",
+      "tone": "content",
+      "h": "Edit a Shared Link",
+      "html": "<p>Edit a URL under Admin → Links. Every page that uses the shared link updates from the same source.</p>",
+      "go": [
+        {
+          "href": "#/admin/links",
+          "label": "Open Links"
+        }
+      ]
+    },
+    {
+      "id": "a-resources",
+      "tone": "help",
+      "h": "Edit Resource Information",
+      "html": "<p>Wellness &amp; Support manages the resource list. Edit entries under Admin → Resources, or download, update, and upload the full CSV. Review the preview before applying changes.</p>",
+      "go": [
+        {
+          "href": "#/admin/resources",
+          "label": "Open Resources"
+        }
+      ]
+    },
+    {
+      "id": "a-words",
+      "tone": "content",
+      "h": "Edit Page Copy",
+      "html": "<p>Open a page and select Edit to update headings, paragraphs, buttons, images, training, or Skills Guide content. Revised training sections retain the original wording.</p><p>Only super admins can edit shared page copy. Directors manage cards and sections on their own directorate pages.</p>"
+    },
+    {
+      "id": "a-changelog",
+      "tone": "log",
+      "h": "Write a Change Log Entry",
+      "html": "<p>Changes and Versions records releases, fixes, and known issues. Add each entry manually using a past-tense action, followed by any information the user needs.</p>",
+      "go": [
+        {
+          "href": "#/module/changelog",
+          "label": "Open Changes and Versions"
+        }
+      ]
+    },
+    {
+      "id": "a-year",
+      "tone": "perm",
+      "h": "Start a New Academic Year",
+      "html": "<p>Start of the Year contains 14 steps in four groups, each linked to the relevant screen. The checklist resets July 1 and keeps a record for each academic year.</p>",
+      "go": [
+        {
+          "href": "#/admin/yearsetup",
+          "label": "Open Start of the Year"
+        }
+      ]
+    },
+    {
+      "id": "a-words-mean",
+      "tone": "content",
+      "h": "What the Admin Words Mean",
+      "html": "<p><b>Tidy the Roster.</b> Re-reads the dates, phone numbers and group slots already stored on the roster and lists every one it would rewrite, with the old value beside the new. Nothing is written until you pick the rows and apply them.</p><p><b>Restore point.</b> A saved copy of the site's content, kept so it can be put back. Restoring is itself recorded, so the version you rolled away from is still there, and only the most recent restore points are kept.</p>",
+      "go": [
+        {
+          "href": "#/admin/tidy",
+          "label": "Open Tidy the Roster"
+        },
+        {
+          "href": "#/admin/backup/points",
+          "label": "Open Restore Points"
+        }
+      ]
+    }
+  ],
+  "tourTitle": "Connect Walkthrough",
+  "tourCta": "Start Walkthrough"
+}

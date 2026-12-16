@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>My Application · Badger Supports</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/public-sso.css">
+<link rel="stylesheet" href="assets/css/application-status.css">
+</head>
+<body>
+<main><div class="card">
+<div class="band"><img class="logo" src="assets/img/bss-lockup-red.png" width="500" height="295" alt="Badger Supports"></div>
+<div class="body">
+<h1>My Application</h1>
+<p id="app-status-message" role="status" aria-live="polite">Checking your access…</p>
+<section id="app-status-record" hidden></section>
+<div id="app-status-actions" hidden><button type="button" id="app-status-refresh">Check Again</button><a id="app-status-connect" href="/" hidden>Open Connect</a><button type="button" id="app-status-signout" class="quiet">Sign Out</button></div>
+<form id="app-status-access" hidden>
+<h2>Request a Private Link</h2>
+<label for="app-status-ref">Application Reference</label><input id="app-status-ref" name="ref" maxlength="64" autocomplete="off" required>
+<label for="app-status-email">Application Email</label><input id="app-status-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+<button type="submit" id="app-status-request">Request Link</button>
+<p id="app-status-request-message" role="status" aria-live="polite"></p>
+</form>
+<p class="small" data-copy-composite="appstatus:contact-before appstatus:contact-link appstatus:contact-end">Questions about your application? <a href="mailto:hiring@badgersupports.org">Contact Badger Supports</a>.</p>
+</div></div></main>
+<script src="assets/js/page-text.js"></script>
+<script src="assets/js/application-status.js"></script>
+</body></html>

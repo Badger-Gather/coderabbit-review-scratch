@@ -1,0 +1,36 @@
+/* The Leadership Onboarding form. Uses the existing standalone-page type, colors and controls. */
+main{max-width:42rem}
+.body{text-align:left}
+h1{text-align:center}
+h2{font:700 1.25rem/1.3 "Baloo 2","Montserrat",system-ui,sans-serif;margin:1.2rem 0 .5rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.onb-box{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:1rem 1.1rem;margin:1rem 0}
+.onb-box h2{margin-top:0}
+.onb-role{font-weight:700}
+.onb-complete{background:rgba(44,91,66,.08);border-color:var(--ok)}
+.onb-q{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.onb-q:last-child{border-bottom:none}
+.onb-q label,.onb-q .onb-q-label{font-weight:700;display:block}
+.onb-req{color:var(--red-deep)}
+.onb-help{white-space:pre-wrap;overflow-wrap:anywhere;margin:.3rem 0}
+.onb-help:empty{display:none}
+.onb-onrecord{margin:.3rem 0;overflow-wrap:anywhere}
+.onb-statement{margin:.3rem 0}
+.onb-error{color:var(--red-deep);font-weight:700;margin:.3rem 0}
+.onb-q input[type="text"],.onb-q input[type="tel"],.onb-q input[type="url"],.onb-q textarea,.onb-q select,
+.onb-editor input[type="text"],.onb-editor textarea,.onb-editor select{width:100%;margin:.3rem 0}
+.onb-q textarea{min-height:4.5rem}
+.onb-check{display:flex;gap:.6rem;align-items:flex-start;margin:.4rem 0}
+.onb-check input{width:auto;margin:.2rem 0 0}
+.onb-check label{font-weight:400}
+.onb-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+.onb-actions button{width:auto;margin:0}
+.onb-actions .quiet,.onb-q .quiet,.onb-editor .quiet{background:var(--card);color:var(--red-deep);border:2px solid var(--red-deep);box-shadow:none}
+.onb-change{margin-top:.3rem}
+#onb-message{overflow-wrap:anywhere}
+.onb-editor{border-top:2px solid var(--line);margin-top:1.5rem;padding-top:.5rem}
+.onb-editor-row{border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;margin:.6rem 0}
+.onb-editor-row .onb-row-tools{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.onb-editor-row .onb-row-tools button{width:auto;margin:0}
+.onb-missing{margin:.5rem 0;padding:0;list-style:none}
+.onb-missing li{padding:.4rem 0;border-bottom:1px solid var(--line)}
+.onb-missing li:last-child{border-bottom:none}

@@ -1,0 +1,9 @@
+{
+ "id": "shoutouts",
+ "title": "Shoutouts",
+ "note": "Recognize a team member.",
+ "placeholder": "What would you like to recognize?",
+ "whoLabel": "Who Is This For?",
+ "postLabel": "Post Shoutout",
+ "emptyText": "No shoutouts yet."
+}
