@@ -1,0 +1,66 @@
+{
+  "_readme": "The single boundary. Every org fact the fork needs lives here and nowhere else. Fill it, run scripts/check_config.mjs, then scripts/fork.mjs. org.config.badger.json beside this file is the same shape filled in for Badger Supports, as a worked example.",
+
+  "org": {
+    "name": "",
+    "shortName": "",
+    "slug": "",
+    "tagline": "",
+    "parentInstitution": "",
+    "whatWeAre": ""
+  },
+
+  "web": {
+    "memberDomain": "",
+    "publicDomain": "",
+    "redirectFrom": []
+  },
+
+  "identity": {
+    "emailDomains": [],
+    "signinCountries": [],
+    "storagePrefix": ""
+  },
+
+  "year": {
+    "boundaryMonth": 7,
+    "boundaryDay": 1,
+    "timezone": "America/Chicago",
+    "label": "academic year"
+  },
+
+  "taxonomy": {
+    "unitNoun": "",
+    "unitNounPlural": "",
+    "units": [],
+    "eventTypes": []
+  },
+
+  "brand": {
+    "primary": "",
+    "ink": "",
+    "paper": "",
+    "titleFont": "",
+    "bodyFont": ""
+  },
+
+  "place": {
+    "enabled": false,
+    "cityName": "",
+    "lat0": null,
+    "lon0": null
+  },
+
+  "legal": {
+    "jurisdiction": "",
+    "privacyContact": "",
+    "accessibilityContact": "",
+    "noticeVersion": "1"
+  },
+
+  "governance": {
+    "approvesSpendAndDeploys": "",
+    "funder": "",
+    "complianceRegime": ""
+  }
+}

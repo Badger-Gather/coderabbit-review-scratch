@@ -1,0 +1,75 @@
+{
+  "_readme": "A second worked example: an organisation with no campus, no country restriction and three units. This is the shape most forks will have, and it is the exact config the kit's scripts were verified against on 16 September 2026 \u2014 the fork it produces builds, publishes 96 files and passes gates/drift.mjs with zero P0. Nothing reads this file.",
+  "_reference": true,
+  "org": {
+    "name": "Example Peer Network",
+    "shortName": "EPN",
+    "slug": "epn",
+    "tagline": "t",
+    "parentInstitution": "",
+    "whatWeAre": "a student peer support organisation"
+  },
+  "web": {
+    "memberDomain": "home.example.org",
+    "publicDomain": "example.org",
+    "redirectFrom": []
+  },
+  "identity": {
+    "emailDomains": [],
+    "signinCountries": [],
+    "storagePrefix": "epn_"
+  },
+  "year": {
+    "boundaryMonth": 7,
+    "boundaryDay": 1,
+    "timezone": "America/Chicago",
+    "label": "academic year"
+  },
+  "taxonomy": {
+    "unitNoun": "team",
+    "unitNounPlural": "teams",
+    "units": [
+      {
+        "id": "outreach",
+        "title": "Outreach"
+      },
+      {
+        "id": "programs",
+        "title": "Programs"
+      },
+      {
+        "id": "executive",
+        "title": "Executive"
+      }
+    ],
+    "eventTypes": [
+      "workshop",
+      "peergroup",
+      "meeting"
+    ]
+  },
+  "brand": {
+    "primary": "#B60000",
+    "ink": "",
+    "paper": "",
+    "titleFont": "Baloo 2",
+    "bodyFont": "Montserrat"
+  },
+  "place": {
+    "enabled": false,
+    "cityName": "",
+    "lat0": null,
+    "lon0": null
+  },
+  "legal": {
+    "jurisdiction": "Ohio",
+    "privacyContact": "",
+    "accessibilityContact": "",
+    "noticeVersion": "1"
+  },
+  "governance": {
+    "approvesSpendAndDeploys": "Board Chair",
+    "funder": "ASM GSSF",
+    "complianceRegime": "UW segregated-fee employment rules and ASM/SSFC grant conditions"
+  }
+}

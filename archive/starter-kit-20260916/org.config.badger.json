@@ -1,0 +1,97 @@
+{
+  "_readme": "Badger Supports' own answers, as a worked example of every field. Measured from the tree on 16 September 2026. Do not edit this to change the live site — it is a reference copy, and nothing reads it.",
+  "_reference": true,
+  "org": {
+    "name": "Badger Supports",
+    "shortName": "BSS",
+    "slug": "bsi",
+    "tagline": "Peer support, by students, for students.",
+    "parentInstitution": "UW–Madison",
+    "whatWeAre": "a student-run, non-clinical peer support organisation"
+  },
+  "web": {
+    "memberDomain": "home.badgersupports.org",
+    "publicDomain": "badgersupports.org",
+    "redirectFrom": [
+      "intranet.badgersupports.org"
+    ]
+  },
+  "identity": {
+    "emailDomains": [
+      "wisc.edu"
+    ],
+    "signinCountries": [
+      "US"
+    ],
+    "storagePrefix": "bsi_"
+  },
+  "year": {
+    "boundaryMonth": 7,
+    "boundaryDay": 1,
+    "timezone": "America/Chicago",
+    "label": "academic year"
+  },
+  "taxonomy": {
+    "unitNoun": "directorate",
+    "unitNounPlural": "directorates",
+    "units": [
+      {
+        "id": "engagement",
+        "title": "Engagement"
+      },
+      {
+        "id": "programs",
+        "title": "Programs"
+      },
+      {
+        "id": "wellness",
+        "title": "Wellness & Support"
+      },
+      {
+        "id": "business",
+        "title": "Business Development"
+      },
+      {
+        "id": "spill",
+        "title": "Badger SPILL"
+      },
+      {
+        "id": "executive",
+        "title": "Executive"
+      }
+    ],
+    "eventTypes": [
+      "craft",
+      "workshop",
+      "peergroup",
+      "tabling",
+      "hub",
+      "meeting",
+      "sstraining"
+    ]
+  },
+  "brand": {
+    "primary": "#B60000",
+    "ink": "",
+    "paper": "",
+    "titleFont": "Baloo 2",
+    "bodyFont": "Montserrat"
+  },
+  "place": {
+    "enabled": true,
+    "cityName": "Madison",
+    "lat0": 43.0766,
+    "lon0": -89.4125
+  },
+  "legal": {
+    "jurisdiction": "Wisconsin",
+    "privacyContact": "",
+    "accessibilityContact": "",
+    "noticeVersion": "1"
+  },
+  "governance": {
+    "approvesSpendAndDeploys": "Board Alumni Advisor",
+    "funder": "ASM GSSF",
+    "complianceRegime": "UW segregated-fee employment rules and ASM/SSFC grant conditions"
+  }
+}
