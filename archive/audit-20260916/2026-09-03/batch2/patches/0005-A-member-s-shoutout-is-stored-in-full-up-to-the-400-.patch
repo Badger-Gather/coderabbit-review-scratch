@@ -1,0 +1,180 @@
+From 2adc230f4ae653b1ed78b0e5c903372116d1ab47 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 07:17:14 +0000
+Subject: [PATCH 05/14] A member's shoutout is stored in full up to the 400
+ characters the box has always promised.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+UX-CAP-1. netlify/actions/content.mjs postShoutout stored plain(body.text, 200) while
+repo/assets/js/app.js drew the box with maxlength="400" and the Mock behind the preview kept
+400. A member could type 400 characters, watch the box allow them, press Post, be told it
+worked, and lose the second half. Only the live site did it, which is why every green check
+missed it: the gates drive the Mock.
+
+Reproduced: a new case in ops/suite_safety.mjs, against ops/dev.mjs — the same case first
+written into ops/p2_smoke.mjs reported "stored 200 of 350 characters".
+
+Fixed:
+  netlify/actions/content.mjs — SHOUTOUT_MAX = 400 beside the other module constants;
+    postShoutout sanitises first and refuses anything longer with "That shoutout is too long.
+    Keep it to 400 characters." rather than storing a shortened copy. The length is measured
+    on the plain text it would store, so a value that only goes over because of markup this
+    strips is not refused for a length it does not have.
+  repo/assets/js/app.js — SHOUT_MAX = 400 declared once beside plainOnly(); the textarea's
+    maxlength reads it, and the Mock's postShoutout applies the same rule with the same
+    sentence (fmt "srv:shoutouts:too-long"). The Mock now sanitises with plainOnly() too,
+    which is what the server has always done — the two halves measure the same string.
+
+Both halves: netlify/actions/content.mjs and the Mock in repo/assets/js/app.js, driven
+separately. Server on ops/dev.mjs: ops/suite_safety.mjs 126 passed, 0 failed, including
+"a 350-character shoutout is stored whole" and "a shoutout over the cap is refused, and
+nothing is stored". Mock in a browser: out/batch2/probes/item05_shoutcap.mjs 7 passed,
+0 failed — the box still reads maxlength 400, typing 350 characters into the real form and
+pressing the real button stores all 350, and 401 is refused with the same sentence.
+
+Mutation: SHOUTOUT_MAX = 200 on the server — the safety refusals went to 124 passed,
+2 failed, the refusal reading "Keep it to 200 characters."
+The two cases live in ops/suite_safety.mjs rather than ops/p2_smoke.mjs on purpose: p2_smoke
+calls every action twice and sits close to the limiter's 240-per-minute ceiling, and adding
+seven calls there tipped it into a rate-limit refusal.
+gates/parity.mjs 0 P0 0 P1; placeholders 2 P1; coverage 257 P1; drift 17 P1 — all unchanged.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/content.mjs | 25 +++++++++++++++++++++++--
+ ops/suite_safety.mjs        | 27 +++++++++++++++++++++++++++
+ repo/assets/js/app.js       | 20 ++++++++++++++++++--
+ 3 files changed, 68 insertions(+), 4 deletions(-)
+
+diff --git a/netlify/actions/content.mjs b/netlify/actions/content.mjs
+index 7f0a67a..54dfce9 100644
+--- a/netlify/actions/content.mjs
++++ b/netlify/actions/content.mjs
+@@ -41,6 +41,10 @@ const nowIso = () => new Date().toISOString();
+ const ok = (extra = {}) => ({ ok: true, ...extra });
+ const no = (error) => ({ ok: false, error });
+ 
++/* How long a shoutout may be. UX-CAP-1 — see postShoutout below. Twin: SHOUT_MAX in
++   repo/assets/js/app.js, which is both the Mock's cap and the textarea's maxlength. */
++const SHOUTOUT_MAX = 400;
++
+ /* fmt(key, tpl, vars) — WAVE3-COPY §0. This file's own B4/B5 messages shipped bare, reasoning
+    (in app.js's mirroring comment) that "a server file has no ed()/edt()/fmt() call of its own
+    to be" — gates/coverage.mjs proved that wrong: nine sentences went unkeyed and it caught every
+@@ -2030,9 +2034,26 @@ export const contentRoutes = {
+   postShoutout: {
+     tier: "user",
+     async run({ body, session }) {
+-      const text = plain(body.text, 200);
++      /* THE BOX PROMISES 400 AND THIS TOOK 200. UX-CAP-1, 3 September 2026.
++         repo/assets/js/app.js has drawn the shoutout box with maxlength="400" since it was
++         written, and the Mock behind the preview stored 400 — so a member could type 400
++         characters, watch the counter allow them, press Post, be told it worked, and have
++         the second half of what they wrote silently thrown away. Only the live site did it,
++         which is why nothing green ever showed it.
++         AND IT REFUSES RATHER THAN TRIMS. Equal caps mean the form cannot reach this, but a
++         longer value can still arrive from a direct call, and the rule this repository keeps
++         (netlify/lib/sanitize.mjs, sanitizeNoticeBody: "the write path would drop somebody's
++         words and still answer ok") says a save must not quietly shorten what it stores.
++         The length is measured on the sanitised text, not the raw body, so a value that only
++         goes over because of markup this strips out is not refused for a length it does not
++         have. SHOUTOUT_MAX is the twin of SHOUT_MAX in the Mock. */
++      const cleaned = plain(body.text, Infinity);
+       const who = plain(body.who, 120);
+-      if (!who || !text) return no("Write a line first.");
++      if (!who || !cleaned) return no("Write a line first.");
++      if (cleaned.length > SHOUTOUT_MAX) {
++        return no(`That shoutout is too long. Keep it to ${SHOUTOUT_MAX} characters.`);
++      }
++      const text = cleaned;
+       const me = await personRow(session.u);
+       const id = `s${shortId(10)}`;
+       const ts = nowIso();
+diff --git a/ops/suite_safety.mjs b/ops/suite_safety.mjs
+index ffc85ab..e6afbf2 100644
+--- a/ops/suite_safety.mjs
++++ b/ops/suite_safety.mjs
+@@ -1104,4 +1104,31 @@ check("a director still edits the ordinary fields the pane is for",
+       ordinaryEdit && ordinaryEdit.ok === true && (ordinaryEdit.changed || []).length === 2,
+       JSON.stringify(ordinaryEdit).slice(0, 240));
+ 
++/* ==========================================================================================
++   WHAT MAY BE STORED — the length of a shoutout. UX-CAP-1, 3 September 2026.
++   The box has read maxlength="400" since it was written and the Mock behind the preview stored
++   400; the server took the first 200 and answered ok. Nothing green could show it, because
++   every gate drives the Mock — which is the reason this file exists.
++
++   350 IS CHOSEN, not rounded: it is over the old cap and under the new one, so it fails on a
++   200 server and passes on a 400 one. It is compared character for character rather than by
++   length, so a server that stored something else of the right size is still caught.
++   ========================================================================================== */
++const SHOUT_350 = "Thank you for covering the drop-in hour on Thursday. ".repeat(20).slice(0, 350);
++const shoutPost = await api("postShoutout", { who: "The Wellness team", text: SHOUT_350 });
++const shoutMine = ((shoutPost || {}).shoutouts || []).find((s) => s.who === "The Wellness team");
++check("a 350-character shoutout is stored whole",
++      !!shoutMine && shoutMine.text === SHOUT_350,
++      shoutMine ? `stored ${shoutMine.text.length} of 350` : JSON.stringify(shoutPost).slice(0, 200));
++
++/* AND OVER THE CAP IT REFUSES RATHER THAN SHORTENING. A save that stores a cut-down copy and
++   answers ok is the failure this item is about, so "it fits now" is only half of it. */
++const shoutBefore = ((await api("shoutouts")) || {}).shoutouts || [];
++const shoutLong = await api("postShoutout", { who: "Too long", text: "x".repeat(401) });
++const shoutAfter = ((await api("shoutouts")) || {}).shoutouts || [];
++check("a shoutout over the cap is refused, and nothing is stored",
++      shoutLong && shoutLong.ok === false && /400 characters/.test(shoutLong.error || "")
++        && shoutAfter.length === shoutBefore.length,
++      JSON.stringify(shoutLong).slice(0, 200));
++
+ console.log(`\n${pass} passed, ${fail} failed\n`);
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index c758063..1bfd443 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -147,6 +147,12 @@
+     return plainOnly(s) !== s;
+   }
+ 
++  /* HOW LONG A SHOUTOUT MAY BE, ONE COPY OF IT. UX-CAP-1, 3 September 2026.
++     The textarea's maxlength, the Mock's cap and the refusal message all read it here; the
++     server's twin is SHOUTOUT_MAX in netlify/actions/content.mjs, which took 200 while this
++     box promised 400 — a member typed 400 characters, was told it posted, and lost half. */
++  var SHOUT_MAX = 400;
++
+   /* ==========================================================================
+      normWebUrl — PUTTING https:// ON FOR THEM, 20 August 2026
+      His instruction: "any link that is submitted, if it doesn't have an
+@@ -6133,8 +6139,18 @@
+         return done({ ok: true, shoutouts: (s.shoutouts || []).slice(0, 60) });
+       }
+       if (action === "postShoutout") {
+-        var txt = String(p.text || "").trim().slice(0, 400);
++        /* UX-CAP-1, 3 September 2026 — the twin of SHOUTOUT_MAX in netlify/actions/content.mjs,
++           which took 200 while the box promised 400 and this Mock stored 400. Both halves now
++           REFUSE a longer one rather than storing a shortened one, and both measure the length
++           of the plain text they would store rather than of the raw body, so a value that only
++           goes over because of markup the writer strips is not refused for a length it does
++           not have. */
++        var txt = plainOnly(String(p.text || "")).trim();
+         if (!txt) return done({ ok: false, error: fmt("srv:shoutouts:write-a-line-first", "Write a line first.") });
++        if (txt.length > SHOUT_MAX) {
++          return done({ ok: false, error: fmt("srv:shoutouts:too-long",
++            "That shoutout is too long. Keep it to {max} characters.", { max: SHOUT_MAX }) });
++        }
+         if (!s.shoutouts) s.shoutouts = [];
+         s.shoutouts.unshift({ id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+           who: String(p.who || "").slice(0, 80), text: txt, by: u, byName: shownName(rec.name), ts: new Date().toISOString() });
+@@ -18293,7 +18309,7 @@
+       '<label for="' + ids.who + '">' + esc(d.whoLabel || edt("app:shoutouts:who-is-this-for", "Recipient")) + "</label>" +
+       '<input type="text" id="' + ids.who + '" maxlength="80" autocomplete="off" placeholder="A name, or the whole team">' +
+       '<label for="' + ids.text + '">' + esc(d.placeholder || edt("app:shoutouts:what-happened", "Recognition")) + "</label>" +
+-      '<textarea id="' + ids.text + '" class="shout-textarea" rows="3" maxlength="400"></textarea>' +
++      '<textarea id="' + ids.text + '" class="shout-textarea" rows="3" maxlength="' + SHOUT_MAX + '"></textarea>' +
+       '<div class="confirm-actions"><button class="btn btn-primary btn-compact" type="submit">' + esc(d.postLabel || edt("app:shoutouts:post-it", "Post Shoutout")) + "</button></div>" +
+       "</form>";
+   }
+-- 
+2.43.0
+

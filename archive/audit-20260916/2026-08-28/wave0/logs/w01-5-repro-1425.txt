@@ -1,0 +1,28 @@
+editor.js as at: the working tree
+
+ FAIL  a colour click on a row stored as the eight characters does not throw
+         Cannot create property 'color' on string '[object Object]'
+ FAIL  …and the colour is recorded against that row
+         "[object Object]"
+ FAIL  …and the editor is marked dirty, so the next save carries it
+         markDirty ran 0 time(s)
+ FAIL  a row stored as a number does not throw either
+         Cannot create property 'color' on number '1'
+ FAIL  …and a number is replaced by a real style map
+         1
+  ok   a row stored as null does not throw either
+  ok   …and null is replaced by a real style map
+  ok   a row stored as an array does not throw either
+ FAIL  …and an array is replaced by a real style map
+         ["color"]
+ FAIL  a row stored as true does not throw either
+         Cannot create property 'color' on boolean 'true'
+ FAIL  …and true is replaced by a real style map
+         true
+  ok   a row stored as an empty string does not throw either
+  ok   …and an empty string is replaced by a real style map
+  ok   a style already stored as a map keeps what was in it
+  ok   a row with no stored style at all still takes one
+
+7 passed, 8 failed
+

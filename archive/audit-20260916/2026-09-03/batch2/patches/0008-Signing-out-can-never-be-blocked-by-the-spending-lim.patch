@@ -1,0 +1,171 @@
+From 3ed1a63b386c942b2ece50c2b1443a5de25edcba Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 07:46:42 +0000
+Subject: [PATCH 08/14] Signing out can never be blocked by the spending
+ limiter, and a limiter exemption that names nothing now stops the site from
+ starting.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+MAINT-001. netlify/lib/ratelimit.mjs's never-refuse list read
+["login", "logout", "bootstrap", "forget"] and there is no `logout` action — signing out is
+`forget`, which was on the list beside it. So nothing was ever unprotected, and that is
+exactly the problem: a name that matches no action protects nothing while reading as though
+it does, and there was no way to tell the two apart.
+
+Reproduced: with the new assertion in place and `logout` still on the list, importing
+netlify/functions/api.mjs refused — "The rate limiter refuses to load because 1 name on its
+never-refuse list is not an action: logout".
+
+Fixed: netlify/lib/ratelimit.mjs drops `logout`, exports ALWAYS, and gains
+assertRateExemptions(routes), which throws naming every dead entry;
+netlify/functions/api.mjs calls it at module load beside assertTiers() and assertGrants() and
+exports RATE_EXEMPT_REPORT, so a reader can see the assertion ran rather than assume it did.
+Refusing to start is the form these three checks already take here, for the reason
+ops/p7_tiers.mjs writes down: a check that prints can be skipped, unread or dead.
+
+Proof: ops/p7_tiers.mjs — "every action declares who may call it" — 13 passed, 0 failed, up
+from 8; the four new cases import ALWAYS and the predicate rather than retyping the names.
+Mutation: put "signOut" on the list — the backend refused to boot with "…is not an action:
+signOut", and ops/p7_tiers.mjs died on the import, which ops/check.mjs reports as "it did not
+run" under its own name.
+gates/parity.mjs 0 P0 0 P1, placeholders 2 P1, coverage 257 P1, drift 17 P1 — all unchanged.
+Single-half by nature: the limiter is server infrastructure with no Mock counterpart; the
+Mock's `rateStatus` stub returns fixed numbers and refuses nothing.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/functions/api.mjs |  8 +++++++-
+ netlify/lib/ratelimit.mjs | 32 +++++++++++++++++++++++++++++---
+ ops/p7_tiers.mjs          | 38 +++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 73 insertions(+), 5 deletions(-)
+
+diff --git a/netlify/functions/api.mjs b/netlify/functions/api.mjs
+index cb3937b..a949259 100644
+--- a/netlify/functions/api.mjs
++++ b/netlify/functions/api.mjs
+@@ -43,7 +43,7 @@ import {
+   isLockedOut, logSignin, resolveUsername, aliasesFor, geoFrom, geoGate,
+ } from "../lib/auth.mjs";
+ import { sql, trackWrites, writesSeen, statementCount, resetStatementCount } from "../lib/db.mjs";
+-import { checkRate } from "../lib/ratelimit.mjs";
++import { checkRate, assertRateExemptions } from "../lib/ratelimit.mjs";
+ import * as editlog from "../lib/editlog.mjs";
+ import { kvGet, kvSet, kvDel, AREA_IDS, areaOf, randomId } from "../lib/store.mjs";
+ import { itemsFor, notesFor } from "../lib/progress.mjs";
+@@ -663,6 +663,12 @@ export const ROUTES_TIER_REPORT = { total: assertTiers(ROUTES), tiers: TIERS };
+    super-only action would turn "one specific thing" into a route to everything, one grant at a
+    time. Refusing to start is the only kind of check that cannot be skipped, unread or dead. */
+ export const GRANTS_REPORT = { total: assertGrants(ROUTES) };
++/* Runs at module load beside the two above, and throws for the same reason. MAINT-001,
++   3 September 2026: the limiter's never-refuse list named `logout`, and the action is
++   `forget` — an exemption for an action that does not exist protects nothing and reads as
++   though it does. The list and its rule live in netlify/lib/ratelimit.mjs; this is the line
++   that makes a dead name stop the backend rather than sit there. */
++export const RATE_EXEMPT_REPORT = { total: assertRateExemptions(ROUTES) };
+ 
+ /* ---------- the router ---------- */
+ 
+diff --git a/netlify/lib/ratelimit.mjs b/netlify/lib/ratelimit.mjs
+index e91c017..717361c 100644
+--- a/netlify/lib/ratelimit.mjs
++++ b/netlify/lib/ratelimit.mjs
+@@ -49,9 +49,35 @@ export const LIMITS = {
+ 
+ /* Actions that must never be refused, whatever the count says. A limiter that can lock
+    somebody out of SIGNING IN has converted a spending guard into an outage, and the person who
+-   hits it has no way to tell the difference. `logout` is here for the same reason: being unable
+-   to end a session is a security problem, not a billing one. */
+-const ALWAYS = new Set(["login", "logout", "bootstrap", "forget"]);
++   hits it has no way to tell the difference. `forget` is here for the same reason: being unable
++   to end a session is a security problem, not a billing one.
++
++   `logout` USED TO BE THE FOURTH NAME AND THERE IS NO SUCH ACTION. MAINT-001, 3 September 2026.
++   Signing out is `forget`, which was on the list beside it, so nothing was ever unprotected —
++   but the entry read as a promise about an action, and a name that matches nothing is a
++   protection nobody can tell apart from one that works. assertRateExemptions() below is why
++   the next one cannot survive: it stops the backend booting. */
++export const ALWAYS = new Set(["login", "bootstrap", "forget"]);
++
++/* THE NAMES ON THAT LIST ARE ACTIONS, AND THE BACKEND REFUSES TO START IF ONE IS NOT.
++   Called from netlify/functions/api.mjs at module load, beside assertTiers() and
++   assertGrants(), and it throws for the same reason they do: a check that prints can be
++   skipped, unread or dead, and a check that refuses to let the program exist cannot be any of
++   those. The failure this closes is silent in both directions — a misspelt name protects
++   nothing and says nothing, and a renamed action leaves its exemption behind. */
++export function assertRateExemptions(routes) {
++  const dead = [...ALWAYS].filter((n) => !Object.prototype.hasOwnProperty.call(routes || {}, n));
++  if (dead.length) {
++    throw new Error(
++      "The rate limiter refuses to load because " + dead.length + " name" + (dead.length === 1 ? "" : "s") +
++      " on its never-refuse list " + (dead.length === 1 ? "is" : "are") + " not " +
++      (dead.length === 1 ? "an action" : "actions") + ": " + dead.join(", ") +
++      "\nAn exemption for an action that does not exist protects nothing and reads as though it " +
++      "does. Correct the name in ALWAYS (netlify/lib/ratelimit.mjs) or remove it."
++    );
++  }
++  return ALWAYS.size;
++}
+ 
+ const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);
+ const minuteKey = (d = new Date()) => d.toISOString().slice(0, 16);
+diff --git a/ops/p7_tiers.mjs b/ops/p7_tiers.mjs
+index 343dff1..25d2d94 100644
+--- a/ops/p7_tiers.mjs
++++ b/ops/p7_tiers.mjs
+@@ -31,7 +31,12 @@
+  * confidence, which is how `cal_editable` reported 5/5 while being 2/5.
+  */
+ 
+-import { ROUTES_TIER_REPORT, assertTiers, TIERS } from "../netlify/functions/api.mjs";
++import { ROUTES_TIER_REPORT, RATE_EXEMPT_REPORT, assertTiers, TIERS, ROUTES } from "../netlify/functions/api.mjs";
++/* MAINT-001 — the limiter's never-refuse list is the second thing api.mjs refuses to start
++   without, so it is checked here, in the file that proves those refusals fire and name their
++   cause. The list and the predicate are imported rather than retyped: a copy of the names here
++   would go on passing after somebody changed them. */
++import { ALWAYS, assertRateExemptions } from "../netlify/lib/ratelimit.mjs";
+ 
+ let pass = 0, fail = 0;
+ const t = (name, ok, detail) => {
+@@ -75,5 +80,36 @@ try { assertTiers({ a: { tier: "public", run() {} }, b: { tier: "area", run() {}
+ catch (e) { cleanErr = e.message; }
+ t("a table where every tier is spelt correctly is left alone", cleanErr === null, cleanErr);
+ 
++/* --- MAINT-001 · the rate limiter's never-refuse list names real actions ---
++   The list said `logout` and the action is `forget`. Nothing was unprotected — `forget` was on
++   the list beside it — but a name that matches no action protects nothing while reading as
++   though it does, and there was no way to tell the two apart. */
++t("the backend starts, so every name on the limiter's never-refuse list is an action",
++  typeof RATE_EXEMPT_REPORT === "object" && RATE_EXEMPT_REPORT.total > 0,
++  "importing api.mjs did not throw, but the report is missing");
++
++const deadExemptions = [...ALWAYS].filter((n) => !Object.prototype.hasOwnProperty.call(ROUTES, n));
++t("and none of them is a name the router has never heard of",
++  deadExemptions.length === 0, "not actions: " + deadExemptions.join(", "));
++
++t("signing out is exempt under the name it actually has",
++  ALWAYS.has("forget") && !ALWAYS.has("logout"),
++  "ALWAYS = " + JSON.stringify([...ALWAYS]));
++
++/* CALIBRATION — a dead name must stop the backend, and the refusal must say which name. */
++let exemptErr = null;
++try { assertRateExemptions({ login: { tier: "public", run() {} } }); } catch (e) { exemptErr = e.message; }
++t("a name on the list that is not an action refuses to load, and says which name",
++  exemptErr !== null && exemptErr.includes("forget"),
++  exemptErr === null ? "IT DID NOT THROW" : "it threw, but the message never names the dead entry");
++
++let exemptClean = null;
++try {
++  const table = {};
++  for (const n of ALWAYS) table[n] = { tier: "public", run() {} };
++  assertRateExemptions(table);
++} catch (e) { exemptClean = e.message; }
++t("a table that holds every exempt action is left alone", exemptClean === null, exemptClean);
++
+ console.log("\n  " + pass + " passed, " + fail + " failed"
+   + (fail ? "" : " — " + ROUTES_TIER_REPORT.total + " live actions, every one declaring a real tier"));
+-- 
+2.43.0
+

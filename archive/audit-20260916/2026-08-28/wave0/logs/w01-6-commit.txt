@@ -1,0 +1,10 @@
+commit 15df517caaad7267a26df41aaee96f422bc280d2
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Sat Aug 29 11:14:52 2026 -0500
+
+    A directorate card can only send you somewhere the site would send you
+
+ MAP.md                | 60 +++++++++++++++++++++++++--------------------------
+ ops/p14_cardhref.mjs  | 29 ++++++++++++++++++++++++-
+ repo/assets/js/app.js | 16 ++++++++++++--
+ 3 files changed, 72 insertions(+), 33 deletions(-)

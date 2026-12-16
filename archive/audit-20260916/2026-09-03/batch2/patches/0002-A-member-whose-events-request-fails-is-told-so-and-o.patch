@@ -1,0 +1,71 @@
+From 39f120cb247c5b20fe63bbcbe51b8f5f4468fbfa Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 06:51:32 +0000
+Subject: [PATCH 02/14] A member whose events request fails is told so and
+ offered a retry, instead of being told there is nothing on.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+ERR-001. repo/assets/js/pages/events.js reload() set S.error at :113 and :132 and repainted;
+nothing read S.error, so a failed `events` call fell through to listView()'s empty branch and
+the page said "No Events Here Yet" — the site claiming nothing is on when it could not ask.
+
+Reproduced: out/batch2/probes/item02_eventserror.mjs rejects action `events` at the bridge
+and drives #/events — 2 passed, 7 failed; the view read
+"...↻Weekly Meetings No Events Here Yet Events show here as soon as a director publishes one."
+
+Fixed: repo/assets/js/pages/events.js render() — when S.error it paints the shared
+components.errorState (the same one the router's renderError uses), titled "Unable to Load
+Events", body "Try again.", one Try Again button calling reload(). The toolbar and the list
+are left off: with no payload the chips filter nothing. Three new keys, all wrapped in edt()
+— ev:error:title, ev:error:body, ev:error:retry.
+
+Proof: the same probe, 9 passed, 0 failed — role=alert, "Unable to Load Events", one retry
+button, no "No Events Here Yet"; letting the action succeed and pressing the button clears
+the error and paints 6 rows.
+Mutation: `if (false && S.error)` — item 2 — events error state (ERR-001) went to
+1 passed, 8 failed.
+gates/coverage.mjs 257 P1, gates/placeholders.mjs 2 P1, both unchanged from the baseline.
+Single-half by nature: a client render branch over a rejection the server half already
+produces; no action shape changed, so gates/parity.mjs is untouched.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/pages/events.js | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/repo/assets/js/pages/events.js b/repo/assets/js/pages/events.js
+index 0696ba9..4c96902 100644
+--- a/repo/assets/js/pages/events.js
++++ b/repo/assets/js/pages/events.js
+@@ -3528,6 +3528,25 @@ function render() {
+   add(ROOT, h("p", { class: "muted", "data-flow": "pair",
+     text: "Find upcoming events, how to help, and where to sign up!",
+     "data-edit": "events:intro" }));
++
++  /* THE FETCH FAILED, AND THE PAGE SAYS SO. ERR-001, 3 September 2026.
++     reload() has set S.error on a failed `events` call since the page was ported and
++     nothing read it, so a member whose request failed was shown the EMPTY state — "No
++     Events Here Yet", the site claiming nothing is on when in fact it could not ask.
++     The shared component, so this reads like every other failed region on the site, and
++     the toolbar and the list are left off: with no payload the chips filter nothing and
++     the month grid has nothing to draw. One button, and it retries the same call. */
++  if (S.error) {
++    add(ROOT, C().errorState({
++      title: edt("ev:error:title", "Unable to Load Events"),
++      body: edt("ev:error:body", "Try again."),
++      retryLabel: edt("ev:error:retry", "Try Again"),
++      onRetry: function () { reload(); }
++    }));
++    notes();
++    return;
++  }
++
+   add(ROOT, toolbar());
+   if (S.chip === "weekly") {
+     /* ITS OWN VIEW — his ruling, 18 Aug. Not a band on the list: a destination
+-- 
+2.43.0
+

@@ -1,0 +1,14 @@
+
+A source check that crashes is a failed check
+================================================================
+  ok   the icon stub is where this probe expects it in p14
+  ok   the copy really does crash — a non-zero exit
+  ok   …and it prints no FAIL line, which is what made this invisible
+  ok   the reading ops/check.mjs used to have calls that crash CLEAN
+  ok   the reading it has now calls it FAILED
+  ..   the last line the crash printed: Node.js v24.18.0
+  ok   an ordinary passing source check still reads clean under the new rule
+  ok   a check that fails its own cases still reads failed
+
+7 passed, 0 failed
+

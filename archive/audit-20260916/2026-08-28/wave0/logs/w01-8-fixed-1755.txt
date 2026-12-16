@@ -1,0 +1,99 @@
+SEC-008 — the report-only policy, walked
+==============================================================================
+
+the policy, as netlify.toml declares it:
+
+    default-src 'self'
+    base-uri 'none'
+    object-src 'none'
+    frame-ancestors 'none'
+    form-action 'self'
+    script-src 'self'
+    script-src-attr 'unsafe-inline'
+    style-src 'self' 'unsafe-inline'
+    img-src 'self' data: blob: https://lh3.googleusercontent.com https://drive.google.com https://badgersupports.org https://*.badgersupports.org https://supportbadgers.org https://*.supportbadgers.org
+    font-src 'self'
+    connect-src 'self' https://ipapi.co https://www.instagram.com
+    frame-src https://www.instagram.com
+    media-src 'self'
+    worker-src 'none'
+
+71 addresses in gates/routes.json
+
+
+--- the folded preview (the Mock, with data) ---
+  preview: the header arrives — yes
+  preview: signed in as a director — yes
+
+--- the local rig (the real built bundle, the real header) ---
+  rig seed: announcement with a Drive picture — posted
+  rig: the header arrives — yes
+  rig: signed in as a director — yes
+
+==============================================================================
+
+preview: 21 console line(s) about the policy across 71 addresses, signed in as a director
+  · Loading the font 'data:font/woff2;base64,d09GMgABAAAAAElcABIAAAAAvsAAAEjxAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoE6G4GYHhyKJAZgP1NUQVRIAIVMCHwJnxQRCAqBiCztBwuFAgABNgIkA4oABCAFhH4HjzMMgygbYa0l7CbPQ+2E4FOVdhm4RiL0OFgNpGkkwlZLUmD2/+cklTG0CS4pBVTctj9EnJlJetSYBdmVNdeIMQxnOJVzunppjXHdFQu6om/+vPED7lSiChHFxdRw8vH
+      on: (boot)
+  · Loading the font 'data:font/woff2;base64,d09GMgABAAAAAEkAABIAAAAAvzQAAEiVAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoE6G4GYYByKJAZgP1NUQVREAIVMCHwJnxQRCAqBiDjtSguFAgABNgIkA4oABCAFhSwHjzMMgygbEK41jNtrhdsByL902RNHI2K3Q45H358yMhBsHEBiRk72/39PkENkQaoXYFur/gcSwqQqnNtFdRAuXDGuxhfRHV0Tdfczqq23uoJWbYkGyUiuhRkSwctAHpQ
+      on: (boot)
+  · Loading the font 'data:font/woff2;base64,d09GMgABAAAAAEmIABIAAAAAvrgAAEkeAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoE6G4GYPByKJAZgP1NUQVREAIVMCHwJnxQRCAqBiCTsWAuFAgABNgIkA4oABCAFhGYHjzMMgygbNK0HmG4qH5HbARP3/20VHIXAxgHMI2+WkQiTwiZl9v9/SoIcMhJSvUC/qq/bFijbysZRdDUlHHbU7IaeQXd09afXnLIOfV6SI6+YJdHEbeGB0t90BETHkx3
+      on: (boot)
+  · Loading the font 'data:font/woff2;base64,d09GMgABAAAAAEQIABIAAAAAuHAAAEOeAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoE6G4GiQByKAAZgP1NUQVREAIVMCHwJnxQRCAqBggTnXAE2AiQDiWALhHIABCAFhCIHIAyDKBuhpzVsm1YMg/MgOM/ROkVGIgLnoTA/R31jJELYOOCxWWeS//+UBCljZFLclQKo7n9OKPEknVRP69WLPqgx5+yaa9dg2xylmufQVWkXdgqdVkql4FZmABDgOI4
+      on: (boot)
+  · Loading the font 'data:font/woff2;base64,d09GMgABAAAAAEbkABAAAAAAqgQAAEaDAAGzMwAAAAAAAAAAAAAAAAAAAAAAAAAAGl4b/QwcjGYGYD9TVEFULgCCQBEICoGxcIGLLgE2AiQDiFALhCoABCAFgzoHIAwHG36TJWPbFrTbQbDfvXJUFIHzQFkC8mujkEZxUjdN/v9jckOG4ArQrd5JsCkhs7sUUg03pQsv7dIe2qIRGxtJJDlKYEQ4z+Cg0Z205pz395w9iBqevav3TRBy7jOlivRdv+I
+      on: (boot)
+  · Loading the font 'data:font/woff2;base64,d09GMgABAAAAAEwoABAAAAAAsEgAAEvGAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGl4b+0gcjQoGYD9TVEFUKgCCMBEICoGzSIGMZAuEPgABNgIkA4h4BCAFhCgHixYMBxuMmQfw5hm1cjsApcXpp0VREyirWCMRwsYBAEmPz/7/z0g6xnCDPlBUs7+TWJGRViDQ1JMaoiNLfWjGaijsMZp4jUjdiUZn8qhAXr4uGHyLz0PCtzBodqQ93UumZArT0tr
+      on: (boot)
+  · Loading the font 'data:font/woff2;base64,d09GMgABAAAAAEvsABAAAAAAr+gAAEuKAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGl4b+0gcjQoGYD9TVEFUKgCCMBEICoGzLIGMXAuEPgABNgIkA4h4BCAFg2IHixYMBxs+mSXsmIWA8wCg7PR+jyhq4WRVdzbCgo0DgIh+A9n/n5GgxhgCtnvIaVprMVISyFDp7KelJfYdlfMyVtmucfaJy1VWJZfGLA+Ow+cBGWtth6HT3eky7o+NQGESQggjUg6
+      on: (boot)
+  · Loading the font 'data:font/woff2;base64,d09GMgABAAAAAMgUABAAAAABuxAAAMeuAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoEgG4GDfByXOAZgP1NUQVQcAIUMEQgKha0Ug+tCC4VCAAE2AiQDin4EIAWEIAeOIwwHW2dWUYM3D61yt6rKUICiKUqYZ30HvVk1hGT44yvGtixm2DhmGA4PEvz/5yQnMgbTA7tqZWVBle0qaBczHWza59ya21FYsEyHkdApPDTyIZqCywzYZYKnuAfsZd7HNF5
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-fwSUucih3U998iNqcf25NAcB08Hr8HgibK0/wDLWoTA='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-41HO8unEt72MIx/ijx8+K+ZlI+w5UIbBNOkhWxrcFN8='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-wGZPr6XCdxFfbyHgtqQnmsB8qutUtxZJ+97QUsV52w8='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-UFAAtEjb+vT67ba+sW1jRpGCKNQCEteROsJoqNYvQek='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-/rIfonZ5d4CcEvm03uDICupVd/ed90KI7Z0NWOFTReA='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-d3uITklD4fhgtlwtOZ0ksBsfAwVLT+4z+R1tdw/5UAc='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-wlGWcGj+1A3tXTk0H9zMvXrLegb75MozXbRzLXlPONg='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-Xt4ynBWXbb9MwUc9j+0UGNUghuKSAIHwjPAHys0mcEU='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-7LImV2YemvulII/YHqQuIhmlREciOyYl2PeAcMNMg/s='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-wKLiYapPOl0C62E9WaD05IWB3kUuYK/pfIeJ2tJxCNg='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-sV59MHZcFrEBPQ9GMzsWQ1Njecpy1NR5bTbIxbbQw+U='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-gql6iGH9fXbMmzKt8FMkXMe7gTmf+upc/fQLNljcYW8='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+  · Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-/d+M/LPvAsTVpVs7+nQyewjU/EcX0wEzPDaE0dqsmOQ='), or a nonce ('nonce-...') is required to enable inline execution. The policy is report-only, so the
+      on: (boot)
+
+rig: 0 console line(s) about the policy across 71 addresses, signed in as a director
+
+------------------------------------------------------------------------------
+what each surface actually requested, and whether the policy's third-party sources were exercised
+
+preview: https://graph.instagram.com  https://scontent-ord5-1.cdninstagram.com  https://scontent-ord5-2.cdninstagram.com  https://static.cdninstagram.com  https://www.instagram.com
+  observed  https://www.instagram.com
+  NOT SEEN  https://lh3.googleusercontent.com  — this surface's count says nothing about that source
+
+rig: https://ipapi.co  https://lh3.googleusercontent.com  https://www.instagram.com
+  observed  https://www.instagram.com
+  observed  https://lh3.googleusercontent.com
+
+TOTAL: 21 violation line(s). Every one is named above with the address it happened on.
+
+1 surface/source pair(s) were NEVER REQUESTED. A zero over a source that was
+never asked for is not a measurement. Fix the seed or the walk before believing the count.
+
+This is report-only. Nothing was blocked on either surface, and nothing about this
+walk says what a member's browser extensions will do. It says the site's own
+resources fit the policy.

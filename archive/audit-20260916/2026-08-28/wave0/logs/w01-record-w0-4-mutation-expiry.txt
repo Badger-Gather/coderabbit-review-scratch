@@ -1,0 +1,32 @@
+
+A reset code stops working
+================================================================
+  ok   the window is stated once, as a named number of hours
+  ok   the credentials table carries an expiry
+  ok   a code inside its window signs the person in
+  ok   a code past its expiry does not
+  ok   a code one second past its expiry does not either
+  ok   a reset code with no expiry at all is treated as expired
+  ok   a own password still signs the person in, with no expiry on it
+  ok   a starter password still signs the person in, with no expiry on it
+  ok   an expired reset code does not shadow a starting password that is still good
+  ok   …and an own password still beats a reset code that is in date
+
+10 passed, 0 failed
+
+
+--- WHAT THIS RUN MEANS ---
+The mutation was RESET_CODE_TTL_HOURS 12 -> 87600 (ten years), in netlify/lib/auth.mjs.
+p15_resetexpiry stayed 10 passed, 0 failed. It does not bite.
+
+Why: p15 writes its own rows with expires_at set to hoursFromNow(+1) and hoursFromNow(-1) and
+asks verifyPassword about those. It never calls resetCodeExpiry() -- the function that reads the
+constant -- and never reads the INTERVAL in 012_reset_expiry/migration.sql. So the constant can
+hold any positive number and p15 is green; its only assertion about it is that it is a number
+greater than zero.
+
+This is REVIEW.md section 3, W0-4, third bullet, confirmed: "auth.mjs:117 and 012/migration.sql:18
+both say p15 is what fails if the constant and the INTERVAL disagree, and p15 reads neither."
+Wave 0's REPORT.md line "Two mutations, each failing only its own names" therefore holds for the
+target-tier mutation (see w01-record-w0-4-mutation-target.txt, 4 named cases red) and does NOT
+hold for this one. Reported in REPORT-W01.md as seen, not touched.

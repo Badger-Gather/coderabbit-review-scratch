@@ -1,0 +1,12 @@
+commit 6da42ba23194a0d71837d1ca63c9451dd8cd2aee
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Sat Aug 29 11:11:35 2026 -0500
+
+    A colour set on the Home hero is saved, even on the pages that were stuck
+
+ MAP.md                      | 70 +++++++++++++++++------------------
+ netlify/actions/content.mjs | 36 +++++++++++++++++-
+ ops/suite_safety.mjs        | 90 +++++++++++++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js       | 28 ++++++++++++--
+ repo/assets/js/editor.js    | 18 ++++++++-
+ 5 files changed, 202 insertions(+), 40 deletions(-)

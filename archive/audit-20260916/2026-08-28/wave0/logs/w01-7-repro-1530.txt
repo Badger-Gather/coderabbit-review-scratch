@@ -1,0 +1,32 @@
+
+The field registry is the only place a field is defined
+==============================================================
+  27 fields · 22 shown on a profile · 5 identity fields
+
+  ok   the site carries a copy of the registry it can answer from in demo mode
+  ok   that copy is identical to the backend's, field for field
+  ok   its template is identical to the backend's
+  ok   every field is a column in the downloadable template
+  ok   the parser accepts every field's own name and every alias it advertises
+  ok   every column of the template is understood by the parser — the template imports cleanly
+node:internal/modules/esm/resolve:271
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/private/var/folders/ws/3fvljjws59s73l708k3whg0w0000gn/T/bsi-registry-xpdIy1/store.mjs' imported from /private/var/folders/ws/3fvljjws59s73l708k3whg0w0000gn/T/bsi-registry-xpdIy1/fields.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:992:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+    at #resolve (node:internal/modules/esm/loader:683:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:253:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///private/var/folders/ws/3fvljjws59s73l708k3whg0w0000gn/T/bsi-registry-xpdIy1/store.mjs'
+}
+
+Node.js v24.18.0
+exit code: 1

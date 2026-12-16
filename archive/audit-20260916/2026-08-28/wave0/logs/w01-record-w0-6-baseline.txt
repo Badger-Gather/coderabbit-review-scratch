@@ -1,0 +1,130 @@
+
+The safety refusals — http://127.0.0.1:8888
+================================================================
+  ok   a super admin can put somebody in the SPILL Response Coordinator seat
+  ok   the coordinator desk answers a super admin
+  ok   the coordinator desk answers the SPILL Response Coordinator it exists for
+  ok   a member who is not the Response Coordinator is refused, in the desk's own words
+  ok   a card whose address is a script is refused, and the refusal says which card
+  ok   nothing script-shaped reached the store
+  ok   a card address beginning data is refused too
+  ok   a card address beginning vbscript is refused too
+  ok   a card address beginning JaVaScRiPt is refused too
+  ok   a card address beginning file is refused too
+  ok   an https:// card still saves
+  ok   an in-site address still saves
+  ok   a bare host is stored with the https:// the site adds for them
+  ok   a bystander has training assigned to them before any of this
+  ok   a training-plan save keyed __proto__ is refused
+  ok   and a member nobody named still has exactly the training they had
+  ok   a training-plan save keyed constructor is refused too
+  ok   a training-plan save keyed prototype is refused too
+  ok   a training assignment keyed __proto__ is refused
+  ok   a requirement removal keyed __proto__ is refused
+  ok   a stated preference keyed __proto__ is refused
+  ok   page wording keyed __proto__ is refused
+  ok   a page link keyed __proto__ is refused
+  ok   a saved style keyed __proto__ is refused
+  ok   a theme token keyed __proto__ is refused
+  ok   nothing hung a stray property on a bare object in the process
+  ok   the key shapes this site really uses still save
+  ok   an ordinary requirement id still saves
+  ok   an ordinary preference still saves
+  ok   a director can still reset a member's password
+  ok   a director cannot reset another director's password
+  ok   a director still cannot reset a super admin's password
+  ok   a super admin can reset a director's password
+  ok   the person can sign in with the code they were handed
+  ok   a member can sign in and ask to be remembered
+  ok   signing in from outside the United States is still refused
+  ok   coming back to a remembered device from outside the United States is refused too
+  ok   both refusals are in the sign-in log under the same note
+  ok   the same device still works from inside the United States
+  ok   a remembered device still works when nobody can determine the country
+  ok   a style saves
+  ok   a saved style comes back as a style, not as the words “object Object”
+  ok   a link sent as a number is still stored as text
+  ok   an icon sent as a number is still stored as text
+  ok   an ordinary link and icon are unchanged
+  ok   a style too big to store is reported as dropped, not stored
+  ok   …and it really is not stored
+  ok   a requirement can be given a title that looks like a formula
+  ok   the training export answers
+  ok   and the cell that would have been a formula is text
+  ok   …and no cell in the file begins a formula
+  ok   the edit log export answers
+  ok   no cell in the edit log begins a formula either
+  ok   …and the payload column still carries the value that looks like one, as text
+  ok   a director cannot save page wording
+  ok   and the wording they sent is nowhere in the site's copy
+  ok   a super admin still can
+  ok   …and it is what the site now says
+  ok   a director can add a training called "Prototype"
+  ok   …and the name it is filed under is one this site can store (Prototype)
+  ok   …it can be assigned to somebody (Prototype)
+  ok   …it can be hidden (Prototype)
+  ok   …and it can be removed again (Prototype)
+  ok   a director can add a training called "Constructor"
+  ok   …and the name it is filed under is one this site can store (Constructor)
+  ok   …it can be assigned to somebody (Constructor)
+  ok   …it can be hidden (Constructor)
+  ok   …and it can be removed again (Constructor)
+  ok   an ordinary title is still filed under its own plain name
+  ok   a director's upload still sets a member's starting password
+  ok   …and the member signs in with it
+  ok   a super admin can reset a director and read them a code
+  ok   a director's upload names the row whose Starting password it would not set
+  ok   the password a director tried to plant on another director does not sign them in
+  ok   and the super admin's reset code still signs that director in
+  ok   a super admin's upload still sets a director's starting password
+  ok   …and that director signs in with it
+  ok   a director's upload still will not set a super admin's password, in the super admin's own words
+  ok   …and the super admin's own password is untouched
+  ok   a member can be created with a fun fact, a handle and a majors cell that look like formulas
+  ok   …and funFact is stored as it was typed
+  ok   …and instagram is stored as it was typed
+  ok   …and majors is stored as it was typed
+  ok   …and phone is stored as it was typed
+  ok   the export carries the member
+  ok   the file the site would really hand over guards the formula cells
+  ok   that file uploads again
+  ok   …and the upload reports nothing changed
+  ok   funFact survives the round trip exactly
+  ok   instagram survives the round trip exactly
+  ok   majors survives the round trip exactly
+  ok   phone survives the round trip exactly
+  ok   and after a second round trip the member still has what they typed
+  ok   an events file whose name begins `=` uploads
+  ok   …and the event is stored with the name that was typed, apostrophe and all removed
+  ok   a resources file whose name begins `=` uploads
+  ok   …and the resource keeps the name and the description that were typed
+  ok   a member with apostrophes that are part of the words can be created
+  ok   an apostrophe in front of an ordinary letter is left alone
+  ok   …and two apostrophes in front of ordinary letters are both left alone
+  ok   a row of the shape the three legacy rows have can be seeded
+  ok   the site hands the browser a style map for it, never the eight characters
+  ok   a super admin can set a colour on one of those rows
+  ok   …and it reads back as the colour and the size they set
+  ok   a row stored as a number is handed over as a style map too
+  ok   a row stored as an array is handed over as a style map too
+  ok   a row stored as a word is handed over as a style map too
+  ok   a style that was stored properly comes back exactly as it was
+  ok   and every key that was saved is still a key on the styles map
+  ok   a director's save that tries to make them the Response Coordinator still answers ok
+  ok   …and the reply names the field it would not set
+  ok   …and nothing was stored against them
+  ok   …and the coordinator desk still refuses them
+  ok   a super admin can put somebody in the seat through the same screen
+  ok   …and it is stored
+  ok   a director's ordinary save still lands when it carries the field unchanged
+  ok   …and says nothing about the field they did not change
+  ok   a director cannot clear somebody's SPILL role either
+  ok   …and the seat is still theirs
+  ok   a director's upload names the SPILL role column it would not set
+  ok   …and nothing was stored against that person
+  ok   a super admin's upload still sets a SPILL role
+  ok   a director still edits the ordinary fields the pane is for
+
+123 passed, 0 failed
+
+

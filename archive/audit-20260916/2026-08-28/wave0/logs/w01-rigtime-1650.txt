@@ -1,0 +1,2 @@
+the rig was ready after 1.8s
+ops/check.mjs allows 60.0s — inside it

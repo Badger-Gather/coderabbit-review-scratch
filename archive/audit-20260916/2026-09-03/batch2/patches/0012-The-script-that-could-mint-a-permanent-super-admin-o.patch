@@ -1,0 +1,139 @@
+From 6cf404d3c09be732f01979b4a02984b818ef676e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 08:06:10 +0000
+Subject: [PATCH 12/14] The script that could mint a permanent super admin on
+ the live site is no longer in the repository.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+SEC-005. ops/make_admin.mjs created a `super` account on https://badger-supports-intranet.netlify.app
+through the running site, using the bootstrap secret out of ops/fixtures/demo-account.json,
+and then WROTE THE GENERATED PASSWORD BACK INTO THAT FIXTURE as ADMIN_<address>. A file that
+travels with the repository was the script's output channel for a live credential.
+
+Who else reads the fixture, checked first: seventeen files —
+ops/{p1_functional,p2_accept,p2_smoke,p3_yearsetup,p4_rosterdata,p5_editlog,p8_traintile,
+p9_grants,p9_importtidy,p10_resver,p11_sixfeatures,p12_localfirst,p13_rosterexport,
+browser_check,suite_areaimport,suite_notice,suite_safety}.mjs. So the fixture stays and only
+the script goes, which is the branch the brief names for that case. The fixture holds
+local-rig constants and nothing else: BOOTSTRAP_SECRET "local-build-key", DEMO_PASSWORD
+"local-demo-1", DEMO_PASSWORD2 "local-demo-1-Own1", and a note saying they are not secrets and
+are valid nowhere else. No ADMIN_ key was left in it.
+
+Removed: ops/make_admin.mjs, and its row in gates/checks.json's `_notRegisteredAndWhy`
+("operator utility") — a declared exemption for a file that does not exist is a line nobody
+can act on.
+
+Proof 1, the published output is byte-identical:
+  node ops/build_public.mjs && find public -type f | sort | xargs shasum -a 256 | shasum -a 256
+  before  cdde70cb291ffd67e4250d2583f8579c3bfeef77b82cdd04c7dd9568603e3154
+  after   cdde70cb291ffd67e4250d2583f8579c3bfeef77b82cdd04c7dd9568603e3154
+Proof 2, every relative import in the tree still resolves against disk:
+  out/batch2/probes/item13_imports.mjs walks every .mjs/.js under ops, gates, netlify and
+  repo/assets/js and resolves each relative specifier the way Node would (bare, .mjs, .js,
+  index.mjs, index.js) — 129 files, 136 relative specifiers, 136 passed, 0 failed. It was 130
+  files before the removal and the same 136 specifiers, so nothing was importing it.
+gates/honest.mjs is unchanged by this: 2 P0 before and after (H6e and H5), both pre-existing.
+Single-half by nature: an operator script; no action, no Mock, no server half.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ gates/checks.json  |  1 -
+ ops/make_admin.mjs | 71 ----------------------------------------------
+ 2 files changed, 72 deletions(-)
+ delete mode 100644 ops/make_admin.mjs
+
+diff --git a/gates/checks.json b/gates/checks.json
+index 4e8ebca..5976a4e 100644
+--- a/gates/checks.json
++++ b/gates/checks.json
+@@ -41,7 +41,6 @@
+     "ops/check.mjs": "registered as `backend`",
+     "ops/coverage.mjs": "Run BY ops/check.mjs, which IS registered as the `backend` check in T1. Not registered individually because check.mjs starts a throwaway local database per suite and sets SITE to it; spawning these directly points them at PRODUCTION and trips the live sign-in lockout \u2014 that happened on 31 July 2026.",
+     "ops/dev.mjs": "local server, not a check",
+-    "ops/make_admin.mjs": "operator utility",
+     "ops/p1_functional.mjs": "Run BY ops/check.mjs, which IS registered as the `backend` check in T1. Not registered individually because check.mjs starts a throwaway local database per suite and sets SITE to it; spawning these directly points them at PRODUCTION and trips the live sign-in lockout \u2014 that happened on 31 July 2026.",
+     "ops/p1_lockout.mjs": "Deliberately excluded from every tier. It mistypes passwords until the lockout trips, so anything that signs in AFTER it is testing the lockout instead of itself. ops/check.mjs never ran it either. Give it its own isolated runner before putting it in a tier.",
+     "ops/p1_order.mjs": "Run BY ops/check.mjs, which IS registered as the `backend` check in T1. Not registered individually because check.mjs starts a throwaway local database per suite and sets SITE to it; spawning these directly points them at PRODUCTION and trips the live sign-in lockout \u2014 that happened on 31 July 2026.",
+diff --git a/ops/make_admin.mjs b/ops/make_admin.mjs
+deleted file mode 100644
+index 0c25aa6..0000000
+--- a/ops/make_admin.mjs
++++ /dev/null
+@@ -1,71 +0,0 @@
+-/* Create a permanent super admin on our own project, through the running site.
+- *
+- * Nothing is ever seeded from a repository, so the account is created by a message to the
+- * live backend and the password exists only in this container and in the reply printed
+- * below. It is a temporary password: the account is created with "must change" set, and the
+- * site asks for a new one at first sign-in.
+- *
+- * Usage: node ops/make_admin.mjs <address> "<Full Name>"
+- */
+-
+-import fs from "node:fs";
+-import path from "node:path";
+-import url from "node:url";
+-import crypto from "node:crypto";
+-
+-const SITE = process.env.SITE || "https://badger-supports-intranet.netlify.app";
+-const FIXTURES = path.join(path.dirname(url.fileURLToPath(import.meta.url)), "fixtures", "demo-account.json");
+-const fx = JSON.parse(fs.readFileSync(FIXTURES, "utf8"));
+-
+-/* The local rig (ops/dev.mjs) uses its own key and its own demo password, so these can be
+-   overridden without editing the fixture the deployed site uses. */
+-if (process.env.BOOTSTRAP_SECRET) fx.BOOTSTRAP_SECRET = process.env.BOOTSTRAP_SECRET;
+-if (process.env.DEMO_PASSWORD) { fx.DEMO_PASSWORD = process.env.DEMO_PASSWORD; delete fx.DEMO_PASSWORD2; }
+-
+-const username = (process.argv[2] || "").trim().toLowerCase();
+-const name = process.argv[3] || "";
+-if (!username) { console.error("usage: node ops/make_admin.mjs <address> \"<Full Name>\""); process.exit(1); }
+-
+-/* Readable on purpose — it gets typed once, on a phone as often as a laptop. No l/1/I/O/0,
+-   which are the characters people mistype out of a printed password. */
+-const WORDS = ["amber", "birch", "cedar", "dune", "ember", "fern", "gable", "harbor",
+-  "ivory", "juniper", "kettle", "lantern", "meadow", "nectar", "opal", "pebble",
+-  "quartz", "ridge", "sable", "thistle", "umber", "verge", "willow", "yarrow"];
+-const pick = (n) => WORDS[crypto.randomInt(0, WORDS.length)];
+-const digits = String(crypto.randomInt(100, 1000));
+-const password = `${pick()}-${pick()}-${digits}`;
+-
+-async function api(action, payload = {}) {
+-  const res = await fetch(`${SITE}/api`, {
+-    method: "POST",
+-    headers: { "Content-Type": "text/plain;charset=utf-8" },
+-    body: JSON.stringify({ action, ...payload }),
+-  });
+-  return { body: await res.json(), setCookie: res.headers.get("set-cookie") || "" };
+-}
+-
+-const made = await api("bootstrap", {
+-  secret: fx.BOOTSTRAP_SECRET,
+-  username, password, name, tier: "super",
+-  replace: username,
+-});
+-if (!made.body.ok) {
+-  console.error("could not create the account:", JSON.stringify(made.body));
+-  process.exit(1);
+-}
+-
+-/* Prove it before reporting it. An account that was created but cannot sign in is worse
+-   than no account, because it is believed. */
+-const signin = await api("login", { username, password });
+-const ok = signin.body.ok === true;
+-
+-console.log("");
+-console.log("  address        :", username);
+-console.log("  name           :", name);
+-console.log("  tier           : super admin");
+-console.log("  temp password  :", password);
+-console.log("  must change    :", signin.body.user?.mustChange === true ? "yes, at first sign-in" : "NO — check this");
+-console.log("  sign-in proven :", ok ? "yes" : `NO — ${JSON.stringify(signin.body)}`);
+-console.log("");
+-
+-fs.writeFileSync(FIXTURES, JSON.stringify({ ...fx, [`ADMIN_${username}`]: password }, null, 2));
+-- 
+2.43.0
+

@@ -1,0 +1,11 @@
+commit cfe68698c7f15d3233fa6fcf7d826dc53a396419
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Sat Aug 29 12:58:52 2026 -0500
+
+    A check that crashes is reported as a failure instead of a pass
+
+ netlify/lib/fields.mjs | 30 ++++++++++++++++++++++--------
+ ops/check.mjs          | 25 ++++++++++++++++++++++---
+ ops/p16_csvformula.mjs | 12 +++++++-----
+ ops/p2_registry.mjs    | 23 +++++++++++++++++++++--
+ 4 files changed, 72 insertions(+), 18 deletions(-)

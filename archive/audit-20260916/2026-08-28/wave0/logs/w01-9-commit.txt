@@ -1,0 +1,11 @@
+commit 552052f9716d38eefddbf66a3eaab9e9e3d341e9
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Sat Aug 29 13:14:43 2026 -0500
+
+    Only a super admin decides who sits at the SPILL coordinator desk
+
+ MAP.md                     |  68 ++++++++++++------------
+ netlify/actions/people.mjs |  67 +++++++++++++++++++++--
+ ops/suite_safety.mjs       | 129 +++++++++++++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js      |  38 +++++++++++--
+ 4 files changed, 261 insertions(+), 41 deletions(-)

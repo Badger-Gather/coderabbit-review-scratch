@@ -1,0 +1,200 @@
+From 24c96fad4abc25178512c4cbad7011c7fc535270 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 07:57:37 +0000
+Subject: [PATCH 10/14] The payroll address a director changes in one place is
+ now the one the help page and the job aid open.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+MAINT-L32. repo/modules/help.json and repo/modules/jobaids.json each wrote
+https://payroll.badgersupports.org out as a literal, so the address the link registry already
+owns as `accountability-tracker` lived in three files: change it in the registry and two
+buttons keep sending members to the old one. gates/drift.mjs reported the pair on every run.
+
+Reproduced: gates/drift.mjs, 17 P1, one of them
+"a URL the registry owns is still written out as a literal in 2 build-owned file(s) —
+accountability-tracker → https://payroll.badgersupports.org · modules/help.json
+modules/jobaids.json".
+
+Fixed:
+  repo/assets/js/app.js — registryUrl(id) is extracted as one named function (publishHost's
+    linkUrl, added for the weekly view, now delegates to it rather than holding a second
+    copy), and rowUrl(row) reads either shape: a row with `href`/`url` keeps its address, a
+    row with `ref` takes the registry's. renderHelp() and renderAid() use it, and draw NO
+    control when it resolves to nothing — absent from the registry, or hidden by a super
+    admin. routeNeeds() names the link registry for #/module/help and #/module/jobaids,
+    because those pages now read it.
+  repo/modules/help.json, repo/modules/jobaids.json — the two rows carry
+    "ref": "accountability-tracker" instead of the address.
+
+Proof: gates/drift.mjs 17 P1 -> 16 P1, with those rows gone and nothing else changed
+(35 P2 unchanged; compliance.json's authored copy of the same address is still reported at P2
+as "take this to the author", which is what it was before).
+out/batch2/probes/item11_payrollref.mjs — 14 passed, 0 failed: the Open Payroll button and the
+Accountability Tracker link both still point at https://payroll.badgersupports.org, still open
+in a new tab with rel=noopener, the help button's copy key is unchanged
+(help:hours:go:https-payroll-badgersupports-org), and the resolver returns "" for an id the
+registry does not hold and for no id at all.
+gates/render.mjs no findings across 72 addresses; coverage 255 P1, placeholders 2 P1, parity
+0 P0 0 P1, portready 0 findings.
+Mutation: put the literal back in help.json — item 11 — the payroll address (MAINT-L32) went
+to 12 passed, 2 failed.
+Single-half by nature: two data files and their renderers; no action, no server half.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/app.js     | 77 ++++++++++++++++++++++++++++-----------
+ repo/modules/help.json    |  2 +-
+ repo/modules/jobaids.json |  2 +-
+ 3 files changed, 58 insertions(+), 23 deletions(-)
+
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 1cf21af..8f4bd7a 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -10215,6 +10215,14 @@
+     if ((page === "module" && parts[1] === "links") || (page === "admin" && parts[1] === "links")) {
+       if (!DATA.linkRegistry) want("link-registry");
+     }
++    /* HELP AND THE JOB AIDS read it too, from 3 September 2026 (MAINT-L32): their outside
++       buttons carry a `ref` into the registry rather than an address of their own, and
++       rowUrl() returns "" until the registry has landed — which would draw the page with the
++       button simply absent. Named because the page reads it, which is the rule this function
++       runs on. */
++    if (page === "module" && (parts[1] === "help" || parts[1] === "jobaids")) {
++      if (!DATA.linkRegistry) want("link-registry");
++    }
+     /* The finder is the resources page. It cannot draw without the list, and the map switch
+        cannot appear without the map. */
+     if (page === "resources") {
+@@ -10559,21 +10567,9 @@
+       user: function () { return (SESSION && SESSION.user) || null; },
+       landmarks: function () { return EV_LANDMARKS.slice(); },
+       landmarkFile: evLandmarkFile,
+-      /* ONE ADDRESS, IN ONE PLACE. IA-L3, 3 September 2026. A page module has no reach into
+-         DATA, so an outside address it needs was either typed into the module — the literal
+-         gates/drift.mjs reports — or drawn as a control that opened nothing. This resolves a
+-         link-registry id the same way the Links list and every directorate card do: the saved
+-         registry first, the shipped file as the fallback.
+-         A HIDDEN ENTRY RESOLVES TO NOTHING, deliberately. `hidden` is a super admin saying
+-         members should not be sent there, and it has to mean that wherever the id is read —
+-         the caller draws no control at all rather than a control that opens a page nobody is
+-         meant to see. A button that opens nothing is worse than no button. */
+-      linkUrl: function (id) {
+-        var reg = DATA.linkRegistry || DATA.modules["link-registry"] || {};
+-        var want = String(id || "");
+-        var hit = (reg.entries || []).filter(function (e) { return e && e.id === want; })[0];
+-        return (hit && !hit.hidden && hit.url) ? String(hit.url) : "";
+-      },
++      /* pages/events.js's one outside address, resolved through registryUrl() so it is the
++         same answer the Links list and every directorate card get. IA-L3, 3 September 2026. */
++      linkUrl: registryUrl,
+       /* ===== EVENTS REBUILD — H().wb, 19 August 2026 ===== */
+       /* ===== EVENTS REBUILD, 18 August 2026 — the Bulk Add card's file half.
+          adminEventsFile() owned these four and is gone; they stay here because
+@@ -15841,6 +15837,32 @@
+       box.insertAdjacentHTML("afterbegin", add.map(dirCardLinkHTML).join(""));
+     });
+   }
++  /* ==========================================================================
++     ONE ADDRESS, IN ONE PLACE — a link-registry id resolved to its URL.
++     MAINT-L32 / IA-L3, 3 September 2026. An outside address a page needs was either typed
++     into the file that draws it — the literal gates/drift.mjs reports on every run — or
++     drawn as a control that opened nothing. `ref` on a data row is the registry id; this is
++     the one place that turns it into a URL, and it answers the same way the Links list and
++     every directorate card already do: the saved registry first, the shipped file as the
++     fallback.
++     A HIDDEN ENTRY RESOLVES TO NOTHING, deliberately. `hidden` is a super admin saying
++     members should not be sent there, and it has to mean that wherever the id is read. Every
++     caller draws no control at all rather than a control that opens a page nobody is meant to
++     see: a button that opens nothing is worse than no button.
++     ========================================================================== */
++  function registryUrl(id) {
++    var reg = DATA.linkRegistry || DATA.modules["link-registry"] || {};
++    var want = String(id || "");
++    var hit = (reg.entries || []).filter(function (e) { return e && e.id === want; })[0];
++    return (hit && !hit.hidden && hit.url) ? String(hit.url) : "";
++  }
++  /* A row that carries `ref` takes its address from the registry; one that carries the
++     address itself keeps it. Both shapes, one reader, so no renderer has to know which. */
++  function rowUrl(row) {
++    var o = row || {};
++    return String(o.href || o.url || "") || registryUrl(o.ref);
++  }
++
+   function areaCardLinks(id) {
+     var reg = DATA.linkRegistry || DATA.modules["link-registry"] || {};
+     return (reg.entries || []).filter(function (e) { return e.onCard && e.owner === id; });
+@@ -18455,13 +18477,20 @@
+           '<div data-edit="help:' + esc(x.id) + ':body">' + x.html + "</div>" +
+           ((x.go || []).length
+             ? '<p class="help-go">' + x.go.map(function (g) {
+-                /* An address that leaves the intranet opens in a new tab, as every other outside
++                /* MAINT-L32, 3 September 2026 — an outside address is a `ref` into the link
++                   registry now, not a literal in help.json, so a super admin changes it in one
++                   place and gates/drift.mjs stops reporting the row. rowUrl() takes either
++                   shape; a ref that resolves to nothing (absent, or hidden) draws no button,
++                   because a button that opens nothing is worse than no button.
++                   An address that leaves the intranet opens in a new tab, as every other outside
+                    button on the site does — ruled 28 Aug 2026, the day "Open Payroll" became the
+                    first help-page button to point outside. An in-site address (#/…) stays in tab. */
+-                var out = /^https?:\/\//i.test(String(g.href || ""));
+-                return '<a class="btn btn-secondary btn-compact" href="' + esc(g.href) + '"' +
++                var href = rowUrl(g);
++                if (!href) return "";
++                var out = /^https?:\/\//i.test(href);
++                return '<a class="btn btn-secondary btn-compact" href="' + esc(href) + '"' +
+                   (out ? ' target="_blank" rel="noopener"' : "") + ">" +
+-                  edb("help:" + esc(x.id) + ":go:" + slug(g.href), g.label) + icon("i-arrow") + "</a>";
++                  edb("help:" + esc(x.id) + ":go:" + slug(href), g.label) + icon("i-arrow") + "</a>";
+               }).join("") + "</p>"
+             : "") +
+           "</section>";
+@@ -24179,8 +24208,14 @@
+         '<p class="weak"><strong>Weaker:</strong> ' + esc(a.example.weak) + "</p>" +
+         "<p>" + esc(a.example.why) + "</p>" +
+         '<p class="better"><strong>Better:</strong> ' + esc(a.example.better) + "</p></div>";
+-      html += '<nav class="sec-nav"><a class="btn btn-secondary btn-compact" href="' + esc(a.link.url) + '" target="_blank" rel="noopener">' +
+-        icon("i-ext") + esc(a.link.label) + "</a></nav>";
++      /* MAINT-L32 — the same move as the help page's buttons: `ref` into the link registry
++         rather than a literal in jobaids.json, resolved by rowUrl(), and no nav at all when
++         it resolves to nothing. */
++      var aidUrl = rowUrl(a.link);
++      if (aidUrl) {
++        html += '<nav class="sec-nav"><a class="btn btn-secondary btn-compact" href="' + esc(aidUrl) + '" target="_blank" rel="noopener">' +
++          icon("i-ext") + esc(a.link.label) + "</a></nav>";
++      }
+     }
+ 
+     if (a.type === "lookup") {
+diff --git a/repo/modules/help.json b/repo/modules/help.json
+index 63beb65..07308d7 100644
+--- a/repo/modules/help.json
++++ b/repo/modules/help.json
+@@ -11,7 +11,7 @@
+       "html": "<p>All Badger Supports Staff must log their hours in two places, on Workday and on the Badger Supports Accountability Tracker. Additional information can be found in the compliance training.</p>",
+       "go": [
+         {
+-          "href": "https://payroll.badgersupports.org",
++          "ref": "accountability-tracker",
+           "label": "Open Payroll"
+         }
+       ]
+diff --git a/repo/modules/jobaids.json b/repo/modules/jobaids.json
+index 2d15bef..2b48a92 100644
+--- a/repo/modules/jobaids.json
++++ b/repo/modules/jobaids.json
+@@ -49,7 +49,7 @@
+    },
+    "link": {
+     "label": "Accountability Tracker",
+-    "url": "https://payroll.badgersupports.org"
++    "ref": "accountability-tracker"
+    }
+   },
+   {
+-- 
+2.43.0
+

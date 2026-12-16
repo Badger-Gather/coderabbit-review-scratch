@@ -1,0 +1,17 @@
+commit 8caa2a33eedc09c19e262e593bc5370ef7701d68
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Sat Aug 29 11:05:13 2026 -0500
+
+    A roster you download and upload again keeps everybody's handle as they typed it
+
+ MAP.md                       |  78 +++++++++++------------
+ netlify/actions/content.mjs  |  35 ++++++----
+ netlify/actions/people.mjs   |   6 +-
+ netlify/actions/training.mjs |   6 +-
+ netlify/lib/csv.mjs          |  47 +++++++++++++-
+ netlify/lib/evfile.mjs       |   9 ++-
+ ops/p13_rosterexport.mjs     |  19 +++++-
+ ops/p16_csvformula.mjs       |  55 +++++++++++++++-
+ ops/suite_safety.mjs         | 148 +++++++++++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js        |  39 ++++++++++--
+ 10 files changed, 376 insertions(+), 66 deletions(-)

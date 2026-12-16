@@ -1,0 +1,22 @@
+# adminSavePerson, the SPILL role column — the axis logs/matrix-0840.txt does not have
+# http://127.0.0.1:8888 — tier admin — re-driven 29 August 2026
+# SET   = the value the caller sent is stored afterwards
+# LEFT  = the save applied, the field was not moved, and the reply named it
+# ref / auth = the whole action was refused / not signed in
+
+caller      on somebody else      on themselves         desk opens for them
+signedout   auth                  —                     auth
+member      ref                   ref                   refused
+director    LEFT                  LEFT                  refused
+areadir     LEFT                  LEFT                  refused
+super       SET                   SET                   OPENS
+
+# what the caller is told
+#   member -> somebody else: This page is for directors.
+#   member -> the desk: This is for the SPILL Response Coordinator.
+#   director -> somebody else: ["SPILL role"]
+#   director -> the desk: This is for the SPILL Response Coordinator.
+#   areadir -> somebody else: ["SPILL role"]
+#   areadir -> the desk: This is for the SPILL Response Coordinator.
+# done.
+

@@ -1,0 +1,9 @@
+commit d1a0a61e623538532711457766b2acd107395bca
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Sat Aug 29 13:07:48 2026 -0500
+
+    The picture rule the site enforces and the policy it reports now agree
+
+ MAP.md       |  2 +-
+ netlify.toml | 21 +++++++++++++++++----
+ 2 files changed, 18 insertions(+), 5 deletions(-)

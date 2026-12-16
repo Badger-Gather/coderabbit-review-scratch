@@ -1,0 +1,94 @@
+From b73a8bb688efacfe961fa8ee504fd0fa0f075f81 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 08:04:02 +0000
+Subject: [PATCH 11/14] Every hairline on the site is the same colour again.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+DS-002. repo/assets/css/tokens.css:50 declares --line #E8E0D4 with the comment "the hairline.
+One border colour on this site", retuned on 27 August 2026 from #E6DDD0. --hairline, declared
+at :511 on 4 August to stop three rules drawing no border at all, kept the OLD value. So the
+site had two border colours, one of them the previous value of the other, and the grants box,
+its rows and the start-of-year step drew a line a shade darker than every other line on the
+page for no reason anybody could name.
+
+This is a change, not a defect report, so it is proved by rendering rather than reproduced.
+
+Fixed: --hairline is now var(--line). The name stays, so the three rules that read it keep
+reading something.
+Counts: before, `grep -rc "var(--hairline)"` — intranet.css:4 (4 occurrences, one of them a
+comment about the token); `grep -rc "var(--line)"` — intranet.css:210, components.css:22,
+skills-guide.css:18, tokens.css:4, training.css:2 (262 occurrences).
+After: `var(--hairline)` — intranet.css:3 (3 occurrences, all of them rules); `var(--line)` —
+the same files with tokens.css:5 (263 occurrences). The fourth --hairline occurrence was the
+comment above .anot-switch claiming the token "is defined nowhere in this stylesheet", which
+stopped being true when F1 declared it on 4 August; corrected in the same edit.
+
+Proof by rendering: out/batch2/probes/item12_hairline.mjs — 6 passed, 0 failed. tokens.css
+declares --hairline as "var(--line)"; on the rendered page both resolve to rgb(232,224,212);
+.op-grants and .op-grant on #/admin/person/… draw rgb(232,224,212), the same colour an element
+asking for var(--line) draws.
+gates/render.mjs — 72 of 72 addresses painted, 0 console errors, no findings.
+Mutation: put --hairline:#E6DDD0 back — item 12 — one border colour (DS-002) went to 1 passed,
+5 failed, with .op-grants drawing rgb(230,221,208) against --line's rgb(232,224,212).
+drift 16 P1, unchanged by this commit.
+Single-half by nature: one token declaration; no action, no server half.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/css/intranet.css | 14 +++++++-------
+ repo/assets/css/tokens.css   | 11 +++++++++--
+ 2 files changed, 16 insertions(+), 9 deletions(-)
+
+diff --git a/repo/assets/css/intranet.css b/repo/assets/css/intranet.css
+index 63973bc..30dcba1 100644
+--- a/repo/assets/css/intranet.css
++++ b/repo/assets/css/intranet.css
+@@ -5281,13 +5281,13 @@ h1 + .res-urgent{ margin-top: .5rem; }
+    for a Director to do, and a red-bordered warning would say otherwise. */
+ /* THE SWITCH IS THE CENTREPIECE,so it is a box rather than a trailing form field — the last
+    thing before Save had no outline at all and read as part of the section list above it.
+-   IT DECLARES ITS OWN BORDER BECAUSE `.op-grants` CANNOT DRAW ONE. That rule asks for
+-   `var(--hairline)`,and `--hairline` is defined nowhere in this stylesheet — an undefined
+-   custom property makes the whole `border` shorthand invalid at computed-value time,so the
+-   border is dropped. The same is true today of `.op-grant`'s row rules and `.ys-step`'s top
+-   rule,on Admin → One person and Start of the Year. That is a pre-existing defect on two
+-   panes this task was not briefed on and it is REPORTED rather than fixed here; naming the
+-   token would change two screens nobody asked me to change. */
++   IT DECLARES ITS OWN BORDER RATHER THAN LEANING ON `.op-grants`. When this was written,
++   `--hairline` was declared nowhere at all — an undefined custom property makes the whole
++   `border` shorthand invalid at computed-value time, so `.op-grants`, `.op-grant` and
++   `.ys-step` drew no border, and this rule was written to avoid depending on that. F1 gave
++   the token a value on 4 August 2026 and DS-002 made it an alias of --line on 3 September, so
++   all three of those rules now draw the site's one border colour. This rule keeps its own
++   --line border because it is the centrepiece of the pane and says so explicitly. */
+ .anot-switch{margin:var(--s6) 0 var(--s2);border:1px solid var(--line)}
+ .anot-switch .op-grant{border-bottom:1px solid var(--line)}
+ .anot-switch .op-grant:last-of-type{border-bottom:0}
+diff --git a/repo/assets/css/tokens.css b/repo/assets/css/tokens.css
+index bf41541..f57a59b 100644
+--- a/repo/assets/css/tokens.css
++++ b/repo/assets/css/tokens.css
+@@ -507,8 +507,15 @@
+          --success (read by 9 rules) and --info, --warning-ink, --text-muted-strong stay. */
+   /* F1, 4 August 2026 — referenced 3 places (.op-grants, .op-grant, .ys-step) and declared
+      nowhere, which makes each `border` shorthand invalid at computed-value time and draws no
+-     border at all. Value is the locked hairline, #E6DDD0 — measured by M1 the same night. */
+-  --hairline:#E6DDD0;
++     border at all. It was given the locked hairline of the day, #E6DDD0.
++
++     AND IT IS AN ALIAS NOW. DS-002, 3 September 2026. --line says "the hairline. One border
++     colour on this site" and was retuned to #E8E0D4 on 27 August; this one kept the old
++     #E6DDD0, so the site had two border colours, one of them the previous value of the other,
++     and three rules drew a line a shade darker than every other line on the page for no
++     reason anybody could name. Pointing it at --line makes the sentence in --line's comment
++     true again. The NAME stays so the three rules that read it keep reading something. */
++  --hairline:var(--line);
+   --done-green:#2C5B42;
+   --done-green-dark:#225536;   /* the assign button's pressed/hover grade, same pattern as --red-dark */
+   --tile-perm-edge:#4B3B8F;
+-- 
+2.43.0
+

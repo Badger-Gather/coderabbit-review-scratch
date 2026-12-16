@@ -1,0 +1,48 @@
+
+What a directorate card may put in an href
+================================================================
+  ok   the site still defines esc()
+  ok   the site still defines safeCardHref()
+  ok   the site still defines areaCardHTML()
+  ok   a card stored with "javascript:alert(document.cookie)" paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "JaVaScRiPt:alert(1)" paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "  javascript:alert(1)" paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "java\tscript:alert(1)" paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "data:text/html;base64,PHNjcmlwdD5hbGVydCg paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "vbscript:msgbox(1)" paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "file:///etc/passwd" paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "//evil.com" — a protocol-relative address to another host — paints no link
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "//evil.com/path" — the same with a path — paints no link
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "/\\evil.com" — a backslash the browser folds to a second slash — paints no link
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "/help" — a root-relative address the store no longer accepts — paints no link
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "/" — a bare slash — paints no link
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "#nav" — a fragment that is not one of this site's addresses — paints no link
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with https://example.org/handbook is still a link
+  ok   …and leaves the site
+  ok   a card stored with http://example.org/handbook is still a link
+  ok   …and leaves the site
+  ok   a card stored with #/training is still a link
+  ok   …and stays inside the site
+  ok   a card stored with # is still a link
+  ok   …and stays inside the site
+  ok   a card stored with mailto:hello@badgersupports.org is still a link
+  ok   …and stays inside the site
+  ok   the renderer writes the checked address, not the stored one
+  ok   the demo half still runs a card address through the same address rule
+  ok   …and still refuses one it will not open, in the same words as the server
+
+42 passed, 0 failed
+

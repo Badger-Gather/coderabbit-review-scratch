@@ -1,0 +1,311 @@
+From 2ef22116af4da25e51e7a860a9287e9f55f68e1e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 07:09:48 +0000
+Subject: [PATCH 04/14] The weekly meetings view has an address anyone can
+ send, and its Open Agendas button opens the agendas.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+IA-L3. #/events/weekly matched #/events/:id, so an address copied out of the browser painted
+the ordinary events list and toasted "Event Not Found."; the weekly view could only be
+reached by pressing a chip. On each weekly card, "Open Agendas" was href="#" with a handler
+that raised a toast saying the link lived somewhere else, and "Edit Meeting" was a <button>
+with no handler at all — the editor behind it (WM-1 in QUEUE.md) is not built.
+
+Reproduced: out/batch2/probes/item04_weekly.mjs — 5 passed, 10 failed; #/events/weekly
+painted {"section":false,"heroes":0,"list":true,"chipPressed":"false"} and the card's actions
+were an href="#" anchor and a handlerless button.
+
+Fixed:
+  repo/assets/js/app.js — routeTable() registers #/events/weekly on BSI.pages.events.weekly;
+    routeNeeds() names the link registry for that address; publishHost() gains linkUrl(id),
+    which resolves a link-registry entry (saved registry first, shipped file as the
+    fallback) and returns "" for a hidden one.
+  repo/assets/js/pages/events.js — "Edit Meeting" is removed; "Open Agendas" is a real link
+    built from linkUrl("agenda") — the same registry entry the Links list draws — and is not
+    drawn at all when the registry has no readable agendas entry; the weekly chip navigates
+    rather than setting state; the List/Month buttons and the three filter chips navigate
+    back to #/events (or #/events/past) when they leave the weekly view, carrying the one
+    thing pressed across through PENDING so the address stops lying about where you are.
+  repo/assets/js/ui/router.js, gates/routes.json (71 -> 72), gates/rules.mjs, gates/ux3.mjs
+    (both lists, including the events sweep at :643) and gates/editable.mjs — the new address
+    in every ROUTES list, which is what gates/integrity.mjs 7c enforces.
+
+Proof: the probe, 16 passed, 0 failed — #/events/weekly paints 14 weekly cards and no list,
+the chip lands on that address, the card's one action is
+a[href="https://agenda.badgersupports.org"] target=_blank rel="noopener noreferrer", there
+are no buttons on the card, and no href: "#" is left in pages/events.js.
+gates/render.mjs — 72 of 72 addresses painted, 0 console errors, no findings.
+gates/route_manifest.mjs 0 findings; drift 17 P1, coverage 257 P1, placeholders 2 P1, all
+unchanged from the baseline.
+Mutation: removed the #/events/weekly route row — item 4 — the weekly view (IA-L3) went to
+7 passed, 9 failed.
+Single-half by nature: routing and one client-side registry read; no action was added,
+removed or reshaped, so gates/parity.mjs is untouched.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ gates/editable.mjs             |  2 +-
+ gates/routes.json              |  1 +
+ gates/rules.mjs                |  2 +-
+ gates/ux3.mjs                  |  4 +--
+ repo/assets/js/app.js          | 33 +++++++++++++++++++-
+ repo/assets/js/pages/events.js | 57 +++++++++++++++++++++++++++++-----
+ repo/assets/js/ui/router.js    |  2 ++
+ 7 files changed, 88 insertions(+), 13 deletions(-)
+
+diff --git a/gates/editable.mjs b/gates/editable.mjs
+index 4159f34..a45eccd 100644
+--- a/gates/editable.mjs
++++ b/gates/editable.mjs
+@@ -82,7 +82,7 @@ const find = (sev, code, what, detail) => F.push({ sev, code, what, detail: deta
+      super-admin section of #/admin/events now, and the old address redirects there. A
+      ROUTES list that keeps it measures the same page twice under two names. */
+ const ROUTES = [
+-  '#/home', '#/events', '#/events/past', '#/announcements', '#/account',
++  '#/home', '#/events', '#/events/past', '#/events/weekly', '#/announcements', '#/account',
+   /* every id in registry.json — the links tab is #/module/links, NOT #/links. The first
+      version of this list used #/links, which is not a route: it fell through route()'s
+      else-chain to Home and reported Home's numbers twice under two names. */
+diff --git a/gates/routes.json b/gates/routes.json
+index 8c9517a..ac98548 100644
+--- a/gates/routes.json
++++ b/gates/routes.json
+@@ -39,6 +39,7 @@
+     "#/events",
+     "#/events/evseed1",
+     "#/events/past",
++    "#/events/weekly",
+     "#/home",
+     "#/links",
+     "#/module/ai-policy",
+diff --git a/gates/rules.mjs b/gates/rules.mjs
+index e5d7ca1..5d5999a 100644
+--- a/gates/rules.mjs
++++ b/gates/rules.mjs
+@@ -84,7 +84,7 @@ const ROUTES = ['#/home', '#/module/links', '#/module/people', '#/module/trainin
+   /* L3-B, 4 August 2026 — the director's view of the privacy notice and terms. Added to
+      EVERY route-walking gate in the SAME edit as the pane, because a route that lands in the
+      build and in no gate's list is a whole screen nobody audits. */
+-  '#/events', '#/events/past', '#/events/evseed1', /* EV-1, 11 August 2026 — the events file pane, added in the same edit that gave it a
++  '#/events', '#/events/past', '#/events/weekly', '#/events/evseed1', /* EV-1, 11 August 2026 — the events file pane, added in the same edit that gave it a
+      workbook. EV-2 built the route and correctly refused to touch gates/, which was not on its
+      list; this is that debt paid. */
+   /* added 27 July 2026 — integrity.mjs reported these as reachable and in no gate's
+diff --git a/gates/ux3.mjs b/gates/ux3.mjs
+index a2b55e9..2feca2b 100644
+--- a/gates/ux3.mjs
++++ b/gates/ux3.mjs
+@@ -93,7 +93,7 @@ const ROUTES = ['#/home', '#/module/links', '#/module/people', '#/module/trainin
+   /* Events, added 27 July with the surfaces themselves. States, not just addresses:
+      the seeded set carries a full event (the greyed card) and a past one, and
+      events:empty drives the empty state, which no hash can reach. */
+-  '#/events', '#/events/past', '#/events/evseed1', /* EV-1, 11 August 2026 — the events file pane, added in the same edit that gave it a
++  '#/events', '#/events/past', '#/events/weekly', '#/events/evseed1', /* EV-1, 11 August 2026 — the events file pane, added in the same edit that gave it a
+      workbook. EV-2 built the route and correctly refused to touch gates/, which was not on its
+      list; this is that debt paid. */
+   'events:empty',
+@@ -640,7 +640,7 @@ for (const r of ['#/admin/people', '#/admin/person', '#/module/training']) {
+    the same edit (Phase 7). Four assertions, and the first exists because a selector that
+    matches nothing reads exactly like a clean pass — this project has already shipped two
+    checks that had never once executed. */
+-for (const r of ['#/events', '#/events/past', '#/events/evseed1']) {
++for (const r of ['#/events', '#/events/past', '#/events/weekly', '#/events/evseed1']) {
+   await go(r);
+   const ev = await page.evaluate(() => {
+     const out = { toned: 0, silent: [], low: [], roleColours: [], roleToned: [] };
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 8d3ff1c..c758063 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -10237,6 +10237,14 @@
+        blocking screen, and without it that screen would offer an "I agree" button over a link
+        that opens an empty overlay. Named because the page reads it, which is the whole rule
+        routeNeeds() now runs on. */
++    /* THE WEEKLY MEETINGS VIEW reads the link registry, and only that view does: each card's
++       one action is the Meeting Agendas entry, resolved by id. Named because the page reads
++       it, which is the rule this function runs on — without it the button is simply absent on
++       a cold arrival at #/events/weekly, which is the "empty section that looks like an empty
++       programme" failure the area pages above already paid for. IA-L3, 3 September 2026. */
++    if (page === "events" && parts[1] === "weekly") {
++      if (!DATA.linkRegistry) want("link-registry");
++    }
+     if (page === "notice" && !DATA.modules[NOTICE_DOC_ID]) want(NOTICE_DOC_ID);
+     return need;
+   }
+@@ -10433,9 +10441,16 @@
+     if (P) {
+       t.push({ path: "#/events", render: P.list, before: gateFor, neo: true });
+       t.push({ path: "#/events/past", render: P.past, before: gateFor, neo: true });
++      /* IA-L3, 3 September 2026. The weekly meetings view was reachable only by pressing a
++         chip: #/events/weekly matched #/events/:id, so the address a person copies out of the
++         browser painted the ordinary list and said "Event Not Found." A view with no address
++         cannot be linked, bookmarked or sent to anybody. Listed before :id for a reader; the
++         table is sorted most-literal-first, so the order here decides nothing. */
++      t.push({ path: "#/events/weekly", render: P.weekly, before: gateFor, neo: true });
+       t.push({ path: "#/events/:id", render: P.one, before: gateFor, neo: true });
+     } else {
+-      t.push(fam("#/events")); t.push(fam("#/events/past")); t.push(fam("#/events/:id"));
++      t.push(fam("#/events")); t.push(fam("#/events/past"));
++      t.push(fam("#/events/weekly")); t.push(fam("#/events/:id"));
+     }
+     ["#/", "#/home", "#/signin", "#/notice", "#/account", "#/announcements",
+      "#/resources", "#/resources/:rest*", "#/area/:id", "#/module/:id",
+@@ -10531,6 +10546,22 @@
+       user: function () { return (SESSION && SESSION.user) || null; },
+       landmarks: function () { return EV_LANDMARKS.slice(); },
+       landmarkFile: evLandmarkFile,
++      /* ONE ADDRESS, IN ONE PLACE. IA-L3, 3 September 2026. A page module has no reach into
++         DATA, so an outside address it needs was either typed into the module — the literal
++         gates/drift.mjs reports — or drawn as a control that opened nothing. This resolves a
++         link-registry id the same way the Links list and every directorate card do: the saved
++         registry first, the shipped file as the fallback.
++         A HIDDEN ENTRY RESOLVES TO NOTHING, deliberately. `hidden` is a super admin saying
++         members should not be sent there, and it has to mean that wherever the id is read —
++         the caller draws no control at all rather than a control that opens a page nobody is
++         meant to see. Same rule as loadSheetUrl(): a button that opens nothing is worse than
++         no button. */
++      linkUrl: function (id) {
++        var reg = DATA.linkRegistry || DATA.modules["link-registry"] || {};
++        var want = String(id || "");
++        var hit = (reg.entries || []).filter(function (e) { return e && e.id === want; })[0];
++        return (hit && !hit.hidden && hit.url) ? String(hit.url) : "";
++      },
+       /* ===== EVENTS REBUILD — H().wb, 19 August 2026 ===== */
+       /* ===== EVENTS REBUILD, 18 August 2026 — the Bulk Add card's file half.
+          adminEventsFile() owned these four and is gone; they stay here because
+diff --git a/repo/assets/js/pages/events.js b/repo/assets/js/pages/events.js
+index 4c96902..70cbc17 100644
+--- a/repo/assets/js/pages/events.js
++++ b/repo/assets/js/pages/events.js
+@@ -591,6 +591,17 @@ function toast(msg) {
+    component: EventsToolbar
+    ONE ROW. This is the fix for the button floating in the middle of the page.
+    ========================================================================== */
++/* WHAT THE NEXT page() RENDER SHOULD ADOPT, and the only thing that ever writes it is
++   leaveWeekly(). The weekly view is the one view on this page with its own address, so
++   leaving it is a navigation and page() runs again from scratch — which would otherwise
++   throw away the List/Month or the filter the person just pressed. IA-L3. */
++var PENDING = null;
++function leaveWeekly(want, apply) {
++  if (S.chip !== "weekly") { apply(); render(); return; }
++  PENDING = want;
++  H().go(want.chip === "past" ? "#/events/past" : "#/events");
++}
++
+ function toolbar() {
+   var bar = h("div", { class: "ev-toolbar" });
+ 
+@@ -598,8 +609,11 @@ function toolbar() {
+   [["list", "List"], ["month", "Month"]].forEach(function (o) {
+     add(seg, h("button", { type: "button", "aria-pressed": S.view === o[0] ? "true" : "false", text: o[1],
+       /* Leaving the weekly VIEW is what List and Month do here — otherwise
+-         pressing either changed a setting nobody could see the effect of. */
+-      on: { click: function () { S.view = o[0]; if (S.chip === "weekly") S.chip = "all"; render(); } } }));
++         pressing either changed a setting nobody could see the effect of.
++         AND IT IS A NAVIGATION NOW, because the weekly view has its own address
++         (IA-L3): leaving it while the address still said #/events/weekly would
++         leave a person one Back press away from a page they had already left. */
++      on: { click: function () { leaveWeekly({ view: o[0] }, function () { S.view = o[0]; }); } } }));
+   });
+   add(bar, seg);
+   /* the hairline, only when there is a second group to separate from */
+@@ -612,7 +626,7 @@ function toolbar() {
+     [["all", "All Events"], ["signup", "Sign-Ups Open"], ["past", "Past Events"]].forEach(function (o) {
+       add(chips, h("button", { class: "chip", type: "button", "data-key": "events:chip:" + o[0],
+         "aria-pressed": S.chip === o[0] ? "true" : "false", text: o[1],
+-        on: { click: function () { S.chip = o[0]; render(); } } }));
++        on: { click: function () { leaveWeekly({ chip: o[0] }, function () { S.chip = o[0]; }); } } }));
+     });
+     /* WEEKLY MEETINGS IS A DESTINATION, NOT A FILTER — his ruling, 18 Aug: its
+        own view, reached from beside Past Events, in a different colour so it
+@@ -621,7 +635,10 @@ function toolbar() {
+        it spends no ownership hue. */
+     add(chips, h("button", { class: "chip chip-alt", type: "button", "data-key": "events:chip:weekly",
+       "aria-pressed": S.chip === "weekly" ? "true" : "false",
+-      on: { click: function () { S.chip = "weekly"; render(); } } },
++      /* IA-L3 — the chip GOES somewhere now. It is the only control on this bar
++         that is a destination rather than a state, which is what his 18 August
++         ruling made it, and it is the only one that changes the address. */
++      on: { click: function () { H().go("#/events/weekly"); } } },
+       h("span", { "aria-hidden": "true", text: "↻" }), h("span", { text: "Weekly Meetings" })));
+     add(bar, chips);
+   }
+@@ -759,6 +776,16 @@ function nextOn(dayName) {
+   return ymd(base.toISOString().slice(0, 10));
+ }
+ 
++/* The one action a weekly card carries, or nothing. See heroCard() below. */
++function agendasLink() {
++  var url = (H().linkUrl && H().linkUrl("agenda")) || "";
++  if (!url) return null;
++  return h("div", { class: "ev-hero-acts" },
++    h("a", { class: "btn btn-secondary btn-compact", href: url,
++      target: "_blank", rel: "noopener noreferrer",
++      text: edt("ev:wk:agendas", "Open Agendas") }));
++}
++
+ function weeklySection() {
+   var mine = AREA_TEAM[S.myArea] || "";
+   var hero = S.weekly.filter(function (w) { return w.team === mine; })[0] || null;
+@@ -807,10 +834,17 @@ function weeklySection() {
+             day: w.day, from: t1 ? t1.h + " " + t1.ap : "", to: t2 ? t2.h + " " + t2.ap : "" }) }),
+           h("span", { text: w.where })),
+         leadRow(w),
+-        h("div", { class: "ev-hero-acts" },
+-          h("a", { class: "btn btn-secondary btn-compact", href: "#", text: "Open Agendas",
+-            on: { click: function (e) { e.preventDefault(); toast(edt("ev:toast:agenda-note", "The agenda folder link lives on the record, not in the repo.")); } } }),
+-          isAdmin() ? h("button", { class: "btn btn-quiet btn-compact", type: "button", text: "Edit Meeting" }) : null)));
++        /* TWO CONTROLS USED TO SIT HERE AND NEITHER OF THEM DID ANYTHING. IA-L3, 3 September
++           2026. "Open Agendas" was href="#" with a click handler that raised a toast saying
++           the link lived somewhere else; "Edit Meeting" was a <button> with no handler at all,
++           because the editor behind it (WM-1 in QUEUE.md) is not built.
++           EDIT MEETING IS GONE. A control with nothing behind it is worse than its absence:
++           a director presses it, nothing happens, and they cannot tell that from a fault.
++           OPEN AGENDAS IS A REAL LINK, resolved through the link registry by id — the same
++           `agenda` entry the Links list draws — so the address is stored once, a super admin
++           can change or hide it, and no address is typed into this file. If the registry has
++           no readable agendas entry the button is not drawn at all. */
++        agendasLink()));
+   }
+ 
+   /* YOURS FIRST, and it is the only one under its own heading. On its own view
+@@ -3574,6 +3608,13 @@ function page(which) {
+   S.screen = "list";
+   S.chip = which === "past" ? "past" : which === "weekly" ? "weekly" : "all";
+   S.view = "list";
++  /* The one thing a navigation is allowed to carry across — see leaveWeekly(). Consumed
++     here and cleared, so a later arrival at the same address starts clean. */
++  if (PENDING) {
++    if (PENDING.chip) S.chip = PENDING.chip;
++    if (PENDING.view) S.view = PENDING.view;
++    PENDING = null;
++  }
+   if (H().markEventsSeen) H().markEventsSeen();
+   var host = d.h("div", { class: "ev-page", data: { slot: "events" } });
+   ROOT = host;
+diff --git a/repo/assets/js/ui/router.js b/repo/assets/js/ui/router.js
+index ba50749..ddefa55 100644
+--- a/repo/assets/js/ui/router.js
++++ b/repo/assets/js/ui/router.js
+@@ -28,6 +28,7 @@
+        #/                    #/home                 #/signin
+        #/area/<id>           #/module/<id>          #/module/<id>/<sub>
+        #/events              #/events/<id>          #/events/past
++       #/events/weekly
+        #/admin               #/admin/<pane>         #/admin/person/<email>
+        #/resources           #/account   #/notice   #/people/<email>
+    ============================================================================ */
+@@ -62,6 +63,7 @@
+     '#/resources',
+     '#/events',
+     '#/events/past',
++    '#/events/weekly',
+     '#/events/evseed1',
+     '#/area/wellness',
+     '#/module/training',
+-- 
+2.43.0
+

@@ -1,0 +1,105 @@
+From 4b9b8beab551670f39dc4c8ce1013283c0505ffb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 07:44:26 +0000
+Subject: [PATCH 07/14] The time under an event's date, the room on a weekly
+ meeting row, and the count on a directorate tile are all readable now.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A11Y-001. Three places painted quiet ink on a coloured ground and were coloured as if they
+sat on white. Measured on the rendered page with getComputedStyle, at 1280 and at 390:
+  repo/assets/css/components.css .ev-date .tm small — "to 7 PM" — --ink-muted rgb(92,87,85)
+    on --own-training-tint rgb(152,186,213): 3.5:1, needs 4.5.
+  repo/assets/css/components.css .ev-ag-row .lo — the room on a month-agenda row, whose
+    background is --acc-tint: the same 3.5:1 on the same tint.
+  repo/assets/css/intranet.css .dp-area .dp-mod span — the outstanding-work count on a
+    directorate tile: --ink-muted on --red rgb(182,0,0) at 1.01:1. The rule is meant for the
+    description line under the tile's title; .card-badge is a span too, and this selector is
+    two classes deep, so it beat the badge's own white-on-red rule.
+
+Reproduced: out/batch2/probes/item07_contrast.mjs — 6 passed, 4 failed; it walks every address
+in gates/routes.json plus the month view in agenda mode with the weekly layer switched on,
+resolves the colour actually painted behind each text element, and prints every pairing under
+its WCAG threshold with the rule that draws it.
+
+Fixed: both time lines take --ink (#393737) and the small line takes it by inheriting rather
+than carrying a second copy; the agenda row's location takes --ink; the tile rule becomes
+span:not(.card-badge). --ink rather than --ink-strong because --ink-strong is 4.59:1 on
+--own-training-tint but 3.73:1 on --own-spill-tint rgb(122,170,198), the darkest of the
+nine — a failure the fixtures happen not to draw. --ink is 4.73:1 on that one.
+
+Proof: the same probe, 12 passed, 0 failed. "to 7 PM" is 5.81:1 (was 3.5:1); the worst weekly
+time line is 9.33:1; nothing on the weekly view, the tinted agenda or any of the 72 addresses
+paints --muted on a non-white ground under 4.5:1, at either width.
+Mutation: put color:var(--ink-muted) back on .ev-date .tm small — item 7 — contrast on the
+weekly cards (A11Y-001) went to 8 passed, 4 failed, "worst 3.5:1 \"to 7 PM\"".
+The item's own wording ("the weekly-meeting time lines") pointed at #/events/weekly, where the
+cards are on white and measure 9.33:1; the 3.5:1 is on the events LIST and on the month
+agenda, which is where a date block sits on a team tint. Recorded rather than glossed.
+Single-half by nature: two stylesheets, no action, no server half.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/css/components.css | 18 +++++++++++++++---
+ repo/assets/css/intranet.css   |  7 ++++++-
+ 2 files changed, 21 insertions(+), 4 deletions(-)
+
+diff --git a/repo/assets/css/components.css b/repo/assets/css/components.css
+index bc4def3..c3f0b2b 100644
+--- a/repo/assets/css/components.css
++++ b/repo/assets/css/components.css
+@@ -1889,8 +1889,17 @@ button{font:inherit;color:inherit}
+    EVENTS-DECISIONS-V6. Nothing else may use it. */
+ .ev-date .dow,.ev-date .mon{font-size:var(--fs-dateedge);font-weight:var(--fw-heavy);letter-spacing:var(--track-caps);text-transform:uppercase}
+ .ev-date .dnum{font-family:var(--font-display);font-size:var(--ev-date-num);font-weight:var(--fw-heavy);line-height:var(--lh-display)}
+-.ev-date .tm{margin-top:var(--s1);padding-top:var(--s1);border-top:var(--dot-line);font-size:var(--fs-4);font-weight:var(--fw-bold);color:var(--ink-strong)}
+-.ev-date .tm small{display:block;font-size:var(--fs-4);font-weight:var(--fw-body);color:var(--ink-muted)}
++/* A11Y-001, 3 September 2026 — THE TIME LINES SIT ON A TEAM TINT, NOT ON WHITE, AND THEY WERE
++   COLOURED AS IF THEY SAT ON WHITE. `small` carried --ink-muted (#5C5755), which is 7.0:1 on
++   cream and 3.5:1 on --own-training-tint (#98BAD5): measured on the rendered card, on
++   "to 7 PM", at 1280 and at 390. `.tm` carried --ink-strong (#4A4644), which passes on that
++   tint at 4.59:1 but is 3.73:1 on --own-spill-tint (#7AAAC6), the darkest of the nine — a
++   failure the fixtures happen not to draw.
++   --ink (#393737) is 4.73:1 on the darkest tint and better on every other, so both lines take
++   it, and `small` takes it by INHERITING rather than by carrying a second copy of the colour.
++   Weight and size are what separate the two lines, which is what they were doing anyway. */
++.ev-date .tm{margin-top:var(--s1);padding-top:var(--s1);border-top:var(--dot-line);font-size:var(--fs-4);font-weight:var(--fw-bold);color:var(--ink)}
++.ev-date .tm small{display:block;font-size:var(--fs-4);font-weight:var(--fw-body)}
+ /* NOT 12.5px. The 12.5px exception is for month-grid blocks and count pills;
+    the 11px one is for the weekday and month lines ONLY. "to 7:30 PM" is a
+    fragment somebody reads, so it takes the 14px floor like everything else. */
+@@ -2381,7 +2390,10 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+   min-width:8ch;font-variant-numeric:tabular-nums}
+ .ev-ag-row .nm{font-size:var(--fs-5);font-weight:var(--fw-bold);min-width:0}
+ .ev-ag-row .ty{font-size:var(--fs-4);color:var(--acc);font-weight:var(--fw-medium)}
+-.ev-ag-row .lo{font-size:var(--fs-4);color:var(--ink-muted);margin-left:auto}
++/* A11Y-001 — the same pairing one component over: the agenda row's background is --acc-tint,
++   so the location line was --ink-muted on a team tint and measured 3.5:1 on
++   --own-training-tint. --ink, for the reason written above .ev-date .tm. */
++.ev-ag-row .lo{font-size:var(--fs-4);color:var(--ink);margin-left:auto}
+ .ev-ag-row:hover{background:var(--white);box-shadow:inset 0 0 0 2px var(--acc)}
+ 
+ /* --- the legend. Colour is only information if it decodes. --- */
+diff --git a/repo/assets/css/intranet.css b/repo/assets/css/intranet.css
+index a792991..63973bc 100644
+--- a/repo/assets/css/intranet.css
++++ b/repo/assets/css/intranet.css
+@@ -6411,7 +6411,12 @@ dialog.psg-dlg .psg-edit-acts{display:flex;gap:var(--s2);flex-wrap:wrap;margin-t
+   border-radius:var(--radius-sm);background:var(--surface-card);text-decoration:none;color:inherit}
+ .dp-area .dp-mod:hover{border-color:var(--acc);background:var(--acc-tint)}
+ .dp-area .dp-mod b{display:block;font-size:var(--fs-5);line-height:var(--lh-heading)}
+-.dp-area .dp-mod span{display:block;margin-top:2px;font-size:var(--fs-4);color:var(--ink-muted)}
++/* :not(.card-badge) — A11Y-001, 3 September 2026. This rule is for the description line under
++   the tile's title, and it was written as "every span in a tile". The outstanding-work count
++   is also a span: .card-badge is white on --red by its own rule in intranet.css, and this one
++   is two classes deep, so it won. Measured on the rendered tile: --ink-muted (#5C5755) on
++   --red (#B60000) is 1.01:1, which is a number nobody can read. */
++.dp-area .dp-mod span:not(.card-badge){display:block;margin-top:2px;font-size:var(--fs-4);color:var(--ink-muted)}
+ 
+ /* ---- component: TrainingStrip · InitiativeCard · LinkList — SHARED shells ------------------ */
+ /* --- component: MoneyAndHours (BUSINESS DEVELOPMENT) ----------------------------------------
+-- 
+2.43.0
+

@@ -1,0 +1,59 @@
+From f07f5038fc98d97f4d4c7a5dcaf709095cef30e4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 07:23:06 +0000
+Subject: [PATCH 06/14] The Skills Guide has a heading a screen-reader user can
+ land on and jump to.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A11Y-002. repo/assets/js/app.js renderSkills() emitted an <h1> in one branch only — the
+"Unable to Load Module." failure — so the page that works had no top-level heading at all.
+It was the one module page with none: renderShoutouts, two functions down, has had one since
+it was written.
+
+Reproduced: out/batch2/probes/item06_skillsh1.mjs — 2 passed, 4 failed; #/module/skills-guide
+reported {"count":0,"texts":[],"mounted":true} while #/module/shoutouts reported 1.
+
+Fixed: repo/assets/js/app.js renderSkills() puts the module title through pageHead() with the
+module:skills-guide:title key, before the mounted content, exactly as every other module page
+does.
+
+Proof: the same probe, 6 passed, 0 failed — exactly one h1, reading "Skills Guide", carrying
+data-edit="module:skills-guide:title", ahead of #skills-root in document order.
+Mutation: put `$view.innerHTML = back + '<div id="skills-root">…'` back — item 6 — the Skills
+Guide heading (A11Y-002) went to 2 passed, 4 failed.
+gates/render.mjs no findings, and its R5 duplicate-key sweep now collects 2166 keys with none
+carrying two different texts — the new key is not a second copy of an existing one.
+coverage 257 P1 and placeholders 2 P1, unchanged from the baseline.
+Single-half by nature: one renderer; no action, no server half.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/app.js | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 1bfd443..63d0412 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -18271,7 +18271,14 @@
+       $view.innerHTML = pageHead(back, "<h1>" + esc(m.title) + "</h1>") + ("<p class=\"muted\">" + edbh("app:skills:this-module-did-not-load", "Unable to Load Module.") + "</p>");
+       return;
+     }
+-    $view.innerHTML = back + '<div id="skills-root" class="skills-root"></div>';
++    /* THE PAGE THAT WORKS HAD NO h1. A11Y-002, 3 September 2026. The branch above emitted
++       one — for the failure — and the branch that mounts the module emitted the crumb and
++       nothing else, so the Skills Guide was the one module page a screen-reader user landed
++       on with no heading to jump to and no name for the page. Through pageHead() with the
++       module:<id>:title key, which is what every other module page does (renderShoutouts, two
++       functions down, is the nearest one to read); the mounted content follows it. */
++    $view.innerHTML = pageHead(back, ed("module:" + m.id + ":title", d.title || m.title, "h1")) +
++      '<div id="skills-root" class="skills-root"></div>';
+     var done = Object.keys(PROGRESS)
+       .filter(function (k) { return k.indexOf(m.id + ":") === 0 && PROGRESS[k]; })
+       .map(function (k) { return k.slice(m.id.length + 1); });
+-- 
+2.43.0
+

@@ -1,0 +1,84 @@
+From 0578335381deea4bfd900d8805623dea640c5d02 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 06:49:21 +0000
+Subject: [PATCH 01/14] A keyboard user's first Tab now lands on Skip to
+ Content instead of the middle of the page.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+R-15. The skip link was not missing: repo/assets/js/ui/shell.js:343 already draws
+<a class="skip-link" href="#view"> as the first focusable element in the document, keyed
+chrome:skip, and #view already carries tabindex="-1". What was broken is that nobody could
+reach it — repo/assets/js/ui/router.js settle() moved focus to #view on EVERY settle,
+including the first one after boot, so the caret started past the skip link and the first
+Tab went into the page.
+
+Reproduced: out/batch2/probes/item01_skiplink.mjs (reload #/home signed in, no click first,
+press Tab once) — 2 passed, 3 failed; activeElement after load was MAIN#view and one Tab
+gave A.btn-primary "People".
+
+Fixed: repo/assets/js/ui/router.js — the first settle after start() no longer takes focus;
+every navigation after it still does, which is the case that rule was written for.
+
+Proof: the same probe, 5 passed, 0 failed — one Tab focuses A.skip-link "Skip To Content"
+href="#view", and Enter moves focus to MAIN#view.
+Mutation: made the focus call unconditional again (booted = true; if (outlet && outlet.focus))
+— item 1 — skip link (R-15) went back to 2 passed, 3 failed.
+gates/coverage.mjs 257 P1 and gates/placeholders.mjs 2 P1, both unchanged from the baseline.
+No index.html change and no second skip link: a second one would duplicate the chrome:skip key.
+Single-half by nature: client chrome only, no action, no server half.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/ui/router.js | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/repo/assets/js/ui/router.js b/repo/assets/js/ui/router.js
+index a59d948..ba50749 100644
+--- a/repo/assets/js/ui/router.js
++++ b/repo/assets/js/ui/router.js
+@@ -146,6 +146,8 @@
+     var seen = Object.create(null);   /* nav key -> true, so a revisit is knowable */
+     var positions = Object.create(null);  /* nav key -> scrollY */
+     var stopped = false;
++    /* R-15. The FIRST settle after start() must not take focus — see settle(). */
++    var booted = false;
+     var offs = [];
+ 
+     /* --------------------------------------------------------- parsing --- */
+@@ -332,8 +334,20 @@
+       if (cfg.onSubNav) cfg.onSubNav(ctx.route.subNav ? ctx.route.subNav(ctx) : null, ctx);
+       /* Focus moves to the view so a keyboard user is inside the new page and
+          not still on the link they pressed. preventScroll, because focusing an
+-         element scrolls it into view and that fights scroll restoration. */
+-      if (outlet && outlet.focus) { try { outlet.focus({ preventScroll: true }); } catch (e) { outlet.focus(); } }
++         element scrolls it into view and that fights scroll restoration.
++
++         NOT ON THE FIRST SETTLE — R-15, 3 September 2026. On a fresh load there is
++         no link anybody pressed, and parking focus on #view puts the caret PAST the
++         skip link: the first Tab a keyboard user presses then lands on the first
++         control inside the page, and .skip-link — which shell.js draws as the first
++         focusable thing in the document — can never be reached going forward. The
++         link had been unreachable since the router started focusing the outlet.
++         Measured on #/home signed in: activeElement after load was MAIN#view and one
++         Tab gave A.btn-primary "People".
++         Every navigation AFTER the first still moves focus, which is the case the
++         rule above was written for. */
++      if (!booted) booted = true;
++      else if (outlet && outlet.focus) { try { outlet.focus({ preventScroll: true }); } catch (e) { outlet.focus(); } }
+       applyScroll(kind, key);
+     }
+ 
+@@ -370,6 +384,7 @@
+ 
+       start: function () {
+         stopped = false;
++        booted = false;
+         offs.push(BSI.dom.on(root, "hashchange", function () { navigate(location.hash); }));
+         /* A rAF-throttled passive scroll recorder. It writes the position of
+            the entry we are ON, so leaving it saves where we were. */
+-- 
+2.43.0
+

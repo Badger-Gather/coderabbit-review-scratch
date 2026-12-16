@@ -1,0 +1,27 @@
+
+The field registry is the only place a field is defined
+==============================================================
+  27 fields · 22 shown on a profile · 5 identity fields
+
+  ok   the site carries a copy of the registry it can answer from in demo mode
+  ok   that copy is identical to the backend's, field for field
+  ok   its template is identical to the backend's
+  ok   every field is a column in the downloadable template
+  ok   the parser accepts every field's own name and every alias it advertises
+  ok   every column of the template is understood by the parser — the template imports cleanly
+  ok   the registry's own imports could be pointed at the real library for the copy below
+  ok   adding one field to the registry puts it in the template with no other edit
+  ok   …and the parser understands it, and its aliases, with no other edit
+  ok   …and it is marked to show on a profile, which is what the account page reads
+  ok   …and it lands in a one-person form row, which is what the add-a-person form posts
+  ok   the old a second template header in the import screen is gone
+  ok   the old hand-written column documentation is gone
+  ok   the old a hand-written profile field list is gone
+  ok   the add-a-person form builds its inputs from the registry
+  ok   the account page builds its rows from the registry
+  ok   the import screen builds its column guide from the registry
+  ok   the one-person form posts through the CSV parser, not beside it
+
+18 passed, 0 failed
+
+p2_registry exit: 0

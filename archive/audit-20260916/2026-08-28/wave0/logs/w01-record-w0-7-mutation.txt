@@ -1,0 +1,75 @@
+
+No exported cell may start a spreadsheet formula
+================================================================
+ FAIL  a cell holding "=HYPERLINK(\"x\")" is escaped so it stays text
+         "\"=HYPERLINK(\"\"x\"\")\""
+ FAIL  a cell holding "=1+2" is escaped so it stays text
+         "=1+2"
+  ok   a cell holding "+1+2" is escaped so it stays text
+  ok   a cell holding "-1+1" is escaped so it stays text
+  ok   a cell holding "@SUM(A1)" is escaped so it stays text
+  ok   a cell holding "\t=1+2" is escaped so it stays text
+  ok   a cell holding "\r=1+2" is escaped so it stays text
+ FAIL  a cell holding "=cmd|'/c calc'!A1" is escaped so it stays text
+         "=cmd|'/c calc'!A1"
+  ok   an ordinary cell "" is left exactly as it was
+  ok   an ordinary cell "Katherine (Katie) Bell" is left exactly as it was
+  ok   an ordinary cell "she/her" is left exactly as it was
+  ok   an ordinary cell "(608) 555-0100" is left exactly as it was
+  ok   an ordinary cell "01 ED" is left exactly as it was
+  ok   an ordinary cell "123456" is left exactly as it was
+  ok   an ordinary cell "Psychology, Sociology" is left exactly as it was
+  ok   an ordinary cell "Can name every lake in Dane Count is left exactly as it was
+  ok   an ordinary cell "5" is left exactly as it was
+  ok   an ordinary cell "10" is left exactly as it was
+  ok   an ordinary cell "M 5:00" is left exactly as it was
+  ok   an ordinary cell "https://example.org/x" is left exactly as it was
+  ok   an ordinary cell "a - b" is left exactly as it was
+  ok   an ordinary cell "2 + 2 is four" is left exactly as it was
+  ok   an ordinary cell "x=y" is left exactly as it was
+  ok   the browser still builds spreadsheets of its own
+ FAIL  all 2 of the browser's quoters answer exactly as the backend's, over 23 cells each
+         app.js:1305 "=HYPERLINK(\"x\")": browser "\"'=HYPERLINK(\"\"x\"\")\"" vs backend "\"=HYPERLINK(\"\"x\"\")\"" · app.js:1305 "=1+2": browser "'=1+2" vs backend "=1+2" · app.js:1305 "=cmd|'/c calc'!A1": browser "'=cmd|'/c calc'!A1" vs backend "=cmd|'/c calc'!A1"
+  ..   2 quoters in app.js — 1 that write a file somebody opens, 1 that write one only this site reads (csvWireCell)
+  ok   both kinds are still there — a file quoter and a wire quoter
+  ok   the edit-log download quotes through csvFileCell
+  ok   the roster download quotes through csvFileCell
+  ok   the Save-one-person download quotes through csvFileCell
+  ok   the row the add-a-person form posts back quotes through csvWireCell
+  ok   an uploaded workbook, on its way to the importers quotes through csvWireCell
+  ok   the Save-one-person download writes a member's formula-shaped fun fact as text
+  ok   …and still leaves an ordinary name exactly as it was
+  ok   …and still drops the Starting password column, which can only ever be empty
+  ok   the field registry's row builder escapes a formula cell too
+  ok   every one of the 23 cells survives being written and read again
+  ok   the field registry's reader does not strip — it also serves the edit-a-person form
+  ok   an apostrophe that is part of the words is left alone
+  ok   a value that already begins with an apostrophe is exported unchanged
+ FAIL  the edit log export escapes a formula in a plain column
+         1970-01-01T00:00:00.000Z,=1+2,a@wisc.edu,director,Roster,adminSavePerson,b@wisc.edu,'@SUM(A1),"{""funFact"":""=1+2""}","{""funFact"":""ok""}"
+  ok   …and still writes the before and after values as JSON in one cell each
+  ok   a cell holding a carriage return is quoted rather than splitting the row
+ FAIL  the shared row writer escapes through the same quoter
+         "name,note\n=1+2,fine"
+  ok   adminNoticeCsv builds its file through the one writer
+  ok   adminNoticeDocCsv builds its file through the one writer
+  ok   adminResourcesCsv builds its file through the one writer
+  ok   adminTrainingCsv builds its file through the one writer
+  ok   adminEventsCsv builds its file through the one writer
+  ok   adminEditsCsv builds its file through the one writer
+  ok   adminRosterExport builds its file through the one writer
+  ..   7 of 7 exports resolved to a shared writer (adminRosterExport hands back rows and the browser builds the file — checked above)
+  ok   no action file defines a CSV quoter of its own any more
+
+45 passed, 6 failed
+
+
+--- THE TRUE COUNT ---
+The mutation was `=` dropped from FORMULA_START_RE in netlify/lib/csv.mjs.
+ops/p16_csvformula.mjs reddens SIX named cases, listed above -- not the seven Wave 0's REPORT.md
+claims ("Mutation - drop `=` from the list - reddens seven named cases"). REVIEW.md section 3,
+W0-7 predicted exactly this: "the 'seven' reddened cases re-run as six". Confirmed.
+
+The six are three corpus cells, the browser-quoter agreement case, the edit-log export and the
+shared row writer. p16 has grown since Wave 0 (W01-3 widened its lifter and W01-4 added the
+round-trip section), so the six are named here rather than left as a number.

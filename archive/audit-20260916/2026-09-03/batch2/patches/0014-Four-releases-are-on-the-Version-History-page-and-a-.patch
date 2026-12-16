@@ -1,0 +1,215 @@
+From 41bb70480931832482d01281887feac61f85aec0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 08:20:22 +0000
+Subject: [PATCH 14/14] Four releases are on the Version History page, and a
+ member's search no longer offers them a directors' page.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+R-09 and PRIV-002 (his ruling, 3 September 2026).
+
+R-09 — repo/modules/changelog.json ended at v1.0.0 · 20 August 2026 · Go-live while four
+releases had shipped since. Added, in the file's own shape and voice:
+  v1.0.1 · 30 August 2026 · Sign-in, permissions, and the roster round trip (Wave 0 + 0.1,
+    aeccb91) — the twelve-hour reset code, the country rule on a remembered device, a
+    spreadsheet cell that can no longer be read as a formula, the SPILL Response
+    Coordinator's desk; seven director-facing permission and round-trip changes; and three
+    fixes.
+  v1.0.2 · 31 August 2026 · Stored text cannot run as code (SEC1, 60f30c6).
+  v1.0.3 · 31 August 2026 · Wording, links, and the reset window (4583ad7).
+  v1.0.4 · 3 September 2026 · Error states, the weekly meetings view, and readable small
+    print — this batch, items 1 to 14.
+Every sentence was checked against the code before it was written: RESET_CODE_TTL_HOURS = 12
+in netlify/lib/auth.mjs; geoGate on `resume` in netlify/functions/api.mjs; LINK_ADDR_RE in
+netlify/lib/weburl.mjs for the mailto row; Content-Security-Policy-Report-Only in
+netlify.toml for "reported rather than enforced".
+
+PRIV-002 — buildSearchIndex() walked every module in the registry twice: once for the page
+row, once for its text. A member typing a word that appears only in a release note got a
+Version History row back, and renderChangelog() then redirected them away from the page it
+offered. A result you cannot open is not a result.
+Fixed: repo/assets/js/app.js gains inMemberSearch(m), applied in BOTH walks. It reads
+registry.json's `adminOnly` for the changelog and names `design-system` explicitly, because
+the two are excluded for different reasons: the changelog is admin-only and redirects a
+member away, while the design system is deliberately open to every signed-in member and is
+out of their SEARCH only — which is exactly what he ruled. `hidden` is not the discriminator
+and must not become one: `help` and `legal` are hidden too, and the privacy notice is the last
+thing a member should have to find by luck. The renderChangelog redirect is untouched.
+
+Proof: ops/p6_changelog.mjs, "the changelog against the code that renders it" — 14 passed,
+0 failed over 12 versions, including "the sequence steps one position at a time",
+"every release's weight matches its version number" and "every field in the data is one the
+page will show".
+out/batch2/probes/item15_changelog.mjs — 15 passed, 0 failed. It derives a word that appears
+in a release entry and in no other module file ("bookmarked"), presses "/" and types it: a
+member gets an empty result and no Version History row, the same search as a super admin
+returns the Version History row for v1.0.4, a member typing #/module/changelog is still sent
+to #/home, the design-system row is withheld from a member and offered to a super admin, and a
+member can still OPEN #/module/design-system by address.
+gates/render.mjs no findings across 72 addresses; ops/suite_search.mjs 48 passed, 0 failed,
+precision@3 0.842 and MRR 0.855, unchanged.
+Mutation: dropped the two lines from inMemberSearch — item 15 went to 10 passed, 2 failed,
+with the Version History row back in a member's results.
+Single-half by nature: a data file and one client predicate; no action, no server half.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/app.js       | 29 +++++++++++++
+ repo/modules/changelog.json | 85 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 114 insertions(+)
+
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 8f4bd7a..ef02650 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -12699,6 +12699,31 @@
+   }
+ 
+   var SEARCH = [];
++  /* ---------- WHAT A MEMBER'S SEARCH MAY RETURN ----------
++     PRIV-002, his ruling of 3 September 2026. Site search walked every module in the
++     registry, so a member typing a word that appears only in a release note got a Version
++     History row back — a page renderChangelog() then redirects them away from. A result you
++     cannot open is not a result; and the release notes are a directors' record of what the
++     build did, not member content.
++
++     TWO MODULES, AND THEY ARE HERE FOR DIFFERENT REASONS, which is why the predicate names
++     both rather than deriving one rule that would be wrong about one of them:
++       · `changelog` carries `adminOnly: true` in registry.json AND renderChangelog() sends a
++         non-admin to Home. The flag is the fact; this reads it.
++       · `design-system` carries no such flag and is deliberately OPEN to every signed-in
++         member (see renderDesignSystem's own note — hidden from the area pages, reachable by
++         address). It is out of a member's SEARCH and not out of their reach, which is exactly
++         what he ruled, so it is named here and nothing else about it changes.
++     `hidden` is not the discriminator and must not become one: `help` and `legal` are hidden
++     too, and the privacy notice is the last thing a member should have to find by luck. */
++  function inMemberSearch(m) {
++    if (!m) return false;
++    if (isAdmin()) return true;
++    if (m.adminOnly) return false;
++    if (m.id === "design-system") return false;
++    return true;
++  }
++
+   function buildSearchIndex() {
+     SEARCH = [];
+     (DATA.registry.areas || []).forEach(function (a) {
+@@ -12706,6 +12731,7 @@
+     });
+     DATA.registry.modules.forEach(function (m) {
+       if (m.status === "soon") return;
++      if (!inMemberSearch(m)) return;                      /* PRIV-002 — see above */
+       if (m.type === "external") SEARCH.push({ kind: edt("app:buildSearchIndex:link", "Link"), title: m.title, sub: m.url.replace("https://", ""), url: m.url });
+       else SEARCH.push({ kind: edt("app:buildSearchIndex:page", "Page"), title: m.title, sub: m.desc, hash: "#/module/" + m.id });
+     });
+@@ -12748,6 +12774,9 @@
+     /* And everything below is a passage ON one of those pages. */
+     (DATA.registry.modules || []).forEach(function (m) {
+       if (!m || m.status === "soon" || m.type === "external" || m.type === "soon") return;
++      /* PRIV-002 — the SECOND walk, and the one that actually carried the release notes: the
++         loop above indexes a module's title and blurb, this one indexes its text. Both. */
++      if (!inMemberSearch(m)) return;
+       contentEntries(m).forEach(function (e) {
+         if (!e.title) return;
+         SEARCH.push({ kind: m.title, title: e.title, sub: e.text, hash: e.hash, rank: 1, page: m.id });
+diff --git a/repo/modules/changelog.json b/repo/modules/changelog.json
+index 53575dc..366e6d1 100644
+--- a/repo/modules/changelog.json
++++ b/repo/modules/changelog.json
+@@ -5,6 +5,91 @@
+   "scheme": "Versions have three numbers. The middle number goes up for substantial new work, the last one for fixes and maintenance, and the first one only for a change that means people have to do something differently. v1.0.0 is the first release the organisation went live on; everything below it was built before launch. Not every package or deployment gets a version — only a release worth telling people about.",
+   "policy": "Every version names what changed for members, what changed for directors, and what was fixed.",
+   "releases": [
++    {
++      "v": "v1.0.4",
++      "date": "3 September 2026",
++      "title": "Error states, the weekly meetings view, and readable small print",
++      "tone": "patch",
++      "members": [
++        "A keyboard user's first Tab now lands on Skip to Content instead of the middle of the page.",
++        "When the events list cannot be loaded, the page says so and offers a retry instead of saying there are no events.",
++        "A page that breaks now shows a short message, a Reload button, and a reference number a director can look up, instead of an empty column.",
++        "Weekly meetings have their own address, so the view can be linked, bookmarked, and sent to someone.",
++        "A shoutout is stored in full up to the 400 characters the box has always allowed.",
++        "The Skills Guide has a heading a screen reader can land on.",
++        "The time under an event's date and the room on a weekly meeting row are readable against the directorate colour behind them.",
++        "The privacy notice no longer says the site requests web fonts from Google; the fonts are served by the site itself.",
++        "Version History is no longer returned by search to members; it stays a directors' page."
++      ],
++      "admins": [
++        "Open Agendas on a weekly meeting card opens the agendas folder, and Edit Meeting, which did nothing, is gone.",
++        "The payroll address on the help page and in the job aid is taken from the links list, so changing it there changes it everywhere.",
++        "The outstanding-work count on a directorate tile is legible again.",
++        "The workbook button and the action behind it are gone from the roster panel; there is no workbook behind this site."
++      ],
++      "fixed": [
++        "Every hairline on the site is the same colour again; three panels were drawing a shade darker than the rest.",
++        "Signing out can never be refused by the spending limiter, and a limiter exemption naming an action that does not exist now stops the site from starting.",
++        "The script that could create a permanent super admin on the live site, and write its password into a file that travels with the code, has been removed."
++      ],
++      "open": [
++        "Two headings on the compliance page draw white text on a pale band and are hard to read.",
++        "Weekly meetings still have no editor; a director adds one in Event Settings."
++      ]
++    },
++    {
++      "v": "v1.0.3",
++      "date": "31 August 2026",
++      "title": "Wording, links, and the reset window",
++      "tone": "patch",
++      "members": [
++        "Six pieces of wording that printed their own markup on the page now read as words.",
++        "The introduction on the Links page is a working link rather than plain text.",
++        "Reworded a quick-check question that could be read two ways.",
++        "The sign-out card reads “Sign Out. Your progress is saved.”"
++      ],
++      "admins": [
++        "A Links entry may be a plain e-mail address. The SPILL response coordinator's row is one, and saving the Links editor had been refusing the whole page because of it."
++      ],
++      "fixed": [
++        "The check on how long a password reset code lasts now measures the window it is meant to measure."
++      ]
++    },
++    {
++      "v": "v1.0.2",
++      "date": "31 August 2026",
++      "title": "Stored text cannot run as code",
++      "tone": "patch",
++      "fixed": [
++        "A resource name a director types can no longer run as code on a member's screen."
++      ]
++    },
++    {
++      "v": "v1.0.1",
++      "date": "30 August 2026",
++      "title": "Sign-in, permissions, and the roster round trip",
++      "tone": "patch",
++      "members": [
++        "A password reset code stops working twelve hours after it is issued.",
++        "Signing in from a remembered device follows the same country rule as the sign-in form.",
++        "A downloaded spreadsheet opens as words; a cell can no longer be read as a formula.",
++        "The SPILL Response Coordinator's desk opens."
++      ],
++      "admins": [
++        "A director can no longer reset another director's password.",
++        "A director can no longer set another director's password through a roster upload.",
++        "Changing page wording is a super admin's job.",
++        "A colour or a size set on a page is saved as the one that was chosen.",
++        "A roster downloaded and uploaded again keeps handles exactly as they were typed.",
++        "A training item called “Prototype” behaves like every other training item.",
++        "A directorate card can only link where the site itself would."
++      ],
++      "fixed": [
++        "One request could blank every member's training record.",
++        "A script address could be stored on a directorate card.",
++        "The site now carries a content-security policy in report-only mode: the browser reports a violation instead of blocking the page, while the policy is tuned before it is enforced."
++      ]
++    },
+     {
+       "v": "v1.0.0",
+       "date": "20 August 2026",
+-- 
+2.43.0
+
