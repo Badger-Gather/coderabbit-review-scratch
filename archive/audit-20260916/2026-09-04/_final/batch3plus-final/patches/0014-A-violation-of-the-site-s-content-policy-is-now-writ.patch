@@ -1,0 +1,257 @@
+From 6a6ac8167b1fc25035931bb8f7f9292be2e46d34 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 18:05:04 +0000
+Subject: [PATCH 14/92] A violation of the site's content policy is now written
+ to the site's own log instead of only to the member's console.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+R-11. netlify.toml carries a report-only content policy and, until today, named no endpoint at
+all. The instruction written beside it — "deploy, leave it a week, read the reports" — was one
+nobody could carry out: the reports were on forty members' laptops, in their own consoles, and
+this project could not see one of them.
+
+`report-uri /api` is on the policy now, and netlify/functions/api.mjs's dispatch answers a POST
+whose content-type is `application/csp-report` or `application/reports+json` with 204 and no
+body, and writes ONE line to the function log: the request id, the directive that was violated,
+what was blocked, and the page it happened on. Nothing else off the report — a report carries
+the referrer, the source file, the line, the column, a sample of the script and the whole
+original policy, and none of that is worth writing about every member's browser extensions into
+a log this project keeps. Both wire shapes are read, because two generations of the standard are
+in the field and reading one keeps half the reports out of the log.
+
+A BRANCH IN THE ROUTER, NOT A SECOND FUNCTION — the architecture allows one, so it costs one
+content-type test on a path that already reads the body. No session, no route, counted against
+the anonymous limiter like any other signed-out POST; over that ceiling the report is DROPPED
+rather than refused, because the ceiling is on how much this can write to the log, not on
+whether a browser may report. It sits below the cross-site check and the size ceiling on
+purpose: the report-uri is same-origin, so a real report is never refused, and one that IS
+cross-site is somebody else's page posting fabricated reports at this log.
+
+The line is capped at 2 KB with an ellipsis, and at most five lines come out of one POST: a
+blocked URI can be a data: URL the length of an image, and the reports+json shape is an array a
+page in a loop can fill.
+
+THE SENTENCE BESIDE THE HEADER SAYS WHERE REPORTS LAND, AND CORRECTS THE ITEM THAT ASKED FOR IT.
+The item said `ops/audit.mjs`'s CSP walk is the other reader. There is no CSP walk: grepped
+"csp" and "content-security" across ops/, gates/ and repo/scripts/ on 3 September 2026 and
+nothing in this repository reads this header except ops/dev.mjs, which replays [[headers]] onto
+the local rig without inspecting them. The comment says that plainly and names what a second
+reader would have to be, rather than claiming one exists.
+
+Single half by nature: a browser reports to an HTTP endpoint, and the Mock is a function call in
+the same page.
+
+Proof: out/batch3/probes/item14_cspreport.mjs imports the handler and calls it with a real
+Request, capturing console.error — a suite on the other side of an HTTP connection cannot see a
+log line. 15 passed, 0 failed: 204 with an empty body, exactly one line, the request id in
+front, the directive/blocked/page in it, and none of the referrer, original policy, source file
+or script sample; the newer shape in the same line shape; an 8,000-character blocked URI capped
+at 2 KB and ellipsised with the body nowhere in the log; a body that is not JSON named and not
+quoted; forty violations in one POST bounded to five lines; and an ordinary request still
+answered as an action.
+With the branch disabled — 4 passed, 11 failed.
+Over the wire: four new cases in ops/suite_safety.mjs against ops/dev.mjs, 178 passed, 0 failed,
+including that netlify.toml's policy actually names this endpoint — a policy naming an endpoint
+that answers nothing, or an endpoint nothing reports to, is half a feature either way.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify.toml              | 29 ++++++++++++---
+ netlify/functions/api.mjs | 75 +++++++++++++++++++++++++++++++++++++++
+ ops/suite_safety.mjs      | 39 ++++++++++++++++++++
+ 3 files changed, 139 insertions(+), 4 deletions(-)
+
+diff --git a/netlify.toml b/netlify.toml
+index 4d71f96..1c9fb2f 100644
+--- a/netlify.toml
++++ b/netlify.toml
+@@ -106,9 +106,30 @@
+ #                            language browsers are keeping.
+ #   base-uri / object-src    nothing on this site uses either; refusing them costs nothing.
+ #
+-# WHAT TO DO WITH IT: deploy, leave it a week, read the browser consoles / any report endpoint,
+-# and only then rename the header to `Content-Security-Policy`. Do not rename it on the strength
+-# of a local walk — this rig has no third-party network and a member's browser has extensions.
++# WHAT TO DO WITH IT: deploy, leave it a week, read the reports, and only then rename the header
++# to `Content-Security-Policy`. Do not rename it on the strength of a local walk — this rig has
++# no third-party network and a member's browser has extensions.
++#
++# WHERE THE REPORTS LAND. R-11, 3 September 2026. Until today this header named no endpoint at
++# all: the browser reported every violation to its own console and nowhere else, so "leave it a
++# week and read the reports" was an instruction nobody could carry out — the reports were on
++# forty members' laptops. `report-uri /api` is on the policy now, and
++# netlify/functions/api.mjs's dispatch answers a POST whose content-type is
++# `application/csp-report` or `application/reports+json` with 204 and ONE line in the function
++# log: the request id, the directive that was violated, what was blocked and the page it
++# happened on. Nothing else off the report is kept. The function log is what you read.
++#
++# ONE FUNCTION, NOT TWO — the architecture allows one, so the reporter is a branch in the router
++# rather than a second endpoint, and it is refused a session, refused a route and counted
++# against the anonymous limiter like any other signed-out request.
++#
++# AND IT IS THE ONLY READER, WHICH IS WORTH SAYING PLAINLY. The item that commissioned this said
++# ops/audit.mjs walks the CSP; it does not — grepped 3 September 2026 for "csp" and
++# "content-security" across ops/, gates/ and repo/scripts/, and nothing in this repository reads
++# this header except ops/dev.mjs, which replays [[headers]] blocks onto the local rig without
++# inspecting them. A second reader would be a gate that loads the published build through
++# ops/dev.mjs in a browser and fails on a console violation; it does not exist, and saying so is
++# better than a sentence claiming it does.
+ 
+ [[headers]]
+   for = "/*"
+@@ -117,7 +138,7 @@
+     Referrer-Policy = "same-origin"
+     X-Frame-Options = "DENY"
+     X-Robots-Tag = "noindex, nofollow, noarchive"
+-    Content-Security-Policy-Report-Only = "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lh3.googleusercontent.com https://drive.google.com https://badgersupports.org https://*.badgersupports.org https://supportbadgers.org https://*.supportbadgers.org; font-src 'self'; connect-src 'self' https://ipapi.co https://www.instagram.com; frame-src https://www.instagram.com; media-src 'self'; worker-src 'none'"
++    Content-Security-Policy-Report-Only = "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lh3.googleusercontent.com https://drive.google.com https://badgersupports.org https://*.badgersupports.org https://supportbadgers.org https://*.supportbadgers.org; font-src 'self'; connect-src 'self' https://ipapi.co https://www.instagram.com; frame-src https://www.instagram.com; media-src 'self'; worker-src 'none'; report-uri /api"
+ 
+ # Never cache the API.
+ [[headers]]
+diff --git a/netlify/functions/api.mjs b/netlify/functions/api.mjs
+index 593e2a3..57feaaa 100644
+--- a/netlify/functions/api.mjs
++++ b/netlify/functions/api.mjs
+@@ -107,6 +107,43 @@ const MSG = {
+   crossSite:  "That did not come from this site, so nothing was done. Open the intranet and try again.",
+ };
+ 
++/* ---------- what a content-policy report is allowed to write ----------
++ *
++ * R-11 — see the branch in `dispatch` for why this exists at all. Two wire shapes, because two
++ * generations of the standard are in the field and a site that reads only one silently keeps
++ * half the reports out of its own log:
++ *   `application/csp-report`      { "csp-report": { "violated-directive", "blocked-uri", … } }
++ *   `application/reports+json`    [ { "type": "csp-violation", "body": { "effectiveDirective",
++ *                                    "blockedURL", "documentURL" }, … } ]
++ * A body that is neither, or is not JSON at all, produces ONE line saying so and nothing off the
++ * body — a malformed report is still worth knowing about and is not worth quoting.
++ *
++ * TWO KILOBYTES, AND IT IS THE LINE THAT IS CAPPED, not the body. A blocked URI can be a data:
++ * URL the length of an image, and a log line that long is a log nobody can read. Truncated, with
++ * an ellipsis, so a reader can see that it was.
++ *
++ * AT MOST FIVE LINES from one request. The reports+json shape is an ARRAY, and a page that
++ * violates a policy in a loop can put hundreds in one POST. */
++const POLICY_LINE_MAX = 2048;
++const POLICY_REPORTS_MAX = 5;
++function policyReportLines(raw) {
++  let parsed;
++  try { parsed = JSON.parse(String(raw || "")); } catch { return ["unreadable report body"]; }
++  const rows = Array.isArray(parsed) ? parsed
++    : (parsed && parsed["csp-report"]) ? [parsed]
++    : [parsed];
++  const out = [];
++  for (const row of rows.slice(0, POLICY_REPORTS_MAX)) {
++    const r = (row && (row["csp-report"] || row.body)) || row || {};
++    const directive = r["violated-directive"] || r["effective-directive"] || r.effectiveDirective || "";
++    const blocked = r["blocked-uri"] || r.blockedURL || "";
++    const where = r["document-uri"] || r.documentURL || "";
++    const line = `directive=${String(directive)} blocked=${String(blocked)} page=${String(where)}`;
++    out.push(line.length > POLICY_LINE_MAX ? line.slice(0, POLICY_LINE_MAX - 1) + "\u2026" : line);
++  }
++  return out.length ? out : ["report carried no violation"];
++}
++
+ /* ---------- a request from another site ----------
+  *
+  * SEC-CSRF, 3 September 2026. `/api` takes `text/plain`, which is one of the three content
+@@ -845,6 +882,44 @@ async function dispatch(req, context) {
+   if (Buffer.byteLength(text, "utf8") > BODY_MAX_BYTES) {
+     return json({ ok: false, error: MSG.tooBig }, 413);
+   }
++  /* ---------- R-11 · A CONTENT-POLICY REPORT ----------
++   *
++   * 3 September 2026. netlify.toml carries a report-ONLY content policy and, until today, named
++   * no endpoint: every violation went to the reporting member's own console and nowhere else,
++   * so the instruction beside the header — "deploy, leave it a week, read the reports" — was one
++   * nobody could carry out. The reports were on forty laptops.
++   *
++   * A BRANCH IN THIS ROUTER, NOT A SECOND FUNCTION. The architecture allows one function; that
++   * is the constraint, and a report is a POST to the same origin, so it costs one content-type
++   * test on a path that already reads the body.
++   *
++   * WHAT IS KEPT: the request id, the directive that was violated, what was blocked, and the
++   * page it happened on. ONE LINE. Nothing else off the report — a report body carries the
++   * referrer, the source file, the line and column, a sample of the script and the full original
++   * policy, and none of that is worth writing about every member's browser extensions into a log
++   * this project keeps.
++   *
++   * 204 AND NO BODY, whatever happens below. A browser is not a caller: it cannot act on an
++   * error, it will not retry usefully, and a reporting endpoint that answers with a document is
++   * a reporting endpoint that costs bandwidth on every violation.
++   *
++   * COUNTED AGAINST THE ANONYMOUS LIMITER, because it is an unauthenticated POST anybody can
++   * make. Over the ceiling the report is DROPPED rather than refused: the answer is still 204,
++   * the line is simply not written. The ceiling is on how much this can write to the log, not on
++   * whether a browser is allowed to report.
++   *
++   * IT IS BELOW THE CROSS-SITE CHECK AND THE SIZE CEILING ON PURPOSE. The report-uri is
++   * same-origin, so a real browser report is never refused as cross-site; one that IS cross-site
++   * is somebody else's page posting fabricated reports at this log. */
++  const contentType = String(req.headers.get("content-type") || "").toLowerCase();
++  if (contentType.includes("application/csp-report") || contentType.includes("application/reports+json")) {
++    let quiet = false;
++    try { quiet = !!(await checkRate({ action: "cspReport", username: null })); }
++    catch (e) { console.error(requestId(), "rate limiter unavailable on a policy report:", e && e.message); }
++    if (!quiet) for (const line of policyReportLines(text)) console.error(requestId(), "csp:", line);
++    return new Response(null, { status: 204, headers: { "x-request-id": requestId() } });
++  }
++
+   try {
+     body = JSON.parse(text);
+   } catch {
+diff --git a/ops/suite_safety.mjs b/ops/suite_safety.mjs
+index 1d43ba1..eb1ac51 100644
+--- a/ops/suite_safety.mjs
++++ b/ops/suite_safety.mjs
+@@ -1567,4 +1567,43 @@ check("the question still reads as the words that were typed",
+ check("an ampersand is stored as an ampersand, not as an entity",
+       (qRow.whyWrong || [])[1] === "Food & Shelter", JSON.stringify((qRow.whyWrong || [])[1]));
+ 
++/* ==========================================================================================
++   A CONTENT-POLICY REPORT. R-11, 3 September 2026.
++
++   netlify.toml carries a report-only content policy that named no endpoint, so every violation
++   went to the reporting member's own console and the instruction beside the header — "leave it
++   a week and read the reports" — was one nobody could carry out. `report-uri /api` now points
++   at this function, and the router answers a report with 204 and one line in the function log.
++
++   OVER THE WIRE HERE, AND ONLY OVER THE WIRE. What the LINE says, that it is capped at two
++   kilobytes, and that nothing else off the report is kept, are proved in
++   out/batch3/probes/item14_cspreport.mjs, which imports the handler and captures console.error
++   — a suite on the other side of an HTTP connection cannot see a log line, and asserting that
++   it can is how a check comes to prove nothing. What this asserts is the half that IS on the
++   wire: the status, the empty body, and that ordinary actions are untouched.
++   ========================================================================================== */
++const cspPost = async (type) => {
++  const r = await fetch(`${SITE}/api`, { method: "POST", headers: { "content-type": type },
++    body: JSON.stringify({ "csp-report": { "document-uri": "https://home.badgersupports.org/",
++      "violated-directive": "img-src", "blocked-uri": "https://tracker.example/pixel.gif" } }) });
++  return { status: r.status, body: await r.text() };
++};
++const cspOld = await cspPost("application/csp-report");
++check("a content-policy report is answered 204 with no body",
++      cspOld.status === 204 && cspOld.body === "", `${cspOld.status} ${JSON.stringify(cspOld.body).slice(0, 80)}`);
++const cspNew = await cspPost("application/reports+json");
++check("and so is the newer reporting content type",
++      cspNew.status === 204 && cspNew.body === "", `${cspNew.status} ${JSON.stringify(cspNew.body).slice(0, 80)}`);
++/* THE HEADER AND THE ENDPOINT SHIP TOGETHER. A policy naming an endpoint that answers nothing,
++   or an endpoint nothing reports to, is half a feature either way. */
++check("the policy in netlify.toml names this endpoint",
++      /Content-Security-Policy-Report-Only[^\n]*report-uri \/api/.test(
++        fs.readFileSync(path.join(HERE, "..", "netlify.toml"), "utf8")),
++      "netlify.toml does not carry report-uri /api");
++/* AND ORDINARY ACTIONS ARE UNTOUCHED — the content type is the whole of the branch, so an
++   action sent the way every client sends one must still be dispatched as an action. */
++const afterCsp = await api("shoutouts");
++check("an ordinary action still answers as an action after a report",
++      afterCsp && afterCsp.ok === true, JSON.stringify(afterCsp).slice(0, 120));
++
+ console.log(`\n${pass} passed, ${fail} failed\n`);
+-- 
+2.43.0
+

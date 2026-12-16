@@ -1,0 +1,99 @@
+From c26f0a563106a457de0356d9803c0e9508bceac1 Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:17:02 +0000
+Subject: [PATCH 58/92] An icon in a sentence, a link or a list now sits on the
+ same line as its words instead of dropping to a line of its own.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+WHAT A MEMBER SEES. On #/module/links the intro reads "Find all links at
+links.badgersupports.org" with the external-link mark at the end of that sentence.
+Nicholas's screenshot showed the mark on the line BELOW it, hard against the left
+margin. The same mark sat on its own line under five "opens elsewhere" labels on
+Programs and Engagement, and under a cited policy on Payroll.
+
+THE MECHANISM, verified by rendering and not by reading. base.css:110 carries
+`img, svg, video, canvas { display: block }` — right for a photograph. `.ic` set
+width, height, flex, vertical-align and margin and never set `display`, so every icon
+was a block and took a line of its own. A previous session fixed exactly four
+selectors — `h1 .ic, h2 .ic, h3 .ic, summary > .ic` — and its own comment named the
+39 headings and 2 summaries it had found. Everywhere else the icon was still a block.
+`display:inline-block` now sits on `.ic` itself; the heading rule keeps its
+vertical-align tweak and nothing else.
+
+MEASURED, out/v1/probe_icons.mjs: the folded preview, signed in as the demo super
+(robinalva@wisc.edu) AND as the demo member (volunteer@wisc.edu), all 66 addresses in
+gates/routes.json, at 1280 and at 390 — 14,622 icon sightings, 9,207 of them visible.
+An icon counts as "on its own line" when its box overlaps no line of the text run
+beside it: a rect test on the rendered page, never a claim about CSS.
+
+  icons on their own line    BEFORE 45 distinct (122 sightings)
+                              AFTER 38 distinct  (94 sightings)
+  of those, in normal flow   BEFORE  7            AFTER 0
+
+The 38 that remain are flex and grid items, stacked by their container — an empty
+state's mark above its sentence, a tile's mark above its label — and a flex or grid
+item is blockified whatever `display` says, so this rule cannot and should not move
+them. out/v1/REPORT.md lists all of them under "Found, not fixed".
+
+NOTHING ELSE MOVED. Identical element count, 14,622 sightings in both walks, none
+gained or lost. Page heights: 12 of 264 (address x width x account) changed, and all
+12 are the four screens that had the defect — links -14px, compliance/payroll -13px,
+area/engagement -18px, area/programs -73px — every one SHORTER, because the icon
+rejoined its line. The other 252 are identical to the pixel. No icon overlaps its
+text. .btn-pencil, .rf-arrow and the round controls did not move: their icons are
+flex items and computed `block` before and after.
+
+MUTATION TEST. The declaration removed, refolded, walked again: 45 distinct and 7 in
+normal flow, with the seven named icons reddening under their own addresses.
+Restored: 38 and 0. Raw walks: out/v1/icons-before.json (= icons-mutate-display.json)
+and out/v1/icons-disp.json.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/css/intranet.css | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/repo/assets/css/intranet.css b/repo/assets/css/intranet.css
+index f2f3b8f..dc0c6de 100644
+--- a/repo/assets/css/intranet.css
++++ b/repo/assets/css/intranet.css
+@@ -176,13 +176,27 @@ img{max-width:100%}
+    its own hover,its own focus ring (base.css's :focus-visible,applied to everything rather
+    than to buttons alone) and no shadow,because the lift on this site belongs to the CARD.
+    The rest of intranet.css's button variants stay until the pages that use them are ported. */
+-.ic{width:20px;height:20px;flex:0 0 auto;vertical-align:-4px;margin-right:7px}
+-/* DISPLAY IS THE POINT OF THIS RULE NOW, not just the size. base.css carries
++/* DISPLAY IS DECLARED HERE, ON THE ICON ITSELF. base.css carries
+    `img, svg, video, canvas { display:block }` — right for a photograph, and it silently made
+-   every icon inside a heading take a line of its own. Buttons escaped it because .btn is a
+-   flex row; 39 headings and 2 <summary> in app.js did not. Class specificity beats the element
+-   reset regardless of sheet order, so this is the whole fix and the reset stays as it is. */
+-h1 .ic,h2 .ic,h3 .ic,summary>.ic{display:inline-block;vertical-align:-.15em}
++   EVERY icon a block, so every icon in running text took a line of its own. The fix used to
++   be written four selectors down (`h1 .ic,h2 .ic,h3 .ic,summary>.ic`) because headings were
++   where it had been noticed; an icon inside a <p>, inside an <a> in body text, inside a <li>,
++   a <td>, a <span> or a <b> was still a block, which is what Nicholas photographed on
++   #/module/links — "Find all links at links.badgersupports.org" with the external-link mark
++   on the line below it, hard against the left margin.
++   Measured before this line existed, signed in as the demo super AND the demo member, over
++   every address in gates/routes.json at 1280 and 390: 45 icons sat on a line of their own,
++   7 of them in normal flow (the ones this rule governs) and 38 stacked by a flex or grid
++   parent that would blockify them whatever `display` said. After: 38, all of them the
++   deliberate stacks — an empty state's mark above its sentence, a tile's mark above its
++   label. Nothing else on the site changed height.
++   A flex or grid item is blockified regardless, so every button, chip and nav link computes
++   `block` exactly as before and no control moved. Class specificity beats the element reset
++   regardless of sheet order, so the reset stays as it is. */
++.ic{display:inline-block;width:20px;height:20px;flex:0 0 auto;vertical-align:-4px;margin-right:7px}
++/* The heading tweak is now only the tweak: headings carry a bigger icon and want it optically
++   centred on the cap height rather than on the text baseline. */
++h1 .ic,h2 .ic,h3 .ic,summary>.ic{vertical-align:-.15em}
+ h1 .ic,h2 .ic{width:23px;height:23px;color:var(--red)}
+ /* CRITICAL-SHELL:END */
+ 
+-- 
+2.43.0
+

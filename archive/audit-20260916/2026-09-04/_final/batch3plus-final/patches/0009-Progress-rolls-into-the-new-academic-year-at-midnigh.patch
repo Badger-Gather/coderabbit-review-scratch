@@ -1,0 +1,343 @@
+From 02bcc0889c8e264ce6f6ca835b141ac5bc21cf1d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 17:28:33 +0000
+Subject: [PATCH 09/92] Progress rolls into the new academic year at midnight
+ in Madison, not at seven the evening before.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+DATA-008. `acadYear()` read the HOST's clock — `getMonth()`, `getFullYear()` — in both halves,
+and Netlify runs UTC. So the academic year turned over at 00:00 UTC on 1 July, which is 19:00
+on 30 June in Madison: five hours in which the site showed the new year's empty progress to
+somebody sitting in the office on the last evening of the old one, and a completion ticked in
+that window was filed under the wrong year for ever, because the year is part of the key, not a
+label on a screen. On the client it was worse than five hours — the browser's own zone decides,
+so a member on a phone set to London saw the flip eleven hours early and disagreed with the
+server about which bag their ticks belonged in.
+
+Both halves now ask the zone database for America/Chicago, which is what events have done since
+netlify/lib/evtime.mjs was written; that file's reasoning — "Netlify runs UTC; a developer's
+machine does not" — was always this function's reasoning too. It was the one place that had not
+been moved.
+
+THE ZONE NAME HAS ONE HOME PER SIDE. netlify/lib/store.mjs imports `TZ` from evtime.mjs;
+repo/assets/js/app.js declares `SITE_TZ` once and the Mock's MOCK_TZ and the events date
+formatter now read it instead of repeating the string.
+
+AND THE SERVER HAD TWO COPIES OF THE RULE. netlify/functions/api.mjs carried its own
+`acadYear()`, byte for byte the same, and `sessionPayload` and `me` answered from it while every
+progress read and write answered from store.mjs's. Two copies of a rule are two rules, and this
+pair would have disagreed for five hours on 1 July — the payload naming one year and the bag
+keyed by the other. There is one now.
+
+docs/ARCHITECTURE.md said `month >= 7 ? y : y-1` with no zone. Struck and corrected in place,
+with the date and what was believed before it.
+
+Reproduced: fourteen new cases in ops/p3_yearsetup.mjs, driving both halves with an injected
+clock — the server's function imported, the client's LIFTED OUT OF app.js AND RUN, the way
+p17 and p18 lift theirs. With the host-clock rule restored in both: 34 passed, 7 failed, and
+23:59 on 30 June in Madison answered 2027. After: 41 passed, 0 failed, including the winter
+boundary, where the offset is six hours rather than five and a rule with a hardcoded number
+would have passed July and failed January.
+ops/p1_functional.mjs's and ops/p3_yearsetup.mjs's own year assertions read
+`new Date().getMonth()` — the HOST's zone — so they agreed with the server by accident on a UTC
+build machine. Both now compute the expectation from America/Chicago, in the suite, without
+importing the function under test. 22 passed and 41 passed respectively.
+
+`docs/` describes no 1 July simulation to re-run: grepped for "simulat", "1 July" and
+"rollover" across docs/, QUEUE.md and README.md and the only thing that exists is
+ops/p3_yearsetup.mjs's "it is scoped to the academic year, which follows the July rule", which
+is the assertion updated above and still passes.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ docs/ARCHITECTURE.md      |  6 ++--
+ netlify/functions/api.mjs | 16 ++++++----
+ netlify/lib/store.mjs     | 38 +++++++++++++++++++++--
+ ops/p1_functional.mjs     | 13 +++++++-
+ ops/p3_yearsetup.mjs      | 65 ++++++++++++++++++++++++++++++++++++++-
+ repo/assets/js/app.js     | 30 +++++++++++++++---
+ 6 files changed, 151 insertions(+), 17 deletions(-)
+
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index b49306c..fb2a164 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -142,8 +142,10 @@ row. httpOnly/Secure/SameSite=Lax cookie; the database stores only its hash. Loc
+ at one address in fifteen minutes and fifty from one network — high on purpose, because campus wifi
+ shares addresses.
+ 
+-Progress is per academic year (`month >= 7 ? y : y-1`). 1 July resets automatically; prior years
+-stay archived.
++Progress is per academic year (`month >= 7 ? y : y-1`, read in `America/Chicago`). Midnight on
++1 July in Madison resets automatically; prior years stay archived. Corrected 3 September 2026 —
++until then both halves read the host clock, so on a UTC server the year turned over at 19:00 on
++30 June.
+ 
+ ### The seam that keeps costing money
+ 
+diff --git a/netlify/functions/api.mjs b/netlify/functions/api.mjs
+index d611dd6..593e2a3 100644
+--- a/netlify/functions/api.mjs
++++ b/netlify/functions/api.mjs
+@@ -46,7 +46,7 @@ import { sql, trackWrites, writesSeen, statementCount, resetStatementCount, asMa
+ import { idemKeyFor, firstReply, rememberReply } from "../lib/idem.mjs";
+ import { checkRate, assertRateExemptions, checkLoginFlood, LOGIN_FLOOD_MSG } from "../lib/ratelimit.mjs";
+ import * as editlog from "../lib/editlog.mjs";
+-import { kvGet, kvSet, kvDel, AREA_IDS, areaOf, randomId } from "../lib/store.mjs";
++import { kvGet, kvSet, kvDel, AREA_IDS, areaOf, randomId, acadYear } from "../lib/store.mjs";
+ import { itemsFor, notesFor } from "../lib/progress.mjs";
+ import { assertGrants, actionsFor, grantsOf } from "../lib/grants.mjs";
+ import { PRE_ACCEPTANCE_OK, accepts, acceptedVersionOf,
+@@ -171,11 +171,15 @@ const MIN_PASSWORD_LEN = 8;
+ 
+ /* ---------- helpers carried across ---------- */
+ 
+-/* Academic year: July starts a new one. Same rule as Code.gs and app.js, and the reason
+-   1 July resets progress without anybody running anything. */
+-function acadYear(now = new Date()) {
+-  return now.getMonth() + 1 >= 7 ? now.getFullYear() : now.getFullYear() - 1;
+-}
++/* Academic year: July starts a new one, at Chicago midnight, and the reason 1 July resets
++   progress without anybody running anything.
++   IT USED TO BE WRITTEN OUT AGAIN HERE. DATA-008, 3 September 2026: this file carried its own
++   copy of the rule, byte for byte the same as netlify/lib/store.mjs's, and `sessionPayload` and
++   `me` answered from it while every progress read and write answered from the other one. Two
++   copies of a rule are two rules, and this pair would have disagreed for five hours on 1 July —
++   the payload saying one year and the bag being keyed by the other. There is one now, and it is
++   the one every other reader already used.
++ */
+ 
+ /* "Firstname (Nickname) Lastname" -> shown "Nickname Lastname", roster kept.
+    Identical rules to nickParts_ in Code.gs and nickParts in app.js: only a parenthesised
+diff --git a/netlify/lib/store.mjs b/netlify/lib/store.mjs
+index 580330a..121a16e 100644
+--- a/netlify/lib/store.mjs
++++ b/netlify/lib/store.mjs
+@@ -10,6 +10,10 @@
+  */
+ 
+ import { sql } from "./db.mjs";
++/* Only the zone name. netlify/lib/evtime.mjs imports nothing from here, so this is a one-way
++   edge and not a cycle — and it is the reason there is one America/Chicago on this backend
++   rather than two. See acadYear() below. */
++import { TZ } from "./evtime.mjs";
+ 
+ export async function kvGet(key, fallback = null) {
+   const rows = await sql`SELECT value FROM kv WHERE key = ${key}`;
+@@ -45,9 +49,39 @@ export async function kvPrefixKeys(prefix) {
+ 
+ /* July starts a new academic year. Every progress read and write is namespaced by it, so
+    1 July is a change of key and not a job that runs: the new year reads empty and last year
+-   stays readable. Identical to acadYear_ in Code.gs and acadYear in app.js. */
++   stays readable. Twin: acadYear in repo/assets/js/app.js.
++ *
++ * IT FLIPS AT CHICAGO MIDNIGHT, NOT AT THE SERVER'S. DATA-008, 3 September 2026.
++ * `getMonth()` and `getFullYear()` read the HOST's zone, and Netlify runs UTC — so the academic
++ * year turned over at 00:00 UTC on 1 July, which is 19:00 on 30 June in Madison. For five hours
++ * every summer the site would have shown the new year's empty progress to somebody sitting in
++ * the office on the last evening of the old one, and a completion ticked in that window would
++ * have been filed under the wrong year for ever, because the year is part of the key. It is not
++ * a display bug: `bagForYear`, `itemsFor`, the training matrix and the start-of-year checklist
++ * are all namespaced by this number.
++ *
++ * Nothing else on this site reads the host's zone: events have asked the zone database for
++ * America/Chicago since evtime.mjs was written, and the reasoning there — "Netlify runs UTC; a
++ * developer's machine does not" — is this function's reasoning too. It was simply the one place
++ * that had not been moved.
++ *
++ * THE ZONE NAME HAS ONE HOME, and it is evtime.mjs's `TZ`. A second copy of a time zone is the
++ * defect class this repo keeps paying for, and it would be invisible for a year at a time.
++ *
++ * Intl with a named zone is correct by definition and needs no DST table of its own — the same
++ * argument evtime.mjs makes, and the reason neither file has one. */
++const ACAD_DTF = new Intl.DateTimeFormat("en-US", { timeZone: TZ, year: "numeric", month: "2-digit" });
+ export function acadYear(now = new Date()) {
+-  return now.getMonth() + 1 >= 7 ? now.getFullYear() : now.getFullYear() - 1;
++  const p = {};
++  for (const part of ACAD_DTF.formatToParts(now instanceof Date ? now : new Date(now))) p[part.type] = part.value;
++  const year = Number(p.year), month = Number(p.month);
++  /* If the zone lookup ever fails to produce numbers, fall back to the host clock rather than
++     returning NaN — a wrong year is recoverable and a NaN key is not. */
++  if (!Number.isFinite(year) || !Number.isFinite(month)) {
++    const d = now instanceof Date ? now : new Date(now);
++    return d.getMonth() + 1 >= 7 ? d.getFullYear() : d.getFullYear() - 1;
++  }
++  return month >= 7 ? year : year - 1;
+ }
+ 
+ /* A due date written "MM-DD" resolves inside the academic year, not the calendar year:
+diff --git a/ops/p1_functional.mjs b/ops/p1_functional.mjs
+index ea38b33..732725e 100644
+--- a/ops/p1_functional.mjs
++++ b/ops/p1_functional.mjs
+@@ -69,6 +69,17 @@ async function api(action, payload = {}, cookie = "") {
+   return { body, ms, setCookie, cookie: m ? `bsi_sess=${m[1]}` : "" };
+ }
+ 
++/* THE ACADEMIC YEAR, COMPUTED HERE FROM AMERICA/CHICAGO — never by importing the function
++   under test, and never from the host clock. DATA-008, 3 September 2026: this read
++   `new Date().getMonth()`, which is the HOST's zone, so it agreed with the server by accident
++   on a UTC machine and would have disagreed with a real one for five hours every 1 July. */
++const chicagoAcadYear = (d = new Date()) => {
++  const p = {};
++  for (const part of new Intl.DateTimeFormat("en-US",
++      { timeZone: "America/Chicago", year: "numeric", month: "2-digit" }).formatToParts(d)) p[part.type] = part.value;
++  return Number(p.month) >= 7 ? Number(p.year) : Number(p.year) - 1;
++};
++
+ console.log(`\nP1 acceptance — functional — ${SITE}\n${"=".repeat(66)}`);
+ 
+ /* ---------- the first account, created through the running site ---------- */
+@@ -122,7 +133,7 @@ check("tier and the admin flag travel with the session",
+ check("someone with only a starting password is told to change it",
+   good.body.user?.mustChange === true);
+ check("the academic year follows the July rule",
+-  good.body.year === (new Date().getMonth() + 1 >= 7 ? new Date().getFullYear() : new Date().getFullYear() - 1),
++  good.body.year === chicagoAcadYear(),
+   `year = ${good.body.year}`);
+ 
+ const SESSION = good.cookie;
+diff --git a/ops/p3_yearsetup.mjs b/ops/p3_yearsetup.mjs
+index 85ce151..8cdc5cd 100644
+--- a/ops/p3_yearsetup.mjs
++++ b/ops/p3_yearsetup.mjs
+@@ -45,6 +45,69 @@ const cal = (name, ok) => {
+   console.log(`${ok ? "  ok  " : " FAIL "} ${name} — ${ok ? "correctly caught" : "NOT CAUGHT"}`);
+ };
+ 
++/* THE ACADEMIC YEAR, COMPUTED HERE FROM AMERICA/CHICAGO — never by importing the function
++   under test, and never from the host clock. DATA-008, 3 September 2026: this read
++   `new Date().getMonth()`, which is the HOST's zone, so it agreed with the server by accident
++   on a UTC machine and would have disagreed with a real one for five hours every 1 July. */
++const chicagoAcadYear = (d = new Date()) => {
++  const p = {};
++  for (const part of new Intl.DateTimeFormat("en-US",
++      { timeZone: "America/Chicago", year: "numeric", month: "2-digit" }).formatToParts(d)) p[part.type] = part.value;
++  return Number(p.month) >= 7 ? Number(p.year) : Number(p.year) - 1;
++};
++
++/* ============================ THE YEAR TURNS OVER IN MADISON, NOT IN UTC ====================
++ * DATA-008, 3 September 2026. `acadYear()` read the HOST's clock — `getMonth()`,
++ * `getFullYear()` — and Netlify runs UTC, so the academic year turned over at 00:00 UTC on
++ * 1 July, which is 19:00 on 30 June in Madison. Five hours in which the site showed the new
++ * year's empty progress to somebody sitting in the office on the last evening of the old one,
++ * and a completion ticked in that window was filed under the wrong year for ever, because the
++ * year is part of the key.
++ *
++ * BOTH HALVES, HERE, WITH AN INJECTED CLOCK. The server's function is imported; the client's is
++ * LIFTED OUT OF app.js AND RUN, the way ops/p17_storedtext.mjs and ops/p18_templatetext.mjs lift
++ * theirs — because the browser cannot import server code and a rule that agrees only when
++ * somebody reads both copies is not a rule.
++ *
++ * THE INSTANTS ARE STATED IN UTC and named in Chicago terms, so the case is legible: 2027-07-01
++ * 04:59Z is 23:59 on 30 June in Madison (CDT, UTC-5), and 05:00Z is midnight on 1 July. The pair
++ * either side of 00:00 UTC is the one the old rule got wrong. A winter boundary is included too,
++ * because the offset is UTC-6 then and a rule with a hardcoded five would pass the July cases
++ * and fail in January.
++ * ========================================================================================== */
++{
++  const { acadYear: serverAcadYear } = await import("../netlify/lib/store.mjs");
++  /* The client's own copy, run rather than read. */
++  const lifted = /var SITE_TZ = [\s\S]*?\n  \}/.exec(app);
++  check("the site's academic-year rule can be lifted out of app.js and run", !!lifted,
++    "the SITE_TZ / acadYear block was not found — this check is measuring nothing");
++  const clientAcadYear = lifted ? new Function(`${lifted[0]}\n return acadYear;`)() : () => NaN;
++
++  const CASES = [
++    ["23:59 on 30 June in Madison", "2027-07-01T04:59:00Z", 2026],
++    ["midnight on 1 July in Madison", "2027-07-01T05:00:00Z", 2027],
++    ["midnight UTC on 1 July, which is 19:00 on 30 June in Madison", "2027-07-01T00:00:00Z", 2026],
++    ["23:59 on 30 June in Madison, a year later", "2028-07-01T04:59:00Z", 2027],
++    ["23:59 on 31 December in Madison, when the offset is six hours", "2027-01-01T05:59:00Z", 2026],
++    ["midday on 15 September in Madison", "2026-09-15T17:00:00Z", 2026],
++  ];
++  for (const [what, iso, want] of CASES) {
++    const d = new Date(iso);
++    check(`the server says ${want} at ${what}`, serverAcadYear(d) === want,
++      `${iso} -> ${serverAcadYear(d)}`);
++    check(`and the site says ${want} at ${what}`, clientAcadYear(d) === want,
++      `${iso} -> ${clientAcadYear(d)}`);
++  }
++  /* AND NEITHER READS THE HOST'S CLOCK. The two functions must give the same answer whatever
++     zone the machine running this is set to — which is the property the old ones did not have,
++     and the reason this suite agreed with the server by accident on a UTC build machine. */
++  const boundary = new Date("2027-07-01T00:00:00Z");
++  const hostRule = boundary.getMonth() + 1 >= 7 ? boundary.getFullYear() : boundary.getFullYear() - 1;
++  check("and at the instant the old rule flipped, both halves still say the old year",
++    serverAcadYear(boundary) === 2026 && clientAcadYear(boundary) === 2026,
++    `the host clock on this machine would say ${hostRule}`);
++}
++
+ console.log(`\nStart of Year — ${SITE}\n${"=".repeat(62)}`);
+ console.log(`  ${sheetCount()} areas\n`);
+ 
+@@ -126,7 +189,7 @@ check("a super admin gets the six areas",
+   list.ok === true && (list.sheets || []).length === SHEETS.length,
+   JSON.stringify(list).slice(0, 160));
+ check("it is scoped to the academic year, which follows the July rule",
+-  list.year === (new Date().getMonth() + 1 >= 7 ? new Date().getFullYear() : new Date().getFullYear() - 1),
++  list.year === chicagoAcadYear(),
+   `year = ${list.year}`);
+ check("it no longer carries steps or groups — nothing reads them",
+   list.steps === undefined && list.groups === undefined);
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index f3f64f5..71117a4 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -623,9 +623,29 @@
+     });
+   }
+ 
+-  function acadYear() {
+-    var n = new Date();
+-    return (n.getMonth() + 1) >= 7 ? n.getFullYear() : n.getFullYear() - 1;
++  /* ==========================================================================
++     THE ACADEMIC YEAR, AND THE ONE TIME ZONE THIS SITE RUNS IN.
++     DATA-008, 3 September 2026 — the twin of acadYear() in netlify/lib/store.mjs,
++     which carries the whole reasoning. `getMonth()` reads the DEVICE's zone, so a
++     member on a phone set to London saw the new academic year eleven hours before
++     anybody in Madison, and the site and the server would have disagreed about
++     which year their progress belonged to. The year is part of the key, not a
++     label on a screen.
++     SITE_TZ IS THE ONE COPY ON THIS SIDE. `TZ` in netlify/lib/evtime.mjs is the
++     server's; the Mock's own MOCK_TZ now reads this rather than declaring a second
++     one, and so does the events date formatter further down.
++     ========================================================================== */
++  var SITE_TZ = "America/Chicago";
++  var ACAD_DTF = new Intl.DateTimeFormat("en-US", { timeZone: SITE_TZ, year: "numeric", month: "2-digit" });
++  function acadYear(now) {
++    var d = now instanceof Date ? now : new Date();
++    var p = {};
++    ACAD_DTF.formatToParts(d).forEach(function (part) { p[part.type] = part.value; });
++    var y = Number(p.year), m = Number(p.month);
++    /* A zone lookup that produced no numbers falls back to the device clock rather than
++       to NaN — a wrong year is recoverable and a NaN key is not. */
++    if (!isFinite(y) || !isFinite(m)) return (d.getMonth() + 1) >= 7 ? d.getFullYear() : d.getFullYear() - 1;
++    return m >= 7 ? y : y - 1;
+   }
+ 
+   /* ---------- training assignment ----------
+@@ -3016,7 +3036,7 @@
+        a different moment from production: whether an event is past, whether a highlight still
+        holds a slot, what an .ics would say. Mirrors netlify/lib/evtime.mjs exactly, including
+        the two-pass convergence that gets the transition-day hours right. */
+-    var MOCK_TZ = "America/Chicago";
++    var MOCK_TZ = SITE_TZ;                             /* one copy of the zone — see acadYear() */
+     var MOCK_EV_DTF = new Intl.DateTimeFormat("en-US", {
+       timeZone: MOCK_TZ, hour12: false,
+       year: "numeric", month: "2-digit", day: "2-digit",
+@@ -7594,7 +7614,7 @@
+         var EV_ARCHIVED_M = "archived";
+         var EV_OUT_COLS_M = EV_COLS_M.concat([EV_ARCHIVED_M]);
+         var evTodayM = function () {
+-          return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago",
++          return new Intl.DateTimeFormat("en-CA", { timeZone: SITE_TZ,
+             year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+         };
+         var evArchivedM = function (e, today) {
+-- 
+2.43.0
+

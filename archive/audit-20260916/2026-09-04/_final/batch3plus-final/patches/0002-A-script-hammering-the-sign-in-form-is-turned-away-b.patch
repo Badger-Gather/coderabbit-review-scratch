@@ -1,0 +1,363 @@
+From 245e7b29141f8f200ea8b0db7556c53e63c0add0 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 16:27:04 +0000
+Subject: [PATCH 02/92] A script hammering the sign-in form is turned away by
+ the network's own ceiling, and a refused attempt no longer makes the site do
+ its housekeeping.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+SEC-002. `login` is on the limiter's never-refuse list — a spending guard that can lock
+somebody out of signing in is an outage — so nothing counted sign-in attempts at all, and
+each one cost a lockout read, an alias lookup, a person read, a credential read, a log row
+and four bounded DELETEs. A known address could also be held locked on an attacker's
+schedule, because nothing limited how fast five wrong guesses could arrive.
+
+(a) A per-network per-minute ceiling on `login`, ahead of the lockout and ahead of the
+    account lookup. Sixty a minute: that is LIMITS.anonPerMinute, the figure this limiter
+    already declares for signed-out traffic, rather than a second number invented for this
+    door — one sign-in a second sustained from one address, eighteen times the rate the
+    existing fifty-per-network lockout tolerates, and it clears itself in under a minute.
+    IT REFUSES A CORRECT PASSWORD TOO. That is the decision, not a corner missed: it is
+    checked before the password is, which is the only reason it is cheap, and a ceiling that
+    let the right password through would tell an attacker which guess was right.
+    A refusal writes nothing to the sign-in log — a refusal that logged would restore the
+    cost it removes and would let an attacker fill the table on demand.
+(b) The four housekeeping DELETEs now ride a SUCCESSFUL sign-in only. A successful sign-in
+    rather than one attempt in N: both keep the trims frequent, and one of them can be
+    reasoned about without a probability — "one in N" would still ride refusals, which is
+    the thing being removed. Cost stated in the file: on a day nobody signs in, nothing is
+    swept, and that is a day on which little was written.
+(c) The per-address five-in-fifteen lock is untouched.
+
+Measured on ops/dev.mjs with BSI_COUNT_SQL=1, reading x-sql-count
+(out/batch3/probes/item02_sqlcount.mjs): a refused sign-in cost 10 statements before and
+costs 7 after — four trims off the failure path, one counter bump on.
+
+Files: netlify/lib/ratelimit.mjs (LOGIN_FLOOD_MSG, checkLoginFlood, and the reasoning),
+netlify/functions/api.mjs (MSG.netFlood and one call first of everything in `login`),
+netlify/lib/auth.mjs (`if (!ok) return;` above the trims, and the two comments it makes
+untrue corrected in place). ops/p11_sixfeatures.mjs's "signing in is never rate limited"
+was corrected to "the spending limiter never refuses a sign-in", which is the assertion it
+always meant — the sentence stopped being true the moment this ceiling existed.
+
+Single half by nature, and the same reason MAINT-001 gave: the limiter is server
+infrastructure, the Mock has no network and its rateStatus stub refuses nothing. No action
+added, removed or reshaped; gates/parity.mjs clean.
+
+Reproduced and proved: seven new cases in ops/suite_safety.mjs against ops/dev.mjs, which
+forges x-forwarded-for so the rule can be reached at all — 144 passed, 0 failed. Before the
+ceiling existed those cases had nothing to refuse them.
+Mutation: made checkLoginFlood return null for every network — 141 passed, 3 failed, under
+"past the ceiling the network is refused, in the ceiling's own words", "and it refuses a
+correct password too" and "a refused flood attempt writes no sign-in row".
+Unchanged by this: ops/p1_functional.mjs 22 passed, ops/p11_sixfeatures.mjs 38 passed.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/functions/api.mjs | 20 +++++++++-
+ netlify/lib/auth.mjs      | 32 ++++++++++++---
+ netlify/lib/ratelimit.mjs | 46 ++++++++++++++++++++++
+ ops/p11_sixfeatures.mjs   | 14 +++++--
+ ops/suite_safety.mjs      | 83 +++++++++++++++++++++++++++++++++++++--
+ 5 files changed, 183 insertions(+), 12 deletions(-)
+
+diff --git a/netlify/functions/api.mjs b/netlify/functions/api.mjs
+index 61542bd..6acc5df 100644
+--- a/netlify/functions/api.mjs
++++ b/netlify/functions/api.mjs
+@@ -44,7 +44,7 @@ import {
+ } from "../lib/auth.mjs";
+ import { sql, trackWrites, writesSeen, statementCount, resetStatementCount, asMaintenance } from "../lib/db.mjs";
+ import { idemKeyFor, firstReply, rememberReply } from "../lib/idem.mjs";
+-import { checkRate, assertRateExemptions } from "../lib/ratelimit.mjs";
++import { checkRate, assertRateExemptions, checkLoginFlood, LOGIN_FLOOD_MSG } from "../lib/ratelimit.mjs";
+ import * as editlog from "../lib/editlog.mjs";
+ import { kvGet, kvSet, kvDel, AREA_IDS, areaOf, randomId } from "../lib/store.mjs";
+ import { itemsFor, notesFor } from "../lib/progress.mjs";
+@@ -90,6 +90,11 @@ const MSG = {
+   unknown:    "Unknown action.",
+   wrongNow:   "Current password is incorrect.",
+   locked:     `Too many sign-in attempts. Wait ${LOCKOUT_WINDOW_MIN} minutes and try again.`,
++  /* SEC-002 — the network's ceiling, not the address's. Same shape as `locked` above and a
++     different sentence, because they are different refusals with different ways out: this one
++     is about everybody behind one address and lifts in under a minute. Declared in
++     netlify/lib/ratelimit.mjs beside the number it enforces. */
++  netFlood:   LOGIN_FLOOD_MSG,
+   geo:        "Sign-in is available only from within the United States. If you're traveling, contact a director.",
+   accept:     "Please read and agree to the privacy notice and terms before continuing.",
+ };
+@@ -234,6 +239,19 @@ const ROUTES = {
+       const generic = { ok: false, error: MSG.badLogin };
+       if (!username || !password) return generic;
+ 
++      /* SEC-002 — THE NETWORK'S CEILING, FIRST OF EVERYTHING AND BEFORE THE LOCKOUT.
++         First because it is the only refusal here that costs one statement: everything below
++         reads the sign-in log twice, resolves an alias, reads a person and a credential, and
++         writes a row. It refuses a correct password as readily as a wrong one, and
++         netlify/lib/ratelimit.mjs says why. It writes NOTHING to the sign-in log — a refusal
++         that logged would restore the very cost it exists to remove, and would let an attacker
++         fill the table on demand. The server log carries it with the request id instead. */
++      const flood = await checkLoginFlood(ip);
++      if (flood) {
++        console.warn(requestId(), "sign-in flood:", flood.count, "attempts in a minute from one network");
++        return { ok: false, error: MSG.netFlood, retryAfter: flood.retryAfter };
++      }
++
+       /* Sign-in from outside the United States is refused. The rule itself, which country is
+          consulted first, and what happens when nobody can say, are all stated once in
+          `geoGate` (netlify/lib/auth.mjs) — moved there 28 August 2026 because `resume` is the
+diff --git a/netlify/lib/auth.mjs b/netlify/lib/auth.mjs
+index b67d1d7..c92e1b7 100644
+--- a/netlify/lib/auth.mjs
++++ b/netlify/lib/auth.mjs
+@@ -421,13 +421,35 @@ export async function logSignin(username, ok, note, ip, geo) {
+       INSERT INTO signins (username, ok, note, ip, city, region, country)
+       VALUES (${String(username || "")}, ${!!ok}, ${String(note || "")}, ${String(ip || "")},
+               ${String(g.city || "")}, ${String(g.region || "")}, ${String(g.country || "")})`;
++    /* ---- HOUSEKEEPING RIDES A SUCCESSFUL SIGN-IN ONLY. SEC-002, 3 September 2026. ----
++     *
++     * Everything below used to run on EVERY call to this function, refusals included. That
++     * made a refused sign-in the cheapest way to make this site do bulk deletes: an attacker
++     * choosing when the housekeeping runs, four bounded DELETEs at a time, for the price of a
++     * wrong password. Measured on the local rig with BSI_COUNT_SQL=1: a refused attempt cost
++     * ten statements, of which five were the log row and its four trims.
++     *
++     * A SUCCESSFUL SIGN-IN, NOT ONE ATTEMPT IN N. Both keep the trims running often enough —
++     * every member signs in most days, and the tables being swept are counters and expired
++     * rows — and one of them can be reasoned about without a probability. "One in N" would
++     * also still ride refusals, which is the thing being removed: an attacker generating
++     * failures for free would generate the sweeps too, just fewer of them.
++     *
++     * WHAT IT COSTS, stated: on a day when nobody signs in successfully, nothing is swept.
++     * That is a day on which nothing much was written either — the counters these trims exist
++     * to remove are written by requests, and requests need sessions.
++     *
++     * The refusal still writes its log row. That row is the lockout's evidence and the
++     * director's record of what was tried; it is the four trims that move, not the INSERT.  */
++    if (!ok) return;
+     /* THE RECURRING HALF OF THE TWELVE-MONTH TRIM. Migration 007 deletes the backlog once,
+        on deploy; this is what keeps the promise true afterwards, because nothing in this
+        codebase runs on a schedule for it to hook into (see the migration's own note on why
+        not a scheduled job). So the trim rides the one thing that is guaranteed to happen
+-       often: a sign-in. Every call to this function — success or failure, front door or the
+-       IP reveal — runs it, which is what stops the table from drifting far past twelve
+-       months without any new infrastructure existing to do it.
++       often: a sign-in. Every SUCCESSFUL call to this function — the front door, a resumed
++       device, the IP reveal — runs it, which is what stops the table from drifting far past
++       twelve months without any new infrastructure existing to do it. It used to run on
++       refusals too; see the note above for why that stopped.
+        ONE statement, no loop, so this can never become a slow query on the sign-in path: the
+        cost is a single bounded DELETE, the same one migration 007 runs, not a scan repeated
+        per row. Best-effort like the insert above — a failed trim must never block a sign-in
+@@ -447,8 +469,8 @@ export async function logSignin(username, ok, note, ip, geo) {
+        `sessions` had 90 rows and 89 of them were expired — dead the moment they aged out,
+        since verifySession() refuses an expired token whether or not the row is still there.
+ 
+-       COST, STATED. This puts three bounded DELETEs on the sign-in path where there was one.
+-       All three are single statements over small tables, and they are inside the same
++       COST, STATED. This puts three bounded DELETEs on the successful sign-in path where there
++       was one. All three are single statements over small tables, and they are inside the same
+        best-effort try as the insert above, so a failed trim still cannot block a sign-in. If
+        the sign-in path ever becomes slow, this is one of the places to look before guessing. */
+     await sql`DELETE FROM kv WHERE key LIKE 'rate:%' AND updated_at < NOW() - INTERVAL '2 days'`;
+diff --git a/netlify/lib/ratelimit.mjs b/netlify/lib/ratelimit.mjs
+index 717361c..ee09f56 100644
+--- a/netlify/lib/ratelimit.mjs
++++ b/netlify/lib/ratelimit.mjs
+@@ -79,6 +79,52 @@ export function assertRateExemptions(routes) {
+   return ALWAYS.size;
+ }
+ 
++/* ---------- THE SIGN-IN FLOOD CEILING ----------
++ *
++ * SEC-002, 3 September 2026. `login` is on ALWAYS above and stays there: a SPENDING guard that
++ * can lock somebody out of signing in has turned a billing limit into an outage. This is not a
++ * spending guard. It is the one thing the exemption left uncovered — a script pointed at the
++ * sign-in form, which costs a database wake, a lockout read, an alias lookup, a person read, a
++ * credential read and a log write PER ATTEMPT, none of which the exempted action was ever
++ * counted for. The read-only audit of 28 August 2026 found the other half of it too: a known
++ * address can be held locked on an attacker's schedule, because five wrong guesses lock it for
++ * fifteen minutes and nothing limited how fast those guesses could arrive.
++ *
++ * PER NETWORK, PER MINUTE, AND SIXTY. The number is LIMITS.anonPerMinute — the figure this
++ * limiter already declares for signed-out traffic — rather than a second number invented for
++ * this door. It is generous for a shared campus network: sixty sign-ins a minute from one
++ * address is one a second sustained, and the whole organisation is smaller than that. It is
++ * eighteen times the rate the existing fifty-per-network lockout tolerates (fifty failures in
++ * fifteen minutes is 3.3 a minute), so it can only ever bite something no group of students
++ * produces. And it clears itself in under a minute, where the lockout holds for fifteen.
++ *
++ * IT REFUSES A CORRECT PASSWORD TOO, and that is deliberate rather than a corner missed.
++ *   · It is checked before the account is looked up and before a single hash is computed. That
++ *     is the whole reason it helps: a ceiling that had to verify the password first would have
++ *     already paid the cost it exists to avoid.
++ *   · A ceiling that let the right password through would be a free oracle. An attacker floods
++ *     it and reads which attempts got past — the refusal itself would answer the question the
++ *     lockout exists to stop anybody asking.
++ * The cost, stated: somebody on a network that is being flooded waits up to a minute. The
++ * per-address five-in-fifteen lock is untouched by this and still protects the person.
++ *
++ * WHEN NOBODY CAN SAY WHICH NETWORK, IT DOES NOT APPLY. Every local rig calls the function with
++ * no forwarding headers, so the address is "" — and "" is not a network. Counting them all into
++ * one bucket would make the eleven suites throttle each other. The same reading `lockoutCounts`
++ * already takes for its own per-network half. */
++export const LOGIN_FLOOD_MSG =
++  "Too many sign-in attempts from this network. Wait a minute and try again.";
++
++export async function checkLoginFlood(ip) {
++  const net = String(ip || "").trim();
++  if (!net) return null;
++  const n = await bump(`m:${minuteKey()}`, `net:${net}`);
++  if (n > LIMITS.anonPerMinute) {
++    return { error: LOGIN_FLOOD_MSG, retryAfter: 60, ceiling: "network", count: n };
++  }
++  return null;
++}
++
+ const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);
+ const minuteKey = (d = new Date()) => d.toISOString().slice(0, 16);
+ 
+diff --git a/ops/p11_sixfeatures.mjs b/ops/p11_sixfeatures.mjs
+index c98e3bf..11ec3df 100644
+--- a/ops/p11_sixfeatures.mjs
++++ b/ops/p11_sixfeatures.mjs
+@@ -159,10 +159,18 @@ check("the per-person daily figure is advisory, not a wall",
+       rate.limits && rate.limits.personPerDay === undefined &&
+       rate.limits.personPerDayAdvisory > 0,
+       JSON.stringify(rate.limits || {}));
+-/* Signing in must NEVER be refused by a spending guard: that turns a billing limit into an
+-   outage, and the person who hits it cannot tell the difference. */
++/* Signing in must NEVER be refused by a SPENDING guard: that turns a billing limit into an
++   outage, and the person who hits it cannot tell the difference. `login` is on the limiter's
++   never-refuse list and stays there.
++   CORRECTED 3 September 2026 (SEC-002): this used to read "signing in is never rate limited",
++   which stopped being true the day a per-network sign-in ceiling went in. That ceiling is not
++   a spending guard — it is per network, per minute, sixty attempts, and it exists because the
++   exemption above left the sign-in path uncounted. The assertion here is the one that was
++   always meant: the three ceilings in LIMITS cannot refuse a sign-in. The ceiling's own
++   behaviour is proved in ops/suite_safety.mjs, which can forge the network header this call
++   deliberately does not send. */
+ const relog = await api("login", { username: USER, password: fx.DEMO_PASSWORD });
+-check("signing in is never rate limited", relog.ok === true && !relog.rateLimited);
++check("the spending limiter never refuses a sign-in", relog.ok === true && !relog.rateLimited);
+ 
+ console.log(out.join("\n"));
+ console.log(`\n${pass} passed, ${fail} failed`);
+diff --git a/ops/suite_safety.mjs b/ops/suite_safety.mjs
+index e60c02d..05e9333 100644
+--- a/ops/suite_safety.mjs
++++ b/ops/suite_safety.mjs
+@@ -28,6 +28,10 @@ import { isSafeKey } from "../netlify/lib/safekey.mjs";
+    quoter, and a suite that assembled its own would round-trip a file the site never produces —
+    which is exactly how the apostrophe regression got past ops/p13_rosterexport.mjs. */
+ import { csvCell } from "../netlify/lib/csv.mjs";
++/* Same exception, same reason: the sign-in ceiling's number and its sentence have one home,
++   and a suite that retyped either would go on passing after somebody changed the rule. */
++import { LIMITS, LOGIN_FLOOD_MSG } from "../netlify/lib/ratelimit.mjs";
++import { LOCKOUT_FAILURES, LOCKOUT_WINDOW_MIN } from "../netlify/lib/auth.mjs";
+ 
+ const HERE = path.dirname(url.fileURLToPath(import.meta.url));
+ const SITE = process.env.SITE || "http://127.0.0.1:8888";
+@@ -50,15 +54,19 @@ const forget = () => { COOKIE = ""; };
+    here. `JSON.stringify` silently drops a `__proto__` key, which is how the audit's first
+    prototype-pollution probe came back clean against a server that was in fact wide open; a
+    suite that cannot express the payload cannot reproduce the defect. `apiRaw` sends bytes. */
+-async function apiRaw(rawBody) {
++/* `extra` is for the two headers a request's ORIGIN and NETWORK are read out of — SEC-002's
++   per-network sign-in ceiling and SEC-CSRF's cross-site refusal are both decided from headers
++   a caller sends, so a suite that could not send them could not reach either rule. Every other
++   call passes none and is byte-for-byte the request this file always made. */
++async function apiRaw(rawBody, extra = {}) {
+   const r = await fetch(`${SITE}/api`, { method: "POST",
+-    headers: { "content-type": "application/json", ...(COOKIE ? { cookie: COOKIE } : {}) },
++    headers: { "content-type": "application/json", ...(COOKIE ? { cookie: COOKIE } : {}), ...extra },
+     body: rawBody });
+   const set = r.headers.get("set-cookie");
+   if (set) COOKIE = set.split(";")[0];
+   return r.json();
+ }
+-const api = (action, body = {}) => apiRaw(JSON.stringify({ action, ...body }));
++const api = (action, body = {}, extra = {}) => apiRaw(JSON.stringify({ action, ...body }), extra);
+ 
+ /* Every action outside the notice's own allowlist is refused until this account has agreed to
+    the current privacy notice, so a sign-in that skips it measures the gate rather than the
+@@ -1227,4 +1235,73 @@ check("two creates with no request key are still two rows",
+       (((await api("shoutouts")) || {}).shoutouts || []).length === noKeyBefore + 2,
+       `${noKeyBefore} -> ${(((await api("shoutouts")) || {}).shoutouts || []).length}`);
+ 
++/* ==========================================================================================
++   A SIGN-IN FLOOD IS REFUSED BY THE NETWORK'S CEILING, AND THE ADDRESS LOCK IS UNCHANGED.
++   SEC-002, 3 September 2026.
++
++   `login` is exempt from the spending limiter — a billing guard that can lock somebody out of
++   signing in is an outage — so nothing counted sign-in attempts at all, and each one costs a
++   lockout read, an alias lookup, a person read, a credential read and a log write. The ceiling
++   is per NETWORK and per MINUTE, it sits ahead of the lockout, and it refuses a correct
++   password as readily as a wrong one. Every number and sentence below is imported from the
++   file that declares it, never retyped.
++
++   THE PASSWORD USED HERE IS THE RIGHT ONE, on purpose. A flood of wrong ones would also trip
++   the fifty-per-network LOCKOUT part way through and the two refusals would be tangled; and
++   "does it refuse somebody who typed their password correctly" is the question this ceiling's
++   design turns on, so it is asked directly rather than inferred.
++   ========================================================================================== */
++/* The lockout's own sentence, assembled from the two constants that make it rather than
++   retyped, so a change to either is caught here rather than passing. */
++const MSG_LOCKED = `Too many sign-in attempts. Wait ${LOCKOUT_WINDOW_MIN} minutes and try again.`;
++const FLOOD_NET = "203.0.113.77";
++let floodAccepted = 0, floodRefusal = null;
++for (let i = 0; i < 2 * LIMITS.anonPerMinute + 6 && !floodRefusal; i++) {
++  const r = await api("login", { username: SUPER, password: SUPER_PW }, { "x-forwarded-for": FLOOD_NET });
++  if (r && r.ok) floodAccepted++; else floodRefusal = r;
++}
++check("a network signing in at an ordinary rate is never refused",
++      floodAccepted >= LIMITS.anonPerMinute,
++      `${floodAccepted} correct sign-ins accepted before the ceiling of ${LIMITS.anonPerMinute} a minute`);
++check("past the ceiling the network is refused, in the ceiling's own words",
++      !!floodRefusal && floodRefusal.ok === false && floodRefusal.error === LOGIN_FLOOD_MSG,
++      JSON.stringify(floodRefusal).slice(0, 200));
++/* AND IT REFUSES A CORRECT PASSWORD. Stated as its own assertion rather than left implicit in
++   the loop above, because it is the design decision somebody will want to reverse. */
++check("and it refuses a correct password too — it is checked before the password is",
++      !!floodRefusal && floodRefusal.error !== MSG_LOCKED && floodRefusal.error === LOGIN_FLOOD_MSG,
++      JSON.stringify((floodRefusal || {}).error));
++/* NOTHING IS WRITTEN. A refusal that logged would restore the cost the ceiling removes, and
++   would let an attacker fill the sign-in log on demand. */
++const newestId = async () => String(((((await api("adminSignins")) || {}).signins || [])[0] || {}).id || "");
++const beforeFlood = await newestId();
++await api("login", { username: SUPER, password: SUPER_PW }, { "x-forwarded-for": FLOOD_NET });
++const afterFlood = await newestId();
++check("a refused flood attempt writes no sign-in row",
++      !!beforeFlood && afterFlood === beforeFlood,
++      `newest sign-in row ${beforeFlood} -> ${afterFlood}`);
++/* PER NETWORK, NOT GLOBAL. A flood behind one address must not shut the door on everybody. */
++const otherNet = await api("login", { username: SUPER, password: SUPER_PW }, { "x-forwarded-for": "203.0.113.90" });
++check("another network signs in normally in the same minute",
++      otherNet && otherNet.ok === true, JSON.stringify(otherNet).slice(0, 160));
++
++/* AND THE PER-ADDRESS LOCK IS EXACTLY AS IT WAS. Five wrong tries in fifteen minutes still
++   lock the address — from a network nowhere near the ceiling, so it is the lock answering. */
++const LOCK_NET = "203.0.113.120";
++const LOCK_TARGET = "safety-lockme@wisc.edu";
++await makeAccount({ username: LOCK_TARGET, name: "Lock Me", password: "local-lockme-1" });
++let lockedAt = 0;
++for (let i = 1; i <= LOCKOUT_FAILURES + 1; i++) {
++  const r = await api("login", { username: LOCK_TARGET, password: "wrong-on-purpose" },
++                      { "x-forwarded-for": LOCK_NET });
++  if (!lockedAt && r && r.error === MSG_LOCKED) lockedAt = i;
++}
++check(`a real person's ${LOCKOUT_FAILURES} wrong tries still lock the address`,
++      lockedAt === LOCKOUT_FAILURES + 1, `refused as locked on attempt ${lockedAt || "never"}`);
++const lockedRight = await api("login", { username: LOCK_TARGET, password: "local-lockme-1" },
++                              { "x-forwarded-for": LOCK_NET });
++check("and the lock holds against the right password, as it always did",
++      lockedRight && lockedRight.ok === false && lockedRight.error === MSG_LOCKED,
++      JSON.stringify(lockedRight).slice(0, 160));
++
+ console.log(`\n${pass} passed, ${fail} failed\n`);
+-- 
+2.43.0
+

@@ -1,0 +1,177 @@
+From 9d7074841c3eddfa78a9a803b74dbe6ffc653c01 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 17:37:32 +0000
+Subject: [PATCH 10/92] A director who types bold into a quick-check question
+ no longer sees the tag itself printed in the middle of it.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+R-12. All five text fields on a question — the question, the options, the explanation, the
+per-option feedback and the source — were stored through sanitizeHTML(), which KEEPS an
+allowed tag, and every one of them is painted through esc() in quizHTML(). So a `<strong>` a
+director typed was kept at the store and then printed as the letters "<strong>" in the middle
+of the sentence. Never dangerous; never what anybody meant. The copy rules say quiz text
+carries no markup, so plainOnly() is the rule that matches — it removes the brackets and
+touches nothing else.
+
+The escape on output stays. This is the belt, not a replacement for the braces.
+
+AND IT FIXES THE AMPERSAND TOO. sanitizeHTML turned "Food & Shelter" into "Food &amp; Shelter"
+in the store, so the page showed the entity. That negative is asserted in both new checks,
+because a rule that deleted everything would pass every markup case and quietly reword the
+site.
+
+Both halves: netlify/actions/content.mjs and the Mock's adminSaveQuiz in
+repo/assets/js/app.js, the same five fields, the same helper each half already had.
+
+NOTHING TO MIGRATE, AND THE ASSUMPTION CHECKED RATHER THAN CARRIED. Live `quizov` was empty on
+the 31 August read. What a value stored before today would do is read off the code rather than
+guessed: it keeps its tags in the store, quizHTML() escapes it, and it appears as letters on
+the page — the same thing this item is fixing, never anything that runs — and it becomes plain
+the next time a director saves that module. So no migration is needed for safety, and one
+would only be tidiness. The mutation run below is what that looks like on screen.
+
+Reproduced, server: four new cases in ops/suite_safety.mjs against ops/dev.mjs, with the
+question back on sanitizeHTML — 172 passed, 2 failed, the store holding
+`"Which <strong>form</strong> records a shift you covered?"`. After: 174 passed, 0 failed.
+Reproduced, render: out/batch3/probes/item10_quizplain.mjs saves a question through the Mock,
+RELOADS the page the way a member would, walks to the check at #/module/compliance/overview
+and reads what is painted. With the Mock's question back on sanitizeHTML — 2 passed, 5 failed,
+the page reading "Which <strong>form</strong> records a shift you covered?" and
+"Food &amp; Shelter — which desk?". After: 7 passed, 0 failed — the page gains no tag (32
+brackets against 32 for an ordinary question), the letters are not there either, and the
+ampersand survives.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/content.mjs | 21 +++++++++++++++------
+ ops/suite_safety.mjs        | 35 +++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js       | 17 +++++++++++------
+ 3 files changed, 61 insertions(+), 12 deletions(-)
+
+diff --git a/netlify/actions/content.mjs b/netlify/actions/content.mjs
+index c7c4ca3..cf7c15a 100644
+--- a/netlify/actions/content.mjs
++++ b/netlify/actions/content.mjs
+@@ -1873,19 +1873,28 @@ export const contentRoutes = {
+         let id = String(q.id || "").trim();
+         if (!id || seen.has(id)) id = `q${i + 1}x${shortId(5)}`;
+         seen.add(id);
++        /* R-12, 3 September 2026 — QUIZ TEXT IS PLAIN, AND THE STORE IS WHERE THAT IS DECIDED.
++           Every one of these five fields went through sanitizeHTML(), which KEEPS an allowed
++           tag; and every one of them is printed through esc() in repo/assets/js/app.js's
++           quizHTML(). So a `<strong>` a director typed was stored as a tag and then painted as
++           the LETTERS "<strong>" in the middle of the question — never dangerous, and never
++           what anybody meant. The copy rules say quiz text carries no markup, so plainOnly() is
++           the rule that matches: it removes the brackets and keeps every other character, which
++           is why "Food & Shelter" still reads as it was typed. The escape on output STAYS —
++           this is the belt, not a replacement for the braces. */
+         clean.push({
+           id,
+-          q: sanitizeHTML(String(q.q)).slice(0, 400),
+-          options: q.options.map((o) => sanitizeHTML(String(o)).slice(0, 200)),
++          q: plainOnly(String(q.q)).slice(0, 400),
++          options: q.options.map((o) => plainOnly(String(o)).slice(0, 200)),
+           answer: q.answer,
+-          why: sanitizeHTML(String(q.why || "")).slice(0, 900),
++          why: plainOnly(String(q.why || "")).slice(0, 900),
+           /* whyWrong takes a string (unchanged) or an array of per-option strings, mirrored from
+              the Mock in app.js so a string still round-trips as a string and an array survives
+              the same 900-char cap per entry. */
+           whyWrong: Array.isArray(q.whyWrong)
+-            ? q.whyWrong.map((w) => sanitizeHTML(String(w || "")).slice(0, 900))
+-            : sanitizeHTML(String(q.whyWrong || "")).slice(0, 900),
+-          src: sanitizeHTML(String(q.src || "")).slice(0, 200),
++            ? q.whyWrong.map((w) => plainOnly(String(w || "")).slice(0, 900))
++            : plainOnly(String(q.whyWrong || "")).slice(0, 900),
++          src: plainOnly(String(q.src || "")).slice(0, 200),
+         });
+       }
+ 
+diff --git a/ops/suite_safety.mjs b/ops/suite_safety.mjs
+index 13f459d..1d43ba1 100644
+--- a/ops/suite_safety.mjs
++++ b/ops/suite_safety.mjs
+@@ -1532,4 +1532,39 @@ check("a kept account that already has a photo keeps its own",
+       !!mrg2 && mrg2.ok === true && (mrg2.moved || {}).photo === "deleted" && kept2.photo === PHOTO_K,
+       `${JSON.stringify((mrg2 || {}).moved || {})} · kept photo starts ${String(kept2.photo || "").slice(23, 28)}`);
+ 
++/* ==========================================================================================
++   QUIZ TEXT IS PLAIN. R-12, 3 September 2026.
++
++   All five text fields on a question went through the HTML sanitiser, which KEEPS an allowed
++   tag, and all five are printed through esc() in repo/assets/js/app.js's quizHTML(). So a
++   `<strong>` a director typed was stored as a tag and painted as the LETTERS "<strong>" in the
++   middle of the question — never dangerous, and never what anybody meant.
++
++   THE AMPERSAND IS THE OTHER HALF. sanitizeHTML also turned "Food & Shelter" into
++   "Food &amp; Shelter" in the store, so the page showed the entity. plainOnly removes brackets
++   and touches nothing else, which is why the negative below matters as much as the positive.
++   ========================================================================================== */
++await signIn(SUPER, SUPER_PW);
++const QKEY = "compliance:overview";
++const qSave = await api("adminSaveQuiz", { key: QKEY, quiz: [{
++  id: "safety-q1",
++  q: "Which <strong>form</strong> records a shift you covered?",
++  options: ["The <em>hours</em> form", "A text message"],
++  answer: 0,
++  why: "Because the <b>hours</b> form is the record.",
++  whyWrong: ["Not <i>that</i> one.", "Food & Shelter"],
++  src: "Section <i>two</i>",
++}] });
++check("a quiz with markup in it still saves", qSave && qSave.ok === true,
++      JSON.stringify(qSave).slice(0, 200));
++const qBack = (((await api("quiz")) || {}).quiz || {})[QKEY] || [];
++const qRow = qBack[0] || {};
++check("nothing stored on a question carries a bracket",
++      qBack.length === 1 && !/[<>]/.test(JSON.stringify(qRow)),
++      JSON.stringify(qRow).slice(0, 260));
++check("the question still reads as the words that were typed",
++      qRow.q === "Which form records a shift you covered?", JSON.stringify(qRow.q));
++check("an ampersand is stored as an ampersand, not as an entity",
++      (qRow.whyWrong || [])[1] === "Food & Shelter", JSON.stringify((qRow.whyWrong || [])[1]));
++
+ console.log(`\n${pass} passed, ${fail} failed\n`);
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 71117a4..02d9681 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -7065,12 +7065,17 @@
+           var qid = String(qq.id || "").trim();
+           if (!qid || qseen[qid]) qid = "q" + (qi + 1) + "x" + String(Date.now()).slice(-5);
+           qseen[qid] = 1;
++          /* R-12, 3 September 2026 — QUIZ TEXT IS PLAIN. Twin of the plainOnly() block in
++             netlify/actions/content.mjs, which carries the reasoning: these five fields were
++             stored through the HTML sanitiser and painted through esc(), so a `<strong>` was
++             kept at the store and then printed as the letters "<strong>" in the middle of the
++             question. The escape on output stays. */
+           qclean.push({
+             id: qid,
+-            q: sanitizeHTML(String(qq.q)).slice(0, 400),
+-            options: qq.options.map(function (o) { return sanitizeHTML(String(o)).slice(0, 200); }),
++            q: plainOnly(String(qq.q)).slice(0, 400),
++            options: qq.options.map(function (o) { return plainOnly(String(o)).slice(0, 200); }),
+             answer: qq.answer,
+-            why: sanitizeHTML(String(qq.why || "")).slice(0, 900),
++            why: plainOnly(String(qq.why || "")).slice(0, 900),
+             /* whyWrong takes a string (unchanged) or an array of per-option strings, mirrored
+                from `netlify/actions/content.mjs` so a string still round-trips as a string and
+                an array survives the same 900-char cap PER ENTRY. Capping the joined array
+@@ -7078,9 +7083,9 @@
+                is the same class of loss as flattening it. No new `var` here on purpose — a
+                bare one in this Mock hoists over a function and has killed sign-in before. */
+             whyWrong: Array.isArray(qq.whyWrong)
+-              ? qq.whyWrong.map(function (w) { return sanitizeHTML(String(w || "")).slice(0, 900); })
+-              : sanitizeHTML(String(qq.whyWrong || "")).slice(0, 900),
+-            src: sanitizeHTML(String(qq.src || "")).slice(0, 200)
++              ? qq.whyWrong.map(function (w) { return plainOnly(String(w || "")).slice(0, 900); })
++              : plainOnly(String(qq.whyWrong || "")).slice(0, 900),
++            src: plainOnly(String(qq.src || "")).slice(0, 200)
+           });
+         }
+         s.quizov = s.quizov || {};
+-- 
+2.43.0
+

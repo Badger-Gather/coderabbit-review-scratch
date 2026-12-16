@@ -1,0 +1,82 @@
+From d49ae675e8e03f7af92136add8d95bc24c655e0a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 18:22:53 +0000
+Subject: [PATCH 15/92] The accessibility gate now measures the site instead of
+ measuring its own walkthrough overlay.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Found by batch 2 and left for this one. `gates/ux3.mjs`'s `session()` signed in, waited 2,200 ms
+and started measuring — through `#spot-ov`, the walkthrough overlay that opens on Home after a
+first sign-in. It is not a <dialog>: it is a full-viewport layer that intercepts every click and
+hover beneath it. So success criterion 2.4.11, "focus not obscured", reported focused controls
+as covered by the gate's own overlay on three routes, and any other check in that file that
+reads pixels or hit-testing was measuring through it too. Batch 2 measured the cause: 80
+focusable controls on #/home fully covered by `DIV.popup-ov spot-ov#spot-ov`, with
+`hidden.slice(0, 2)` the reason only two were ever printed.
+
+The fix is the four lines gates/render.mjs has carried since 24 August 2026, copied rather than
+reinvented — including the reason its own comment gives for the order: body[data-tour] marks the
+whole walk now, so waiting on it before dismissing would burn the timeout and dismiss nothing.
+Dismiss, then wait.
+
+`node ops/audit.mjs --id=ux3`, before and after:
+  before   158.9 s   84 findings (0 P0, 43 P1, 41 P2)
+  after    158.7 s   80 findings (0 P0, 39 P1, 41 P2)
+P2 is unchanged at 41. P1 falls by four, and the breakdown is the interesting part rather than
+the total. The six overlay artefacts are gone:
+  P1 [2.4.11] focused control is fully covered on #/home — Badger Supports
+  P1 [2.4.11] focused control is fully covered on #/home — Home
+  P1 [2.4.11] focused control is fully covered on #/module/compliance/payroll — Badger Supports
+  P1 [2.4.11] focused control is fully covered on #/module/compliance/payroll — Home
+  P1 [2.4.11] focused control is fully covered on #/admin/training — Badger Supports
+  P1 [2.4.11] focused control is fully covered on #/admin/training — Home
+and TWO REAL ONES APPEAR IN THEIR PLACE, which is why the drop is four and not six:
+  P1 [2.4.11] focused control is fully covered on #/module/compliance/payroll — Communications
+  P1 [2.4.11] focused control is fully covered on #/module/compliance/payroll — Space & Inventory
+Those are the sub-nav links batch 2's own probe measured at left = 1504/1680/1863 in a 1280
+window — off the side of the viewport, not under an overlay, and previously crowded out of the
+report by the noise. They are a real finding on a real screen and are in this batch's "Found,
+not fixed": they belong to whoever fixes that sub-nav's overflow, not to the gate.
+Every other rule's count is identical: 16 contrast, 6 icon-only, 4 event type, 4 --evT-* token,
+2 finder search box, 2 filtered, 2 empty, 1 overlapping siblings.
+
+Single half by nature: a gate's own harness.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ gates/ux3.mjs | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/gates/ux3.mjs b/gates/ux3.mjs
+index 2feca2b..a93b476 100644
+--- a/gates/ux3.mjs
++++ b/gates/ux3.mjs
+@@ -56,6 +56,22 @@ async function session(email, pw, w = 1280, h = 900) {
+   await page.fill('#in-pass', pw);
+   await page.click('#btn-signin');
+   await page.waitForTimeout(2200);
++  /* THE WALKTHROUGH IS DISMISSED BEFORE ANYTHING IS MEASURED. Found by batch 2, 3 September
++     2026, and it had been making this gate lie about one whole success criterion: #spot-ov is
++     not a <dialog>, it is a full-viewport overlay that intercepts every click and hover
++     beneath it, and it opens on Home after a first sign-in. This function signed in, waited
++     2,200 ms and started measuring THROUGH it — so 2.4.11 ("focus not obscured") reported
++     focused controls as covered, by the gate's own overlay, on every route. Measured at the
++     time: 80 focusable controls on #/home were fully covered by `DIV.popup-ov spot-ov#spot-ov`,
++     and `hidden.slice(0, 2)` is why only two of them were ever printed.
++     These are the four lines gates/render.mjs has carried since 24 August 2026, copied rather
++     than reinvented, including the reason its own comment gives: body[data-tour] marks the
++     whole walk now, so waiting on it BEFORE dismissing would burn the timeout and dismiss
++     nothing. Dismiss, then wait. */
++  if (await page.$('#spot-ov:not(.hide)')) {
++    await page.click('#spot-skip');
++    await page.waitForFunction(() => !document.body.hasAttribute('data-tour'), { timeout: 10000 });
++  }
+   return { ctx, page, errs };
+ }
+ let NAV_COUNT = 0;
+-- 
+2.43.0
+

@@ -1,0 +1,250 @@
+From d0479f5b40a3f206bb59c899e53def9a294183d9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 21:36:46 +0000
+Subject: [PATCH 25/92] The gate that audits the gates reports no P0 on a clean
+ tree, and neither of the two it used to report was waved through.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Reproduced first: `node gates/honest.mjs` on the batch-3 tip, 37 findings, 2 P0.
+
+H6e — "a route-walking gate exposes its route list as a literal array", against gates/render.mjs.
+THE CHECK WAS WRONG AND THE DERIVATION IS WHAT CHANGED. Its own paragraph twenty lines above
+already says that a gate deriving its list from the one manifest "is exempt from H6e for the same
+reason: the list IS enumerable, it is just enumerable from a file rather than from this file" —
+and render.mjs does exactly that, reading gates/routes.json itself and walking ALL of it, every
+address, not only the admin half gates/routelist.mjs hands out. `readsManifest()` recognised one
+spelling of that, the routelist import, so the gate with the strongest derivation in the harness
+was the one reported as having none, at P0, on every run. It now also credits a source that
+carries the manifest's path as a string literal AND reads its `routes` — both halves required, so
+a gate that merely mentions the file in a comment collects nothing.
+
+H5 — "a calibration compares against its own clean run, never against an absolute threshold",
+against gates/cal_inplace.mjs. THE CHECK WAS RIGHT and the calibration is what changed. Each case
+asked `lines.some(l => l.startsWith('P1 [tag]'))` — whether the gate SAID the thing, never
+whether the break MADE it say it — so a case whose tag the untouched tree already reports passes
+with its break doing nothing. Not hypothetical: gates/inplace.mjs reported six findings on an
+untouched tree until the commit before last, and the tags those cases test for were among them.
+Each case now takes the SET of finding lines the clean run printed and requires the break to add
+a line that set does not hold: a per-line delta, which is a stronger comparison than a count. The
+"NOT GREEN to begin with" remark — a warning printed inside a verdict — is gone; an unreadable
+baseline is a failure now.
+
+AND H5's OWN DERIVATION HAD TO FOLLOW, because a set difference does not look like a comparison:
+the baseline identifier appears once, as an argument. It now follows the value ONE HOP — a
+variable initialised from an expression mentioning a baseline carries the baseline's standing —
+and counts membership tests (`.has`, `.includes`, `.some`, …) as comparisons, which they are. In
+the same edit it WITHHOLDS the bare `if` arm from derived names: `if (!bm)`, where bm is a regex
+match on the baseline, is a liveness test, and a derived name inheriting that arm would satisfy
+the rule for every case in any file containing one. The asymmetry is measured, not assumed — see
+the mutation below.
+
+Also in this commit, and found by this item's work rather than planned: gates/_calbak.mjs made
+gates/cal_honest.mjs's STRAY-ARG case fail. That case runs `ops/audit.mjs T0` and expects the
+runner's own refusal; while a calibration is holding the tree, markers exist, and it got the
+MARKER refusal instead — so the guard it was calibrating reported as MISSED. backup() now sets
+BSI_CAL_ACTIVE on process.env, which every child inherits, and markers() returns nothing while it
+is set. Scoped exactly right by construction: when the calibration dies the variable dies with
+it, so the next runner a PERSON starts still sees the leftover marker and still refuses.
+
+After: `node gates/honest.mjs` — 36 findings, 0 P0, 30 P1, 6 P2.
+  gates/cal_inplace.mjs   6/6, every break adding a line the baseline's 0 did not hold
+  gates/cal_honest.mjs    5/6, up from 4/6 (the STRAY-ARG case above)
+
+Mutations, one per fix, each restored:
+  render.mjs's `join(ROOT, 'gates', 'routes.json')` written as `['routes','json'].join('.')`, so
+    the literal disappears — H6e came back, naming gates/render.mjs. The derivation still bites.
+  cal_inplace's `lines.filter(l => !baseLines.has(l))` reduced to `lines`, the absolute test put
+    back — H5 came back, naming gates/cal_inplace.mjs and its `baseline`. Measured twice: with
+    the `if` arm inherited by derived names the rule stayed SILENT on the same mutation, which is
+    why that arm is withheld.
+  gates/cal_honest.mjs's own H5 case ("a calibration measures a clean baseline and never compares
+    against it") is CAUGHT throughout, so the rule was not loosened into uselessness.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ gates/_calbak.mjs     | 13 +++++++++++
+ gates/cal_inplace.mjs | 37 ++++++++++++++++++++++-------
+ gates/honest.mjs      | 54 ++++++++++++++++++++++++++++++++++++++++---
+ 3 files changed, 93 insertions(+), 11 deletions(-)
+
+diff --git a/gates/_calbak.mjs b/gates/_calbak.mjs
+index af80946..7cb8e3a 100644
+--- a/gates/_calbak.mjs
++++ b/gates/_calbak.mjs
+@@ -52,6 +52,17 @@ export function backup(file) {
+       'git and delete the marker, then try again.');
+   }
+   writeFileSync(file + MARK, readFileSync(file, 'utf8'));
++  /* A CALIBRATION THAT IS HOLDING THE TREE IS ALLOWED TO SPAWN A RUNNER, and this is how the
++     runners can tell. The refusal below exists to stop somebody ACCIDENTALLY measuring a tree a
++     killed run left broken; a calibration invoking ops/audit.mjs or a gate as part of its own
++     break is doing the opposite of accidental — measuring the break is the point.
++     Set on process.env, which every child inherits, so no calibration has to remember to pass
++     it. And it is scoped exactly right by construction: when the calibration dies, the variable
++     dies with it, so the next runner a PERSON starts sees the leftover marker and refuses.
++     Found 3 September 2026 by gates/cal_honest.mjs, whose STRAY-ARG case runs `ops/audit.mjs T0`
++     and expects the runner's own refusal — it got the marker refusal instead and reported the
++     guard it was calibrating as MISSED. */
++  process.env.BSI_CAL_ACTIVE = '1';
+   return file;
+ }
+ 
+@@ -84,6 +95,8 @@ export function repair(files) {
+    is allowed to patch are walked, so node_modules and public/ cost nothing. */
+ const LOOK = ['repo', 'gates', 'ops', 'netlify'];
+ export function markers(root) {
++  /* See backup(): a calibration that is holding this tree right now has told its children so. */
++  if (process.env.BSI_CAL_ACTIVE) return [];
+   const out = [];
+   const walk = (dir) => {
+     let entries;
+diff --git a/gates/cal_inplace.mjs b/gates/cal_inplace.mjs
+index 2664446..6d8ec4d 100644
+--- a/gates/cal_inplace.mjs
++++ b/gates/cal_inplace.mjs
+@@ -95,13 +95,32 @@ const run = () => {
+   } catch (e) { return String((e.stdout || '') + (e.stderr || '')); }
+ };
+ 
++/* THE FINDING LINES, AS A SET, SO A CASE CAN BE ASKED WHAT IT ADDED.
++   H5, 3 September 2026 — gates/honest.mjs reported this file at P0 for exactly this: "`baseline`
++   is measured from the clean tree and then only printed — it is never compared", and it was
++   right. `lines.some(l => l.startsWith('P1 [tag]'))` asks whether the gate SAID the thing, never
++   whether this break MADE it say it, so a case whose tag the untouched tree already reports
++   passes with its break doing nothing at all. That is not hypothetical here: this gate reported
++   six findings on an untouched tree until the commit before this one, and the whole set of tags
++   the cases test for was among them. The comparison is now a DELTA — the tag has to appear on a
++   line the baseline run did not print — which is the same rule gates/cal_rules.mjs and
++   gates/cal_coverage.mjs already work by, for the same reason.
++   AND A RED BASELINE IS NOW A FAILURE RATHER THAN A REMARK. It used to print "NOT GREEN to begin
++   with — calibrating against a red baseline proves nothing" and then calibrate anyway, which is
++   a warning nobody reads inside a verdict everybody does. */
++const lineSet = (out) => new Set(out.split('\n').map((l) => l.trim()).filter((l) => /^P[12] \[/.test(l)));
++
+ console.log(`\nCalibrating inplace.mjs — ${BREAKS.length} deliberate breaks\n${'='.repeat(62)}`);
+ const baseline = run();
++const baseLines = lineSet(baseline);
+ const bm = /(\d+) findings \((\d+) P1/.exec(baseline);
+-console.log(`  baseline: ${bm ? bm[0] + ')' : 'unreadable'}`);
+-if (!bm || Number(bm[2]) !== 0) console.log('  NOT GREEN to begin with — calibrating against a red baseline proves nothing');
+-
++console.log(`  baseline: ${bm ? bm[0] + ')' : 'unreadable'} — ${baseLines.size} finding line(s) each case must add to`);
+ let caught = 0;
++if (!bm) {
++  console.log(' MISS  the gate printed no findings line at all, so there is no baseline to compare against');
++  console.log(`\n0/${BREAKS.length} deliberate breaks caught under their own name`);
++  process.exit(0);
++}
+ for (const b of BREAKS) {
+   const original = readFileSync(b.file, 'utf8');
+   const broken = b.apply(original);
+@@ -111,13 +130,15 @@ for (const b of BREAKS) {
+   const out = run();
+   restore(b.file);
+ 
+-  const lines = out.split('\n').filter((l) => /^P[12] \[/.test(l));
+-  const named = lines.some((l) => l.startsWith(`P1 [${b.tag}]`) || l.startsWith(`P2 [${b.tag}]`));
+-  const ok = lines.length > 0 && named;
++  const lines = [...lineSet(out)];
++  const added = lines.filter((l) => !baseLines.has(l));
++  const named = added.some((l) => l.startsWith(`P1 [${b.tag}]`) || l.startsWith(`P2 [${b.tag}]`));
++  const ok = named;
+   if (ok) caught++;
+   console.log(`${ok ? '  ok  ' : ' MISS '} ${b.name}`);
+-  console.log(`         ${lines.length} finding(s)${named ? `, reported under [${b.tag}] as it should be` : `, but NONE under [${b.tag}]`}`);
+-  if (!named) console.log('         got: ' + (lines.join(' | ').slice(0, 260) || '(nothing — the gate stayed green)'));
++  console.log(`         the break ADDED ${added.length} finding line(s) to the baseline's ${baseLines.size}` +
++    `${named ? `, and one of them is under [${b.tag}] as it should be` : `, none under [${b.tag}]`}`);
++  if (!named) console.log('         added: ' + (added.join(' | ').slice(0, 260) || '(nothing — the gate said exactly what it says about the clean tree)'));
+ }
+ 
+ console.log(`\n${caught}/${BREAKS.length} deliberate breaks caught under their own name`);
+diff --git a/gates/honest.mjs b/gates/honest.mjs
+index 41dc90e..e59f393 100644
+--- a/gates/honest.mjs
++++ b/gates/honest.mjs
+@@ -355,11 +355,34 @@ for (const cf of calFiles) {
+         !baselineNames.includes(d.id.name))
+       baselineNames.push(d.id.name);
+   }});
++  /* WHAT A BASELINE IS COMPARED *THROUGH*, added 3 September 2026.
++     The walk below asked whether the baseline IDENTIFIER itself sits inside a comparison, and
++     that is one shape of the right question. A stronger comparison than `>` does not look like
++     one: gates/cal_inplace.mjs measures the clean run, turns it into the SET of finding lines it
++     printed, and requires every case to add a line that set does not hold — a set difference,
++     which is a per-line delta rather than a delta on a count. The identifier appears once, as an
++     argument, and the rule reported it as never compared. Same shape in ops/suite_taxonomy.mjs,
++     where the clean read is turned into the list of categories already in use and that list is
++     what every later decision is made against.
++     So the value is FOLLOWED one hop: a variable initialised from an expression that mentions a
++     baseline carries the baseline's standing, and a comparison or a membership test on either
++     satisfies the rule. One hop, not transitively — a rule that follows a value forever ends up
++     satisfied by anything, which is the failure this whole file is written against. */
++  const MEMBERSHIP = /^(has|includes|some|every|find|findIndex|filter|indexOf|delete|get)$/;
++  const derivedNames = [];
++  walk.simple(ast, { VariableDeclarator(d) {
++    if (d.id.type !== 'Identifier' || !d.init) return;
++    if (baselineNames.includes(d.id.name) || derivedNames.includes(d.id.name)) return;
++    const init = src.slice(d.init.start, d.init.end);
++    if (baselineNames.some(bn => new RegExp('\\b' + bn + '\\b').test(init))) derivedNames.push(d.id.name);
++  }});
+   const COMPARISON = new Set(['<', '>', '<=', '>=', '==', '===', '!=', '!==']);
++  const NAMES = [...baselineNames, ...derivedNames];
+   for (const bn of baselineNames) {
+     let usedInComparison = false, usedAtAll = 0;
+     walk.ancestor(ast, { Identifier(node, _st, anc) {
+-      if (node.name !== bn) return;
++      if (!NAMES.includes(node.name)) return;
++      if (node.name !== bn && !derivedNames.includes(node.name)) return;
+       const parent = anc[anc.length - 2];
+       if (parent && parent.type === 'VariableDeclarator' && parent.id === node) return;   /* the declaration */
+       if (parent && parent.type === 'MemberExpression' && parent.property === node) return;
+@@ -369,7 +392,20 @@ for (const cf of calFiles) {
+          only use of its clean baseline — printing it — passed for a comparison. */
+       for (const a of anc) {
+         if (a.type === 'BinaryExpression' && COMPARISON.has(a.operator)) usedInComparison = true;
+-        if (a.type === 'IfStatement' && a.test !== undefined) usedInComparison = true;
++        /* A membership test against the clean run is a comparison against the clean run, and a
++           per-line one at that. `baseLines.has(l)`, `usedTypes.includes(id)`. */
++        if (a.type === 'CallExpression' && a.callee.type === 'MemberExpression'
++            && a.callee.property.type === 'Identifier' && MEMBERSHIP.test(a.callee.property.name))
++          usedInComparison = true;
++        /* AN `if` COUNTS FOR THE BASELINE ITSELF AND NOT FOR ANYTHING MADE FROM IT, and that
++           asymmetry is the other half of following the value. `if (baseline)` is the shape this
++           arm was written for and it stays. `if (!bm)`, where bm is a regex match ON the
++           baseline, asks whether the clean run printed a findings line at all — a liveness test,
++           not a delta — and if a derived name inherited the arm, one of those anywhere in the
++           file would satisfy the rule for every case in it. Measured 3 September 2026 by
++           mutating gates/cal_inplace.mjs back to an absolute test: with the arm inherited the
++           rule stayed silent, and with it withheld the rule named the file. */
++        if (a.type === 'IfStatement' && a.test !== undefined && node.name === bn) usedInComparison = true;
+       }
+     }});
+     if (usedAtAll > 0 && !usedInComparison)
+@@ -423,7 +459,19 @@ const EXEMPT = EXFILE.exempt || {};
+    complete against ADMIN_PANES — without that check on the other end this would be a hole. */
+ let MANIFEST_ROUTES = [];
+ try { MANIFEST_ROUTES = JSON.parse(read('gates/routes.json') || '{}').routes || []; } catch (e) {}
+-const readsManifest = src => /from\s+['"]\.\/routelist\.mjs['"]/.test(src);
++/* TWO WAYS TO REACH THE ONE MANIFEST, AND BOTH EARN THE SAME CREDIT. Corrected 3 September 2026.
++   Only the `routelist.mjs` import was recognised, so the gate with the STRONGEST derivation in
++   this harness was the one reported as having no enumerable list at all, at P0, on every run:
++   gates/render.mjs reads gates/routes.json itself and walks ALL of it, every address, not just
++   the admin half the helper hands out. The rule H6e defends is "no gate can silently miss a
++   route"; a gate whose list IS the manifest cannot, and the paragraph above already says so in
++   those words. The finding was right about the mechanism it looked for and wrong about the
++   sentence it defends, so the DERIVATION is what changes — never the finding, and never the
++   file it accused.
++   Both halves are required, so a gate that merely mentions the manifest in a comment does not
++   collect the credit: the path as a string literal, and a read of its `routes`. */
++const readsManifest = src => /from\s+['"]\.\/routelist\.mjs['"]/.test(src)
++  || (/(['"])routes\.json\1/.test(src) && /\.routes\b/.test(src));
+ 
+ for (const c of CHECKS) {
+   const src = read(c.file); if (!src) continue;
+-- 
+2.43.0
+

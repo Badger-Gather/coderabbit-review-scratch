@@ -1,0 +1,840 @@
+From 733a05d0ff0145dc06137f0d160b4b13604f4f82 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 21:12:34 +0000
+Subject: [PATCH 21/92] A calibration killed part-way leaves a marker beside
+ every file it broke, the runner that killed it puts them back, and neither
+ runner will start while one is on disk.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Reproduced, on the batch-3 tip, by running `node ops/audit.mjs` once. It SIGKILLed FOUR
+calibrations at the six-minute source ceiling — cal_editable, cal_integrity, cal_roundtrip,
+cal_rules — and left four tracked files broken (out/w4/logs/baseline-audit-damage.txt):
+
+     M gates/editable.mjs            a duplicated line
+     M repo/assets/js/app.js         TWO breaks, from TWO different calibrations
+     M repo/modules/compliance.json  "Under review F16 risk-high" in a member-facing section
+     M repo/modules/registry.json    a module pointed at modules/nope.json
+
+and three `.calbak` files. The two app.js breaks are the part worth reading twice: cal_editable
+and cal_roundtrip both patch app.js and both ran in the same parallel lane, so one of them took
+its "pristine" copy of a file the other had already broken — running its --repair reinstated a
+break. compliance.json had no marker at all: cal_rules restores from /tmp and traps SIGINT,
+SIGTERM and SIGHUP, and SIGKILL is none of those.
+
+gates/_calbak.mjs is the one mechanism. backup() writes the pristine copy BESIDE the file, where
+`git status` lists it and a runner can find it without being told who wrote it, and it REFUSES if
+a marker is already there — a calibration that silently baselines somebody else's break reports
+CAUGHT for a finding nobody caused. repair() is what --repair runs. markers() is what the runners
+refuse on.
+
+Nine calibrations that patch a tracked source file and had neither: gates/cal_coverage,
+cal_honest, cal_inplace, cal_placeholders, cal_route_manifest, cal_rules, cal_skeleton,
+ops/cal_grants, ops/cal_traintile. The four that already had one (cal_drift, cal_editable,
+cal_integrity, cal_parity, cal_portready, cal_quiz, cal_roundtrip) are untouched. cal_render and
+cal_security patch nothing tracked — they copy the tree into a temp directory first, which is the
+real fix and is why they are not in the list.
+
+ops/audit.mjs runs `--repair` for a check it kills and reports what came back UNDER THE KILLED
+CHECK'S OWN NAME. "It did not run" and "it did not run and left the tree broken" are different
+facts.
+
+Both runners refuse to start while a marker exists, from one sentence in one file so they cannot
+drift.
+
+THE TIMEOUT, and it was the wrong FIELD rather than the wrong number. gates/registry.mjs's
+`browser` flag had been read as "imports playwright", so six calibrations that SPAWN a browser
+gate several times over were filed as source checks: six at a time in the parallel lane, on one
+mutable tree, each patching a source file and refolding the preview under the others — which is
+how app.js came back carrying two breaks. Corrected for cal_editable, cal_integrity, cal_quiz,
+cal_render, cal_roundtrip and cal_rules, which serialises them and gives them twenty minutes
+instead of six in the same stroke. `timeoutMs` is new and optional for the one that still does
+not fit: cal_roundtrip runs a 120 s suite seven times with a 6 MB refold either side of each.
+The cost is stated rather than hidden — the audit pass gets longer, because six calibrations that
+were being killed having proved nothing now run.
+
+PROOF, the kill the brief asks for:
+  md5sum of the four files cal_rules patches, taken first.
+  BSI_AUDIT_TIMEOUT_MS=25000 node ops/audit.mjs --id=cal_rules
+   FAIL  cal_rules   25029 ms  DID NOT RUN — killed at 0 minutes without printing a verdict,
+         and its --repair put back 4 file(s): repo/modules/compliance.json,
+         repo/modules/report.json, repo/modules/training.json, repo/assets/js/app.js
+  md5sum -c: all four OK. No marker left on disk. `git status` shows no source-tree diff.
+
+PROOF, the refusal: a marker copied onto repo/modules/training.json by hand — both
+`node ops/audit.mjs` and `node ops/check.mjs` print the same refusal, name the file, print the
+command that restores it, and exit 2 without running anything.
+
+PROOF, the calibrations still calibrate with the markers in place:
+  cal_coverage 3/3 · cal_inplace 6/6 · cal_route_manifest 6/6 · cal_skeleton 8/8 ·
+  cal_honest 4/6 (unchanged — its two misses are H6e cases and are TEST-007's subject) ·
+  cal_rules 6/6 caught in 768 s, "tree restored to where it started: yes", which is the first
+  time it has finished a pass at all: at the six-minute ceiling it was killed on every one.
+  No `.calbak` left behind by any of them.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ gates/_calbak.mjs            | 112 +++++++++++++++++++++++++++++++++++
+ gates/cal_coverage.mjs       |  15 ++++-
+ gates/cal_honest.mjs         |  21 ++++++-
+ gates/cal_inplace.mjs        |  13 +++-
+ gates/cal_placeholders.mjs   |  14 ++++-
+ gates/cal_route_manifest.mjs |  21 ++++++-
+ gates/cal_rules.mjs          |  24 +++++++-
+ gates/cal_skeleton.mjs       |  22 ++++++-
+ gates/registry.mjs           |  36 ++++++++---
+ ops/audit.mjs                |  55 +++++++++++++++--
+ ops/cal_grants.mjs           |  23 ++++++-
+ ops/cal_traintile.mjs        |  25 ++++++--
+ ops/check.mjs                |  13 ++++
+ 13 files changed, 361 insertions(+), 33 deletions(-)
+ create mode 100644 gates/_calbak.mjs
+
+diff --git a/gates/_calbak.mjs b/gates/_calbak.mjs
+new file mode 100644
+index 0000000..af80946
+--- /dev/null
++++ b/gates/_calbak.mjs
+@@ -0,0 +1,112 @@
++/* gates/_calbak.mjs — the marker a calibration leaves on a file it has broken on purpose.
++   =============================================================================
++   TEST-003, 3 September 2026, and it exists because of a measured incident rather than a worry.
++   `node ops/audit.mjs` on the batch-3 tip killed four calibrations at the six-minute source
++   timeout — cal_editable, cal_integrity, cal_roundtrip, cal_rules — with SIGKILL, which no
++   handler catches, and left FOUR TRACKED FILES BROKEN in the working tree:
++
++     M gates/editable.mjs          (a duplicate line)
++     M repo/assets/js/app.js       (two breaks, from two different calibrations)
++     M repo/modules/compliance.json ("Under review F16 risk-high" in a member-facing section)
++     M repo/modules/registry.json  (a module pointed at modules/nope.json)
++
++   Three of the four had a `.calbak` beside them and one did not. The one that did not is the
++   whole argument for this file: cal_rules restores from /tmp and traps SIGINT, SIGTERM and
++   SIGHUP, and SIGKILL is none of those, so its breaks were the ones nothing could put back.
++
++   THREE THINGS, AND EACH ONE CLOSES A DIFFERENT HALF OF THAT.
++
++   1. `backup()` writes the pristine copy BESIDE THE FILE, not into /tmp. A copy in the working
++      tree is a copy the next person can see, `git status` can list, and a runner can find
++      without being told which calibration wrote it.
++
++   2. `backup()` REFUSES IF A MARKER IS ALREADY THERE. app.js came back carrying two breaks from
++      two calibrations that were running at the same time in the same lane, and the second one's
++      `.calbak` therefore held the FIRST one's break as its "pristine" copy — so restoring it
++      reinstated a break. A calibration that silently baselines somebody else's break is worse
++      than one that does not run: it reports CAUGHT for a finding nobody caused. cal_rules had
++      already worked this out for itself and refuses a dirty start; this is that rule, for every
++      file every calibration touches.
++
++   3. `repair()` is what `--repair` runs, and what ops/audit.mjs now runs for a check it kills.
++
++   AND THE RUNNERS REFUSE TO START WHILE A MARKER EXISTS (`markers()` below). A marker means a
++   source file on disk is a deliberate break, so every number taken while one is there is a
++   number about a tree nobody meant to measure.
++*/
++
++import { readFileSync, writeFileSync, existsSync, unlinkSync, readdirSync, statSync } from 'fs';
++import { join, relative } from 'path';
++
++export const MARK = '.calbak';
++
++/* Take the pristine copy. Returns the file, or throws — a calibration that cannot take a safe
++   backup must stop before it writes, not after. */
++export function backup(file) {
++  if (existsSync(file + MARK)) {
++    throw new Error(
++      'REFUSING TO BREAK ' + file + ' — ' + file + MARK + ' is already there.\n' +
++      'Another calibration is holding this file, or one was killed part-way and left its break on\n' +
++      'disk. Backing up now would capture THAT break as the pristine copy and every restore after\n' +
++      'it would reinstate it. Run the owning calibration with --repair, or restore the file from\n' +
++      'git and delete the marker, then try again.');
++  }
++  writeFileSync(file + MARK, readFileSync(file, 'utf8'));
++  return file;
++}
++
++/* Drop the marker WITHOUT restoring — for a calibration that has already put the file back its
++   own way and only needs the "this file is broken" flag cleared. Safe to call twice. */
++export function drop(file) {
++  if (existsSync(file + MARK)) { unlinkSync(file + MARK); return true; }
++  return false;
++}
++
++/* Put it back and drop the marker. Safe to call twice. */
++export function restore(file) {
++  if (existsSync(file + MARK)) {
++    writeFileSync(file, readFileSync(file + MARK, 'utf8'));
++    unlinkSync(file + MARK);
++    return true;
++  }
++  return false;
++}
++
++/* `--repair`: every file this calibration can break, put back if it is still broken. Returns the
++   ones it restored, so the caller can print a count rather than a promise. */
++export function repair(files) {
++  const done = [];
++  for (const f of files) if (restore(f)) done.push(f);
++  return done;
++}
++
++/* Every marker under the package, for the runners' refusal. Only the directories a calibration
++   is allowed to patch are walked, so node_modules and public/ cost nothing. */
++const LOOK = ['repo', 'gates', 'ops', 'netlify'];
++export function markers(root) {
++  const out = [];
++  const walk = (dir) => {
++    let entries;
++    try { entries = readdirSync(dir); } catch { return; }
++    for (const name of entries) {
++      const full = join(dir, name);
++      let st;
++      try { st = statSync(full); } catch { continue; }
++      if (st.isDirectory()) { if (name !== 'node_modules') walk(full); }
++      else if (name.endsWith(MARK)) out.push(relative(root, full));
++    }
++  };
++  for (const d of LOOK) walk(join(root, d));
++  return out.sort();
++}
++
++/* The sentence both runners print. One wording, so the two cannot drift. */
++export function refusal(found) {
++  return '\n' + found.length + ' calibration marker' + (found.length === 1 ? '' : 's') +
++    ' ' + (found.length === 1 ? 'is' : 'are') + ' on disk, which means a source file in this tree is\n' +
++    'a deliberate break somebody left behind:\n' +
++    found.map((f) => '  ' + f).join('\n') +
++    '\n\nRefusing to run. Every number taken now would be a number about a tree nobody meant to\n' +
++    'measure. Restore each one — the calibration that owns it takes --repair — and run again:\n' +
++    found.map((f) => '  cp ' + f + ' ' + f.slice(0, -MARK.length) + ' && rm ' + f).join('\n') + '\n';
++}
+diff --git a/gates/cal_coverage.mjs b/gates/cal_coverage.mjs
+index d08606f..92a8964 100644
+--- a/gates/cal_coverage.mjs
++++ b/gates/cal_coverage.mjs
+@@ -6,6 +6,7 @@
+ */
+ import { readFileSync, writeFileSync } from 'fs';
+ import { execFileSync } from 'child_process';
++import { backup, restore, repair } from './_calbak.mjs';
+ const ROOT = process.env.BSI_ROOT || '.';
+ const APP = ROOT + '/repo/assets/js/app.js';
+ const original = readFileSync(APP, 'utf8');
+@@ -14,6 +15,15 @@ const run = () => execFileSync(process.execPath, [ROOT + '/gates/coverage.mjs'],
+ const p1 = o => Number((o.match(/(\d+) P1/) || [0, 0])[1]);
+ const count = o => Number((o.match(/(\d+) uncovered/) || [0, 0])[1]);
+ 
++
++/* TEST-003, 3 September 2026 — the marker, and the way back from a run that was killed.
++   See gates/_calbak.mjs for the incident this closes. */
++if (process.argv.includes('--repair')) {
++  const done = repair([APP]);
++  console.log('repaired ' + done.length + ' file(s)' + (done.length ? ': ' + done.join(', ') : ''));
++  process.exit(0);
++}
++
+ const ANCHOR = 'function ovText(key) {';
+ const CASES = [
+   ['a phase adds an unkeyed sentence',
+@@ -38,6 +48,7 @@ try {
+   for (const [name, from, to] of CASES) {
+     const broken = original.replace(from, to);
+     if (broken === original) { console.log('  SKIP  ' + name); continue; }
++    backup(APP);
+     writeFileSync(APP, broken);
+     const out = run();
+     const expectFire = !/must NOT fire/.test(name);
+@@ -48,7 +59,7 @@ try {
+     const ok = fired === expectFire;
+     if (ok) pass++;
+     console.log('  ' + (ok ? 'PASS  ' : 'FAIL  ') + name + '  (' + count(out) + ' uncovered, ' + p1(out) + ' P1)');
+-    writeFileSync(APP, original);
++    restore(APP);
+   }
+-} finally { writeFileSync(APP, original); }
++} finally { restore(APP); writeFileSync(APP, original); }
+ console.log('\ncal_coverage ' + pass + '/' + CASES.length);
+diff --git a/gates/cal_honest.mjs b/gates/cal_honest.mjs
+index 7397136..1159d74 100644
+--- a/gates/cal_honest.mjs
++++ b/gates/cal_honest.mjs
+@@ -21,6 +21,7 @@
+ */
+ import { readFileSync, writeFileSync, existsSync, utimesSync, statSync, unlinkSync } from 'fs';
+ import { execFileSync } from 'child_process';
++import { backup as calBackup, drop as calDrop, repair as calRepair } from './_calbak.mjs';
+ import { join, dirname, resolve } from 'path';
+ import { fileURLToPath } from 'url';
+ 
+@@ -92,8 +93,23 @@ const restore = () => {
+    was then permanently red for a fabricated reason and the meta-gate had nothing to say about
+    it. A calibration that can leave the tree broken is worse than no calibration. */
+ for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP'])
+-  process.on(sig, () => { restore(); console.log('\ninterrupted — tree restored\n'); process.exit(130); });
+-process.on('uncaughtException', e => { restore(); console.error('\nthrew — tree restored\n', e); process.exit(1); });
++  process.on(sig, () => { restore(); dropMarkers(); console.log('\ninterrupted — tree restored\n'); process.exit(130); });
++process.on('uncaughtException', e => { restore(); dropMarkers(); console.error('\nthrew — tree restored\n', e); process.exit(1); });
++
++
++/* TEST-003, 3 September 2026 — THE MARKER, AND THE WAY BACK FROM A RUN THAT WAS KILLED.
++   The pristine copy is written beside each file as <file>.calbak before the first break and
++   dropped after the last, so a SIGKILL — which none of the handlers above can catch, and which
++   is exactly what ops/audit.mjs sends at its timeout — leaves a copy the next runner can find.
++   See gates/_calbak.mjs for the incident this closes. --repair is what puts them back. */
++const MARKED = [CHECKS, EXEMPT, REGISTRY, join(ROOT, 'gates/ux3.mjs')];
++if (process.argv.includes('--repair')) {
++  const done = calRepair(MARKED);
++  console.log('repaired ' + done.length + ' file(s)' + (done.length ? ': ' + done.join(', ') : ''));
++  process.exit(0);
++}
++for (const f of MARKED) calBackup(f);
++const dropMarkers = () => { for (const f of MARKED) calDrop(f); };
+ 
+ const CASES = [
+ 
+@@ -286,6 +302,7 @@ try {
+   }
+ } finally { restore(); }
+ 
++dropMarkers();
+ console.log('');
+ for (const l of lines) console.log(l);
+ console.log('\ncorpus: ' + CASES.length + ' deliberate breaks, one per assertion, each restored');
+diff --git a/gates/cal_inplace.mjs b/gates/cal_inplace.mjs
+index ea7a977..2664446 100644
+--- a/gates/cal_inplace.mjs
++++ b/gates/cal_inplace.mjs
+@@ -20,6 +20,7 @@ import { readFileSync, writeFileSync } from 'fs';
+ import { resolve, join, dirname } from 'path';
+ import { fileURLToPath } from 'url';
+ import { execFileSync } from 'child_process';
++import { backup, restore, repair } from './_calbak.mjs';
+ 
+ const HERE = dirname(fileURLToPath(import.meta.url));
+ const ROOT = process.env.BSI_ROOT || resolve(HERE, '..');
+@@ -34,6 +35,15 @@ const APP = join(ROOT, 'repo/assets/js/app.js');
+ const PAGE = join(ROOT, 'repo/assets/js/pages/events.js');
+ const GATE = join(HERE, 'inplace.mjs');
+ 
++
++/* TEST-003, 3 September 2026 — the marker, and the way back from a run that was killed.
++   See gates/_calbak.mjs for the incident this closes. */
++if (process.argv.includes('--repair')) {
++  const done = repair([APP, PAGE]);
++  console.log('repaired ' + done.length + ' file(s)' + (done.length ? ': ' + done.join(', ') : ''));
++  process.exit(0);
++}
++
+ const BREAKS = [
+   /* A TRUE duplicate, same name. The first attempt at this break added
+      `function eventFormHtml2()` and the gate stayed green — correctly, and the break was the
+@@ -96,9 +106,10 @@ for (const b of BREAKS) {
+   const original = readFileSync(b.file, 'utf8');
+   const broken = b.apply(original);
+   if (broken === original) { console.log(` SKIP  ${b.name} — the anchor is gone from ${b.file.replace(ROOT + '/', '')}`); continue; }
++  backup(b.file);
+   writeFileSync(b.file, broken);
+   const out = run();
+-  writeFileSync(b.file, original);
++  restore(b.file);
+ 
+   const lines = out.split('\n').filter((l) => /^P[12] \[/.test(l));
+   const named = lines.some((l) => l.startsWith(`P1 [${b.tag}]`) || l.startsWith(`P2 [${b.tag}]`));
+diff --git a/gates/cal_placeholders.mjs b/gates/cal_placeholders.mjs
+index 0492bcc..7c97650 100644
+--- a/gates/cal_placeholders.mjs
++++ b/gates/cal_placeholders.mjs
+@@ -10,6 +10,7 @@
+ */
+ import { readFileSync, writeFileSync } from 'fs';
+ import { execFileSync } from 'child_process';
++import { backup, restore, repair } from './_calbak.mjs';
+ 
+ const ROOT = process.env.BSI_ROOT || '.';
+ const APP = ROOT + '/repo/assets/js/app.js';
+@@ -45,6 +46,15 @@ const CASES = [
+     '"Row {row} needs an id, a label, and an address starting with https://.", { line: badRow }']
+ ];
+ 
++
++/* TEST-003, 3 September 2026 — the marker, and the way back from a run that was killed.
++   See gates/_calbak.mjs for the incident this closes. */
++if (process.argv.includes('--repair')) {
++  const done = repair([APP]);
++  console.log('repaired ' + done.length + ' file(s)' + (done.length ? ': ' + done.join(', ') : ''));
++  process.exit(0);
++}
++
+ let pass = 0;
+ try {
+   const clean = p1(run());
+@@ -52,14 +62,16 @@ try {
+   for (const [name, from, to] of CASES) {
+     const broken = original.replace(from, to);
+     if (broken === original) { console.log('  SKIP  ' + name + ' — the anchor text is not there any more'); continue; }
++    backup(APP);
+     writeFileSync(APP, broken);
+     const got = p1(run());
+     const ok = got > clean;
+     if (ok) pass++;
+     console.log('  ' + (ok ? 'CAUGHT' : 'MISSED') + '  ' + name + '  (' + clean + ' -> ' + got + ' P1)');
+-    writeFileSync(APP, original);
++    restore(APP);
+   }
+ } finally {
++  restore(APP);
+   writeFileSync(APP, original);
+ }
+ console.log('\ncal_placeholders ' + pass + '/' + CASES.length);
+diff --git a/gates/cal_route_manifest.mjs b/gates/cal_route_manifest.mjs
+index f57f037..e19ad77 100644
+--- a/gates/cal_route_manifest.mjs
++++ b/gates/cal_route_manifest.mjs
+@@ -19,6 +19,7 @@
+ */
+ import { readFileSync, writeFileSync, statSync, utimesSync } from 'fs';
+ import { execFileSync } from 'child_process';
++import { backup as calBackup, drop as calDrop, repair as calRepair } from './_calbak.mjs';
+ import { join, dirname, resolve } from 'path';
+ import { fileURLToPath } from 'url';
+ 
+@@ -37,6 +38,20 @@ const blocks = (o, id) => o.split(/\n(?=P[012] \[)/).filter(b => /^P[012] \[/.te
+ const inBlock = (o, id, ...needles) => blocks(o, id).some(b => needles.every(n => n.test(b)));
+ const ids = o => [...new Set([...o.matchAll(/^P[012] \[([A-Z0-9]+)\]/gm)].map(m => m[1]))];
+ 
++
++/* TEST-003, 3 September 2026 — THE MARKER, AND THE WAY BACK FROM A RUN THAT WAS KILLED.
++   The pristine copy is written beside each file as <file>.calbak before the first break and
++   dropped after the last, so a SIGKILL — which no handler below can catch, and which is exactly
++   what ops/audit.mjs sends at its timeout — leaves a copy the next runner can find. See
++   gates/_calbak.mjs for the incident. --repair is what puts them back. */
++if (process.argv.includes('--repair')) {
++  const done = calRepair([ROUTES, APP]);
++  console.log('repaired ' + done.length + ' file(s)' + (done.length ? ': ' + done.join(', ') : ''));
++  process.exit(0);
++}
++for (const f of [ROUTES, APP]) calBackup(f);
++const dropMarkers = () => { for (const f of [ROUTES, APP]) calDrop(f); };
++
+ const SNAP = new Map(), MTIME = new Map();
+ const snap = f => { SNAP.set(f, readFileSync(f, 'utf8')); const st = statSync(f); MTIME.set(f, [st.atime, st.mtime]); };
+ for (const f of [ROUTES, APP]) snap(f);
+@@ -47,8 +62,8 @@ const restore = () => {
+   }
+ };
+ for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP'])
+-  process.on(sig, () => { restore(); console.log('\ninterrupted — tree restored\n'); process.exit(130); });
+-process.on('uncaughtException', e => { restore(); console.error('\nthrew — tree restored\n', e); process.exit(1); });
++  process.on(sig, () => { restore(); dropMarkers(); console.log('\ninterrupted — tree restored\n'); process.exit(130); });
++process.on('uncaughtException', e => { restore(); dropMarkers(); console.error('\nthrew — tree restored\n', e); process.exit(1); });
+ 
+ /* Every mutation goes through one of these two, and both throw when nothing changed. */
+ const editRoutes = fn => {
+@@ -147,7 +162,7 @@ try {
+   finally { restore(); }
+   if (NEGATIVE.expect(nout)) { caught++; console.log('  QUIET   ' + NEGATIVE.name); }
+   else console.log('  FALSE+  ' + NEGATIVE.name + '\n          the gate reported a legitimate address as a finding.');
+-} finally { restore(); }
++} finally { restore(); dropMarkers(); }
+ 
+ console.log('\ncorpus: ' + CASES.length + ' deliberate breaks (one per assertion) and 1 negative case, each restored');
+ console.log('cal_route_manifest ' + caught + '/' + total + ' cases confirmed');
+diff --git a/gates/cal_rules.mjs b/gates/cal_rules.mjs
+index 1273b0d..30a5cc1 100644
+--- a/gates/cal_rules.mjs
++++ b/gates/cal_rules.mjs
+@@ -11,12 +11,28 @@ const REPO = join(ROOT, 'repo');
+ const GATES = join(ROOT, 'gates');
+ import { readFileSync, writeFileSync, copyFileSync } from 'fs';
+ import { execFileSync } from 'child_process';
++import { backup as calBackup, drop as calDrop, repair as calRepair } from './_calbak.mjs';
+ 
+ const JSON_C = join(REPO, 'modules/compliance.json');
+ const JSON_R = join(REPO, 'modules/report.json');
+ const JSON_T = join(REPO, 'modules/training.json');
+ const JS = join(REPO, 'assets/js/app.js');
++/* TEST-003, 3 September 2026 — A COPY IN /tmp IS A COPY NOBODY CAN FIND.
++   The four restores below are correct and stay; what they could not survive is SIGKILL, which
++   is what ops/audit.mjs sends at its timeout and what killed this file on 28 August and on the
++   batch-3 tip. Both times repo/modules/compliance.json was left carrying "Under review F16
++   risk-high" in a member-facing section, and it was the ONE of the four killed calibrations with
++   no marker beside its files — so nothing could put it back and nothing said it was broken.
++   The marker goes beside each file, `git status` shows it, both runners refuse to start while one
++   exists, and `--repair` is the way back. */
++const MARKED = [JSON_C, JSON_R, JSON_T, JS];
++if (process.argv.includes('--repair')) {
++  const done = calRepair(MARKED);
++  console.log('repaired ' + done.length + ' file(s)' + (done.length ? ': ' + done.join(', ') : ''));
++  process.exit(0);
++}
+ for (const [f, t] of [[JSON_C, '/tmp/r_c.bak'], [JSON_R, '/tmp/r_r.bak'], [JSON_T, '/tmp/r_t.bak'], [JS, '/tmp/r_js.bak']]) copyFileSync(f, t);
++const dropMarkers = () => { for (const f of MARKED) calDrop(f); };
+ const restore = () => { copyFileSync('/tmp/r_c.bak', JSON_C); copyFileSync('/tmp/r_r.bak', JSON_R); copyFileSync('/tmp/r_t.bak', JSON_T); copyFileSync('/tmp/r_js.bak', JS); };
+ 
+ /* RESTORE ON THE WAY OUT, HOWEVER THIS ENDS. Without these three lines a run killed
+@@ -24,8 +40,8 @@ const restore = () => { copyFileSync('/tmp/r_c.bak', JSON_C); copyFileSync('/tmp
+    takes longer than a Bash tool call is allowed to. It happened: report.json shipped its
+    members' welcome sentence replaced by "Compliance training, slide 37" into the working
+    tree, and only a checksum against a copy taken before the run found it. */
+-for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { restore(); process.exit(130); });
+-process.on('uncaughtException', (e) => { restore(); console.error(String(e && e.message || e)); process.exit(1); });
++for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { restore(); dropMarkers(); process.exit(130); });
++process.on('uncaughtException', (e) => { restore(); dropMarkers(); console.error(String(e && e.message || e)); process.exit(1); });
+ 
+ /* AND REFUSE A DIRTY START. The backups above are taken from whatever is on disk, so a run
+    begun on a tree a killed run left broken captures the BREAK as the pristine copy, and
+@@ -48,6 +64,9 @@ for (const [f, marker] of DIRTY) {
+     process.exit(1);
+   }
+ }
++/* AFTER the dirty check, never before it: a marker taken over a break somebody left behind would
++   hold that break as the pristine copy, which is the failure the check above exists to stop. */
++for (const f of MARKED) calBackup(f);
+ 
+ const run = () => {
+   execFileSync('python3', [join(REPO, 'scripts', 'fold_preview.py'), REPO, join(ROOT, 'preview', 'Badger_Supports_Intranet_PREVIEW.html')], { stdio: 'ignore' });
+@@ -166,4 +185,5 @@ const after = lines(run());
+ const sameAsStart = after.length === baseline.length && after.every((l, i) => l === baseline[i]);
+ console.log('\nreverted, gate reads: ' + (after.length ? after[after.length - 1] : '(nothing)'));
+ console.log('tree restored to where it started: ' + (sameAsStart ? 'yes' : 'NO — SOMETHING WAS LEFT BROKEN'));
++dropMarkers();
+ console.log(pass + '/' + cases.length + ' caught');
+diff --git a/gates/cal_skeleton.mjs b/gates/cal_skeleton.mjs
+index 58a8b54..14659e8 100644
+--- a/gates/cal_skeleton.mjs
++++ b/gates/cal_skeleton.mjs
+@@ -19,6 +19,7 @@
+ */
+ import { readFileSync, writeFileSync, statSync, utimesSync } from 'fs';
+ import { execFileSync } from 'child_process';
++import { backup as calBackup, drop as calDrop, repair as calRepair } from './_calbak.mjs';
+ import { join, dirname, resolve } from 'path';
+ import { fileURLToPath } from 'url';
+ 
+@@ -49,6 +50,21 @@ const body = o => { const i = o.search(/^\[[A-Z]/m); return i < 0 ? o : o.slice(
+ const blocks = (o, id) => body(o).split(/\n(?=P[012] \[)/).filter(b => /^P[012] \[/.test(b) && b.includes('[' + id + ']'));
+ const inBlock = (o, id, ...needles) => blocks(o, id).some(b => needles.every(n => n.test(b)));
+ 
++
++/* TEST-003, 3 September 2026 — THE MARKER, AND THE WAY BACK FROM A RUN THAT WAS KILLED.
++   The pristine copy is written beside each file as <file>.calbak before the first break and
++   dropped after the last, so a SIGKILL — which none of the handlers above can catch, and which
++   is exactly what ops/audit.mjs sends at its timeout — leaves a copy the next runner can find.
++   See gates/_calbak.mjs for the incident this closes. --repair is what puts them back. */
++const MARKED = [APP];
++if (process.argv.includes('--repair')) {
++  const done = calRepair(MARKED);
++  console.log('repaired ' + done.length + ' file(s)' + (done.length ? ': ' + done.join(', ') : ''));
++  process.exit(0);
++}
++for (const f of MARKED) calBackup(f);
++const dropMarkers = () => { for (const f of MARKED) calDrop(f); };
++
+ const SNAP = new Map(), MTIME = new Map();
+ const snap = f => { SNAP.set(f, readFileSync(f, 'utf8')); const st = statSync(f); MTIME.set(f, [st.atime, st.mtime]); };
+ snap(APP);
+@@ -63,8 +79,8 @@ const restore = () => {
+   if (dirty) { fold(); dirty = false; }
+ };
+ for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP'])
+-  process.on(sig, () => { restore(); console.log('\ninterrupted — tree restored\n'); process.exit(130); });
+-process.on('uncaughtException', e => { restore(); console.error('\nthrew — tree restored\n', e); process.exit(1); });
++  process.on(sig, () => { restore(); dropMarkers(); console.log('\ninterrupted — tree restored\n'); process.exit(130); });
++process.on('uncaughtException', e => { restore(); dropMarkers(); console.error('\nthrew — tree restored\n', e); process.exit(1); });
+ 
+ /* Every mutation goes through this, and it throws when nothing changed — a regex that quietly
+    matches nothing gives a calibration reporting MISSED for a reason with nothing to do with
+@@ -192,7 +208,7 @@ try {
+     if (n.expect(out)) { caught++; console.log('  QUIET   ' + n.name); }
+     else console.log('  FALSE+  ' + n.name + '\n          the gate reported something it should have stayed quiet about.');
+   }
+-} finally { restore(); }
++} finally { restore(); dropMarkers(); }
+ 
+ console.log('\ncorpus: ' + CASES.length + ' deliberate breaks (one per assertion) and ' + NEGATIVES.length + ' negative cases, each restored and refolded');
+ console.log('cal_skeleton ' + caught + '/' + total + ' cases confirmed');
+diff --git a/gates/registry.mjs b/gates/registry.mjs
+index adf8e2c..8778059 100644
+--- a/gates/registry.mjs
++++ b/gates/registry.mjs
+@@ -15,12 +15,27 @@
+      file         relative to the package root
+      dir          "gates" or "ops"
+      dimension    contract · content · safety · layout · a11y · behaviour · honesty
+-     browser      true if it imports playwright. Browser checks run serially; two Playwright
+-                  runs against one mutable root tear each other's preview down.
++     browser      true if a Playwright run happens under this check — whether it imports
++                  playwright itself or SPAWNS a gate that does. Browser checks run serially;
++                  two Playwright runs against one mutable root tear each other's preview down.
++                  CORRECTED 3 September 2026 (TEST-003). It had been read as "imports
++                  playwright", so six calibrations that spawn a browser gate several times over
++                  were filed as source checks: they ran six at a time in the parallel lane, on
++                  one mutable tree, each patching a source file and refolding the preview under
++                  the others. Measured on the batch-3 tip — repo/assets/js/app.js came back
++                  carrying breaks from TWO calibrations at once, so one of them had captured the
++                  other's break as its "pristine" copy. The same misfiling gave them the source
++                  timeout of six minutes, and cal_editable, cal_integrity, cal_roundtrip and
++                  cal_rules were all SIGKILLed at it, on every pass, having proved nothing.
++                  The field's meaning has not changed; what it is for is serialising Playwright
++                  against one tree, and that is as true through a child process as in-process.
+      calibration  the file that breaks this check on purpose and confirms it notices, or null.
+                   A check nobody has broken on purpose is a check nobody has tested.
+      tier         1 = every change · 2 = the audit pass
+      broken       false, or the reason it cannot run.
++     timeoutMs    optional. What ops/audit.mjs kills this check at, when neither the source
++                  ceiling (six minutes) nor the browser one (twenty) fits. Added 3 September
++                  2026 with TEST-003; a row that sets it says why, with the measurement.
+ 
+    THE `probe` DIMENSION WAS RETIRED ON 18 AUGUST 2026, AND WITH IT 101 ROWS.
+    Not on taste — on measurement. Twenty-four rows were sampled by running them through
+@@ -101,20 +116,25 @@ export const CHECKS = [
+   { id: "honest",            file: "gates/honest.mjs",             dir: "gates",   dimension: "honesty",     browser: false,   calibration: "cal_honest.mjs",    tier: 2, broken: false },
+   { id: "cal_coverage",      file: "gates/cal_coverage.mjs",       dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+   { id: "cal_drift",         file: "gates/cal_drift.mjs",          dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+-  { id: "cal_editable",      file: "gates/cal_editable.mjs",       dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
++  { id: "cal_editable",      file: "gates/cal_editable.mjs",       dir: "gates",   dimension: "honesty",     browser: true,    calibration: null,                tier: 2, broken: false },
+   { id: "cal_honest",        file: "gates/cal_honest.mjs",         dir: "gates",   dimension: "honesty",     browser: true,    calibration: null,                tier: 2, broken: false },
+   { id: "cal_inplace",       file: "gates/cal_inplace.mjs",        dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+-  { id: "cal_integrity",     file: "gates/cal_integrity.mjs",      dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
++  { id: "cal_integrity",     file: "gates/cal_integrity.mjs",      dir: "gates",   dimension: "honesty",     browser: true,    calibration: null,                tier: 2, broken: false },
+   { id: "cal_norevert",      file: "gates/cal_norevert.mjs",       dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+   { id: "cal_parity",        file: "gates/cal_parity.mjs",         dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+   { id: "cal_placeholders",  file: "gates/cal_placeholders.mjs",   dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+   { id: "cal_portready",     file: "gates/cal_portready.mjs",      dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+   { id: "cal_security",      file: "gates/cal_security.mjs",       dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+-  { id: "cal_quiz",          file: "gates/cal_quiz.mjs",           dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+-  { id: "cal_render",        file: "gates/cal_render.mjs",         dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+-  { id: "cal_roundtrip",     file: "gates/cal_roundtrip.mjs",      dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
++  { id: "cal_quiz",          file: "gates/cal_quiz.mjs",           dir: "gates",   dimension: "honesty",     browser: true,    calibration: null,                tier: 2, broken: false },
++  { id: "cal_render",        file: "gates/cal_render.mjs",         dir: "gates",   dimension: "honesty",     browser: true,    calibration: null,                tier: 2, broken: false },
++  /* MEASURED, NOT PICKED. gates/roundtrip.mjs is 120 s on this machine and this calibration
++     runs it once per case over seven cases, refolding the 6 MB preview either side of each
++     break — so the whole pass is a quarter of an hour of real work and the twenty-minute
++     browser ceiling leaves it no margin at all. `timeoutMs` says so here rather than in the
++     runner, because it is a fact about this check. */
++  { id: "cal_roundtrip",     file: "gates/cal_roundtrip.mjs",      dir: "gates",   dimension: "honesty",     browser: true,    calibration: null,                tier: 2, broken: false, timeoutMs: 30 * 60 * 1000 },
+   { id: "cal_route_manifest", file: "gates/cal_route_manifest.mjs", dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+-  { id: "cal_rules",         file: "gates/cal_rules.mjs",          dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
++  { id: "cal_rules",         file: "gates/cal_rules.mjs",          dir: "gates",   dimension: "honesty",     browser: true,    calibration: null,                tier: 2, broken: false },
+   { id: "cal_skeleton",      file: "gates/cal_skeleton.mjs",       dir: "gates",   dimension: "honesty",     browser: true,    calibration: null,                tier: 2, broken: false },
+ ];
+ 
+diff --git a/ops/audit.mjs b/ops/audit.mjs
+index 50bf9fd..10ebf7a 100644
+--- a/ops/audit.mjs
++++ b/ops/audit.mjs
+@@ -49,7 +49,7 @@
+    themselves are all registered below under `honesty` and run as part of the pass.
+ */
+ import { existsSync, readFileSync, writeFileSync } from 'fs';
+-import { spawn } from 'child_process';
++import { spawn, execFileSync } from 'child_process';
+ import { join, dirname, resolve } from 'path';
+ import { fileURLToPath } from 'url';
+ 
+@@ -70,6 +70,20 @@ for (const must of ['gates/registry.mjs', 'repo', 'netlify']) {
+ 
+ const { CHECKS, DIMENSIONS } = await import('file://' + join(PKG, 'gates/registry.mjs'));
+ const { fingerprint } = await import('file://' + join(PKG, 'gates/_calfp.mjs'));
++const { markers, refusal } = await import('file://' + join(PKG, 'gates/_calbak.mjs'));
++
++/* TEST-003 · IT REFUSES TO START WHILE A CALIBRATION MARKER IS ON DISK. 3 September 2026.
++   A `.calbak` beside a source file means that file is currently a deliberate break — either a
++   calibration is running right now, or one was killed and left one behind. This runner did the
++   second thing to itself: it SIGKILLed four calibrations at their timeout and left app.js,
++   compliance.json, registry.json and gates/editable.mjs broken, and the next run would have
++   measured that tree and reported the findings as the site's.
++   Above every plan and every flag, because there is no useful subset of this pass to run on a
++   tree nobody meant to measure. */
++{
++  const found = markers(PKG);
++  if (found.length) { console.error(refusal(found)); process.exit(2); }
++}
+ 
+ const argv = process.argv.slice(2);
+ const arg = name => {
+@@ -115,8 +129,17 @@ const ONLY_DIM = typeof arg('dimension') === 'string' ? arg('dimension') : null;
+ const ONLY_ID = typeof arg('id') === 'string' ? arg('id') : null;
+ const LANES = Number(process.env.BSI_AUDIT_LANES || 6);
+ /* Browser checks are minutes, source checks are seconds. A flat ceiling either kills
+-   verify_v8 or lets a hung source check sit there for a third of an hour. */
+-const TIMEOUT = c => Number(process.env.BSI_AUDIT_TIMEOUT_MS || (c.browser ? 20 * 60 * 1000 : 6 * 60 * 1000));
++   verify_v8 or lets a hung source check sit there for a third of an hour.
++   AND A ROW MAY NAME ITS OWN, 3 September 2026 (TEST-003). Two calibrations run a whole browser
++   gate once per case: gates/cal_rules.mjs drives gates/rules.mjs eight times (a baseline, six
++   breaks and a final read) at about a minute and a half each, and gates/cal_roundtrip.mjs drives
++   the thirteen-flow persistence suite seven times, refolding the 6 MB preview between each. Both
++   were being killed at the SOURCE ceiling of six minutes, on every pass, and reported as DID NOT
++   RUN — which is honest and is also a calibration nobody has run since. Correcting `browser`
++   below gives them twenty; `timeoutMs` in gates/registry.mjs is what says a particular check
++   needs more than that, in the file that already holds everything else about it. */
++const TIMEOUT = c => Number(process.env.BSI_AUDIT_TIMEOUT_MS || c.timeoutMs
++  || (c.browser ? 20 * 60 * 1000 : 6 * 60 * 1000));
+ 
+ /* ------------------------------------------------------------------------------ the plan
+    Tier 2 is the pass. --id is an EXPLICIT selection and overrides the tier filter, so
+@@ -225,8 +248,32 @@ function runOne(c) {
+    nothing. Kept in step with the requirement ops/check.mjs already enforces on tier 1. */
+ const RAN = /\d+ findings|\d+ P0|no findings|uncovered|\d+\/\d+ cases (?:confirmed|fired)|\d+ passed, \d+ failed|^\s*cal_\w+ \d+\/\d+/m;
+ 
++/* TEST-003 · WHAT A KILL LEAVES BEHIND, PUT BACK BY THE RUNNER THAT DID THE KILLING.
++   3 September 2026. A calibration breaks a tracked source file on purpose and restores it on the
++   way out; SIGKILL means there is no way out. Four of them were killed here on 28 August and
++   again on the batch-3 tip, and four tracked files stayed broken until somebody ran `git status`.
++   The runner knows which file it killed, so it is the thing that should ask for the repair —
++   every calibration takes `--repair`, and one that does not simply prints nothing and costs a
++   second. What was restored is reported UNDER THE KILLED CHECK'S OWN NAME, because "it did not
++   run" and "it did not run and left the tree broken" are different facts. */
++function repairAfterKill(c) {
++  try {
++    const out = execFileSync(process.execPath, [join(PKG, c.file), '--repair'], {
++      cwd: PKG, env: { ...process.env, BSI_ROOT: PKG }, encoding: 'utf8',
++      stdio: ['ignore', 'pipe', 'pipe'], timeout: 60000,
++    });
++    const m = /repaired (\d+) file\(s\)([^\n]*)/.exec(out);
++    if (!m) return '';
++    return Number(m[1]) ? ', and its --repair put back ' + m[1] + ' file(s)' + m[2]
++                        : ', and its --repair found nothing left broken';
++  } catch (e) {
++    return ', and its --repair could not run (' + String((e && e.message) || e).split('\n')[0].slice(0, 80) + ')';
++  }
++}
++
+ function classify(c, out, ms, code, killed) {
+-  if (killed) return { ...c, state: 'DID NOT RUN', ms, out, why: 'killed at ' + Math.round(TIMEOUT(c) / 60000) + ' minutes without printing a verdict' };
++  if (killed) return { ...c, state: 'DID NOT RUN', ms, out,
++    why: 'killed at ' + Math.round(TIMEOUT(c) / 60000) + ' minutes without printing a verdict' + repairAfterKill(c) };
+   if (!out.trim()) return { ...c, state: 'DID NOT RUN', ms, out, why: 'it printed nothing at all, which is what a check that never started looks like' };
+   const p0 = Number((out.match(/(\d+)\s+P0/) || [0, 0])[1]);
+   const p1 = Number((out.match(/(\d+)\s+P1/) || [0, 0])[1]);
+diff --git a/ops/cal_grants.mjs b/ops/cal_grants.mjs
+index cd22f00..3bb565e 100644
+--- a/ops/cal_grants.mjs
++++ b/ops/cal_grants.mjs
+@@ -14,6 +14,7 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import url from "node:url";
++import { backup as calBackup, drop as calDrop, repair as calRepair } from "../gates/_calbak.mjs";
+ import { execFileSync, spawn } from "node:child_process";
+ 
+ const HERE = path.dirname(url.fileURLToPath(import.meta.url));
+@@ -86,9 +87,25 @@ const BREAKS = [
+     expect: /identical to the backend's/i },
+ ];
+ 
++
++/* TEST-003, 3 September 2026 — THE MARKER, AND THE WAY BACK FROM A RUN THAT WAS KILLED.
++   The pristine copy is written beside each file as <file>.calbak before the break and dropped
++   after the restore, so a run killed part-way — SIGKILL is what ops/audit.mjs sends at its
++   timeout, and no handler catches it — leaves a copy the next runner can find. See
++   gates/_calbak.mjs for the incident this closes. --repair is what puts them back. */
++const MARKED = [API, GRANTS, PEOPLE, APP];
++if (process.argv.includes("--repair")) {
++  const done = calRepair(MARKED);
++  console.log("repaired " + done.length + " file(s)" + (done.length ? ": " + done.join(", ") : ""));
++  process.exit(0);
++}
++
+ const originals = new Map();
+-const save = (f) => { if (!originals.has(f)) originals.set(f, fs.readFileSync(f, "utf8")); };
+-const restoreAll = () => { for (const [f, s] of originals) fs.writeFileSync(f, s); };
++/* The marker is taken on EVERY break, not only the first one that touches a file: the
++   previous iteration dropped it when it restored, and a second break with no marker is a
++   second break a kill could leave behind. calBackup() refuses if one is already there. */
++const save = (f) => { if (!originals.has(f)) originals.set(f, fs.readFileSync(f, "utf8")); calBackup(f); };
++const restoreAll = () => { for (const [f, s] of originals) { fs.writeFileSync(f, s); calDrop(f); } };
+ 
+ async function withServer(fn) {
+   const child = spawn("node", [path.join(HERE, "dev.mjs"), "--seed"], {
+@@ -127,7 +144,7 @@ let caught = 0;
+ for (const b of BREAKS) {
+   save(b.file);
+   const broken = b.apply(originals.get(b.file));
+-  if (broken === originals.get(b.file)) { console.log(` SKIP  ${b.name} — the code it breaks is not there any more`); continue; }
++  if (broken === originals.get(b.file)) { calDrop(b.file); console.log(` SKIP  ${b.name} — the code it breaks is not there any more`); continue; }
+   fs.writeFileSync(b.file, broken);
+ 
+   const r = await withServer(async () => runSuite());
+diff --git a/ops/cal_traintile.mjs b/ops/cal_traintile.mjs
+index 96e7b31..f2d5e34 100644
+--- a/ops/cal_traintile.mjs
++++ b/ops/cal_traintile.mjs
+@@ -19,6 +19,7 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import url from "node:url";
++import { backup as calBackup, drop as calDrop, repair as calRepair } from "../gates/_calbak.mjs";
+ import { execFileSync, spawn } from "node:child_process";
+ 
+ const HERE = path.dirname(url.fileURLToPath(import.meta.url));
+@@ -68,9 +69,25 @@ const BREAKS = [
+   },
+ ];
+ 
++
++/* TEST-003, 3 September 2026 — THE MARKER, AND THE WAY BACK FROM A RUN THAT WAS KILLED.
++   The pristine copy is written beside each file as <file>.calbak before the break and dropped
++   after the restore, so a run killed part-way — SIGKILL is what ops/audit.mjs sends at its
++   timeout, and no handler catches it — leaves a copy the next runner can find. See
++   gates/_calbak.mjs for the incident this closes. --repair is what puts them back. */
++const MARKED = [TRAINING, DERIVED, path.join(ROOT, "repo/modules/training.json")];
++if (process.argv.includes("--repair")) {
++  const done = calRepair(MARKED);
++  console.log("repaired " + done.length + " file(s)" + (done.length ? ": " + done.join(", ") : ""));
++  process.exit(0);
++}
++
+ const originals = new Map();
+-const save = (f) => { if (!originals.has(f)) originals.set(f, fs.readFileSync(f, "utf8")); };
+-const restoreAll = () => { for (const [f, s] of originals) fs.writeFileSync(f, s); };
++/* The marker is taken on EVERY break, not only the first one that touches a file: the
++   previous iteration dropped it when it restored, and a second break with no marker is a
++   second break a kill could leave behind. calBackup() refuses if one is already there. */
++const save = (f) => { if (!originals.has(f)) originals.set(f, fs.readFileSync(f, "utf8")); calBackup(f); };
++const restoreAll = () => { for (const [f, s] of originals) { fs.writeFileSync(f, s); calDrop(f); } };
+ 
+ async function withServer(fn) {
+   const child = spawn("node", [path.join(HERE, "dev.mjs"), "--seed"], {
+@@ -123,10 +140,10 @@ for (const b of BREAKS) {
+   let broken;
+   if (b.mutate) broken = b.mutate(src);
+   else {
+-    if (!src.includes(b.from)) { console.log(` SKIP  ${b.name} — the code it breaks is not there any more`); continue; }
++    if (!src.includes(b.from)) { calDrop(b.file); console.log(` SKIP  ${b.name} — the code it breaks is not there any more`); continue; }
+     broken = src.replace(b.from, b.to);
+   }
+-  if (broken === src) { console.log(` SKIP  ${b.name} — the break changed nothing`); continue; }
++  if (broken === src) { calDrop(b.file); console.log(` SKIP  ${b.name} — the break changed nothing`); continue; }
+   fs.writeFileSync(b.file, broken);
+ 
+   /* A break in the site's JSON is a break in build_public's INPUT, so running the rig would
+diff --git a/ops/check.mjs b/ops/check.mjs
+index c5a8807..ed5a2e4 100644
+--- a/ops/check.mjs
++++ b/ops/check.mjs
+@@ -251,6 +251,19 @@ const line = (ok, label, detail = "") => {
+   console.log(`${ok ? "  ok  " : " FAIL "} ${label}${detail ? `  — ${detail}` : ""}`);
+ };
+ 
++/* TEST-003 · IT REFUSES TO START WHILE A CALIBRATION MARKER IS ON DISK. 3 September 2026.
++   A `.calbak` beside a source file means that file is a deliberate break right now — a
++   calibration is running, or one was killed and left one behind. ops/audit.mjs did the second
++   thing to itself on the batch-3 tip and left four tracked files broken, including a
++   member-facing section of repo/modules/compliance.json. This run builds the published output
++   from those files, so a run started over a marker would audit and publish a break. The same
++   refusal, from the same sentence, in both runners. */
++{
++  const { markers, refusal } = await import("file://" + path.join(PKG, "gates", "_calbak.mjs"));
++  const found = markers(PKG);
++  if (found.length) { console.error(refusal(found)); process.exit(2); }
++}
++
+ console.log(`\nChecking everything — ${LIVE ? "against the deployed site" : "on this machine, no deploy"}`);
+ console.log("=".repeat(66));
+ 
+-- 
+2.43.0
+

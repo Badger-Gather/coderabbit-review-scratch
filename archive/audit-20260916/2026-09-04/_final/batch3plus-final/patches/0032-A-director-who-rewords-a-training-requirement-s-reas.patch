@@ -1,0 +1,244 @@
+From 84c054daf4d3edda68bd5510d27e10c0f2bf51d4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 20:57:37 +0000
+Subject: [PATCH 32/92] A director who rewords a training requirement's reason
+ now changes the sentence members actually read.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+IA-L30. The reason under each step lived in two layers. The training plan carries a
+`note` per requirement, which the admin training pane edits; the page drew it through
+ed("req:<id>:note", …), which is a page wording override stored in a different place
+and preferred over the plan's. The pane cannot see that layer, so a director who
+reworded a note there changed a sentence nobody was reading, and neither screen said
+anything about the other. Three requirements — brand, skills-guide and ai-use — were
+carrying one.
+
+The plan is the source. The page renders it. An override that already exists is copied
+into the plan once and its key removed, in both halves, and the override WINS on the
+way in because it is the sentence that was on screen — copying it forward is what keeps
+the page reading the same words tomorrow. That is the shape DATA-002's wholesale
+migration takes, for the same reason: a layer nobody can see is worse than either layer
+on its own. Both migrations run as maintenance, so a member opening the training page
+still leaves no row in the edit log.
+
+Reproduced: out/w6/probes/item05_reqnote.mjs against the folded preview — 3 passed,
+2 failed, naming `req:brand:note req:skills-guide:note req:ai-use:note` as live editable
+keys on #/module/training.
+Fixed: the same probe, 5 passed, 0 failed — the reason is still under every step, no
+element carries the key, no renderer composes it, and the generated copy index does not
+offer it.
+Proof, server: a new leg in ops/suite_lists.mjs against a throwaway database, 7 more
+assertions — the page's words become the plan's note, the override key is gone, the rest
+of the wording store is untouched, the copy counts zero writes inside trackWrites, a
+second read moves nothing, and what the pane then saves is what the page will render.
+Mutation: dropped the adopt call from readPlan() — 64 passed, 3 failed, the override
+still in the store and the plan still holding its own words. Putting the ed() call back
+reproduces the client half at 3 passed, 2 failed.
+gates/render.mjs no findings, 2149 keys; parity clean; coverage 265 P1, placeholders
+2 P1, inplace 6 P1 — unchanged from a3ca766.
+
+Both halves: yes. netlify/actions/training.mjs's readPlan() and the Mock's store(), the
+same rule in the same words, one writing through asMaintenance and the other through
+quietPut.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/training.mjs | 46 ++++++++++++++++++++++++++-
+ ops/suite_lists.mjs          | 60 +++++++++++++++++++++++++++++++++++-
+ repo/assets/js/app.js        | 37 ++++++++++++++++++++--
+ 3 files changed, 139 insertions(+), 4 deletions(-)
+
+diff --git a/netlify/actions/training.mjs b/netlify/actions/training.mjs
+index 3f8b990..cb77376 100644
+--- a/netlify/actions/training.mjs
++++ b/netlify/actions/training.mjs
+@@ -380,9 +380,53 @@ async function ensureBuiltInTraining() {
+   if (changed) await asMaintenance(() => kvSet("training_plan", plan));
+ }
+ 
++/* IA-L30, 3 September 2026 — A REQUIREMENT'S NOTE LIVED IN TWO LAYERS AND NOW LIVES IN ONE.
++ *
++ * The plan row carried a `note` and repo/assets/js/app.js drew it through
++ * ed("req:<id>:note", …), which is a page WORDING OVERRIDE stored in the `overrides` bucket
++ * and preferred over whatever the plan said. The training pane reads the plan and cannot see
++ * that layer at all, so a director editing the note there changed a sentence no member was
++ * reading — and neither screen said a word about the other. THE PLAN IS THE SOURCE.
++ *
++ * Any override that already exists is COPIED INTO THE PLAN ONCE and the override key removed.
++ * The override WINS on the way in, deliberately: it is the sentence that was actually on
++ * screen, so copying it forward is what keeps the page reading the same words tomorrow.
++ * Exactly the shape DATA-002's wholesale-copy migration takes, and for the same reason —
++ * a second layer nobody can see is worse than either layer on its own.
++ *
++ * INSIDE asMaintenance(), and CALLED FROM readPlan(), which is on an ordinary member's read:
++ * a write on a read must not put a row in the edit log (netlify/lib/db.mjs's own header).
++ * Idempotent by construction — once the keys are gone there is nothing to move. */
++async function adoptReqNoteOverrides(plan) {
++  const ov = await kvGet("overrides", null);
++  const text = ov && ov.text;
++  if (!text || typeof text !== "object") return false;
++  const keys = Object.keys(text).filter((k) => /^req:.+:note$/.test(k));
++  if (!keys.length) return false;
++  let changed = false;
++  for (const k of keys) {
++    const id = k.slice(4, -5);
++    const body = text[k];
++    /* isSafeKey for the same reason mergeBucket() has it: this id comes out of a stored map
++       and is about to become a property name on the plan. */
++    if (isSafeKey(id) && body != null && String(body).trim()) {
++      plan[id] = Object.assign({}, plan[id] || {}, { note: String(body) });
++      changed = true;
++    }
++    delete text[k];
++  }
++  await asMaintenance(async () => {
++    await kvSet("overrides", ov);
++    if (changed) await kvSet("training_plan", plan);
++  });
++  return changed;
++}
++
+ const readPlan = async () => {
+   await ensureBuiltInTraining();
+-  return (await kvGet("training_plan", {})) || {};
++  const plan = (await kvGet("training_plan", {})) || {};
++  await adoptReqNoteOverrides(plan);
++  return plan;
+ };
+ const readCustom = () => kvGet("training_custom", []);
+ 
+diff --git a/ops/suite_lists.mjs b/ops/suite_lists.mjs
+index 5c1573c..58071d9 100644
+--- a/ops/suite_lists.mjs
++++ b/ops/suite_lists.mjs
+@@ -1,4 +1,6 @@
+-/* DATA-002 — the file wins, and the editor writes only differences.
++/* Two layers where there should be one — DATA-002 and IA-L30.
++ *
++ * DATA-002 — the file wins, and the editor writes only differences.
+  *
+  * His ruling, 3 September 2026. Until today `adminSaveContacts`, `adminSaveLinks` and
+  * `adminSaveWorkshops` each stored the WHOLE list and the client replaced the shipped file
+@@ -297,5 +299,61 @@ for (const [kind, oldKey, field, wrap] of SEEDS) {
+         `${seen} write(s) were counted, so a member opening a page would be logged as editing`);
+ }
+ 
++/* ============= C · IA-L30 · A REQUIREMENT'S NOTE, IN ONE LAYER INSTEAD OF TWO =============
++ *
++ * The plan row carried a `note` and the page drew it through a `req:<id>:note` WORDING
++ * OVERRIDE stored in the `overrides` bucket, which won. The training pane reads the plan and
++ * cannot see that layer, so a director editing the note there changed a sentence no member was
++ * reading. The plan is the source now; an override that exists is copied into it once and the
++ * key removed. Same database as leg B, and for the same reason: the override has to already BE
++ * in the store, and nothing on this site writes one there any more. */
++console.log("\n  C · a requirement's note, copied out of the page layer into the plan");
++{
++  const { trainingRoutes } = await import("../netlify/actions/training.mjs");
++  const { trackWrites, writesSeen } = await import("../netlify/lib/db.mjs");
++  const ID = "compliance";
++  const WORDS = "The words only the page could see.";
++
++  await kvSet("training_plan", { [ID]: { note: "the plan's own note", assign: {} } });
++  await kvSet("overrides", { text: { ["req:" + ID + ":note"]: WORDS, "app:home:title": "Home" },
++                             links: {}, icons: {}, styles: {}, blocks: {} });
++  /* A person to read a plan for. `trainingPlan` resolves one, and the route is tier user. */
++  const { sql } = await import("../netlify/lib/db.mjs");
++  await sql`INSERT INTO people (username, name, profile, active)
++            VALUES (${USER}, ${"Demo Director"}, ${JSON.stringify({ area: "" })}, TRUE)
++            ON CONFLICT (username) DO NOTHING`;
++
++  const seen = await trackWrites(async () => {
++    await trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
++    return writesSeen();
++  });
++  const plan = await kvGet("training_plan", {});
++  const ov = await kvGet("overrides", {});
++  check("the page's note is now the plan's note", (plan[ID] || {}).note === WORDS,
++        JSON.stringify(plan[ID]));
++  check("the page override is gone", !((ov.text || {})["req:" + ID + ":note"]),
++        JSON.stringify(Object.keys(ov.text || {})));
++  check("nothing else in the wording store was touched", (ov.text || {})["app:home:title"] === "Home",
++        JSON.stringify(ov.text));
++  check("copying it left no row in the edit log", seen === 0,
++        `${seen} write(s) were counted, so a member opening the training page would be logged`);
++
++  await trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
++  const plan2 = await kvGet("training_plan", {});
++  check("a second read moves nothing and changes nothing",
++        JSON.stringify(plan2) === JSON.stringify(plan));
++
++  /* AND THE PANE CAN NOW SEE IT. That is the whole point: adminSaveTrainingPlan writes the
++     same field the page reads, so the two screens are looking at one sentence. */
++  await trainingRoutes.adminSaveTrainingPlan.run({
++    body: { plan: { [ID]: { note: "reworded in the pane" } } }, session: { u: USER, a: true } });
++  const after = await trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
++  check("what the pane saves is what the page will render",
++        ((after.plan || {})[ID] || {}).note === "reworded in the pane",
++        JSON.stringify((after.plan || {})[ID]));
++  check("and it did not resurrect the page override",
++        !(((await kvGet("overrides", {})).text || {})["req:" + ID + ":note"]));
++}
++
+ console.log(`\n${pass} passed, ${fail} failed`);
+ process.exitCode = fail ? 1 : 0;
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 6b7354c..36dd054 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -4969,6 +4969,32 @@
+       Object.keys(s.plan).forEach(function (id) {
+         if (s.plan[id] && s.plan[id].fromRoster) delete s.plan[id];
+       });
++      /* IA-L30, 3 September 2026 — A REQUIREMENT'S NOTE LIVED IN TWO LAYERS AND NOW LIVES IN
++         ONE. The training plan carried a `note` and the page carried a `req:<id>:note` wording
++         override on top of it; the page preferred the override, and the admin pane could not
++         see it, so a director editing the note in the pane changed a sentence no member was
++         reading. The PLAN is the source. Any override that exists is copied into the plan once
++         — it is what was on screen, so it wins — and the override key is removed, exactly the
++         shape DATA-002's wholesale migration takes. Twin in netlify/actions/training.mjs.
++         quietPut, not put: this runs on an ordinary read and must not put a row in the edit
++         log for the crime of opening a page. */
++      (function () {
++        var ovText = (s.overrides && s.overrides.text) || null;
++        if (!ovText) return;
++        var moved = 0;
++        Object.keys(ovText).forEach(function (k) {
++          var m = /^req:(.+):note$/.exec(k);
++          if (!m || !isSafeKey(m[1])) return;
++          var body = ovText[k];
++          if (body != null && String(body).trim()) {
++            s.plan[m[1]] = s.plan[m[1]] || {};
++            s.plan[m[1]].note = String(body);
++          }
++          delete ovText[k];
++          moved++;
++        });
++        if (moved) quietPut(s);
++      })();
+       s.customReqs = s.customReqs || [];
+       if (!s.events) s.events = seedEvents();
+       /* ===== EVW-2, 24 August 2026 — THE MOCK HAD NO WEEKLY MEETINGS AT ALL.
+@@ -27091,8 +27117,15 @@
+       '<div class="item-body"><div class="item-head">' + ed("req:" + r.id + ":title", r.title, "h3") +
+       (stateWord ? '<span class="req-state st-' + state + '">' + stateWord + "</span>" : "") + "</div>" +
+       /* ONE REASON PER STEP — D15. The requirement's own note is that reason and it carries the
+-         class the path styles; nothing else is added beside it. */
+-      (r.note && !brief ? ed("req:" + r.id + ":note", r.note, "p", "step-reason") : "") +
++         class the path styles; nothing else is added beside it.
++         IA-L30, 3 September 2026 — IT IS THE PLAN'S NOTE AND NOTHING ELSE. This was
++         ed("req:<id>:note", …), which put a page wording override on top of the plan row and
++         made the page prefer it. The admin pane cannot see that layer, so a director editing
++         the note there changed a sentence no member was reading, and neither screen said so.
++         The plan is the source; this renders it. Editing it is the training pane's job, which
++         is where the due date and the assignment already live. Any override that existed has
++         been copied into the plan by the migration in both halves. */
++      (r.note && !brief ? '<p class="step-reason">' + esc(r.note) + "</p>" : "") +
+       (function () {
+         /* No due line at all rather than an empty one — item 15, the wrapper goes with the
+            words.
+-- 
+2.43.0
+

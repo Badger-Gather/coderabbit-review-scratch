@@ -1,0 +1,240 @@
+From e14b6d8a9dcafc1d0b63f20effd9c02b12ede2fb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 17:21:47 +0000
+Subject: [PATCH 08/92] Merging two accounts no longer leaves the absorbed
+ person's photo and remembered devices in the database.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+DATA-004. `kv` has no foreign key to `people` and cannot have one — it is a key/value table
+whose keys are strings — so the merge's `DELETE FROM people` cascade never reached two kinds
+of row. `photo:<absorbed>` was up to 24,000 characters of somebody's face sitting under a
+name the site no longer knows: unreachable, because every reader keys on people.username, and
+never swept, because nothing sweeps kv by name. `rem:<hash>` was a remembered device for an
+account that no longer exists — already dead to `resume`, and a dead credential that survives
+is still a credential in a copy of the database.
+
+Inside the merge now: the photo MOVES to the kept account when that account has none — the
+merge already fills empty fields from the absorbed record and a photo is one more of them —
+and is deleted otherwise, because a second face for one person is not a fallback. The
+remember tokens are swept by the account named INSIDE the row, because the key is a hash of
+the token and nothing about it can be matched on. The reply says which of the two happened to
+the photo and how many devices were swept.
+
+The comment above the delete claimed cascades took the remember tokens. They are not rows in
+`sessions`; they never cascaded, and the sentence read as though the job was done. Corrected
+in place.
+
+Both halves: netlify/actions/people.mjs and repo/assets/js/app.js's own adminMergePeople.
+
+Reproduced: seven new cases in ops/suite_safety.mjs against ops/dev.mjs, with the block
+removed — 167 passed, 3 failed, the merge reporting `"photo":"","remembered":0` and the kept
+account coming back from `directory` with 0 characters of photo. After: 170 passed, 0 failed,
+including the other branch — a kept account that already has a photo keeps its own.
+Mock: out/batch3/probes/item08_mockleftovers.mjs — 6 passed, 0 failed. Mutation: the photo
+branch made unreachable and the token sweep emptied — 3 passed, 3 failed, under the same
+three names.
+The `kv` rows are read back through the site rather than through SQL, and the suite says
+which of the two assertions actually discriminates: the photo does, through `directory`; the
+remember row cannot, because nothing on the site can see one and `resume` refuses a merged
+account's token either way. What the sweep is for is a copy of the database, and the count on
+the merge's own reply is what says it ran.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/people.mjs | 38 +++++++++++++++++--
+ ops/suite_safety.mjs       | 76 ++++++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js      | 20 +++++++++-
+ 3 files changed, 130 insertions(+), 4 deletions(-)
+
+diff --git a/netlify/actions/people.mjs b/netlify/actions/people.mjs
+index 059765b..87b288e 100644
+--- a/netlify/actions/people.mjs
++++ b/netlify/actions/people.mjs
+@@ -8,7 +8,7 @@
+ 
+ import { sql } from "../lib/db.mjs";
+ import { GRANTS, knownGrant, grantsOf } from "../lib/grants.mjs";
+-import { kvGet, kvSet, kvPrefix, acadYear, shownName, rosterNameOf, nameKey, sixDigitCode,
++import { kvGet, kvSet, kvDel, kvPrefix, acadYear, shownName, rosterNameOf, nameKey, sixDigitCode,
+          AREA_IDS, AREA_FIELD, AREA_TITLE_LIST, areaId, areaOf, areaFromWord,
+          areaTitle } from "../lib/store.mjs";
+ import { makeCredential, aliasesFor, resetCodeExpiry } from "../lib/auth.mjs";
+@@ -471,7 +471,7 @@ export const peopleRoutes = {
+          session would be deleted underneath the request that asked for it. */
+       if (absorb === session.u) return no("That is the account you are signed in with. Sign in as the one you are keeping first.");
+ 
+-      const moved = { progress: 0, prefs: 0, grants: 0, fields: [], acceptances: 0 };
++      const moved = { progress: 0, prefs: 0, grants: 0, fields: [], acceptances: 0, photo: "", remembered: 0 };
+ 
+       const theirs = await sql`SELECT module_id, item_id, done, note, year FROM progress WHERE username = ${absorb}`;
+       for (const row of theirs) {
+@@ -530,7 +530,39 @@ export const peopleRoutes = {
+          BEFORE the delete, with everything else that moves across. */
+       moved.acceptances = await carryAcceptancesForward(absorb, keep);
+ 
+-      /* Cascades take credentials, sessions, remember tokens and the absorbed progress rows. */
++      /* DATA-004, 3 September 2026 — THE TWO THINGS IN `kv` THAT NO CASCADE REACHES.
++       *
++       * `kv` has no foreign key to `people` — it cannot have one, it is a key/value table whose
++       * keys are strings — so a merge left two kinds of row behind naming an account that no
++       * longer exists.
++       *
++       * THE PHOTO. `photo:<absorbed>` was orphaned: unreachable, because every reader keys on
++       * `people.username`, and never swept, because nothing sweeps kv by name. It is up to
++       * 24,000 characters of somebody's face sitting in the database under a name the site no
++       * longer knows. It MOVES to the kept account when that account has none — the merge
++       * already fills empty fields from the absorbed record and a photo is one more of them —
++       * and is deleted otherwise, because a second face for one person is not a fallback.
++       *
++       * THE REMEMBER TOKENS. `rem:<hash>` is a remembered device, and the value names the
++       * account it belongs to. The `people` row is deleted below, so `resume` would answer
++       * "That account is not active" — they were already dead, and a dead credential that
++       * survives is still a credential. Swept by the account named INSIDE the row, because the
++       * key is a hash of the token and nothing about it can be matched on.
++       *
++       * THE COMMENT BELOW USED TO SAY CASCADES TOOK THE REMEMBER TOKENS. They are not rows in
++       * `sessions`; they never cascaded, and the sentence read as though the job was done. */
++      const keepPhoto = String((await kvGet(`photo:${keep}`, "")) || "");
++      const gonePhoto = String((await kvGet(`photo:${absorb}`, "")) || "");
++      if (gonePhoto) {
++        if (!keepPhoto) { await kvSet(`photo:${keep}`, gonePhoto); moved.photo = "moved"; }
++        else moved.photo = "deleted";
++        await kvDel(`photo:${absorb}`);
++      }
++      const remGone = await sql`
++        DELETE FROM kv WHERE key LIKE 'rem:%' AND value ->> 'u' = ${absorb} RETURNING key`;
++      moved.remembered = remGone.length;
++
++      /* Cascades take credentials, sessions and the absorbed progress rows. */
+       await sql`DELETE FROM people WHERE username = ${absorb}`;
+ 
+       let starter = "";
+diff --git a/ops/suite_safety.mjs b/ops/suite_safety.mjs
+index 3555163..13f459d 100644
+--- a/ops/suite_safety.mjs
++++ b/ops/suite_safety.mjs
+@@ -1456,4 +1456,80 @@ check("a super admin still gets everybody's hours and groups",
+       rowFor(asSuper, PRIV_OTHER).minHours === "4" && rowFor(asSuper, PRIV_OTHER).psg === "W 5:00",
+       JSON.stringify(rowFor(asSuper, PRIV_OTHER)).slice(0, 200));
+ 
++/* ==========================================================================================
++   WHAT A MERGE LEAVES IN `kv`. DATA-004, 3 September 2026.
++
++   `kv` has no foreign key to `people` and cannot have one, so the merge's `DELETE FROM people`
++   cascade never reached two kinds of row: `photo:<absorbed>`, up to 24,000 characters of
++   somebody's face under a name the site no longer knows, and `rem:<hash>`, a remembered device
++   for an account that no longer exists.
++
++   READ BACK THROUGH THE SITE, because there is no action that lists `kv` and inventing one to
++   satisfy a suite would be adding a way to read the store in order to test it. The photo is
++   asked for through `directory`, which is where a face is served from, and that assertion is
++   the one that discriminates: before the fix the kept account came back with no photo at all.
++   THE REMEMBER TOKEN IS DIFFERENT AND THIS SAYS SO. Nothing on the site can see a `rem:` row,
++   and `resume` refuses a merged account's token whether or not the row was swept — the account
++   is gone. So the count on the merge's own reply is what says the sweep ran, and the `resume`
++   case below is a guard on the behaviour rather than a proof about the row. What the sweep is
++   actually for is a copy of the database: a dead credential that survives is still a credential.
++   ========================================================================================== */
++await signIn(SUPER, SUPER_PW);
++const MRG_KEEP = "merge-keep@wisc.edu", MRG_KEEP_PW = "local-merge-1";
++const MRG_GONE = "merge-gone@wisc.edu", MRG_GONE_PW = "local-merge-2";
++await makeAccount({ username: MRG_KEEP, name: "Keep Me", password: MRG_KEEP_PW });
++await makeAccount({ username: MRG_GONE, name: "Gone Soon", password: MRG_GONE_PW });
++
++/* The absorbed account sets a photo and asks to be remembered; the kept account has neither. */
++const PHOTO = "data:image/jpeg;base64," + "Q".repeat(400);
++await signIn(MRG_GONE, MRG_GONE_PW);
++const photoSet = await api("setPhoto", { dataUrl: PHOTO });
++check("the account about to be absorbed has a photo", photoSet && photoSet.ok === true,
++      JSON.stringify(photoSet).slice(0, 160));
++forget();
++const mrgRemembered = await api("login", { username: MRG_GONE, password: MRG_GONE_PW, remember: true });
++const REM_TOKEN = String((mrgRemembered || {}).remember || "");
++check("…and a remembered device", !!REM_TOKEN, JSON.stringify(mrgRemembered).slice(0, 120));
++
++await signIn(SUPER, SUPER_PW);
++const mrg = await api("adminMergePeople", { keep: MRG_KEEP, absorb: MRG_GONE });
++check("the merge goes through", mrg && mrg.ok === true, JSON.stringify(mrg).slice(0, 200));
++check("and it says what it did with the photo and the remembered devices",
++      !!mrg && (mrg.moved || {}).photo === "moved" && (mrg.moved || {}).remembered === 1,
++      JSON.stringify((mrg || {}).moved || {}));
++
++const dirAfter = ((await api("directory")) || {}).people || [];
++const keptRow = dirAfter.find((p) => p.email === MRG_KEEP) || {};
++const goneRow = dirAfter.find((p) => p.email === MRG_GONE);
++check("the photo is now the kept account's, not an orphan",
++      keptRow.photo === PHOTO && !goneRow,
++      `kept has ${String(keptRow.photo || "").length} characters, the absorbed row is ${goneRow ? "still there" : "gone"}`);
++
++/* THE REMEMBERED DEVICE IS DEAD, AND IT IS ASKED THE ONLY QUESTION THAT MATTERS: does it still
++   open a session? It never did after a merge — `resume` looks the account up and it is gone —
++   so this is about the ROW, and the row is what an attacker with a copy of the database gets. */
++forget();
++const resumed = await api("resume", { remember: REM_TOKEN });
++check("the absorbed account's remembered device opens nothing",
++      resumed && resumed.ok === false, JSON.stringify(resumed).slice(0, 160));
++
++/* AND THE OTHER BRANCH: when the kept account ALREADY has a photo, the absorbed one is deleted
++   rather than moved. A second face for one person is not a fallback. */
++await signIn(SUPER, SUPER_PW);
++const MRG_K2 = "merge-keep2@wisc.edu", MRG_K2_PW = "local-merge-3";
++const MRG_G2 = "merge-gone2@wisc.edu", MRG_G2_PW = "local-merge-4";
++await makeAccount({ username: MRG_K2, name: "Keep Two", password: MRG_K2_PW });
++await makeAccount({ username: MRG_G2, name: "Gone Two", password: MRG_G2_PW });
++const PHOTO_K = "data:image/jpeg;base64," + "K".repeat(400);
++const PHOTO_G = "data:image/jpeg;base64," + "G".repeat(400);
++await signIn(MRG_K2, MRG_K2_PW); await api("setPhoto", { dataUrl: PHOTO_K });
++await signIn(MRG_G2, MRG_G2_PW); await api("setPhoto", { dataUrl: PHOTO_G });
++await signIn(SUPER, SUPER_PW);
++const mrg2 = await api("adminMergePeople", { keep: MRG_K2, absorb: MRG_G2 });
++const dir2 = ((await api("directory")) || {}).people || [];
++const kept2 = dir2.find((p) => p.email === MRG_K2) || {};
++check("a kept account that already has a photo keeps its own",
++      !!mrg2 && mrg2.ok === true && (mrg2.moved || {}).photo === "deleted" && kept2.photo === PHOTO_K,
++      `${JSON.stringify((mrg2 || {}).moved || {})} · kept photo starts ${String(kept2.photo || "").slice(23, 28)}`);
++
+ console.log(`\n${pass} passed, ${fail} failed\n`);
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 7212d10..f3f64f5 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -9847,6 +9847,23 @@
+            hash and timestamp, and only when the kept account holds nothing at least as recent;
+            the row it came from stays, because this table is append-only in both halves. */
+         var movedAcc = mockCarryAcceptances(s, ab, kp);
++        /* DATA-004, 3 September 2026 — THE TWO THINGS NO CASCADE REACHES, this half.
++           Twin of the photo move and the `rem:` sweep in netlify/actions/people.mjs, which
++           carries the reasoning: `kv` has no foreign key to `people` on that side and this
++           store has no cascade at all, so both left a face and a live remembered device
++           behind under a name the site no longer knows. The photo moves when the kept account
++           has none and is deleted otherwise; the tokens are swept by the account named INSIDE
++           the row, because the key is a token and says nothing. */
++        var movedPhoto = "";
++        if (s.photos && s.photos[ab]) {
++          if (!s.photos[kp]) { s.photos[kp] = s.photos[ab]; movedPhoto = "moved"; }
++          else movedPhoto = "deleted";
++          delete s.photos[ab];
++        }
++        var remGone = 0;
++        Object.keys(s.remember || {}).forEach(function (t) {
++          if (s.remember[t] && s.remember[t].u === ab) { delete s.remember[t]; remGone++; }
++        });
+         delete s.users[ab];
+         var starter = "";
+         if (p.reset) {
+@@ -9855,7 +9872,8 @@
+         }
+         put(s); ROSTER_CACHE = null;
+         return done({ ok: true, keep: kp, absorbed: ab, starter: starter, aliases: aliasesOf(kp),
+-          moved: { progress: movedN, prefs: 0, grants: 0, fields: filled, acceptances: movedAcc },
++          moved: { progress: movedN, prefs: 0, grants: 0, fields: filled, acceptances: movedAcc,
++                   photo: movedPhoto, remembered: remGone },
+           note: fmt("srv:auth:merged", "Merged. {a} now signs in to {b}, with one password and one training record.", { a: ab, b: kp }) });
+       }
+       return done({ ok: false, error: fmt("srv:general:unknown-action", "Unknown action.") });
+-- 
+2.43.0
+

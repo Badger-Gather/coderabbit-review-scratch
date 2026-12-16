@@ -1,0 +1,750 @@
+From 9750fb905369be048602b70a2cdb1eb673dd74b2 Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:16:40 +0000
+Subject: [PATCH 55/92] A director reading a green audit line can trust that
+ the check behind it actually ran.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The preflight review's finding 4: gates/rules.mjs was wrapped in try/catch on 3 September so a
+throw would stop reading as DID NOT RUN, and the catch files the throw as one P1 while the tally
+still prints. ops/audit.mjs read `1 findings (1 P1, 0 P2)`, found no P0, no `N failed` and no FAIL
+line, and printed `ok`. That is the false-green class this repository has already paid for three
+times, and it was never a defect in the gate it was found on — classify() is what every one of
+the 39 registered rows is reported through, so one bug covered all of them.
+
+REPRODUCED, end to end, before anything was changed. BSI_ROOT pointed at a tree whose folded
+preview is missing makes rules.mjs throw inside its own try, which is the finding verbatim:
+
+    node ops/audit.mjs --id=rules
+      ok   rules   1168 ms  1 findings (1 P1, 0 P2)
+      1.0 s · 1 clean · 0 with findings · 0 did not run
+    exit 0
+
+AFTER, on the same tree, the same command:
+
+    CRASH  rules   1168 ms  CRASHED — it caught its own exception and filed it under crashed —
+           everything it had not reached yet went unchecked, so this is not a clean run
+           [it had printed: 1 findings (1 P1, 0 P2)]
+      1.2 s · 0 clean · 0 with findings · 1 crashed · 0 did not run
+    1 check CRASHED — whatever it covers is UNTESTED, never passing: rules
+    exit 1
+
+THE FIX IS ONE PREDICATE IN ONE FILE. gates/_crash.mjs says what the evidence for a throw is, and
+both runners read it — ops/audit.mjs's classify() and ops/check.mjs's gate loop, source-check
+loop, suite loop and browser branches, all of which had the same hole: `p0 === 0` and
+`t.fail === 0` are both true of a check that crashed. Two crash shapes, because neither is
+detectable by the other's evidence: an exception that escaped (node's own stack, at four-space
+indentation, which no echo in this package produces) and one the check caught and filed under
+[crashed]. The exit code is deliberately not a trigger — this package's source checks set a
+non-zero exit when their own tally is non-zero, so treating that as a crash would misname a real
+finding.
+
+CALIBRATED AGAINST ALL 39 CHECKS IN THE REGISTRY, not just rules. gates/cal_crash.mjs puts a
+stand-in in the place of every registered file in turn, inside a temporary package root, and
+requires the real runner to report the right verdict under that row's own name — green when the
+stand-in is healthy, red in both crash shapes, and each red compared against that same row's
+clean run rather than against a threshold. 195 cases, 17 s, no tracked file touched.
+
+MUTATION-TESTED IN BOTH DIRECTIONS, against a copy of the runner:
+  · crash branch deleted        -> cal_crash 78/195, naming every row
+  · classify() always CRASHED   -> cal_crash 78/195, on the clean-run comparison
+gates/honest.mjs is unchanged at 37 findings (0 P0, 31 P1, 6 P2): the new helper is declared in
+gates/checks.json's _notRegisteredAndWhy, which is the remedy H1a itself names.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ gates/_crash.mjs    | 104 ++++++++++++++++++++
+ gates/cal_crash.mjs | 227 ++++++++++++++++++++++++++++++++++++++++++++
+ gates/checks.json   |   1 +
+ gates/registry.mjs  |  10 ++
+ ops/audit.mjs       |  78 ++++++++++++---
+ ops/check.mjs       |  85 ++++++++++++++---
+ 6 files changed, 480 insertions(+), 25 deletions(-)
+ create mode 100644 gates/_crash.mjs
+ create mode 100644 gates/cal_crash.mjs
+
+diff --git a/gates/_crash.mjs b/gates/_crash.mjs
+new file mode 100644
+index 0000000..146478e
+--- /dev/null
++++ b/gates/_crash.mjs
+@@ -0,0 +1,104 @@
++/* gates/_crash.mjs — the one answer to "did this check throw?", read by both runners.
++   =============================================================================
++   CONTRACT RULE 9, 4 September 2026: **a crash is a failure.** No runner may classify a check
++   that threw as `ok`. This file is that rule, in one place, because both runners have to give
++   the same answer and a predicate written twice is a predicate that drifts.
++
++   WHY IT EXISTS AT ALL — the preflight review's finding 4, reproduced before it was fixed:
++
++     gates/rules.mjs was wrapped in try/catch on 3 September so a throw would stop reading as
++     DID NOT RUN. The catch turns the throw into `find('P1','crashed',…)` and the file's tally
++     still prints — `1 findings (1 P1, 0 P2)`. ops/audit.mjs read that tally, found no P0, no
++     `N failed` and no `FAIL` line, and printed
++
++       ok   rules   1 findings (1 P1, 0 P2)
++
++     …and exited 0. None of the content-policy assertions had run. The gate reported green
++     having checked nothing, which is the false-green class this repository has already paid
++     for three times: `node a.mjs b.mjs c.mjs`, ops/check.mjs resolving its gate directory one
++     level too high, and browser_check.mjs dying on its second instruction after the sign-in
++     button was relabelled.
++
++   THREE STATES, AND THEY MUST NOT COLLAPSE INTO EACH OTHER.
++
++     ran and found nothing   a tally, no findings          →  ok
++     did not run             no tally, and nothing threw   →  DID NOT RUN
++     crashed                 something threw               →  CRASHED
++
++   The middle one already had a detector and it was right; what it did NOT have was the third
++   state to hand the crash to, so a crash could only be reported as one of the other two — as
++   DID NOT RUN when the throw escaped (honest, but it names the wrong cause), and as `ok` when
++   the check caught the throw itself (finding 4). Both runners now report all three separately,
++   and gates/cal_crash.mjs fails if any two of them ever give the same answer.
++
++   THE TWO SHAPES A CRASH TAKES, and neither is detectable by the other's evidence:
++
++     1. IT ESCAPED. Node prints its own uncaught-exception report — a banner line and at least
++        one stack frame indented by exactly four spaces — and the process exits non-zero. The
++        stack is the evidence; it is looked for at four-space indentation precisely so that a
++        runner ECHOING a child's crash (every echo in this package indents by 5, 6, 8, 11 or 12
++        spaces) is not itself read as having crashed.
++
++     2. IT WAS CAUGHT AND FILED. The check wrapped its own body, turned the throw into a finding
++        and printed a tally anyway. There is no stack and the exit code is 0, so the only
++        evidence is the finding's own code — the convention is `[crashed]`, which gates/rules.mjs
++        already used, and `[crash]` and `[threw]` are accepted as the same statement so a check
++        that says it a slightly different way is still heard.
++
++   THE EXIT CODE IS DELIBERATELY NOT A TRIGGER, and that is the one non-obvious decision here.
++   ops/check.mjs's source checks "set their exit code only when their own tally is non-zero"
++   (its own comment, RIG-DEAD-2), so a non-zero exit there means a check that ran and FAILED —
++   reporting that as a crash would misname a real finding and teach people to distrust the word.
++   Every crash worth catching announces itself in the output, and the output is the result.
++   Callers that already read the exit code keep doing so; they pass it in only so the reason
++   this file returns can name it.
++
++   WHAT IT STILL CANNOT SEE, stated rather than left to be discovered: a check that catches its
++   own exception, prints NEITHER a stack NOR a `[crashed]` finding, and then prints a clean
++   tally. Nothing in its output distinguishes that from a clean run. The way that is closed is
++   the convention above — a check that catches its own throw files it under `[crashed]` — not by
++   guessing here.
++*/
++
++/* Node's own frame, at exactly four spaces, and the location must look like a location:
++   `    at fn (/path:1:2)`, `    at /path:1:2`, `    at file:///…`, `    at node:internal/…`. */
++const STACK_FRAME = /^ {4}at (?:new |async )?(?:[\w$.<>[\]]+ )?\(?(?:\/|file:\/\/|node:|[A-Za-z]:[\\/])/m;
++
++/* The banner above it, and the two shapes a fatal takes when it has no frames to print. */
++const FATAL_BANNER = /^(?:[A-Za-z_$][\w$]* ?Error\b|Uncaught\b|throw er;|\s*\^$)/m;
++
++/* A check that caught its own throw and filed it. `[crashed]` is the convention gates/rules.mjs
++   set; the other two are accepted so a synonym is still heard rather than silently green. */
++const SELF_FILED = /^[ \t]{0,2}P\d+ \[(?:crashed|crash|threw)\]/m;
++
++/**
++ * Did this child throw?
++ * @param {string} out   everything the check printed, stdout and stderr together
++ * @param {number|null} code  its exit code, used only to make the reason specific
++ * @returns {{how: 'self-filed'|'uncaught', why: string} | null}
++ */
++export function crashOf(out, code) {
++  const text = String(out == null ? '' : out);
++  const exit = (code === null || code === undefined) ? null : Number(code);
++  const exited = exit ? ' (it exited ' + exit + ')' : '';
++
++  if (SELF_FILED.test(text)) {
++    const first = (text.match(SELF_FILED) || [''])[0].trim();
++    return {
++      how: 'self-filed',
++      why: 'it caught its own exception and filed it under ' +
++           (first.match(/\[(\w+)\]/) || [, 'crashed'])[1] +
++           ' — everything it had not reached yet went unchecked, so this is not a clean run',
++    };
++  }
++  if (STACK_FRAME.test(text) || FATAL_BANNER.test(text)) {
++    const frame = (text.match(/^ {4}at [^\n]*/m) || [''])[0].trim();
++    return {
++      how: 'uncaught',
++      why: 'an exception escaped it' + exited + (frame ? ' — ' + frame.slice(0, 110) : ''),
++    };
++  }
++  return null;
++}
++
++export default crashOf;
+diff --git a/gates/cal_crash.mjs b/gates/cal_crash.mjs
+new file mode 100644
+index 0000000..458c50a
+--- /dev/null
++++ b/gates/cal_crash.mjs
+@@ -0,0 +1,227 @@
++/* gates/cal_crash.mjs — every row in the registry, crashed on purpose, through the real runner.
++   =============================================================================
++   WHAT IT CALIBRATES, and why it is not `cal_rules.mjs`.
++
++   The preflight review's finding 4 was written against gates/rules.mjs, and reading it as a
++   rules.mjs defect is the mistake that would let it come back. rules.mjs is where it was SEEN;
++   what was broken is ops/audit.mjs's classify(), which every one of the registry's rows is
++   reported through. Any check that catches its own throw — and the 3 September edit that added
++   the try/catch to rules.mjs is the kind of edit that gets copied — would have read exactly the
++   same way:
++
++       ok   <that check>   1 findings (1 P1, 0 P2)
++
++   So this calibration is not about one gate. It takes EVERY row in gates/registry.mjs, puts a
++   stand-in in the place of that row's file, runs the REAL ops/audit.mjs at that row with
++   `--id=<id>`, and requires the verdict the runner prints under that row's own name.
++
++   THE THREE STATES A CHECK CAN BE IN, and the three answers they must get:
++
++     healthy   it printed a tally and found nothing            ->  ok
++     escaped   an exception got out; node printed the stack    ->  CRASHED
++     filed     it caught its own throw, filed it as a finding
++               and printed a tally anyway — finding 4's shape  ->  CRASHED
++
++   `healthy` is the baseline and it is here for the reason gates/honest.mjs H5 requires one: a
++   case that only ever asserts "this went red" passes against a runner hardcoded to say red, and
++   a calibration that cannot fail in both directions is not evidence in either. Every crashed
++   verdict is compared against the verdict the SAME row gives when nothing is wrong with it.
++
++   WHAT A STAND-IN PROVES, STATED PLAINLY, because a calibration that overclaims is worse than
++   none. It does NOT prove that gates/rules.mjs itself crashes in a particular way — that is
++   proved once, by hand, and recorded in the lane's report (BSI_ROOT pointed at a tree with no
++   folded preview makes rules.mjs throw inside its own try, which is the finding verbatim). What
++   it proves is the thing that was actually wrong and the thing that generalises: for every id
++   the registry declares, at that row's dimension, browser flag, timeout and tier, a child that
++   crashes is reported red under that id, and a child that does not is reported green. The
++   runner cannot tell one node process from another, so the stand-in is the check as far as
++   classify() is concerned — which is the whole reason a single classify() bug covered all 38.
++
++   HOW IT AVOIDS MEASURING THE REAL TREE. Everything happens inside one temporary directory: a
++   package root with its own gates/ and ops/, a copy of the real registry and the real runner,
++   and empty repo/ and netlify/ directories to satisfy the runner's own root assertion. NOT ONE
++   TRACKED FILE IS TOUCHED, so unlike every other calibration here this one writes no `.calbak`
++   and can leave nothing broken behind if it is killed. `--repair` is still accepted, and still
++   answers, because ops/audit.mjs runs it on any check it kills and a calibration that answers
++   nothing there reads as one that could not be repaired.
++
++   THE TWO ROWS THAT DECLARE A SERVER get a stand-in rig too — ops/dev.mjs in the temporary root
++   prints the one line startRig() waits for and then sleeps. Whether a database is up has nothing
++   to do with how a crash is classified, and starting a real one 8 times would put this
++   calibration behind the browser gates for cost. What is NOT calibrated here, and is said rather
++   than implied: the runner's own "it needs a server and the rig would not start" branch.
++
++   RE-ENTRANCY. ops/audit.mjs refuses to run when BSI_AUDIT_RUNNING is set, which is what stops a
++   check spawning the whole pass again. This calibration IS spawned by that runner and does spawn
++   it, so it clears that variable for its children — and earns the right to by construction: every
++   registered file in the temporary root is a stand-in that spawns nothing, so the recursion the
++   guard exists to stop cannot be reached from here. BSI_CAL_CRASH is set as well, and this file
++   refuses to start if it is already set, so even a mistake cannot nest twice.
++*/
++import { mkdtempSync, mkdirSync, writeFileSync, rmSync, copyFileSync } from 'fs';
++import { join, dirname, resolve } from 'path';
++import { tmpdir } from 'os';
++import { execFileSync } from 'child_process';
++import { fileURLToPath } from 'url';
++
++const ROOT = process.env.BSI_ROOT
++  ? resolve(process.env.BSI_ROOT)
++  : resolve(dirname(fileURLToPath(import.meta.url)), '..');
++
++/* Nothing tracked is ever broken, so there is nothing to put back — but the answer has to be in
++   the shape ops/audit.mjs greps for, or a killed run reports "its --repair could not run". */
++if (process.argv.includes('--repair')) {
++  console.log('repaired 0 file(s) — this calibration breaks no tracked file; it works in a temporary root');
++  process.exit(0);
++}
++if (process.env.BSI_CAL_CRASH) {
++  console.error('cal_crash is already running (depth ' + process.env.BSI_CAL_CRASH + '). Refusing to nest.');
++  process.exit(1);
++}
++
++const { CHECKS } = await import('file://' + join(ROOT, 'gates/registry.mjs'));
++
++/* ------------------------------------------------------------------ the three stand-in states */
++
++/* A tally and nothing else — what every clean gate in this package prints on its last line. */
++const HEALTHY = "console.log('0 findings (0 P0, 0 P1, 0 P2)');\n";
++
++/* An exception that gets out. Node prints its own report — a banner and stack frames indented by
++   four spaces — and exits non-zero. This is what every check in the registry does today except
++   one, and before 4 September it was reported as DID NOT RUN: red, but under the wrong cause. */
++const ESCAPED = "throw new Error('page.waitForSelector: Timeout 30000ms exceeded waiting for #in-user');\n";
++
++/* FINDING 4, VERBATIM. These are the four lines gates/rules.mjs actually printed when its walk
++   threw, captured from the reproduction: the crash line, the finding filed under [crashed], a
++   blank line and the tally. Exit 0, because the throw never escaped. Copied rather than
++   paraphrased — a stand-in that prints a tidier version of the output proves the runner handles
++   the tidier version. */
++const FILED = [
++  "console.log('the run did not finish — 0 surface(s) had been read when it threw');",
++  "console.log('P1 [crashed] the gate threw while walking the site and stopped early  — \"page.goto: net::ERR_FILE_NOT_FOUND\"');",
++  "console.log('');",
++  "console.log('1 findings (1 P1, 0 P2)');",
++].join('\n') + '\n';
++
++const STATES = [
++  ['healthy', HEALTHY, 'ok'],
++  ['escaped', ESCAPED, 'CRASHED'],
++  ['filed', FILED, 'CRASHED'],
++];
++
++/* -------------------------------------------------------------------- the temporary package */
++
++const SHADOW = mkdtempSync(join(tmpdir(), 'cal_crash-'));
++const clean = () => { try { rmSync(SHADOW, { recursive: true, force: true }); } catch { /* a directory already gone is not a finding */ } };
++for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { clean(); process.exit(130); });
++process.on('uncaughtException', (e) => { clean(); console.error(String((e && e.message) || e)); process.exit(1); });
++
++for (const d of ['gates', 'ops', 'repo', 'netlify']) mkdirSync(join(SHADOW, d), { recursive: true });
++/* The real runner and the real registry — copies, so the run is against what ships. */
++for (const f of ['gates/registry.mjs', 'gates/_calfp.mjs', 'gates/_calbak.mjs', 'gates/_crash.mjs', 'ops/audit.mjs'])
++  copyFileSync(join(ROOT, f), join(SHADOW, f));
++/* The stand-in rig: startRig() waits for this one line and kills the child when the pass ends. */
++writeFileSync(join(SHADOW, 'ops/dev.mjs'),
++  "console.log('the site is at http://127.0.0.1:' + (process.env.PORT || '8904'));\nsetInterval(() => {}, 1 << 30);\n");
++
++/* EVERY registered file is a stand-in before the first run, not just the one under test. A
++   mistake in the loop below can then only ever run another stand-in — it cannot reach a real
++   check, and it cannot reach this file. */
++for (const c of CHECKS) {
++  mkdirSync(dirname(join(SHADOW, c.file)), { recursive: true });
++  writeFileSync(join(SHADOW, c.file), HEALTHY);
++}
++
++/* ------------------------------------------------------------------------------- running one */
++
++const env = { ...process.env, BSI_ROOT: SHADOW, BSI_CAL_CRASH: '1', BSI_AUDIT_PORT: '8904', PORT: '8904' };
++delete env.BSI_AUDIT_RUNNING;                 /* see RE-ENTRANCY in the header */
++
++function runAudit(id) {
++  try {
++    return { code: 0, out: execFileSync(process.execPath, [join(SHADOW, 'ops/audit.mjs'), '--id=' + id],
++      { cwd: SHADOW, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 120000 }) };
++  } catch (e) {
++    return { code: e.status == null ? 1 : e.status, out: String((e.stdout || '') + (e.stderr || '')) };
++  }
++}
++
++/* THE VERDICT IS READ OFF THE REPORT A PERSON READS, not off --json. The false green in finding 4
++   was a word in this table — `ok` beside a gate that had walked nothing — and a calibration that
++   asserts on the machine-readable shape would have passed while that word was still wrong.
++   The one wrinkle: a CLEAN calibration row is collapsed into a single "N calibrations clean" line
++   that names it with its `cal_` prefix stripped, so that shape is read too. Anything red always
++   keeps its own row, by construction — `quiet` in the runner is `CAL(x) && x.state === 'ok'`. */
++function verdictOf(out, id) {
++  const row = out.split('\n').find(l => new RegExp('^(?:  ok  |CRASH | FAIL | SKIP ) ' + id + '(\\s|$)').test(l));
++  if (row) {
++    if (/CRASHED —/.test(row)) return 'CRASHED';
++    if (/DID NOT RUN —/.test(row)) return 'DID NOT RUN';
++    if (/MISSING —/.test(row)) return 'MISSING';
++    if (/SKIPPED —/.test(row)) return 'SKIPPED';
++    if (/^ {2}ok {2}/.test(row)) return 'ok';
++    return 'FAIL';
++  }
++  const collapsed = out.split('\n').find(l => /^ {2}ok {3}\d+ calibrations? clean/.test(l));
++  if (collapsed && new RegExp('(^|\\s)' + id.replace(/^cal_/, '') + '(\\s|$)').test(collapsed)) return 'ok';
++  return '(no row for ' + id + ')';
++}
++
++/* ------------------------------------------------------------------------------------ the run */
++
++const t0 = Date.now();
++const skipped = CHECKS.filter(c => c.broken);
++const rows = CHECKS.filter(c => !c.broken);
++console.log('every row in gates/registry.mjs, through the real ops/audit.mjs, in ' + STATES.length + ' states\n' +
++  '  ' + rows.length + ' rows x (' + STATES.length + ' verdicts + ' + (STATES.length - 1) +
++  ' against this row\'s own clean run) = ' + (rows.length * (STATES.length * 2 - 1)) + ' cases' +
++  (skipped.length ? ' · ' + skipped.length + ' row(s) registered as broken and not run: ' + skipped.map(c => c.id).join(' ') : '') + '\n');
++
++let pass = 0, total = 0;
++const wrong = [];
++
++for (const c of rows) {
++  const got = {};
++  let line = '';
++  for (const [state, source, want] of STATES) {
++    writeFileSync(join(SHADOW, c.file), source);
++    const r = runAudit(c.id);
++    writeFileSync(join(SHADOW, c.file), HEALTHY);          /* back to the baseline for the next state */
++    const verdict = verdictOf(r.out, c.id);
++    got[state] = verdict;
++    total++;
++    /* The exit code must not disagree with the word. A runner that prints CRASHED and exits 0
++       hands a green light to anything that reads `$?` — which is what the pre-commit hooks and
++       any wrapper do. */
++    const wantCode = want === 'ok' ? 0 : 1;
++    const ok = verdict === want && r.code === wantCode;
++    if (ok) pass++;
++    else wrong.push({ id: c.id, state, want, verdict, code: r.code, wantCode,
++      tail: r.out.split('\n').filter(Boolean).slice(-3).join(' | ').slice(0, 200) });
++    line += (ok ? ' ' : ' !') + state + '=' + verdict;
++  }
++  /* A crashed verdict is only evidence if the SAME row answers differently when nothing is
++     wrong with it. This is the comparison against the clean run, per row, not a threshold. */
++  const baseline = got.healthy;
++  for (const [state] of STATES.slice(1)) {
++    total++;
++    if (got[state] !== baseline) pass++;
++    else wrong.push({ id: c.id, state, want: 'anything but the healthy verdict "' + baseline + '"',
++      verdict: got[state], code: null, wantCode: null,
++      tail: 'the crashed run and the clean run of this row got the same verdict — the runner cannot tell them apart' });
++  }
++  console.log((wrong.some(w => w.id === c.id) ? 'MISSED  ' : 'CAUGHT  ') + c.id.padEnd(22) + line);
++}
++
++clean();
++
++if (wrong.length) {
++  console.log('\nwhat was wrong:');
++  for (const w of wrong.slice(0, 40))
++    console.log('  ' + w.id + ' · ' + w.state + ' — wanted ' + w.want +
++      (w.wantCode === null ? '' : ' and exit ' + w.wantCode) + ', got ' + w.verdict +
++      (w.code === null ? '' : ' and exit ' + w.code) + '\n      ' + w.tail);
++}
++
++console.log('\n' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
++console.log('cal_crash ' + pass + '/' + total + ' caught');
+diff --git a/gates/checks.json b/gates/checks.json
+index 5976a4e..51ae54d 100644
+--- a/gates/checks.json
++++ b/gates/checks.json
+@@ -54,6 +54,7 @@
+     "ops/p7_tiers.mjs": "New 31 July 2026 from another session. Run by ops/check.mjs as a fast gate. Needs no browser and no database \u2014 it imports the live ROUTES table and proves assertTiers() throws on a missing or misspelt tier, with five calibration breaks plus a negative case. It RETIRES parity.mjs's unreachable untiered branch and ops/cal_parity_tiers.mjs, and it overlaps honest.mjs's H7a/H7b: p7_tiers proves the RUNTIME guard, H7 proves the table is statically readable. Keep both \u2014 a runtime throw is invisible to anything that never boots the function.",
+     "ops/probe.mjs": "operator utility",
+     "ops/where.mjs": "operator utility",
++    "gates/_crash.mjs": "Not a check \u2014 the shared predicate for \"did this child throw?\", read by ops/audit.mjs and ops/check.mjs. Contract rule 9, 4 September 2026: a crash is a failure, and two runners answering that question with two regexes are two runners that drift apart. It has no findings of its own; what proves it is gates/cal_crash.mjs, which puts a stand-in in the place of every registered row in turn and requires the real runner to report the right verdict under that row's own name.",
+     "gates/routelist.mjs": "Not a check \u2014 a reader. It is the one place gates/routes.json is parsed, so the six gates that hand-carried the same admin addresses each take them from the manifest instead. It runs nothing and prints nothing; registering it would put a row in the runner that can only ever report DID NOT RUN."
+   }
+ }
+\ No newline at end of file
+diff --git a/gates/registry.mjs b/gates/registry.mjs
+index 4dcc56f..089bc17 100644
+--- a/gates/registry.mjs
++++ b/gates/registry.mjs
+@@ -126,6 +126,16 @@ export const CHECKS = [
+   { id: "norevert",          file: "gates/norevert.mjs",           dir: "gates",   dimension: "honesty",     browser: false,   calibration: "cal_norevert.mjs",  tier: 2, broken: false },
+   { id: "honest",            file: "gates/honest.mjs",             dir: "gates",   dimension: "honesty",     browser: false,   calibration: "cal_honest.mjs",    tier: 2, broken: false },
+   { id: "cal_coverage",      file: "gates/cal_coverage.mjs",       dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
++  /* THE ONE CALIBRATION THAT IS ABOUT EVERY OTHER ROW. 4 September 2026, contract rule 9 and the
++     preflight review's finding 4: a check that threw was classified `ok`, so a gate reported
++     green having walked nothing. That was never a defect in the gate it was found on — it was
++     ops/audit.mjs's classify(), which every row here is reported through, so one bug covered all
++     of them. This puts a stand-in in the place of EVERY registered file in turn, in a temporary
++     package root, and requires the real runner to report the right verdict under that row's own
++     name: green when the stand-in is healthy, red when it crashes. Source, not browser — it
++     spawns no Playwright and touches no tracked file, so it leaves nothing behind if it is
++     killed. */
++  { id: "cal_crash",         file: "gates/cal_crash.mjs",          dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+   { id: "cal_drift",         file: "gates/cal_drift.mjs",          dir: "gates",   dimension: "honesty",     browser: false,   calibration: null,                tier: 2, broken: false },
+   { id: "cal_editable",      file: "gates/cal_editable.mjs",       dir: "gates",   dimension: "honesty",     browser: true,    calibration: null,                tier: 2, broken: false },
+   { id: "cal_honest",        file: "gates/cal_honest.mjs",         dir: "gates",   dimension: "honesty",     browser: true,    calibration: null,                tier: 2, broken: false },
+diff --git a/ops/audit.mjs b/ops/audit.mjs
+index 10ebf7a..e8cd3bc 100644
+--- a/ops/audit.mjs
++++ b/ops/audit.mjs
+@@ -37,6 +37,16 @@
+       as arguments. Five gates were documented as exactly that one line and four of them never
+       ran for an unknown number of sessions.
+ 
++   4. A CRASH IS A FAILURE, AND IT IS ITS OWN ANSWER. Contract rule 9, added 4 September 2026
++      after the preflight review's finding 4. gates/rules.mjs was wrapped in try/catch so a
++      throw would stop reading as DID NOT RUN; the catch files the throw as one P1 and the
++      tally still prints, so this runner read `1 findings (1 P1, 0 P2)`, found no P0 and no
++      FAIL line, and printed `ok  rules` for a gate that had walked nothing. There are THREE
++      states and they are three different things to do next — the site is broken, the check is
++      broken, or the check could not start — so there are three reports: ok, CRASHED and DID
++      NOT RUN. The evidence is in gates/_crash.mjs; gates/cal_crash.mjs runs EVERY row in the
++      registry through this runner in each of those states and fails if any two agree.
++
+    HOW IT SCHEDULES. Source checks run in parallel — they read files and nothing else, so they
+    are limited by disk, not by each other. Browser checks run SERIALLY and one at a time,
+    because they share one mutable root: the calibration suites rewrite the folded preview
+@@ -71,6 +81,11 @@ for (const must of ['gates/registry.mjs', 'repo', 'netlify']) {
+ const { CHECKS, DIMENSIONS } = await import('file://' + join(PKG, 'gates/registry.mjs'));
+ const { fingerprint } = await import('file://' + join(PKG, 'gates/_calfp.mjs'));
+ const { markers, refusal } = await import('file://' + join(PKG, 'gates/_calbak.mjs'));
++/* CONTRACT RULE 9 — a crash is a failure. One predicate, in one file, read by this runner and
++   by ops/check.mjs, because two runners that disagree about what a crash looks like is how a
++   check reports green in one and red in the other. gates/_crash.mjs says what the evidence is
++   and why the exit code is not part of it. */
++const { crashOf } = await import('file://' + join(PKG, 'gates/_crash.mjs'));
+ 
+ /* TEST-003 · IT REFUSES TO START WHILE A CALIBRATION MARKER IS ON DISK. 3 September 2026.
+    A `.calbak` beside a source file means that file is currently a deliberate break — either a
+@@ -271,14 +286,37 @@ function repairAfterKill(c) {
+   }
+ }
+ 
++/* The tally line, lifted out of classify() on 4 September 2026 so a CRASHED check can print the
++   same thing an `ok` one does. Anywhere on the line, not only at its start: gates/route_manifest
++   .mjs ends with "route_manifest: 3 findings (0 P0, 3 P1, 0 P2)" — the count is not the first
++   thing on the line, so until 25 August 2026 its three findings printed as `ok` with a blank
++   tally. */
++const tallyOf = (out) =>
++  (out.match(/^.*?(\d+ findings[^\n]*)/m) || out.match(/^.*?(no findings[^\n]*)/m) ||
++   out.match(/^.*?(\d+ P0[^\n]*)/m) || out.match(/^.*?(\d+ uncovered[^\n]*)/m) ||
++   out.match(/^.*?(\d+ passed, \d+ failed[^\n]*)/m) ||
++   out.match(/^.*?(\d+\/\d+ cases (?:confirmed|fired)[^\n]*)/m) || [, ''])[1] || '';
++
+ function classify(c, out, ms, code, killed) {
+   if (killed) return { ...c, state: 'DID NOT RUN', ms, out,
+     why: 'killed at ' + Math.round(TIMEOUT(c) / 60000) + ' minutes without printing a verdict' + repairAfterKill(c) };
+-  if (!out.trim()) return { ...c, state: 'DID NOT RUN', ms, out, why: 'it printed nothing at all, which is what a check that never started looks like' };
+   const p0 = Number((out.match(/(\d+)\s+P0/) || [0, 0])[1]);
+   const p1 = Number((out.match(/(\d+)\s+P1/) || [0, 0])[1]);
+   const failedN = Number((out.match(/(\d+)\s+failed/) || [0, 0])[1]);
+   const sawFail = /^\s*FAIL\b/m.test(out);
++  /* CONTRACT RULE 9, AND IT IS FIRST FOR A REASON. 4 September 2026, the preflight review's
++     finding 4. gates/rules.mjs catches its own throw, files it as one P1 and prints its tally
++     anyway; every test below then passed — no P0, no `N failed`, no FAIL line, and a findings
++     line that satisfies RAN — so this function returned `ok` for a gate that had walked nothing.
++     Reproduced end to end before the fix: `ok  rules  1 findings (1 P1, 0 P2)`, exit 0.
++     A crash is its OWN state, not a FAIL and not a DID NOT RUN. All three exist because they
++     are three different things to do next: fix the site, fix the check, or find out why the
++     check could not start. Collapsing any two loses that, and gates/cal_crash.mjs fails if any
++     two of them ever come back the same. */
++  const crash = crashOf(out, code);
++  if (crash) return { ...c, state: 'CRASHED', ms, out, p0, p1, why: crash.why, tally: tallyOf(out) };
++  if (!out.trim()) return { ...c, state: 'DID NOT RUN', ms, out,
++    why: 'it printed nothing at all, which is what a check that never started looks like' + (code ? ' and it exited ' + code : '') };
+   /* ORDER MATTERS, and it was wrong until 25 August 2026. The RAN test used to come first, so
+      ops/p9_importtidy.mjs printed "10 passed, 6 failed" and was filed under "DID NOT RUN and
+      prove nothing" instead of under failures. A check that printed a failure demonstrably ran;
+@@ -286,13 +324,7 @@ function classify(c, out, ms, code, killed) {
+      pointed the other way. */
+   if (p0 > 0 || failedN > 0 || sawFail) { /* fall through to the FAIL branches below */ }
+   else if (!RAN.test(out)) return { ...c, state: 'DID NOT RUN', ms, out, why: 'its output carries no findings line' + (code ? ' and it exited ' + code : '') };
+-  /* Anywhere on the line, not only at its start. gates/route_manifest.mjs ends with
+-     "route_manifest: 3 findings (0 P0, 3 P1, 0 P2)" — the count is not the first thing on the
+-     line, so until 25 August 2026 its three findings printed as `ok` with a blank tally. */
+-  const tally = (out.match(/^.*?(\d+ findings[^\n]*)/m) || out.match(/^.*?(no findings[^\n]*)/m) ||
+-                 out.match(/^.*?(\d+ P0[^\n]*)/m) || out.match(/^.*?(\d+ uncovered[^\n]*)/m) ||
+-                 out.match(/^.*?(\d+ passed, \d+ failed[^\n]*)/m) ||
+-                 out.match(/^.*?(\d+\/\d+ cases (?:confirmed|fired)[^\n]*)/m) || [, ''])[1] || '';
++  const tally = tallyOf(out);
+   if (p0 > 0) return { ...c, state: 'FAIL', ms, out, p0, p1, why: p0 + ' P0', tally };
+   if (failedN > 0) return { ...c, state: 'FAIL', ms, out, p0, p1, why: failedN + ' assertion' + (failedN > 1 ? 's' : '') + ' failed', tally };
+   if (sawFail) return { ...c, state: 'FAIL', ms, out, p0, p1, why: 'it printed a FAIL line', tally };
+@@ -395,7 +427,9 @@ const totalMs = Date.now() - t0;
+    eleven checks on 25 August, and it is not being traded away. What collapses is the clean
+    ones: sixteen "ok" lines become one line that names them. */
+ const CAL = r => /^cal_/.test(r.id);
+-const order = { FAIL: 0, 'DID NOT RUN': 1, MISSING: 2, SKIPPED: 3, ok: 4 };
++/* CRASHED above FAIL: a check that threw is the one thing on the report whose OTHER lines cannot
++   be trusted either, so it is the first thing to read. */
++const order = { CRASHED: 0, FAIL: 1, 'DID NOT RUN': 2, MISSING: 3, SKIPPED: 4, ok: 5 };
+ results.sort((a, b) => (order[a.state] - order[b.state]) || a.id.localeCompare(b.id));
+ 
+ if (JSONOUT) {
+@@ -413,10 +447,15 @@ if (JSONOUT) {
+     const quiet = rs.filter(x => CAL(x) && x.state === 'ok');
+     for (const r of rs) {
+       if (quiet.includes(r)) continue;
+-      const mark = r.state === 'ok' ? '  ok  ' : r.state === 'SKIPPED' ? ' SKIP ' : ' FAIL ';
++      const mark = r.state === 'ok' ? '  ok  ' : r.state === 'SKIPPED' ? ' SKIP '
++        : r.state === 'CRASHED' ? 'CRASH ' : ' FAIL ';
+       const note = r.state === 'ok' ? (r.tally || '').slice(0, 46)
+         : r.state === 'SKIPPED' ? 'SKIPPED — ' + r.why
+         : r.state === 'DID NOT RUN' ? 'DID NOT RUN — ' + r.why
++        /* The tally is printed BESIDE the crash, never instead of it. A crashed check has
++           usually collected real findings before it threw and they are worth keeping — what is
++           not true is that the run finished, and the word in front says so. */
++        : r.state === 'CRASHED' ? 'CRASHED — ' + r.why + (r.tally ? '  [it had printed: ' + r.tally.trim() + ']' : '')
+         : r.state === 'MISSING' ? 'MISSING — ' + r.why
+         : r.why;
+       console.log(mark + ' ' + r.id.padEnd(30) + String(r.ms).padStart(7) + ' ms  ' + note);
+@@ -424,6 +463,14 @@ if (JSONOUT) {
+         const lines = r.out.split('\n').filter(l => /^\s*(P0|FAIL)\b/.test(l)).slice(0, 5);
+         for (const l of lines) console.log('           ' + l.trim().slice(0, 150));
+       }
++      /* For a crash, the P0 lines are not the story — the throw is. A caught one names itself in
++         its own finding; an escaped one puts its cause at the TOP of the stack and the file to
++         open at the BOTTOM, so the last few lines are the half worth printing. */
++      if (r.state === 'CRASHED') {
++        const filed = r.out.split('\n').filter(l => /^[ \t]{0,2}P\d+ \[(?:crashed|crash|threw)\]/.test(l)).slice(0, 2);
++        const lines = filed.length ? filed : r.out.split('\n').filter(l => l.trim()).slice(-5);
++        for (const l of lines) console.log('           ' + l.trim().slice(0, 150));
++      }
+     }
+     /* One line for every calibration that was plainly ok. Anything else kept its own row above. */
+     if (quiet.length) {
+@@ -441,6 +488,7 @@ if (JSONOUT) {
+ }
+ 
+ const failures = results.filter(r => r.state === 'FAIL');
++const crashes = results.filter(r => r.state === 'CRASHED');
+ const didnt = results.filter(r => r.state === 'DID NOT RUN' || r.state === 'MISSING');
+ const skips = results.filter(r => r.state === 'SKIPPED');
+ const clean = results.filter(r => r.state === 'ok');
+@@ -448,13 +496,19 @@ const clean = results.filter(r => r.state === 'ok');
+ if (!JSONOUT) {
+   console.log('\n' + '='.repeat(78));
+   console.log('  ' + (totalMs / 1000).toFixed(1) + ' s · ' + clean.length + ' clean · ' + failures.length +
+-    ' with findings · ' + didnt.length + ' did not run · ' + skips.length + ' skipped as broken');
++    ' with findings · ' + crashes.length + ' crashed · ' + didnt.length + ' did not run · ' + skips.length + ' skipped as broken');
+ 
+   /* "Clean" and "no P0" are different sentences, and saying the second while printing the
+      first is how a report starts lying. A gate that prints "2 findings (0 P0, 0 P1, 2 P2)"
+      did NOT find nothing — it found two things nobody has to fix today. Name them. */
+   const noisy = clean.filter(r => /^\s*[1-9]\d*\s+(findings|P0|uncovered)/.test(r.tally || ''));
+   const parts = [];
++  /* FIRST, above the findings. A check that threw covers nothing, so every OTHER line about the
++     thing it covers is unproven too — reading past it to the findings is reading the wrong half
++     of the report. Contract rule 9. */
++  if (crashes.length) parts.push(crashes.length + ' check' + (crashes.length > 1 ? 's' : '') +
++    ' CRASHED — whatever ' + (crashes.length > 1 ? 'they cover is' : 'it covers is') +
++    ' UNTESTED, never passing: ' + crashes.map(f => f.id + ' (' + f.why + ')').join('; '));
+   if (failures.length) parts.push(failures.length + ' check' + (failures.length > 1 ? 's' : '') + ' found something blocking: ' + failures.map(f => f.id + ' (' + f.why + ')').join('; '));
+   if (noisy.length) parts.push(noisy.length + ' check' + (noisy.length > 1 ? 's' : '') + ' ran clean of P0 but printed findings — read the table, not this line: ' + noisy.map(f => f.id + ' (' + f.tally.trim() + ')').join('; '));
+   if (didnt.length) parts.push(didnt.length + ' check' + (didnt.length > 1 ? 's' : '') + ' DID NOT RUN and prove nothing: ' + didnt.map(f => f.id).join(' '));
+@@ -465,4 +519,4 @@ if (!JSONOUT) {
+ }
+ 
+ /* The stdout is the result — but the exit code must not disagree with it. */
+-process.exit(failures.length || didnt.length ? 1 : 0);
++process.exit(failures.length || crashes.length || didnt.length ? 1 : 0);
+diff --git a/ops/check.mjs b/ops/check.mjs
+index fbd6fd5..c9e181e 100644
+--- a/ops/check.mjs
++++ b/ops/check.mjs
+@@ -272,6 +272,14 @@ const line = (ok, label, detail = "") => {
+    member-facing section of repo/modules/compliance.json. This run builds the published output
+    from those files, so a run started over a marker would audit and publish a break. The same
+    refusal, from the same sentence, in both runners. */
++/* CONTRACT RULE 9 · A CRASH IS A FAILURE, and the same predicate decides it here as in
++   ops/audit.mjs. 4 September 2026, the preflight review's finding 4: gates/rules.mjs catches its
++   own throw, files it as one P1 and prints its tally anyway, and every runner that reads the
++   tally for a P0 count then says `ok` for a gate that walked nothing. The gate loop below did
++   exactly that — `p0 === 0` is true of a crash — so the rule is enforced here from the same
++   file rather than restated in a second regex that can drift out of step with the first. */
++const { crashOf } = await import("file://" + path.join(PKG, "gates", "_crash.mjs"));
++
+ {
+   const { markers, refusal } = await import("file://" + path.join(PKG, "gates", "_calbak.mjs"));
+   const found = markers(PKG);
+@@ -296,9 +304,15 @@ for (const [label, file] of SOURCE_CHECKS) {
+      This is the whole class, closed once: a non-zero exit is never clean, whatever was printed.
+      Safe for every check in the list — the ones that can fail set their exit code only when
+      their own tally is non-zero, which this already reads. */
+-  const crashed = !r.ok && !t;
+-  const clean = r.ok && (t ? t.fail === 0 : !/FAIL/.test(r.out));
+-  line(clean, label, t ? `${t.pass} passed, ${t.fail} failed`
++  /* AND THE OTHER HALF OF THAT CLASS, 4 September 2026. A non-zero exit is one way a check
++     dies; the other is that it CATCHES its own throw, files it as a finding and exits 0 with a
++     tally, which is what gates/rules.mjs does and what read as `ok` in the audit pass. Both are
++     the same fact — the check did not finish — so both come from gates/_crash.mjs. */
++  const threw = crashOf(r.out, r.ok ? 0 : 1);
++  const crashed = !!threw || (!r.ok && !t);
++  const clean = !threw && r.ok && (t ? t.fail === 0 : !/FAIL/.test(r.out));
++  line(clean, label, threw ? `CRASHED — ${threw.why}`
++                   : t ? `${t.pass} passed, ${t.fail} failed`
+                        : (crashed ? "it did not run — see below" : (clean ? "" : "see output")));
+   if (crashed) {
+     /* The last lines, because a stack trace's cause is at the top and its location at the
+@@ -398,10 +412,28 @@ for (const [heading, what, files] of GATE_GROUPS) {
+   console.log(`         (${files.map((f) => `gates/${f}.mjs`).join("  ")})`);
+   for (const g of files) {
+     let out = "";
++    let code = 0;
+     try {
+       out = execFileSync("node", [path.join(PKG, "gates", `${g}.mjs`)], {
+         encoding: "utf8", env: { ...process.env, BSI_ROOT: PKG }, stdio: ["ignore", "pipe", "pipe"] });
+-    } catch (e) { out = String((e.stdout || "") + (e.stderr || "")); }
++    } catch (e) { out = String((e.stdout || "") + (e.stderr || "")); code = e.status == null ? 1 : e.status; }
++    /* A GATE THAT THREW IS NOT A GATE THAT PASSED, and it is not a gate that did not run either.
++       4 September 2026, contract rule 9, and this branch is above the two below it because it is
++       the one they were both wrong about. A gate that catches its own throw prints a findings
++       line — so the did-not-run test below is satisfied — and files the throw at P1, so `p0 ===
++       0` is true and `line(true, …)` printed `ok` for a gate that had asserted nothing. That is
++       the preflight review's finding 4, in the runner that runs on every change. Three states,
++       three sentences: it crashed, it did not run, it ran. */
++    const threw = crashOf(out, code);
++    if (threw) {
++      line(false, g, `CRASHED — ${threw.why}`);
++      const filed = out.split("\n").filter((l) => /^[ \t]{0,2}P\d+ \[(?:crashed|crash|threw)\]/.test(l)).slice(0, 2);
++      /* A caught throw names itself; an escaped one puts the file to open at the BOTTOM of the
++         stack, so the last lines are the half worth printing. */
++      const tail = filed.length ? filed : out.split("\n").filter(Boolean).slice(-6);
++      console.log(tail.map((l) => "        " + l).join("\n"));
++      continue;
++    }
+     /* A gate that did not run is not a gate that found nothing. Anything without a findings
+        tally is reported as a failure under its own name. */
+     if (!/\d+ findings|\d+ P1|no findings|uncovered/.test(out)) {
+@@ -427,8 +459,16 @@ for (const [label, file] of SUITES) {
+     const env = LIVE ? {} : { SITE: `http://127.0.0.1:${PORT}`, BOOTSTRAP_SECRET: LOCAL_KEY, DEMO_PASSWORD: LOCAL_PW };
+     const r = run(file, env);
+     const t = tally(r.out);
+-    line(t ? t.fail === 0 : false, label, t ? `${t.pass} passed, ${t.fail} failed` : "did not report a tally");
+-    if (t && t.fail) console.log(r.out.split("\n").filter((l) => /^ FAIL/.test(l)).slice(0, 8).map((l) => "      " + l).join("\n"));
++    /* Contract rule 9, 4 September 2026. `t.fail === 0` was the whole verdict, so a suite that
++       printed "12 passed, 0 failed" and then died on the way out — a teardown that throws, an
++       unhandled rejection after the last assertion — reported green over a run that did not
++       finish. The tally is kept and printed; what changes is the word in front of it. */
++    const threw = crashOf(r.out, r.ok ? 0 : 1);
++    line(!threw && (t ? t.fail === 0 : false), label,
++      threw ? `CRASHED — ${threw.why}${t ? ` (it had printed ${t.pass} passed, ${t.fail} failed)` : ""}`
++            : t ? `${t.pass} passed, ${t.fail} failed` : "did not report a tally");
++    if (threw) console.log(r.out.split("\n").filter(Boolean).slice(-8).map((l) => "      " + l).join("\n"));
++    else if (t && t.fail) console.log(r.out.split("\n").filter((l) => /^ FAIL/.test(l)).slice(0, 8).map((l) => "      " + l).join("\n"));
+     else if (!t) console.log(r.out.split("\n").slice(-8).map((l) => "      " + l).join("\n"));
+   };
+   if (LIVE) doIt(); else await withFreshServer(async () => doIt());
+@@ -448,9 +488,17 @@ if (args.has("--browser")) {
+        nothing, and that rule has to apply to the runner too. */
+     const t = tally(r.out);
+     const bad = r.out.split("\n").filter((l) => /^ FAIL/.test(l));
+-    if (!t) {
++    /* "DID NOT RUN — it crashed" was two states in one sentence, and it could only be reached
++       when there was no tally at all. Contract rule 9, 4 September 2026: a crash is its own
++       answer whether or not a tally was printed first. */
++    const threw = crashOf(r.out, r.ok ? 0 : 1);
++    if (threw) {
+       line(false, "the pages render, sign in, and say nothing about unknown actions",
+-        r.ok ? "DID NOT RUN — no tally in its output" : "DID NOT RUN — it crashed");
++        `CRASHED — ${threw.why}${t ? ` (it had printed ${t.pass} passed, ${t.fail} failed)` : ""}`);
++      console.log(r.out.split("\n").filter(Boolean).slice(-6).map((l) => "      " + l).join("\n"));
++    } else if (!t) {
++      line(false, "the pages render, sign in, and say nothing about unknown actions",
++        "DID NOT RUN — no tally in its output");
+       console.log(r.out.split("\n").filter(Boolean).slice(-6).map((l) => "      " + l).join("\n"));
+     } else {
+       line(t.fail === 0, "the pages render, sign in, and say nothing about unknown actions",
+@@ -465,13 +513,24 @@ if (args.has("--browser")) {
+      Mock, so it needs no server — and it is deliberately slow (a 130 ms inter-key gap against
+      a 60 ms debounce), about four minutes. */
+   try {
+-    const out = execFileSync("node", [path.join(PKG, "gates", "editing.mjs")], {
+-      encoding: "utf8", env: { ...process.env, BSI_ROOT: PKG }, stdio: ["ignore", "pipe", "pipe"] });
++    let out = "", code = 0;
++    try {
++      out = execFileSync("node", [path.join(PKG, "gates", "editing.mjs")], {
++        encoding: "utf8", env: { ...process.env, BSI_ROOT: PKG }, stdio: ["ignore", "pipe", "pipe"] });
++    } catch (e) { out = String((e.stdout || "") + (e.stderr || "")); code = e.status == null ? 1 : e.status; }
+     const t = tally(out);
+     const bad = out.split("\n").filter((l) => /^ FAIL/.test(l));
+-    line(bad.length === 0, "typing, links and every way out of edit mode",
+-      t ? `${t.pass} passed, ${t.fail} failed` : "no verdict line");
+-    if (bad.length) console.log(bad.map((l) => "      " + l).join("\n"));
++    /* Contract rule 9, 4 September 2026, and the second half of the same edit. The verdict was
++       `bad.length === 0` — the absence of FAIL lines — which a gate that threw also has, and a
++       gate with NO verdict line at all reported `ok  … — no verdict line`. Both are the class
++       this file already closed for the source checks and had left open here: demand the tally,
++       and name a throw as a throw. */
++    const threw = crashOf(out, code);
++    line(!threw && !!t && bad.length === 0, "typing, links and every way out of edit mode",
++      threw ? `CRASHED — ${threw.why}`
++            : t ? `${t.pass} passed, ${t.fail} failed` : "DID NOT RUN — no verdict line in its output");
++    if (threw || !t) console.log(out.split("\n").filter(Boolean).slice(-6).map((l) => "      " + l).join("\n"));
++    else if (bad.length) console.log(bad.map((l) => "      " + l).join("\n"));
+   } catch (e) {
+     line(false, "typing, links and every way out of edit mode", "the gate did not finish");
+   }
+-- 
+2.43.0
+

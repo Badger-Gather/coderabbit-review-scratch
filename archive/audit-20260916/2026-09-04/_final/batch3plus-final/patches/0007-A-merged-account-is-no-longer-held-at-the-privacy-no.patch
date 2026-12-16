@@ -1,0 +1,380 @@
+From 1149f692b928228144163c45a90dea09ad7d92c1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 17:11:15 +0000
+Subject: [PATCH 07/92] A merged account is no longer held at the privacy
+ notice while the directors' pane says they agreed.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+DATA-003. `acceptanceIndex()` resolves aliases and nothing else did. `latestAcceptance()`
+reads one username, and readSession()'s subquery in netlify/lib/auth.mjs joins on
+`s.username` alone — so somebody who agreed under the address that was later absorbed was
+refused every action by the router's notice gate, for ever, while the pane the director
+opened counted them as having agreed. Two screens, one person, opposite answers, and nothing
+on the site could release them.
+
+A ROW, NOT A THIRD READER. Resolving at read time would mean writing the alias rule into
+`latestAcceptance` AND into readSession's subquery — a fourth and fifth copy of a rule that
+already lives in `resolveUsername()` and `acceptanceIndex()` — and readSession is the one
+query on this backend that runs on every authenticated request. Carrying the acceptance
+forward at merge time puts it in one place, costs nothing at read time for ever, and leaves
+all three readers exactly as they are: none of them has to know that merges exist. A new row
+is also the only shape available — migration 008_acceptance enforces append-only with a
+trigger that refuses UPDATE, DELETE and TRUNCATE.
+
+The copy carries the original version, text hash, timestamp, address, browser and assent
+method: one act, filed under the surviving name, with the row it came from left where it is.
+Only when it is newer, so a merge can never make an agreement older than it was.
+
+Merges that ALREADY happened are repaired once, on deploy, by
+netlify/database/migrations/013_alias_acceptance — the same statement over every existing
+alias, idempotent because every migration replays on each cold start of the local rig. That
+is the pattern 010_person_area set: a one-time port, not a second copy of the rule in force.
+
+Both halves: netlify/lib/notice.mjs (carryAcceptancesForward), netlify/actions/people.mjs
+(one call inside the merge, before the delete, with a count on `moved`), and
+repo/assets/js/app.js (mockCarryAcceptances, same rule, same shape, same count).
+
+Reproduced: eight new cases in ops/suite_notice.mjs against ops/dev.mjs, with the call
+removed — 24 passed, 5 failed, the kept account answered "Please read and agree to the
+privacy notice and terms before continuing." with `accept: true` on an ordinary action while
+the assertion that names the contradiction printed "the pane says agreed, the gate says agree
+first". After: 29 passed, 0 failed.
+The backfill: out/batch3/probes/item07_backfill.mjs — 8 passed, 0 failed, on a throwaway
+database with every migration applied. It carries the original date, keeps the absorbed
+address's row, writes nothing on a second replay, and does not overwrite an account that has
+since agreed to something newer.
+Mock: out/batch3/probes/item07_mockmerge.mjs — 7 passed, 0 failed. Mutation: `movedAcc = 0` —
+4 passed, 3 failed, under the same three names.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/people.mjs                    | 17 ++++-
+ .../013_alias_acceptance/migration.sql        | 50 +++++++++++++
+ netlify/lib/notice.mjs                        | 60 ++++++++++++++++
+ ops/suite_notice.mjs                          | 72 +++++++++++++++++++
+ repo/assets/js/app.js                         | 39 +++++++++-
+ 5 files changed, 236 insertions(+), 2 deletions(-)
+ create mode 100644 netlify/database/migrations/013_alias_acceptance/migration.sql
+
+diff --git a/netlify/actions/people.mjs b/netlify/actions/people.mjs
+index f544659..059765b 100644
+--- a/netlify/actions/people.mjs
++++ b/netlify/actions/people.mjs
+@@ -12,6 +12,10 @@ import { kvGet, kvSet, kvPrefix, acadYear, shownName, rosterNameOf, nameKey, six
+          AREA_IDS, AREA_FIELD, AREA_TITLE_LIST, areaId, areaOf, areaFromWord,
+          areaTitle } from "../lib/store.mjs";
+ import { makeCredential, aliasesFor, resetCodeExpiry } from "../lib/auth.mjs";
++/* DATA-003 — the one function that moves a consent record's NAME across a merge. Nothing else
++   here reads netlify/lib/notice.mjs, and nothing there reads this file, so this is a one-way
++   edge and not a cycle. */
++import { carryAcceptancesForward } from "../lib/notice.mjs";
+ import { bagForYear } from "../lib/progress.mjs";
+ import { parseCsv } from "./content.mjs";
+ import { readCsvCell } from "../lib/csv.mjs";
+@@ -467,7 +471,7 @@ export const peopleRoutes = {
+          session would be deleted underneath the request that asked for it. */
+       if (absorb === session.u) return no("That is the account you are signed in with. Sign in as the one you are keeping first.");
+ 
+-      const moved = { progress: 0, prefs: 0, grants: 0, fields: [] };
++      const moved = { progress: 0, prefs: 0, grants: 0, fields: [], acceptances: 0 };
+ 
+       const theirs = await sql`SELECT module_id, item_id, done, note, year FROM progress WHERE username = ${absorb}`;
+       for (const row of theirs) {
+@@ -515,6 +519,17 @@ export const peopleRoutes = {
+                 VALUES (${absorb}, ${keep}, 'merged')
+                 ON CONFLICT (alias) DO UPDATE SET username = ${keep}`;
+ 
++      /* DATA-003, 3 September 2026 — THE AGREEMENT COMES ACROSS TOO.
++         Somebody who agreed to the privacy notice under the absorbed address was held at the
++         notice screen for ever afterwards, because the router's gate reads one username and
++         only the director's pane resolved the alias — so the pane said "agreed" and the site
++         said "agree first". The newest acceptance is copied forward under the surviving name,
++         with the original version, hash and timestamp; the row it came from stays where it is,
++         because `acceptances` is append-only by trigger. See carryAcceptancesForward in
++         netlify/lib/notice.mjs for why this is a row and not a third reader of `person_alias`.
++         BEFORE the delete, with everything else that moves across. */
++      moved.acceptances = await carryAcceptancesForward(absorb, keep);
++
+       /* Cascades take credentials, sessions, remember tokens and the absorbed progress rows. */
+       await sql`DELETE FROM people WHERE username = ${absorb}`;
+ 
+diff --git a/netlify/database/migrations/013_alias_acceptance/migration.sql b/netlify/database/migrations/013_alias_acceptance/migration.sql
+new file mode 100644
+index 0000000..84a661c
+--- /dev/null
++++ b/netlify/database/migrations/013_alias_acceptance/migration.sql
+@@ -0,0 +1,50 @@
++-- 013 · A merged account keeps its agreement. DATA-003, 3 September 2026.
++--
++-- WHAT WAS WRONG. `adminMergePeople` re-points `person_alias` and deletes the absorbed
++-- `people` row, and it never touched `acceptances` — which is correct, because that table is
++-- append-only and a consent record is not a director's to move. But only ONE of the three
++-- readers resolved the alias: `acceptanceIndex()` in netlify/lib/notice.mjs, which is what the
++-- director's pane and the acceptances file read. `latestAcceptance()` reads one username, and
++-- readSession()'s subquery in netlify/lib/auth.mjs joins on `s.username` alone. So somebody who
++-- agreed under the address that was later absorbed was held at the notice screen for ever by
++-- the router's gate, while the pane the director opened said they had agreed.
++--
++-- WHAT THE FIX IS. From this deploy on, the merge itself copies the newest acceptance forward
++-- under the surviving name (carryAcceptancesForward in netlify/lib/notice.mjs, and its twin in
++-- the Mock). Every reader is then right without knowing that merges exist, and nothing is added
++-- to readSession's query — the one statement on this backend that runs on every authenticated
++-- request.
++--
++-- WHAT THIS FILE IS. The same statement, once, for every merge that ALREADY happened. A fix in
++-- the write path repairs the future; the accounts merged before it shipped would have stayed
++-- stuck at the notice screen with nothing on the site able to release them. This is the pattern
++-- 010_person_area set: a ONE-TIME port of a rule, not a second copy of it in force.
++--
++-- IT IS SAFE TO REPLAY, and it has to be: netlify/lib/db.mjs runs every migration in order on
++-- each cold start of the local rig as well as on deploy. The NOT EXISTS clause is what makes a
++-- second run write nothing.
++--
++-- IT ONLY EVER ADDS. `acceptances` refuses UPDATE, DELETE and TRUNCATE by trigger
++-- (008_acceptance), and an INSERT is the only thing this needs. A row is copied only when the
++-- surviving account holds nothing at least as recent for that document, so this can never make
++-- somebody's agreement older than it was.
++--
++-- THE COPY CARRIES THE ORIGINAL FACTS — version, text hash, timestamp, address, browser and
++-- assent method — so it is a second record of ONE act under the surviving name, not a claim
++-- that anybody agreed on the day this ran. The row under the absorbed address stays where it is.
++
++INSERT INTO acceptances (username, doc_id, version, text_sha256, accepted_at, ip, user_agent, assent_method)
++SELECT pa.username, src.doc_id, src.version, src.text_sha256, src.accepted_at,
++       src.ip, src.user_agent, src.assent_method
++  FROM person_alias pa
++  JOIN LATERAL (
++    SELECT DISTINCT ON (doc_id)
++           doc_id, version, text_sha256, accepted_at, ip, user_agent, assent_method
++      FROM acceptances
++     WHERE username = pa.alias
++     ORDER BY doc_id, accepted_at DESC, id DESC
++  ) src ON TRUE
++ WHERE NOT EXISTS (
++   SELECT 1 FROM acceptances b
++    WHERE b.username = pa.username AND b.doc_id = src.doc_id
++      AND b.accepted_at >= src.accepted_at);
+diff --git a/netlify/lib/notice.mjs b/netlify/lib/notice.mjs
+index 6695b8f..c08c69a 100644
+--- a/netlify/lib/notice.mjs
++++ b/netlify/lib/notice.mjs
+@@ -815,6 +815,66 @@ export async function acceptanceIndex(docId = NOTICE_DOC_ID) {
+   return out;
+ }
+ 
++/* ---------- DATA-003 · A MERGED ACCOUNT KEEPS ITS AGREEMENT ----------
++ *
++ * 3 September 2026. `acceptanceIndex()` above resolves aliases, so the director's COUNT and
++ * the acceptances file were always right about a merged person. Nothing else was.
++ * `latestAcceptance()` reads one username, and readSession()'s subquery in
++ * netlify/lib/auth.mjs joins on `s.username` alone — so somebody who agreed under the address
++ * that was later absorbed was held at the notice screen for ever by the router's gate, while
++ * the pane the director opened said they had agreed. Two screens, one person, opposite answers.
++ *
++ * THE FIX IS A ROW, NOT A THIRD READER, and the brief's two options are the choice this makes.
++ * Resolving aliases at read time would mean writing the alias rule into `latestAcceptance` AND
++ * into readSession's subquery — a fourth and fifth copy of a rule that already exists in
++ * `resolveUsername()` and in `acceptanceIndex()` — and readSession runs on EVERY authenticated
++ * request, which is the one query on this backend Q21 spent a session keeping cheap. Carrying
++ * the acceptance forward at merge time puts the whole thing in one place, costs nothing at read
++ * time for ever, and leaves all three readers exactly as they are: none of them has to know
++ * that merges exist.
++ *
++ * A NEW ROW IS THE ONLY SHAPE AVAILABLE. `acceptances` is append-only and migration
++ * 008_acceptance enforces it with a trigger that refuses UPDATE, DELETE and TRUNCATE — so
++ * re-pointing the existing row is not a thing this table permits, deliberately.
++ *
++ * THE COPY CARRIES THE ORIGINAL FACTS: the same version, the same text hash, the same
++ * `accepted_at`, the same address and browser, the same assent method. It is a second record of
++ * ONE act, filed under the surviving name; the row under the absorbed address stays beside it,
++ * so the history is complete and nothing claims the person agreed today. What says it came from
++ * a merge is the edit-log row `adminMergePeople` writes and the `person_alias` row noted
++ * 'merged' — provenance belongs where this site already keeps it.
++ *
++ * ONLY WHEN IT IS NEWER. A kept account that has already agreed to something at least as recent
++ * gets nothing, so a merge can never make somebody's agreement older than it was.
++ *
++ * MERGES THAT ALREADY HAPPENED are repaired once, on deploy, by migration
++ * 013_alias_acceptance — the same statement, over every existing alias. That is the pattern
++ * migration 010_person_area set: a one-time port, not a second copy of the rule in force.
++ *
++ * Twin: mockCarryAcceptances() in repo/assets/js/app.js's adminMergePeople. */
++export async function carryAcceptancesForward(absorbed, keep) {
++  const from = String(absorbed || "").trim().toLowerCase();
++  const to = String(keep || "").trim().toLowerCase();
++  if (!from || !to || from === to) return 0;
++  const rows = await sql`
++    INSERT INTO acceptances (username, doc_id, version, text_sha256, accepted_at, ip, user_agent, assent_method)
++    SELECT ${to}, src.doc_id, src.version, src.text_sha256, src.accepted_at,
++           src.ip, src.user_agent, src.assent_method
++      FROM (
++        SELECT DISTINCT ON (doc_id)
++               doc_id, version, text_sha256, accepted_at, ip, user_agent, assent_method
++          FROM acceptances
++         WHERE username = ${from}
++         ORDER BY doc_id, accepted_at DESC, id DESC
++      ) src
++     WHERE NOT EXISTS (
++       SELECT 1 FROM acceptances b
++        WHERE b.username = ${to} AND b.doc_id = src.doc_id
++          AND b.accepted_at >= src.accepted_at)
++    RETURNING id`;
++  return rows.length;
++}
++
+ /* What the box and the button are, in the words the row will carry for ever. Exported so the
+    Mock in repo/assets/js/app.js can be compared against it rather than guessed at. */
+ export const ASSENT_METHOD = "tickbox-and-button";
+diff --git a/ops/suite_notice.mjs b/ops/suite_notice.mjs
+index 17efe3c..aecd03c 100644
+--- a/ops/suite_notice.mjs
++++ b/ops/suite_notice.mjs
+@@ -270,6 +270,78 @@ async function behaviour() {
+   const afterSecond = await post(sup, "noticeDoc");
+   check("a second material change is strictly later again, never lower",
+     cmp(afterSecond.version, lowVer) > 0, `${lowVer} -> ${afterSecond.version}`);
++
++  /* ---- 6 · A MERGED ACCOUNT KEEPS ITS AGREEMENT. DATA-003, 3 September 2026. ----
++   *
++   * `acceptanceIndex()` resolves aliases and nothing else did, so somebody who agreed under an
++   * address that was later absorbed was held at the notice screen for ever by the router's
++   * gate, while the pane the director opened said they had agreed. Two screens, one person,
++   * opposite answers.
++   *
++   * THE GATE IS WHAT IS TESTED, NOT THE PANE. `noticeState` is the pane's question and it was
++   * always going to answer from the same reader; the thing that actually stopped the person
++   * working is the router refusing every action outside PRE_ACCEPTANCE_OK. So the assertion
++   * below calls an ORDINARY action and requires it not to come back with `accept: true`.       */
++  console.log("\nA merged account and the notice");
++  const OLD = "notice-old@wisc.edu", KEPT = "notice-kept@wisc.edu";
++  const OLD_PW = "notice-Old1", KEPT_PW = "notice-Kept1";
++  await post(sup, "adminImportPeople", {
++    csv: `Email,Name,Permission,Starting password\n${OLD},Old Address,member,${OLD_PW}\n${KEPT},Kept Address,member,${KEPT_PW}\n`,
++    apply: true });
++  /* The person agrees under the address that is about to be absorbed, and NEVER under the one
++     that survives — which is the whole shape of the defect. */
++  const oldJar = jarFor();
++  const oldIn = await post(oldJar, "login", { username: OLD, password: OLD_PW });
++  const oldAccepted = oldIn.ok ? await post(oldJar, "acceptNotice") : { ok: false };
++  check("the absorbed address agrees to the notice",
++    !!oldAccepted.ok, JSON.stringify(oldAccepted).slice(0, 160));
++
++  const keptJar = jarFor();
++  const keptBefore = await post(keptJar, "login", { username: KEPT, password: KEPT_PW });
++  check("the surviving address has agreed to nothing yet",
++    keptBefore.ok && (await post(keptJar, "noticeState")).outstanding === true,
++    JSON.stringify(keptBefore).slice(0, 160));
++
++  const merged = await post(sup, "adminMergePeople", { keep: KEPT, absorb: OLD });
++  check("the merge goes through", !!merged.ok, JSON.stringify(merged).slice(0, 200));
++  check("and it says it brought the agreement across",
++    !!merged.ok && ((merged.moved || {}).acceptances) === 1,
++    JSON.stringify((merged || {}).moved || {}));
++
++  /* Sign in FRESH. The session read is where the gate gets its answer, so a session minted
++     before the merge would not prove anything about the account. */
++  const afterJar = jarFor();
++  const afterIn = await post(afterJar, "login", { username: KEPT, password: KEPT_PW });
++  const gated = await post(afterJar, "shoutouts");
++  check("the kept account passes the notice gate after the merge",
++    afterIn.ok === true && gated.ok === true && !gated.accept,
++    JSON.stringify(gated).slice(0, 200));
++  const state = await post(afterJar, "noticeState");
++  check("and the member's own screen agrees — nothing is outstanding",
++    state.outstanding === false && !!state.accepted,
++    JSON.stringify(state).slice(0, 200));
++  /* THE CONTRADICTION THIS ITEM IS ABOUT, ASSERTED AS ONE THING. The director's pane reads
++     acceptanceIndex(), which has always resolved the alias, so it counted this person as having
++     agreed — while the gate refused them. Neither half alone shows that: a check on the pane
++     passes before the fix and a check on the gate fails, and it is the two of them DISAGREEING
++     that a director cannot act on. */
++  const pane = await post(sup, "adminNoticeStatus");
++  const paneSaysAgreed = ((pane.acceptedRows) || []).some((r) => String(r.username || "") === KEPT);
++  check("the director's pane and the router's gate say the same thing about this account",
++    paneSaysAgreed === (gated.ok === true && !gated.accept),
++    `the pane says ${paneSaysAgreed ? "agreed" : "not agreed"}, the gate says ${gated.ok ? "let them in" : "agree first"}`);
++  /* THE ABSORBED ADDRESS STILL SIGNS IN, and it is the same account — so the same answer. */
++  const aliasJar = jarFor();
++  const aliasIn = await post(aliasJar, "login", { username: OLD, password: KEPT_PW });
++  check("signing in with the absorbed address reaches the same account, still agreed",
++    aliasIn.ok === true && (await post(aliasJar, "noticeState")).outstanding === false,
++    JSON.stringify(aliasIn).slice(0, 160));
++  /* AND THE RECORD OF THE ORIGINAL ACT IS STILL THERE. The table is append-only; the copy is a
++     second row, not a move, so the director's file still shows the address it was made under. */
++  const csv = await post(sup, "adminNoticeCsv");
++  check("the acceptances file still carries the row the absorbed address made",
++    !!csv.ok && String(csv.csv || "").indexOf(KEPT) !== -1,
++    csv.ok ? `${csv.rows} rows` : String(csv.error || ""));
+ }
+ 
+ /* The comparison written out here rather than imported from the file under test: an expectation
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index beddafa..7212d10 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -4924,6 +4924,35 @@
+        has moved, so it is resolved at read time rather than rewritten.
+        ONCE, UNDER THE SURVIVING NAME: somebody who agreed under both addresses is one entry
+        holding their latest acceptance, never two and never the older one. */
++    /* DATA-003 — the Mock's half of carryAcceptancesForward(). Same rule, same shape: the
++       newest row per document moves under the surviving name, only when the kept account holds
++       nothing at least as recent, and the row it came from is left where it is. */
++    function mockCarryAcceptances(s, absorbed, keep) {
++      var from = (s.acceptances || {})[absorbed] || [];
++      if (!from.length) return 0;
++      var newest = {};
++      from.forEach(function (r) {
++        if (!r || !r.docId) return;
++        var have = newest[r.docId];
++        if (!have || String(r.at || "") >= String(have.at || "")) newest[r.docId] = r;
++      });
++      s.acceptances = s.acceptances || {};
++      var to = s.acceptances[keep] = s.acceptances[keep] || [];
++      var n = 0;
++      Object.keys(newest).forEach(function (docId) {
++        var src = newest[docId];
++        var beaten = to.some(function (r) {
++          return r && r.docId === docId && String(r.at || "") >= String(src.at || "");
++        });
++        if (beaten) return;
++        var copy = {}, k;
++        for (k in src) if (Object.prototype.hasOwnProperty.call(src, k)) copy[k] = src[k];
++        to.push(copy);
++        n++;
++      });
++      return n;
++    }
++
+     function mockAcceptanceIndex(s, docId) {
+       var want = docId || NOTICE_DOC_ID;
+       var out = {}, al = s.aliases || {};
+@@ -9810,6 +9839,14 @@
+         Object.keys(s.aliases).forEach(function (k) { if (s.aliases[k] === ab) s.aliases[k] = kp; });
+         delete s.aliases[kp];
+         s.aliases[ab] = kp;
++        /* DATA-003, 3 September 2026 — THE AGREEMENT COMES ACROSS TOO. Twin of
++           carryAcceptancesForward() in netlify/lib/notice.mjs, which carries the reasoning:
++           only the director's pane resolved the alias, so somebody who agreed under the
++           absorbed address was held at the notice screen for ever while the pane said they had
++           agreed. The newest row per document is copied forward with its original version,
++           hash and timestamp, and only when the kept account holds nothing at least as recent;
++           the row it came from stays, because this table is append-only in both halves. */
++        var movedAcc = mockCarryAcceptances(s, ab, kp);
+         delete s.users[ab];
+         var starter = "";
+         if (p.reset) {
+@@ -9818,7 +9855,7 @@
+         }
+         put(s); ROSTER_CACHE = null;
+         return done({ ok: true, keep: kp, absorbed: ab, starter: starter, aliases: aliasesOf(kp),
+-          moved: { progress: movedN, prefs: 0, grants: 0, fields: filled },
++          moved: { progress: movedN, prefs: 0, grants: 0, fields: filled, acceptances: movedAcc },
+           note: fmt("srv:auth:merged", "Merged. {a} now signs in to {b}, with one password and one training record.", { a: ab, b: kp }) });
+       }
+       return done({ ok: false, error: fmt("srv:general:unknown-action", "Unknown action.") });
+-- 
+2.43.0
+

@@ -1,0 +1,166 @@
+From 1fe39eba87097055984de8a65a8b670e5a15de4d Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:17:08 +0000
+Subject: [PATCH 59/92] There is now a space between an icon and the words
+ beside it, on the correct side: after a leading icon, before a trailing one.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+WHAT A MEMBER SEES. Nicholas: "there should also be a space in between the icon and
+the text." Measured on the rendered page, 88 icons sat flush against their words with
+0px between them — every card heading on Account, Help, Legal, the accessibility
+statement, the acknowledgement card and the nine Design System sections; the pencil
+inside the floating Edit button on every screen a director can edit; and the book mark
+beside "Read the policy" under a cited policy. Fixing the line above added five more:
+the external-link marks that had been dropping to their own line landed on the line
+with nothing between them.
+
+THE PREMISE IN THE BRIEF IS WRONG, and the measurement is why. `.ic` in intranet.css
+does say `margin-right:7px`, but components.css:1562 says `.ic{margin:0}` and loads
+afterwards, so it wins: NO icon on this site carries a margin of its own. A leading
+icon inside a row component was never spaced by that margin — the row's `gap` did it.
+What had no gap at all was an icon in running text, and an icon inside a row whose
+component forgot to declare one.
+
+THE SIDE CANNOT BE DERIVED FROM :first-child / :last-child ON THIS MARKUP, and that is
+measured too: app.js emits `<h2><svg class=ic>Heading</h2>` and `<b>Label<svg
+class=ic></b>`, so in BOTH the icon is :only-child — the words beside it are a bare
+text node, and a selector cannot see a text node. :first-child, :last-child and
+:only-child therefore cannot tell a leading icon from a trailing one, nor either from
+an icon-only button, and a rule written on them would have put a left margin on the
+pencil inside .btn-pencil and none on the mark that needed one. CSS also cannot ask
+what a parent's `display` computes to, so a blanket `.ic` margin would have been added
+on top of every row component's `gap`.
+
+SO THE SPACE IS DECLARED WHERE THE SITE ACTUALLY PUTS EACH KIND, which the walk
+establishes: a heading's icon LEADS its words (`h1 .ic,h2 .ic,h3 .ic` -> 8px after,
+the gap #ann-home and #home-events already declare), and an icon closing a run of
+emphasised text TRAILS them (`:where(b,strong,em,i,small,cite,code)>.ic:last-child` ->
+4px before, the value .cites li a .ic and .lk .lk-hint a .ic already use). Nothing
+after a trailing icon, which needs no declaration because components.css's `.ic
+{margin:0}` is already that. Two rows that owned their spacing and had forgotten to
+say so get their gap: .edit-fab (6px) and .cites-h (6px).
+
+FOUR THINGS WERE EXCLUDED BY MEASUREMENT, not by taste. <summary> — both folding
+summaries on the site (.acct-work, .rs-oursfold) are flex rows with a gap of their
+own. A bare <a> — it was in the trailing rule until the walk showed `.init-links a` is
+`display:inline-flex;gap:5px` and carries no class, so the mark on #/module/initiatives
+was spaced twice, 5px to 9px; it is out, and the two anchors that hold a trailing mark
+in running text already carry their own 4px rule. #ann-home > h2, #home-events > h2 and
+.report-strip h2 — the three flex headings on the site — keep their row's 8px and take
+no margin. And .adm-cards .adm-main h2 > svg.ic keeps the 6px it was already given.
+
+MEASURED, same walk as the line above: 66 addresses, two accounts, 1280 and 390.
+
+  icons flush against their words (0 to 2px)   BEFORE 88 distinct
+                                          after the line fix 93
+                                                       AFTER  0
+
+Every reading left under 3px is negative — an icon measured against text in a
+different column of a grid or table row, which is an artefact of the measure and not
+a gap. Page heights: 0 of 264 changed. Element count identical. The only boxes that
+moved are the three this commit is about: the Edit button 88px -> 94px wide, 82 heading
+icons +8px on the right, 20 trailing marks +4px on the left. .btn-pencil, .rf-arrow,
+the round controls and every icon-only button are untouched — none appears in the
+geometry diff at all.
+
+MUTATION TEST. The four declarations removed, refolded, walked again: 93 icons flush
+against their words, and the headings, the Edit button and the five external-link
+marks all reddened. Restored: 0. Raw walks: out/v1/icons-disp.json (the mutation) and
+out/v1/icons-after.json.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/css/intranet.css | 50 +++++++++++++++++++++++++++++++++---
+ 1 file changed, 46 insertions(+), 4 deletions(-)
+
+diff --git a/repo/assets/css/intranet.css b/repo/assets/css/intranet.css
+index dc0c6de..01d4c8d 100644
+--- a/repo/assets/css/intranet.css
++++ b/repo/assets/css/intranet.css
+@@ -194,10 +194,43 @@ img{max-width:100%}
+    `block` exactly as before and no control moved. Class specificity beats the element reset
+    regardless of sheet order, so the reset stays as it is. */
+ .ic{display:inline-block;width:20px;height:20px;flex:0 0 auto;vertical-align:-4px;margin-right:7px}
+-/* The heading tweak is now only the tweak: headings carry a bigger icon and want it optically
+-   centred on the cap height rather than on the text baseline. */
++/* The heading rule carries the tweak and the SPACE. Headings take a bigger icon and want it
++   optically centred on the cap height rather than on the text baseline; and 8px is the gap
++   #ann-home and #home-events already declare on their own flex rows, which is where this
++   value comes from rather than from a fresh guess.
++
++   WHY THE SPACE IS DECLARED PER CONTEXT AND NOT ONCE ON `.ic`. components.css:1562 sets
++   `.ic{margin:0}` and loads after this file, so an icon carries no margin of its own — a row
++   component (.btn, .chip, a nav link, the footer's external link) supplies `gap` instead, and
++   an icon that also carried a margin inside one would be spaced twice. CSS cannot ask what a
++   parent's `display` computes to, and the obvious position selectors do not work on this
++   markup either: measured, `<h2><svg class=ic>Heading</h2>` and `<b>Label<svg class=ic></b>`
++   BOTH make the icon :only-child, because the words beside it are a bare text node and text
++   nodes are not siblings a selector can see — so :first-child/:last-child cannot tell a
++   leading icon from a trailing one, nor either from an icon-only button.
++   What can be said, and was true of every icon measured over all 66 addresses in
++   gates/routes.json at 1280 and 390 as both the demo super and the demo member: a HEADING's
++   icon leads its words, and an icon closing a run of emphasised or linked text TRAILS them.
++   Those are the two rules below. Everything else keeps getting its space from the row that
++   owns it — and <summary> is one of those: both of the site's folding summaries
++   (.acct-work, .rs-oursfold) declare display:flex with a gap of their own, so the margin is
++   on the headings alone and the summary keeps only the vertical-align tweak. */
+ h1 .ic,h2 .ic,h3 .ic,summary>.ic{vertical-align:-.15em}
++h1 .ic,h2 .ic,h3 .ic{margin-inline-end:8px}
+ h1 .ic,h2 .ic{width:23px;height:23px;color:var(--red)}
++/* THE TRAILING MARK — the external-link arrow that closes a link or a bold label. It takes
++   its space BEFORE it and none after; "none after" needs no declaration, because
++   components.css's `.ic{margin:0}` is already the default and adding a second way to say it
++   is the duplicated-fact defect. 4px is what .cites li a .ic, .sticky li a .ic and
++   .lk .lk-hint a .ic have each said separately for months; this is the one that covers the
++   marks no component rule reached.
++   AN <a> IS DELIBERATELY NOT IN THIS LIST, and it was, until it was measured: on this site a
++   bare anchor holding an icon is as often a flex row as it is running text — `.init-links a`
++   is `display:inline-flex;gap:5px` and carries no class — and adding a margin there spaced the
++   mark twice, 5px to 9px, on #/module/initiatives. The two anchors that DO hold a trailing
++   mark in running text already carry their own rule (`.cites li a .ic`, `.lk .lk-hint a .ic`,
++   both 4px). An emphasis element is never a row; that is why the list is what it is. */
++:where(b,strong,em,i,small,cite,code)>.ic:last-child{margin-inline-start:4px}
+ /* CRITICAL-SHELL:END */
+ 
+ /* Forms */
+@@ -698,8 +731,10 @@ details.steps ol{margin:6px 0 8px;padding-left:var(--s5)}
+ .seg button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--white)}
+ 
+ /* ---- Edit layer ---- */
++/* `gap` added 4 September 2026: the pencil sat flush against the word "Edit" — measured at
++   0px on every screen a director can edit. The row owns the gap, as every other row does. */
+ .edit-fab{
+-  position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;
++  position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:var(--s1);
+   min-height:48px;padding:var(--s2) var(--s4);border-radius:var(--radius-pill);border:0;background:var(--charcoal);color:var(--white);
+   font:600 var(--fs-5) var(--font-body);cursor:pointer;box-shadow:var(--shadow-lift);
+ }
+@@ -1134,7 +1169,9 @@ select{width:100%;max-width:420px}
+ .carried-table thead th{background:var(--cream);font-family:var(--font-display);font-weight:700}
+ .th-sub,.td-sub{display:block;font-family:var(--font-body);font-weight:400;font-size:var(--fs-2);color:var(--muted)}
+ .cites{margin-top:var(--s3);border-top:1px solid var(--line);padding-top:var(--s2)}
+-.cites-h{display:flex;align-items:center;font-weight:700;font-size:var(--fs-4);margin-bottom:4px}
++/* The gap is this row's, like every other row on the site: without it the book mark sat flush
++   against "Read the policy" — measured at 0px on #/module/compliance/payroll. */
++.cites-h{display:flex;align-items:center;gap:6px;font-weight:700;font-size:var(--fs-4);margin-bottom:4px}
+ .cites-h .ic{width:17px;height:17px;color:var(--red)}
+ .cites ul{list-style:none;margin:0;padding:0}
+ .cites li{margin:0}
+@@ -5804,6 +5841,11 @@ h1 + .res-urgent{ margin-top: .5rem; }
+    (app.js:11524 is the one emitter), it already declared display:flex and it had the same
+    0px gap — leaving it flush beside two headings that are not would read as a defect. */
+ #ann-home > h2,#home-events > h2{display:flex;align-items:center;gap:8px}
++/* THE ROW OWNS THE GAP, so the icon adds nothing — the ruling in the paragraph above, held to
++   now that every heading icon carries a margin of its own (see `h1 .ic,h2 .ic,h3 .ic` in the
++   critical shell). These three headings are the only flex headings on the site that hold an
++   icon; measured, and 8px is what they were already showing. */
++#ann-home > h2 > .ic,#home-events > h2 > .ic,.report-strip h2 > .ic{margin-inline-end:0}
+ /* His correction, 14 Aug: "there should be a sliver of space in between Coming up and the
+    first event card, and between the event cards themselves". MEASURED at 0px on both —
+    .home-ev carries no margin and the body was a plain block, so three bordered cards sat
+-- 
+2.43.0
+

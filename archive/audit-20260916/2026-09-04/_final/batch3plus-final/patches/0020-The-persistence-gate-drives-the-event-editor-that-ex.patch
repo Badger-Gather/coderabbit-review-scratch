@@ -1,0 +1,770 @@
+From 7f2f8474552ad3530252c350b775d49727ec53e9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 20:51:40 +0000
+Subject: [PATCH 20/92] The persistence gate drives the event editor that
+ exists, the in-place gate measures the file the events form moved to, and its
+ calibration can break all six of its rules again.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+gates/roundtrip.mjs — 6 of 13 flows before, 11 of 12 after.
+
+  publishing an event / editing a published event   REPOINTED. `#ev-name`, `#ev-date` and
+    `#ev-save` were the flat form mounted straight onto #/admin/events; it was removed when the
+    events page was lifted into repo/assets/js/pages/events.js (app.js:21119 — the form was
+    mounted twice sharing one id, "editing is a pop-up now"). Both flows open the editor and take
+    its own "Use The Full Form" escape, addressing fields by the row labels a director reads
+    rather than by ids that screen does not give. The published date is computed ten days out
+    instead of the literal 2026-11-14, which published fine and then failed on #/events because
+    that page shows a window.
+  editing one resource in the pane                  REPOINTED, twice over. The row anchor was
+    [data-rsx="recwell"] and the resource is `recwell-student-gym-membership`; the row is taken
+    from the search now. And the assertion moved from `where` to `what`: the write persists —
+    the mock store came back holding it — but findCardHTML() builds its "where" chip from
+    `it.campus`, so free text in that field has had no member-facing surface since Phase 8.
+  applying a CSV import                             passes as a consequence: its precondition
+    was a saved resource list, which the flow above now writes.
+  both resource flows                               reloaded to #/module/resources and searched
+    #res-q. Phase 8 replaced that module with the finder at #/resources; the old address
+    forwards, so they landed on a page that answered and carried neither element. #find-q and
+    #find-list.
+  marking a requirement done                        MOVED to the director tier. demo@wisc.edu is
+    assigned two requirements and both are module-backed, so that account draws two
+    `.item-check.locked` with no data-reqkey — "no self-tick requirement is available to mark"
+    was true and was not a defect. director@wisc.edu is assigned all three shapes. The member's
+    own tile stays covered by ops/p8_traintile.mjs against the real server.
+  saving the training plan                          RETIRED IN PLACE, with the note in the file
+    and a line in NOT_COVERED: #plan-box and #plan-save were replaced by the four-step "Set Up A
+    Training" wizard on 24 August 2026. Not repointed at the wizard — a fixture that walks four
+    dialog steps is the one that goes stale next — and the write is driven against the real
+    server by ops/p11_sixfeatures.mjs and ops/p8_traintile.mjs.
+  editing a contact row                             STILL RED, and now says why. It reported "the
+    edited value did not come back", which sends the next person to the persistence layer. #ct-save
+    validates the whole pane before it writes anything, and it refuses: measured with nothing
+    edited at all, "Unable to Save. Complete the description and identification fields for 1 rows".
+    The row is c14 in repo/modules/contacts.json, whose `need` is "" and whose need text is in
+    `label`. That is a repo/ fix and belongs to another lane; it is in "Found, not fixed".
+
+gates/inplace.mjs — 6 P1 before, 0 findings and 7 checks passed after. Tier 1; every one of the
+six was false. It had been repointed at pages/events.js on 11 August and told to look for names
+that file never had: `openEdit` is the module's export, not a function (openWizard/drawWizard are);
+`showError` does not exist (said() renders the server's answer); both surface regexes named call
+shapes that had gone; `adminEvents` in app.js is now six lines that mount the module's own pane.
+Two derivations were re-derived rather than relaxed: "posted from exactly one place" became "every
+post is inside the one WRITE adapter" — a repeating event is legitimately one save per date — and
+the refusal check moved from a 1400-character window after the FIRST post to a short window after
+EVERY post, which is what B4 below needed to be catchable at all.
+
+gates/cal_inplace.mjs — 0/6 before, 6/6 after. All six breaks patched app.js and all six reported
+SKIP, "the code it breaks is not there any more". Each one now breaks the file the gate reads.
+  ok  B1 one-form · B2 one-wire · B3 one-post · B4 refusal-path · B5 two-surfaces · B6 signpost
+each under its own tag, against a baseline of 0 findings (it was 6, and the file's own line
+"NOT GREEN to begin with — calibrating against a red baseline proves nothing" was firing).
+
+gates/cal_rules.mjs — reproduced and NOT stale on this tree. All six anchors resolve:
+compliance.json's quiz[0].why and sections[0].html, report.json's openDoorQuote
+("You are always welcome to connect with us directly…") and universityTitle ("Report Directly to
+the University"), and both app.js anchors. Its DID NOT RUN is the six-minute kill, which is
+TEST-003.
+
+gates/editing.mjs — reproduced and NOT stale on this tree: 77 passed, 0 failed, and its own
+EXPECTED is 77, so nothing was skipped mid-suite.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ gates/cal_inplace.mjs |  76 ++++++----
+ gates/inplace.mjs     | 104 +++++++++----
+ gates/roundtrip.mjs   | 344 +++++++++++++++++++++++++++---------------
+ 3 files changed, 342 insertions(+), 182 deletions(-)
+
+diff --git a/gates/cal_inplace.mjs b/gates/cal_inplace.mjs
+index c353d5f..ea7a977 100644
+--- a/gates/cal_inplace.mjs
++++ b/gates/cal_inplace.mjs
+@@ -24,47 +24,59 @@ import { execFileSync } from 'child_process';
+ const HERE = dirname(fileURLToPath(import.meta.url));
+ const ROOT = process.env.BSI_ROOT || resolve(HERE, '..');
+ const APP = join(ROOT, 'repo/assets/js/app.js');
++/* REPOINTED 3 September 2026 (TEST-002). Every one of the six breaks below patched app.js and
++   every one of them reported SKIP — "the code it breaks is not there any more" — because the
++   events editor was lifted out of app.js into repo/assets/js/pages/events.js on 11 August 2026
++   and eventFormHtml()/wireEventForm() went with it. 0 of 6. A calibration at 0/6 reads on the
++   report exactly like one that has nothing to say, which is why gates/inplace.mjs was sitting on
++   six findings of its own with nothing to notice. Each case now breaks the file the gate reads,
++   at the anchor the gate reads, and says which file it is. */
++const PAGE = join(ROOT, 'repo/assets/js/pages/events.js');
+ const GATE = join(HERE, 'inplace.mjs');
+ 
+-const original = readFileSync(APP, 'utf8');
+-
+ const BREAKS = [
+   /* A TRUE duplicate, same name. The first attempt at this break added
+      `function eventFormHtml2()` and the gate stayed green — correctly, and the break was the
+      thing that was wrong. A second builder nobody wires and nobody posts from is not a second
+      editor; a second builder that IS wired trips [one-post] or [two-surfaces] instead. Fixing
+      the break rather than loosening the gate is the whole point of calibrating. */
+-  { name: 'B1 · the form markup gains a second definition under the same name',
+-    tag: 'one-form',
+-    apply: (s) => s.replace('  function eventFormHtml() {',
+-      '  function eventFormHtml() { return ""; }\n  function eventFormHtml() {') },
++  { name: 'B1 · the editor gains a second definition under the same name',
++    tag: 'one-form', file: PAGE,
++    apply: (s) => s.replace('function openWizard(existing, opts) {',
++      'function openWizard() { return null; }\nfunction openWizard(existing, opts) {') },
+ 
+-  { name: 'B2 · the wiring gains a second definition',
+-    tag: 'one-wire',
+-    apply: (s) => s.replace('  function wireEventForm(opts) {',
+-      '  function wireEventForm(opts) { return wireEventFormReal(opts); }\n  function wireEventForm(opts) {') },
++  { name: 'B2 · the drawing gains a second definition',
++    tag: 'one-wire', file: PAGE,
++    apply: (s) => s.replace('function drawWizard() {',
++      'function drawWizard() { return null; }\nfunction drawWizard() {') },
+ 
++  /* THE LOAD-BEARING ONE. A surface that posts the save itself rather than going through the
++     one WRITE adapter is the "second, weaker editor" in the shape it actually takes. Placed
++     deliberately OUTSIDE `var WRITE = {…}` — inside it, it would be a legitimate second save,
++     which is the distinction the repointed gate now draws and the old count could not. */
+   { name: 'B3 · a second surface posts the save action itself',
+-    tag: 'one-post',
+-    apply: (s) => s.replace('      wireEventCards(box);',
+-      '      wireEventCards(box);\n      var quickSave = function (ev2) { return api("adminSaveEvent", { event: ev2 }); };\n      void quickSave;') },
++    tag: 'one-post', file: PAGE,
++    apply: (s) => s.replace('function openWizard(existing, opts) {',
++      'function quickSave(rec) { return api("adminSaveEvent", { event: rec }); }\n' +
++      'function openWizard(existing, opts) {') },
+ 
+-  { name: 'B4 · the saving path stops validating',
+-    tag: 'validate-path',
+-    apply: (s) => s.replace(`      var err = validateEvent(payload);
+-      if (err) { toast(err); return; }`, '      var err = null;\n      if (err) { toast(err); return; }') },
++  /* The saving path stops rendering the server's answer, so a refusal reads as a success. The
++     module keeps its own rules nowhere — netlify/lib/evvalid.mjs is the one copy — so said() IS
++     the validation as far as a director is concerned. */
++  { name: 'B4 · the saving path stops rendering what the server refused',
++    tag: 'refusal-path', file: PAGE,
++    apply: (s) => s.replace('.then(function (r) { if (said(r)) reload(); });',
++      '.then(function () { reload(); });\n    /* CAL */') },
+ 
+-  /* Re-pointed 31 July 2026 when the in-place mount moved from the single-event page into
+-     eventCard/wireEventCards, so the pencil appears on the LIST as well. The fixture SKIPPED
+-     rather than failing, which is the honest behaviour and also the reason to read a
+-     calibration's output rather than its total: 5/6 with one SKIP is not 5/6 with one MISS. */
+-  { name: 'B5 · the in-place editor is removed and only the panel is left',
+-    tag: 'two-surfaces',
+-    apply: (s) => s.replace('          var form = wireEventForm({', '          var form = ({') },
++  { name: 'B5 · the in-place editor is unwired and only the pane is left',
++    tag: 'two-surfaces', file: PAGE,
++    apply: (s) => s.split('openWizard(e)').join('noEditor(e)').split('openWizard(null)').join('noEditor(null)') },
+ 
++  /* The one link back, and it lives in the events module now rather than in app.js — the pane
++     is a node this module returns, so the way back is drawn beside the page's own admin bar. */
+   { name: 'B6 · the event page loses its way back to the panel',
+-    tag: 'signpost',
+-    apply: (s) => s.split('href="#/admin/events"').join('href="#/events"') },
++    tag: 'signpost', file: PAGE,
++    apply: (s) => s.split('href: "#/admin/events"').join('href: "#/events"') },
+ ];
+ 
+ const run = () => {
+@@ -81,11 +93,12 @@ if (!bm || Number(bm[2]) !== 0) console.log('  NOT GREEN to begin with — calib
+ 
+ let caught = 0;
+ for (const b of BREAKS) {
++  const original = readFileSync(b.file, 'utf8');
+   const broken = b.apply(original);
+-  if (broken === original) { console.log(` SKIP  ${b.name} — the code it breaks is not there any more`); continue; }
+-  writeFileSync(APP, broken);
++  if (broken === original) { console.log(` SKIP  ${b.name} — the anchor is gone from ${b.file.replace(ROOT + '/', '')}`); continue; }
++  writeFileSync(b.file, broken);
+   const out = run();
+-  writeFileSync(APP, original);
++  writeFileSync(b.file, original);
+ 
+   const lines = out.split('\n').filter((l) => /^P[12] \[/.test(l));
+   const named = lines.some((l) => l.startsWith(`P1 [${b.tag}]`) || l.startsWith(`P2 [${b.tag}]`));
+@@ -96,7 +109,4 @@ for (const b of BREAKS) {
+   if (!named) console.log('         got: ' + (lines.join(' | ').slice(0, 260) || '(nothing — the gate stayed green)'));
+ }
+ 
+-writeFileSync(APP, original);
+-const restored = readFileSync(APP, 'utf8') === original;
+-console.log(`\n${caught}/${BREAKS.length} deliberate breaks caught under their own name` +
+-  `${restored ? '' : '  ·  WARNING: app.js was NOT restored'}`);
++console.log(`\n${caught}/${BREAKS.length} deliberate breaks caught under their own name`);
+diff --git a/gates/inplace.mjs b/gates/inplace.mjs
+index c62bd8b..e2dda98 100644
+--- a/gates/inplace.mjs
++++ b/gates/inplace.mjs
+@@ -65,11 +65,36 @@ const page = existsSync(PAGE) ? readFileSync(PAGE, 'utf8') : '';
+    hand-maintained list cannot have, and the one this repo has been bitten by four times for
+    not having. */
+ const RECORDS = [
+-  { name: 'event', src: 'page', formHtml: 'openEdit', wire: 'openEdit', action: 'adminSaveEvent',
+-    refusal: 'showError', panel: 'adminEvents',
+-    /* the two surfaces that must reach the same dialog: the card's pencil and the panel */
+-    surfaces: [{ where: 'page', re: /openEdit\(e, ev && ev\.currentTarget\)/ },
+-               { where: 'app', re: /BSI\.pages\.events\.openEdit\(/ }] },
++  /* REPOINTED 3 September 2026 (TEST-002), and every one of the six anchors had gone stale in a
++     different way. The gate had already been moved to repo/assets/js/pages/events.js on
++     11 August; what it was told to look for there never existed in that file:
++
++       `openEdit`   is the module's EXPORT (`openEdit: openWizard`), not a function. The builder
++                    is openWizard(), the drawer is drawWizard().
++       one post     `adminSaveEvent` is posted TWICE and both are correct: one save for a single
++                    event, one per date for a repeating one. Counting posts was the wrong
++                    derivation of the right rule — what the rule forbids is a SURFACE posting the
++                    action itself, and this module already has the answer: `var WRITE = {…}`,
++                    "THE ONE ADAPTER … this object, and only this object". So the assertion is
++                    that every post sits inside it, which a second surface's `api(...)` call
++                    cannot satisfy however many there are.
++       `showError`  is not in the file. The saving path renders the server's answer through
++                    said(), which is the helper that shows a refusal.
++       surfaces     both regexes named call shapes that no longer exist. The two surfaces are
++                    both inside this module now — the card's Edit and the admin pane's Edit —
++                    because app.js hands the whole pane over (`BSI.pages.events.admin(card)`).
++       `adminEvents` in app.js is gone with it; app.js:27204 is adminEventsScreen(), six lines
++                    that mount the module's own admin(). The bulk controls it must keep are in
++                    this module, so that is where they are counted. */
++  { name: 'event', src: 'page', formHtml: 'openWizard', wire: 'drawWizard', action: 'adminSaveEvent',
++    refusal: 'said', adapter: 'WRITE',
++    /* THE TWO SURFACES, counted as CALL SITES of the one editor rather than as two literal
++       call shapes. A third surface is fine; fewer than two means the in-place editor went away
++       again and nobody noticed, which is the whole point of the rule. */
++    surfaceCall: /openWizard\s*\(/g,
++    /* What only the pane may do. Named actions, not a pane function: the pane is a node this
++       module returns now, so there is no `function adminEvents(` to slice. */
++    bulk: ['adminSetEventFull', 'adminDuplicateEvent', 'adminWithdrawEvent'] },
+ ];
+ 
+ for (const r of RECORDS) {
+@@ -87,43 +112,60 @@ for (const r of RECORDS) {
+   if (wireDefs !== 1) P1('one-wire', `${r.name}: the form's behaviour is defined ${wireDefs} times, not once`, '');
+   else say(`${r.name}: the form's behaviour is defined exactly once`);
+ 
+-  /* 3. The save action is posted from exactly ONE place. THIS IS THE LOAD-BEARING ONE. A second
+-        surface that builds its own payload and posts the same action is precisely the "second,
+-        weaker editor" the rule forbids, and it is the shape this defect actually takes — nobody
+-        writes a whole second form, they write one more `api(...)` call. */
+-  const posts = [...(app + page).matchAll(new RegExp(`api\\(\\s*["']${r.action}["']`, 'g'))].length;
+-  if (posts > 1) P1('one-post', `${r.name}: ${r.action} is posted from ${posts} places`,
+-    'every surface must go through the shared form, or one of them will drift');
+-  else if (posts === 0) P1('no-post', `${r.name}: nothing posts ${r.action} — the form cannot save`, '');
+-  else say(`${r.name}: ${r.action} is posted from exactly one place`);
++  /* 3. EVERY POST OF THE SAVE ACTION IS INSIDE THE ONE WRITE ADAPTER. THIS IS THE LOAD-BEARING
++        ONE. A second surface that builds its own payload and posts the same action is precisely
++        the "second, weaker editor" the rule forbids, and it is the shape this defect actually
++        takes — nobody writes a whole second form, they write one more `api(...)` call.
++        COUNTING POSTS WAS THE WRONG DERIVATION OF THE RIGHT RULE (3 September 2026): a repeating
++        event is one save per date, so the module legitimately posts twice, and the old check
++        reported that as a second editor on every run. The adapter is a declared object — "this
++        object, and only this object, is what differs between the approved preview and the live
++        site" — so its extent can be read, and a post outside it is the defect with no ambiguity
++        about how many posts inside it are allowed. */
++  const postRe = new RegExp(`api\\(\\s*["']${r.action}["']`, 'g');
++  const posts = [...(app + page).matchAll(postRe)].length;
++  const adapterStart = SRC.indexOf(`var ${r.adapter} = {`);
++  const adapterEnd = adapterStart === -1 ? -1 : SRC.indexOf('\n};', adapterStart);
++  const inAdapter = adapterStart === -1 ? 0
++    : [...SRC.slice(adapterStart, adapterEnd === -1 ? SRC.length : adapterEnd).matchAll(postRe)].length;
++  if (posts === 0) P1('no-post', `${r.name}: nothing posts ${r.action} — the form cannot save`, '');
++  else if (adapterStart === -1) P1('one-post', `${r.name}: there is no ${r.adapter} write adapter to hold the saves`,
++    'every surface must go through one adapter, or one of them will drift');
++  else if (inAdapter !== posts) P1('one-post', `${r.name}: ${posts - inAdapter} of ${posts} ${r.action} posts are outside ${r.adapter}`,
++    'every surface must go through the shared adapter, or one of them will drift');
++  else say(`${r.name}: all ${posts} ${r.action} post(s) are inside the one ${r.adapter} adapter`);
+ 
+   /* 4. Validation is called, and called on the shared path — not skipped by a surface in a
+         hurry. Checked by proximity to the single post rather than by counting, because a
+         validator called twice is fine and a validator called ZERO times is the defect. */
+-  const i = SRC.search(new RegExp(`api\\(\\s*["']${r.action}["']`));
+-  const window_ = i === -1 ? '' : SRC.slice(i, i + 1400);
+-  if (i === -1 || !new RegExp(`${r.refusal}\\s*\\(`).test(window_))
+-    P1('refusal-path', `${r.name}: the save does not render what the server refused`,
++  /* EVERY POST, NOT THE FIRST ONE (3 September 2026). This read a 1400-character window after
++     the FIRST post, and the module posts twice within a few lines of each other — so dropping
++     said() from one of them left the other's inside the window and the break went uncaught.
++     Per post, and a short window: the answer is handled on the .then() that follows the call,
++     which is a line or two, never 1400 characters away. */
++  const unhandled = [];
++  for (const m of SRC.matchAll(new RegExp(`api\\(\\s*["']${r.action}["']`, 'g'))) {
++    if (!new RegExp(`${r.refusal}\\s*\\(`).test(SRC.slice(m.index, m.index + 320))) unhandled.push(m.index);
++  }
++  if (posts === 0 || unhandled.length)
++    P1('refusal-path', `${r.name}: ${unhandled.length || 'every'} of ${posts} save(s) do not render what the server refused`,
+       'a client that keeps its own copy of the rules is a third copy, and it was the strictest');
+-  else say(`${r.name}: the saving path renders the server's refusal, and keeps no rule of its own`);
++  else say(`${r.name}: all ${posts} saving path(s) render the server's refusal, and keep no rule of their own`);
+ 
+-  /* 5. Both surfaces mount the shared form. Two callers is the POINT of the extraction — one
+-        caller means the in-place editor is gone again and nobody noticed. */
+-  const mounts = r.surfaces.filter((s2) => s2.re.test(s2.where === 'page' ? page : app)).length;
+-  if (mounts < 2) P1('two-surfaces', `${r.name}: the shared form is mounted from ${mounts} place(s), expected at least 2`,
++  /* 5. Both surfaces open the shared editor. Two callers is the POINT of the extraction — one
++        caller means the in-place editor is gone again and nobody noticed. The DEFINITION is not
++        a call site, so it is discounted rather than assumed away. */
++  const mounts = [...(app + page).matchAll(r.surfaceCall)].length
++    - [...(app + page).matchAll(new RegExp(`function\\s+${r.formHtml}\\s*\\(`, 'g'))].length;
++  if (mounts < 2) P1('two-surfaces', `${r.name}: the shared editor is opened from ${mounts} place(s), expected at least 2`,
+     'edit-in-place and the panel are the two; if one is missing the feature is not there');
+-  else say(`${r.name}: the shared form is mounted from ${mounts} surfaces`);
++  else say(`${r.name}: the shared editor is opened from ${mounts} surfaces`);
+ 
+   /* 6. The panel keeps what only the panel can do. His rule, verbatim: "Admin should only have
+         unique functionality like bulk-changes, or like setting changes." A bulk control that
+         LEAVES the panel has nowhere sensible to go, so its absence is worth reporting. */
+-  const pi = app.indexOf(`function ${r.panel}(`);
+-  const pj = pi === -1 ? -1 : app.indexOf('\n  function ', pi + 10);
+-  const panelSrc = pi === -1 ? '' : app.slice(pi, pj === -1 ? app.length : pj);
+-  const bulk = ['adminSetEventFull', 'adminDuplicateEvent', 'adminWithdrawEvent'];
+-  const missing = bulk.filter((b) => !panelSrc.includes(b));
+-  if (pi === -1) P1('panel', `${r.name}: the admin panel function ${r.panel} is gone`, '');
+-  else if (missing.length) P2('panel-bulk', `${r.name}: the panel no longer carries ${missing.join(', ')}`,
++  const missing = r.bulk.filter((bk) => !SRC.includes(bk));
++  if (missing.length) P2('panel-bulk', `${r.name}: the panel no longer carries ${missing.join(', ')}`,
+     'bulk and settings jobs belong in Admin — moving one out leaves it with no home');
+   else say(`${r.name}: the panel still carries the bulk controls that belong to it`);
+ }
+diff --git a/gates/roundtrip.mjs b/gates/roundtrip.mjs
+index 020bab1..2c45918 100644
+--- a/gates/roundtrip.mjs
++++ b/gates/roundtrip.mjs
+@@ -56,7 +56,9 @@ const NOT_COVERED = [
+   ['a link registry entry', 'the registry SHIPPED in Phase 6 — this is a real gap now, not a missing feature'],
+   ['a quiz edit', 'the quiz editor does not exist yet — Phase 9'],
+   ['a badge award', 'badges do not exist yet — Phase 13'],
+-  ['an area card', 'driven in verify_v8 instead — added, saved, reloaded, and the directorate scope proved there; not duplicated here']
++  ['an area card', 'driven in verify_v8 instead — added, saved, reloaded, and the directorate scope proved there; not duplicated here'],
++  /* 3 September 2026 — see the retired flow further down. */
++  ['the training plan', 'the flat plan editor this drove (#plan-box, #plan-save) was replaced by the four-step Set Up A Training wizard on 24 August 2026; the write is driven against the real server by ops/p11_sixfeatures.mjs and ops/p8_traintile.mjs']
+ ];
+ 
+ const TAG = 'RT' + Math.floor(Date.now() % 100000);   /* unique per run, so a stale row cannot pass a check */
+@@ -122,6 +124,101 @@ async function reloadTo(page, hash) {
+   await go(page, hash, 1400);
+ }
+ 
++/* ---------------------------------------------------------------- the event editor
++   REPOINTED 3 September 2026 (TEST-002). The flat form these two flows drove — `#ev-name`,
++   `#ev-date`, `#ev-save`, mounted straight onto #/admin/events — was removed when the events
++   page was lifted out of app.js into repo/assets/js/pages/events.js. app.js:21119 records why:
++   `eventFormHtml()`/`wireEventForm()` were mounted TWICE, in the card and in the admin pane,
++   sharing `id="ev-name"`, so only one could be open at a time. "Editing is a pop-up now."
++
++   THE SUBJECT DID NOT GO ANYWHERE, so neither did these flows: a director still publishes an
++   event from this pane and still edits one from its row, and the write is still the one thing
++   worth reloading for. What changed is the door. The editor opens as `dialog#ev-dialog` on a
++   seven-step wizard, and the wizard's own footer carries "Use The Full Form" — the flat screen
++   with every field on it, which is what these two drive.
++
++   THE FULL FORM RATHER THAN THE SEVEN STEPS, deliberately. It is one screen, it writes through
++   the same commit() the wizard does, and it is addressed by its ROW LABELS ("Name", "Where",
++   "Date") rather than by ids, which that screen does not give its fields. Driving the seven
++   steps would mean this gate breaking every time a step is reordered — and a step being
++   reordered is a legitimate change, not a defect, which is the test CHECKS.md sets for whether
++   a check forbids a permitted state. */
++async function evOpenFullForm(page) {
++  const opened = await page.evaluate(() => {
++    const foot = Array.from(document.querySelectorAll('#ev-dialog .ev-dlg-ft button'));
++    const btn = foot.find(b => /use the full form/i.test(b.innerText || ''));
++    if (!btn) return 'the event editor has no "Use The Full Form" control — its footer reads: '
++      + (foot.map(b => (b.innerText || '').trim()).join(' | ') || '(nothing)');
++    btn.click(); return true;
++  });
++  if (opened !== true) return opened;
++  await sleep(900);
++  return true;
++}
++/* One row, found by the label a director reads, and the field inside it. A select is set by the
++   OPTION TEXT for the same reason — the stored id is the code's, the words are the contract. */
++async function evSetField(page, label, value) {
++  return await page.evaluate(([lab, val]) => {
++    const rows = Array.from(document.querySelectorAll('#ev-dialog .ev-dlg-bd .frow, #ev-dialog .ev-dlg-bd label'));
++    const row = rows.find(r => ((r.querySelector('.k') || r).textContent || '').trim().toLowerCase() === lab.toLowerCase());
++    if (!row) return 'the full form has no row labelled "' + lab + '"';
++    const holder = row.closest('.frow') || row.parentElement || row;
++    const el = holder.querySelector('input, select, textarea');
++    if (!el) return 'the "' + lab + '" row carries no field';
++    if (el.tagName === 'SELECT') {
++      const opt = Array.from(el.options).find(o => (o.textContent || '').trim().toLowerCase() === String(val).toLowerCase());
++      if (!opt) return 'the "' + lab + '" list has no option "' + val + '" — it offers '
++        + Array.from(el.options).map(o => (o.textContent || '').trim()).join(' | ');
++      el.value = opt.value;
++    } else { el.value = val; }
++    el.dispatchEvent(new Event('input', { bubbles: true }));
++    el.dispatchEvent(new Event('change', { bubbles: true }));
++    return true;
++  }, [label, value]);
++}
++async function evSaveForm(page) {
++  const clicked = await page.evaluate(() => {
++    const foot = Array.from(document.querySelectorAll('#ev-dialog .ev-dlg-ft button'));
++    const btn = foot.find(b => /^save$/i.test((b.innerText || '').trim()));
++    if (!btn) return 'the full form has no Save control — its footer reads: '
++      + (foot.map(b => (b.innerText || '').trim()).join(' | ') || '(nothing)');
++    btn.click(); return true;
++  });
++  if (clicked !== true) return clicked;
++  await sleep(1800);
++  const err = await page.evaluate(() => ((document.querySelector('#ev-dialog .msg-error') || {}).innerText || '').trim());
++  return err ? 'the form refused the save: ' + err.slice(0, 120) : true;
++}
++/* TEN DAYS OUT, COMPUTED, NEVER A LITERAL DATE. This was '2026-11-14' and it published fine —
++   and then failed on the member-facing half, because #/events shows a window and November is
++   outside it. A fixed date in a persistence check has a shelf life; the assertion is that the
++   write survives a reload, not that a particular Saturday does. */
++const SOON = new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10);
++
++/* ------------------------------------------------------- the member-facing resources page
++   REPOINTED 3 September 2026 (TEST-002). Both resource flows reloaded to `#/module/resources`
++   and searched `#res-q`, reading `#res-list`. Phase 8 replaced that module with the finder at
++   `#/resources`; the old address still forwards, so the reload landed on a page that answered
++   and simply carried neither element, and both flows reported "the resources page did not
++   render its search" — which reads as the finder being broken rather than as this list being
++   out of date. `#find-q` and `#find-list` are what it draws now. Reloads first: the reload IS
++   the assertion, and searching before it would only prove the tab still holds its own state. */
++async function finderCarries(page, query, want) {
++  await reloadTo(page, '#/resources');
++  const html = await page.evaluate(q => {
++    const box = document.getElementById('find-q');
++    if (!box) return { err: 'the finder at #/resources drew no search box (#find-q)' };
++    box.value = q;
++    box.dispatchEvent(new Event('input', { bubbles: true }));
++    return new Promise(res => setTimeout(() => {
++      const list = document.getElementById('find-list');
++      res(list ? { html: list.innerHTML } : { err: 'the finder drew a search box and no list (#find-list)' });
++    }, 700));
++  }, query);
++  if (html.err) return html.err;
++  return html.html.includes(want);
++}
++
+ const browser = await chromium.launch({ executablePath: CHROMIUM });
+ const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+ 
+@@ -141,22 +238,31 @@ try {
+   await signIn(page, 'director@wisc.edu', '654321');
+ 
+   await flow('event-publish', 'publishing an event', async () => {
+-    await go(page, '#/admin/events', 1500);
+-    if (!await page.$('#ev-name')) return 'the publish form is not on #/admin/events';
+-    await page.fill('#ev-name', 'Roundtrip event ' + TAG);
+-    await page.fill('#ev-date', '2026-11-14');
+-    await page.fill('#ev-start', '17:00');
+-    await page.fill('#ev-end', '18:30');
+-    if (await page.$('#ev-loc')) await page.fill('#ev-loc', 'Red Gym ' + TAG);
+-    /* the app refuses a sign-up link that is not https, and says so — fill it properly
+-       rather than reporting the app's own validation as a persistence defect */
+-    if (await page.$('#ev-url')) await page.fill('#ev-url', 'https://badgersupports.org/');
+-    await page.evaluate(() => document.getElementById('ev-save').click());
+-    await sleep(1600);
+-    /* the same element carries both outcomes, so read it for what it MEANS, not for its
+-       presence — the first version reported the success toast "Published." as a refusal */
+-    const msg = await page.evaluate(() => ((document.querySelector('.toast, #ev-msg, .el-err') || {}).innerText || '').trim());
+-    if (msg && !/publish|saved|added|updated|posted|done/i.test(msg)) return 'the form refused the save: ' + msg.slice(0, 90);
++    await go(page, '#/admin/events', 1700);
++    const added = await page.evaluate(() => {
++      const btn = Array.from(document.querySelectorAll('#view button')).find(b => /add event/i.test(b.innerText || ''));
++      if (!btn) return 'there is no Add Event control on #/admin/events';
++      btn.click(); return true;
++    });
++    if (added !== true) return added;
++    await sleep(1100);
++    const form = await evOpenFullForm(page);
++    if (form !== true) return form;
++    /* The type is set explicitly rather than left on the list's first option: the select shows
++       one but the draft holds none until something changes it, and the save answers "Choose an
++       event type" — which is the form validating, not the write failing. */
++    for (const [label, value] of [['Event type', 'Workshop'], ['Name', 'Roundtrip event ' + TAG],
++                                  ['Where', 'Red Gym ' + TAG], ['Date', SOON],
++                                  ['Starts', '17:00'], ['Ends', '18:30'],
++                                  /* "No Sign Up" rather than a link: the sign-up half is the
++                                     signup flow's subject, and a link box left empty under
++                                     "Sign Up Required" is refused by the form's own rule. */
++                                  ['Sign-ups', 'No Sign Up']]) {
++      const r = await evSetField(page, label, value);
++      if (r !== true) return r;
++    }
++    const saved = await evSaveForm(page);
++    if (saved !== true) return saved;
+     await reloadTo(page, '#/events');
+     const seen = await page.evaluate(t => (document.getElementById('view').innerText || '').includes(t), 'Roundtrip event ' + TAG);
+     return seen || 'the event is not on #/events after a reload';
+@@ -166,13 +272,10 @@ try {
+     await go(page, '#/admin/events', 1600);
+     const clicked = await page.evaluate(t => {
+       /* 21 Aug 2026 — `#ev-admin-list` no longer exists and the row class is `ev-evrow`, not
+-         `ev-row`. Measured on the current pane: four rows, each carrying its ownership colour
++         `ev-row`. Measured on the current pane: rows carrying their ownership colour
+          (`own-craft`) and `is-past`, with an Edit button and a `⋯` menu inside.
+-         THIS DOES NOT MAKE THE FLOW PASS, and that is worth writing down rather than
+-         discovering twice: Edit opens the SAME seven-step wizard Add Event opens, pre-filled,
+-         so the fields below are not on the page either. What this rename buys is an honest
+-         failure — the flow now stops at the wizard, which is the real reason, instead of at a
+-         row selector, which was not. */
++         3 Sep 2026 — and Edit opens the same seven-step wizard Add Event opens, pre-filled, so
++         the flow takes the same "Use The Full Form" escape the publish flow above does. */
+       const rows = Array.from(document.querySelectorAll('#view .ev-evrow, #ev-admin-list tr, #ev-admin-list li'));
+       const row = rows.find(r => (r.innerText || '').includes(t));
+       if (!row) return 'no admin row for the event (' + rows.length + ' rows on the pane)';
+@@ -182,15 +285,12 @@ try {
+     }, 'Roundtrip event ' + TAG);
+     if (clicked !== true) return clicked;
+     await sleep(1200);
+-    /* The wizard, named as the blocker rather than met as a missing field. */
+-    if (!await page.$('#ev-name')) {
+-      return 'Edit opens the seven-step event wizard (dialog.ev-dlg), not the flat form — this flow '
+-        + 'has to learn to drive it, or use its "Use The Full Form" escape';
+-    }
+-    await page.fill('#ev-name', 'Roundtrip edited ' + TAG);
+-    if (await page.$('#ev-url')) await page.fill('#ev-url', 'https://badgersupports.org/');
+-    await page.evaluate(() => document.getElementById('ev-save').click());
+-    await sleep(1600);
++    const form = await evOpenFullForm(page);
++    if (form !== true) return form;
++    const renamed = await evSetField(page, 'Name', 'Roundtrip edited ' + TAG);
++    if (renamed !== true) return renamed;
++    const saved = await evSaveForm(page);
++    if (saved !== true) return saved;
+     await reloadTo(page, '#/events');
+     const t = await page.evaluate(() => document.getElementById('view').innerText || '');
+     if (!t.includes('Roundtrip edited ' + TAG)) return 'the edited name is absent after a reload';
+@@ -332,9 +432,12 @@ try {
+   await flow('contacts-edit', 'editing a contact row', async () => {
+     await go(page, '#/admin/contacts', 1600);
+     if (!await page.$('#ct-save')) return 'the contacts editor is not on #/admin/contacts';
++    /* NAMED BY CLASS, 3 September 2026 (TEST-002). `#ct-rows input[type="text"]` was the row's
++       Need box by accident of ordering; `.ct-need` is what the pane calls it, and the pane has
++       four text boxes per row that a reorder would have silently swapped between. */
+     const set = await page.evaluate(t => {
+-      const inp = document.querySelector('#ct-rows input[type="text"], #ct-rows input:not([type])');
+-      if (!inp) return 'no editable field in #ct-rows';
++      const inp = document.querySelector('#ct-rows .ct-need');
++      if (!inp) return 'no .ct-need field in #ct-rows';
+       inp.value = 'Roundtrip need ' + t;
+       inp.dispatchEvent(new Event('input', { bubbles: true }));
+       inp.dispatchEvent(new Event('change', { bubbles: true }));
+@@ -345,12 +448,23 @@ try {
+        under eleven disclosure rows and the check waits for a stability that never comes */
+     await page.evaluate(() => document.getElementById('ct-save').click());
+     await sleep(1800);
++    /* READ THE PANE'S OWN ANSWER FIRST. This flow used to report "the edited value did not come
++       back", which sends the next person to the persistence layer — and the persistence layer is
++       not where this fails. #ct-save validates before it writes and refuses the WHOLE pane when
++       any row is incomplete, so a refusal here means nothing was ever sent. Measured 3 September
++       2026 with nothing edited at all: "Unable to Save. Complete the description and
++       identification fields for 1 rows, then try again." */
++    const refusal = await page.evaluate(() => ((document.getElementById('ct-msg') || {}).textContent || '').trim());
++    if (/unable to save/i.test(refusal)) {
++      const which = await page.evaluate(() => Array.from(document.querySelectorAll('#ct-rows .ct-need'))
++        .map((i, n) => (i.value.trim() ? null : 'row ' + n)).filter(Boolean).join(', '));
++      return 'the pane refused the save before writing anything: "' + refusal.slice(0, 110) + '"'
++        + (which ? ' — ' + which + ' has an empty Need' : '');
++    }
+     await reloadTo(page, '#/admin/contacts');
+-    const back = await page.evaluate(t => {
+-      const inp = document.querySelector('#ct-rows input[type="text"], #ct-rows input:not([type])');
+-      return inp ? inp.value.includes(t) : 'the row is gone after a reload';
+-    }, TAG);
+-    return back === true ? true : (back || 'the edited value did not come back');
++    const back = await page.evaluate(t =>
++      Array.from(document.querySelectorAll('#ct-rows .ct-need')).some(i => i.value.includes(t)), TAG);
++    return back === true ? true : 'the edited value did not come back';
+   });
+ 
+   /* Phase 8. Two writes, not one: the pane's own editor and the CSV import share a validator
+@@ -362,39 +476,47 @@ try {
+     if (!await page.$('#rsx-save')) return 'the resources editor is not on #/admin/resources';
+     /* The pane pages at 25 rows, so a resource at index 47 is not on screen until you
+        narrow. Searching first is what a director actually does, and it is what makes the
+-       row exist at all. */
+-    await page.evaluate(() => {
++       row exist at all.
++       THE ROW'S ID IS TAKEN FROM THE SEARCH, NOT TYPED, 3 September 2026 (TEST-002). The
++       anchor was `[data-rsx="recwell"]` and the resource's id is `recwell-student-gym-
++       membership` — a rename in the resource file, not a change to this pane, and the flow
++       reported "the resource row has no editable field after opening", which names the wrong
++       thing. Whatever the search turns up is what gets edited. */
++    const rid = await page.evaluate(() => {
+       const q = document.getElementById('rsx-q');
+       q.value = 'recwell';
+       q.dispatchEvent(new Event('input', { bubbles: true }));
++      return new Promise(res => setTimeout(() => {
++        const r = document.querySelector('[data-rsx]');
++        res(r ? r.getAttribute('data-rsx') : null);
++      }, 600));
+     });
+-    await sleep(500);
++    if (!rid) return 'searching the pane for "recwell" turned up no row to edit';
+     /* The row bodies are built on toggle — 92 rows of tag checkboxes rendered up front
+        crashes the tab — so the row has to be opened and given a beat before it has fields. */
+-    await page.evaluate(() => { const r = document.querySelector('[data-rsx="recwell"]'); if (r) r.open = true; });
++    await page.evaluate(id => { const r = document.querySelector('[data-rsx="' + id + '"]'); if (r) r.open = true; }, rid);
+     await sleep(500);
+-    const set = await page.evaluate(t => {
+-      const inp = document.querySelector('[data-rsx="recwell"] [data-f="where"]');
+-      if (!inp) return 'the resource row has no editable field after opening';
+-      inp.value = 'Roundtrip place ' + t;
++    /* `what`, NOT `where`, 3 September 2026 (TEST-002), and the reason is the member-facing
++       half rather than the pane. The pane still has a free-text `where` box and the write still
++       persists — measured: the mock store came back holding `Roundtrip place …` on the row. The
++       FINDER does not draw it. findCardHTML() (app.js:22090) builds its "where" chip from
++       `it.campus`, a category, so a free-text location has had no member-facing surface since
++       Phase 8 and asserting on one was asserting on a screen that no longer exists. `what` is
++       the blurb the card prints, which is what makes the round trip visible to a member. */
++    const set = await page.evaluate(([id, t]) => {
++      const inp = document.querySelector('[data-rsx="' + id + '"] [data-f="what"]');
++      if (!inp) return 'the resource row ' + id + ' has no editable blurb field after opening';
++      inp.value = 'Roundtrip blurb pane ' + t;
+       inp.dispatchEvent(new Event('input', { bubbles: true }));
++      inp.dispatchEvent(new Event('change', { bubbles: true }));
+       return true;
+-    }, TAG);
++    }, [rid, TAG]);
+     if (set !== true) return set;
+     await page.evaluate(() => document.getElementById('rsx-save').click());
+     await sleep(1600);
+-    await reloadTo(page, '#/module/resources');
+-    const back = await page.evaluate(t => {
+-      const q = document.getElementById('res-q');
+-      if (!q) return 'the resources page did not render its search';
+-      q.value = 'recwell';
+-      q.dispatchEvent(new Event('input', { bubbles: true }));
+-      return new Promise(res => setTimeout(() =>
+-        res((document.getElementById('res-list') || {}).innerHTML || ''), 400));
+-    }, TAG);
+-    if (typeof back !== 'string') return back;
+-    return back.includes('Roundtrip place ' + TAG) ? true
+-      : 'the edit did not reach the member-facing page after a reload';
++    const back = await finderCarries(page, 'recwell', 'Roundtrip blurb pane ' + TAG);
++    if (typeof back !== 'boolean') return back;
++    return back || 'the edit did not reach the member-facing page after a reload';
+   });
+ 
+   await flow('resource-import', 'applying a CSV import', async () => {
+@@ -423,49 +545,55 @@ try {
+     await page.evaluate(() => { const b = document.getElementById('rsx-apply'); if (b) b.click(); });
+     await sleep(1400);
+     try { unlinkSync(file); } catch (e) {}
+-    await reloadTo(page, '#/module/resources');
+-    const back = await page.evaluate(() => {
+-      const q = document.getElementById('res-q');
+-      if (!q) return '';
+-      q.value = 'open seat';
+-      q.dispatchEvent(new Event('input', { bubbles: true }));
+-      return new Promise(res => setTimeout(() =>
+-        res((document.getElementById('res-list') || {}).innerHTML || ''), 400));
+-    });
+-    return back.includes('Roundtrip blurb ' + TAG) ? true
+-      : 'the applied import did not survive a reload';
++    const back = await finderCarries(page, 'open seat', 'Roundtrip blurb ' + TAG);
++    if (typeof back !== 'boolean') return back;
++    return back || 'the applied import did not survive a reload';
+   });
+ 
+-  await flow('training-plan', 'saving the training plan', async () => {
+-    await go(page, '#/admin/training', 1700);
+-    /* the due fields are text inputs holding MM-DD, inside four collapsed disclosures —
+-       a state reachable only by interaction has to be DRIVEN, never waited for */
+-    const set = await page.evaluate(() => {
+-      document.querySelectorAll('#plan-box details').forEach(d => { d.open = true; });
+-      const d = Array.from(document.querySelectorAll('#plan-box input[type="text"]'))
+-        .find(i => i.placeholder === '10-01' || /^\d{2}-\d{2}$/.test(i.value));
+-      if (!d) return 'no due-date field on the training plan';
+-      d.value = '03-09';
+-      d.dispatchEvent(new Event('input', { bubbles: true }));
+-      d.dispatchEvent(new Event('change', { bubbles: true }));
+-      const btn = document.getElementById('plan-save');
+-      if (!btn) return 'no #plan-save control on the training plan';
+-      btn.click(); return true;
+-    });
+-    if (set !== true) return set;
+-    await sleep(1800);
+-    await reloadTo(page, '#/admin/training');
+-    const back = await page.evaluate(() => {
+-      document.querySelectorAll('#plan-box details').forEach(d => { d.open = true; });
+-      return Array.from(document.querySelectorAll('#plan-box input[type="text"]'))
+-        .map(i => i.value).filter(v => /^\d{2}-\d{2}$/.test(v)).join(',');
++  /* RETIRED IN PLACE 3 September 2026 (TEST-002) — `saving the training plan`.
++     It drove `#plan-box`, four collapsed disclosures of MM-DD due-date text boxes, and
++     `#plan-save`. None of them exists: the Training pane was rebuilt around the four-step
++     "Set Up A Training" wizard on BSI.components.wizard() (app.js, 24 August 2026), and the
++     pane now draws `#trn-plan`, `#trn-add`, `#trn-assign` and `#trn-spark` with the due date
++     inside the wizard's own step. The flow reported "no due-date field on the training plan",
++     which reads as a broken screen and is a stale fixture.
++     NOT REPOINTED AT THE WIZARD, and that is a decision rather than an omission: a fixture that
++     walks four dialog steps is the fixture that goes stale next, and the write it guards is not
++     uncovered — `adminSaveTrainingPlan` is driven against the real server by
++     ops/p11_sixfeatures.mjs and ops/p8_traintile.mjs, and a member's own progress by
++     ops/p12_localfirst.mjs. Listed in NOT_COVERED above so the gap is declared rather than
++     implied, which is the rule this file opens with. */
++
++  /* MOVED OUT OF THE MEMBER TIER 3 September 2026 (TEST-002), and driven as the director
++     instead. The flow reported "no self-tick requirement is available to mark", which reads as
++     the control being broken. Measured on the current demo store: demo@wisc.edu is assigned two
++     requirements and BOTH are module-backed, so both draw `.item-check.locked` with no
++     `data-reqkey` — a member who has nothing to self-report is not a defect, it is what that
++     account's assignment says. director@wisc.edu is assigned all three shapes, including the
++     self-reported one this flow exists to persist, which is why gates/rules.mjs signs in as the
++     director for the same reason (rules.mjs:118).
++     The MEMBER's own tile is not left uncovered: ops/p8_traintile.mjs drives it against the
++     real server, including a completion the server is supposed to refuse. */
++  await flow('completion', 'marking a requirement done', async () => {
++    await go(page, '#/module/training', 1600);
++    const clicked = await page.evaluate(() => {
++      const b = document.querySelector('.item-check[data-reqkey][aria-pressed="false"]');
++      if (!b) return 'no self-tick requirement is available to mark';
++      const id = b.getAttribute('data-reqkey');
++      b.click();
++      return id;
+     });
+-    return /03-09/.test(back) ? true : 'the saved due date is absent — due values came back as "' + back + '"';
++    if (typeof clicked !== 'string' || clicked.startsWith('no ')) return clicked;
++    await sleep(1500);
++    await reloadTo(page, '#/module/training');
++    const state = await page.evaluate(id => {
++      const b = document.querySelector('.item-check[data-reqkey="' + id + '"]');
++      if (!b) return 'the requirement row is gone after a reload';
++      return b.getAttribute('aria-pressed') === 'true' ? true : 'aria-pressed came back "' + b.getAttribute('aria-pressed') + '"';
++    }, clicked);
++    return state;
+   });
+ 
+-  /* The edit layer is director-only, which is correct — so it belongs in THIS group.
+-     Running it as a member reported "the edit layer is not reachable", which was the
+-     tier working as designed being read as a defect. */
+   await flow('text-edit', 'an in-page text edit', async () => {
+     await go(page, '#/home', 1500);
+     /* The app sets EDIT_CONFIG.ownButton = true, so editor.js's own .el-editbtn is never
+@@ -511,26 +639,6 @@ try {
+   /* ============================== MEMBER TIER ============================== */
+   await signIn(page, 'demo@wisc.edu', '123456');
+ 
+-  await flow('completion', 'marking a requirement done', async () => {
+-    await go(page, '#/module/training', 1600);
+-    const clicked = await page.evaluate(() => {
+-      const b = document.querySelector('.item-check[data-reqkey][aria-pressed="false"]');
+-      if (!b) return 'no self-tick requirement is available to mark';
+-      const id = b.getAttribute('data-reqkey');
+-      b.click();
+-      return id;
+-    });
+-    if (typeof clicked !== 'string' || clicked.startsWith('no ')) return clicked;
+-    await sleep(1500);
+-    await reloadTo(page, '#/module/training');
+-    const state = await page.evaluate(id => {
+-      const b = document.querySelector('.item-check[data-reqkey="' + id + '"]');
+-      if (!b) return 'the requirement row is gone after a reload';
+-      return b.getAttribute('aria-pressed') === 'true' ? true : 'aria-pressed came back "' + b.getAttribute('aria-pressed') + '"';
+-    }, clicked);
+-    return state;
+-  });
+-
+   await flow('profile-photo', 'uploading a profile photo', async () => {
+     await go(page, '#/account', 1600);
+     if (!await page.$('#photo-in')) return 'no photo input on #/account';
+-- 
+2.43.0
+

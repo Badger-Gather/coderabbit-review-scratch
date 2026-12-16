@@ -1,0 +1,134 @@
+From 26dbf3c7b16f866e7f97bff407132abe89bc8ac7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 20:11:10 +0000
+Subject: [PATCH 35/92] =?UTF-8?q?Admin=20=E2=80=BA=20Events=20opens=20its?=
+ =?UTF-8?q?=20editor=20as=20a=20form=20and=20keeps=20the=20step-by-step=20?=
+ =?UTF-8?q?one=20press=20away,=20on=20the=20=E2=9C=A8.?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Adding an event is the longest form on the site — type, colour, name, place, date, times,
+repeats, sign-ups, contact, roles, who it is for, description, highlight, drawing, photo — and
+the seven-step version of it already existed in pages/events.js. What this pane did not have
+was the arrangement every other admin pane now has: the pane's own editor is the form, and the
+✨ in the bottom toolbar is the way into the steps.
+
+Three edits, all local to that pane and its wizard.
+
+THE PRIMARY ACTION OPENS THE FULL FORM. openWizard() takes `{ full: true }`, which makes the
+same draft, the same checks and the same commit() and opens on the long form instead of step 1
+— so this is not a second write path and "Back To The Guided Steps" still lands on step 1
+because WIZ is already made. The one pane shape the 14 August rulings settled ends "a pop-up
+editor, one row per field, with a find-a-setting box above it", and that is what openFullForm()
+is. The Events PAGE is untouched: its ＋ Add Event still opens the wizard, which is his ruling
+of 18 August, because that screen is where somebody publishes one craft night and wants
+walking through it.
+
+THE ✨ SITS IN THE PANE'S BOTTOM TOOLBAR and is the only way into the steps from this screen.
+components.sparkleButton() writes the character and throws without an accessible label.
+
+THE STEPS CARRY A REAL PROGRESS BAR. The rail of seven pips shows where you are if you can see
+it; `.wiz-bar` with role="progressbar" and aria-valuenow/valuemax says it to a screen reader,
+in the same markup the shared component draws, so the two flows do not look like two products.
+
+Proved by out/w5a/probes/p_evwiz.mjs against the folded preview, signed in as the demo super —
+out/w5a/logs/evwiz.txt, 15 passed, 0 failed. The events page reaches app.js through
+window.BSI.host, so this probe intercepts api() itself rather than inferring from what was
+stored:
+
+  the ✨ is below the list, and it is the only spark on the pane
+  the steps open with a progressbar reading step 1 of 7
+  step "Type" refuses on that step:    "Unable to Continue. Choose an event type."
+  step "Details" refuses on that step: "Unable to Continue. Give the event a name."
+  Back keeps the name
+  "Use The Full Form" opens the full form with the name in it, 13 rows and a find box
+  a completed run and a full-form Save both post adminSaveEvent, and the two bodies are
+      equal on every key — status, type, name, team, spill, date, endDate, start, end,
+      location, description, signupUrl, full, highlight, tags, whoFor, contact, icon,
+      imagealt
+  no console output anywhere in the run
+
+Calibrated: with vType() returning null the probe fails and NAMES the step —
+' FAIL  step "Type" refuses to advance and says why on that step / {"now":2,"step":"Details"}'.
+
+gates/render.mjs clean over all 72 addresses after the change.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/pages/events.js | 35 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 34 insertions(+), 1 deletion(-)
+
+diff --git a/repo/assets/js/pages/events.js b/repo/assets/js/pages/events.js
+index a14aa0a..fa77fcc 100644
+--- a/repo/assets/js/pages/events.js
++++ b/repo/assets/js/pages/events.js
+@@ -1544,6 +1544,11 @@ function openWizard(existing, opts) {
+              carries an id, and an edit that was replayed instead of applied would discard a
+              director's second correction. */
+           reqKey: newKey() };
++  /* THE FULL FORM, OPENED WITHOUT WALKING THE STEPS FIRST. Admin › Events opens its editor
++     this way. It is the same draft, the same checks and the same commit() — only the first
++     screen differs — so nothing here is a second write path, and "Back To The Guided Steps"
++     on that form still lands on step 1 because WIZ is already made. */
++  if (o.full) { openFullForm(WIZ.st); return; }
+   drawWizard();
+ }
+ 
+@@ -1562,6 +1567,17 @@ function drawWizard() {
+   if (w.i > w.furthest) w.furthest = w.i;
+   var body = h("div", {});
+ 
++  /* ---- the progress bar ----
++     A REAL progressbar, with the same classes the shared component draws, because a rail of
++     pips tells you where you are only if you can see it. valuenow/valuemax are read by a
++     screen reader and by the probe; the fill is the same one every other wizard on the site
++     shows, so the two flows do not look like two products. */
++  var fill = h("div", { class: "wiz-fill" });
++  fill.style.width = Math.round(((w.i + 1) / STEPS.length) * 100) + "%";
++  add(body, h("div", { class: "wiz-bar", role: "progressbar", "aria-valuemin": "0",
++    "aria-valuemax": String(STEPS.length), "aria-valuenow": String(w.i + 1),
++    "aria-label": edt("ev:wiz:progress", "Progress") }, fill));
++
+   /* ---- the step rail ---- */
+   var rail = h("div", { class: "wiz-rail", role: "group", "aria-label": "Steps" });
+   STEPS.forEach(function (sp, n) {
+@@ -2767,9 +2783,16 @@ function allEventsTable() {
+      — the pane this replaces — had one. R23 says add and edit STAY on the
+      Events page; it does not say they leave this one. Top of the card, in
+      .confirm-actions, which is where every other pane puts its action. */
++  /* WHAT THE PRIMARY OPENS ON THIS PANE IS THE FORM, and on the Events page it is still the
++     wizard. Two screens, two jobs: the Events page is where somebody publishes one craft
++     night and is walked through it (his ruling, 18 Aug 2026, untouched); this pane is the
++     operator's screen, and the one pane shape the 14 Aug rulings settled ends "a pop-up
++     editor, one row per field, with a find-a-setting box above it" — which is exactly what
++     openFullForm() is. The step-by-step is one press away, on the ✨ in the bottom toolbar,
++     and that ✨ is the only way into it from here. */
+   if (isAdmin()) add(box, h("div", { class: "confirm-actions", style: "margin-bottom:var(--s3)" },
+     h("button", { class: "btn btn-primary btn-compact", type: "button", "data-key": "events:act:add",
+-      on: { click: function () { openWizard(null); } } },
++      on: { click: function () { openWizard(null, { full: true }); } } },
+       h("span", { "aria-hidden": "true", text: "＋" }), " Add Event"),
+     h("button", { class: "btn btn-secondary btn-compact", type: "button", text: "← Back To Events",
+       on: { click: function () { go("list"); } } })));
+@@ -2832,6 +2855,16 @@ function allEventsTable() {
+     });
+     if (!shown) add(list, h("p", { style: "padding:var(--s5);color:var(--ink-muted);text-align:center", text: "Nothing matches." }));
+   }
++  /* THE ✨, IN THE PANE'S BOTTOM TOOLBAR, and it is the only way into the step-by-step from
++     this screen. components.sparkleButton() writes the character and throws without an
++     accessible label, so the mark is never a nameless button. */
++  if (isAdmin() && C() && C().sparkleButton) {
++    add(box, h("div", { class: "toolbar", role: "toolbar",
++        "aria-label": edt("ev:admin:toolbar", "Events") },
++      h("span", { class: "spacer" }),
++      C().sparkleButton({ label: edt("ev:admin:spark", "Add an event step by step"),
++        onClick: function () { openWizard(null); } })));
++  }
+   find.addEventListener("input", paint);
+   paint();
+   return box;
+-- 
+2.43.0
+

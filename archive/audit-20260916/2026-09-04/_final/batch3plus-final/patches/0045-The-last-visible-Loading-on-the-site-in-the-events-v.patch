@@ -1,0 +1,87 @@
+From 70b4969f52a0bff1071c43096ec994986f124794 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 22:53:25 +0000
+Subject: [PATCH 45/92] =?UTF-8?q?The=20last=20visible=20"Loading=E2=80=A6"?=
+ =?UTF-8?q?=20on=20the=20site,=20in=20the=20events=20version=20fold,=20is?=
+ =?UTF-8?q?=20the=20shimmer=20instead.?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+R-16, and it did not reproduce as written. `grep -n "Loading…" repo/assets/js/app.js`
+does return 10, and every one of the ten is inside a COMMENT recording that the word
+was already taken out — lines 11579, 12181, 14783, 15721, 15838, 15863, 16787, 17737,
+26962 and 26982, each one a note under D5's standing rule saying which paragraph went
+and why removing it was most of the fix (skelSlot() arms only on an empty element, so
+a grey sentence sitting in the box was what stopped the shimmer). The loading-states
+plan the item asks for had already been carried out; there was nothing there to
+replace, and nothing there was changed.
+
+ONE LIVE PLACEHOLDER WAS FOUND, by asking the rendered page instead of grepping one
+file: repo/assets/js/pages/events.js drew `<p class="muted">Loading…</p>` in the
+version fold at the foot of the events file pane, and it is now
+components.skelSlot("ev-versions", {kind:"line", lines:3}) — the same shared skeleton
+every other waiting region on the site uses. It reserves the height, so the fold no
+longer jumps when three rows land in place of one sentence: measured, 49px of text
+becomes 96px of reserved shape, and the answer lands into a slot that was already
+that size.
+
+FOUR MORE STRINGS CONTAIN THE WORD AND ARE LEFT, each for the same reason: they are
+STATUS SENTENCES IN A LIVE REGION, not placeholders standing in for content.
+app:route:loading-page is the route skeleton's own visually-hidden role="status"
+line and it deliberately names the page — "Loading Home", because "Loading…"
+announces as nothing useful, which the comment at app.js:11579 already says.
+app:resver:reading ("Loading Version…") sits in #rsv-msg with the shimmer ALREADY
+armed on #rsv-preview one line below it, so the shape is the skeleton's job and the
+sentence is the announcement's. app:import:checking, app:adminNotice:sheetChecking
+and app:adminSignin:ips-checking are the same shape. Taking the sentence away would
+take the announcement with it.
+
+Reproduced   out/w5b/probes/item04_loading.mjs against a pristine worktree of
+             a3ca766 — 5 passed, 6 failed; the held fold read "Loading…", carried no
+             slot, no shapes, and 49px.
+Proof        the same probe here — 11 passed, 0 failed. It holds eventVersions open
+             AT THE BRIDGE (BSI.host.api, which is how the events module reaches the
+             server; the recipe's fetch shim does not apply because that call never
+             touches the wire on the folded preview), opens the fold, and measures
+             what stands in: three shapes, aria-busy, aria-hidden, no text at all.
+             Releasing the same call paints the answer and the slot is gone. It then
+             walks nine addresses and asserts the word appears in no visible text.
+Mutation     the paragraph put back in place of the slot — 5 passed, 6 failed, under
+             "while the wait is on, the fold shows the skeleton and not a word".
+Both halves  Single-half by nature: one client render, no action touched.
+Gates        parity 0 P0 0 P1 · drift 16 P1 · coverage 265 P1 · placeholders 2 P1 ·
+             inplace 6 P1 · portready clean · security clean · render clean — all
+             unchanged from the baseline.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/pages/events.js | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/repo/assets/js/pages/events.js b/repo/assets/js/pages/events.js
+index fa77fcc..97229c2 100644
+--- a/repo/assets/js/pages/events.js
++++ b/repo/assets/js/pages/events.js
+@@ -3511,8 +3511,16 @@ function bulkCard() {
+     var d = h("details", { class: "ev-bfold vers" },
+       h("summary", {}, h("span", { class: "car", "aria-hidden": "true", text: "›" }),
+         h("span", { text: edt("ev:vers:earlier", "Earlier versions"), data: { edit: "ev:vers:earlier" } })));
++    /* R-16 — THE SHIMMER, NOT THE WORD. This was the last live "Loading…" on the site: a grey
++       sentence that stood where three version rows were about to land, so the fold's height
++       jumped the moment they did. components.skelSlot() reserves that height and the shimmer
++       stands in the shape of what is coming, which is the loading-states plan's own treatment
++       and the one every other waiting region here already uses. The slot is aria-hidden and
++       carries aria-busy; the wait ENDING is what gets announced, by whoever fills it.
++       Three lines, because the fold shows the most recent versions and three is what fits
++       without reserving a screenful for a list that is usually shorter. */
+     var body = h("div", { class: "ev-vers" },
+-      h("p", { class: "muted", text: edt("ev:vers:loading", "Loading…"), data: { edit: "ev:vers:loading" } }));
++      C().skelSlot("ev-versions", { kind: "line", lines: 3 }));
+     add(d, body);
+     d.addEventListener("toggle", function () {
+       if (!d.open || d.getAttribute("data-loaded")) return;
+-- 
+2.43.0
+

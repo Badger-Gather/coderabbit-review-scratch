@@ -1,0 +1,91 @@
+From b429c6e71f20cfdf64f112658184568b365a1032 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 22:40:23 +0000
+Subject: [PATCH 27/92] The taxonomy suite reports its finding on the audit's
+ shared rig instead of failing to sign in on it.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+ARCH-L31's repair, found by the first full `node ops/audit.mjs` pass after the suite was
+registered. It reported
+
+   FAIL  suite_taxonomy  507 ms  1 assertion failed
+         FAIL  could not sign in as the seeded super admin — {"ok":false,"error":"Incorrect email or password."}
+
+which is a setup failure wearing the shape of a finding — exactly the class this harness refuses
+everywhere else.
+
+The cause is the difference between the two runners. `ops/check.mjs` gives every suite a database
+of its own; `ops/audit.mjs` starts ONE rig for the whole pass and shares it, and
+`ops/p9_importtidy.mjs` — the other `server: true` row — creates accounts on it. `bootstrap`
+refuses the moment the roster holds more than two people, which api.mjs calls "the second lock, and
+it is the one that still works after the key leaks", so on a shared rig it answered "Unknown
+action.", nothing was created, and the sign-in that followed had nothing to sign in to.
+
+`ops/dev.mjs --seed` creates director@wisc.edu at tier super with the rig's demo password under
+both runners, so that is the account it signs in as now. `bootstrap` stays as the fallback for a
+rig somebody started without --seed, and the suite prints which account it used.
+
+Proof, on one rig, in the order the audit produces:
+  ops/p9_importtidy.mjs   16 passed, 0 failed   (the accounts that used to block bootstrap)
+  ops/suite_taxonomy.mjs  10 passed, 1 failed   — the same numbers it gives on a fresh database,
+                          and the one failure is the netlify/actions/events.mjs:837 ordering it
+                          was written to find, not the sign-in.
+And through the runner: `node ops/audit.mjs --id=suite_taxonomy` now reports
+` FAIL  suite_taxonomy  396 ms  1 assertion failed  ·  its stored team and its stored SPILL flag
+agree — the invariant evmark.mjs decides both from`.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ ops/suite_taxonomy.mjs | 28 +++++++++++++++++++++++-----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/ops/suite_taxonomy.mjs b/ops/suite_taxonomy.mjs
+index 8bb6578..fc56580 100644
+--- a/ops/suite_taxonomy.mjs
++++ b/ops/suite_taxonomy.mjs
+@@ -78,16 +78,34 @@ async function signIn(username, password) {
+ 
+ console.log(`\nThe taxonomy production holds, and the SPILL training path — ${SITE}\n${"=".repeat(70)}`);
+ 
+-const SUPER = "taxonomy-super@wisc.edu";
++/* THE RIG'S OWN SUPER ADMIN FIRST, AND `bootstrap` ONLY AS A FALLBACK. 3 September 2026, found
++   by the first full ops/audit.mjs pass after this file was registered.
++   ops/check.mjs gives every suite a database of its own; ops/audit.mjs starts ONE rig for the
++   whole pass and shares it, and ops/p9_importtidy.mjs — the other `server: true` row — creates
++   accounts on it. `bootstrap` refuses the moment the roster holds more than two people ("the
++   second lock, and it is the one that still works after the key leaks"), so on a shared rig it
++   answered "Unknown action.", nothing was created, and this suite reported "could not sign in as
++   the seeded super admin" — a setup failure wearing the shape of a finding.
++   ops/dev.mjs --seed creates director@wisc.edu at tier super with the rig's demo password, so
++   that account is there under both runners. bootstrap stays as the fallback for a rig somebody
++   started without --seed. */
++const SEEDED = "director@wisc.edu";
++const FALLBACK = "taxonomy-super@wisc.edu";
+ const SUPER_PW = fx.DEMO_PASSWORD;
+-await api("bootstrap", { secret: fx.BOOTSTRAP_SECRET, username: SUPER, password: SUPER_PW,
+-                         name: "Taxonomy Super", tier: "super", replace: true });
+-const rootIn = await signIn(SUPER, SUPER_PW);
++let SUPER = SEEDED;
++let rootIn = await signIn(SEEDED, SUPER_PW);
+ if (!rootIn || rootIn.ok !== true) {
+-  console.log(` FAIL  could not sign in as the seeded super admin — ${JSON.stringify(rootIn).slice(0, 200)}`);
++  SUPER = FALLBACK;
++  await api("bootstrap", { secret: fx.BOOTSTRAP_SECRET, username: SUPER, password: SUPER_PW,
++                           name: "Taxonomy Super", tier: "super", replace: true });
++  rootIn = await signIn(SUPER, SUPER_PW);
++}
++if (!rootIn || rootIn.ok !== true) {
++  console.log(` FAIL  could not sign in as a super admin on this rig — ${JSON.stringify(rootIn).slice(0, 200)}`);
+   console.log(`\n${pass} passed, ${fail + 1} failed\n`);
+   process.exit(0);
+ }
++note(`signed in as ${SUPER}`);
+ 
+ /* ---------------------------------------------------------------- the live shape
+    The ten categories the live site holds, with the ids it made for them. `spill` is the one
+-- 
+2.43.0
+

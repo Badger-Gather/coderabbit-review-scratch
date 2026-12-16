@@ -1,0 +1,660 @@
+From 6d2fab16d2008f3579264f2de4e95b0642ddfb23 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 16:15:47 +0000
+Subject: [PATCH 01/92] Pressing Post twice posts one shoutout, and a repeated
+ save creates one event, one announcement, one training.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+DATA-006. A create has no id to collide on and no baseRev to refuse against, so a second
+press, a retried submit or a connection that dropped between the write and the reply was a
+second row. The four creates now carry a request key the client mints when the form opens;
+the router remembers the first ok reply against it for ten minutes and hands the same reply
+back for a repeat. No action's response shape changes, and an EDIT is excluded by name — a
+save carrying an id must apply, or a director's second correction is silently discarded.
+
+Both halves. Server: netlify/lib/idem.mjs (the predicate, the window, the key shape),
+netlify/functions/api.mjs (one call in the dispatch, under asMaintenance so a replay writes
+no edit-log row), netlify/lib/auth.mjs (a fourth housekeeping sweep beside the rate counters
+and the dead sessions). Mock: repo/assets/js/app.js — the dispatcher is now wrapped rather
+than edited inside it, because adminSaveEvent answers by re-entering the dispatcher and a
+rule written at one handler's exit was walked straight past by that tail call (two events,
+one key, on the first run). Client: the shoutout form, the announcement form, the training
+wizard and the events wizard each mint a key and mint a fresh one after a create lands; the
+two plain forms disable their button while the request is out, and the two wizards close
+their dialog before they call, so there is no second press to disable.
+
+A kv row, not a table: one blob, read once, dead in minutes, swept by the housekeeping that
+already sweeps rate counters and expired sessions. A migration is the honest shape for
+something with a schema, a lifetime and readers, and this has none of the three.
+
+Reproduced: ops/suite_safety.mjs, ten new cases against ops/dev.mjs — 128 passed, 9 failed,
+with two events, two announcements, two shoutouts and both double-press-refresher and
+double-press-refresher-2 in the catalogue. After: 137 passed, 0 failed.
+Mock: out/batch3/probes/item01_doublesubmit.mjs — 10 passed, 0 failed.
+Mutation, server: none needed — the nine reproductions above are the same assertions.
+Mutation, Mock: replaced the replay lookup with null — item 1, 7 passed, 3 failed.
+Mutation, the button: made whileSubmitting leave it enabled — item 1, 8 passed, 2 failed,
+two presses of the real form storing two shoutouts. That second mutation is what measures
+the honest limit written into idem.mjs: the key closes a repeat that arrives after the first
+was answered, and the disabled control closes two presses that are in flight at once.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/functions/api.mjs      |  22 +++++-
+ netlify/lib/auth.mjs           |  10 +++
+ netlify/lib/idem.mjs           | 121 +++++++++++++++++++++++++++++
+ ops/suite_safety.mjs           |  96 +++++++++++++++++++++++
+ repo/assets/js/app.js          | 136 +++++++++++++++++++++++++++++++--
+ repo/assets/js/pages/events.js |  29 +++++--
+ 6 files changed, 401 insertions(+), 13 deletions(-)
+ create mode 100644 netlify/lib/idem.mjs
+
+diff --git a/netlify/functions/api.mjs b/netlify/functions/api.mjs
+index c846dfb..61542bd 100644
+--- a/netlify/functions/api.mjs
++++ b/netlify/functions/api.mjs
+@@ -42,7 +42,8 @@ import {
+   verifyPassword, setOwnPassword, makeCredential, sameHash,
+   isLockedOut, logSignin, resolveUsername, aliasesFor, geoFrom, geoGate,
+ } from "../lib/auth.mjs";
+-import { sql, trackWrites, writesSeen, statementCount, resetStatementCount } from "../lib/db.mjs";
++import { sql, trackWrites, writesSeen, statementCount, resetStatementCount, asMaintenance } from "../lib/db.mjs";
++import { idemKeyFor, firstReply, rememberReply } from "../lib/idem.mjs";
+ import { checkRate, assertRateExemptions } from "../lib/ratelimit.mjs";
+ import * as editlog from "../lib/editlog.mjs";
+ import { kvGet, kvSet, kvDel, AREA_IDS, areaOf, randomId } from "../lib/store.mjs";
+@@ -870,6 +871,21 @@ async function dispatch(req, context) {
+      * says so in the server log if it fails.
+      */
+     const out = await trackWrites(async () => {
++      /* ONE PRESS, ONE ROW. DATA-006, 3 September 2026 — see netlify/lib/idem.mjs for the
++         whole mechanism and for why it is a kv row rather than a table.
++         HERE, IN THE ROUTER, for the same reason the edit log is: a rule written into four
++         handlers is a rule the fifth one forgets. The four creates are named in idem.mjs and
++         nowhere else, an EDIT is excluded by the predicate there, and a call with no
++         `requestKey` — every existing client, script and suite — gets no key back and reaches
++         the handler exactly as it always did.
++         `asMaintenance` on both reads and writes: the bookkeeping this does must never count
++         as an edit, or a replayed create would put a second row in the edit log for a write
++         that never happened. */
++      const idemKey = idemKeyFor(String(body.action), body, session && session.u);
++      if (idemKey) {
++        const already = await asMaintenance(() => firstReply(idemKey));
++        if (already) return already;
++      }
+       const res = await route.run({ body, req, context, session, token, setCookie });
+       /* A REFUSAL THE HANDLER ASKED TO HAVE RECORDED. S1, 11 August 2026.
+          `writesSeen()` is zero for a refusal — nothing was written — so the rule above could
+@@ -887,6 +903,10 @@ async function dispatch(req, context) {
+           });
+         } catch (e) { console.error(requestId(), "edit log write failed:", body.action, e); }
+       }
++      /* Remembered AFTER the log row, so the reply that is handed back on a repeat is the one
++         that was actually recorded. Only an `ok` reply: a refusal wrote nothing, and a member
++         who corrects what was wrong and presses again must reach the handler. */
++      if (idemKey && res && res.ok) await asMaintenance(() => rememberReply(idemKey, res));
+       return res;
+     });
+     if (out && Object.prototype.hasOwnProperty.call(out, "_log")) delete out._log;
+diff --git a/netlify/lib/auth.mjs b/netlify/lib/auth.mjs
+index 5b53a09..b67d1d7 100644
+--- a/netlify/lib/auth.mjs
++++ b/netlify/lib/auth.mjs
+@@ -31,6 +31,9 @@ import { sql } from "./db.mjs";
+    acceptance rows were filed under. netlify/lib/notice.mjs imports nothing from here, so this
+    is a one-way edge and not a cycle. */
+ import { NOTICE_DOC_ID } from "./notice.mjs";
++/* Only the sweep interval, and only so the housekeeping below trims the rows that file makes.
++   netlify/lib/idem.mjs imports nothing from here, so this is a one-way edge and not a cycle. */
++import { IDEM_SWEEP_HOURS } from "./idem.mjs";
+ 
+ /* ONE ACCOUNT, MORE THAN ONE ADDRESS TO SIGN IN WITH.
+  *
+@@ -450,6 +453,13 @@ export async function logSignin(username, ok, note, ip, geo) {
+        the sign-in path ever becomes slow, this is one of the places to look before guessing. */
+     await sql`DELETE FROM kv WHERE key LIKE 'rate:%' AND updated_at < NOW() - INTERVAL '2 days'`;
+     await sql`DELETE FROM sessions WHERE expires_at < NOW() - INTERVAL '7 days'`;
++    /* A FOURTH, ADDED WITH THE REQUEST KEY — DATA-006, 3 September 2026. `idem:` rows remember
++       the reply a create was answered with so a double press cannot make a second row; they
++       are honoured for ten minutes and dead after that. They ride the same event as the three
++       above for the same reason: nothing in this codebase runs on a schedule, so anything that
++       must be swept has to ride something that happens often. The window and the sweep are both
++       declared in netlify/lib/idem.mjs. */
++    await sql`DELETE FROM kv WHERE key LIKE 'idem:%' AND updated_at < NOW() - (${IDEM_SWEEP_HOURS} * INTERVAL '1 hour')`;
+   } catch {
+     /* logging is best-effort; a failed write must never block a sign-in */
+   }
+diff --git a/netlify/lib/idem.mjs b/netlify/lib/idem.mjs
+new file mode 100644
+index 0000000..d7d7aa2
+--- /dev/null
++++ b/netlify/lib/idem.mjs
+@@ -0,0 +1,121 @@
++/* ONE PRESS, ONE ROW — the request key that makes a create safe to repeat.
++ *
++ * DATA-006, 3 September 2026. The 28 August audit reproduced it against the deployed
++ * function: saving a NEW event twice produced two events. Nothing was wrong with the handler.
++ * A create has no id to collide on and no `baseRev` to refuse against — `adminSaveEvent`'s
++ * concurrency guard only fires when the body NAMES a record — so a second press, a retried
++ * submit, or a connection that dropped after the write and before the reply is, to the
++ * server, a second create. `postShoutout`, `adminPostAnnouncement` and `adminAddRequirement`
++ * are the same shape: mint an id, write, answer ok.
++ *
++ * THE MECHANISM IS ONE MECHANISM, HERE, NOT FOUR GUARDS IN FOUR HANDLERS. The client mints a
++ * random key when the form opens and sends it as `body.requestKey`; the router asks this file
++ * whether that key has already been answered, and if it has, sends the FIRST reply back
++ * again. No handler is edited, so a create written next year joins by adding one line to
++ * IDEMPOTENT_CREATES rather than by remembering a pattern.
++ *
++ * A `kv` ROW, NOT A TABLE, AND HERE IS WHY. A migration is the honest shape for something with
++ * a schema, a lifetime and readers — `signins`, `acceptances`, `edits` all earned one. This has
++ * none of that: one blob, read once, dead in minutes, and swept by the same housekeeping that
++ * already sweeps `rate:` counters and expired sessions (netlify/lib/auth.mjs's logSignin).
++ * `kv` already holds exactly this kind of row — `rem:` remember tokens carry their own expiry
++ * in the value, which is the pattern copied below. A table would add a migration, an index and
++ * a second sweep for a row whose whole life is measured in seconds.
++ *
++ * THE KEY IS SCOPED TO THE ACCOUNT. `idem:<action>:<username>:<key>` — a reply built for one
++ * member is never handed to another, whatever key arrives. The keys are random and unguessable
++ * anyway; this makes that irrelevant rather than load-bearing.
++ *
++ * ONLY `ok` REPLIES ARE REMEMBERED. A refusal wrote nothing, so repeating it costs nothing and
++ * a member who fixes what was wrong and presses again must reach the handler.
++ *
++ * THE HONEST LIMIT, stated rather than discovered. The reply is remembered when the handler
++ * FINISHES, so this closes a repeat that arrives after the first one was answered — a retry, a
++ * reload, a resubmit after a stall, a connection that dropped between the write and the reply.
++ * Two presses close enough together that both requests are in flight at once are both misses,
++ * and that half is closed on the other side: every one of the four forms disables its own
++ * control while its request is out, and the two wizards close their dialog before they call.
++ * Measured, not assumed — out/batch3/probes/item01_doublesubmit.mjs posts two shoutouts with a
++ * single press of the disable removed and gets two rows through one key.
++ *
++ * Claiming the key BEFORE the handler runs would close that too, and was rejected: the second
++ * request would then find a claim with no reply behind it yet and would have to either wait on
++ * it or answer something no action's shape allows. A guard that has to invent a new reply shape
++ * to cover a case a disabled button already covers is the wrong trade.
++ */
++
++import { kvGet, kvSet } from "./store.mjs";
++
++/* HOW LONG A KEY IS HONOURED. Ten minutes: long enough to cover a double press, a submit
++   retried after a stall, and a member who wanders off mid-form and comes back; short enough
++   that the row is gone long before anything else could reuse the key. The client mints a fresh
++   key after every successful create, so a second genuine post from a form that was never
++   reloaded is a different key and is never swallowed by this. */
++export const IDEM_WINDOW_MIN = 10;
++
++/* HOW LONG A ROW SURVIVES BEFORE THE SWEEP TAKES IT. Deliberately longer than the window
++   above: the window decides what is honoured, the sweep decides what is stored, and a sweep
++   that ran at exactly the window would make "is this expired" depend on which of two clocks
++   answered first. netlify/lib/auth.mjs's housekeeping is what runs it. */
++export const IDEM_SWEEP_HOURS = 1;
++
++/* THE CREATES, AND THE PREDICATE THAT SAYS WHETHER THIS PARTICULAR CALL IS ONE.
++ *
++ * `adminSaveEvent` is both a create and an edit. An EDIT must never be replayed: `baseRev`
++ * already refuses a save against a record that has moved, and a director's second correction
++ * to the same event, sent from a form that was never reloaded, has to apply. So the predicate
++ * asks the body — no `event.id` means a create, which is the same test `adminSaveEvent` itself
++ * makes to decide whether it is minting or updating. The other three can only create. */
++export const IDEMPOTENT_CREATES = {
++  adminSaveEvent: (body) => !String(((body || {}).event || {}).id || "").trim(),
++  postShoutout: () => true,
++  adminPostAnnouncement: () => true,
++  adminAddRequirement: () => true,
++};
++
++/* A key a caller sent. Bounded and character-checked because it becomes part of a stored key:
++   `isSafeKey`'s three reserved names are not reachable here (the prefix and the account are
++   always in front of it), but an unbounded string from a request body must never decide how
++   long a row's key is. A key that fails this is treated as no key at all — the call goes
++   through to the handler exactly as every existing client's does. */
++const KEY_OK = /^[A-Za-z0-9_.:#-]{1,80}$/;
++
++/** The kv key this call should be remembered under, or "" when the mechanism does not apply. */
++export function idemKeyFor(action, body, username) {
++  const isCreate = Object.prototype.hasOwnProperty.call(IDEMPOTENT_CREATES, String(action))
++    ? IDEMPOTENT_CREATES[String(action)]
++    : null;
++  if (!isCreate || !isCreate(body || {})) return "";
++  const who = String(username || "").trim().toLowerCase();
++  if (!who) return "";
++  const sent = String((body || {}).requestKey || "").trim();
++  if (!KEY_OK.test(sent)) return "";
++  return `idem:${action}:${who}:${sent}`;
++}
++
++/** The reply this key was already answered with, or null. */
++export async function firstReply(key) {
++  if (!key) return null;
++  const row = await kvGet(key, null);
++  if (!row || typeof row !== "object") return null;
++  const at = Number(row.at || 0);
++  if (!at || Date.now() - at > IDEM_WINDOW_MIN * 60 * 1000) return null;
++  if (typeof row.res !== "string") return null;
++  try { return JSON.parse(row.res); } catch { return null; }
++}
++
++/** Remember the reply this key was answered with. `_log` is stripped: it is the router's
++ *  instruction for the edit log, never part of any action's shape, and a replay writes no log
++ *  row because the handler never runs.
++ *
++ *  STORED AS THE ENCODED STRING, NOT AS AN OBJECT. `kv.value` is jsonb, and jsonb is a decoded
++ *  value rather than the bytes it arrived as: it sorts object keys and normalises numbers, so
++ *  an object stored and read back is equal in content and different in text. "Returns the FIRST
++ *  result again" is worth being literal about, so the reply is kept as the string the first
++ *  caller was sent and handed back unchanged. */
++export async function rememberReply(key, res) {
++  if (!key || !res || typeof res !== "object") return;
++  const stored = { ...res };
++  delete stored._log;
++  await kvSet(key, { at: Date.now(), res: JSON.stringify(stored) });
++}
+diff --git a/ops/suite_safety.mjs b/ops/suite_safety.mjs
+index e6afbf2..e60c02d 100644
+--- a/ops/suite_safety.mjs
++++ b/ops/suite_safety.mjs
+@@ -1131,4 +1131,100 @@ check("a shoutout over the cap is refused, and nothing is stored",
+         && shoutAfter.length === shoutBefore.length,
+       JSON.stringify(shoutLong).slice(0, 200));
+ 
++/* ==========================================================================================
++   ONE PRESS, ONE ROW — the four creates and a repeated request key. DATA-006, 3 Sep 2026.
++
++   The 28 August audit reproduced it on the deployed function: saving a NEW event twice (no
++   `id`, so no `baseRev` to refuse on) created two events, and `postShoutout`,
++   `adminPostAnnouncement` and `adminAddRequirement` all have the same create shape — mint an
++   id here, write, answer ok. A double press, a retried submit, a flaky connection: two rows.
++
++   THE ASSERTIONS ARE PAIRS. "One row" alone would pass on a server that had simply stopped
++   accepting the second call, and "identical replies" alone would pass on one that answered
++   from a cache and wrote twice. Every case below asserts the count AND the reply, and every
++   case is followed by its opposite — two DIFFERENT keys must still make two rows, or the fix
++   is a duplicate-suppressor rather than an idempotency key.
++   ========================================================================================== */
++await signIn(SUPER, SUPER_PW);
++const idemKey = (n) => `probe-idem-${n}-${Math.random().toString(36).slice(2, 10)}`;
++
++/* --- a shoutout --- */
++const shKey = idemKey("shout");
++const shBefore = (((await api("shoutouts")) || {}).shoutouts || []).length;
++const shOne = await api("postShoutout", { who: "Thursday drop-in", text: "Twice-pressed thanks.", requestKey: shKey });
++const shTwo = await api("postShoutout", { who: "Thursday drop-in", text: "Twice-pressed thanks.", requestKey: shKey });
++const shAfter = (((await api("shoutouts")) || {}).shoutouts || []).length;
++check("pressing Post twice with one request key posts ONE shoutout",
++      shOne && shOne.ok === true && shAfter === shBefore + 1,
++      `${shBefore} -> ${shAfter}`);
++check("and the second press is answered with the first reply, unchanged",
++      JSON.stringify(shTwo) === JSON.stringify(shOne),
++      JSON.stringify(shTwo).slice(0, 200));
++const shKey2 = idemKey("shout2");
++await api("postShoutout", { who: "Thursday drop-in", text: "A second, separate thank you.", requestKey: shKey2 });
++check("a different request key posts a second shoutout",
++      (((await api("shoutouts")) || {}).shoutouts || []).length === shBefore + 2,
++      `${shBefore + 1} -> ${(((await api("shoutouts")) || {}).shoutouts || []).length}`);
++
++/* --- an announcement --- */
++const anKey = idemKey("ann");
++const anBefore = (((await api("announcements")) || {}).announcements || []).length;
++const anOne = await api("adminPostAnnouncement", { title: "Doors open at six", html: "<p>Union South.</p>", requestKey: anKey });
++const anTwo = await api("adminPostAnnouncement", { title: "Doors open at six", html: "<p>Union South.</p>", requestKey: anKey });
++const anAfter = (((await api("announcements")) || {}).announcements || []).length;
++check("posting an announcement twice with one request key posts ONE",
++      anOne && anOne.ok === true && anAfter === anBefore + 1, `${anBefore} -> ${anAfter}`);
++check("and the second post is answered with the first reply, unchanged",
++      JSON.stringify(anTwo) === JSON.stringify(anOne), JSON.stringify(anTwo).slice(0, 200));
++
++/* --- a training requirement --- */
++const rqKey = idemKey("req");
++const rqOne = await api("adminAddRequirement", { title: "Double Press Refresher", announce: false, requestKey: rqKey });
++const rqTwo = await api("adminAddRequirement", { title: "Double Press Refresher", announce: false, requestKey: rqKey });
++const rqList = ((await api("trainingPlan")) || {}).requirements || [];
++const rqMine = rqList.filter((r) => String(r.title || "") === "Double Press Refresher");
++check("adding a training twice with one request key adds ONE requirement",
++      rqOne && rqOne.ok === true && rqMine.length === 1,
++      `${rqMine.length} requirements called "Double Press Refresher": ${rqMine.map((r) => r.id).join(", ")}`);
++check("and the second add is answered with the first reply, unchanged",
++      JSON.stringify(rqTwo) === JSON.stringify(rqOne), JSON.stringify(rqTwo).slice(0, 200));
++
++/* --- a new event: the case the audit actually reproduced --- */
++const evKey = idemKey("ev");
++const NEW_EVENT = { name: "Double Press Craft Night", date: "2026-11-04", type: "Social",
++                    location: "Union South", whoFor: "Everyone", start: "18:00" };
++const idemEvBefore = (((await api("events")) || {}).events || []).length;
++const evOne = await api("adminSaveEvent", { event: { ...NEW_EVENT }, requestKey: evKey });
++const evTwo = await api("adminSaveEvent", { event: { ...NEW_EVENT }, requestKey: evKey });
++const idemEvList = ((await api("events")) || {}).events || [];
++check("saving a NEW event twice with one request key creates ONE event",
++      evOne && evOne.ok === true
++        && idemEvList.filter((e) => e.name === "Double Press Craft Night").length === 1,
++      `${idemEvBefore} -> ${idemEvList.length}, ${idemEvList.filter((e) => e.name === "Double Press Craft Night").length} of them called that`);
++check("and the second save is answered with the first reply, unchanged",
++      JSON.stringify(evTwo) === JSON.stringify(evOne), JSON.stringify(evTwo).slice(0, 200));
++
++/* --- AND AN EDIT IS UNTOUCHED. `baseRev` already guards a save against a record that moved,
++       and an edit that is replayed instead of applied would silently discard a director's
++       second correction. The mechanism is for creates only, so the same key sent twice on a
++       save that CARRIES AN ID must apply both times. --- */
++const idemEvMine = idemEvList.find((e) => e.name === "Double Press Craft Night");
++const edKey = idemKey("edit");
++await api("adminSaveEvent", { event: { ...NEW_EVENT, id: idemEvMine && idemEvMine.id, location: "Memorial Union" }, requestKey: edKey });
++await api("adminSaveEvent", { event: { ...NEW_EVENT, id: idemEvMine && idemEvMine.id, location: "Gordon Commons" }, requestKey: edKey });
++const idemEvEdited = (((await api("events")) || {}).events || []).find((e) => e.id === (idemEvMine && idemEvMine.id));
++check("an EDIT with a repeated request key still applies the second change",
++      !!idemEvEdited && idemEvEdited.location === "Gordon Commons",
++      idemEvEdited ? `location is "${idemEvEdited.location}"` : "the event is gone");
++
++/* --- AND A CREATE WITH NO KEY AT ALL STILL WRITES, TWICE. Every existing client, script and
++       suite sends no `requestKey`; a mechanism that quietly deduplicated them would change
++       what the site does for callers that never asked for it. --- */
++const noKeyBefore = (((await api("shoutouts")) || {}).shoutouts || []).length;
++await api("postShoutout", { who: "No key", text: "One." });
++await api("postShoutout", { who: "No key", text: "Two." });
++check("two creates with no request key are still two rows",
++      (((await api("shoutouts")) || {}).shoutouts || []).length === noKeyBefore + 2,
++      `${noKeyBefore} -> ${(((await api("shoutouts")) || {}).shoutouts || []).length}`);
++
+ console.log(`\n${pass} passed, ${fail} failed\n`);
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 91b0949..1b2a978 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -153,6 +153,54 @@
+      box promised 400 — a member typed 400 characters, was told it posted, and lost half. */
+   var SHOUT_MAX = 400;
+ 
++  /* ==========================================================================
++     ONE PRESS, ONE ROW — the request key. DATA-006, 3 September 2026.
++     THE TWIN OF netlify/lib/idem.mjs, which carries the whole reasoning: why a
++     create is the shape that duplicates (no id to collide on, no baseRev to
++     refuse against), why an EDIT is excluded, and why the row is a kv row.
++
++     Three things live here because all three halves of the client need them:
++     the four forms mint a key with newRequestKey() when they open, the Mock
++     answers a repeat from its own memory, and both use one predicate to decide
++     whether a given call is a create at all.
++     ========================================================================== */
++  var IDEM_WINDOW_MIN = 10;      /* how long a key is honoured — twin of IDEM_WINDOW_MIN */
++  var IDEM_SWEEP_HOURS = 1;      /* how long a remembered reply is kept — twin of IDEM_SWEEP_HOURS */
++  var IDEM_CREATES = {
++    adminSaveEvent: function (p) { return !String(((p || {}).event || {}).id || "").trim(); },
++    postShoutout: function () { return true; },
++    adminPostAnnouncement: function () { return true; },
++    adminAddRequirement: function () { return true; }
++  };
++  var IDEM_KEY_RE = /^[A-Za-z0-9_.:#-]{1,80}$/;
++  /* Minted when a form OPENS, not when it is submitted — a key minted at submit
++     time would be a different key for each press, which is the defect. Minted
++     again after a create succeeds, so a second genuine post from a form that was
++     never reloaded is never mistaken for the first one. */
++  function newRequestKey() {
++    return "rk" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
++  }
++  function idemKeyFor(action, p, who) {
++    var isCreate = Object.prototype.hasOwnProperty.call(IDEM_CREATES, String(action))
++      ? IDEM_CREATES[String(action)] : null;
++    if (!isCreate || !isCreate(p || {})) return "";
++    var un = String(who || "").trim().toLowerCase();
++    if (!un) return "";
++    var sent = String((p || {}).requestKey || "").trim();
++    if (!IDEM_KEY_RE.test(sent)) return "";
++    return "idem:" + action + ":" + un + ":" + sent;
++  }
++  /* Every one of the four forms is submitted the same way: disable the button
++     while the request is out, put it back whatever the answer is. The key stops
++     a double press from writing twice; this stops the second press happening at
++     all, which is what a member actually sees. */
++  function whileSubmitting(btn, promise) {
++    if (!btn) return promise;
++    btn.disabled = true;
++    var back = function () { btn.disabled = false; };
++    return promise.then(function (r) { back(); return r; }, function (e) { back(); throw e; });
++  }
++
+   /* ==========================================================================
+      normWebUrl — PUTTING https:// ON FOR THEM, 20 August 2026
+      His instruction: "any link that is submitted, if it doesn't have an
+@@ -4796,6 +4844,31 @@
+     /* A write the edit log must not count. See the note at the events handler, and
+        asMaintenance() in netlify/lib/db.mjs, which is the backend's half of this. */
+     function quietPut(s) { localStorage.setItem(KEY, JSON.stringify(s)); }
++    /* ONE PRESS, ONE ROW — the Mock's half of netlify/lib/idem.mjs. Same window, same
++       account-scoped key, same rule that only an `ok` reply is remembered.
++       THE REPLY IS KEPT AS THE STRING IT WAS SENT AS, exactly as the server keeps it, so a
++       repeat gets the first result back character for character rather than an equal object
++       with its keys in another order.
++       IT SWEEPS ITS OWN ROWS, and that is the one place the two halves differ in mechanism
++       rather than in behaviour: the server's rows ride the sign-in housekeeping in
++       netlify/lib/auth.mjs, and this half has no sign-in housekeeping to ride, so the sweep
++       runs on the event that makes the rows. Same interval, same result — nothing older than
++       IDEM_SWEEP_HOURS survives. quietPut, never put: this bookkeeping is not an edit, or a
++       replayed create would put a row in the demo's edit log for a write that never happened. */
++    function mockIdemFirst(s, key) {
++      var row = (s.idem || {})[key];
++      if (!row || !row.at || Date.now() - row.at > IDEM_WINDOW_MIN * 60 * 1000) return null;
++      try { return JSON.parse(row.res); } catch (e) { return null; }
++    }
++    function mockIdemRemember(s, key, res) {
++      var box = s.idem = s.idem || {};
++      var cut = Date.now() - IDEM_SWEEP_HOURS * 3600 * 1000;
++      Object.keys(box).forEach(function (k) { if (!box[k] || !(box[k].at > cut)) delete box[k]; });
++      var stored = {};
++      Object.keys(res).forEach(function (k) { if (k !== "_log") stored[k] = res[k]; });
++      box[key] = { at: Date.now(), res: JSON.stringify(stored) };
++      quietPut(s);
++    }
+     function uFrom(t) { return t && t.indexOf("mock:") === 0 ? t.slice(5) : null; }
+     function bag(s, u) {
+       var y = String(acadYear());
+@@ -5465,7 +5538,7 @@
+          counting. */
+       }).filter(Boolean).sort(trainOrder);
+     }
+-    return function (action, payload) {
++    function mockDispatch(action, payload) {
+       var s = store(), p = payload || {}, u, rec;
+       var putsAtStart = PUTS;
+       /* Did somebody's stored password change during this action?
+@@ -9680,6 +9753,35 @@
+           note: fmt("srv:auth:merged", "Merged. {a} now signs in to {b}, with one password and one training record.", { a: ab, b: kp }) });
+       }
+       return done({ ok: false, error: fmt("srv:general:unknown-action", "Unknown action.") });
++    }
++
++    /* ONE PRESS, ONE ROW — the Mock's entrance and exit. DATA-006, 3 September 2026.
++     *
++     * IT WRAPS THE DISPATCHER RATHER THAN SITTING INSIDE IT, and that is not tidiness: a
++     * handler here is allowed to answer by RE-ENTERING the dispatcher — `adminSaveEvent` ends
++     * `return Mock("events", …)`, which is how the events payload stays one shape — so a rule
++     * written at the exit of one handler is a rule the next tail call walks straight past. It
++     * was written inside first, and the events case was the one that got through: two events,
++     * one key. One entrance, one exit, no list of handlers to keep in step.
++     *
++     * The predicate, the window and the key shape are the ones netlify/lib/idem.mjs declares,
++     * so both halves refuse and remember the same calls. Nothing without a session gets a key:
++     * a reply built for one member is never handed to another.
++     *
++     * THE STORE IS RE-READ BEFORE THE REPLY IS REMEMBERED. `store()` returns a snapshot, and
++     * writing the snapshot this wrapper took BEFORE the handler ran would undo the handler's
++     * own write — the fix would have deleted the row it exists to protect. */
++    return function (action, payload) {
++      var who = uFrom((payload || {}).token || (SESSION && SESSION.token));
++      var key = idemKeyFor(action, payload || {}, who);
++      if (key) {
++        var already = mockIdemFirst(store(), key);
++        if (already) return Promise.resolve(already);
++      }
++      return Promise.resolve(mockDispatch(action, payload)).then(function (o) {
++        if (key && o && o.ok) mockIdemRemember(store(), key, o);
++        return o;
++      });
+     };
+   })();
+   /* BUILD:DEMO-ONLY-END */
+@@ -10634,6 +10736,11 @@
+          matches on the callee's NAME — finds it with no change. */
+       text: edt,
+       fmt: edf,
++      /* DATA-006 — a page module mints its request key through the bridge, so the minting
++         has one home (newRequestKey, beside IDEM_CREATES) rather than a second copy in
++         assets/js/pages/. A module loaded without the host gets no key and behaves exactly
++         as it did before this existed. */
++      requestKey: newRequestKey,
+       isAdmin: isAdmin, isSuper: isSuper,
+       myArea: function () { return myAreaOf((SESSION && SESSION.user && SESSION.user.profile) || null); },
+       user: function () { return (SESSION && SESSION.user) || null; },
+@@ -18509,13 +18616,19 @@
+   function wireShoutoutForm(ids, onPosted) {
+     var form = document.getElementById(ids.form);
+     if (!form) return;
++    /* DATA-006 — minted when the form opens, and again after a post lands, so two presses of
++       one shoutout are one request and two different shoutouts are two. */
++    var key = newRequestKey();
+     form.addEventListener("submit", function (ev) {
+       ev.preventDefault();
+       var who = document.getElementById(ids.who).value.trim();
+       var txt = document.getElementById(ids.text).value.trim();
+       if (!txt) { toast(fmt("srv:shoutouts:write-a-line-first", "Write a line first.")); return; }
+-      api("postShoutout", { who: who, text: txt }).then(function (r) {
++      whileSubmitting(form.querySelector('button[type="submit"]'),
++        api("postShoutout", { who: who, text: txt, requestKey: key })
++      ).then(function (r) {
+         if (!r.ok) { toast(r.error || edt("app:shoutouts:that-did-not-post", "Shoutout Wasn’t Posted. Try Again.")); return; }
++        key = newRequestKey();
+         document.getElementById(ids.who).value = ""; document.getElementById(ids.text).value = "";
+         if (onPosted) onPosted(r);
+       });
+@@ -28982,6 +29095,11 @@
+ 
+   function trnOpenSetup(id, from) {
+     var existing = id ? trnById(id) : null;
++    /* DATA-006 — one key per opening of this wizard. There is no disable-on-submit here and
++       none is needed: components.wizard()'s applyAll() closes the dialog BEFORE it calls
++       onApply, so the button a second press would land on is already gone. The key is what
++       covers the case a closed dialog cannot — a submit retried underneath. */
++    var reqKey = newRequestKey();
+     TRN.draft = existing
+       ? Object.assign(trnBlankDraft(), existing)
+       : trnBlankDraft();
+@@ -28996,7 +29114,7 @@
+       leads: { next: edt("app:trn:lead-next", "Unable to Continue. ") + "",
+                apply: edt("app:trn:lead-apply", "Unable to Save Changes. ") + "" },
+       startNodes: BSI.components.button({ kind: "quiet", label: edt("app:trn:cancel", "Cancel"), onClick: function () { wiz.dialog.close("cancel"); } }),
+-      apply: { label: edt("app:trn:apply", "Apply Changes"), onApply: function (state) { trnSaveDraft(state, !existing); } }
++      apply: { label: edt("app:trn:apply", "Apply Changes"), onApply: function (state) { trnSaveDraft(state, !existing, reqKey); } }
+     });
+     /* The wizard's own state object IS the draft — components.wizard() takes the object by
+        reference — so a field typed on step 1 is on the object step 3's live preview reads. */
+@@ -29055,7 +29173,7 @@
+ 
+   /* ONE ITEM AT A TIME, THROUGH THE TWO WRITE PATHS THAT ALREADY EXISTED. There is no
+      screen-wide unsaved state to lose and no second place a field can be set. */
+-  function trnSaveDraft(d, creating) {
++  function trnSaveDraft(d, creating, reqKey) {
+     var fields = {
+       title: String(d.title || "").trim(),
+       shortTitle: String(d.shortTitle || ""),
+@@ -29071,7 +29189,7 @@
+       assign: d.assign || { everyone: true }
+     };
+     if (creating) {
+-      api("adminAddRequirement", Object.assign({}, fields, { announce: !!d.announce, announceType: "banner" })).then(function (r) {
++      api("adminAddRequirement", Object.assign({}, fields, { announce: !!d.announce, announceType: "banner", requestKey: reqKey || "" })).then(function (r) {
+         if (!r.ok) { toast(r.error || edt("app:paintAddReq:that-did-not-work", "Could not add the requirement. Try again.")); return; }
+         toast(r.announced ? edt("app:paintAddReq:added-and-everyone-has-been", "Requirement Added. Team Members Notified.")
+                           : edt("app:paintAddReq:added", "Added."));
+@@ -29908,7 +30026,8 @@
+       '<div class="confirm-actions ca-spaced"><button class="btn btn-primary btn-compact" type="submit">Post</button></div></form>' +
+       '<div id="ann-list"></div></div>';
+ 
+-    var annType = "post", annImg = "";
++    /* DATA-006 — one key per announcement, minted with the form and again once one lands. */
++    var annType = "post", annImg = "", annKey = newRequestKey();
+     document.querySelectorAll("#f-ann .seg button").forEach(function (b) {
+       b.addEventListener("click", function () {
+         annType = b.getAttribute("data-type");
+@@ -30012,9 +30131,12 @@
+          A good link is normalised there and stored; a bad one comes back as an error and
+          nothing is posted; an empty box stores "". `annImg` is now what its name says - the
+          value behind the preview - and nothing else reads it. */
+-      api("adminPostAnnouncement", { type: annType, title: document.getElementById("ann-title").value, html: sanitizeHTML(edr.innerHTML), img: annUrl.value.trim() })
++      whileSubmitting(ev.target.querySelector('button[type="submit"]'),
++        api("adminPostAnnouncement", { type: annType, title: document.getElementById("ann-title").value, html: sanitizeHTML(edr.innerHTML), img: annUrl.value.trim(), requestKey: annKey })
++      )
+         .then(function (res) {
+           if (!res.ok) { toast(res.error || edt("app:adminAnnounce:that-did-not-post", "Unable to Post Announcement. Try Again.")); return; }
++          annKey = newRequestKey();
+           document.getElementById("ann-title").value = ""; edr.innerHTML = ""; annImg = "";
+           /* the box too, not just the staged value - a link left sitting in a cleared form is
+              the next announcement's picture by accident */
+diff --git a/repo/assets/js/pages/events.js b/repo/assets/js/pages/events.js
+index 70cbc17..a14aa0a 100644
+--- a/repo/assets/js/pages/events.js
++++ b/repo/assets/js/pages/events.js
+@@ -53,6 +53,16 @@ function edf(key, tpl, vars) {
+   });
+ }
+ 
++/* DATA-006 — ONE PRESS, ONE ROW. A key is minted when the wizard opens and travels with
++   every event it creates, so a submit that is repeated writes once. The minting itself has
++   one home (newRequestKey in app.js, beside the predicate the router reads); this reaches it
++   through the bridge and answers "" when there is no host, which is exactly how this page
++   behaved before the key existed. */
++function newKey() {
++  var f = H().requestKey;
++  return typeof f === "function" ? f() : "";
++}
++
+ /* ---------------------------------------------------------------- payload --
+    S is what the `events` action returned, plus the two view flags the page
+    keeps for itself. `reload()` refetches and repaints; every WRITE method ends
+@@ -165,12 +175,17 @@ var WRITE = {
+     return api("adminSaveEvent", { event: rec, baseRev: rec.rev || "" })
+       .then(function (r) { if (said(r)) reload(); });
+   },
+-  createEvents: function (recs) {
++  createEvents: function (recs, key) {
+     /* one save per generated date, in order, so a refusal names the date it
+        refused rather than failing the whole run silently */
+-    return recs.reduce(function (chain, rec) {
++    /* DATA-006 — ONE KEY PER RECORD, not one per run. A repeating event is N
++       creates, and N creates sharing a key would be one event: the wizard's key
++       is the stem and the position on the run is what makes each date its own
++       create. Repeat the whole run and the same N keys arrive, so it stays N. */
++    return recs.reduce(function (chain, rec, i) {
+       return chain.then(function () {
+-        return api("adminSaveEvent", { event: rec }).then(function (r) { said(r); });
++        return api("adminSaveEvent", { event: rec, requestKey: key ? key + "#" + i : "" })
++          .then(function (r) { said(r); });
+       });
+     }, Promise.resolve()).then(reload);
+   },
+@@ -1524,7 +1539,11 @@ function openWizard(existing, opts) {
+      asked for three screens away behind a summary. */
+   if (o.repeat) { st.repeat = "weekly"; }
+   WIZ = { st: st, i: o.repeat ? 2 : 0, isEdit: isEdit, orig: existing || null,
+-          newTypes: [], furthest: isEdit ? 99 : (o.repeat ? 2 : 0), wantRepeat: !!o.repeat };
++          newTypes: [], furthest: isEdit ? 99 : (o.repeat ? 2 : 0), wantRepeat: !!o.repeat,
++          /* DATA-006 — minted with the wizard, spent by commit(). An edit sends none: it
++             carries an id, and an edit that was replayed instead of applied would discard a
++             director's second correction. */
++          reqKey: newKey() };
+   drawWizard();
+ }
+ 
+@@ -2501,7 +2520,7 @@ function commit() {
+   } else {
+     /* NO ID. See asRecord above — the server mints it, and sending one it has
+        never seen is refused as "somebody took it down while you had it open". */
+-    WRITE.createEvents(dates.map(function (d) { return asRecord(s, d); }));
++    WRITE.createEvents(dates.map(function (d) { return asRecord(s, d); }), WIZ.reqKey);
+     toast(dates.length > 1 ? dates.length + " events created." : "Event created.");
+   }
+   DLG.close();
+-- 
+2.43.0
+

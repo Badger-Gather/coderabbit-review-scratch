@@ -1,0 +1,499 @@
+From 13e5e798a32a02e9021f59fc95aea028c745d3b2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 16:48:01 +0000
+Subject: [PATCH 05/92] A director downloading the roster, the change log or
+ the sign-in addresses now leaves a line in the change log saying so.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+AUD-001. A read-only action writes no edit-log row by design — the mechanism, not a habit:
+the counter in db.mjs is zero unless a modifying statement ran, which is what stops the log
+becoming a record of which panes an admin opened. Six actions are not panes. adminRosterExport,
+adminEditsCsv, adminEventsCsv, adminNoticeCsv, adminTrainingCsv and adminSigninsIps hand a
+whole file over, and taking a copy of everybody's details out of the building left no trace
+anywhere on the site.
+
+A handler opts in with the router's existing `_log` mechanism — `_log: { export: true, … }`,
+the same shape `_log.refused` already uses and for the same reason: a read cannot opt in by
+accident, because a read that returns no flag gets no row. The row records actor, action, a
+row count and any filter that was on screen. NEVER THE PAYLOAD, and that is structural rather
+than careful: for an export the fallback in editlog.mjs is `{ exported: true }` and not the
+request body, so a handler that opts in and forgets to say what to record stores that a file
+was taken and nothing about what was in it.
+
+The six get labels rather than derived ones — "The roster, downloaded", "Sign-in addresses
+revealed" — because "Roster export" and "Signins ips" do not say the thing a reader of this
+log has to notice.
+
+Both halves: netlify/functions/api.mjs (`exported` beside `refused`), netlify/lib/editlog.mjs
+(the LABEL entries and `nextValue`), the four action files, and the Mock in
+repo/assets/js/app.js — `done()`'s condition, its own export fallback, and the six handlers.
+EDIT_LABELS is strict JSON that ops/p5_editlog.mjs parses, so the note about the six sits
+above the braces; the file's own warning about that is now dated twice.
+
+ops/p5_editlog.mjs: "reads leave no trace" is UNCHANGED and its READS list is untouched —
+none of the six was ever in it. The list is panes, and the six are exports: `adminRoster`
+still leaves nothing and `adminRosterExport` now leaves a row, `adminSignins` and
+`adminSigninsIps` likewise. What did change is "both halves keep signing in out of the log",
+which quoted the whole Mock condition including `PUTS > putsAtStart`; it now names only the
+guard it is about, because the other half of that expression has its own assertion four lines
+below and quoting it twice cost a false name.
+
+Reproduced: 30 new cases in ops/p5_editlog.mjs against ops/dev.mjs, with `exported` forced
+false — 57 passed, 25 failed. After: 82 passed, 0 failed (was 51 before this item).
+Mock: out/batch3/probes/item05_exportlog.mjs — 31 passed, 0 failed, each of the six writing
+exactly one row with a count and none of the file, and the four panes beside them still
+moving the log by 0.
+Mutation, Mock: `exported = false` in done() — 13 passed, 18 failed.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/content.mjs  |  7 +++-
+ netlify/actions/events.mjs   |  7 +++-
+ netlify/actions/people.mjs   |  7 +++-
+ netlify/actions/training.mjs |  6 +++-
+ netlify/functions/api.mjs    | 33 ++++++++++++++---
+ netlify/lib/editlog.mjs      | 30 ++++++++++++++--
+ ops/p5_editlog.mjs           | 62 ++++++++++++++++++++++++++++++--
+ repo/assets/js/app.js        | 70 +++++++++++++++++++++++++++++++-----
+ 8 files changed, 200 insertions(+), 22 deletions(-)
+
+diff --git a/netlify/actions/content.mjs b/netlify/actions/content.mjs
+index d42319e..adcc840 100644
+--- a/netlify/actions/content.mjs
++++ b/netlify/actions/content.mjs
+@@ -754,12 +754,17 @@ export const contentRoutes = {
+          mjs:166 asserts the literal string "badger-supports-notice-acceptances.csv", and that
+          probe is not on this task's files list to edit. Only a document that is not the default
+          gets a suffix. */
++      /* AUD-001 — who has agreed to what, for everybody, as a file. The row says which
++         document and how many people; the consent record itself never enters the log. */
+       return ok({ docId: doc.id,
+                   filename: doc.id === NOTICE_DOC_ID
+                     ? "badger-supports-notice-acceptances.csv"
+                     : `badger-supports-notice-acceptances-${doc.id}.csv`,
+                   csv: toCsv(cols, rows), rows: rows.length, people: people.length,
+-                  version: cur.version });
++                  version: cur.version,
++                  _log: { export: true, target: doc.id,
++                          summary: `${rows.length} people, ${doc.id} version ${cur.version}`,
++                          next: { rows: rows.length, docId: doc.id, version: cur.version } } });
+     },
+   },
+ 
+diff --git a/netlify/actions/events.mjs b/netlify/actions/events.mjs
+index 4d50f25..8b3e7da 100644
+--- a/netlify/actions/events.mjs
++++ b/netlify/actions/events.mjs
+@@ -1004,10 +1004,15 @@ export const eventRoutes = {
+       const weekly = await readWeekly();
+       const { staff } = psgStaffing(weekly, await rosterForGroups());
+       const types = await readTypes(), tags = await readTags();
++      /* AUD-001 — EVW-3 put who staffs which peer support group into this file, which is why
++         it is `super` and why taking a copy of it is an act. The row counts the events and the
++         weekly meetings and says nothing about either. */
+       return ok({ csv: eventsToCsv(list), columns: EV_OUT_COLS, rows: list.length,
+                   weeklyCsv: weeklyToCsv(weekly, staff), weeklyColumns: WK_OUT_COLS, weeklyRows: weekly.length,
+                   typesCsv: taxToCsv(TX_COLS, types), typesColumns: TX_COLS,
+-                  rolesCsv: taxToCsv(RL_COLS, tags), rolesColumns: RL_COLS });
++                  rolesCsv: taxToCsv(RL_COLS, tags), rolesColumns: RL_COLS,
++                  _log: { export: true, summary: `${list.length} events, ${weekly.length} weekly meetings`,
++                          next: { rows: list.length, weeklyRows: weekly.length } } });
+     },
+   },
+ 
+diff --git a/netlify/actions/people.mjs b/netlify/actions/people.mjs
+index 3972eb7..f544659 100644
+--- a/netlify/actions/people.mjs
++++ b/netlify/actions/people.mjs
+@@ -251,7 +251,12 @@ export const peopleRoutes = {
+         return row;
+       });
+       out.sort((a, b) => nameKey(rosterNameOf(a.name || a.username)).localeCompare(nameKey(rosterNameOf(b.name || b.username))));
+-      return ok({ rows: out });
++      /* AUD-001, 3 September 2026 — AN EXPORT IS AN ACT, NOT A LOOK. This hands over every
++         person's every field; a read leaves no row by design, and that rule is right for
++         opening a pane and wrong for taking a copy of the roster out of the building. The row
++         records who and how many, and never a name, an address or a field. */
++      return ok({ rows: out,
++                  _log: { export: true, summary: `${out.length} people`, next: { rows: out.length } } });
+     },
+   },
+ 
+diff --git a/netlify/actions/training.mjs b/netlify/actions/training.mjs
+index 37dbf24..3f8b990 100644
+--- a/netlify/actions/training.mjs
++++ b/netlify/actions/training.mjs
+@@ -1014,7 +1014,11 @@ export const trainingRoutes = {
+       }
+       const cols = ["academicYear", "name", "email", "active", "directorate", "roleLevel",
+                     "requirement", "requirementId", "status", "due"];
+-      return ok({ csv: toCsv(cols, rows), rows: rows.length, people: people.length, year });
++      /* AUD-001 — one row per person per requirement, for everybody. Recorded as an act: the
++         year it covers, how many rows and how many people, and nothing out of the file. */
++      return ok({ csv: toCsv(cols, rows), rows: rows.length, people: people.length, year,
++                  _log: { export: true, summary: `${rows.length} rows for ${people.length} people, ${year}-${year + 1}`,
++                          next: { rows: rows.length, people: people.length, year } } });
+     },
+   },
+ 
+diff --git a/netlify/functions/api.mjs b/netlify/functions/api.mjs
+index 6af9159..d611dd6 100644
+--- a/netlify/functions/api.mjs
++++ b/netlify/functions/api.mjs
+@@ -671,7 +671,15 @@ const ROUTES = {
+         q: String(body.q || ""), since: String(body.since || ""), until: String(body.until || ""),
+         limit: 5000, offset: 0,
+       });
+-      return { ok: true, csv: editlog.csv(page.rows), rows: page.rows.length, capped: page.total > page.rows.length, total: page.total };
++      /* AUD-001 — this hands over a copy of the change log, so it records that it did. The
++         filters that were on screen go in the row because "who narrowed to one person" and
++         "who took everything" are different acts; the file itself never does. */
++      return { ok: true, csv: editlog.csv(page.rows), rows: page.rows.length, capped: page.total > page.rows.length, total: page.total,
++               _log: { export: true, summary: `${page.rows.length} of ${page.total} changes`,
++                       next: { rows: page.rows.length, total: page.total,
++                               filters: { who: String(body.who || ""), action: String(body.what || ""),
++                                          q: String(body.q || ""), since: String(body.since || ""),
++                                          until: String(body.until || "") } } } };
+     },
+   },
+ 
+@@ -722,7 +730,12 @@ const ROUTES = {
+       const rows = await sql`SELECT id, ip FROM signins ORDER BY ts DESC LIMIT 100`;
+       const ips = {};
+       for (const r of rows) ips[String(r.id)] = String(r.ip || "");
+-      return { ok: true, ips };
++      /* AUD-001 — revealing the addresses is the most sensitive of the six and the only one
++         that already wrote a row for its REFUSALS. Now it records the successes too: a count,
++         and nothing else. The reply is a map of addresses, and no part of it goes in the log. */
++      return { ok: true, ips,
++               _log: { export: true, summary: `${rows.length} sign-in addresses revealed`,
++                       next: { rows: rows.length } } };
+     },
+   },
+ 
+@@ -1004,12 +1017,24 @@ async function dispatch(req, context) {
+          the exception by returning `_log: { refused: true, … }`; it is still the router that
+          writes the row, and a read cannot ask for one because a read returns no such flag. */
+       const refused = !!(res && res._log && res._log.refused);
+-      if (res && ((res.ok && writesSeen()) || refused) && session) {
++      /* AN EXPORT IS AN ACT, NOT A LOOK. AUD-001, 3 September 2026.
++         `writesSeen()` is zero for a read, which is the rule that stops this log becoming a
++         record of which panes an admin opened — and six actions hand a whole file over: the
++         roster, the edit log, the events file, the notice acceptances, the training records and
++         the sign-in addresses. Downloading the roster is not looking at a screen; it is taking a
++         copy of everybody's details out of the building, and it left no trace at all.
++         DECLARED BY THE HANDLER, exactly as `refused` is, and for the same reason: a read cannot
++         opt in by accident, because a read that returns no flag gets no row. What the handler
++         puts in `_log.next` is what is recorded — a count and any filter — and the payload is
++         never one of them. */
++      const exported = !!(res && res.ok && res._log && res._log.export);
++      if (res && ((res.ok && writesSeen()) || refused || exported) && session) {
+         try {
+           const who = await sql`SELECT name, tier FROM people WHERE username = ${session.u}`;
+           await editlog.record({
+             session, action: String(body.action), body, result: res, ip: clientIp(req),
+-            name: (who[0] || {}).name || "", tier: (who[0] || {}).tier || "", force: refused,
++            name: (who[0] || {}).name || "", tier: (who[0] || {}).tier || "",
++            force: refused || exported,
+           });
+         } catch (e) { console.error(requestId(), "edit log write failed:", body.action, e); }
+       }
+diff --git a/netlify/lib/editlog.mjs b/netlify/lib/editlog.mjs
+index e1a9cf7..bec212c 100644
+--- a/netlify/lib/editlog.mjs
++++ b/netlify/lib/editlog.mjs
+@@ -106,6 +106,16 @@ export const LABEL = {
+   adminDuplicateEvent: "An event copied",
+   adminSaveEventTaxonomies: "Event types and roles",
+   adminMarkYearSetup: "Start-of-year step",
++  /* AUD-001, 3 September 2026 — THE SIX EXPORTS. The derived label would read "Roster export",
++     "Edits csv", "Signins ips": true, and none of them says the thing a reader of this log has
++     to notice, which is that a copy left the building. The row's payload carries how many rows
++     and which filter; the label's job is to make somebody look. */
++  adminRosterExport: "The roster, downloaded",
++  adminEditsCsv: "The change log, downloaded",
++  adminEventsCsv: "The events file, downloaded",
++  adminNoticeCsv: "Who has agreed, downloaded",
++  adminTrainingCsv: "Training records, downloaded",
++  adminSigninsIps: "Sign-in addresses revealed",
+   postShoutout: "A shoutout",
+   deleteShoutout: "A shoutout removed",
+   setPhoto: "A profile photo",
+@@ -170,6 +180,22 @@ export async function record({ session, action, body = {}, result = {}, ip = "",
+      log is for. It is only the payload that is withheld.
+      Found by ops/p5_editlog.mjs: the first version of this file stored `next` verbatim. */
+   const touchedSecret = writeTables().some((t) => t === "credentials" || t === "sessions");
++
++  /* AN EXPORT NEVER STORES WHAT IT EXPORTED. AUD-001, 3 September 2026.
++     The six export handlers declare `_log: { export: true, … }` and put a row count and any
++     filter in `_log.next`. This line is what makes "never the payload" structural rather than a
++     habit: for an export the fallback is NOT the request body, so a handler that opts in and
++     forgets to say what to record produces `{ exported: true }` — a row that says a file was
++     taken and nothing about what was in it. Without this, `adminNoticeCsv`'s body would put a
++     document id in the log and `adminSigninsIps`'s would put a password field there for the
++     secret-name rule to catch, which is a rule too many for a value that must never be near
++     this table in the first place. */
++  const isExport = !!detail.export;
++  const nextValue = touchedSecret && detail.next === undefined
++    ? { withheld: "this action set a password, so what was sent is not stored" }
++    : redact(detail.next !== undefined ? detail.next
++             : (isExport ? { exported: true } : stripAction(body)));
++
+   const rows = await sql`
+     INSERT INTO edits (actor, actor_name, tier, action, label, target, summary, prev, next, ip)
+     VALUES (
+@@ -181,9 +207,7 @@ export async function record({ session, action, body = {}, result = {}, ip = "",
+       ${String(detail.target != null ? detail.target : targetOf(body)).slice(0, 80)},
+       ${String(detail.summary || "").slice(0, 240)},
+       ${detail.prev === undefined ? null : JSON.stringify(redact(detail.prev))}::jsonb,
+-      ${JSON.stringify(touchedSecret && detail.next === undefined
+-          ? { withheld: "this action set a password, so what was sent is not stored" }
+-          : redact(detail.next === undefined ? stripAction(body) : detail.next))}::jsonb,
++      ${JSON.stringify(nextValue)}::jsonb,
+       ${String(ip || "").slice(0, 60)}
+     )
+     RETURNING id`;
+diff --git a/ops/p5_editlog.mjs b/ops/p5_editlog.mjs
+index c5d41a8..8f5961a 100644
+--- a/ops/p5_editlog.mjs
++++ b/ops/p5_editlog.mjs
+@@ -121,9 +121,14 @@ check("both halves exempt housekeeping from the log",
+   /export async function asMaintenance/.test(fs.readFileSync(path.resolve(HERE, "..", "netlify", "lib", "db.mjs"), "utf8")) &&
+   /asMaintenance\(\(\) => purgeEventImagesNow/.test(fs.readFileSync(path.resolve(HERE, "..", "netlify", "actions", "events.mjs"), "utf8")) &&
+   /function quietPut\(s\)/.test(app) && /if \(mockPurge\(s, true\)\) quietPut\(s\);/.test(app));
++/* The guard this names is `authed`, and only `authed`. It used to quote the whole condition —
++   `o.ok && authed && PUTS > putsAtStart` — which made it fail for a reason that had nothing to
++   do with signing in the day AUD-001 added the export branch to the same expression. The other
++   half of that expression has its own assertion four lines below ("the site decides the same
++   way, by counting saves"), so quoting it twice bought nothing and cost a false name. */
+ check("both halves keep signing in out of the log",
+   /if \(!session \|\| !session\.u\) return 0;/.test(fs.readFileSync(path.resolve(HERE, "..", "netlify", "lib", "editlog.mjs"), "utf8")) &&
+-  /var authed = false;/.test(app) && /o\.ok && authed && PUTS > putsAtStart/.test(app));
++  /var authed = false;/.test(app) && /o && o\.ok && authed &&/.test(app));
+ check("the site works out a password change with ONE expression, not two copies",
+   /function pwPrint\(\)/.test(app) && (app.match(/pwPrint\(\)/g) || []).length === 3,
+   `pwPrint appears ${(app.match(/pwPrint\(\)/g) || []).length} times — want 3 (the definition and two calls)`);
+@@ -190,7 +195,14 @@ check("the row says what, in words a person can read", first && first.label ===
+ check("the row keeps the action's real name too", first && first.action === "adminSaveLinks");
+ check("the row carries what it became", !!(first && first.next));
+ 
+-/* --- a read is NOT recorded: the privacy property --- */
++/* --- a read is NOT recorded: the privacy property ---
++   AUD-001, 3 September 2026 — AND THE LIST BELOW IS UNCHANGED, deliberately. Six actions were
++   taken OUT of "a read leaves no trace" and none of them was ever in this list: the six are
++   exports, and this list is panes. `adminRoster` is the roster PANE and still leaves nothing;
++   `adminRosterExport` hands the file over and now leaves a row. Same for `adminSignins` here
++   and `adminSigninsIps` below, and for `adminEdits` here and `adminEditsCsv` below. Opening a
++   pane is still a look, which is the property this assertion is for, and the reason the
++   expectation did not have to be weakened to accommodate the six. */
+ const beforeReads = await count();
+ const READS = ["adminRoster", "adminSignins", "adminTrainingMatrix", "adminEdits", "adminEventPurgeStatus"];
+ for (const r of READS) await api(r, {}, S);
+@@ -199,6 +211,52 @@ check("opening a pane records nothing — reads leave no trace",
+   afterReads === beforeReads, `${READS.length} reads moved the count ${beforeReads} -> ${afterReads}`);
+ check("including opening the edit log itself", (await api("adminEdits", {}, S)).body.total === afterReads);
+ 
++/* --- AN EXPORT IS AN ACT, NOT A LOOK. AUD-001, 3 September 2026. ---
++ *
++ * Read-only actions write no row by design, and that rule was applied to six actions that
++ * hand a whole file over: the roster, the change log, the events file, the notice
++ * acceptances, the training records and the sign-in addresses. Taking a copy of everybody's
++ * details out of the building left no trace anywhere.
++ *
++ * EACH ONE IS CHECKED SEPARATELY — exactly one row, a count in it, and NOTHING out of the
++ * file. "One row" alone would pass on a handler that logged twice for one of them; "no
++ * payload" alone would pass on one that logged nothing at all. */
++const EXPORTS = [
++  ["adminRosterExport", {}, "The roster, downloaded"],
++  ["adminEditsCsv", {}, "The change log, downloaded"],
++  ["adminEventsCsv", {}, "The events file, downloaded"],
++  ["adminNoticeCsv", {}, "Who has agreed, downloaded"],
++  ["adminTrainingCsv", {}, "Training records, downloaded"],
++  ["adminSigninsIps", { password: STARTER }, "Sign-in addresses revealed"],
++];
++for (const [name, payload, label] of EXPORTS) {
++  const before = await count();
++  const out = await api(name, payload, S);
++  const after = await count();
++  check(`${name} answers`, out.body.ok === true, JSON.stringify(out.body).slice(0, 140));
++  check(`${name} writes exactly one row`, after === before + 1, `${before} -> ${after}`);
++  const row = (await api("adminEdits", { what: name }, S)).body.edits[0];
++  check(`${name}'s row reads as a download, not as a pane`, !!row && row.label === label,
++    row ? row.label : "no row");
++  check(`${name}'s row says how many rows left the building`,
++    !!row && typeof (row.next || {}).rows === "number",
++    JSON.stringify((row || {}).next || {}).slice(0, 160));
++  /* NEVER THE PAYLOAD. The file itself is the one thing that must not be in the log, and the
++     row is a few short fields, so its whole JSON is compared against the size of what was
++     exported rather than against a list of field names a future export could sidestep. */
++  const exported = String(out.body.csv || JSON.stringify(out.body.rows || out.body.ips || ""));
++  check(`${name} stores none of what it exported`,
++    !!row && JSON.stringify(row).length < 600 && (exported.length < 40 || JSON.stringify(row).indexOf(exported.slice(0, 40)) === -1),
++    `the row is ${JSON.stringify(row || {}).length} characters, the file is ${exported.length}`);
++}
++/* AND THE PASSWORD adminSigninsIps IS UNLOCKED WITH IS NOT IN ITS ROW. */
++{
++  const row = (await api("adminEdits", { what: "adminSigninsIps" }, S)).body.edits[0];
++  check("revealing the sign-in addresses stores neither the password nor an address",
++    !!row && JSON.stringify(row).indexOf(STARTER) === -1 && !/\d+\.\d+\.\d+\.\d+/.test(JSON.stringify(row)),
++    JSON.stringify(row || {}).slice(0, 200));
++}
++
+ /* --- housekeeping and signing in are not edits --- */
+ const beforeHousekeeping = await count();
+ const ev1 = await api("events", {}, S);
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 1b2a978..84f8f77 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -1335,7 +1335,12 @@
+      runs JSON.parse over it, so it must stay strict JSON — a comment INSIDE these braces makes
+      the parse fail and the suite reports "the copy could not be read as data" rather than
+      anything about labels. Keys must also stay in the same ORDER as netlify/lib/editlog.mjs's
+-     LABEL, because the two are compared with JSON.stringify. Both learned here, 4 Aug 2026. */
++     LABEL, because the two are compared with JSON.stringify. Both learned here, 4 Aug 2026.
++     LEARNED AGAIN 3 SEPTEMBER 2026, adding the six export labels: a comment placed inside the
++     braces to explain them made the suite report "the copy could not be read as data", which
++     is this note's own prediction. So the explanation for those six is here instead — the
++     derived label would read "Roster export", "Edits csv", "Signins ips", and none of them says
++     the thing a reader of the log has to notice, which is that a copy left the building. */
+   var EDIT_LABELS = {
+     "adminSaveLinks": "Links",
+     "adminSetLinkHidden": "Links",
+@@ -1370,6 +1375,12 @@
+     "adminDuplicateEvent": "An event copied",
+     "adminSaveEventTaxonomies": "Event types and roles",
+     "adminMarkYearSetup": "Start-of-year step",
++    "adminRosterExport": "The roster, downloaded",
++    "adminEditsCsv": "The change log, downloaded",
++    "adminEventsCsv": "The events file, downloaded",
++    "adminNoticeCsv": "Who has agreed, downloaded",
++    "adminTrainingCsv": "Training records, downloaded",
++    "adminSigninsIps": "Sign-in addresses revealed",
+     "postShoutout": "A shoutout",
+     "deleteShoutout": "A shoutout removed",
+     "setPhoto": "A profile photo",
+@@ -5563,7 +5574,15 @@
+          after the fact, never inside a handler. Same conditions, same order — the action
+          succeeded, it actually wrote something, and it came in already signed in. */
+       function done(o) {
+-        if (o && o.ok && authed && PUTS > putsAtStart && u && rec) {
++        /* AUD-001, 3 September 2026 — AN EXPORT IS AN ACT, NOT A LOOK, and this is the twin of
++           `exported` in netlify/functions/api.mjs. A read calls put() zero times and therefore
++           leaves no row, which is the rule that stops this becoming a record of what an admin
++           opened; six actions hand over a whole file, and that is not opening a pane. The
++           handler declares it by returning `_log: { export: true, … }`, so a read cannot opt in
++           by accident. What goes in the row is what the handler put in `_log.next` — a count
++           and any filter — and never the file. */
++        var exported = !!(o && o.ok && o._log && o._log.export);
++        if (o && o.ok && authed && (PUTS > putsAtStart || exported) && u && rec) {
+           try {
+             var withheld = pwPrint() !== pwBefore;
+             s.edits = s.edits || [];
+@@ -5578,9 +5597,14 @@
+               target: String((o._log && o._log.target) || editTarget(p) || ""),
+               summary: String((o._log && o._log.summary) || ""),
+               prev: (o._log && o._log.prev !== undefined) ? editRedact(o._log.prev) : null,
++              /* The twin of editlog.mjs's `nextValue`, in the same order and with the same
++                 export branch: for an export the fallback is NOT the request body, so a
++                 handler that opts in and forgets to say what to record stores that a file was
++                 taken and nothing about what was in it. */
+               next: (withheld && !(o._log && o._log.next !== undefined))
+                 ? { withheld: "this action set a password, so what was sent is not stored" }
+-                : editRedact((o._log && o._log.next !== undefined) ? o._log.next : p)
++                : editRedact((o._log && o._log.next !== undefined) ? o._log.next
++                             : (exported ? { exported: true } : p))
+             });
+             /* Demo storage, not a database: capped so localStorage cannot fill up and take
+                the whole Mock down with it. The backend keeps everything. */
+@@ -6639,7 +6663,12 @@
+                       filename: ncDocId === NOTICE_DOC_ID
+                         ? "badger-supports-notice-acceptances.csv"
+                         : "badger-supports-notice-acceptances-" + ncDocId + ".csv",
+-                      csv: outC.join("\n"), rows: nC, people: nC, version: curC.version });
++                      csv: outC.join("\n"), rows: nC, people: nC, version: curC.version,
++                      /* AUD-001 — an export is an act, not a look. Twin of adminNoticeCsv's
++                         `_log` in netlify/actions/content.mjs. */
++                      _log: { export: true, target: ncDocId,
++                              summary: nC + " people, " + ncDocId + " version " + curC.version,
++                              next: { rows: nC, docId: ncDocId, version: curC.version } } });
+       })();
+ 
+       /* ================= B4, 9 August 2026 · THE WORDING, AS A SPREADSHEET, MIRRORED =========
+@@ -7746,10 +7775,14 @@
+               return cell(w[c]);
+             }).join(","));
+           });
++          /* AUD-001 — an export is an act, not a look. Twin of adminEventsCsv's `_log` in
++             netlify/actions/events.mjs. */
+           return done({ ok: true, csv: outE.join("\n"), columns: EV_OUT_COLS_M, rows: evs.length,
+                         weeklyCsv: outW.join("\n"), weeklyColumns: WK_OUT_COLS_M, weeklyRows: wkList.length,
+                         typesCsv: taxCsvM(TX_COLS_M, s.eventTypes || []), typesColumns: TX_COLS_M,
+-                        rolesCsv: taxCsvM(RL_COLS_M, s.eventTags || []), rolesColumns: RL_COLS_M });
++                        rolesCsv: taxCsvM(RL_COLS_M, s.eventTags || []), rolesColumns: RL_COLS_M,
++                        _log: { export: true, summary: evs.length + " events, " + wkList.length + " weekly meetings",
++                                next: { rows: evs.length, weeklyRows: wkList.length } } });
+         }
+         if (action === "adminImportEvents"
+             && (rec.tier || (rec.admin ? "director" : "member")) !== "super") {
+@@ -7905,7 +7938,11 @@
+                          a.due || ""].map(cell).join(","));
+             });
+           });
+-          return done({ ok: true, csv: outT.join("\n"), rows: nT, people: Object.keys(s.users || {}).length, year: y });
++          /* AUD-001 — an export is an act, not a look. Twin of adminTrainingCsv's `_log` in
++             netlify/actions/training.mjs. */
++          return done({ ok: true, csv: outT.join("\n"), rows: nT, people: Object.keys(s.users || {}).length, year: y,
++                        _log: { export: true, summary: nT + " rows for " + Object.keys(s.users || {}).length + " people, " + y + "-" + (y + 1),
++                                next: { rows: nT, people: Object.keys(s.users || {}).length, year: y } } });
+         }
+         /* ---- the whole site ---- */
+         /* PH-2 · "module_visibility" joins this list in the SAME EDIT as the action that writes
+@@ -9089,7 +9126,12 @@
+              as missing data rather than as a different query. */
+           var ips = {};
+           s.signins.slice(0, 100).forEach(function (r) { ips[String(r.id)] = String(r.ip || ""); });
+-          return done({ ok: true, ips: ips });
++          /* AUD-001 — an export is an act, not a look, and this is the most sensitive of the
++             six. Twin of adminSigninsIps's `_log` in netlify/functions/api.mjs: a count, and
++             nothing out of the reply. */
++          return done({ ok: true, ips: ips,
++                        _log: { export: true, summary: Object.keys(ips).length + " sign-in addresses revealed",
++                                next: { rows: Object.keys(ips).length } } });
+         })();
+       }
+       /* The edit log. Both of these are READS — they call put() zero times, so opening the
+@@ -9113,7 +9155,13 @@
+         });
+         if (action === "adminEditsCsv") {
+           var elCap = elHit.slice(0, 5000);
+-          return done({ ok: true, csv: editCsv(elCap), rows: elCap.length, capped: elHit.length > elCap.length, total: elHit.length });
++          /* AUD-001 — the download is an act; the pane above it is still a look. Twin of
++             adminEditsCsv's `_log` in netlify/functions/api.mjs, filters and all. */
++          return done({ ok: true, csv: editCsv(elCap), rows: elCap.length, capped: elHit.length > elCap.length, total: elHit.length,
++                        _log: { export: true, summary: elCap.length + " of " + elHit.length + " changes",
++                                next: { rows: elCap.length, total: elHit.length,
++                                        filters: { who: elWho, action: elWhat, q: String(p.q || ""),
++                                                   since: elFrom, until: elTo } } } });
+         }
+         var elOff = Math.max(0, Number(p.offset) || 0);
+         var elLim = Math.max(1, Math.min(500, Number(p.limit) || 50));
+@@ -9150,7 +9198,11 @@
+         exRows.sort(function (a, b) {
+           return nameKey(rosterNameOf(a.name || a.username)).localeCompare(nameKey(rosterNameOf(b.name || b.username)));
+         });
+-        return done({ ok: true, rows: exRows });
++        /* AUD-001 — an export is an act, not a look. Twin of adminRosterExport's `_log` in
++           netlify/actions/people.mjs: who and how many, never a name or a field. */
++        return done({ ok: true, rows: exRows,
++                      _log: { export: true, summary: exRows.length + " people",
++                              next: { rows: exRows.length } } });
+       }
+       /* MIRRORS netlify/actions/people.mjs's adminFieldValues, rule for rule. Read the note
+          there for why the repeats test runs on the server rather than in the browser — in this
+-- 
+2.43.0
+

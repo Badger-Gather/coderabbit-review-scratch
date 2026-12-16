@@ -1,0 +1,177 @@
+From 798dce53e31bbed8698d6f0f754fe9a86c4ebdd7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 20:19:58 +0000
+Subject: [PATCH 36/92] Somebody adding an account can switch to the long form
+ without losing a single answer.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Add An Account's step-by-step was built on 24 August and it had no way out that kept what was
+typed. The reason was in the component rather than in the pane: wizard() read
+
+    var full = o.startNodes ? null : button({ label: "Use The Full Form", … });
+
+so a caller that wanted its own Cancel lost the route back to the form, and this wizard wanted
+one. Six steps in, the only ways out were Cancel and finishing.
+
+THE COMPONENT NOW TREATS THE TWO AS INDEPENDENT. A caller that names `onFullForm` always gets
+the button, beside whatever startNodes it passes; a caller that does not is untouched, so the
+training and start-of-year wizards keep exactly the footers they had. That is what WCAG 3.3.7
+(Redundant Entry) asks a flow like this for, and it is a rule about the primitive rather than
+about one pane, which is why it lives there.
+
+THE HAND-OVER IS A COPY, NOT A TRANSLATION. The wizard's state is keyed by the field
+registry's own keys and the form's boxes carry those keys in `data-fk`, so apToFullForm() and
+apWriteForm() move the answers across without a second list saying which field is which. When
+the wizard was opened from the roster — where the form is not on screen — AP_CARRY holds the
+answers for one paint and Add An Account fills itself in on arrival, with the Additional
+Details fold opened, because an answer hidden behind a summary reads as an answer that was
+lost.
+
+AND THE FORM STOPPED WIPING ITSELF. field() builds empty inputs, and adminAddPerson repainted
+every row when the suggestion lists landed — so anything typed in that window was silently
+cleared, and the carried answers would have been cleared with it. Read, redraw, write back.
+
+Proved by out/w5a/probes/p_apwiz.mjs against the folded preview, signed in as the demo super —
+out/w5a/logs/apwiz.txt, 16 passed, 0 failed:
+
+  the ✨ is in the pane's bottom toolbar beside Review, and is the only spark on the pane
+  the footer carries BOTH Cancel and "Use The Full Form"
+  step "Account" refuses three ways, each on that step:
+      "Unable to Continue. Enter an email address."
+      "Unable to Continue. Enter the whole address, including the part after the @."
+      "Unable to Continue. This account already exists. Open it from the roster to make changes."
+  every field the full form has is somewhere in the steps — measured label by label, not counted
+  Back keeps the address and the name
+  "Use The Full Form" fills the form behind it; opened from the roster it lands on
+      Add An Account with every answer in it and the fold open
+  an account made through the ✨ and one made through the form are the same row, record and
+      profile, and the wizard's account carries a starting password and mustChange
+  no console output anywhere in the run
+
+Calibrated: with the Account step's validate() returning null the probe fails and NAMES it —
+' FAIL  step "Account" refuses an empty address, and says why on that step / step 2: ""'.
+
+gates/render.mjs clean. coverage 265 P1 and placeholders 2 P1, both unchanged from the tip.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/app.js           | 48 ++++++++++++++++++++++++++++++++-
+ repo/assets/js/ui/components.js | 14 +++++++---
+ 2 files changed, 58 insertions(+), 4 deletions(-)
+
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 7d1c22a..e4545dc 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -31908,6 +31908,12 @@
+                  apply: edt("app:addperson:lead-apply", "Unable to Add. ") },
+         startNodes: C.button({ kind: "quiet", label: edt("app:addperson:cancel", "Cancel"),
+           onClick: function () { wiz.dialog.close("cancel"); } }),
++        /* THE ROUTE BACK TO THE FORM, KEEPING EVERY ANSWER. The wizard is not the only
++           editor here — Add An Account is a whole pane — so somebody who would rather see all
++           twenty-six fields at once gets them, with what they have already typed already in
++           them. Before this the wizard had a Cancel and nothing else, because the component
++           treated startNodes and onFullForm as alternatives; it does not any more. */
++        onFullForm: function (s) { apToFullForm(s); },
+         apply: { label: edt("app:addperson:wiz-apply", "Add Account"),
+                  onApply: function (s) { apFinish(s, from); } }
+       });
+@@ -31915,6 +31921,34 @@
+     }); });                       /* apEnsureRoster, then apLoadValues */
+   }
+ 
++  /* ONE ANSWER SET, TWO SURFACES. The wizard's state is keyed by the registry's own field
++     keys and the form's boxes carry those keys in `data-fk`, so handing one to the other is a
++     copy rather than a translation — and there is no second list anywhere saying which field
++     is which. AP_CARRY is the one-shot the pane reads when it paints, for the case where the
++     wizard was opened from the roster and the form is not on screen yet. */
++  var AP_CARRY = null;
++  function apToFullForm(s) {
++    if (document.getElementById("f-addperson")) { apWriteForm(s); return; }
++    AP_CARRY = s;
++    redirectRoute("#/admin/addperson");
++  }
++  function apWriteForm(values) {
++    if (!values) return;
++    $view.querySelectorAll("[data-fk]").forEach(function (el) {
++      var k = el.getAttribute("data-fk");
++      if (!Object.prototype.hasOwnProperty.call(values, k)) return;
++      var v = values[k];
++      if (el.type === "checkbox") el.checked = /^(true|yes|1)$/i.test(String(v == null ? "" : v));
++      else el.value = v == null ? "" : String(v);
++    });
++    /* THE FOLD IS OPENED, because an answer hidden behind a summary reads as an answer that
++       was lost. Only when there is something inside it to see. */
++    var more = document.getElementById("ap-more");
++    if (more && Object.keys(values).some(function (k) {
++      return ["username", "name", "tier", "active"].indexOf(k) === -1 && String(values[k] || "").trim();
++    })) more.open = true;
++  }
++
+   /* THE TWO WRITES, IN ORDER, THROUGH THE ACTIONS THAT ALREADY EXIST.
+      adminImportPeople creates a person with must_change = TRUE and writes a credential ONLY if
+      the row carried a password — so a person added with the box blank cannot sign in at all
+@@ -32183,7 +32217,19 @@
+       d.mount($("ap-rest"), d.frag.apply(null, coreRest.concat(rest).map(field)));
+     }
+     apPaintFields();
+-    apLoadValues(function () { if ($("ap-req")) apPaintFields(); });
++    /* WHAT IS IN THE BOXES SURVIVES THE REPAINT. field() builds empty inputs, so redrawing
++       them when the suggestion lists land used to wipe whatever had been typed in the
++       meantime — and it would have wiped the answers the step-by-step just handed over.
++       Read, redraw, write back. */
++    apLoadValues(function () {
++      if (!$("ap-req")) return;
++      var had = collect();
++      apPaintFields();
++      apWriteForm(had);
++    });
++    /* The answers carried over from the step-by-step, when it was opened from the roster and
++       this pane was not on screen to receive them. One shot: a second visit starts empty. */
++    if (AP_CARRY) { apWriteForm(AP_CARRY); AP_CARRY = null; }
+     /* THE ✨, on this screen as well as on the roster. */
+     var apSpark = $("ap-spark");
+     if (apSpark && window.BSI && BSI.components) {
+diff --git a/repo/assets/js/ui/components.js b/repo/assets/js/ui/components.js
+index 4128ac6..3aa82b4 100644
+--- a/repo/assets/js/ui/components.js
++++ b/repo/assets/js/ui/components.js
+@@ -868,7 +868,15 @@
+      are only prepended when `leads` is given.
+ 
+      `startNodes` replaces the "Use The Full Form" button when the caller passes it — for a
+-     wizard that IS the only editor, a route to a full form is a route to nothing. */
++     wizard that IS the only editor, a route to a full form is a route to nothing.
++
++     ONE EXCEPTION, AND IT IS THE RULE THE BUTTON EXISTS FOR: a caller that passes BOTH
++     `startNodes` and `onFullForm` gets both. Added 3 September 2026, because the two were
++     mutually exclusive and Add An Account had to choose between its Cancel and the route
++     back to the form — so the account wizard shipped with no way out that kept what was
++     typed, which is the one thing WCAG 3.3.7 (Redundant Entry) asks a flow like this for.
++     A caller that names a full form always offers it; nothing changes for a caller that
++     does not, so the training and start-of-year wizards are untouched. */
+   function wizard(opts) {
+     var o = opts || {}, d = D();
+     var steps = o.steps || [];
+@@ -893,13 +901,13 @@
+     var apply = o.apply
+       ? button({ kind: "primary", label: (o.apply.label || "Apply Changes"), onClick: function () { applyAll(); } })
+       : null;
+-    var full = o.startNodes ? null
++    var full = (o.startNodes && !o.onFullForm) ? null
+       : button({ kind: "quiet", label: "Use The Full Form", onClick: function () { dlg.close("full"); if (o.onFullForm) o.onFullForm(state); } });
+ 
+     var dlg = dialog({
+       title: o.title || "Quick Setup", key: o.key, class: o.class,
+       body: rail ? D().frag(bar, rail, body) : D().frag(bar, body),
+-      startNodes: o.startNodes || full,
++      startNodes: (o.startNodes && full) ? D().frag(o.startNodes, full) : (o.startNodes || full),
+       foot: apply ? D().frag(back, next, apply) : D().frag(back, next)
+     });
+ 
+-- 
+2.43.0
+

@@ -1,0 +1,410 @@
+From 7b0346ae25873386fc0cd0b5e33d947496f51309 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 20:31:09 +0000
+Subject: [PATCH 19/92] A future session can see what a member, a director and
+ a director who owns a directorate actually get from every one of the site's
+ 113 actions.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+ops/suite_matrix.mjs drives the real router on a throwaway database as five principals —
+signed out, a member, a director, a director who owns a directorate, a super admin — over
+every route in netlify/functions/api.mjs's ROUTES table, derived from the table and never
+typed out. Two assertions per cell: the verdict matches the declared tier (refused below it,
+not refused at or above it), and no reply is the generic "Something went wrong. Try again."
+that the router prints when a handler throws. Registered in ops/check.mjs's suite list in
+this same commit.
+
+Reproduced, on this tree:
+  gates/parity.mjs proves names, shapes and tiers by reading source; it cannot run a handler.
+  ops/p2_smoke.mjs runs every handler as two callers, signed out and one super admin.
+  Nothing asked what the three tiers between them get.
+
+Clean tree, against ops/dev.mjs: 1140 passed, 0 failed — 113 actions x 5 callers = 565 cells,
+586 requests, the limiter refused none of them.
+
+Mutation 1, the one-word throw: `personRow` -> `personOf` in spillDesk (the ReferenceError
+that shipped on 28 August). gates/parity.mjs stayed clean (0 P0, 0 P1); the suite went to
+1136 passed, 4 failed and named it —
+  FAIL  spillDesk (tier user) threw for a member — the router answered "Something went wrong. Try again."
+  ...and for a director, a director who owns a directorate, and a super admin.
+
+Mutation 2, a throw only a member can reach: `workshops` throws when session.t === "member".
+ops/p2_smoke.mjs reported "  ok   none threw" and 15 passed, 0 failed. This suite reported
+1139 passed, 1 failed —
+  FAIL  workshops (tier user) threw for a member — the router answered "Something went wrong. Try again."
+
+Mutation 3, the router's super gate switched off (`if (false && route.tier === "super" ...)`).
+gates/parity.mjs clean, ops/p7_tiers.mjs 13 passed 0 failed, ops/p2_smoke.mjs 15 passed
+0 failed. This suite reported 1098 passed, 42 failed —
+  FAIL  adminSaveSpillDesk (tier super) was NOT refused for a director — {"ok":true,"links":[]}
+  ...21 super actions x the two director principals.
+
+All three mutations were restored with `git checkout --` and the tree re-verified clean.
+`node ops/check.mjs` with the new suite listed last: every step green except the MAP.md
+staleness line the new file causes, which `python3 tools/make_map.py` clears — MAP.md is
+generated and is never committed.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ ops/check.mjs        |  21 +++
+ ops/suite_matrix.mjs | 313 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 334 insertions(+)
+ create mode 100644 ops/suite_matrix.mjs
+
+diff --git a/ops/check.mjs b/ops/check.mjs
+index 8a7f5eb..c5a8807 100644
+--- a/ops/check.mjs
++++ b/ops/check.mjs
+@@ -166,6 +166,27 @@ const SUITES = [
+      caller it exists for while the folded preview painted the desk opening. These assertions
+      call the SERVER as a real principal, on a database of their own. */
+   ["the safety refusals — who may do what, and what may be stored", "suite_safety.mjs"],
++  /* TEST-001, 3 September 2026, in the SAME EDIT as the file, and the runner was run before and
++     after adding it — a check that exists and is not listed reads exactly like a check that
++     found nothing, and that has happened here before.
++
++     WHY IT IS HERE AND NOT IN gates/registry.mjs. It drives the real router against a database
++     of its own, which is what `ops/audit.mjs` cannot give it — that runner starts one rig for
++     the whole pass and the registry's own header says why the server-driven suites are kept out
++     of it. Same reason `suite_notice.mjs` and `suite_safety.mjs` are here.
++
++     WHAT IT ADDS THAT THE TWO CHECKS EITHER SIDE OF IT CANNOT. `gates/parity.mjs` compares the
++     client's actions against the server's — names, shapes and declared tiers, read from source.
++     It cannot run a handler, so `spillDesk`'s ReferenceError shipped green past it on 28 August.
++     `ops/p2_smoke.mjs` above runs every handler, but as two callers: signed out, and one super
++     admin. So nothing here has ever asked what a MEMBER, a DIRECTOR or a director who owns a
++     directorate gets from any of the 113 actions. This is that grid — five principals by every
++     route in the table, two assertions per cell.
++     Measured while it was written: a throw reachable only by a member (`workshops` for
++     `session.t === "member"`) leaves p2_smoke reporting "none threw" and this suite naming the
++     action and the caller; switching the router's super gate off leaves parity clean, p7_tiers
++     13/13 and this suite reporting 42 cells that were not refused. */
++  ["every action, every tier of caller", "suite_matrix.mjs"],
+ ];
+ /* `inplace` added 31 July 2026 with Q23. It is the edit-in-place parity gate owed since
+    Phase 5 — the only check that can see a SECOND, WEAKER editor, which is what putting one
+diff --git a/ops/suite_matrix.mjs b/ops/suite_matrix.mjs
+new file mode 100644
+index 0000000..33f53c8
+--- /dev/null
++++ b/ops/suite_matrix.mjs
+@@ -0,0 +1,313 @@
++/* Every action, every tier of caller, once, against the real function.
++ *
++ * WHY THIS EXISTS, AND WHAT IT IS NOT A COPY OF.
++ *
++ * `gates/parity.mjs` compares the client's action list against the server's: same names, same
++ * shapes, same declared tiers. It reads source. It cannot run a handler, so a handler that
++ * THROWS is invisible to it — `spillDesk` called `personOf(session.u)`, a function that exists
++ * nowhere, and shipped green on 28 August 2026 while the router turned the ReferenceError into
++ * "Something went wrong. Try again." at HTTP 200 for every caller the desk exists for.
++ *
++ * `ops/p2_smoke.mjs` calls every action, but as TWO callers: signed out, and one super admin.
++ * So it proves an action answers, and it proves nothing about the four tiers between those two.
++ * A route whose `tier` says `super` and whose gate never fires would pass it.
++ *
++ * THIS IS THE GRID BETWEEN THEM. Five principals — signed out, a member, a director, a director
++ * who owns a directorate, a super admin — by every action in `ROUTES`, and two assertions in
++ * every cell:
++ *
++ *   1. THE VERDICT MATCHES THE DECLARED TIER. A caller below the action's tier is refused by the
++ *      router's own gate; a caller at or above it is not. "Refused" means one of the five gate
++ *      sentences below and nothing else — an action's own validation refusal ("That is not an
++ *      area", "no such person") is the handler answering, which is what a caller at or above the
++ *      tier is supposed to reach.
++ *   2. NO REPLY IS THE GENERIC "Something went wrong. Try again." That sentence is what the
++ *      router prints when a handler throws, and it is the one this suite was written for.
++ *
++ * THE ROUTE LIST IS DERIVED FROM `ROUTES` AND NEVER TYPED OUT. An action added next year is
++ * driven by all five principals on the day it lands, with an empty body, without anybody editing
++ * this file. `BODIES` below holds the two exceptions and says why each one is there; everything
++ * absent from it is called with `{}`, which reaches the handler's own validation — "it validated
++ * my input" is the answer that counts, not "it saved something".
++ *
++ * THE TIER LADDER IS ASSERTED COMPLETE, not assumed. A tier appearing in `ROUTES` that this file
++ * has no rung for is a FAILURE that names the tier, never a silently skipped column.
++ *
++ * THE RATE CEILING, WHICH THIS SUITE IS BIG ENOUGH TO HIT. `ops/p2_smoke.mjs` had been passing on
++ * a margin of about ten calls against `personPerMinute`, and batch 2 tipped a whole run over by
++ * adding two cases — it failed as a dozen unrelated assertions with nothing in the output saying
++ * "rate limit". This suite makes five times as many requests, so it counts them, spreads them
++ * across five accounts rather than one, and asserts at the bottom that the limiter refused none
++ * of them. The local rig raises the per-minute burst twentyfold (netlify/lib/ratelimit.mjs), so
++ * the margin is real rather than lucky — and it is printed either way, because the number is
++ * what tells the next person how close the next action added takes it.
++ *
++ * Run:  SITE=http://127.0.0.1:8888 node ops/suite_matrix.mjs
++ * Through ops/check.mjs it is pointed at a throwaway database of its own.
++ */
++
++import fs from "node:fs";
++import path from "node:path";
++import url from "node:url";
++
++const HERE = path.dirname(url.fileURLToPath(import.meta.url));
++const SITE = process.env.SITE || "http://127.0.0.1:8888";
++const fx = JSON.parse(fs.readFileSync(path.join(HERE, "fixtures", "demo-account.json"), "utf8"));
++if (process.env.BOOTSTRAP_SECRET) fx.BOOTSTRAP_SECRET = process.env.BOOTSTRAP_SECRET;
++if (process.env.DEMO_PASSWORD) fx.DEMO_PASSWORD = process.env.DEMO_PASSWORD;
++
++/* The route table itself, not a copy of it. */
++const { ROUTES } = await import("../netlify/functions/api.mjs");
++
++let pass = 0, fail = 0;
++/* A cell's two assertions are counted here and PRINTED under the two headings at the bottom,
++   never one line per cell: 1,130 "ok" lines would bury the ten that matter. Every failure is
++   named — the action, the caller, and which of the two things went wrong. */
++const count = (ok) => { ok ? pass++ : fail++; };
++const named = (name, ok, detail = "") => {
++  ok ? pass++ : fail++;
++  console.log(`${ok ? "  ok  " : " FAIL "} ${name}${ok || !detail ? "" : `  — ${detail}`}`);
++};
++
++/* ---------------------------------------------------------------- the wording, by hand
++   THE FIVE SENTENCES THE ROUTER REFUSES WITH, WRITTEN OUT RATHER THAN IMPORTED. `MSG` is not
++   exported and importing it would make this a mirror assertion — an expectation computed by the
++   code under test passes whatever that code does. These are the contract as a member reads it,
++   and a change to any of them should break this suite and be looked at. */
++const SESSION_END = "Your session ended. Sign in to continue.";
++const DIRECTORS   = "This page is for directors.";
++const SUPER_ONLY  = "This is a super admin job.";
++const AREA_UNSET  = "Your directorate is not set, so there is no page to edit. A super admin can set it.";
++const AREA_OTHER  = "You can edit your own directorate's page. Ask a super admin for the others.";
++const GATE_REFUSALS = new Set([SESSION_END, DIRECTORS, SUPER_ONLY, AREA_UNSET, AREA_OTHER]);
++
++/* The two the router prints when something is wrong with the REQUEST rather than the caller. */
++const BROKEN  = "Something went wrong. Try again.";
++const UNKNOWN = "Unknown action.";
++
++/* ---------------------------------------------------------------- the ladder
++   Five rungs, lowest first. The index IS the level, and a route's declared tier is turned into
++   the lowest rung allowed to reach it. `area` sits above `admin` because a directorate page is
++   reachable by a director who owns one and refused to a director who owns none — which is a
++   real rung between "any director" and "a super admin", and the reason this grid has five
++   columns rather than three. */
++const LADDER = [
++  { key: "anon",     what: "signed out" },
++  { key: "member",   what: "a member" },
++  { key: "director", what: "a director" },
++  { key: "areadir",  what: "a director who owns a directorate" },
++  { key: "super",    what: "a super admin" },
++];
++const MIN_LEVEL = { public: 0, user: 1, admin: 2, area: 3, super: 4 };
++
++/* The directorate the area director owns. One of the six in netlify/lib/store.mjs; named here
++   because the request has to say which area it is writing, and the grid needs the caller's own. */
++const AREA = "programs";
++const AREA_TITLE = "Programs";
++
++/* ---------------------------------------------------------------- the bodies
++   Two exceptions, and everything else is `{}`.
++
++   `bootstrap` answers "Unknown action." to a wrong secret — that is its refusal, deliberately
++   indistinguishable from an action that does not exist. Called with the rig's real secret and a
++   password one character long, it refuses on the password instead, which is a real answer from
++   the real handler and writes nothing: the length test sits ABOVE the five deletes (`api.mjs`,
++   22 August 2026, "refuse before destroying"). Without this, the one action in the table whose
++   refusal is "Unknown action" would have to be exempted by name from the assertion that catches
++   an action the router never dispatched.
++
++   `adminSaveArea` is the only `area` route. The area gate reads `body.area` and answers "That is
++   not an area." before it ever looks at who is calling, so a call with no area would measure the
++   validation and never the gate. */
++const BODIES = {
++  bootstrap: { secret: fx.BOOTSTRAP_SECRET, username: "matrix-never-created@wisc.edu", password: "x" },
++  adminSaveArea: { area: AREA },
++};
++
++/* `forget` ends the session it is called with. It is a public action and belongs in the grid;
++   the cookie simply has to be re-established afterwards or every cell below it measures a
++   signed-out caller wearing another caller's name. */
++const RESETS_SESSION = new Set(["forget"]);
++
++/* ---------------------------------------------------------------- the wire */
++let REQUESTS = 0;
++const LIMITED = [];
++
++async function post(action, body, cookie) {
++  REQUESTS++;
++  const res = await fetch(`${SITE}/api`, {
++    method: "POST",
++    headers: { "content-type": "application/json", ...(cookie ? { cookie } : {}) },
++    body: JSON.stringify({ action, ...body }),
++  });
++  const set = res.headers.get("set-cookie") || "";
++  const out = await res.json();
++  if (out && out.rateLimited) LIMITED.push(action);
++  return { out, cookie: set ? set.split(";")[0] : "" };
++}
++
++/* One principal's whole session, including the two things every signed-in caller has to do
++   before it can measure anything: sign in, and agree to the privacy notice. The router gates
++   every action outside the notice's own allowlist on that agreement, ABOVE the tier check — so a
++   principal that has not agreed measures the consent gate in all 113 cells. */
++async function signIn(username, password) {
++  const first = await post("login", { username, password }, "");
++  if (!first.out || first.out.ok !== true) return { ok: false, cookie: "", why: JSON.stringify(first.out).slice(0, 200) };
++  let cookie = first.cookie;
++  const state = await post("noticeState", {}, cookie);
++  if (state.out && state.out.outstanding) {
++    const acc = await post("acceptNotice", {}, cookie);
++    if (acc.cookie) cookie = acc.cookie;
++  }
++  return { ok: true, cookie, why: "" };
++}
++
++console.log(`\nEvery action, every tier of caller — ${SITE}\n${"=".repeat(72)}`);
++
++/* ---------------------------------------------------------------- the principals
++   The super admin arrives by `bootstrap`, which is the only door the very first account has.
++   Everybody else arrives BY ROSTER UPLOAD, which is how everybody arrives on the real site:
++   `bootstrap` refuses once the roster holds more than two accounts, and a suite that reached for
++   it would be creating accounts by a route no director has. */
++const SUPER_USER = "matrix-super@wisc.edu";
++const SUPER_PW = fx.DEMO_PASSWORD;
++
++await post("bootstrap", {
++  secret: fx.BOOTSTRAP_SECRET, username: SUPER_USER, password: SUPER_PW,
++  name: "Matrix Super", tier: "super", replace: true,
++}, "");
++const root = await signIn(SUPER_USER, SUPER_PW);
++if (!root.ok) {
++  console.log(` FAIL  could not sign in as the seeded super admin  — ${root.why}`);
++  console.log(`\n${pass} passed, ${fail + 1} failed\n`);
++  process.exit(0);
++}
++
++const csvCell = (v) => { const t = String(v == null ? "" : v); return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
++async function makeAccount({ username, name, tier, password, area = "" }) {
++  const csv = "Email,Name,Permission,Starting password,Directorate\n"
++    + [username, name, tier, password, area].map(csvCell).join(",") + "\n";
++  const r = await post("adminImportPeople", { csv, apply: true, only: [username] }, root.cookie);
++  return r.out;
++}
++
++const PEOPLE = {
++  member:   { username: "matrix-member@wisc.edu",   name: "Mo Member",    tier: "member",   password: "local-matrix-1", area: "" },
++  director: { username: "matrix-director@wisc.edu", name: "Dee Director", tier: "director", password: "local-matrix-2", area: "" },
++  areadir:  { username: "matrix-areadir@wisc.edu",  name: "Ada Areadir",  tier: "director", password: "local-matrix-3", area: AREA_TITLE },
++};
++
++for (const key of ["member", "director", "areadir"]) {
++  const made = await makeAccount(PEOPLE[key]);
++  named(`the roster upload creates ${LADDER.find((l) => l.key === key).what}`,
++    !!made && made.ok === true && made.imported === 1,
++    JSON.stringify(made).slice(0, 200));
++}
++
++/* THE AREA DIRECTOR REALLY OWNS ONE, ASKED OF THE SERVER RATHER THAN ASSUMED. `profile.area` is
++   the field the router resolves the `area` tier from, and it is written by exactly two things: a
++   super admin's roster upload with an exact Directorate match, and `adminSetPersonArea`. If the
++   upload above quietly failed to set it, every `area` cell in this grid would measure a director
++   with no directorate and the column would pass for the wrong reason. */
++const seat = await post("adminPerson", { username: PEOPLE.areadir.username }, root.cookie);
++named("the area director's directorate is set on the server, not only in this file",
++  !!seat.out && seat.out.ok === true && (((seat.out.person || {}).profile || {}).area === AREA),
++  JSON.stringify((seat.out || {}).person || seat.out).slice(0, 220));
++
++const SESSIONS = { anon: "", super: root.cookie };
++for (const key of ["member", "director", "areadir"]) {
++  const s = await signIn(PEOPLE[key].username, PEOPLE[key].password);
++  named(`${LADDER.find((l) => l.key === key).what} can sign in and agree to the notice`, s.ok, s.why);
++  SESSIONS[key] = s.cookie;
++}
++
++/* ---------------------------------------------------------------- the ladder is complete
++   A tier in the route table with no rung here would otherwise drop out of the grid in silence,
++   which is the same shape as a check that did not run reading like a check that found nothing. */
++const NAMES = Object.keys(ROUTES);
++const tiersInUse = [...new Set(NAMES.map((n) => String(ROUTES[n].tier)))].sort();
++const unknownTiers = tiersInUse.filter((t) => !(t in MIN_LEVEL));
++named("every tier the route table declares has a rung on this ladder",
++  unknownTiers.length === 0,
++  unknownTiers.length
++    ? `${unknownTiers.join(", ")} — add the rung to MIN_LEVEL in ops/suite_matrix.mjs, or these actions are being driven against the wrong expectation`
++    : "");
++
++console.log("");
++console.log(`  actions in the route table      : ${NAMES.length}`);
++console.log(`  callers                         : ${LADDER.length}  (${LADDER.map((l) => l.what).join(" · ")})`);
++console.log(`  cells driven                    : ${NAMES.length * LADDER.length}`);
++console.log(`  tiers declared                  : ${tiersInUse.join(" ")}`);
++console.log("");
++
++/* ---------------------------------------------------------------- the grid */
++const threw = [];
++const wrongVerdict = [];
++const unknown = [];
++
++for (let level = 0; level < LADDER.length; level++) {
++  const rung = LADDER[level];
++  for (const name of NAMES) {
++    const minimum = MIN_LEVEL[String(ROUTES[name].tier)];
++    /* An unknown tier is reported once, above, and its actions are not silently graded against a
++       guess. */
++    if (minimum === undefined) continue;
++
++    let { out } = await post(name, BODIES[name] || {}, SESSIONS[rung.key]);
++    /* A save that mints a new privacy-notice version puts every other principal back behind the
++       consent gate, which is not what this cell is measuring. Agree again and ask once more, so
++       the grid measures the tier rather than the side effect of an earlier cell. */
++    if (out && out.accept === true && rung.key !== "anon") {
++      await post("acceptNotice", {}, SESSIONS[rung.key]);
++      ({ out } = await post(name, BODIES[name] || {}, SESSIONS[rung.key]));
++    }
++    if (RESETS_SESSION.has(name) && rung.key !== "anon") {
++      const again = await signIn(PEOPLE[rung.key] ? PEOPLE[rung.key].username : SUPER_USER,
++                                PEOPLE[rung.key] ? PEOPLE[rung.key].password : SUPER_PW);
++      if (again.ok) SESSIONS[rung.key] = again.cookie;
++    }
++
++    const body = out || {};
++    const error = String(body.error || "");
++    const refused = body.ok === false && GATE_REFUSALS.has(error);
++    const shouldRefuse = level < minimum;
++
++    /* ASSERTION 1 — the verdict matches the declared tier. */
++    const verdictRight = refused === shouldRefuse;
++    count(verdictRight);
++    if (!verdictRight) {
++      wrongVerdict.push(shouldRefuse
++        ? `${name} (tier ${ROUTES[name].tier}) was NOT refused for ${rung.what} — ${JSON.stringify(body).slice(0, 120)}`
++        : `${name} (tier ${ROUTES[name].tier}) WAS refused for ${rung.what} — "${error}"`);
++    }
++
++    /* ASSERTION 2 — nothing answered with the sentence a thrown handler produces. */
++    const didThrow = error === BROKEN;
++    count(!didThrow);
++    if (didThrow) threw.push(`${name} (tier ${ROUTES[name].tier}) threw for ${rung.what} — the router answered "${BROKEN}"`);
++
++    if (error === UNKNOWN) unknown.push(`${name} answered "${UNKNOWN}" to ${rung.what}`);
++  }
++}
++
++/* ---------------------------------------------------------------- the report */
++console.log(`Handlers that threw\n${"-".repeat(72)}`);
++if (threw.length) threw.forEach((l) => console.log(` FAIL  ${l}`));
++else console.log("  ok   no action answered the generic \"Something went wrong\" to any caller");
++
++console.log(`\nVerdicts against the declared tier\n${"-".repeat(72)}`);
++if (wrongVerdict.length) wrongVerdict.forEach((l) => console.log(` FAIL  ${l}`));
++else console.log("  ok   every action was refused below its tier and reached its handler at or above it");
++
++console.log(`\nActions the router did not dispatch\n${"-".repeat(72)}`);
++named("no action in the route table answered \"Unknown action\"",
++  unknown.length === 0, unknown.slice(0, 6).join("; "));
++
++console.log(`\nThe rate ceiling\n${"-".repeat(72)}`);
++named(`the limiter refused none of this suite's ${REQUESTS} requests`,
++  LIMITED.length === 0,
++  `${LIMITED.length} of ${REQUESTS} were refused, starting with ${LIMITED[0]}. Everything else this file `
++  + "reports is measuring a refusal rather than an action. Raise the rig's ceiling "
++  + "(netlify/lib/ratelimit.mjs, burstCeiling) or split this suite.");
++
++console.log(`\n${pass} passed, ${fail} failed\n`);
+-- 
+2.43.0
+

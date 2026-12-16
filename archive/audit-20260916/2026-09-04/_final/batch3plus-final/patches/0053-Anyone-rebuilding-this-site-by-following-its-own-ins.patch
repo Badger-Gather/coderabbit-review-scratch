@@ -1,0 +1,216 @@
+From dafdfde3c42f07e3e75864b15c1fce29e646639b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Sep 2026 00:25:10 +0000
+Subject: [PATCH 53/92] Anyone rebuilding this site by following its own
+ instructions now regenerates every generated file, and the build fails loudly
+ if the one an ordinary build misses has gone stale.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+docs/BUILD-AND-DEPLOY.md §3 said "Nine things. Six are committed" and neither its table nor
+its rebuild block named netlify/lib/builtin-lists.mjs or `node
+netlify/lib/derive-builtin-lists.mjs`. That is the seventh committed generated file, added
+by DATA-002, and it is the one ops/build_public.mjs does NOT rebuild — its own header says
+so, under OWED — so somebody following this section would leave it stale and ship a server
+whose idea of what the site ships predates the commit. CLAUDE.md rule 1 promises this
+document lists every one. Corrected in place, with the date and what the table used to say.
+
+AND gates/drift.mjs SHOULD BE WATCHING IT, so it now does. The document names that gate as
+the thing that "fails if the committed copy has gone stale", and until today the sentence
+was false of this file: the only check was ops/suite_lists.mjs, which needs a running rig.
+The gate already owns exactly this job for builtin-modules.mjs and builtin-notice.mjs, so
+this is a fifth reader rather than a fifth gate, and it is a regeneration rather than a
+comparison of fields. P0, because the file is silently wrong rather than absent: a shipped
+row the server does not know about is stored as a row a director ADDED the first time
+anybody presses Save — a whole copy of shipped wording in the database, which is the
+failure DATA-002 replaced. The finding names the rows that moved and the one command.
+
+Reproduced (out/reviewfix/probes/p_listsdrift.mjs — adds a row to repo/modules/contacts.json
+without re-deriving, runs the gate, puts the file back): "with the file stale, the gate says:
+nothing about it" — 1 passed, 2 failed.
+Fixed: "P0 [generated-stale] netlify/lib/builtin-lists.mjs has drifted … committed holds
+contacts 12 · links 75 · workshops 4, the site's own JSON now gives contacts 13 · … — rows
+the files have gained: c99" — 3 passed, 0 failed. A clean run prints "generated lists:
+builtin-lists.mjs matches repo/modules — contacts 12 · links 75 · workshops 4" and the
+gate's tally is unmoved at 0 P0, 16 P1.
+Mutation: it IS the mutation — the probe breaks the tree deliberately and reverts it, and
+the same break is now case 6 of gates/cal_drift.mjs, which reports 6/6 cases confirmed.
+tools/docs_budget.py --strict: the authoritative set 17 of 17, 0 P1, 0 P2.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ docs/BUILD-AND-DEPLOY.md | 13 ++++++--
+ gates/cal_drift.mjs      | 21 +++++++++---
+ gates/drift.mjs          | 70 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 98 insertions(+), 6 deletions(-)
+
+diff --git a/docs/BUILD-AND-DEPLOY.md b/docs/BUILD-AND-DEPLOY.md
+index 57552f1..0ffb865 100644
+--- a/docs/BUILD-AND-DEPLOY.md
++++ b/docs/BUILD-AND-DEPLOY.md
+@@ -50,9 +50,16 @@ which a member holds half of one bundle and half of another.
+ 
+ ## 3. What is generated
+ 
+-**Nine things. Six are committed, three are not.** A generated file that is committed carries its
++**Ten things. Seven are committed, three are not.** A generated file that is committed carries its
+ generator in its own first line, and `gates/drift.mjs` fails if the committed copy has gone stale.
+ 
++**One of the seven is not rebuilt by `npm run build`.** `netlify/lib/builtin-lists.mjs` has its own
++command, below; `ops/build_public.mjs` does not call the derivation, and that file's own header
++says so. Corrected 4 September 2026 — the table said nine and six and did not name this file at
++all, so somebody following this section's rebuild would have left it stale and shipped a server
++whose idea of what the site ships predated the commit. `gates/drift.mjs` covers it from the same
++date, so the sentence above is now true of every committed row.
++
+ | Generated file | Written by | Committed? |
+ |---|---|---|
+ | `public/` | `ops/build_public.mjs` | no — `.gitignore` |
+@@ -63,14 +70,16 @@ generator in its own first line, and `gates/drift.mjs` fails if the committed co
+ | `repo/modules/resources.json` `terms` | `ops/build_resources.mjs` / the fold | **yes** |
+ | `netlify/lib/builtin-{content,training,admintext,homecards,notice}.mjs` | `ops/build_public.mjs` | **yes** |
+ | `netlify/lib/builtin-modules.mjs` | `netlify/lib/derive-builtin-modules.mjs` | **yes** |
++| `netlify/lib/builtin-lists.mjs` | `netlify/lib/derive-builtin-lists.mjs` | **yes** |
+ | `MAP.md` | `tools/make_map.py` | **yes** (`MAP.html` is not) |
+ 
+ ### Rebuilding them
+ 
+ ```bash
+-node ops/build_public.mjs                      # public/ and every netlify/lib/builtin-*.mjs
++node ops/build_public.mjs                      # public/ and builtin-{content,training,admintext,homecards,notice}.mjs
+ python3 repo/scripts/fold_preview.py repo preview/Badger_Supports_Intranet_PREVIEW.html
+ node netlify/lib/derive-builtin-modules.mjs    # builtin-modules.mjs on its own
++node netlify/lib/derive-builtin-lists.mjs      # builtin-lists.mjs on its own — the build does NOT
+ python3 tools/make_map.py --html               # MAP.md and MAP.html
+ python3 tools/export_copy_review.py            # out/
+ ```
+diff --git a/gates/cal_drift.mjs b/gates/cal_drift.mjs
+index 5c79644..61990bf 100644
+--- a/gates/cal_drift.mjs
++++ b/gates/cal_drift.mjs
+@@ -1,6 +1,7 @@
+ /* CALIBRATION — gates/drift.mjs
+-   A check that has never failed is not evidence. Five cases, each reintroducing a real way
+-   the registry stops being the one source of truth, then reverting.
++   A check that has never failed is not evidence. Six cases, each reintroducing a real way
++   the registry — or the generated file derived from the same data — stops being the one source
++   of truth, then reverting.
+ 
+    Case 3 is the one that matters most, and it took two attempts to get right. The authored
+    check first matched on HOST alone and reported two different UW policies as drift from
+@@ -11,7 +12,7 @@
+    which is the drift that actually happens, and case 3 holds it to that.
+ 
+    Read STDOUT, never the exit code.
+-   Run: node gates/cal_drift.mjs      (expect 5/5). CAL_FROM / CAL_TO slice it.
++   Run: node gates/cal_drift.mjs      (expect 6/6). CAL_FROM / CAL_TO slice it.
+    --repair restores any file left broken by a run killed part-way.                       */
+ import { dirname, resolve, join } from 'path';
+ import { fileURLToPath } from 'url';
+@@ -58,7 +59,19 @@ const CASES = [
+   { name: 'a registry entry is deleted while three files still use it',
+     file: REG,
+     break: s => { const j = JSON.parse(s); j.entries = j.entries.filter(e => e.id !== 'report-a-concern'); return JSON.stringify(j, null, 1); },
+-    expect: /appears in \d+ files and is not in the registry/ }
++    expect: /appears in \d+ files and is not in the registry/ },
++
++  /* 4 September 2026 — THE GENERATED SHIPPED-LIST FILE. A row added to a module JSON and not
++     re-derived leaves netlify/lib/builtin-lists.mjs behind, and ops/build_public.mjs does not
++     rebuild that one, so an ordinary build ships it stale. The break is exactly what a commit
++     does: one more contact in the file the derivation reads. */
++  { name: 'a row is added to a module JSON and builtin-lists.mjs is left stale',
++    file: CONTACTS,
++    break: s => { const j = JSON.parse(s);
++      j.contacts.push({ id: 'c99', need: 'A row a commit added', area: 'executive',
++                        match: ['calibration'], tone: 'help', kind: '', role: '', label: '' });
++      return JSON.stringify(j, null, 1); },
++    expect: /netlify\/lib\/builtin-lists\.mjs has drifted from repo\/modules/ }
+ ];
+ 
+ const FILES = [REG, JOBAIDS, COMPLIANCE, CONTACTS];
+diff --git a/gates/drift.mjs b/gates/drift.mjs
+index be3f16e..3610f3e 100644
+--- a/gates/drift.mjs
++++ b/gates/drift.mjs
+@@ -587,6 +587,76 @@ function editHookScan(relFile, src) {
+   }
+ }
+ 
++/* -------------------------------------- the generated shipped-list file, still fresh
++   4 September 2026, and it is HERE for the reason the block above gives: this gate already
++   owns exactly this job for two other derived files, and a fifth derived file needed a fifth
++   reader rather than a fifth gate. docs/BUILD-AND-DEPLOY.md §3 names THIS gate as the thing
++   that "fails if the committed copy has gone stale" of every committed generated file, and
++   until today that sentence was not true of this one.
++
++   AND THIS IS THE ONE AN ORDINARY BUILD LEAVES BEHIND. `ops/build_public.mjs` regenerates
++   every other committed generated file; it does not call this derivation — the file's own
++   header says so, under OWED — so a row added to repo/modules/contacts.json,
++   link-registry.json or workshops.json and then built, folded and pushed ships a bundle whose
++   idea of "what the site ships" predates the commit.
++
++   WHAT GOES SILENTLY WRONG WITHOUT IT. DATA-002: the server stores a per-row override map of
++   the DIFFERENCES from the shipped rows, and it reads those rows from here. A shipped row this
++   file does not know about is not a shipped row at all as far as the server is concerned, so
++   the first director to press Save stores it as a row they ADDED — a whole copy of shipped
++   wording in the database, no longer following the file, which is the exact failure the
++   override map replaced. The reverse is worse: a row REMOVED from a module JSON and not
++   re-derived stays in the server's floor for ever.
++
++   THE CHECK IS A REGENERATION, NOT A COMPARISON OF FIELDS — the same argument the two blocks
++   around it make. ops/suite_lists.mjs makes the same comparison, and that is not a reason to
++   leave it out: that suite needs a running rig and this gate does not, and the document points
++   here. P0, because the file is silently wrong rather than absent. */
++{
++  const { pathToFileURL } = await import('url');
++  const genPath = join(ROOT, 'netlify/lib/builtin-lists.mjs');
++  let committed = null;
++  try { committed = readFileSync(genPath, 'utf8'); } catch (e) { committed = null; }
++  if (committed === null) {
++    find('P0', 'generated-stale',
++      'netlify/lib/builtin-lists.mjs is missing, so the server has no idea which rows the site ships',
++      'generate it with: node netlify/lib/derive-builtin-lists.mjs');
++  } else {
++    let want = null, fresh = null, err = '';
++    try {
++      const derive = await import(pathToFileURL(join(ROOT, 'netlify/lib/derive-builtin-lists.mjs')).href);
++      fresh = derive.deriveLists(REPO);
++      want = derive.renderGenerated(fresh);
++    } catch (e) { err = String((e && e.message) || e); }
++    /* The counts are read off the OBJECTS, not off the generated text: the file is one long
++       JSON line and a regex over it would be a second parser of the derivation's own output. */
++    let held = null;
++    try { held = (await import(pathToFileURL(genPath).href)).SHIPPED_LISTS; } catch (e) { held = null; }
++    const KINDS = ['contacts', 'links', 'workshops'];
++    const shape = (o) => KINDS.map(k => k + ' ' + (((o || {})[k] || []).length)).join(' · ');
++    if (want === null) {
++      find('P0', 'generated-stale',
++        'netlify/lib/builtin-lists.mjs could not be re-derived from repo/modules, so its freshness is unknown',
++        err + '  — a check that cannot compute its own reference set is not a pass');
++    } else if (want !== committed) {
++      const gone = KINDS.flatMap(k => (((held || {})[k] || []).map(r => String(r && r.id))
++        .filter(id => !((fresh[k] || []).some(r => String(r && r.id) === id)))));
++      const gained = KINDS.flatMap(k => ((fresh[k] || []).map(r => String(r && r.id))
++        .filter(id => !(((held || {})[k] || []).some(r => String(r && r.id) === id)))));
++      find('P0', 'generated-stale',
++        'netlify/lib/builtin-lists.mjs has drifted from repo/modules/{contacts,link-registry,workshops}.json',
++        'committed holds ' + shape(held) + ', the site\'s own JSON now gives ' + shape(fresh) +
++        (gained.length ? ' — rows the files have gained: ' + gained.join(' ') : '') +
++        (gone.length ? ' — rows only the committed copy still has: ' + gone.join(' ') : '') +
++        '. The server would treat a row the FILE ships as one a director had added, which is the ' +
++        'whole-list copy DATA-002 replaced. ops/build_public.mjs does NOT rebuild this one; ' +
++        'regenerate with: node netlify/lib/derive-builtin-lists.mjs');
++    } else {
++      console.log('generated lists: builtin-lists.mjs matches repo/modules — ' + shape(held || fresh));
++    }
++  }
++}
++
+ /* --------------------------------------------------- the generated notice file, still fresh
+    L2, 4 August 2026. LICENSED BY CRITERION, not a gate somebody felt like adding: the
+    acceptance record stores the version and the SHA-256 of the notice a member was shown, both
+-- 
+2.43.0
+

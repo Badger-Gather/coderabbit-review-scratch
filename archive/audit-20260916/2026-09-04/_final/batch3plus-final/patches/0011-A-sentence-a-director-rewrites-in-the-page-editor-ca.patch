@@ -1,0 +1,230 @@
+From 3045b1261a79879380253213c1b874c7bee4ea77 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 17:41:28 +0000
+Subject: [PATCH 11/92] A sentence a director rewrites in the page editor can
+ no longer put a tag on anybody's screen through the block form.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+R-13. `edf()` was closed on 31 August — plainOnly on the override branch, plainOnly on every
+injected value, and a declared `markup` opt-out. `edfb()`, the same sentence emitted as a
+stamped BLOCK the in-page editor can reach, kept both holes, and its own note beside edf() said
+so and filed it.
+
+The override branch stripped WHOLE TAGS ONLY — `/<[^>]*>/` needs a closing bracket to match, so
+a saved value ending `Test<img src=x onerror=alert(1) ` came through intact and found its `>` in
+the markup that follows it on the page. And the injected values were substituted with no
+cleaning at all, so eleven call sites' safety rested on every one of them escaping what it
+passed, which is exactly the assumption edt() was found violating.
+
+Both closed with plainOnly(), in the same shape edf() uses, so the two cannot drift into
+disagreeing about what a tag is. `markup` is the declared opt-out — the same word in the same
+position — and the two home-strip call sites that bold the training count inside the sentence
+now say so.
+
+Enforced, not asserted: ops/p17_storedtext.mjs already LIFTED edfb and never ran it. It now
+runs both branches over the same ten-payload corpus the rest of the file uses, checks the
+opt-out still hands `<b>4</b>` back whole and cleans the identical value when it is not
+declared, checks an ordinary value and an unsupplied placeholder are untouched, and READS EVERY
+CALL SITE OUT OF THE SHIPPED FILE — a bracket in the template or in the values has to be
+declared, and a declaration without a bracket is a finding too. That is the same mechanism the
+file already applies to edt()'s thousand defaults, three sections above.
+
+Single half by nature: `edfb` is a client render helper. The server's own `fmt()` is a
+different function with no override branch and no element.
+
+Reproduced: p17 grew from 178 to 211 passed. With the old body restored — the whole-tag strip
+and the raw substitution — 196 passed, 15 failed, ten of them "edfb, an injected value" and
+five "edfb, a saved template", each naming the payload that got through.
+ops/p18_templatetext.mjs, which owns the same rule for edf()'s templates, is unchanged at 118
+passed.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ ops/p17_storedtext.mjs | 95 +++++++++++++++++++++++++++++++++++++++++-
+ repo/assets/js/app.js  | 32 ++++++++++----
+ 2 files changed, 117 insertions(+), 10 deletions(-)
+
+diff --git a/ops/p17_storedtext.mjs b/ops/p17_storedtext.mjs
+index 3680876..b6bcc23 100644
+--- a/ops/p17_storedtext.mjs
++++ b/ops/p17_storedtext.mjs
+@@ -80,7 +80,7 @@ const CLIENT = [
+   ["edt", "function edt(key, text"],
+   ["edb", "function edb(key, text, raw) {"],
+   ["edbh", "function edbh(key, text) {"],
+-  ["edfb", "function edfb(key, tpl, vars, tag, cls) {"],
++  ["edfb", "function edfb(key, tpl, vars, tag, cls, markup) {"],
+   ["TC_SMALL", "var TC_SMALL = {"],
+   ["TC_TAGS", "var TC_TAGS = {"],
+   ["EXEC_DOCS", "var EXEC_DOCS = [", "[", "]"],
+@@ -111,7 +111,7 @@ var DP_FEATURED_MAX = 4;
+ `;
+ const build = new Function(
+   HARNESS + lifted.map(([, s]) => (s.startsWith("var ") ? s + ";" : s)).join("\n") +
+-  "\nreturn { edt: edt, esc: esc, plainOnly: plainOnly, hasMarkup: hasMarkup," +
++  "\nreturn { edt: edt, esc: esc, plainOnly: plainOnly, hasMarkup: hasMarkup, edfb: edfb," +
+   " dpRrrCard: dpRrrCard, dpFeatured: dpFeatured," +
+   " dpAuthority: dpAuthority, setOv: function (o) { OV = o; }," +
+   " setStore: function (s, reg, feat) { STORE = s; DATA.linkRegistry = reg;" +
+@@ -405,4 +405,95 @@ check("…and that every payload IS", HOSTILE.every(([v]) => S.hasMarkup(v) && C
+ check("what the save rule refuses is what the render rule would have had to remove",
+       CORPUS.every((v) => C.hasMarkup(v) === (C.edt("no:such:key", v) !== v)));
+ 
++/* ---- 6 · edfb(), THE BLOCK TWIN — R-13, 3 September 2026 ----
++ *
++ * `edf()` was fixed on 31 August: plainOnly on the override branch, plainOnly on every injected
++ * value, and a declared `markup` opt-out for the case that really is markup. `edfb()` — the same
++ * sentence emitted as a stamped BLOCK the in-page editor can reach — kept both holes. It stripped
++ * WHOLE TAGS ONLY, which needs a closing bracket to match, and it substituted its values with no
++ * cleaning at all, so eleven call sites' safety rested on each of them escaping what it passed.
++ *
++ * IT IS ENFORCED THE WAY edt()'s DEFAULTS ARE, three sections above: the call sites are read out
++ * of the shipped file and a bracket in one has to be DECLARED. p18_templatetext.mjs does the same
++ * for edf()'s templates; this is the block twin's half, beside the helper it belongs to.
++ * ========================================================================================== */
++console.log("\nedfb(), the block twin");
++
++/* Both branches, over the same corpus the helper above is held to.
++   THE ELEMENT edfb() EMITS IS ITS OWN — `<p data-edit=…>` — so the assertion is about the BODY
++   it painted, not about the whole string. The attributes are escaped by esc() and carry the
++   payload as entities, which is what they are for. */
++const edfbBody = (h) => String(h).replace(/^<[a-z]+[^>]*>/i, "").replace(/<\/[a-z]+>$/i, "");
++for (const [payload, what] of HOSTILE) {
++  C.setOv({});
++  check(`edfb, an injected value — ${what}`,
++        !/[<>]/.test(edfbBody(C.edfb("k", "before {n} after", { n: payload }, "p"))),
++        JSON.stringify(C.edfb("k", "before {n} after", { n: payload }, "p")));
++  C.setOv({ k: `before {n} after ${payload}` });
++  check(`edfb, a saved template — ${what}`,
++        !/[<>]/.test(edfbBody(C.edfb("k", "before {n} after", { n: "3" }, "p"))),
++        JSON.stringify(C.edfb("k", "before {n} after", { n: "3" }, "p")));
++  C.setOv({});
++}
++/* AND THE DECLARED OPT-OUT STILL WORKS, or the two home-strip call sites lose their bold. */
++check("edfb hands an injected value back whole when the call site says it is markup",
++      edfbBody(C.edfb("k", "{n} training items left", { n: "<b>4</b>" }, "span", "", true)).includes("<b>4</b>"),
++      C.edfb("k", "{n} training items left", { n: "<b>4</b>" }, "span", "", true));
++check("…and cleans the very same value when it does not",
++      !edfbBody(C.edfb("k", "{n} training items left", { n: "<b>4</b>" }, "span")).includes("<b>"),
++      C.edfb("k", "{n} training items left", { n: "<b>4</b>" }, "span"));
++/* DO NO HARM. An ordinary value and an unsupplied one must behave exactly as before. */
++for (const name of ORDINARY) {
++  check(`edfb leaves “${name}” alone`,
++        edfbBody(C.edfb("k", "{n}", { n: name }, "span")) === name,
++        C.edfb("k", "{n}", { n: name }, "span"));
++}
++check("edfb leaves an unsupplied placeholder visible, as it always did",
++      edfbBody(C.edfb("k", "{n} left", {}, "span")) === "{n} left",
++      C.edfb("k", "{n} left", {}, "span"));
++check("edfb still stamps the key, the template and the values",
++      /data-edit="k"/.test(C.edfb("k", "{n} left", { n: "3" }, "span")) &&
++      /data-edit-tpl=/.test(C.edfb("k", "{n} left", { n: "3" }, "span")) &&
++      /data-edit-vars=/.test(C.edfb("k", "{n} left", { n: "3" }, "span")),
++      C.edfb("k", "{n} left", { n: "3" }, "span"));
++
++/* ---- and every call site in the shipped file, read out of it ----
++   A bracket in the template or in the values means the sentence really is markup, and the call
++   site has to say so. Anything else is the next hole. */
++function edfbCalls(source) {
++  const src = source.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "))
++                    .replace(/(^|[^:"'\\])\/\/[^\n]*/g, (m0, p) => p + " ".repeat(m0.length - p.length));
++  const out = [];
++  const re = /\bedfb\s*\(/g;
++  let m;
++  while ((m = re.exec(src))) {
++    if (/function\s+$/.test(src.slice(Math.max(0, m.index - 10), m.index))) continue;
++    let depth = 0, q = null, args = [""], i = m.index + m[0].length;
++    for (; i < src.length; i++) {
++      const c = src[i];
++      if (q) { args[args.length - 1] += c; if (c === "\\") { args[args.length - 1] += src[++i]; } else if (c === q) q = null; continue; }
++      if (c === '"' || c === "'" || c === "`") { q = c; args[args.length - 1] += c; continue; }
++      if ("([{".includes(c)) depth++;
++      else if (")]}".includes(c)) { if (!depth && c === ")") break; depth--; }
++      if (c === "," && !depth) { args.push(""); continue; }
++      args[args.length - 1] += c;
++    }
++    out.push({ line: src.slice(0, m.index).split("\n").length,
++               tpl: (args[1] || "").trim(), vars: (args[2] || "").trim(),
++               markup: (args[5] || "").trim(), whole: args.map((a) => a.trim()).join(", ").slice(0, 110) });
++  }
++  return out;
++}
++const calls = edfbCalls(app);
++check("the file still has its edfb call sites to check", calls.length >= 10, `found ${calls.length}`);
++const carriesMarkup = calls.filter((c) => /[<>]/.test(c.tpl) || /[<>]/.test(c.vars));
++const undeclared = carriesMarkup.filter((c) => !/^(true|1)$/.test(c.markup));
++check(`all ${carriesMarkup.length} edfb call sites that carry a bracket say so at the call site`,
++      undeclared.length === 0,
++      undeclared.slice(0, 6).map((c) => `app.js:${c.line} ${c.whole}`).join("\n         "));
++check("and the ones that do not carry a bracket do not claim to",
++      calls.filter((c) => !/[<>]/.test(c.tpl) && !/[<>]/.test(c.vars) && /^(true|1)$/.test(c.markup)).length === 0,
++      calls.filter((c) => !/[<>]/.test(c.tpl) && !/[<>]/.test(c.vars) && /^(true|1)$/.test(c.markup))
++        .slice(0, 4).map((c) => `app.js:${c.line} ${c.whole}`).join("\n         "));
++
+ done();
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 02d9681..2d488e3 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -499,8 +499,9 @@
+      ops/p18_templatetext.mjs reads every literal template out of this file and fails if one
+      containing a tag is added without it. It does NOT relax the override branch: a stored value
+      is cleaned whatever the call site asks for, because a copy key is not a place to put an
+-     element. edfb() below is the block twin and still has both gaps \u2014 it injects `<b>` on
+-     purpose at two call sites, so it is a wider change than this one and is filed, not done. */
++     element. edfb() below is the block twin and HAD both gaps; they were closed the same way on
++     3 September 2026 (R-13), with the same `markup` opt-out declared at the two call sites that
++     inject `<b>` on purpose. */
+   function edf(key, tpl, vars, markup) {
+     var v = ovText(key);
+     var s = (v != null) ? plainOnly(v).trim() : tpl;
+@@ -542,13 +543,26 @@
+      is also a block the in-page editor can reach.
+        edfb("module:resources:prov", "Imported from the {source} kept by {owner}. {note}",
+             { source: …, owner: …, note: … }, "p", "muted")
+-     The values are escaped by the caller, same as everywhere else in this file. */
+-  function edfb(key, tpl, vars, tag, cls) {
++     The values are escaped by the caller, same as everywhere else in this file.
++
++     R-13, 3 September 2026 \u2014 THIS HAD BOTH OF edf()'s HOLES AND KEPT THEM AFTER edf() WAS
++     FIXED. The override branch stripped WHOLE TAGS ONLY (`/<[^>]*>/`), which needs a closing
++     bracket to match: a saved value ending `Test<img src=x onerror=alert(1) ` came through
++     intact and found its `>` in the markup that follows it on the page. And the injected values
++     were substituted with no cleaning at all, so eleven call sites' safety rested on every one
++     of them escaping what it passed \u2014 which is the assumption edt() was found violating.
++     Both are closed with plainOnly(), the same helper and the same shape as edf() above, so the
++     two cannot drift into disagreeing about what a tag is.
++     `markup` IS THE DECLARED OPT-OUT, the same word in the same position edf() uses. Two call
++     sites inject `<b>` on purpose \u2014 the home strip's training count \u2014 and they say so;
++     ops/p17_storedtext.mjs refuses any call site that carries a bracket without saying it. */
++  function edfb(key, tpl, vars, tag, cls, markup) {
+     tag = tag || "p";
+     var v = ovText(key);
+-    var t = (v != null) ? String(v).replace(/<[^>]*>/g, "").trim() : tpl;
++    var t = (v != null) ? plainOnly(v).trim() : tpl;
+     var out = String(t).replace(/\{(\w+)\}/g, function (m, n) {
+-      return (vars && vars[n] != null) ? String(vars[n]) : m;
++      if (!vars || vars[n] == null) return m;
++      return markup ? String(vars[n]) : plainOnly(vars[n]);
+     });
+     return "<" + tag + (cls ? ' class="' + cls + '"' : "") +
+       ' data-edit="' + esc(key) + '" data-edit-tpl="' + esc(t) +
+@@ -15110,8 +15124,10 @@
+            is absent from window.__COPY_INDEX__ and therefore invisible to the copy-review CSV.
+            Singular and plural are separate keys because English is. */
+         var count = (n === 1)
+-          ? edfb("app:homeStrip:one-left", "{n} training item left", { n: "<b>" + n + "</b>" }, "span")
+-          : edfb("app:homeStrip:many-left", "{n} training items left", { n: "<b>" + n + "</b>" }, "span");
++          /* THE TWO DECLARED MARKUP SITES. The count is bolded inside the sentence, so the
++             value really is markup and says so \u2014 see edfb() and ops/p17_storedtext.mjs. */
++          ? edfb("app:homeStrip:one-left", "{n} training item left", { n: "<b>" + n + "</b>" }, "span", "", true)
++          : edfb("app:homeStrip:many-left", "{n} training items left", { n: "<b>" + n + "</b>" }, "span", "", true);
+         box.innerHTML = '<div class="mantel">' +
+           '<span class="bit">' + icon("i-chart") + "<span>" + count +
+           (next && next.title ? " · " + esc(next.title) : "") + "</span></span>" +
+-- 
+2.43.0
+

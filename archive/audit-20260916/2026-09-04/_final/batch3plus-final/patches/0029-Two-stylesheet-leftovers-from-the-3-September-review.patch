@@ -1,0 +1,113 @@
+From 3e33c8ef8ff7a7750bf7cdb0a2aed10c2f291a23 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 19:58:12 +0000
+Subject: [PATCH 29/92] Two stylesheet leftovers from the 3 September review
+ are settled: one rule nobody could ever see is gone, and one colour that
+ looked like a mistake is written down as a decision.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Found by the review, both small.
+
+`.ys-step` — three rules (a padded row, a hairline above it, a bold `.check`) styling
+a class this site has never emitted. Nothing renders it: no `class="ys-step"` in any
+markup and no renderer that composes the name. Deleted, because a rule that cannot be
+reached is a rule the next person styling the Start of Year list edits and watches do
+nothing. The two comments that named it — in intranet.css's `.anot-switch` note and in
+tokens.css's `--hairline` note — are corrected in place rather than left pointing at
+a rule that is gone.
+
+`--signup-none-edge: #E6DDD0` — it IS the hairline value the site used before
+27 August, so it reads like a leftover. It is not one: it is the third member of the
+three-state sign-up channel, and its two siblings (#E2C9A0 on #FFFAF0, #E0A9A9 on
+#FDF3F3) are tinted to their own pills and could never be --line, so pointing only the
+neutral one at --line would leave one channel with two rules. Measured rather than
+argued: on --signup-none-bg #FAF8F4 this edge is 1.27:1 and --line #E8E0D4 is 1.23:1,
+so the swap buys nothing. Left alone, with the case written beside it.
+
+Evidence: `grep -rn "ys-step" repo/` now matches only the two history comments and no
+selector; the rules were absent from every renderer before the deletion. Its only two
+readers were the generated preview and public/, both rebuilt. gates/render.mjs — no
+findings across all 72 addresses. parity clean; coverage 265 P1, drift 16 P1,
+placeholders 2 P1, all unchanged from a3ca766.
+
+Single-half by nature: two stylesheets, no action.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/css/intranet.css | 11 +++++++----
+ repo/assets/css/tokens.css   | 20 ++++++++++++++++++--
+ 2 files changed, 25 insertions(+), 6 deletions(-)
+
+diff --git a/repo/assets/css/intranet.css b/repo/assets/css/intranet.css
+index b3f2840..3cb3747 100644
+--- a/repo/assets/css/intranet.css
++++ b/repo/assets/css/intranet.css
+@@ -3554,9 +3554,11 @@ a.acard:focus-visible{outline:3px solid var(--charcoal);outline-offset:2px}
+ .ys-nudge > .ic:last-child{margin-left:.15rem}
+ @media(max-width:560px){.ys-nudge{display:flex;width:100%;justify-content:flex-start}}
+ .ys-list{list-style:none;margin:0;padding:0}
+-.ys-step{padding:var(--s3) 0;border-top:1px solid var(--hairline)}
+-.ys-step:first-child{border-top:0}
+-.ys-step .check{font-weight:600}
++/* `.ys-step` WAS HERE AND IS GONE, 3 September 2026. Three rules — a padded row with a
++   hairline above it, no border on the first, a bold `.check` — and nothing on this site has
++   ever emitted the class: no renderer writes it and no markup carries it. Removed rather
++   than left, because a rule that cannot be reached is a rule the next person styling the
++   Start of Year list will edit and watch do nothing. */
+ .ys-title{margin-left:var(--s1)}
+ .ys-what{margin:var(--s1) 0 var(--s1) calc(var(--s3) + var(--s1));color:var(--muted);max-width:64ch}
+ .ys-go{margin:0 0 0 calc(var(--s3) + var(--s1));font-size:var(--fs-4)}
+@@ -5298,7 +5300,8 @@ h1 + .res-urgent{ margin-top: .5rem; }
+    `border` shorthand invalid at computed-value time, so `.op-grants`, `.op-grant` and
+    `.ys-step` drew no border, and this rule was written to avoid depending on that. F1 gave
+    the token a value on 4 August 2026 and DS-002 made it an alias of --line on 3 September, so
+-   all three of those rules now draw the site's one border colour. This rule keeps its own
++   the two of those three that still exist draw the site's one border colour (`.ys-step` was
++   deleted later the same day — nothing had ever rendered it). This rule keeps its own
+    --line border because it is the centrepiece of the pane and says so explicitly. */
+ .anot-switch{margin:var(--s6) 0 var(--s2);border:1px solid var(--line)}
+ .anot-switch .op-grant{border-bottom:1px solid var(--line)}
+diff --git a/repo/assets/css/tokens.css b/repo/assets/css/tokens.css
+index 0ff4743..82dd876 100644
+--- a/repo/assets/css/tokens.css
++++ b/repo/assets/css/tokens.css
+@@ -167,7 +167,22 @@
+ 
+   /* SIGN-UP STATUS — its own channel, three states. Not the ownership channel and
+      not the status channel: "the door is open / shut / there is no door".
+-     Measured on white: open 7.19:1, full 8.90:1, none 7.31:1. */
++     Measured on white: open 7.19:1, full 8.90:1, none 7.31:1.
++
++     THE THREE `-edge` VALUES ARE PILL EDGES, NOT BORDERS, which is why none of them is
++     --line. Each is the rim of ONE status pill and is only ever read beside its own
++     `-bg` and `-ink` — .chip-status in components.css, .ev-fullmsg in intranet.css —
++     so it is tuned to that pill's ground rather than to the page.
++
++     --signup-none-edge #E6DDD0 IS the hairline value this site used before 27 August
++     2026, and it reads like a leftover. Settled 3 September 2026: it is not one, it is
++     the third member of this family, and it stays. Its two siblings are tinted to their
++     own pills (#E2C9A0 on #FFFAF0, #E0A9A9 on #FDF3F3) and could never be --line, so
++     pointing only the neutral one at --line would leave one channel with two rules.
++     Measured rather than argued: on --signup-none-bg #FAF8F4 this edge is 1.27:1 and
++     --line #E8E0D4 is 1.23:1 — the two are all but the same line, so the swap buys
++     nothing and costs the family. That is the whole case; there is no contrast defect
++     here to fix. */
+   --signup-open-ink:#7A4A00;   --signup-open-bg:#FFFAF0;   --signup-open-edge:#E2C9A0;
+   --signup-full-ink:#8F0000;   --signup-full-bg:#FDF3F3;   --signup-full-edge:#E0A9A9;
+   --signup-none-ink:#5C5755;   --signup-none-bg:#FAF8F4;   --signup-none-edge:#E6DDD0;
+@@ -534,7 +549,8 @@
+      #E6DDD0, so the site had two border colours, one of them the previous value of the other,
+      and three rules drew a line a shade darker than every other line on the page for no
+      reason anybody could name. Pointing it at --line makes the sentence in --line's comment
+-     true again. The NAME stays so the three rules that read it keep reading something. */
++     true again. The NAME stays so the rules that read it keep reading something — two of
++     them now: `.ys-step` was deleted later on 3 September, because nothing rendered it. */
+   --hairline:var(--line);
+   --done-green:#2C5B42;
+   --done-green-dark:#225536;   /* the assign button's pressed/hover grade, same pattern as --red-dark */
+-- 
+2.43.0
+

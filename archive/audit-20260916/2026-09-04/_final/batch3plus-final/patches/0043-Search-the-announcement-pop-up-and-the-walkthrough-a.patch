@@ -1,0 +1,308 @@
+From 73b3ef99f9b0a25a3b7a5fc9e13b16d11fb0ddc4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 22:53:12 +0000
+Subject: [PATCH 43/92] Search, the announcement pop-up and the walkthrough are
+ real dialogs, so a keyboard cannot wander behind them.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A11Y-003. All three said role="dialog" aria-modal="true" and none of them was
+modal. Measured on the unmodified tree, same probe as the one below: twelve Tabs
+from inside the walkthrough landed on a control behind it eleven times — the Edit
+button, the skip link, the wordmark — because it never called the hand-rolled tab
+trap at all; search and the pop-up kept Tab in and still let a control behind them
+take focus, which a class-toggled div cannot prevent.
+
+The three are native <dialog>s opened with showModal(), which is the only thing
+that makes the rest of the document inert, and they bring Escape and the top layer
+with them. trapTab() is deleted rather than left beside the platform's own trap.
+
+WHAT IS KEPT ON PURPOSE. The `hide` class: eight gates and rig scripts ask
+`#spot-ov:not(.hide)` and clearOverlays() sweeps `.popup-ov:not(.hide)`, so
+openDialog(), closeDialog() and a `close` listener keep the class in step with
+[open]. Every close request routes back through the overlay's own closer, so the
+pop-up still records that it was seen and the walk still puts the person back on
+the page it picked them up from. data-route-safe on all three for the reason
+route()'s own comment already gave. #spot-skip and every data-edit key are
+unchanged, and the probe asserts the keys.
+
+THE CUSTOM PROPERTIES, before moving anything under a new root: the three overlays'
+rules read 25 of them. Twenty-three are declared on :root in tokens.css, which is an
+ancestor of the top layer as much as of anything else; --tex-grain-op and
+--tex-fleck-op are declared on .popup-box itself, inside the overlay. Nothing
+resolves differently.
+
+The user-agent sheet is undone where it would have shown: width/height fit-content,
+margin:auto, border:solid and max-width would have shrunk a full-viewport overlay to
+a bordered box in the middle of the screen. The scrim stays on the element and
+::backdrop is transparent, so the walkthrough's lit rectangle is still the one thing
+on screen that is not dimmed.
+
+Reproduced   out/w5b/probes/item01_dialogs.mjs against a pristine worktree of
+             a3ca766 — 12 passed, 7 failed.
+Proof        the same probe here — 19 passed, 0 failed, at 1280x1000 and again at
+             390x844. gates/render.mjs clean, 72 addresses, 2163 keys, 0 console
+             errors. node ops/audit.mjs --id=ux3 78 findings (0 P0, 37 P1, 41 P2)
+             before, 78 findings (0 P0, 37 P1, 41 P2) after.
+Mutation     showModal() replaced by setAttribute("open") — 12 passed, 7 failed,
+             under "never land on a control behind the overlay" and "a control
+             behind the overlay cannot take focus". The tag name is not what does
+             the work.
+Both halves  Single-half by nature: three elements of chrome, one stylesheet and
+             the client code that opens them. No action added, removed or reshaped.
+Gates        parity 0 P0 0 P1 · drift 16 P1 · coverage 265 P1 · placeholders 2 P1 ·
+             inplace 6 P1 · portready clean · security clean · render clean — every
+             one unchanged from the baseline.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/css/intranet.css | 19 ++++++++
+ repo/assets/js/app.js        | 84 +++++++++++++++++++++++-------------
+ repo/index.html              | 26 ++++++++---
+ 3 files changed, 94 insertions(+), 35 deletions(-)
+
+diff --git a/repo/assets/css/intranet.css b/repo/assets/css/intranet.css
+index 3cb3747..4d609ba 100644
+--- a/repo/assets/css/intranet.css
++++ b/repo/assets/css/intranet.css
+@@ -466,6 +466,25 @@ body.el-editing .area-card.dir-card .area-more::after{display:none}
+ .ann-toggle{margin:2px 0 8px}
+ 
+ .popup-ov{position:fixed;inset:0;background:rgba(57,55,55,.5);z-index:80;display:flex;align-items:center;justify-content:center;padding:var(--s4)}
++/* A11Y-003 — WHAT A <dialog> BRINGS WITH IT, UNDONE. #search-ov, #popup-ov and #spot-ov
++   became native <dialog>s so showModal() makes the rest of the page inert. The user-agent
++   sheet then applies to them: `width:fit-content;height:fit-content;margin:auto;border:solid;
++   max-width:calc(100% - 6px - 2em)` would shrink a full-viewport overlay to a bordered box in
++   the middle of the screen, and `color:CanvasText` would stop the two boxes inheriting the
++   page's ink. Author rules beat the UA sheet at ANY specificity, which is also why the
++   `:not([open])` rule below is needed: `.popup-ov{display:flex}` would otherwise paint a
++   CLOSED dialog. `.hide{display:none !important}` still wins over both and is what the gates
++   read.
++   THE SCRIM STAYS ON THE ELEMENT, NOT ON ::backdrop. Each overlay already paints its own —
++   and the walkthrough deliberately paints none, because its dim is four panels around the lit
++   rectangle and a backdrop over the whole viewport would dim the one thing it exists to light
++   (measured 24 Aug 2026: the spotlit field came back at 155/155/155, the same as unlit). So
++   the backdrop is transparent for all three and every pixel is the one that shipped. */
++dialog.popup-ov,dialog.search-ov{
++  width:auto;height:auto;max-width:none;max-height:none;margin:0;border:0;color:inherit;overflow:visible
++}
++dialog.popup-ov:not([open]),dialog.search-ov:not([open]){display:none}
++dialog.popup-ov::backdrop,dialog.search-ov::backdrop{background:transparent}
+ .popup-box{background:var(--white);border-radius:var(--radius);max-width:520px;width:100%;padding:var(--s5) var(--s5) var(--s5);position:relative;box-shadow:var(--shadow-lift)}
+ .popup-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:transparent;cursor:pointer;color:var(--muted)}
+ .popup-x .ic{margin:0}
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 3f0c509..273f0b6 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -11937,6 +11937,13 @@
+        its click handler travels with it rather than being wired onto a static
+        element that no longer exists. */
+     document.getElementById("search-close").addEventListener("click", closeSearch);
++    /* A11Y-003 — both overlays are native <dialog>s, so every close request routes back
++       through the closer that already exists rather than the browser closing them behind
++       its back. The Escape handler below is left exactly as it was: it fires first, on the
++       document, and closes whichever is up; `cancel` is the backstop for a close request
++       that does not come from that key. */
++    wireNativeDialog(document.getElementById("search-ov"), closeSearch);
++    wireNativeDialog(document.getElementById("popup-ov"), closePopup);
+     document.getElementById("search-ov").addEventListener("click", function (e) { if (e.target === e.currentTarget) closeSearch(); });
+     document.getElementById("search-in").addEventListener("input", function (e) { paintSearch(e.target.value); });
+     document.addEventListener("keydown", function (e) {
+@@ -12674,9 +12681,11 @@
+        about. Every navigation reaches this line before anything renders, and a dialog a route
+        opens for itself is opened after it — so a deep link still lands with its pop-up up.
+ 
+-       <dialog> ONLY, AND NOT ONE THAT SAYS IT BELONGS TO THE ARRIVAL. The three .popup-ov
+-       overlays have their own lifecycles — the tour opens after a route change, on purpose —
+-       and closing them here would fight them. The starting-password prompt is the one dialog
++       <dialog> ONLY, AND NOT ONE THAT SAYS IT BELONGS TO THE ARRIVAL. The three overlays that
++       used to be exempt by being divs — search, the announcement pop-up and the walkthrough —
++       are <dialog>s since A11Y-003 and would be swept from here, so they carry data-route-safe
++       in index.html for the reason that always applied: they have their own lifecycles, and the
++       walk opens itself after a route change on purpose. The starting-password prompt is the one dialog
+        that is deliberately raised BY a navigation (sign-in sets the hash, then shows it), and
+        `location.hash = …` runs this function twice — once directly, once from the hashchange
+        it fires — so without an opt-out the second pass closed the prompt a member had been
+@@ -13838,21 +13847,38 @@
+       s.text = (s.title + " " + s.sub).toLowerCase();
+     });
+   }
+-  /* Keep Tab inside an open dialog and hand focus back to where it came from —
+-     without this a keyboard user tabs into the page behind the overlay. */
++  /* A11Y-003, 3 September 2026 — THE HAND-ROLLED TAB TRAP IS GONE, AND showModal() DOES IT.
++     trapTab() wrapped Tab at the first and last control of an overlay, which kept Tab inside
++     #search-ov and #popup-ov and did nothing at all for #spot-ov, which never called it: the
++     probe measured twelve Tabs out of twelve landing on #btn-edit, on <body> and on the skip
++     link. It could not do the other half of "modal" either — a control behind all three still
++     took focus, because a class-toggled div cannot make a document inert.
++
++     Deleted rather than left beside the native trap: two mechanisms answering one question is
++     the second copy this repository keeps paying for, and the one that stays is the one the
++     platform maintains. FOCUS_RETURN stays, because <dialog> restores focus only to whatever
++     had it at showModal() time and this site returns it to the control that OPENED the
++     overlay, which is not always the same element. */
+   var FOCUS_RETURN = null;
+-  function trapTab(ov) {
+-    if (ov._trap) return;
+-    ov._trap = function (e) {
+-      if (e.key !== "Tab" || ov.classList.contains("hide")) return;
+-      var f = [].slice.call(ov.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])'))
+-        .filter(function (el) { return el.offsetParent !== null; });
+-      if (!f.length) return;
+-      var first = f[0], last = f[f.length - 1];
+-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+-    };
+-    ov.addEventListener("keydown", ov._trap);
++  /* ONE DOOR OUT. A <dialog> closes itself on Escape and on any other close request without
++     going through closeDialog(), so the `hide` class every gate and clearOverlays() read would
++     drift out of step with [open]. `cancel` is prevented and the overlay's OWN closer runs
++     instead — the pop-up still records that it was seen, the walk still puts the person back
++     on the page it picked them up from — and `close` is the backstop that keeps `hide` true
++     whatever did the closing. */
++  function wireNativeDialog(ov, closer) {
++    if (!ov || ov._native) return;
++    ov._native = true;
++    ov.addEventListener("cancel", function (e) { e.preventDefault(); closer(); });
++    ov.addEventListener("close", function () { ov.classList.add("hide"); });
++  }
++  function showModalOv(ov) {
++    if (!ov || !ov.showModal) return;
++    if (!ov.open) { try { ov.showModal(); } catch (e) { ov.setAttribute("open", ""); } }
++  }
++  function closeModalOv(ov) {
++    if (!ov) return;
++    if (ov.close && ov.open) { try { ov.close(); } catch (e) { ov.removeAttribute("open"); } }
+   }
+   /* ------------------------------------------------- EVERY OVERLAY KEEPS YOUR PLACE ON THE PAGE
+      His report, 1 August 2026, about the resource details: "Everytime you click on additional
+@@ -13881,11 +13907,12 @@
+     FOCUS_RETURN = document.activeElement;
+     DLG_Y = window.pageYOffset || 0;
+     ov.classList.remove("hide");
+-    trapTab(ov);
++    showModalOv(ov);
+     if (focusEl) focusEl.focus({ preventScroll: true });
+     window.scrollTo(0, DLG_Y);
+   }
+   function closeDialog(ov) {
++    closeModalOv(ov);
+     ov.classList.add("hide");
+     if (FOCUS_RETURN && FOCUS_RETURN.focus && document.contains(FOCUS_RETURN)) {
+       FOCUS_RETURN.focus({ preventScroll: true });
+@@ -15146,7 +15173,7 @@
+     markWalkDone();
+     walkFlag("open");
+     var ov = document.getElementById("spot-ov");
+-    if (ov) ov.classList.remove("hide");
++    if (ov) { ov.classList.remove("hide"); showModalOv(ov); }
+     walkGo(0);
+   }
+   function walkOnHome() {
+@@ -15278,11 +15305,11 @@
+     clearTimeout(WALK.timer);
+     walkFlag(null);
+     WALK.waiting = false;
+-    if (!WALK.on) { if (ov) ov.classList.add("hide"); return; }
++    if (!WALK.on) { if (ov) { closeModalOv(ov); ov.classList.add("hide"); } return; }
+     WALK.on = false;
+     WALK.el = null;
+     document.querySelectorAll(".spot-lit").forEach(function (n) { n.classList.remove("spot-lit"); });
+-    if (ov) ov.classList.add("hide");
++    if (ov) { closeModalOv(ov); ov.classList.add("hide"); }
+     if (WALK.from && (location.hash || "#/home") !== WALK.from) location.hash = WALK.from;
+   }
+   function wireWalk() {
+@@ -15298,14 +15325,13 @@
+       if (WALK.i > 0) walkGo(WALK.i - 1);
+     });
+     document.getElementById("spot-skip").addEventListener("click", closeWalk);
+-    /* Escape closes it — D14 names this one behaviour explicitly. Bound on the
+-       document because this overlay is a div rather than a <dialog>, so it gets
+-       no `cancel` event of its own, and guarded on the walk being open so it
+-       cannot swallow Escape from anything else on the page. */
+-    document.addEventListener("keydown", function (e) {
+-      if (e.key !== "Escape" || !WALK.on) return;
+-      e.stopPropagation(); closeWalk();
+-    }, true);
++    /* Escape closes it — D14 names this one behaviour explicitly. It is the <dialog>'s own
++       `cancel` now (A11Y-003): the document-level capture listener that used to do this was
++       here only because "this overlay is a div rather than a <dialog>, so it gets no `cancel`
++       event of its own", and that sentence stopped being true when it became one. The
++       preventDefault matters — closeWalk() is what puts the person back on the page the walk
++       picked them up from, and letting the browser close the dialog first would skip it. */
++    wireNativeDialog(ov, closeWalk);
+     /* The backdrop closes it, which is the gesture everybody tries first. */
+     ov.addEventListener("click", function (e) { if (e.target === ov) closeWalk(); });
+     window.addEventListener("resize", walkPlace);
+diff --git a/repo/index.html b/repo/index.html
+index 77b172f..2362d80 100644
+--- a/repo/index.html
++++ b/repo/index.html
+@@ -311,7 +311,21 @@
+      very first parse. -->
+ <main id="view" class="page" tabindex="-1"></main>
+ 
+-<div id="search-ov" class="search-ov hide" role="dialog" aria-modal="true" aria-label="Search">
++<!-- A11Y-003, 3 September 2026 — THE THREE OVERLAYS ARE NATIVE <dialog>s NOW.
++     All three said role="dialog" aria-modal="true" and none of them was modal: the
++     walkthrough had no trap at all (measured: twelve Tabs from inside #spot-ov landed
++     on #btn-edit, on <body> and on the skip link, twelve times out of twelve), and
++     search and the announcement pop-up kept Tab in with a hand-rolled wrapper while a
++     control behind them still took focus. showModal() is the only thing that makes the
++     rest of the document inert, and it brings Escape and the top layer with it.
++     WHAT IS KEPT, DELIBERATELY: the `hide` class. gates/render.mjs, gates/ux3.mjs,
++     gates/editing.mjs, gates/quiz.mjs, gates/rules.mjs, gates/skeleton.mjs,
++     ops/suite_search.mjs and ops/override_keys.mjs all ask `#spot-ov:not(.hide)`, and
++     clearOverlays() sweeps `.popup-ov:not(.hide)`. openDialog()/closeDialog() and the
++     `close` listener keep the class in step with [open], so those readers are unchanged.
++     data-route-safe is on all three for the reason route()'s own comment already gives:
++     they have their own lifecycles, and the walk opens itself AFTER a route change. -->
++<dialog id="search-ov" class="search-ov hide" aria-modal="true" aria-label="Search" data-route-safe>
+   <div class="search-box">
+     <div class="search-top">
+       <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+@@ -321,16 +335,16 @@
+     </div>
+     <div id="search-results" class="search-results"></div>
+   </div>
+-</div>
++</dialog>
+ 
+-<div id="popup-ov" class="popup-ov hide" role="dialog" aria-modal="true" aria-labelledby="popup-title">
++<dialog id="popup-ov" class="popup-ov hide" aria-modal="true" aria-labelledby="popup-title" data-route-safe>
+   <div class="popup-box">
+     <button type="button" id="popup-close" class="popup-x" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+     <h2 id="popup-title"></h2>
+     <div id="popup-body"></div>
+     <button type="button" id="popup-ok" class="btn btn-primary"><span data-edit="chrome:popupok">OK</span></button>
+   </div>
+-</div>
++</dialog>
+ 
+ 
+ <!-- ARRANGE YOUR CARDS — Home batch 4, D12, 14 August 2026.
+@@ -401,7 +415,7 @@
+      WHAT IS RECORDED is one date against the account, written when the walk
+      OPENS. His ruling, 24 August 2026. Nothing here records what anybody
+      opened, and the walk stays reachable from My Account and from Help. -->
+-<div id="spot-ov" class="popup-ov spot-ov hide" role="dialog" aria-modal="true" aria-labelledby="spot-title">
++<dialog id="spot-ov" class="popup-ov spot-ov hide" aria-modal="true" aria-labelledby="spot-title" data-route-safe>
+   <div class="spot-dim" id="spot-dim-t" aria-hidden="true"></div>
+   <div class="spot-dim" id="spot-dim-b" aria-hidden="true"></div>
+   <div class="spot-dim" id="spot-dim-l" aria-hidden="true"></div>
+@@ -417,7 +431,7 @@
+       <button type="button" id="spot-next" class="btn btn-primary"><span></span></button>
+     </div>
+   </div>
+-</div>
++</dialog>
+ 
+ <!-- The host Edit control. The editing bar, toolbars and panels come from
+      assets/js/editor.js (the edit-layer runtime) once this is pressed. -->
+-- 
+2.43.0
+

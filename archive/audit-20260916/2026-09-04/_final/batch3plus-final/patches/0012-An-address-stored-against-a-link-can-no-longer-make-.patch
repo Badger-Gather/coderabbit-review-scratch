@@ -1,0 +1,141 @@
+From d99ea1ba9b2c0e5d7acec7f875b162503eed1fc4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 17:48:16 +0000
+Subject: [PATCH 12/92] An address stored against a link can no longer make a
+ tile on the Links page run something when a member clicks it.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+R-14. The five places the Links page paints an address wrote `href="' + esc(url) + '"` straight
+out of the link registry. `esc()` is an ESCAPER, not an allow-list: it makes a value safe to sit
+inside an attribute and says nothing about what the attribute then does, so
+`javascript:alert(1)` survives it unchanged and runs on click. Every signed-in member opens this
+page.
+
+All five now go through safeCardHref(), the one function this site already has for the
+question — http, https, mailto, or an address inside this one page — and a value it will not
+allow is drawn as PLAIN TEXT instead of as a link, with the outward arrow left off. That is
+exactly what areaCardHTML() has done since SEC-007, two thousand lines up. A dead link that
+reads as words is a director's mistake to see and fix; a live one is a member's browser running
+somebody else's instruction. The five: the tile itself, a fold's title, a child inside a fold,
+the pinned row on the List view, and the A-Z index.
+
+The save rule already refuses this. `adminSaveLinks` answers "Row 1 needs an id, a label, and an
+address starting with https:// or mailto:." — measured on the first run of the probe below,
+which is why the probe puts the value in the store directly. The sink has to be safe anyway: a
+value can arrive from a migration, a restored backup, an importer written next year, or a save
+rule somebody loosens, and SEC-007's argument is that a rule enforced only at the door stops
+working the day somebody opens a window.
+
+Single half by nature: one renderer. No action added, removed or reshaped.
+
+Reproduced: out/batch3/probes/item12_linkhref.mjs writes the SHIPPED registry into the demo
+store with two of the entries the page actually draws pointed at `javascript:alert(1)` and
+`data:text/html,<script>…`, reloads, and reads every anchor on both views. With the five sinks
+back on the bare value — 9 passed, 4 failed, the page carrying live
+`javascript:alert(1)` and `data:text/html,<script>alert(1)</script>` hrefs in Board and in List.
+After: 13 passed, 0 failed — no dangerous href in either view, both entries still on the page as
+plain text, and 24 https and 1 mailto still drawn as links (51 and 1 on the List view).
+gates/render.mjs: no findings, 2167 keys, none carrying two texts.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/app.js | 45 ++++++++++++++++++++++++++++++-------------
+ 1 file changed, 32 insertions(+), 13 deletions(-)
+
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 2d488e3..ce9689c 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -20171,6 +20171,17 @@
+ 
+   function renderLinks(m, back) {
+     var d = DATA.modules[m.id] || {};
++    /* R-14, 3 September 2026 \u2014 EVERY ADDRESS ON THIS PAGE GOES THROUGH THE ONE SAFE-HREF
++       FUNCTION. The five sinks below wrote `href="' + esc(url) + '"` straight out of the link
++       registry, and `esc()` is an ESCAPER, not an allow-list: it makes a value safe to sit in an
++       attribute and says nothing about what the attribute then does. `javascript:alert(1)`
++       survives escaping unchanged and runs on click. Any director can write that value \u2014
++       adminSaveLinks is tier `admin` \u2014 and every signed-in member opens this page.
++       safeCardHref() is the site's answer and has been since SEC-007: http, https, mailto, or an
++       address inside this one page. Anything else resolves to "" and the tile is drawn as PLAIN
++       TEXT rather than as a link, which is what areaCardHTML() already does two thousand lines
++       up. A dead link that reads as words is a director's mistake to see and fix; a live one is
++       a member's browser running somebody else's instruction. */
+     var VIEW_KEY = "links:view";
+     var view = (PREFS && PREFS[VIEW_KEY]) || d.defaultView || "board";
+     if (view !== "list") view = "board";
+@@ -20212,25 +20223,30 @@
+       var head = '<div class="lk-tile-top"><span class="lk-tile-ic">' + icon(it.icon || "i-link") + "</span>";
+       var addr = short ? '<p class="lk-tile-s" data-nostamp>' + esc(short) + "</p>" : "";
+       if (!kids.length) {
+-        return '<a class="lk-tile ' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener"' +
++        var leafHref = safeCardHref(url), leafTag = leafHref ? "a" : "div";
++        return "<" + leafTag + ' class="lk-tile ' + cls + '"' +
++          (leafHref ? ' href="' + esc(leafHref) + '" target="_blank" rel="noopener"' : "") +
+           ' data-block="link:' + esc(it.id) + '"' + step + ">" + head +
+           '<h3 class="lk-tile-t">' + ed(eid, title, "span") + "</h3>" +
+-          '<span class="lk-tile-go">' + icon("i-ext") + "</span></div>" + addr + "</a>";
++          (leafHref ? '<span class="lk-tile-go">' + icon("i-ext") + "</span>" : "") +
++          "</div>" + addr + "</" + leafTag + ">";
+       }
+       /* A tile carrying a fold is a DIV and its title carries the link: a <details> inside an
+          <a> is not operable, and a whole-tile link swallows the summary's click. */
+       return '<div class="lk-tile ' + cls + '" data-block="link:' + esc(it.id) + '"' + step + ">" +
+-        head + (url
+-          ? '<h3 class="lk-tile-t"><a href="' + esc(url) + '" target="_blank" rel="noopener">' +
++        head + (safeCardHref(url)
++          ? '<h3 class="lk-tile-t"><a href="' + esc(safeCardHref(url)) + '" target="_blank" rel="noopener">' +
+             ed(eid, title, "span") + '</a></h3><span class="lk-tile-go">' + icon("i-ext") + "</span>"
+           : '<h3 class="lk-tile-t">' + ed(eid, title, "span") + "</h3>") + "</div>" + addr +
+         '<details class="lk-inside"><summary>' +
+         esc(edf("links:inside", "{n} inside", { n: kids.length })) +
+         '<span class="lk-chev">' + icon("i-arrow-down") + "</span></summary>" +
+         '<div class="lk-kids">' + kids.map(function (c) {
+-          return '<a class="lk-kid" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
+-            icon("i-ext") + ed("links:item:" + c.id + ":label", c.label, "span") +
+-            '<span class="lk-kid-s" data-nostamp>' + esc(c.short || "") + "</span></a>";
++          var kidHref = safeCardHref(c.url), kidTag = kidHref ? "a" : "span";
++          return "<" + kidTag + ' class="lk-kid"' +
++            (kidHref ? ' href="' + esc(kidHref) + '" target="_blank" rel="noopener"' : "") + ">" +
++            (kidHref ? icon("i-ext") : "") + ed("links:item:" + c.id + ":label", c.label, "span") +
++            '<span class="lk-kid-s" data-nostamp>' + esc(c.short || "") + "</span></" + kidTag + ">";
+         }).join("") + "</div></details></div>";
+     }
+     function grid(list, off) {
+@@ -20316,8 +20332,10 @@
+         var pins = forTeam(myKey).filter(function (it) { return !it.group && !hiddenOf(it); });
+         h += '<section class="lk-pins ' + linkCls(myKey) + '"><h2>' + esc(linkTeamName(myKey)) + "</h2>" +
+           (pins.length ? pins.map(function (it) {
+-            return '<a class="lk-pin" href="' + esc(urlOf(it)) + '" target="_blank" rel="noopener">' +
+-              icon("i-pin") + esc(titleOf(it)) + "</a>";
++            var pinHref = safeCardHref(urlOf(it)), pinTag = pinHref ? "a" : "span";
++            return "<" + pinTag + ' class="lk-pin"' +
++              (pinHref ? ' href="' + esc(pinHref) + '" target="_blank" rel="noopener"' : "") + ">" +
++              icon("i-pin") + esc(titleOf(it)) + "</" + pinTag + ">";
+           }).join("")
+             : '<span class="lk-count">' + edb("links:noneForTeam", "No links belong to this team yet.") + "</span>") +
+           "</section>";
+@@ -20326,12 +20344,13 @@
+       h += '<div class="lk-paper" id="lk-ixbox">' + flat().map(function (r) {
+         var L = String(r.t).charAt(0).toUpperCase(), pre = "";
+         if (L !== letter) { letter = L; pre = '<p class="lk-letter" data-nostamp>' + esc(L) + "</p>"; }
+-        return pre + '<a class="lk-ix ' + linkCls(r.own) + '" href="' + esc(r.u) +
+-          '" target="_blank" rel="noopener" data-lt="' +
+-          esc(((r.t || "") + " " + (r.s || "")).toLowerCase()) + '">' +
++        var ixHref = safeCardHref(r.u), ixTag = ixHref ? "a" : "span";
++        return pre + "<" + ixTag + ' class="lk-ix ' + linkCls(r.own) + '"' +
++          (ixHref ? ' href="' + esc(ixHref) + '" target="_blank" rel="noopener"' : "") +
++          ' data-lt="' + esc(((r.t || "") + " " + (r.s || "")).toLowerCase()) + '">' +
+           '<span class="lk-ix-dot"></span>' +
+           ed("links:item:" + r.id + ":label", r.t, "span", "lk-ix-t") +
+-          '<span class="lk-ix-s" data-nostamp>' + esc(r.s) + "</span></a>";
++          '<span class="lk-ix-s" data-nostamp>' + esc(r.s) + "</span></" + ixTag + ">";
+       }).join("") + '<div class="lk-key" data-nostamp>' +
+         LINK_ORDER.concat(["everyone"]).map(function (k) {
+           return '<span class="lk-keyitem ' + linkCls(k) + '"><span class="lk-ix-dot"></span>' +
+-- 
+2.43.0
+

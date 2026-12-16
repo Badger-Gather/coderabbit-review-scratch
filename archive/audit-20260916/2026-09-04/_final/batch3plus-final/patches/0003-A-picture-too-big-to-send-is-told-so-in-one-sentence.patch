@@ -1,0 +1,172 @@
+From ed989ac468a80862a76f52427ac3391a2fe05869 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 16:33:06 +0000
+Subject: [PATCH 03/92] A picture too big to send is told so in one sentence
+ instead of being read into the server first.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+SEC-003. `dispatch` read the whole request body and handed it to JSON.parse before it knew
+whether the caller was signed in — no ceiling of any kind. Anything between the largest
+thing this site stores and Netlify's own 6 MB edge cap was fully read and fully parsed.
+
+One megabyte, and the number comes from what the site sends: the largest legitimate body is
+a roster CSV or a picture, and netlify/lib/store.mjs caps a picture at IMG_MAX_CHARS =
+260,000 base64 characters — about 254 KB. A megabyte is four times that. The platform's own
+6 MB cap is written beside it, with what it means: above 6 MB the edge answers and nobody
+ever sees a sentence this site wrote, which is the reason to have a ceiling of our own
+rather than a reason to set it at six.
+
+Checked twice and neither check parses: `content-length` before a byte is read, and the
+decoded text — in bytes, not UTF-16 units — before JSON.parse, because a chunked request
+declares no length. The refusal is 413 with the ordinary `{ok:false,error}` body, so the
+client shows the sentence exactly as it shows every other refusal.
+
+Single half by nature: this is a property of the HTTP endpoint, and the Mock is a function
+call in the same page with no request and no body. No action added, removed or reshaped.
+
+Reproduced: three new cases in ops/suite_safety.mjs against ops/dev.mjs with the two checks
+removed — 146 passed, 2 failed. The 2 MB body is deliberately invalid JSON, and it came back
+"Unknown action.": the parse-failure branch, which is the proof it was read and parsed.
+After: 148 passed, 0 failed, the same body answered in the ceiling's own words, a 900 KB
+body still reaching the router, and an event carrying a picture at the site's 254 KB cap
+still saving.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/functions/api.mjs | 47 ++++++++++++++++++++++++++++++++++++++-
+ ops/suite_safety.mjs      | 42 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 88 insertions(+), 1 deletion(-)
+
+diff --git a/netlify/functions/api.mjs b/netlify/functions/api.mjs
+index 6acc5df..6875f2d 100644
+--- a/netlify/functions/api.mjs
++++ b/netlify/functions/api.mjs
+@@ -97,8 +97,35 @@ const MSG = {
+   netFlood:   LOGIN_FLOOD_MSG,
+   geo:        "Sign-in is available only from within the United States. If you're traveling, contact a director.",
+   accept:     "Please read and agree to the privacy notice and terms before continuing.",
++  /* SEC-003 — see BODY_MAX_BYTES below. Failed action, then the way out, and it names the one
++     thing a member is realistically holding when they meet it. */
++  tooBig:     "That was too large to send. If you were adding a photo, try a smaller one.",
+ };
+ 
++/* ---------- how much this endpoint will read ----------
++ *
++ * SEC-003, 3 September 2026. `dispatch` parsed `await req.text()` with no ceiling at all: a
++ * caller could hand this function any number of megabytes and the function would read every
++ * byte into memory and then hand them to JSON.parse — the two most expensive things it can
++ * do — before it had decided whether the caller was even signed in.
++ *
++ * ONE MEGABYTE, and the number comes from what the site actually sends. The largest legitimate
++ * body is one of two things: a roster CSV, which is a few hundred rows of text, or a picture,
++ * which netlify/lib/store.mjs caps at IMG_MAX_CHARS = 260,000 base64 characters (about 190 KB
++ * of image). A megabyte is roughly four times the largest picture this site will store and far
++ * more than any roster it has seen, so nothing real is near it.
++ *
++ * THE PLATFORM'S OWN CAP IS 6 MB. Netlify refuses a request body larger than that at the edge,
++ * with a platform error page rather than anything this site wrote — so above 6 MB nobody ever
++ * sees a sentence from here. That is the reason this ceiling is worth having and not a reason
++ * to set it at 6 MB: between 260 KB and 6 MB the function was doing all the work.
++ *
++ * CHECKED TWICE, AND NEITHER CHECK PARSES. `content-length` is what a browser and every
++ * ordinary client sends, and testing it costs nothing and happens before a single byte is
++ * read. A chunked request carries no `content-length`, so the same ceiling is applied to the
++ * text once it has been read — still before JSON.parse, which is where the real cost is. */
++const BODY_MAX_BYTES = 1024 * 1024;
++
+ const MIN_PASSWORD_LEN = 8;
+ 
+ /* ---------- helpers carried across ---------- */
+@@ -735,9 +762,27 @@ async function dispatch(req, context) {
+     return json({ ok: false, error: MSG.unknown }, 405);
+   }
+ 
++  /* SEC-003 — the ceiling, before the body is read. See BODY_MAX_BYTES above. */
++  const declared = Number(req.headers.get("content-length") || 0);
++  if (Number.isFinite(declared) && declared > BODY_MAX_BYTES) {
++    return json({ ok: false, error: MSG.tooBig }, 413);
++  }
++
+   let body = {};
++  let text = "";
++  try {
++    text = (await req.text()) || "{}";
++  } catch {
++    return json({ ok: false, error: MSG.unknown });
++  }
++  /* The same ceiling for a request that declared no length. Still before JSON.parse, and
++     measured in BYTES like the header it stands in for — `text.length` counts UTF-16 units,
++     which is a different number for every character outside ASCII. */
++  if (Buffer.byteLength(text, "utf8") > BODY_MAX_BYTES) {
++    return json({ ok: false, error: MSG.tooBig }, 413);
++  }
+   try {
+-    body = JSON.parse((await req.text()) || "{}");
++    body = JSON.parse(text);
+   } catch {
+     return json({ ok: false, error: MSG.unknown });
+   }
+diff --git a/ops/suite_safety.mjs b/ops/suite_safety.mjs
+index 05e9333..22b1879 100644
+--- a/ops/suite_safety.mjs
++++ b/ops/suite_safety.mjs
+@@ -32,6 +32,8 @@ import { csvCell } from "../netlify/lib/csv.mjs";
+    and a suite that retyped either would go on passing after somebody changed the rule. */
+ import { LIMITS, LOGIN_FLOOD_MSG } from "../netlify/lib/ratelimit.mjs";
+ import { LOCKOUT_FAILURES, LOCKOUT_WINDOW_MIN } from "../netlify/lib/auth.mjs";
++/* And the picture cap, so "the biggest real save there is" stays the biggest real save. */
++import { IMG_MAX_CHARS } from "../netlify/lib/store.mjs";
+ 
+ const HERE = path.dirname(url.fileURLToPath(import.meta.url));
+ const SITE = process.env.SITE || "http://127.0.0.1:8888";
+@@ -1304,4 +1306,44 @@ check("and the lock holds against the right password, as it always did",
+       lockedRight && lockedRight.ok === false && lockedRight.error === MSG_LOCKED,
+       JSON.stringify(lockedRight).slice(0, 160));
+ 
++/* ==========================================================================================
++   HOW MUCH THIS ENDPOINT WILL READ. SEC-003, 3 September 2026.
++
++   `dispatch` read the whole body and handed it to JSON.parse before it knew whether the caller
++   was signed in. The ceiling is one megabyte, checked against `content-length` before a byte is
++   read and against the text before it is parsed.
++
++   THE 2 MB BODY IS DELIBERATELY NOT VALID JSON, and that is the assertion. An oversized body
++   that reached the parser would come back with "Unknown action." — the parse-failure branch —
++   so getting the ceiling's own sentence instead is what proves the parse never happened.
++   ========================================================================================== */
++await signIn(SUPER, SUPER_PW);
++const TOO_BIG = "{" + "x".repeat(2 * 1024 * 1024);
++const oversize = await apiRaw(TOO_BIG);
++check("a two-megabyte body is refused",
++      oversize && oversize.ok === false && /too large to send/.test(oversize.error || ""),
++      JSON.stringify(oversize).slice(0, 200));
++check("and it is refused WITHOUT being parsed",
++      oversize && oversize.error !== "Unknown action.",
++      JSON.stringify((oversize || {}).error));
++
++/* AND THE CEILING DOES NOT BITE ANYTHING REAL. Just under a megabyte still reaches the router,
++   which answers about the action rather than about the size. */
++const underCeiling = await apiRaw(JSON.stringify({ action: "notAnAction", pad: "p".repeat(900 * 1024) }));
++check("a body just under the ceiling still reaches the router",
++      underCeiling && underCeiling.error === "Unknown action.",
++      JSON.stringify(underCeiling).slice(0, 160));
++
++/* A PICTURE AT THE SIZE THIS SITE ACTUALLY STORES. IMG_MAX_CHARS is the largest image any
++   action will accept — imported rather than retyped — so this is the biggest real save there
++   is, and it must be nowhere near the ceiling. */
++const bigImage = "data:image/jpeg;base64," + "A".repeat(IMG_MAX_CHARS - "data:image/jpeg;base64,".length);
++const withPhoto = await api("adminSaveEvent", {
++  event: { name: "Body Ceiling Craft Night", date: "2026-11-11", type: "Social",
++           location: "Union South", whoFor: "Everyone", start: "18:00",
++           image: bigImage, imageAlt: "A picture of the craft table" } });
++check(`an event carrying a picture at this site's own ${Math.round(IMG_MAX_CHARS / 1024)} KB cap still saves`,
++      withPhoto && withPhoto.ok === true,
++      `body was ${Math.round(bigImage.length / 1024)} KB of image — ${JSON.stringify(withPhoto).slice(0, 160)}`);
++
+ console.log(`\n${pass} passed, ${fail} failed\n`);
+-- 
+2.43.0
+

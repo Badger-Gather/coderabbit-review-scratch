@@ -1,0 +1,202 @@
+From a42e34fa14e2d82122bdd8eeb61ff49306cdb1a7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 19:18:14 +0000
+Subject: [PATCH 18/92] A step ribbon's label is readable on every training
+ track, including the two whose colour is pale.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A11Y-003. `.step-ribbon` painted its label in `--white`, and on a training track `--acc`
+is data: the module file's own `dot`. Two authored bands are pale, so the ribbon read
+1.79:1 on #E1BF4B and 2.79:1 on #A99A6F — both far under the 4.5:1 AA floor that applies
+at 14.4px/700. Two more in the set are close (#33A093 3.19, #7AAAC6 2.50).
+
+The hue is kept and the text moves. `--acc-on` resolves to `--ink-on-acc` (white) for
+every component; `accOnVar(hex)` in app.js measures the WCAG luminance at the three
+places a data hue becomes inline CSS — the training step card, the module wrapper and
+the home directory card — and emits `--acc-on:var(--ink-on-acc-light)` only when white
+would fail. `--ink-on-acc-light` is #262423, measured over every authored band, not the
+two that were reported: 4.85 on #33A093 · 5.55 on #A99A6F · 6.18 on #7AAAC6 · 7.59 on
+#98BAD5 · 8.65 on #E1BF4B. `--ink` (#393737) was tried first and reaches only 4.25 on
+#A99A6F, which is why this is its own token.
+
+A finished ribbon is white on the done green whatever its card's accent is, so
+`.step-ribbon.is-done` restates `--ink-on-acc` and does not inherit the dark ink.
+
+Reproduced and proved by out/batch3/probes/item18_ribbon.mjs, which walks every address
+in gates/routes.json at 1280 and 390, finds every `.step-ribbon` in the tree, resolves
+the ground by climbing to the first opaque ancestor, and measures:
+
+  before  out/batch3/logs/item18-before.txt   5 passed, 3 failed
+          1.79:1 rgb(255,255,255) on rgb(225,191,75) — "Step 5" #/module/compliance
+          2.79:1 rgb(255,255,255) on rgb(169,154,111) — "Step 7" #/module/compliance
+          both at 1280 and at 390 — batch 2's numbers exactly
+
+  after   out/batch3/logs/item18-after.txt    8 passed, 0 failed
+          24 distinct ribbon paintings across 72 addresses, worst 4.88:1
+          the two pale bands now 5.55:1 and 8.65:1 in rgb(38,36,35)
+          and still exactly rgb(169,154,111) and rgb(225,191,75) — the hue did not move
+
+The done state has no fixture in the demo store, so the probe drives it: it finds a
+ribbon on a pale card, records the ink, adds `is-done`, and reads the computed style
+back. Before the fix that control fails (the ink was already white, so there is nothing
+to distinguish); after it, the ribbon goes rgb(38,36,35) → rgb(255,255,255) on
+rgb(44,91,66).
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/css/intranet.css |  8 +++++-
+ repo/assets/css/tokens.css   | 20 +++++++++++++++
+ repo/assets/js/app.js        | 48 ++++++++++++++++++++++++++++++++++--
+ 3 files changed, 73 insertions(+), 3 deletions(-)
+
+diff --git a/repo/assets/css/intranet.css b/repo/assets/css/intranet.css
+index 9a4c33c..82abfde 100644
+--- a/repo/assets/css/intranet.css
++++ b/repo/assets/css/intranet.css
+@@ -5406,7 +5406,7 @@ h1 + .res-urgent{ margin-top: .5rem; }
+    is not decorative and is not hidden from a reader. 34px is the preview's height and is
+    correct: this is a label,not a control,so the 44px target floor does not reach it. */
+ .step-ribbon{position:absolute;left:-10px;top:var(--s4);z-index:2;display:inline-flex;align-items:center;
+-  gap:7px;min-height:34px;padding:0 var(--s4) 0 var(--s3);background:var(--acc);color:var(--white);
++  gap:7px;min-height:34px;padding:0 var(--s4) 0 var(--s3);background:var(--acc);color:var(--acc-on);
+   font:700 var(--fs-4) var(--font-body);letter-spacing:.07em;text-transform:uppercase;
+   clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%);
+   filter:drop-shadow(0 2px 3px rgba(57,55,55,.22))}
+@@ -5415,7 +5415,13 @@ h1 + .res-urgent{ margin-top: .5rem; }
+ /* the fold — a darker wedge tucked under the band's left end */
+ .step-ribbon::after{content:"";position:absolute;left:0;bottom:-8px;width:10px;height:8px;
+   background:var(--acc);filter:brightness(.62);clip-path:polygon(0 0,100% 0,100% 100%)}
++/* A11Y-003 — A DONE RIBBON IS ALWAYS WHITE ON GREEN, and the colour has to be said here.
++   The band is --done-green (7.83:1 on white) whatever the card's accent is, so a card whose
++   accent is pale — and which therefore carries --acc-on: the dark ink — would otherwise paint
++   the tick in that ink on dark green, at 1.4:1. The state that overrides the background
++   overrides the text with it. */
+ .step-ribbon.is-done,.step-ribbon.is-done::after{background:var(--done-green)}
++.step-ribbon.is-done{color:var(--ink-on-acc)}
+ 
+ /* ---- the card's text column ----
+    The renderer reuses .item-body (1731) as the wrapper,so these are scoped on two classes
+diff --git a/repo/assets/css/tokens.css b/repo/assets/css/tokens.css
+index f57a59b..0ff4743 100644
+--- a/repo/assets/css/tokens.css
++++ b/repo/assets/css/tokens.css
+@@ -121,6 +121,12 @@
+   --tint:var(--own-other-tint);
+   --acc-ink:var(--own-other);   /* the accent used as TEXT. Same value today; a separate name
+                                    so a future "darken accents used as ink" is one edit. */
++  /* A11Y-003 — the text that sits ON the accent, resolved here for the same reason --acc is:
++     a component that lands somewhere with no owner resolves to the readable default rather
++     than to nothing. The seven ownership hues are all dark enough for white (5.42 at the
++     tightest, #A85207), so nothing overrides this; a component whose accent comes from DATA
++     does, inline, when the measurement says white would fail. See --ink-on-acc below. */
++  --acc-on:var(--ink-on-acc);
+   /* --acc-tint is the fourth name in this pair set and it had NO :root home until
+      14 August 2026. Eight rules read it — .mod-head, .step-dot.read, .step-dot.now,
+      the date block, and now the training step card's mark panel — and every one of
+@@ -202,6 +208,20 @@
+   --ink-strong:#4A4644;             /* 9.33 white / 7.88 cream / 7.14 deep — muted where muted is too light */
+   --ink-on-brand:var(--white);
+   --ink-on-dark:var(--white);
++  /* A11Y-003, 3 September 2026 — THE TEXT THAT SITS ON AN ACCENT, and the reason there are two
++     of them. `.step-ribbon` puts its label on `--acc`, and `--acc` is DATA: a module file's own
++     `dot`, not one of the seven ownership hues. Two of those authored bands are pale — the
++     ribbon read 1.79:1 on #E1BF4B and 2.79:1 on #A99A6F in white, both far under AA at
++     14.4px/700 — and two more in the set are close (#33A093 3.19, #7AAAC6 2.50).
++     THE HUE IS KEPT AND THE TEXT MOVES, which is his rule: colour is ownership here. The
++     default is white, and the one place a hue becomes CSS measures it (accOnVar in
++     repo/assets/js/app.js) and switches to the second token when white would fail.
++     #262423 IS MEASURED OVER EVERY AUTHORED BAND, not over the two that were reported:
++     4.85 on #33A093 · 5.55 on #A99A6F · 6.18 on #7AAAC6 · 7.59 on #98BAD5 · 8.65 on #E1BF4B,
++     and 15.45 on white. --ink (#393737) was tried first and reaches only 4.25 on #A99A6F and
++     3.71 on #33A093, which is why the body ink is not the answer and this is its own token. */
++  --ink-on-acc:var(--white);
++  --ink-on-acc-light:#262423;
+ 
+   --backdrop:rgba(57,55,55,.46);    /* ::backdrop under a modal */
+   --scrim:rgba(57,55,55,.62);       /* a full-screen overlay that is not a dialog */
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index adfb99c..45f54fa 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -877,6 +877,42 @@
+              tint: "var(--own-" + c + "-tint)" };
+   }
+ 
++  /* ==========================================================================
++     WHAT COLOUR OF TEXT SITS ON AN ACCENT. A11Y-003, 3 September 2026.
++
++     `.step-ribbon` puts its label on `--acc` in white, and on a training path `--acc` is DATA:
++     a module file's own `dot`, authored by a person, not one of the seven ownership hues. Two
++     of the authored bands are pale enough that white is unreadable on them — 1.79:1 and 2.79:1,
++     both far under AA for 14.4px/700 — and two more in the set are close. THE BANDS AND THEIR
++     MEASURED RATIOS ARE WRITTEN ONCE, beside --ink-on-acc-light in assets/css/tokens.css; they
++     are not restated here, because a palette recorded twice is a palette that will disagree
++     with itself.
++
++     THE HUE IS KEPT AND THE TEXT MOVES. Colour is ownership on this site, so darkening
++     somebody's band is not on the table; what changes is the ink on it. And it is DERIVED,
++     never picked: this function measures the band's relative luminance by the WCAG formula and
++     answers with the token to use. Two ribbons hand-picked in a stylesheet would be right today
++     and wrong the day a director authors a third pale colour.
++
++     IT WRITES NO HEX, which is this file's own standing rule (see the note above trainAccVars):
++     a colour written in JavaScript is invisible to gates/drift.mjs's token ratchet. It READS a
++     hex the data already carries and answers with a var() the palette declares. "" means "say
++     nothing", so the element inherits :root's --acc-on, which is white.
++     ========================================================================== */
++  function accOnVar(hex) {
++    var m = /^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.exec(String(hex == null ? "" : hex).trim());
++    if (!m) return "";                       /* a var() or a name — nothing to measure */
++    var h = m[1];
++    if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
++    var lin = [0, 2, 4].map(function (i) {
++      var c = parseInt(h.slice(i, i + 2), 16) / 255;
++      return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
++    });
++    var L = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
++    /* The WCAG ratio of white against this band. 4.5 is the AA floor for text this size. */
++    return (1.05 / (L + 0.05)) >= 4.5 ? "" : "var(--ink-on-acc-light)";
++  }
++
+   /* B1.5 · THE DRAWING ON A TRAINING ROW. The mirror of markId() in
+      netlify/actions/training.mjs, and the same shape reqColourId() has: an exact membership test
+      against the closed set of eleven, blank for anything else. Blank means "no drawing chosen"
+@@ -14890,7 +14926,11 @@
+            icon and rule were its own hue — which is exactly what he reported on
+            Business Development and Executive. Fixed 19 August 2026. */
+         esc(acc.dot || "#B60000") + ";--acc-ink:" + esc(acc.ink || acc.dot || "#8F0000") +
+-        ";--acc-tint:" + esc(acc.tint || "#FADFDA") + '">' +
++        ";--acc-tint:" + esc(acc.tint || "#FADFDA") +
++        /* A11Y-003 — the directorate card sets an accent from data too, so it answers the same
++           question. It draws no ribbon today; the point is that the answer travels with the
++           hue rather than with the component. See accOnVar(). */
++        (accOnVar(acc.dot || "#B60000") ? ";--acc-on:" + accOnVar(acc.dot || "#B60000") : "") + '">' +
+         (areaDue ? '<span class="card-badge" aria-label="' + areaDue + ' training item' + (areaDue === 1 ? "" : "s") + ' still to do">' + areaDue + "</span>" : "") +
+         /* THE CORNER BOOKMARK — D11, reinstated 14 Aug 2026. components.js's bookmark() shape
+            with `face` and `icon`, written here as a string because renderHome() builds HTML
+@@ -24970,6 +25010,7 @@
+     if (a.dot) out.push("--acc:" + esc(a.dot));
+     if (a.ink) out.push("--acc-ink:" + esc(a.ink));
+     if (a.tint) out.push("--acc-tint:" + esc(a.tint));
++    if (a.dot && accOnVar(a.dot)) out.push("--acc-on:" + accOnVar(a.dot));
+     return out.join(";");
+   }
+ 
+@@ -25402,7 +25443,10 @@
+     }
+ 
+     var accVars = "--acc:" + esc(acc.dot || "#B60000") + ";--acc-ink:" + esc(acc.ink || "#8F0000") +
+-      ";--acc-tint:" + esc(acc.tint || "#FADFDA");
++      ";--acc-tint:" + esc(acc.tint || "#FADFDA") +
++      /* A11Y-003 — the module page sets the same accent, so it carries the same answer about
++         what may be written on it. See accOnVar(). */
++      (accOnVar(acc.dot || "#B60000") ? ";--acc-on:" + accOnVar(acc.dot || "#B60000") : "");
+     var html = '<a class="crumb" href="#/module/' + esc(m.id) + '">' + icon("i-arrow") + esc(d.title) + "</a>" +
+       '<div class="mod-wrap" style="' + accVars + '">' +
+       '<section class="mod-head">' +
+-- 
+2.43.0
+

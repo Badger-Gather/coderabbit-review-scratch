@@ -1,0 +1,230 @@
+From cd610825c5da435e07d8c0297d0bd97afdc005da Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 19:57:52 +0000
+Subject: [PATCH 28/92] The Design System page no longer shows a member
+ thirteen colour swatches with no colour in them.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+DS-001. modules/design-system.json named two token groups — Event types (six) and
+Role tones (seven) — whose tokens are declared in no stylesheet at all. dsVal()
+answered "" for every one, and a background naming an undeclared custom property is
+an invalid declaration, so the page drew thirteen empty boxes above thirteen empty
+values. Event colour is ownership colour (--own-*, evOwner()); a Role's tone is
+derived from its id in EV_ROLE_TONES. Both groups are removed, with the two entries
+in app.js's DS_COLOR_GROUP that painted them, and intranet.css's dead
+`var(--evT,currentColor)` read goes with them. No token is added.
+
+Reproduced: out/w6/probes/item03_dstokens.mjs against the folded preview — 2 passed,
+4 failed, naming all thirteen (`--evT-aubergine … --evR-olive`), each printing an
+empty value and computing to rgba(0, 0, 0, 0).
+Fixed: the same probe, 6 passed, 0 failed — 30 colour swatches, none empty, none
+transparent, and no group head names a group that no longer exists.
+Mutation: putting the two groups and the two DS_COLOR_GROUP keys back — 2 passed,
+4 failed again.
+gates/render.mjs: no findings, 2146 [data-edit] keys, 0 carrying two texts.
+gates/parity.mjs clean; coverage 265 P1, drift 16 P1, placeholders 2 P1 — all
+unchanged from the baseline at a3ca766.
+`grep -rn -- --evT repo/` → 0.
+
+Single-half by nature: one JSON file, one renderer, one dead CSS read. No action
+changed shape or tier.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/css/intranet.css    | 22 +++++++----
+ repo/assets/js/app.js           | 21 +++++++---
+ repo/modules/design-system.json | 68 ---------------------------------
+ 3 files changed, 31 insertions(+), 80 deletions(-)
+
+diff --git a/repo/assets/css/intranet.css b/repo/assets/css/intranet.css
+index 82abfde..b3f2840 100644
+--- a/repo/assets/css/intranet.css
++++ b/repo/assets/css/intranet.css
+@@ -30,8 +30,14 @@
+    EVENT TYPE each own a colour channel and never borrow another's. Every coloured state also
+    carries a word or an icon (WCAG 1.4.1) — `node ux3.mjs` fails if one does not.
+ 
+-   Event type is the second granted carve-out (the first is directorate colour). Its tokens
+-   are namespaced `--evT-*`, and three things about it are load-bearing:
++   Event type is the second granted carve-out (the first is directorate colour). EV-8 of
++   11 August 2026 then ruled that an event's colour IS its directorate's — the two carve-outs
++   are one channel, `--own-*`, held once in app.js's evOwner() and nowhere in this file. There
++   is therefore no event-type palette of its own. This paragraph used to name one, in tokens
++   prefixed ev-T, and modules/design-system.json listed six of them as a group; not one was
++   ever declared anywhere, so the design system page drew six empty swatches and this
++   paragraph described a channel that did not exist. Both are gone rather than invented
++   (DS-001, 3 September 2026). Three things about the carve-out are load-bearing:
+      · the type LABEL is always present in words beside the colour, so the colour reinforces
+        and never carries;
+      · ROLES ARE NEVER COLOURED. Roles and types are two taxonomies on one card, and giving
+@@ -39,8 +45,8 @@
+        forbids. ux3.mjs asserts it rather than trusting it;
+      · "full" and "past" stay greyscale plus words, because they are STATE, and state on this
+        build is carried by words (see the Events block below).
+-   The six tones are chosen, not typed: a director picks from a measured palette in the
+-   taxonomy editor, because a free colour field cannot promise AA on cream.
++   The tone is derived, not typed: it comes from whose event it is, so nobody is ever handed
++   a free colour field that cannot promise AA on cream.
+ 
+    ORDER OF THIS FILE
+      :root tokens → base elements → chrome (header, nav, footer) → buttons → cards and
+@@ -2589,7 +2595,7 @@ a.acard:focus-visible{outline:3px solid var(--charcoal);outline-offset:2px}
+    server-side tier check whether or not this row is drawn. */
+ /* Event type colour. The dot is decoration; the words next to it are the meaning{
+   display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:6px;
+-  background:var(--evT,currentColor);vertical-align:baseline
++  background:currentColor;vertical-align:baseline
+ }
+ /* ======================================================================================
+    THE EVENT CARD,rebuilt 11 August 2026 — EV-4,EV-5 and EV-8 together,because they are
+@@ -2695,8 +2701,10 @@ a.acard:focus-visible{outline:3px solid var(--charcoal);outline-offset:2px}
+    exactly what the colour contract at the top of this file forbids and what ux3.mjs now
+    asserts. The type keeps the colour because it is the thing someone scans for; the Role keeps
+    the words, which is what it was always carrying the meaning with. */
+-/* Restored 31 July 2026 on Nicholas's instruction, in the ROLE family only — see the --evR-*
+-   block at the top of this file for why that matters and for the measured ratios. The words
++/* Restored 31 July 2026 on Nicholas's instruction, in the ROLE family only — see the colour
++   contract at the top of this file for why that matters. The ratios were measured against a
++   named role-tone block that the design system listed and nothing ever declared; the tones a
++   Role actually wears are derived in app.js's EV_ROLE_TONES (DS-001, 3 September 2026). The words
+    still carry the meaning; the colour only makes one Role quicker to pick out of a row of six.
+    A full event greys every pill (.ev-is-full below) and that override stays last, so a full
+    event still reads as one state rather than six colours. */
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 45f54fa..0e532d2 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -19963,7 +19963,13 @@
+     /* Every group whose tokens are themselves colour values. Not "shape" (radius/shadow/
+        maxw) or "spacing" (a length) or "type" (a font stack) — those get their own swatch
+        treatment below. */
+-    var DS_COLOR_GROUP = { brand: 1, status: 1, tile: 1, state: 1, tier: 1, tint: 1, evT: 1, rsT: 1, evR: 1 };
++    /* DS-001, 3 September 2026 — `evT` and `evR` are OUT, with the two groups they named.
++       Neither family was ever declared: dsVal() answered "" for all thirteen tokens, and a
++       `background` naming an undeclared custom property is an invalid declaration, so this
++       page drew thirteen swatches with no fill and printed thirteen empty values. Event
++       colour is ownership colour (--own-*, evOwner()) and a Role's tone is derived from its
++       id; nothing is missing from this page that anybody can see. */
++    var DS_COLOR_GROUP = { brand: 1, status: 1, tile: 1, state: 1, tier: 1, tint: 1, rsT: 1 };
+ 
+     function swatchFill(g, t) {
+       if (g.id === "type") return '<span class="ds-swf ds-swf-font" style="font-family:var(' + t.name + ')" aria-hidden="true">' + edb("ds:specimen:typeface-sample", "Aa") + "</span>";
+@@ -20885,8 +20891,12 @@
+   }
+ 
+   /* Roles get a tone too, since 31 July 2026, but out of their OWN family and never out of
+-     this one. The contract ux3.mjs:512-548 enforces is "no Role renders in an --evT-* value
+-     and no Role wears an .ev-t-* class" — both still hold, so that check keeps guarding.
++     this one. The contract ux3.mjs:512-548 enforces is "no Role renders in an event-type
++     value and no Role wears an .ev-t-* class" — both still hold, so that check keeps
++     guarding. What it reads for the first half is a set of ev-T-prefixed custom properties
++     that this site has never declared, so that half of it measures nothing; the half about
++     the class is live. Recorded here rather than widened, because the tokens are gone for
++     good (DS-001, 3 September 2026) and the gate is not this file's to change.
+      DERIVED, not stored: the tone comes from the Role's id, so a Role a director invents
+      tomorrow is coloured without a data migration, without a picker, and without a second
+      list that has to be kept in step with the first — which is the defect class this repo
+@@ -22117,8 +22127,9 @@
+      His instruction, 1 August 2026: "try and add some more color to the resource finder too,
+      especially at the top but throughout the cards".
+ 
+-     A SEPARATE FAMILY from --evT-*, deliberately, and for the reason the event-type block
+-     already gives: two taxonomies wearing one palette make a topic look like an event type.
++     A SEPARATE FAMILY from the event colours, deliberately, and for the reason the
++     event-type block already gives: two taxonomies wearing one palette make a topic look
++     like an event type.
+      Same discipline though — the topic NAME is written on every card beside its colour, so the
+      colour reinforces and never carries. Eight tones over sixteen topics, which means a tone
+      GROUPS related topics rather than identifying one; that is stated here rather than left
+diff --git a/repo/modules/design-system.json b/repo/modules/design-system.json
+index b45a739..a91fd1e 100644
+--- a/repo/modules/design-system.json
++++ b/repo/modules/design-system.json
+@@ -381,38 +381,6 @@
+     }
+    ]
+   },
+-  {
+-   "id": "evT",
+-   "title": "Event types",
+-   "tier": "component",
+-   "note": "Six tones, each measured for AA on every background an event card can sit on and for separation from every other colour in this file, so a type can never be mistaken for a directorate, a danger control or the brand. The type name is always written beside its colour — the colour never carries meaning alone.",
+-   "tokens": [
+-    {
+-     "name": "--evT-aubergine",
+-     "role": "Event type — Aubergine"
+-    },
+-    {
+-     "name": "--evT-teal",
+-     "role": "Event type — Teal"
+-    },
+-    {
+-     "name": "--evT-brick",
+-     "role": "Event type — Brick"
+-    },
+-    {
+-     "name": "--evT-bronze",
+-     "role": "Event type — Bronze"
+-    },
+-    {
+-     "name": "--evT-mulberry",
+-     "role": "Event type — Mulberry"
+-    },
+-    {
+-     "name": "--evT-ink",
+-     "role": "Event type — Ink"
+-    }
+-   ]
+-  },
+   {
+    "id": "rsT",
+    "title": "Resource topics",
+@@ -484,42 +452,6 @@
+      "role": "Topic group — Ink, tint"
+     }
+    ]
+-  },
+-  {
+-   "id": "evR",
+-   "title": "Role tones",
+-   "tier": "component",
+-   "note": "Seven equal-weight tones for event Roles — no Role outranks another. A tone is derived from the Role’s id rather than stored, so a Role a director adds tomorrow gets one for free.",
+-   "tokens": [
+-    {
+-     "name": "--evR-slate",
+-     "role": "Role tone — Slate"
+-    },
+-    {
+-     "name": "--evR-moss",
+-     "role": "Role tone — Moss"
+-    },
+-    {
+-     "name": "--evR-clay",
+-     "role": "Role tone — Clay"
+-    },
+-    {
+-     "name": "--evR-indigo",
+-     "role": "Role tone — Indigo"
+-    },
+-    {
+-     "name": "--evR-pine",
+-     "role": "Role tone — Pine"
+-    },
+-    {
+-     "name": "--evR-cocoa",
+-     "role": "Role tone — Cocoa"
+-    },
+-    {
+-     "name": "--evR-olive",
+-     "role": "Role tone — Olive"
+-    }
+-   ]
+   }
+  ],
+  "archTitle": "Archetypes",
+-- 
+2.43.0
+

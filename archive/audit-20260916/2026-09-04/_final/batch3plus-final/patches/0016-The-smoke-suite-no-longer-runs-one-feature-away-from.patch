@@ -1,0 +1,181 @@
+From 601a06a9ab629067328ebf9312f7a048935c4671 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 18:52:56 +0000
+Subject: [PATCH 16/92] The smoke suite no longer runs one feature away from
+ being refused by the site's own rate limiter.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Found by batch 2 and left for this one. `ops/p2_smoke.mjs` calls every action twice, as one
+signed-in account, in seconds. Measured today: 246 requests, against a per-minute ceiling of
+240. It has been passing on nothing but timing — the counter is bucketed by the minute, so
+whether a run trips depends on where in a minute it starts — and batch 2 tipped a whole run over
+by adding two cases. When it does trip it fails as a dozen unrelated assertions about actions
+that answered perfectly well, and nothing in the output says "rate limit".
+
+THE CEILING IS RAISED FOR THE RIG, NOT THE SUITE SPLIT. The suite's whole value is that it walks
+the entire action surface as ONE caller in one session — signed out, as a member, as a director.
+Two runs would prove two halves separately and would double the rig's time, because
+ops/check.mjs gives every suite a database of its own.
+
+THE VARIABLE IS `BSI_LOCAL_DB`, AND IT IS DELIBERATELY NOT A NEW ONE. A new BSI_RATE_CEILING is a
+variable somebody can set in production by mistake, silently. This one cannot be: it is the flag
+that points the backend at a Postgres compiled into the process, so a production deploy carrying
+it has no roster, no accounts and no data at all. The switch that raises the ceiling is the
+switch that makes the site obviously not production. Twenty times, and only the per-minute
+burst: the day and site ceilings are the credit protection, they are never reached by a suite,
+and a rig that could not reach them would be a rig that cannot test them. The sign-in flood
+ceiling from SEC-002 is untouched too — it is a security control whose own suite has to be able
+to reach it, and no rig signs in sixty times a minute.
+
+AND THE CLIFF IS NAMED NOW. p2_smoke counts its own requests and watches every reply for the
+`rateLimited` flag the router puts on that refusal and on nothing else, so a run that trips says
+so in one sentence instead of in twelve assertions about the wrong thing.
+
+Proved: `node ops/check.mjs` twice in a row, both ending "everything passed — this is worth a
+deploy", 0 FAIL lines in either (out/batch3/logs/item16-checkA.txt, item16-checkB.txt).
+ops/p2_smoke.mjs 15 passed, 0 failed, reporting 246 requests.
+Reproduced: with the rig ceiling forced to 120 the new case reads "2 of 246 were refused by the
+rate limiter, starting with adminWithdrawEvent" — 13 passed, 2 failed. With the multiplier at 1,
+which is the tree exactly as it was, three consecutive runs all passed at 246 requests against
+240: that is the honest shape of this defect and it is why it is worth a named assertion rather
+than a bigger margin — it is not reproducible on demand, it is reproducible on the wrong minute.
+
+Single half by nature: the limiter is server infrastructure and the suite is a test.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/lib/ratelimit.mjs | 38 ++++++++++++++++++++++++++++++++++++--
+ ops/p2_smoke.mjs          | 29 ++++++++++++++++++++++++++++-
+ 2 files changed, 64 insertions(+), 3 deletions(-)
+
+diff --git a/netlify/lib/ratelimit.mjs b/netlify/lib/ratelimit.mjs
+index ee09f56..1091ac3 100644
+--- a/netlify/lib/ratelimit.mjs
++++ b/netlify/lib/ratelimit.mjs
+@@ -24,7 +24,7 @@
+  * rather than a cleanup job nobody runs.
+  */
+ 
+-import { sql } from "./db.mjs";
++import { sql, isLocal } from "./db.mjs";
+ 
+ /* HIS CORRECTION, 1 August 2026: "The rate limiter is only important on things that might
+    incur credit usage, be careful not to disrupt the user experience."
+@@ -47,6 +47,40 @@ export const LIMITS = {
+   anonPerMinute: 60,
+ };
+ 
++/* ---------- THE LOCAL RIG GETS A HIGHER BURST CEILING, AND ONLY THE LOCAL RIG ----------
++ *
++ * 3 September 2026, found by batch 2. `ops/p2_smoke.mjs` calls every action twice — about 230
++ * requests, in seconds, as ONE signed-in account — against a per-minute ceiling of 240. It has
++ * been passing on a margin of ten calls, and two extra cases were enough to tip a whole run into
++ * "The site is receiving requests faster than a person can make them." It would have started
++ * failing on its own the next time an action was added, and it would have failed as twelve
++ * unrelated assertions rather than as a rate limit.
++ *
++ * THE CEILING IS RAISED, NOT THE SUITE SPLIT, and the reason is what the suite is for. Its whole
++ * value is that it walks the ENTIRE action surface as one caller in one session — signed out,
++ * as a member, as a director. Two runs would prove two halves separately and would double the
++ * rig's time, because ops/check.mjs gives every suite a database of its own.
++ *
++ * THE FLAG IS `BSI_LOCAL_DB`, AND IT IS DELIBERATELY NOT A NEW ONE. A new `BSI_RATE_CEILING`
++ * would be a variable somebody could set in production by mistake, and the mistake would be
++ * silent. This one cannot be: it is the flag that points the backend at a Postgres compiled into
++ * the process (netlify/lib/db.mjs), so a production deploy carrying it has no roster, no
++ * accounts and no data at all. The switch that raises the ceiling is the switch that makes the
++ * site obviously not production.
++ *
++ * TWENTY TIMES, AND ONLY THE PER-MINUTE BURST. 4,800 requests a minute is far above anything a
++ * suite does and far below anything that would let a runaway loop go unnoticed on somebody's
++ * laptop. The DAY and SITE ceilings are untouched: they are the credit protection, they are
++ * never reached by a suite, and a rig that could not reach them would be a rig that cannot test
++ * them.
++ *
++ * THE SIGN-IN FLOOD CEILING IS UNTOUCHED TOO, and that is not an oversight. It is a security
++ * control with a suite that has to be able to REACH it (ops/suite_safety.mjs signs in sixty-one
++ * times to prove the refusal), and no rig has a reason to sign in more than sixty times a
++ * minute. Raising it would put that suite's proof out of reach. */
++const RIG_BURST_MULTIPLIER = 20;
++const burstCeiling = (n) => (isLocal() ? n * RIG_BURST_MULTIPLIER : n);
++
+ /* Actions that must never be refused, whatever the count says. A limiter that can lock
+    somebody out of SIGNING IN has converted a spending guard into an outage, and the person who
+    hits it has no way to tell the difference. `forget` is here for the same reason: being unable
+@@ -154,7 +188,7 @@ export async function checkRate({ action, username }) {
+   const day = dayKey(), minute = minuteKey();
+ 
+   const perMin = await bump(`m:${minute}`, who);
+-  const minCap = anon ? LIMITS.anonPerMinute : LIMITS.personPerMinute;
++  const minCap = burstCeiling(anon ? LIMITS.anonPerMinute : LIMITS.personPerMinute);
+   if (perMin > minCap) {
+     return { error: `The site is receiving requests faster than a person can make them, so it has paused this account for a minute. If you were just clicking normally, try again in a moment and tell a director.`, retryAfter: 60, ceiling: "minute", count: perMin };
+   }
+diff --git a/ops/p2_smoke.mjs b/ops/p2_smoke.mjs
+index 804e07b..8dae6d0 100644
+--- a/ops/p2_smoke.mjs
++++ b/ops/p2_smoke.mjs
+@@ -27,7 +27,18 @@ if (process.env.DEMO_PASSWORD) { fx.DEMO_PASSWORD = process.env.DEMO_PASSWORD; d
+ 
+ const { ROUTES } = await import("../netlify/functions/api.mjs");
+ 
++/* HOW MANY REQUESTS THIS SUITE MAKES, COUNTED RATHER THAN GUESSED. 3 September 2026.
++   This file calls every action twice, as one signed-in account, in seconds, and it had been
++   passing on a margin of about ten calls against the per-minute ceiling — batch 2 tipped a whole
++   run into "The site is receiving requests faster than a person can make them" by adding two
++   cases, and it failed as twelve unrelated assertions rather than as a rate limit. A margin
++   nobody can see is a margin that disappears the next time an action is added, so it is counted
++   here and asserted at the bottom of this file. */
++let REQUESTS = 0;
++const LIMITED = [];
++
+ async function api(action, payload = {}, cookie = "") {
++  REQUESTS++;
+   const res = await fetch(`${SITE}/api`, {
+     method: "POST",
+     headers: { "Content-Type": "text/plain;charset=utf-8", ...(cookie ? { cookie } : {}) },
+@@ -35,7 +46,9 @@ async function api(action, payload = {}, cookie = "") {
+   });
+   const setCookie = res.headers.get("set-cookie") || "";
+   const m = /bsi_sess=([^;]*)/.exec(setCookie);
+-  return { body: await res.json(), cookie: m ? `bsi_sess=${m[1]}` : "" };
++  const body = await res.json();
++  if (body && body.rateLimited) LIMITED.push(action);
++  return { body, cookie: m ? `bsi_sess=${m[1]}` : "" };
+ }
+ 
+ const USER = "director@wisc.edu";
+@@ -177,6 +190,7 @@ await t("every reply carries its own x-request-id", async () => {
+     await res.json();
+     return res.headers.get("x-request-id") || "";
+   };
++  REQUESTS += 2;
+   const a = await call(), b = await call();
+   if (!/^[0-9a-f]{6}$/.test(a)) return `first reply carried ${JSON.stringify(a)}`;
+   if (!/^[0-9a-f]{6}$/.test(b)) return `second reply carried ${JSON.stringify(b)}`;
+@@ -184,6 +198,19 @@ await t("every reply carries its own x-request-id", async () => {
+   return true;
+ });
+ 
++/* AND THE LIMITER DID NOT REFUSE ANY OF THEM. This is the assertion that was missing, and it is
++   the one that names the cause: when this suite tips over the per-minute ceiling it fails as a
++   dozen unrelated assertions about actions that answered fine, and nothing in the output says
++   "rate limit". `rateLimited` is the flag the router puts on that refusal and nothing else, so
++   one check over every reply this file made turns an invisible cliff into a sentence.
++   THE COUNT IS PRINTED WHETHER IT PASSES OR NOT, because the number is the thing a reader needs:
++   it is what says how close the next action added to this site takes it. */
++await t(`the limiter refused none of this suite's ${REQUESTS} requests`, async () =>
++  LIMITED.length === 0 ||
++  `${LIMITED.length} of ${REQUESTS} were refused by the rate limiter, starting with ${LIMITED[0]}. ` +
++  "Everything else this file reports is measuring a refusal rather than an action. Raise the " +
++  "rig's ceiling (netlify/lib/ratelimit.mjs, burstCeiling) or split this suite.");
++
+ console.log("Round trips\n" + "-".repeat(62));
+ let pass = 0, fail = 0;
+ for (const [label, res] of checks) {
+-- 
+2.43.0
+

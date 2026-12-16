@@ -1,0 +1,148 @@
+From 1fa277bb79af5ef49cb7f33f9313843cae313bf5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 21:38:04 +0000
+Subject: [PATCH 26/92] The checks document says what the harness does now, in
+ the four places this batch changed it.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Only the sentences these items moved, and no counts left in prose where MAP.md or a gate already
+measures the thing.
+
+  the "green by assumption" three   `gates/honest.mjs` counts and names the uncalibrated checks
+    on every run (H3d), so the list is measured rather than written down; the paragraph now says
+    which they have been and that `suite_taxonomy` joined them, and stops claiming a number.
+  the tier-1 list                   it read `parity · portready · coverage · placeholders ·
+    drift · inplace · render` under a heading that said "Seven gates". It has been eight since
+    22 August 2026 — `security`, on Nicholas's own instruction — and the registry, `MAP.md` and
+    `ops/audit.mjs --list` all said so while this document did not. Named, dated, and the count
+    handed to MAP.md. The safety row of the dimensions table gains `security` for the same
+    reason, and the layout row gains `skeleton`.
+  the layout dimension              says the render walk covers every width in
+    gates/routes.json, and why it did not until 3 September.
+  the contract dimension            gains `suite_taxonomy`, and tier 1's "what it does not
+    prove" gains the sentence that suite exists for: every check here runs against the
+    categories the code ships as a DEFAULT, and a default only ever answers a store nobody has
+    written to.
+  tier 1's own paragraph            names `ops/suite_matrix.mjs` and what it retires the excuse
+    for — parity reads source and cannot run a handler, p2_smoke runs every handler as two
+    callers, and nothing had ever asked what the three tiers between them get.
+  "The two checks that refuse"      is three. The two commit hooks refuse a COMMIT; both runners
+    now refuse to START while a calibration marker is on disk, and the paragraph says how a live
+    calibration is exempted and why that exemption cannot outlive it.
+
+`python3 tools/docs_budget.py --strict` — 0 P1, 0 P2; the session-start reading budget is unmoved.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ docs/CHECKS.md | 59 ++++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 47 insertions(+), 12 deletions(-)
+
+diff --git a/docs/CHECKS.md b/docs/CHECKS.md
+index 76ddc3c..7933e9b 100644
+--- a/docs/CHECKS.md
++++ b/docs/CHECKS.md
+@@ -4,7 +4,7 @@ The registered checks are one list, `gates/registry.mjs` — `MAP.md` prints the
+ else does.
+ 
+ ```bash
+-npm run check          # tier 1 — the seven that run on every change, plus the suites
++npm run check          # tier 1 — the gates that run on every change, plus the suites
+ node ops/audit.mjs     # tier 2 — everything else, one pass, grouped by dimension
+ node ops/audit.mjs --list                # what is registered and what would run
+ node ops/audit.mjs --dimension=content   # one dimension
+@@ -32,36 +32,64 @@ runner, no new command, no new document.
+ 
+ | Dimension | Protects | Checks |
+ |---|---|---|
+-| **contract** | the client and the server agreeing about an action, its shape, its tier and its address — the defect class this build has paid for most often | `parity` `drift` `route_manifest` `integrity` |
++| **contract** | the client and the server agreeing about an action, its shape, its tier and its address — the defect class this build has paid for most often | `parity` `drift` `route_manifest` `integrity` `suite_taxonomy` |
+ | **content** | a rendered string with no copy key, a placeholder in one half only, a second weaker editor, a duplicate key. Two elements sharing a key share content, silently | `coverage` `placeholders` `inplace` `editable` `rules` `quiz` |
+-| **safety** | a real address, a credential or a non-fictional demo account reaching `repo/`. It goes public and it is not recoverable once pushed | `portready` |
+-| **layout** | that a page actually paints, stays quiet in the console, and draws its primary control visibly. A clean report once hid a transparent Sign In button on the live site | `render` |
++| **safety** | a real address, a credential or a non-fictional demo account reaching `repo/`. It goes public and it is not recoverable once pushed | `portready` `security` |
++| **layout** | that a page actually paints, stays quiet in the console, and draws its primary control visibly, **at every width in `gates/routes.json`** — 3 September 2026: it walked one width and the two layouts a member is most likely to be holding were rendered by nothing. A clean report once hid a transparent Sign In button on the live site | `render` `skeleton` |
+ | **behaviour** | drive it the way a person drives it, reload, and assert the result survived | `roundtrip` `editing` `p9_importtidy` |
+ | **a11y** | WCAG, and the judgement checks no automated tool covers | `ux3` |
+ | **honesty** | the checks that audit the checks — fifteen calibrations that break their gate on purpose and confirm it notices, plus `honest.mjs`, plus `norevert` | 17 rows |
+ 
+-**A check with no calibration is a check nobody has tested.** On 18 August 2026, fifteen of the eighteen real checks
+-had one. The three that do not — `editing`, `ux3`, `p9_importtidy` — are green by assumption, and
+-that is stated here rather than left to be discovered.
++**A check with no calibration is a check nobody has tested.** `gates/honest.mjs` counts them on every
++run and names them (H3d), so the list is measured rather than written down here. `editing`, `ux3` and
++`p9_importtidy` have been the uncalibrated ones since 18 August 2026; `suite_taxonomy` joined them on
++3 September. All four are green by assumption, and that is stated here rather than left to be
++discovered.
++
++**And a calibration nobody can finish is the same thing one layer down.** On 3 September 2026 a single
++`node ops/audit.mjs` killed four calibrations at the source timeout and left four tracked files
++carrying deliberate breaks — including a member-facing section of `repo/modules/compliance.json`. Every
++calibration that patches a source file now writes a `<file>.calbak` beside it before the break and drops
++it after the restore, `--repair` puts them back, `ops/audit.mjs` runs `--repair` for any check it kills
++and says what came back, and **both runners refuse to start while a marker is on disk** — a number taken
++over one is a number about a tree nobody meant to measure. The mechanism is `gates/_calbak.mjs`.
+ 
+ ## Tier 1 — would a member notice something broken?
+ 
+-Seven gates, plus the publishing build, plus the backend suites. Set on 2026-08-14 as "the minimum
+-necessary to get the site working as it is expected for the user experience", and unchanged since.
++The gates below, plus the publishing build, plus the backend suites. Set on 2026-08-14 as "the
++minimum necessary to get the site working as it is expected for the user experience"; `security` was
++added on 2026-08-22 on Nicholas's own instruction and nothing has been taken out. `MAP.md` prints the
++counts — this list is the names.
+ 
+-`parity` · `portready` · `coverage` · `placeholders` · `drift` · `inplace` · `render`
++`parity` · `portready` · `coverage` · `placeholders` · `drift` · `inplace` · `render` · `security`
+ 
+ Alongside them `ops/check.mjs` runs the real build, the source checks and backend suites it names (`MAP.md` prints both counts) against
+ fresh throwaway databases, and three document checks — the session-start reading budget, the
+ acceptance criteria, and whether `MAP.md` still describes this tree.
+ 
++**`ops/suite_matrix.mjs` is the one of those suites worth naming here**, added 3 September 2026,
++because of what it retires the excuse for. `parity` reads source: it proves an action's name, shape
++and declared tier and cannot run a handler, which is how a `ReferenceError` in `spillDesk` shipped
++green. `ops/p2_smoke.mjs` runs every handler as two callers — signed out, and one super admin — so
++nothing had ever asked what a member, a director, or a director who owns a directorate gets from any
++action. That grid is five principals by every route in the table, two assertions per cell: the verdict
++matches the declared tier, and no reply is the generic "Something went wrong. Try again.".
++
+ **What tier 1 does not prove**, and must be named as unproven when it matters: accessibility beyond
+ contrast on primary controls · spacing rhythm · anything requiring real keyboard input · that a
+ write survives a reload · the published path as opposed to the folded preview.
+ 
+-## The two checks that refuse instead of reporting
++**And what none of it proves: the taxonomy production actually holds.** Every check here runs against
++the categories the code ships as a DEFAULT, and a default only ever answers a store that has never been
++written to. The live site's categories were made in the browser and took their ids from their labels,
++and on 25 August 2026 that difference showed "No training is booked yet" on a page with five sessions
++in the diary. `ops/suite_taxonomy.mjs` (tier 2) is the only thing that seeds a live-shaped taxonomy
++through the real action and drives that path.
+ 
+-`.githooks/pre-commit` is the only place in the build that refuses. Install it once per clone:
++## The checks that refuse instead of reporting
++
++`.githooks/pre-commit` is the only place in the build that refuses **a commit**. Install it once per
++clone:
+ 
+ ```bash
+ git config core.hooksPath .githooks
+@@ -76,6 +104,13 @@ git config core.hooksPath .githooks
+ 
+ `git commit --no-verify` skips both. Say why in the message.
+ 
++**The third refusal is not on a commit, and it is on the runners.** `ops/check.mjs` and
++`ops/audit.mjs` both stop before doing anything if a `.calbak` marker is anywhere under `repo/`,
++`gates/`, `ops/` or `netlify/` — see `gates/_calbak.mjs`. A marker means a source file on disk is a
++deliberate break a calibration has not put back yet. A calibration that is running right now is
++exempt, by an environment variable it sets and its children inherit; when it dies the variable dies
++with it, so a leftover marker still stops the next person.
++
+ `ops/commit_scope.mjs` is the other half, and it does not refuse — it reports. Name the files the
+ session set out to change; anything else that came back different is reported as **UNEXPECTED**,
+ which is what a whole-repo copy-back looks like from the laptop. It prints the `git add` line and
+-- 
+2.43.0
+

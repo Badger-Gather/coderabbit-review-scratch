@@ -1,0 +1,518 @@
+From ee9872f68b995c813fcf5465fa9f74f951eba66a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 22:52:56 +0000
+Subject: [PATCH 42/92] A half-finished step-by-step is waiting where it was
+ left, on whichever machine the person opens next.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Every ✨ on the admin panel walks somebody through a long form, and until now the interruption
+that costs them the whole thing — a member walking in, a laptop sleeping, a tab closed — threw
+away every answer. Save and resume belongs to the primitive rather than to any pane, so it went
+into components.wizard() and each caller declares one word: `draft: "<pane>"`.
+
+WHAT THE COMPONENT DOES. It asks BSI.drafts for a draft when the wizard opens and merges it
+into the caller's own state object, says so on the step it lands on, and puts a Discard Draft
+button on the footer — which exists ONLY when there is a draft, because a control offering to
+throw away nothing is a control that lies. It writes when somebody LEAVES a step they have
+answered, never on merely opening the wizard and never per keystroke, and it deletes the draft
+the moment the thing is made, the full form is taken, or Discard Draft is pressed. A finished
+job leaves nothing behind.
+
+WHERE THE ANSWERS GO IS NOT THE COMPONENT'S BUSINESS. app.js publishes BSI.drafts over
+savePrefObject, so a draft follows the ACCOUNT rather than the browser — which is the point,
+because the machine somebody comes back on is often not the machine they left. A wizard in a
+context with no store simply has no draft.
+
+BOTH HALVES, AND THE KEY IS NEW. savePrefObject's allowlist is by name, so `wizardDraft` is
+added to it in netlify/actions/content.mjs AND in the Mock, with the same bounds and the same
+sentences: eight panes, forty answers each, strings capped at 2000 and lists at 40 short
+entries, `at` and `state` and nothing else, inside the 4 KB cap every preference already has. A
+draft may only hold what a form field holds — never an object, never another draft — and the
+client drops anything else before the request as well.
+
+Rule 9 is kept, in both halves and in the comment: a draft is a STATED entry. It is written
+when somebody answers, not when something is shown, and it is deleted when the job is done.
+
+FIVE WIZARDS DECLARE ONE: announce · addperson · resources · contacts · links. THE ROSTER
+IMPORT DELIBERATELY DOES NOT, and that is written where somebody would look for it: what that
+wizard holds between steps is a roster file, and a roster never travels into a preference row.
+The training and start-of-year wizards edit an existing record rather than making a new one,
+where a draft keyed by pane could restore onto the wrong one; they are left alone.
+
+Proved twice, because a green browser run proves the Mock and not the server:
+
+  out/w5a/probes/p_draft.mjs — folded preview, demo super — 16 passed, 0 failed
+    opening the wizard stores nothing
+    leaving an answered step writes {at, state} under this pane's key
+    THE DRAFT SURVIVED A RELOAD: the type chosen before it is chosen again, the title typed
+        before it is still in its own step, the wizard says so and offers Discard Draft
+    Discard Draft empties the answers, returns to step 1, removes its own button and the row
+    finishing the run clears the draft
+    a second pane writes under its own key beside the first
+    the roster import keeps none
+    the Mock refuses a nested answer and a draft carrying anything but `at` and `state`
+
+  out/w5a/probes/s_draft_server.mjs — the real function on ops/dev.mjs — 9 passed, 0 failed
+    stores it, hands it back on the next sign-in, refuses a nested answer, refuses an unknown
+    field on the draft, refuses a pane name that reaches a prototype, refuses one longer than
+    a pane name, refuses a ninth draft, refuses one over 4096 bytes, and accepts {} as the
+    way to clear
+
+Calibrated: with keepDraft() made a no-op the browser probe fails and names it —
+' FAIL  THE DRAFT SURVIVED THE RELOAD — the answer chosen before it is chosen again'.
+
+node ops/check.mjs is green apart from the MAP.md staleness line, which is regenerated locally
+and never committed.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/content.mjs     |  48 +++++++++-
+ repo/assets/js/app.js           | 149 +++++++++++++++++++++++++++++++-
+ repo/assets/js/ui/components.js |  79 +++++++++++++++--
+ 3 files changed, 266 insertions(+), 10 deletions(-)
+
+diff --git a/netlify/actions/content.mjs b/netlify/actions/content.mjs
+index a730f11..261005c 100644
+--- a/netlify/actions/content.mjs
++++ b/netlify/actions/content.mjs
+@@ -1578,7 +1578,15 @@ export const contentRoutes = {
+     async run({ body, session }) {
+       const PREF_MAX = 4096;
+       const key = String(body.key || "");
+-      const ALLOWED = ["homeLayout", "homeResources"];
++      /* `wizardDraft` — ADDED 3 September 2026 for save-and-resume in the step-by-steps.
++         A director filling in a long admin form gets their answers back when they open the
++         same ✨ again, on any device, because a preference row follows the account rather
++         than the browser. It is a STATED entry, never observed behaviour: the row is written
++         when somebody types and answers a step, and it is deleted the moment the thing is
++         made or the draft is discarded (site rule 5).
++         WHAT IT MAY HOLD IS BOUNDED BELOW, not trusted: eight panes, forty answers each,
++         scalars and lists of short strings, inside the same 4 KB cap every preference has. */
++      const ALLOWED = ["homeLayout", "homeResources", "wizardDraft"];
+       if (ALLOWED.indexOf(key) === -1) return no(`Unable to Save. "${key || "That"}" is not a preference this site stores.`);
+ 
+       const value = body.value;
+@@ -1622,7 +1630,7 @@ export const contentRoutes = {
+           if (order.indexOf(id) !== -1) return no(`Unable to Save. "${id}" is both hidden and in the order.`);
+         }
+         clean.order = order; clean.full = full; clean.hidden = hidden;
+-      } else {
++      } else if (key === "homeResources") {
+         /* homeResources — { pinned:[string] }, ids the server does not mint and
+            therefore cannot check against a list. Bounded instead: 40 entries,
+            120 characters each, which is what the Resources pencil can produce. */
+@@ -1633,6 +1641,42 @@ export const contentRoutes = {
+         if (!Array.isArray(pinned)) return no('Unable to Save. "pinned" has to be a list.');
+         if (pinned.length > 40) return no(`Unable to Save. That is ${pinned.length} pinned resources and the limit is 40.`);
+         clean.pinned = pinned.map((x) => String(x).slice(0, 120));
++      } else if (key === "wizardDraft") {
++        /* { "<pane>": { at: "<iso>", state: { field: string | number | boolean | [string] } } }
++           and nothing else. A draft is a copy of what somebody typed into a form, so what may
++           be in it is whatever a form field holds — never an object, never a function, never
++           another draft. Its twin is in the Mock, in that half's words. */
++        const panes = Object.keys(value);
++        if (panes.length > 8) return no(`Unable to Save. That is ${panes.length} drafts and the limit is 8.`);
++        for (const pane of panes) {
++          if (!isSafeKey(pane) || pane.length > 40) return no(unsafeKeyMessage(pane));
++          const draft = value[pane];
++          if (!draft || typeof draft !== "object" || Array.isArray(draft)) {
++            return no(`Unable to Save. The draft for "${pane}" is not a draft.`);
++          }
++          for (const name of Object.keys(draft)) {
++            if (["at", "state"].indexOf(name) === -1) {
++              return no(`Unable to Save. A draft does not carry "${name}".`);
++            }
++          }
++          const state = draft.state === undefined ? {} : draft.state;
++          if (!state || typeof state !== "object" || Array.isArray(state)) {
++            return no(`Unable to Save. The answers in the draft for "${pane}" are not answers.`);
++          }
++          const fields = Object.keys(state);
++          if (fields.length > 40) return no(`Unable to Save. That draft has ${fields.length} answers and the limit is 40.`);
++          const out = {};
++          for (const f of fields) {
++            if (f.length > 40) return no(`Unable to Save. A draft answer is named "${f.slice(0, 40)}…", which is too long.`);
++            const v = state[f];
++            if (typeof v === "string") out[f] = v.slice(0, 2000);
++            else if (typeof v === "number" || typeof v === "boolean") out[f] = v;
++            else if (Array.isArray(v)) out[f] = v.slice(0, 40).map((x) => String(x).slice(0, 200));
++            else if (v === null || v === undefined) continue;
++            else return no(`Unable to Save. The answer "${f}" is not something a form field holds.`);
++          }
++          clean[pane] = { at: String(draft.at || "").slice(0, 40), state: out };
++        }
+       }
+ 
+       const rows = await sql`SELECT value FROM prefs WHERE username = ${session.u}`;
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 05141b5..3f0c509 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -68,6 +68,78 @@
+     if (SESSION) { SESSION.prefs = PREFS; saveSession(); }
+     return api("savePref", { key: key, value: value });
+   }
++  /* ---------------------------------------------------------------- WIZARD DRAFTS ---------
++     Where a half-finished step-by-step is kept. components.wizard() asks BSI.drafts for one
++     when the ✨ is pressed and hands it back after every step; this is the only thing that
++     knows a draft rides savePrefObject, so the component stays a component and the store can
++     move without touching a single wizard.
++
++     ONE ROW PER PERSON, one entry per pane, because a preference row already follows the
++     account across devices — which is the point: the interruption that loses a form is rarely
++     the browser closing, it is somebody walking away from one machine.
++
++     WHAT IS SENT IS BOUNDED HERE AS WELL AS REFUSED THERE. A draft may only hold what a form
++     field holds; anything else is dropped before the request rather than after it, and if the
++     whole row will not fit the oldest drafts go first. A draft is a convenience and it never
++     costs a save: nothing here reports a failure to store one.
++
++     Rule 9: this is a STATED entry. It is written when somebody answers a step, and deleted
++     the moment the thing is made or the draft is discarded. */
++  var WIZ_DRAFTS = "wizardDraft";
++  var WIZ_DRAFT_MAX = 3600;                /* under savePrefObject's 4096, with room for the row */
++  function wizDraftAll() {
++    var all = (PREFS && PREFS[WIZ_DRAFTS]) || {};
++    return (all && typeof all === "object") ? all : {};
++  }
++  function wizDraftPlain(state) {
++    var out = {}, k, v;
++    for (k in state) {
++      if (!Object.prototype.hasOwnProperty.call(state, k)) continue;
++      v = state[k];
++      if (typeof v === "string") out[k] = v.slice(0, 2000);
++      else if (typeof v === "number" || typeof v === "boolean") out[k] = v;
++      else if (Object.prototype.toString.call(v) === "[object Array]") {
++        out[k] = v.slice(0, 40).map(function (x) { return String(x).slice(0, 200); });
++      }
++      /* anything else is not a form field's value, and a draft is a copy of a form */
++    }
++    return out;
++  }
++  function wizDraftWrite(all) {
++    /* Oldest first out, until it fits. The row this replaces is the person's own. */
++    var keys = Object.keys(all).sort(function (a, b) {
++      return String((all[a] || {}).at || "").localeCompare(String((all[b] || {}).at || ""));
++    });
++    while (keys.length && JSON.stringify(all).length > WIZ_DRAFT_MAX) delete all[keys.shift()];
++    if (JSON.stringify(all).length > WIZ_DRAFT_MAX) return;   /* one draft too big to keep */
++    PREFS[WIZ_DRAFTS] = all;
++    if (SESSION) { SESSION.prefs = PREFS; saveSession(); }
++    api("savePrefObject", { key: WIZ_DRAFTS, value: all }).then(function (r) {
++      if (r && r.ok && r.prefs) PREFS = r.prefs;
++    }, function () {});
++  }
++  var BSI_DRAFTS = {
++    get: function (key) {
++      var one = wizDraftAll()[key];
++      return (one && one.state && typeof one.state === "object") ? one.state : null;
++    },
++    set: function (key, state) {
++      var all = JSON.parse(JSON.stringify(wizDraftAll()));
++      all[key] = { at: new Date().toISOString(), state: wizDraftPlain(state) };
++      wizDraftWrite(all);
++    },
++    clear: function (key) {
++      var all = JSON.parse(JSON.stringify(wizDraftAll()));
++      if (!Object.prototype.hasOwnProperty.call(all, key)) return;
++      delete all[key];
++      wizDraftWrite(all);
++    }
++  };
++  if (typeof window !== "undefined") {
++    window.BSI = window.BSI || {};
++    window.BSI.drafts = BSI_DRAFTS;
++  }
++
+   var PROGRESS = {};
+   /* The typed name against an acknowledgement, and when it was written. Parallel to PROGRESS
+      rather than inside it, because PROGRESS is a set of booleans read in a dozen places. */
+@@ -6192,7 +6264,12 @@
+           if (!rec) return done({ ok: false, error: edt("app:top:sign-in-first", "Sign In Required.") });
+           var PREF_MAX = 4096;
+           var pKey = String(p.key || "");
+-          if (["homeLayout", "homeResources"].indexOf(pKey) === -1) {
++          /* `wizardDraft` — ADDED 3 September 2026 for save-and-resume in the step-by-steps,
++             and it is the Mock's half of the same allowlist. A draft is a STATED entry: the
++             row is written when somebody answers a step and deleted the moment the thing is
++             made or the draft discarded, so nothing here records what anybody looked at
++             (site rule 5). What it may hold is bounded below, in the server's own words. */
++          if (["homeLayout", "homeResources", "wizardDraft"].indexOf(pKey) === -1) {
+             return done({ ok: false, error: fmt("srv:prefs:not-a-preference-this-site-stores",
+               'Unable to Save. "{name}" is not a preference this site stores.', { name: pKey || "That" }) });
+           }
+@@ -6250,7 +6327,7 @@
+               }
+             }
+             clean.order = lists.order; clean.full = lists.full; clean.hidden = lists.hidden;
+-          } else {
++          } else if (pKey === "homeResources") {
+             for (name in pVal) {
+               if (!Object.prototype.hasOwnProperty.call(pVal, name)) continue;
+               if (name !== "pinned") {
+@@ -6267,6 +6344,63 @@
+                 "Unable to Save. That is {n} pinned resources and the limit is 40.", { n: pin.length }) });
+             }
+             clean.pinned = []; for (i = 0, n = pin.length; i < n; i++) clean.pinned.push(String(pin[i]).slice(0, 120));
++          } else {
++            /* wizardDraft — { "<pane>": { at: "<iso>", state: { field: string | number |
++               boolean | [string] } } } and nothing else. A draft is a copy of what somebody
++               typed into a form, so what may be in it is whatever a form field holds — never
++               an object, never a function, never another draft. Same refusals, same words and
++               same limits as netlify/actions/content.mjs. */
++            var panes = Object.keys(pVal);
++            if (panes.length > 8) {
++              return done({ ok: false, error: fmt("srv:prefs:too-many-drafts",
++                "Unable to Save. That is {n} drafts and the limit is 8.", { n: panes.length }) });
++            }
++            for (i = 0; i < panes.length; i++) {
++              var pane = panes[i], draft = pVal[pane];
++              /* isSafeKey and its sentence are the ones every other door here uses. */
++              if (!isSafeKey(pane) || pane.length > 40) {
++                return done({ ok: false, error: unsafeKeyMessage(pane) });
++              }
++              if (!draft || typeof draft !== "object" || Object.prototype.toString.call(draft) === "[object Array]") {
++                return done({ ok: false, error: fmt("srv:prefs:not-a-draft",
++                  'Unable to Save. The draft for "{pane}" is not a draft.', { pane: pane }) });
++              }
++              for (name in draft) {
++                if (!Object.prototype.hasOwnProperty.call(draft, name)) continue;
++                if (["at", "state"].indexOf(name) === -1) {
++                  return done({ ok: false, error: fmt("srv:prefs:draft-does-not-carry",
++                    'Unable to Save. A draft does not carry "{name}".', { name: name }) });
++                }
++              }
++              var dstate = draft.state === undefined ? {} : draft.state;
++              if (!dstate || typeof dstate !== "object" || Object.prototype.toString.call(dstate) === "[object Array]") {
++                return done({ ok: false, error: fmt("srv:prefs:draft-answers",
++                  'Unable to Save. The answers in the draft for "{pane}" are not answers.', { pane: pane }) });
++              }
++              var fields = Object.keys(dstate);
++              if (fields.length > 40) {
++                return done({ ok: false, error: fmt("srv:prefs:too-many-answers",
++                  "Unable to Save. That draft has {n} answers and the limit is 40.", { n: fields.length }) });
++              }
++              var dout = {};
++              for (n = 0; n < fields.length; n++) {
++                var f = fields[n], v = dstate[f];
++                if (f.length > 40) {
++                  return done({ ok: false, error: fmt("srv:prefs:answer-name-too-long",
++                    'Unable to Save. A draft answer is named "{name}…", which is too long.', { name: f.slice(0, 40) }) });
++                }
++                if (typeof v === "string") dout[f] = v.slice(0, 2000);
++                else if (typeof v === "number" || typeof v === "boolean") dout[f] = v;
++                else if (Object.prototype.toString.call(v) === "[object Array]") {
++                  dout[f] = v.slice(0, 40).map(function (x) { return String(x).slice(0, 200); });
++                } else if (v === null || v === undefined) continue;
++                else {
++                  return done({ ok: false, error: fmt("srv:prefs:answer-not-a-field",
++                    'Unable to Save. The answer "{name}" is not something a form field holds.', { name: f }) });
++                }
++              }
++              clean[pane] = { at: String(draft.at || "").slice(0, 40), state: dout };
++            }
+           }
+           rec.prefs = rec.prefs || {};
+           rec.prefs[pKey] = clean;
+@@ -31188,6 +31322,9 @@
+     var wiz = C.wizard({
+       title: edt("admin:annwiz:title", "Post An Announcement"),
+       class: "ann-wiz", state: st, steps: annWizSteps(ref),
++      /* SAVE AND RESUME. One key for this pane; the answers come back when the ✨ is pressed
++         again, on any device, and go the moment the announcement is posted. */
++      draft: "announce",
+       /* THE LEAD IS THE WIZARD'S AND THE CLAUSE IS validate()'s: one sentence, two leads, and
+          the operative clause is verbatim either way. */
+       leads: { next: edt("admin:annwiz:lead-next", "Unable to Continue. "),
+@@ -31761,6 +31898,10 @@
+     });
+   }
+ 
++  /* NO DRAFT ON THIS ONE, AND THAT IS THE DECISION RATHER THAN AN OMISSION. What this wizard
++     holds between steps is a roster file — real people's addresses and details — and a draft
++     is stored in the database as a preference. A roster never travels (rule 4), so the file
++     stays in this browser's memory for as long as the wizard is open and nowhere else. */
+   function impOpenWizard(p, from) {
+     var C = BSI.components;
+     impReset();
+@@ -32113,6 +32254,7 @@
+       var wiz = C.wizard({
+         title: edt("app:addperson:wiz-title", "Add An Account"),
+         class: "ap-wiz", state: state, steps: apSteps(),
++        draft: "addperson",
+         leads: { next: edt("app:addperson:lead-next", "Unable to Continue. "),
+                  apply: edt("app:addperson:lead-apply", "Unable to Add. ") },
+         startNodes: C.button({ kind: "quiet", label: edt("app:addperson:cancel", "Cancel"),
+@@ -33690,6 +33832,7 @@
+     var wiz = C.wizard({
+       title: edt("admin:lkwiz:title", "Add A Link"),
+       class: "lk-wiz", state: s, steps: lkSteps(hooks, ref),
++      draft: "links",
+       leads: { next: edt("admin:lkwiz:lead-next", "Unable to Continue. "),
+                apply: edt("admin:lkwiz:lead-apply", "Unable to Add. ") },
+       onFullForm: function (st) { hooks.add(st); },
+@@ -35110,6 +35253,7 @@
+     var wiz = C.wizard({
+       title: edt("admin:reswiz:title", "Add A Resource"),
+       class: "rsx-wiz", state: s, steps: rsxSteps(hooks.needs || [], ref),
++      draft: "resources",
+       leads: { next: edt("admin:reswiz:lead-next", "Unable to Continue. "),
+                apply: edt("admin:reswiz:lead-apply", "Unable to Add. ") },
+       onFullForm: function (st) { hooks.add(rsxFields(st)); },
+@@ -35459,6 +35603,7 @@
+     var wiz = C.wizard({
+       title: edt("admin:ctwiz:title", "Add A Need"),
+       class: "ct-wiz", state: s, steps: ctSteps(hooks, ref),
++      draft: "contacts",
+       leads: { next: edt("admin:ctwiz:lead-next", "Unable to Continue. "),
+                apply: edt("admin:ctwiz:lead-apply", "Unable to Add. ") },
+       /* The way out adds the row to the list and leaves it open, which is where Add a need
+diff --git a/repo/assets/js/ui/components.js b/repo/assets/js/ui/components.js
+index 3aa82b4..ccef733 100644
+--- a/repo/assets/js/ui/components.js
++++ b/repo/assets/js/ui/components.js
+@@ -877,6 +877,24 @@
+      typed, which is the one thing WCAG 3.3.7 (Redundant Entry) asks a flow like this for.
+      A caller that names a full form always offers it; nothing changes for a caller that
+      does not, so the training and start-of-year wizards are untouched. */
++  /* SAVE AND RESUME, 3 September 2026, and it belongs to the primitive rather than to any
++     pane. A director filling in a long admin form is interrupted — a member walks in, the
++     laptop sleeps, the tab is closed — and everything typed was gone.
++
++     `draft: "<key>"` is the whole of what a caller declares. Where the answers are KEPT is
++     not the component's business: it asks BSI.drafts, which app.js publishes over
++     savePrefObject, so a draft follows the account rather than the browser and a wizard in a
++     preview with no store simply has no draft. One key per pane, and the row is per person
++     because a preference row is.
++
++     WHEN IT IS WRITTEN is every time somebody LEAVES a step they have answered — never on
++     merely opening the wizard, and never per keystroke. It is deleted the moment the thing is
++     made, or when Discard Draft is pressed, so a finished job leaves nothing behind. Nothing
++     here records what anybody looked at (site rule 5): a draft is what somebody typed. */
++  function draftStore() {
++    var s = BSI.drafts;
++    return (s && typeof s.get === "function" && typeof s.set === "function") ? s : null;
++  }
+   function wizard(opts) {
+     var o = opts || {}, d = D();
+     var steps = o.steps || [];
+@@ -892,22 +910,62 @@
+     var leads = o.leads || null;
+     var railed = steps.length > 1 && steps.every(function (st) { return !!(st && st.tab); });
+ 
++    /* THE BLANK THIS WIZARD STARTED FROM, kept so Discard Draft has something to go back to.
++       A shallow copy, because a draft holds what a form field holds. */
++    var blank = {}, dk;
++    for (dk in state) if (Object.prototype.hasOwnProperty.call(state, dk)) blank[dk] = state[dk];
++    var draftKey = o.draft || "";
++    var restored = false;
++    if (draftKey && draftStore()) {
++      var saved = draftStore().get(draftKey);
++      if (saved && typeof saved === "object") {
++        var any = false;
++        for (dk in saved) {
++          if (!Object.prototype.hasOwnProperty.call(saved, dk)) continue;
++          state[dk] = saved[dk]; any = true;
++        }
++        restored = any;
++      }
++    }
++    function keepDraft() {
++      if (!draftKey || !draftStore()) return;
++      draftStore().set(draftKey, state);
++    }
++    function dropDraft() {
++      if (!draftKey || !draftStore()) return;
++      draftStore().clear(draftKey);
++    }
++
+     var fill = d.h("div", { class: "wiz-fill" });
+     var bar = d.h("div", { class: "wiz-bar", role: "progressbar", aria: { valuemin: "0", valuemax: String(steps.length), valuenow: "1", label: "Progress" } }, fill);
+     var rail = railed ? d.h("nav", { class: "wiz-rail", aria: { label: o.railLabel || "Steps" } }) : null;
+     var body = d.h("div", {});
+-    var back = button({ kind: "quiet", label: "Back", onClick: function () { go(i - 1); } });
++    var back = button({ kind: "quiet", label: "Back", onClick: function () { keepDraft(); go(i - 1); } });
+     var next = button({ kind: o.apply ? "quiet" : "primary", label: "Next", onClick: function () { advance(); } });
+     var apply = o.apply
+       ? button({ kind: "primary", label: (o.apply.label || "Apply Changes"), onClick: function () { applyAll(); } })
+       : null;
+     var full = (o.startNodes && !o.onFullForm) ? null
+-      : button({ kind: "quiet", label: "Use The Full Form", onClick: function () { dlg.close("full"); if (o.onFullForm) o.onFullForm(state); } });
++      : button({ kind: "quiet", label: "Use The Full Form", onClick: function () { dropDraft(); dlg.close("full"); if (o.onFullForm) o.onFullForm(state); } });
++    /* DISCARD DRAFT EXISTS ONLY WHEN THERE IS ONE. A control that is always there, offering
++       to throw away nothing, is a control that lies about the state of the screen. */
++    var discard = restored
++      ? button({ kind: "quiet", label: o.discardLabel || "Discard Draft", onClick: function () {
++          dropDraft();
++          for (var k in state) if (Object.prototype.hasOwnProperty.call(state, k)) delete state[k];
++          for (k in blank) if (Object.prototype.hasOwnProperty.call(blank, k)) state[k] = blank[k];
++          restored = false;
++          if (discard && discard.parentNode) discard.parentNode.removeChild(discard);
++          go(0);
++        } })
++      : null;
+ 
+     var dlg = dialog({
+       title: o.title || "Quick Setup", key: o.key, class: o.class,
+       body: rail ? D().frag(bar, rail, body) : D().frag(bar, body),
+-      startNodes: (o.startNodes && full) ? D().frag(o.startNodes, full) : (o.startNodes || full),
++      /* A start area only when there is something to put in it — an empty one is a gap the
++         eye reads as a missing button. */
++      startNodes: (o.startNodes || full || discard) ? D().frag(o.startNodes || null, full, discard) : null,
+       foot: apply ? D().frag(back, next, apply) : D().frag(back, next)
+     });
+ 
+@@ -917,7 +975,7 @@
+         return d.h("button", {
+           type: "button", text: (k + 1) + ". " + st.tab,
+           aria: { current: k === i ? "step" : null },
+-          on: { click: function () { go(k); } }
++          on: { click: function () { keepDraft(); go(k); } }
+         });
+       })));
+     }
+@@ -932,12 +990,19 @@
+       next.querySelector(".lbl").textContent = (!o.apply && i === steps.length - 1) ? "Finish" : "Next";
+       if (o.apply) next.disabled = i === steps.length - 1;
+       drawRail();
++      /* The restored draft says so, once, on the step somebody lands on — and it is a state
++         of the screen rather than helper text under a control. */
++      var back_ = restored && i === 0
++        ? d.h("p", { class: "msg msg-ok", text: o.draftSay || "Your unfinished answers are back. Discard Draft starts again." })
++        : null;
+       d.mount(body, d.frag(
++        back_,
+         d.h("p", { class: "wiz-step", text: "Step " + (i + 1) + " Of " + steps.length }),
+         d.h("h3", { class: "wiz-q", text: step.q }),
+         step.render ? step.render(state) : null
+       ));
+-      ensureLive().textContent = "Step " + (i + 1) + " of " + steps.length + ". " + step.q;
++      ensureLive().textContent = "Step " + (i + 1) + " of " + steps.length + ". " + step.q
++        + (back_ ? " " + back_.textContent : "");
+     }
+     function fail(text) {
+       var msg = body.querySelector(".msg-error");
+@@ -951,7 +1016,8 @@
+         fail(leads && leads.next ? leads.next + bad : bad);
+         return;                          /* IT REFUSES TO ADVANCE. */
+       }
+-      if (i === steps.length - 1) { dlg.close("done"); if (o.onFinish) o.onFinish(state); return; }
++      if (i === steps.length - 1) { dropDraft(); dlg.close("done"); if (o.onFinish) o.onFinish(state); return; }
++      keepDraft();
+       go(i + 1);
+     }
+     /* EVERY step, then the first that fails — never "the one you happen to be on". */
+@@ -964,6 +1030,7 @@
+           return;
+         }
+       }
++      dropDraft();
+       dlg.close("done");
+       if (o.apply && o.apply.onApply) o.apply.onApply(state);
+       else if (o.onFinish) o.onFinish(state);
+-- 
+2.43.0
+

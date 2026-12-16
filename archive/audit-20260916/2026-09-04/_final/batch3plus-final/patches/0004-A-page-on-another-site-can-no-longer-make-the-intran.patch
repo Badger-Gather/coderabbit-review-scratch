@@ -1,0 +1,163 @@
+From 4094e4ada9125d12477e43d1a9faeb5c1da186fe Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 16:47:30 +0000
+Subject: [PATCH 04/92] A page on another site can no longer make the intranet
+ do anything with a member's session.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+SEC-CSRF. `/api` accepts text/plain — one of the three content types a form can post
+cross-site with no preflight — and asked nothing about where a request came from. The
+session cookie is SameSite=Lax, which already stops a browser attaching it to a cross-site
+POST, so this is the second lock rather than the first: Lax has carve-outs, it is enforced
+by the client, and a member on an old or unusual browser gets whatever that browser decided.
+
+A request is refused when `Sec-Fetch-Site` says `cross-site`, or when `Origin` is present and
+is not the origin this function was reached at — read off `req.url` rather than configured,
+so it is right on the deployed site, on a deploy preview and on the local rig with no third
+copy of an address to keep in step. When neither header is present the request is allowed:
+every browser in use sends `Sec-Fetch-Site`, so what omits both is a script — ops/dev.mjs,
+the suites, curl — and refusing those would break every test on this project to close
+nothing. That limit is written beside the check rather than left to be discovered.
+
+It covers reads as well as writes, and that is a decision. A list of "the read-only ones" is
+the class of list this repository has paid for repeatedly, and it goes wrong silently the
+day somebody adds a write to a read. Nothing is lost by covering reads: no reply here
+carries a CORS header, so a page on another site can never read one word of one — the only
+thing a cross-site request can buy is its side effect, which is what is being refused.
+Reverse by giving the check a declared read set.
+
+Single half by nature: the Mock is a function call in the same page and has no request
+headers to read. No action added, removed or reshaped; gates/parity.mjs clean.
+
+Reproduced: five new cases in ops/suite_safety.mjs against ops/dev.mjs, with the check
+disabled — 150 passed, 3 failed, the cross-site read answered `{"ok":true}` and the
+cross-site write added a shoutout (5 -> 6). After: 153 passed, 0 failed. The whole of the
+rest of that file, which sends neither header, is the evidence that absence still works.
+`node ops/check.mjs` on this state: parity clean, render clean, all fifteen suites green.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/functions/api.mjs | 47 +++++++++++++++++++++++++++++++++++++++
+ ops/suite_safety.mjs      | 38 +++++++++++++++++++++++++++++++
+ 2 files changed, 85 insertions(+)
+
+diff --git a/netlify/functions/api.mjs b/netlify/functions/api.mjs
+index 6875f2d..6af9159 100644
+--- a/netlify/functions/api.mjs
++++ b/netlify/functions/api.mjs
+@@ -100,8 +100,49 @@ const MSG = {
+   /* SEC-003 — see BODY_MAX_BYTES below. Failed action, then the way out, and it names the one
+      thing a member is realistically holding when they meet it. */
+   tooBig:     "That was too large to send. If you were adding a photo, try a smaller one.",
++  /* SEC-CSRF — see fromAnotherSite() below. Almost nobody will read this: a page on another
++     site cannot read this reply, because nothing here sends a CORS header. It is written for
++     the one person who WILL — somebody whose browser or extension has rewritten the headers
++     on a request they made themselves. */
++  crossSite:  "That did not come from this site, so nothing was done. Open the intranet and try again.",
+ };
+ 
++/* ---------- a request from another site ----------
++ *
++ * SEC-CSRF, 3 September 2026. `/api` takes `text/plain`, which is one of the three content
++ * types a form can post cross-site without a preflight, and it checked neither `Origin` nor
++ * `Sec-Fetch-Site`. The session cookie is `SameSite=Lax`, which already stops a browser
++ * attaching it to a cross-site POST — so this was not an open door, and this is the second
++ * lock rather than the first. Locks that depend on one browser behaviour are worth doubling:
++ * Lax has carve-outs, it is enforced by the client, and a member on an old or unusual browser
++ * gets whatever that browser decided.
++ *
++ * TWO HEADERS, AND ABSENCE MEANS ALLOW. Every browser in use sends `Sec-Fetch-Site` on every
++ * request it makes, so a browser that omits it is not the vector this closes. What omits both
++ * headers is a script: ops/dev.mjs, the eleven suites, curl, anything on a server. Refusing
++ * those would break every test on this project to close nothing, so absence is allowed and
++ * that limit is stated rather than hidden.
++ *
++ * THIS SITE'S ORIGIN IS READ OFF THE REQUEST, not configured. `new URL(req.url).origin` is the
++ * address this function was actually reached at, so it is right on the deployed site, on a
++ * deploy preview and on the local rig without three copies of an address to keep in step.
++ *
++ * IT APPLIES TO EVERY ACTION, READS INCLUDED, and that is a decision rather than an oversight.
++ * A list of "the read-only ones" is exactly the kind of list this repository has paid for five
++ * times — the day somebody adds a write to a read, the list is silently wrong. And nothing is
++ * lost by covering reads: no response here carries a CORS header, so a page on another site
++ * can never read one word of a reply. The only thing a cross-site request can buy is its side
++ * effect, which is the thing being refused. */
++function fromAnotherSite(req) {
++  const site = String(req.headers.get("sec-fetch-site") || "").trim().toLowerCase();
++  if (site === "cross-site") return true;
++  const origin = String(req.headers.get("origin") || "").trim();
++  if (!origin) return false;
++  let here = "";
++  try { here = new URL(req.url).origin; } catch { here = ""; }
++  return origin !== here;
++}
++
+ /* ---------- how much this endpoint will read ----------
+  *
+  * SEC-003, 3 September 2026. `dispatch` parsed `await req.text()` with no ceiling at all: a
+@@ -762,6 +803,12 @@ async function dispatch(req, context) {
+     return json({ ok: false, error: MSG.unknown }, 405);
+   }
+ 
++  /* SEC-CSRF — refused before the body is read, because a request from another site is not a
++     request this endpoint is going to answer whatever it says. See fromAnotherSite() above. */
++  if (fromAnotherSite(req)) {
++    return json({ ok: false, error: MSG.crossSite }, 403);
++  }
++
+   /* SEC-003 — the ceiling, before the body is read. See BODY_MAX_BYTES above. */
+   const declared = Number(req.headers.get("content-length") || 0);
+   if (Number.isFinite(declared) && declared > BODY_MAX_BYTES) {
+diff --git a/ops/suite_safety.mjs b/ops/suite_safety.mjs
+index 22b1879..b1b8b37 100644
+--- a/ops/suite_safety.mjs
++++ b/ops/suite_safety.mjs
+@@ -1346,4 +1346,42 @@ check(`an event carrying a picture at this site's own ${Math.round(IMG_MAX_CHARS
+       withPhoto && withPhoto.ok === true,
+       `body was ${Math.round(bigImage.length / 1024)} KB of image — ${JSON.stringify(withPhoto).slice(0, 160)}`);
+ 
++/* ==========================================================================================
++   A REQUEST FROM ANOTHER SITE. SEC-CSRF, 3 September 2026.
++
++   `/api` accepts text/plain — one of the three content types a form can post cross-site with
++   no preflight — and asked nothing about where the request came from. The session cookie is
++   SameSite=Lax, so this was the second lock rather than the first; a lock that rests on one
++   browser behaviour is worth doubling.
++
++   ABSENCE IS ALLOWED, and every other case in this file is the proof: none of them sends
++   either header, and all of them still work.
++   ========================================================================================== */
++await signIn(SUPER, SUPER_PW);
++const csrfRead = await api("shoutouts", {}, { "sec-fetch-site": "cross-site" });
++check("a cross-site request is refused",
++      csrfRead && csrfRead.ok === false && /did not come from this site/.test(csrfRead.error || ""),
++      JSON.stringify(csrfRead).slice(0, 200));
++
++const csrfBefore = (((await api("shoutouts")) || {}).shoutouts || []).length;
++const csrfWrite = await api("postShoutout", { who: "Somewhere else", text: "Posted from another site." },
++                            { "sec-fetch-site": "cross-site" });
++const csrfAfter = (((await api("shoutouts")) || {}).shoutouts || []).length;
++check("and a cross-site WRITE changes nothing",
++      csrfWrite && csrfWrite.ok === false && csrfAfter === csrfBefore,
++      `${csrfBefore} -> ${csrfAfter}`);
++
++const csrfOrigin = await api("shoutouts", {}, { origin: "https://not-this-site.example" });
++check("an Origin that is not this site is refused",
++      csrfOrigin && csrfOrigin.ok === false && /did not come from this site/.test(csrfOrigin.error || ""),
++      JSON.stringify(csrfOrigin).slice(0, 200));
++
++const csrfSame = await api("shoutouts", {}, { "sec-fetch-site": "same-origin", origin: SITE });
++check("the site's own page, with both headers, is allowed",
++      csrfSame && csrfSame.ok === true, JSON.stringify(csrfSame).slice(0, 160));
++
++const csrfNoHeaders = await api("shoutouts");
++check("a caller that sends neither header is allowed — the rig, a script, ops/dev.mjs",
++      csrfNoHeaders && csrfNoHeaders.ok === true, JSON.stringify(csrfNoHeaders).slice(0, 160));
++
+ console.log(`\n${pass} passed, ${fail} failed\n`);
+-- 
+2.43.0
+

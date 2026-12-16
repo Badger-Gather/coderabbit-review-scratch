@@ -1,0 +1,72 @@
+
+Checking everything — on this machine, no deploy
+==================================================================
+
+Reading the source
+  ok   the site's calls against what the backend answers
+  ok   one field registry, four consumers  — 18 passed, 0 failed
+  ok   the password order, every combination  — 24 passed, 0 failed
+  ok   the changelog against the code that renders it  — 14 passed, 0 failed
+  ok   every action declares who may call it  — 13 passed, 0 failed
+  ok   what a directorate card may put in a link  — 42 passed, 0 failed
+  ok   a reset code stops working  — 18 passed, 0 failed
+  ok   no exported cell may start a spreadsheet formula  — 51 passed, 0 failed
+  ok   what a director's saved text may put on a member's page  — 213 passed, 0 failed
+  ok   what a template and an address may put on a member's page  — 118 passed, 0 failed
+  ok   the two halves of the editable-list merge, over one corpus  — 17 passed, 0 failed
+
+build — what the browser would be sent
+         (ops/build_public.mjs)
+  ok   the published output, built and audited  — 4758 KB -> 2559 KB (2199 KB of comments, demo code and JSON padding left behind)
+
+The finder's answers to real student questions
+  ok   every written judgment, top three by id  — 48 passed, 0 failed — precision@3 0.842, MRR 0.855
+
+The documents
+  ok   the session-start reading budget  — session-start cost: 6.2 KB of 16 KB budget  OK
+  ok   every acceptance criterion still present  — queue_integrity: every item still carries the acceptance criteria it was baselined with  OK
+  ok   the code map still matches the tree  — MAP OK — 454 tracked files, 118 actions, 26 modules, matches the tree
+
+contract — the client and the server agreeing about an action, its shape and its tier
+         (gates/parity.mjs  gates/drift.mjs)
+  ok   parity  — clean
+  ok   drift  — 16 P1 (not blocking)
+
+content — a string with no copy key, a placeholder in one half only, a second weaker editor, a duplicate key
+         (gates/coverage.mjs  gates/placeholders.mjs  gates/inplace.mjs)
+  ok   coverage  — 266 P1 (not blocking)
+  ok   placeholders  — 2 P1 (not blocking)
+  ok   inplace  — clean
+
+safety — a real address or credential reaching repo/, and the ten sign-in, session, password, deletion and log-integrity invariants
+         (gates/portready.mjs  gates/security.mjs)
+  ok   portready  — clean
+  ok   security  — clean
+
+render — every address in the manifest paints, stays quiet, and shows its primary control
+         (gates/render.mjs)
+  ok   render  — clean
+
+Against a fresh local database, one per suite
+  ok   sign-in, sessions and passwords  — 22 passed, 0 failed
+  ok   the roster upload  — 27 passed, 0 failed
+  ok   every action, signed out and signed in  — 15 passed, 0 failed
+  ok   the start-of-year checklist  — 41 passed, 0 failed
+  ok   what the upload does to real-world values  — 44 passed, 0 failed
+  ok   the edit log — and that reads leave no trace  — 88 passed, 0 failed
+  ok   the training tile a member sees  — 21 passed, 0 failed
+  ok   named grants, and what they do not reach  — 22 passed, 0 failed
+  ok   the resource file round trip and its history  — 38 passed, 0 failed
+  ok   the events file, the training file, and rolling the site back  — 38 passed, 0 failed
+  ok   progress held on the device, and one boot request  — 27 passed, 0 failed
+  ok   the roster upload and the directorate assignment  — 44 passed, 0 failed
+  ok   the privacy notice: what may be stored, what is served  — 29 passed, 0 failed
+  ok   the roster export, and uploading it again  — 18 passed, 0 failed
+  ok   the safety refusals — who may do what, and what may be stored  — 181 passed, 0 failed
+  ok   every action, every tier of caller  — 1190 passed, 0 failed
+  ok   the file against the database, for the three editable lists  — 218 passed, 0 failed
+  ok   the peer support group's lead and Wellness & Support contact  — 50 passed, 0 failed
+  ok   a copy of the whole intranet, taken and put back  — 57 passed, 0 failed
+
+everything passed — this is worth a deploy
+

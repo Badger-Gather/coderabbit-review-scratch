@@ -1,0 +1,157 @@
+From 3ab973fa2f1456e4c20005e3f027eaf057afb364 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Sep 2026 00:13:11 +0000
+Subject: [PATCH 51/92] The list checks now fail only when a director's edits
+ are actually wrong, instead of sometimes failing because Postgres handed the
+ same answer back in a different order.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+ops/suite_lists.mjs's idempotency assertion compared two jsonb round trips with
+`JSON.stringify(again[field]) === JSON.stringify(ov)`. Postgres returns a jsonb object's
+keys sorted by length and then bytes; the map a route hands back at WRITE time is in
+JavaScript insertion order. With one hidden row the two spellings always agree, and with
+two they need not — so the assertion could fail on nothing at all, which is worse than no
+assertion because the next person deletes it.
+
+Compared as values now, through one `sameValue()` helper used by the five checks that ask
+"is this the same map as that one": the idempotency assertion, "reading it back gives the
+same map" (a write-time map against a read-back one — the same fault), "the database was
+not written to when the file changed", the new unchanged-contacts case, and the training
+plan's second read. Arrays are still compared in order, because row order is a real claim;
+only an object's key order stops counting. The two checks that compare two read-backs and
+say "byte-equal to the file" are left as they are — that is what they claim.
+
+Reproduced (out/reviewfix/probes/p_keyorder.mjs, in-process, own database): hiding
+`public-site` and then `instagram` stores `{"public-site":true,"instagram":true}` and reads
+back `{"instagram":true,"public-site":true}` — "the suite's string comparison holds" FAILS
+while "the values themselves are identical" passes. 1 passed, 1 failed.
+Fixed: a new leg-B case drives exactly that pair through adminSetLinkHidden, prints both
+spellings, and asserts the values — 115 passed, 0 failed against ops/dev.mjs.
+Mutation: putting `JSON.stringify(read.registry) === JSON.stringify(wrote.registry)` back
+into that case reddens it by name — 114 passed, 1 failed. Reverted.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ ops/suite_lists.mjs | 60 ++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 54 insertions(+), 6 deletions(-)
+
+diff --git a/ops/suite_lists.mjs b/ops/suite_lists.mjs
+index a09a659..f4e383d 100644
+--- a/ops/suite_lists.mjs
++++ b/ops/suite_lists.mjs
+@@ -57,6 +57,26 @@ const check = (n, ok, d = "") => {
+ };
+ const clone = (v) => JSON.parse(JSON.stringify(v));
+ 
++/* THE VALUES, NOT THE STRINGS. Several checks here ask "is this the same map as that one" —
++   and until 4 September 2026 they asked it with `JSON.stringify(a) === JSON.stringify(b)`,
++   which is a question about KEY ORDER as much as about content. Postgres hands a jsonb object's
++   keys back sorted by length and then bytes, while the map a route returns at WRITE time is in
++   JavaScript insertion order, so the two spellings of one identical map diverge the moment any
++   object in it has more than one key: measured with two hidden links, `{"public-site":true,
++   "instagram":true}` written against `{"instagram":true,"public-site":true}` read back. An
++   assertion that fails on nothing is worse than no assertion, because the next person deletes
++   it. Arrays are still compared in order — row order is a real claim — and only the order of an
++   object's keys stops counting. */
++const sameValue = (a, b) => {
++  if (a === b) return true;
++  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
++  if (Array.isArray(a) !== Array.isArray(b)) return false;
++  if (Array.isArray(a)) return a.length === b.length && a.every((x, i) => sameValue(x, b[i]));
++  const ka = Object.keys(a), kb = Object.keys(b);
++  return ka.length === kb.length &&
++    ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && sameValue(a[k], b[k]));
++};
++
+ let jar = "";
+ async function api(action, payload = {}) {
+   const res = await fetch(`${SITE}/api`, {
+@@ -154,7 +174,7 @@ check("hiding did not lose the earlier edit",
+       JSON.stringify((hid.registry || {}).rows || {}).slice(0, 160));
+ 
+ const readBack = await api("linkRegistry");
+-check("reading it back gives the same map", JSON.stringify(readBack.registry) === JSON.stringify(hid.registry),
++check("reading it back gives the same map", sameValue(readBack.registry, hid.registry),
+       JSON.stringify(readBack.registry).slice(0, 200));
+ 
+ /* ---- the whole point: a row ADDED TO THE SHIPPED FILE appears, with no database change ---- */
+@@ -163,9 +183,9 @@ const shippedPlus = clone(SHIPPED.links).concat([{
+   id: "w6-added-by-commit", label: "Volunteer Handbook", url: "https://policy.badgersupports.org/handbook",
+   short: "handbook", owner: "everyone",
+ }]);
+-const before = JSON.stringify(readBack.registry);
++const before = readBack.registry;
+ const nowMap = (await api("linkRegistry")).registry;
+-check("the database was not written to when the file changed", JSON.stringify(nowMap) === before,
++check("the database was not written to when the file changed", sameValue(nowMap, before),
+       "the override map moved, which it cannot do without a save");
+ 
+ const live = mergeList(shippedPlus, nowMap);
+@@ -197,7 +217,7 @@ console.log("\n  A · the shipped contacts list, saved with nothing changed");
+         Object.keys(ov.hidden || {}).length === 0, JSON.stringify(ov).slice(0, 240));
+   const back = mergeList(SHIPPED.contacts, ov);
+   check("  and the list a member sees reads back identical to the file",
+-        JSON.stringify(back) === JSON.stringify(SHIPPED.contacts),
++        sameValue(back, SHIPPED.contacts),
+         `${back.length} rows against ${SHIPPED.contacts.length}`);
+   const wordless = SHIPPED.contacts.filter((c) => !c.need).map((c) => String(c.id));
+   check("  including the row the file ships with no wording at all",
+@@ -314,7 +334,7 @@ for (const [kind, oldKey, field, wrap] of SEEDS) {
+ 
+   const again = await contentRoutes[ACTION[kind]].run({ body: {}, session: { u: USER } });
+   check(`  reading it a second time converts nothing and changes nothing`,
+-        JSON.stringify(again[field]) === JSON.stringify(ov));
++        sameValue(again[field], ov), JSON.stringify(again[field]).slice(0, 240));
+ 
+   const merged = mergeList(SHIPPED[kind], ov);
+   check(`  and the ${kind} list a member sees is the file, with those two differences`,
+@@ -338,6 +358,34 @@ for (const [kind, oldKey, field, wrap] of SEEDS) {
+   }
+ }
+ 
++/* TWO HIDDEN ROWS, WRITTEN AND READ BACK. This is the shape that made the idempotency
++   assertion above fail on nothing until 4 September 2026: with one hidden row the two
++   spellings of the map always agree, and with two they need not. The pair is chosen so the
++   registry's FILE order — which is the order the hidden set is built in — is the reverse of
++   jsonb's (length, then bytes). What is asserted is that the VALUES match; the two spellings
++   are printed so the next reader can see whether they still differ at all. */
++{
++  console.log("\n  B · two hidden links, written and read back");
++  const ids = SHIPPED.links.map((e) => String(e.id));
++  let first = "", second = "";
++  for (let i = 0; i < ids.length && !first; i++) {
++    for (let j = i + 1; j < ids.length; j++) {
++      if (ids[i].length > ids[j].length) { first = ids[i]; second = ids[j]; break; }
++    }
++  }
++  const wrote = await contentRoutes.adminSetLinkHidden.run({
++    body: { hidden: { [first]: true, [second]: true } }, session: { u: USER } });
++  const read = await contentRoutes.linkRegistry.run({ body: {}, session: { u: USER } });
++  console.log(`       at write: ${JSON.stringify((wrote.registry || {}).hidden)}`);
++  console.log(`       read back: ${JSON.stringify((read.registry || {}).hidden)}`);
++  check("hiding two links is accepted and names both", wrote.ok === true &&
++        Object.keys((wrote.registry || {}).hidden || {}).length === 2, wrote.error || "");
++  check("  and the map read back holds the same values as the map just written",
++        sameValue(read.registry, wrote.registry),
++        JSON.stringify(read.registry).slice(0, 240));
++  await kvSet("links_ov", null);
++}
++
+ /* One row hidden the way this list's own editor hides one: links have a Hide of their own,
+    and the other two hide by saving the list without the row. Same store either way. */
+ async function listOverrides_hideOne(kind, field, id) {
+@@ -409,7 +457,7 @@ console.log("\n  C · a requirement's note, copied out of the page layer into th
+   await trainingRoutes.trainingPlan.run({ body: {}, session: { u: USER, a: true } });
+   const plan2 = await kvGet("training_plan", {});
+   check("a second read moves nothing and changes nothing",
+-        JSON.stringify(plan2) === JSON.stringify(plan));
++        sameValue(plan2, plan), JSON.stringify(plan2).slice(0, 240));
+ 
+   /* AND THE PANE CAN NOW SEE IT. That is the whole point: adminSaveTrainingPlan writes the
+      same field the page reads, so the two screens are looking at one sentence. */
+-- 
+2.43.0
+

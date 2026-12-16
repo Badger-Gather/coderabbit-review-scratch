@@ -1,0 +1,332 @@
+From 1b527e4dc908c7d87bfe8e30144567082c9a31e5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Sep 2026 00:45:50 +0000
+Subject: [PATCH 54/92] Seven addresses that painted a Page Not Found are out
+ of the list the site is checked against, and a dead address now fails that
+ check instead of being counted as a working page.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+THE DEFECT BEHIND THE DEFECT FIRST. gates/render.mjs's R1 asks only whether #view holds an
+element with visible text, and a Page Not Found has text — so seven addresses in
+gates/routes.json painted "Page Not Found" at all four widths and this gate reported the walk
+clean over every one of them. R6 asks the question that was missing.
+
+It is DERIVED, not described. The obvious test is to look for the words "Page Not Found",
+which is wrong twice: those words are a copy key a director can reword, and this site renders
+TWO not-found pages — renderNotFound() for an unknown address, the module renderer's own for
+an unknown module id. So the gate asks the site: it visits two addresses that cannot exist in
+each family and keeps the [data-edit] keys the outlet paints for BOTH. The per-address auto
+key differs between them and drops out of the intersection with no rule about prefixes. An
+address whose outlet carries every key of a signature is that page. If a signature comes back
+empty the gate says so at P0 and judges nothing — a check that cannot compute its own
+reference set is not a pass.
+
+THE SEVEN, each looked up rather than guessed at. #/links, #/people and #/training are not
+routes: #/:page reaches legacyView() and renders not-found, the gate their note kept them for
+(titlecase.mjs) does not exist in this package, and the "alias of Home by fall-through" the
+note claimed is something the router stopped doing. The addresses that exist — #/module/links,
+#/module/people, #/module/training — were already in the list. #/module/bizdev,
+#/module/governance and #/module/programs-playbook name real modules that are `status: soon,
+hidden: true` in repo/modules/registry.json, so the module renderer refuses them by design;
+their area pages (#/area/business, #/area/executive, #/area/programs) list them as in progress
+and are already in the list. #/module/wellness-practice names no module anywhere in repo/ —
+QUEUE.md has carried it as V36 since BLK-ROUTES was written. All seven are removed with their
+own dated note saying what they were and what address exists instead, and the manifest's
+`source` records the change. No route was added and no page was invented.
+
+Reproduced: out/reviewfix/probes/p_shortroutes.mjs prints the seven at 98-101 and 28
+characters of "Page Not Found", and gates/render.mjs with R6 and the seven still listed gives
+28 findings (28 P0) — exactly 7 addresses x 4 widths, and nothing else.
+Fixed: 65 of 65 addresses reached and painted at every width, no findings, and the verdict
+line reads "[R6] a Page Not Found is recognised by an unknown address -> app:notfound:title +
+app:notfound:home  ·  an unknown module -> app:module:page-not-found + app:module:back-to-home".
+Mutation: pointing one manifest row at a nonsense address (#/module/links -> #/module/lnks)
+gives 4 findings, all R6-NOTFOUND, one per width. Reverted. The same break is now case R6 of
+gates/cal_render.mjs, which reports 8/8 cases held with a clean baseline.
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ gates/cal_render.mjs | 51 ++++++++++++++++++++++++++++----
+ gates/render.mjs     | 69 ++++++++++++++++++++++++++++++++++++++++++--
+ gates/routes.json    | 25 ++++++----------
+ 3 files changed, 122 insertions(+), 23 deletions(-)
+
+diff --git a/gates/cal_render.mjs b/gates/cal_render.mjs
+index b8a057e..434c579 100644
+--- a/gates/cal_render.mjs
++++ b/gates/cal_render.mjs
+@@ -19,6 +19,7 @@
+      R3  a primary button with a transparent bg    -> R3-INVISIBLE
+      R4  a text element collapsed to zero height   -> R4-COLLAPSED
+      R5  one data-edit key on two different texts  -> R5-DUPKEY
++     R6  an address in the walk that paints a 404   -> R6-NOTFOUND
+ 
+    THE NEGATIVE CASES — every false positive earns one, with the exact string that fooled it.
+    Both of these were found and killed while render.mjs was being written, and both would come
+@@ -42,9 +43,10 @@
+    SKIP with the anchor named, never counted as a pass. CHECKS.md rules a calibration SKIP whose
+    reason is a missing anchor a finding at failure severity, so a SKIP here prints the anchor.
+ 
+-   One route, `#/account`, carries all five assertions and both negatives — it paints, it has
+-   exactly one visible .btn-primary, and it is reached signed in. That makes a case about three
+-   seconds instead of about ninety.
++   One route, `#/account`, carries five of the six assertions and both negatives — it paints, it
++   has exactly one visible .btn-primary, and it is reached signed in. That makes a case about
++   three seconds instead of about ninety. R6 is the exception and needs a SECOND address, one
++   that does not exist, because its subject is the route list rather than the page.
+ 
+      node gates/cal_render.mjs
+      BSI_ROOT=/path/to/package node gates/cal_render.mjs
+@@ -116,6 +118,21 @@ const CASES = [
+                '<span data-edit="cal.render.dup">Open the Badger Supports Canva Team</span>'),
+   },
+ 
++  {
++    id: 'R6', code: 'R6-NOTFOUND',
++    name: 'an address in the walk that paints a Page Not Found',
++    /* NO FILE IS BROKEN. The break IS the route list: an address the manifest claims this site
++       serves, which the router does not. BSI_RENDER_ROUTES is the manifest substitute the gate
++       offers for exactly this — the gate reads it into the same ROUTES variable — so a case
++       costs three seconds instead of the seven minutes a real manifest edit and a full walk
++       would. #/account is walked alongside it so a run that finds nothing at all is still
++       distinguishable from a run that found the 404: the baseline covers the first.
++
++       4 September 2026. The gate had no R6 and reported the walk CLEAN over seven manifest
++       addresses that painted "Page Not Found" at all four widths. */
++    routes: ROUTE + ',#/module/not-a-real-page-cal',
++  },
++
+   /* ---- negatives: the gate must stay QUIET ------------------------------------------------ */
+   /* Each negative carries a CONTROL: the same injection, at the same anchor, changed only in the
+      one respect that makes it a real defect. The control MUST fire. Without it a negative passes
+@@ -157,11 +174,11 @@ const fold = tree => execFileSync('python3',
+    join(tree, 'preview/Badger_Supports_Intranet_PREVIEW.html')],
+   { cwd: tree, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+ 
+-const runGate = tree => {
++const runGate = (tree, routes) => {
+   try {
+     return execFileSync(process.execPath, [GATE], {
+       encoding: 'utf8',
+-      env: { ...process.env, BSI_ROOT: tree, BSI_RENDER_ROUTES: ROUTE },
++      env: { ...process.env, BSI_ROOT: tree, BSI_RENDER_ROUTES: routes || ROUTE },
+       stdio: ['ignore', 'pipe', 'pipe'],
+     });
+   } catch (e) { return String((e.stdout || '') + (e.stderr || '')); }
+@@ -207,6 +224,30 @@ try {
+   }
+ 
+   for (const c of CASES) {
++    /* A CASE THAT BREAKS NO FILE. Its break is the ROUTE LIST itself, so the pristine tree is
++       what it is walked against — no copy and no refold, one gate run. R6 is the only one. */
++    if (!c.file) {
++      const codes = codesIn(runGate(PRISTINE, c.routes));
++      ran++;
++      if (codes === null) {
++        console.log(` MISS  ${c.id} · ${c.name}`);
++        console.log('         the gate printed no findings line at all — it crashed rather than reported.');
++        continue;
++      }
++      if (baseCodes.includes(c.code)) {
++        console.log(` INVALID ${c.id} · ${c.name}`);
++        console.log(`         ${c.code} is already in the pristine baseline, so this case cannot tell`);
++        console.log('         its break from the standing finding. Fix the tree, then re-run.');
++        continue;
++      }
++      const hit = codes.includes(c.code);
++      if (hit) passed++;
++      console.log(`${hit ? '  ok  ' : ' MISS '} ${c.id} · ${c.name}`);
++      console.log(`         walked ${JSON.stringify(c.routes)}`);
++      console.log(`         ${hit ? `caught, and reported as ${c.code} — the right name`
++        : `NOT caught under ${c.code}`}  (codes: ${codes.length ? codes.join(', ') : 'none — the gate stayed green'})`);
++      continue;
++    }
+     rmSync(WORK, { recursive: true, force: true });
+     cpSync(PRISTINE, WORK, { recursive: true });
+ 
+diff --git a/gates/render.mjs b/gates/render.mjs
+index b2b8c8f..5b73408 100644
+--- a/gates/render.mjs
++++ b/gates/render.mjs
+@@ -17,6 +17,11 @@
+      R3  every .btn-primary has a background with alpha > 0 AND >= 4.5:1 against its own text
+      R4  no element with non-whitespace text is 0px tall inside a parent that is not
+      R5  (across all routes) no [data-edit] key appears on two elements with DIFFERENT text
++     R6  the address is not a Page Not Found — added 4 September 2026, and it is the assertion
++         this gate should have had from the first day. R1 asks only whether #view holds visible
++         text, and a 404 has text: seven addresses in the manifest painted "Page Not Found" for
++         weeks and this gate called the walk clean over all of them. A gate that reports a dead
++         address as a working page is worse than no gate, because it is the reason nobody looked.
+ 
+    R5 is the one that cannot be done per route: two elements can only share a key silently,
+    and the sharing is only visible when you have seen both. Nothing else in the rig checks it.
+@@ -247,9 +252,13 @@ if (!tourGone) find('P0', 'TOUR', '#/home', 'the walkthrough overlay (#spot-ov)
+    One evaluate per route. Everything is measured on the RENDERED result — a computed style,
+    a bounding box — because the intent is not the thing that ships. */
+ const MEASURE = () => {
+-  const out = { text: '', textNodes: 0, buttons: [], collapsed: [], keys: [] };
++  const out = { text: '', textNodes: 0, buttons: [], collapsed: [], keys: [], viewKeys: [] };
+   const view = document.getElementById('view');
+-  if (!view) return { missingOutlet: true, text: '', textNodes: 0, buttons: [], collapsed: [], keys: [] };
++  if (!view) return { missingOutlet: true, text: '', textNodes: 0, buttons: [], collapsed: [], keys: [], viewKeys: [] };
++  /* R6 — the keys INSIDE the outlet, which is what identifies the page the router chose. The
++     document's own keys (nav, header, the account menu) are on every screen and would make
++     every screen look alike. */
++  out.viewKeys = [...view.querySelectorAll('[data-edit]')].map(el => el.getAttribute('data-edit'));
+ 
+   const visible = el => {
+     const cs = getComputedStyle(el);
+@@ -357,6 +366,51 @@ const MEASURE = () => {
+ const seenKeys = new Map();          /* key -> [{ text, route, tag }] */
+ const perWidth = new Map();          /* width -> { walked, painted, buttonsSeen, collapsed } */
+ 
++/* ------------------------------------------------------- R6 · what a Page Not Found looks like
++   DERIVED FROM THE SITE, NOT DESCRIBED HERE. The obvious way to spot a 404 is to look for the
++   words "Page Not Found", and it is the wrong way twice over: those words are a copy key a
++   director can reword, and this site renders TWO different not-found pages — renderNotFound()
++   for an unknown top-level address and the module renderer's own for an unknown module id. A
++   list of either would be exactly the hardcoded-names defect the gate rules forbid.
++
++   So the gate ASKS THE SITE. It visits two addresses that cannot exist, in each family, and
++   takes the [data-edit] keys the outlet paints for them. The keys the two visits SHARE are the
++   signature: the per-address auto key ("auto:<page>:div>p", which carries the address itself)
++   differs between them and drops out of the intersection with no rule about prefixes. Any
++   address in the manifest whose outlet carries every key of a signature is that page.
++
++   If either signature comes back empty the gate says so at P0 and makes no R6 judgement at
++   all — a check that cannot compute its own reference set is not a pass, which is this
++   package's own rule and the reason it is written out here. */
++const NOTFOUND_SIGS = [];
++{
++  const probeKeys = async (hash) => {
++    const got = await guard('R6-DERIVE', hash, 'the gate could not visit an address that cannot exist, so it does not know what a Page Not Found looks like', async () => {
++      await page.evaluate(h => { location.hash = h; }, hash);
++      await page.waitForFunction(h => location.hash === h, hash, { timeout: 8000 }).catch(() => {});
++      await page.waitForTimeout(650);
++      return page.evaluate(() => [...document.querySelectorAll('#view [data-edit]')].map(el => el.getAttribute('data-edit')));
++    }, null);
++    return got;
++  };
++  const family = async (name, a, b) => {
++    const ka = await probeKeys(a), kb = await probeKeys(b);
++    if (!ka || !kb) return;
++    const shared = ka.filter(k => kb.includes(k));
++    if (!shared.length) {
++      find('P0', 'R6-NOSIG', name,
++        `two addresses that cannot exist (${a}, ${b}) painted no [data-edit] key in common, so this gate cannot tell a Page Not Found from a page. R6 made no judgement on any address.`);
++      return;
++    }
++    NOTFOUND_SIGS.push({ name, keys: shared, from: a });
++  };
++  await family('an unknown address', '#/no-such-page-aa1', '#/no-such-page-bb2');
++  await family('an unknown module', '#/module/no-such-module-aa1', '#/module/no-such-module-bb2');
++  verdict('[R6] a Page Not Found is recognised by ' + (NOTFOUND_SIGS.length
++    ? NOTFOUND_SIGS.map(s => s.name + ' → ' + s.keys.join(' + ')).join('  ·  ')
++    : 'NOTHING — the signature could not be derived, so no address was judged'));
++}
++
+ for (const W of WIDTHS) {
+   const tally = { walked: 0, painted: 0, buttonsSeen: 0, collapsed: 0 };
+   perWidth.set(W, tally);
+@@ -399,6 +453,17 @@ for (const r of ROUTES) {
+     find('P0', 'R1-BLANK', at, `#view holds no element with visible text after the route settled (${m.textNodes} text-bearing elements, innerText ${m.text.length} chars). A member landing here sees an empty page.`);
+   } else tally.painted++;
+ 
++  /* R6 — is this address a Page Not Found? Asked before R2 and R3 because a 404 paints
++     cleanly: no console error, no primary button, plenty of text. Nothing else here would
++     ever say a word about it. */
++  for (const sig of NOTFOUND_SIGS) {
++    if (sig.keys.every(k => (m.viewKeys || []).includes(k))) {
++      find('P0', 'R6-NOTFOUND', at,
++        `this address paints a Page Not Found — the same page the site gives ${sig.from}, matched on the keys it renders (${sig.keys.join(' + ')}). It is in gates/routes.json, so something claims it is an address this site serves. Point the manifest at the address that exists, or take the row out with a note saying what replaced it.`);
++      break;
++    }
++  }
++
+   /* R2 */
+   const errs = consoleByRoute.get(at) || [];
+   if (errs.length) {
+diff --git a/gates/routes.json b/gates/routes.json
+index e8ce89c..ad9da67 100644
+--- a/gates/routes.json
++++ b/gates/routes.json
+@@ -42,15 +42,12 @@
+     "#/events/past",
+     "#/events/weekly",
+     "#/home",
+-    "#/links",
+     "#/module/ai-policy",
+-    "#/module/bizdev",
+     "#/module/changelog",
+     "#/module/compliance",
+     "#/module/compliance/communications",
+     "#/module/compliance/payroll",
+     "#/module/design-system",
+-    "#/module/governance",
+     "#/module/help",
+     "#/module/initiatives",
+     "#/module/jobaids",
+@@ -58,21 +55,17 @@
+     "#/module/legal/a11y",
+     "#/module/links",
+     "#/module/people",
+-    "#/module/programs-playbook",
+     "#/module/report",
+     "#/module/shoutouts",
+     "#/module/skills-guide",
+     "#/module/spill-ai-policy",
+     "#/module/style-guide",
+     "#/module/training",
+-    "#/module/wellness-practice",
+     "#/notice",
+-    "#/people",
+     "#/person/robinalva@wisc.edu",
+     "#/resources",
+     "#/resources/c/mental_emotional_health",
+-    "#/resources/s/food",
+-    "#/training"
++    "#/resources/s/food"
+   ],
+   "widths": [390, 768, 1024, 1280],
+   "widthNotes": "RESP-001, 3 September 2026. gates/render.mjs walked every address at 1280 alone, so the two layouts a member is most likely to be holding were rendered by nothing: the area pages drop from two columns to one and the admin rows reflow between a phone and a laptop, and no check had ever looked. 390 is the narrowest phone the site claims to support; 768 and 1024 are the two the stylesheet actually breaks at; 1280 is what this gate has always used and is LAST in the list so its numbers stay directly comparable with every run before this change. The list lives here rather than inside the gate for the same reason the addresses do \u2014 a list a gate keeps to itself is a list every other gate has to be told about separately.",
+@@ -87,9 +80,9 @@
+     "#/admin/signin": "Admin > Maintenance > Sign-In Activity. editable.mjs ADMIN_ROUTES only. A LOG, not a settings pane — the previous note called it \"the sign-in settings pane\". Its only write is a personal `savePref` marking the log seen; revealing addresses is adminSigninsIps, super.",
+     "#/announcements": "editable.mjs only. Members' announcement list; the admin side is #/admin/announce.",
+     "#/events/evseed1": "A seeded event id from the demo store. Not a stable production id — if the seed changes this address stops resolving, and the render gate will say so rather than passing quietly.",
+-    "#/links": "titlecase.mjs ONLY, and it is NOT a route. editable.mjs's own comment records this: the first version of its list used #/links, which fell through to Home and reported Home's numbers twice under two names. The links tab is #/module/links. Kept here so the divergence is recorded, flagged as an alias of Home.",
+-    "#/people": "titlecase.mjs ONLY, and not a route. Alias of Home by fall-through; the real address is #/module/people.",
+-    "#/training": "titlecase.mjs ONLY, and not a route. Alias of Home by fall-through; the real address is #/module/training.",
++    "#/links": "REMOVED 4 September 2026. Not a route, and not an alias of Home either: #/:page reaches legacyView() and paints renderNotFound(), which gates/render.mjs's R6 now catches at all four widths. The note that stood here said \"titlecase.mjs ONLY\" — there is no gates/titlecase.mjs in this package — and \"flagged as an alias of Home\", which the router stopped doing before this manifest was written. The address that exists is #/module/links, already in this list.",
++    "#/people": "REMOVED 4 September 2026, with #/links and #/training and for the same reason: it paints a Page Not Found, the gate the note kept it for (titlecase.mjs) is not in this package, and the fall-through to Home it claimed no longer happens. The address that exists is #/module/people, already in this list.",
++    "#/training": "REMOVED 4 September 2026, with #/links and #/people and for the same reason. The address that exists is #/module/training, already in this list.",
+     "#/resources": "Q12's Resource Finder. The largest screen on the site; the old #/module/resources address forwards here.",
+     "#/resources/c/mental_emotional_health": "The finder in its category state.",
+     "#/resources/s/food": "The finder in its search state.",
+@@ -103,10 +96,10 @@
+     "#/admin/eventsfile": "The events workbook pane (EV-1, 11 Aug 2026).",
+     "#/person/robinalva@wisc.edu": "ux3.mjs ONLY. A fictional demo member's own page. The id is load-bearing.",
+     "#/module/style-guide": "editable.mjs only.",
+-    "#/module/programs-playbook": "editable.mjs only.",
+-    "#/module/wellness-practice": "editable.mjs only.",
+-    "#/module/bizdev": "editable.mjs only.",
+-    "#/module/governance": "editable.mjs only.",
++    "#/module/programs-playbook": "REMOVED 4 September 2026, with #/module/bizdev and for the same reason: `programs-playbook` is `status: soon, hidden: true` in the registry. Its area page is #/area/programs, already in this list.",
++    "#/module/wellness-practice": "REMOVED 4 September 2026. There is no module with this id anywhere in repo/ — it is a typo, or the id of something removed before this package's history begins, and QUEUE.md has carried it as V36 (\"#/module/wellness-practice is dead and double-counts Home\") since BLK-ROUTES was written. Nothing replaced it: the wellness area's one module is the finder, already in this list as #/resources.",
++    "#/module/bizdev": "REMOVED 4 September 2026. `bizdev` IS a module in repo/modules/registry.json, and it is `status: soon, hidden: true` — unfinished on purpose — so the module renderer paints its own Page Not Found for it. The address a member reaches it at is the area page #/area/business, which lists it as in progress, and that address is already in this list. Walking this one measured a 404 as a page. gates/editable.mjs keeps its own copy of this address in its own ROUTES array and still walks it: QUEUE.md V36, untouched here.",
++    "#/module/governance": "REMOVED 4 September 2026, with #/module/bizdev and for the same reason: `governance` is `status: soon, hidden: true` in the registry. Its area page is #/area/executive, already in this list.",
+     "#/admin/addperson": "Admin > People > Add Person. REAL PANE, renderer adminAddPerson, 134 lines. Added to the manifest 2026-08-14: it rendered and NO gate walked it. Creation-only by ruling (3 Aug) — with a tail argument it redirects to #/admin/person/<email>, so walk it bare.",
+     "#/admin/editlog": "Admin > Maintenance > Change History. REAL PANE, renderer adminEditLog + paintEditLog. Added to the manifest 2026-08-14: it rendered and NO gate walked it. Read-only; its one control is a CSV download."
+   },
+@@ -124,5 +117,5 @@
+     "resources:filtered": "ux3.mjs only. The finder after a filter is applied through its controls.",
+     "resources:empty": "ux3.mjs only. The finder with a query that matches nothing. spacing.mjs's header records that this pseudo-route THREW when it was borrowed into a hash-walking loop — go('resources:empty') is not a navigation."
+   },
+-  "source": "extracted 2026-08-14 from the six gate arrays; they are the historical record, this is now the only list. Corrected 2026-08-14 (Admin design round): #/admin/backup and #/admin/links were marked as panes that do not exist — both exist and render — and #/admin/addperson and #/admin/editlog were absent entirely. The signpost panes are deliberately absent: they carry a `route:` field and redirect out of Admin before any renderer runs, and their targets are already in this list. There were three (areapages, trainingcontent, changelog) until 3 September 2026, when DBGIT-1 deleted the first two \u2014 both had been switched off through the page editor since 31 July, which put the decision in a database row a rebuild could lose. Their addresses still redirect (repo/assets/js/app.js, the admin dispatch), so a bookmark still lands where the sign pointed; `changelog` is the one signpost left."
++  "source": "extracted 2026-08-14 from the six gate arrays; they are the historical record, this is now the only list. Corrected 2026-08-14 (Admin design round): #/admin/backup and #/admin/links were marked as panes that do not exist — both exist and render — and #/admin/addperson and #/admin/editlog were absent entirely. The signpost panes are deliberately absent: they carry a `route:` field and redirect out of Admin before any renderer runs, and their targets are already in this list. There were three (areapages, trainingcontent, changelog) until 3 September 2026, when DBGIT-1 deleted the first two \u2014 both had been switched off through the page editor since 31 July, which put the decision in a database row a rebuild could lose. Their addresses still redirect (repo/assets/js/app.js, the admin dispatch), so a bookmark still lands where the sign pointed; `changelog` is the one signpost left. Corrected 4 September 2026: seven addresses that painted a Page Not Found were taken out — #/links, #/people, #/training, #/module/bizdev, #/module/governance, #/module/programs-playbook and #/module/wellness-practice — each keeping its note above, which says what it was and which address exists instead. They were found by gates/render.mjs's R6, added the same day, which FAILS on a Not Found page instead of counting it as painted: R1 asks only whether the outlet holds visible text, and a 404 has text, so this gate had called the walk clean over all seven at every width for as long as they were listed."
+ }
+-- 
+2.43.0
+

@@ -1,0 +1,269 @@
+From ed2493e2b3adcf828188a9314121571d872bac9a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 16:59:43 +0000
+Subject: [PATCH 06/92] A member no longer receives every other member's weekly
+ hours or the peer support group they attend.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+PRIV-001. `directory` is composed into `boot`, so every signed-in page load handed every
+member the whole roster's `minHours`, `maxHours`, `psgSlot` and facilitator flag. Hours are
+somebody's arrangement with the organisation; which peer support group a person attends is
+closer to a health fact than to a job title. Neither is a directory entry.
+
+For a caller below director, every row but their own comes back with the hours blanked and
+the peer support group blanked. Their own row is complete. A director or a super gets the
+shape they always got — it is the roster they administer.
+
+THE ROWS OF PEOPLE WHO RUN A GROUP KEEP THEIRS, where the item asked for the facilitator
+flag to go as well, and the reason is measured rather than argued. With the flag and the slot
+blanked on every other row, the Peer Support Groups card on #/area/wellness — a page every
+member can open — draws a member's own group as a tile reading "0 facilitators" and
+"Lead: Not Set", and a member in no group gets "No Peer Support Groups Are Set Up Yet",
+which is false (out/batch3/probes/item06_directory.mjs, run against that variant: member 0
+tiles, empty state present). That card is BUILT from facilitators — it groups by slot, counts
+them, and resolves the lead and the Wellness contact from among them — and it has printed
+those names to every member since 15 August 2026 by his own ruling. Who runs a group is a
+role this site publishes; who attends one is the private fact, and that is what now stops
+leaving the server. Reverse by dropping the psgRuns() branch in privateFor() and its twin,
+which returns the item's literal reading and the three false statements above.
+
+It blanks rather than deletes, so both tiers get one reply shape and no renderer can find
+`undefined` where a string was.
+
+Both halves: netlify/actions/content.mjs (privateFor, and `directory` now reads its session)
+and repo/assets/js/app.js (mockDirectoryPrivate, and mockDirectory takes who and whether they
+are an admin, so `boot` and `directory` cannot answer two different questions).
+
+Reproduced: twelve new cases in ops/suite_safety.mjs against ops/dev.mjs, driven as three
+principals, with privateFor() returning the row untouched — 160 passed, 3 failed, a member
+reading another member's `"minHours":"4","maxHours":"9"` and their group. After: 163 passed,
+0 failed, including that `boot` hands a member exactly the rows the action does.
+Render: out/batch3/probes/item06_directory.mjs — 14 passed, 0 failed. A member is sent 0 of
+the 22 attendees' groups and all 23 of the runners'; a director is sent all 45. Both screens
+draw the same thing for both tiers — six tiles, "Monday 5:00 · Lead Jamie Ashford · 4
+facilitators", and 53 rows on the People page. Before: a member was sent 41 sets of hours,
+45 groups and 45 facilitator flags.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/content.mjs | 51 ++++++++++++++++++++++++--
+ ops/suite_safety.mjs        | 72 +++++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js       | 23 ++++++++++--
+ 3 files changed, 141 insertions(+), 5 deletions(-)
+
+diff --git a/netlify/actions/content.mjs b/netlify/actions/content.mjs
+index adcc840..c7c4ca3 100644
+--- a/netlify/actions/content.mjs
++++ b/netlify/actions/content.mjs
+@@ -49,6 +49,41 @@ const no = (error) => ({ ok: false, error });
+    repo/assets/js/app.js, which is both the Mock's cap and the textarea's maxlength. */
+ const SHOUTOUT_MAX = 400;
+ 
++/* ---------- WHAT ONE MEMBER MAY LEARN ABOUT ANOTHER ----------
++ *
++ * PRIV-001, 3 September 2026. `directory` is composed into `boot`, so every signed-in page load
++ * handed every member the whole roster's weekly hours and peer support group memberships. Two
++ * different kinds of fact, and neither is a directory entry:
++ *
++ *   HOURS are somebody's arrangement with the organisation. `minHours`/`maxHours` are blanked
++ *   on every row but the caller's own — no screen a member can open renders another person's
++ *   hours (the person page drops a fact with no value), so nothing visible changes for them.
++ *
++ *   A PEER SUPPORT GROUP is closer to a health fact than to a job title, and it is the one this
++ *   item is really about. `psg` is blanked on every row but the caller's own AND the rows of the
++ *   people who RUN a group.
++ *
++ * WHY FACILITATORS KEEP THEIRS, when the item asked for the flag to go too. Measured before
++ * deciding, out/batch3/probes/item06_directory.mjs: with `psg` and `peerFacilitator` blanked on
++ * every other row, the Peer Support Groups card on #/area/wellness — a page every member can
++ * open — draws a member's own group as a tile reading "0 facilitators" and "Lead: Not Set", and
++ * a member in no group gets "No Peer Support Groups Are Set Up Yet", which is false. The card is
++ * BUILT from facilitators: it groups by slot, counts facilitators, and resolves the lead and the
++ * Wellness & Support contact from among them, and it has published those names to every member
++ * since 15 August 2026 by his own ruling. Who RUNS a group is a role this site already prints;
++ * who ATTENDS one is the private fact. Blanking the role would have removed a feature and left
++ * three false statements on a member's screen, rather than closing a leak.
++ *
++ * IT BLANKS RATHER THAN DELETES. Every row keeps every key, so the reply's shape is exactly what
++ * it was — one shape for both tiers, nothing for a renderer to find `undefined` in, and nothing
++ * for gates/parity.mjs or the Mock to disagree about.
++ *
++ * Twin: mockDirectoryPrivate() in repo/assets/js/app.js. */
++const psgRuns = (row) => /^(yes|true|1|x|y|done|complete|completed)$/i.test(String(row.peerFacilitator || "").trim());
++function privateFor(row) {
++  return { ...row, minHours: "", maxHours: "", psg: psgRuns(row) ? row.psg : "" };
++}
++
+ /* fmt(key, tpl, vars) — WAVE3-COPY §0. This file's own B4/B5 messages shipped bare, reasoning
+    (in app.js's mirroring comment) that "a server file has no ed()/edt()/fmt() call of its own
+    to be" — gates/coverage.mjs proved that wrong: nine sentences went unkeyed and it caught every
+@@ -1292,9 +1327,20 @@ export const contentRoutes = {
+ 
+   directory: {
+     tier: "user",
+-    async run() {
++    async run({ session }) {
+       const rows = await sql`SELECT username, name, profile FROM people WHERE active = TRUE`;
+       const photos = new Map((await kvPrefix("photo:")).map((r) => [r.key.slice(6), r.value]));
++      /* PRIV-001, 3 September 2026 — WHAT EVERY MEMBER GETS ABOUT EVERY OTHER MEMBER.
++       * `boot` composes this on every signed-in page load, so until today every member's
++       * browser held the whole roster's weekly hours and peer support group memberships. Hours
++       * are somebody's arrangement with the organisation and a support group is closer to a
++       * health fact than to a job title. Neither is a directory entry.
++       * A DIRECTOR OR SUPER GETS THE FULL SHAPE — `session.a` — because that is the roster
++       * they administer, and their own panes read it.
++       * See privateFor() below for the rule, and for why the facilitator flag is not on the
++       * same footing as the other two. */
++      const full = !!(session && session.a);
++      const me = String((session && session.u) || "").toLowerCase();
+       const people = rows.map((p) => {
+         const prof = p.profile || {};
+         return {
+@@ -1337,7 +1383,8 @@ export const contentRoutes = {
+           peerFacilitator: prof.peerFacilitator || "",
+           photo: photos.get(p.username) || "",
+         };
+-      }).sort((a, b) => nameKey(a.rosterName || a.name).localeCompare(nameKey(b.rosterName || b.name)));
++      }).map((row) => (full || row.email.toLowerCase() === me) ? row : privateFor(row))
++        .sort((a, b) => nameKey(a.rosterName || a.name).localeCompare(nameKey(b.rosterName || b.name)));
+       return ok({ people });
+     },
+   },
+diff --git a/ops/suite_safety.mjs b/ops/suite_safety.mjs
+index b1b8b37..3555163 100644
+--- a/ops/suite_safety.mjs
++++ b/ops/suite_safety.mjs
+@@ -1384,4 +1384,76 @@ const csrfNoHeaders = await api("shoutouts");
+ check("a caller that sends neither header is allowed — the rig, a script, ops/dev.mjs",
+       csrfNoHeaders && csrfNoHeaders.ok === true, JSON.stringify(csrfNoHeaders).slice(0, 160));
+ 
++/* ==========================================================================================
++   WHAT ONE MEMBER LEARNS ABOUT ANOTHER. PRIV-001, 3 September 2026.
++
++   `directory` is composed into `boot`, so every signed-in page load handed every member the
++   whole roster's weekly hours and peer support group memberships. Three principals below —
++   the person themselves, another member, and a director — because the rule is different for
++   each and a fix that got two of the three right would look right from either end.
++   ========================================================================================== */
++await signIn(SUPER, SUPER_PW);
++const PRIV_ME = "priv-me@wisc.edu", PRIV_ME_PW = "local-priv-1";
++const PRIV_OTHER = "priv-other@wisc.edu";
++const PRIV_FAC = "priv-fac@wisc.edu";
++const PRIV_DIR = "priv-dir@wisc.edu", PRIV_DIR_PW = "local-priv-2";
++await makeAccount({ username: PRIV_ME, name: "Mem Ber", password: PRIV_ME_PW });
++await makeAccount({ username: PRIV_OTHER, name: "Ann Other" });
++await makeAccount({ username: PRIV_FAC, name: "Fay Silitator" });
++await makeAccount({ username: PRIV_DIR, name: "Dee Rector", tier: "director", password: PRIV_DIR_PW });
++await signIn(SUPER, SUPER_PW);
++await api("adminSavePerson", { username: PRIV_ME, fields: { minHrs: "3", maxHrs: "6", psgSlot: "M 5:00" } });
++await api("adminSavePerson", { username: PRIV_OTHER, fields: { minHrs: "4", maxHrs: "9", psgSlot: "W 5:00" } });
++await api("adminSavePerson", { username: PRIV_FAC, fields: { minHrs: "5", maxHrs: "10", psgSlot: "W 5:00", peerFacilitator: "Yes" } });
++
++const rowFor = (list, who) => (list || []).find((p) => String(p.email).toLowerCase() === who) || {};
++
++await signIn(PRIV_ME, PRIV_ME_PW);
++const asMember = ((await api("directory")) || {}).people || [];
++check("a member's own row still carries their own hours and their own group",
++      rowFor(asMember, PRIV_ME).minHours === "3" && rowFor(asMember, PRIV_ME).maxHours === "6"
++        && rowFor(asMember, PRIV_ME).psg === "M 5:00",
++      JSON.stringify(rowFor(asMember, PRIV_ME)).slice(0, 200));
++check("a member is not told another member's hours",
++      rowFor(asMember, PRIV_OTHER).minHours === "" && rowFor(asMember, PRIV_OTHER).maxHours === "",
++      JSON.stringify(rowFor(asMember, PRIV_OTHER)).slice(0, 200));
++check("a member is not told which peer support group another member attends",
++      rowFor(asMember, PRIV_OTHER).psg === "",
++      JSON.stringify(rowFor(asMember, PRIV_OTHER)).slice(0, 200));
++/* AND THE ONE THAT IS NOT PRIVATE. Who RUNS a group is a role this site prints on a page every
++   member can open, and the card is built from it — see privateFor() in
++   netlify/actions/content.mjs for the measurement that decided this. */
++check("a member is still told which group a facilitator runs",
++      rowFor(asMember, PRIV_FAC).psg === "W 5:00" && rowFor(asMember, PRIV_FAC).peerFacilitator === "Yes",
++      JSON.stringify(rowFor(asMember, PRIV_FAC)).slice(0, 200));
++check("…but still not the facilitator's hours",
++      rowFor(asMember, PRIV_FAC).minHours === "" && rowFor(asMember, PRIV_FAC).maxHours === "",
++      JSON.stringify(rowFor(asMember, PRIV_FAC)).slice(0, 200));
++/* THE SHAPE IS ONE SHAPE. A row that lost keys would make the two tiers two different replies. */
++check("every row a member gets still carries every field the reply has always had",
++      asMember.length > 0 && asMember.every((p) => ["minHours", "maxHours", "psg", "peerFacilitator"]
++        .every((k) => Object.prototype.hasOwnProperty.call(p, k))),
++      `${asMember.length} rows`);
++/* AND boot ANSWERS THE SAME THING. It composes `directory`, so a fix in one and not the other
++   would leak on every page load while the action itself looked closed. */
++const bootPeople = ((await api("boot", { stamps: {} })) || {}).people || [];
++check("boot hands a member the same rows the directory action does",
++      JSON.stringify(bootPeople) === JSON.stringify(asMember),
++      `${bootPeople.length} rows from boot, ${asMember.length} from directory`);
++
++await signIn(PRIV_DIR, PRIV_DIR_PW);
++const asDirector = ((await api("directory")) || {}).people || [];
++check("a director still gets everybody's hours",
++      rowFor(asDirector, PRIV_OTHER).minHours === "4" && rowFor(asDirector, PRIV_OTHER).maxHours === "9",
++      JSON.stringify(rowFor(asDirector, PRIV_OTHER)).slice(0, 200));
++check("a director still gets everybody's peer support group",
++      rowFor(asDirector, PRIV_OTHER).psg === "W 5:00",
++      JSON.stringify(rowFor(asDirector, PRIV_OTHER)).slice(0, 200));
++
++await signIn(SUPER, SUPER_PW);
++const asSuper = ((await api("directory")) || {}).people || [];
++check("a super admin still gets everybody's hours and groups",
++      rowFor(asSuper, PRIV_OTHER).minHours === "4" && rowFor(asSuper, PRIV_OTHER).psg === "W 5:00",
++      JSON.stringify(rowFor(asSuper, PRIV_OTHER)).slice(0, 200));
++
+ console.log(`\n${pass} passed, ${fail} failed\n`);
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 84f8f77..beddafa 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -5421,10 +5421,27 @@
+       });
+       return e;
+     }
+-    function mockDirectory(s) {
++    /* PRIV-001, 3 September 2026 — the twin of privateFor() in netlify/actions/content.mjs,
++       which carries the whole reasoning: why hours and a peer support group are not directory
++       entries, why the people who RUN a group keep theirs, and why this blanks rather than
++       deletes. Same predicate for "runs a group" as the card's own psgTruthy(). */
++    function mockDirectoryPrivate(row) {
++      var out = {}, k;
++      for (k in row) if (Object.prototype.hasOwnProperty.call(row, k)) out[k] = row[k];
++      out.minHours = ""; out.maxHours = "";
++      if (!psgTruthy(row.peerFacilitator)) out.psg = "";
++      return out;
++    }
++    /* `who` is the caller's address and `full` says whether they are a director or a super.
++       Both are passed in rather than read from a closure, so `boot` and `directory` cannot
++       answer two different questions about the same roster. */
++    function mockDirectory(s, who, full) {
++      var me = String(who || "").toLowerCase();
+       return Object.keys(s.users).filter(function (k) { return s.users[k].active; }).map(function (k) {
+         var r = s.users[k];
+         return { name: shownName(r.name), rosterName: rosterNameOf(r.name), email: k, title: r.profile.internalTitle, directorate: r.profile.directorate, roleLevel: r.profile.roleLevel, area: r.profile.area || "", spillRole: r.profile.spillRole || "", pronouns: r.profile.pronouns, expectedGrad: r.profile.expectedGrad || "", minHours: r.profile.minHrs || r.profile.minHours || "", maxHours: r.profile.maxHrs || r.profile.maxHours || "", psg: r.profile.psgSlot || "", peerFacilitator: r.profile.peerFacilitator || "", photo: s.photos[k] || "" };
++      }).map(function (row) {
++        return (full || String(row.email).toLowerCase() === me) ? row : mockDirectoryPrivate(row);
+       }).sort(function (a, b) { return nameKey(a.rosterName || a.name).localeCompare(nameKey(b.rosterName || b.name)); });
+     }
+     /* `boot`'s conditional half. The backend answers "has this changed" from kv.updated_at,
+@@ -5887,7 +5904,7 @@
+         });
+         return done({ ok: true,
+           year: acadYear(), items: items(s, u), itemNotes: noteBag(s, u), prefs: (rec && rec.prefs) || {},
+-          people: mockDirectory(s),
++          people: mockDirectory(s, u, !!(rec && rec.admin)),
+           fields: FIELD_REGISTRY.fields, templateCsv: FIELD_REGISTRY.templateCsv,
+           /* P1-A3 · the saved wording, mirrored. The SAME field the backend adds, from the same
+              store this dispatcher's own `overrides` action answers with twenty lines below — so
+@@ -6108,7 +6125,7 @@
+          divergence rule 2 exists to stop, arriving through the response shape rather than
+          through the action list, which is the half parity.mjs does not compare. The shape now
+          lives in mockDirectory() so that `boot` cannot answer a different one. */
+-      if (action === "directory") return done({ ok: true, people: mockDirectory(s) });
++      if (action === "directory") return done({ ok: true, people: mockDirectory(s, u, !!(rec && rec.admin)) });
+       if (action === "announcements") return done({ ok: true, announcements: s.announcements });
+       if (action === "events") {
+         /* ONE SPELLING PER FIELD, matching netlify/actions/events.mjs, which does this on its
+-- 
+2.43.0
+

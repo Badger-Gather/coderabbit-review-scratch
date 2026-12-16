@@ -1,0 +1,294 @@
+From e8736980846f7d79dbdc6d11ba8e887295ceb306 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Sep 2026 00:08:23 +0000
+Subject: [PATCH 50/92] Every link and contact the site ships stays on a
+ member's page after the deploy, instead of the ones added most recently
+ disappearing the first time anybody opens it.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The one-time migration of a legacy wholesale `contacts_list` / `linkRegistry` copy ran it
+through listDiff, whose last line reads "a shipped id this list does not carry" as
+deliberately hidden. That is right for a SAVE — the editor was showing every row, so a row
+it did not send back is a row somebody removed — and wrong for a copy, which states
+nothing about the rows it does not carry because the file has gained rows since it was
+written. A copy written before 3 September is two rows short of today's link registry, so
+on the first read after this deploy `spill-supporter-overview` and `spill-email-src` would
+have left every member's Links page, permanently, with nothing said: the disappearance
+DATA-002 exists to end, at the moment of the fix.
+
+A one-way migration may never infer a deletion from an absence. listDiff now splits into
+listDiff (a save — absence is a hide, unchanged) and listMigrate (a copy — only what it
+positively states: a row it carries that differs becomes a field override, a row it
+carries that the file lacks becomes an added row, a row it marks hidden stays hidden, and
+a shipped row it does not mention is LEFT ALONE). Twin in the Mock as listOvDiff /
+listOvMigrate. The price is stated in listMigrate's own header: a removal a director made
+through the pre-3-September editor was recorded only by absence and is not carried
+forward, so that row comes back and is hidden again in two presses — the other direction
+is a row that vanishes with no way to notice.
+
+The editor path was checked for the same inference and does not have it: adminSaveLinks
+and adminSaveWorkshops pass the whole list a person was shown, adminSaveContacts likewise,
+and adminSetLinkHidden writes the hidden set absolutely. saveListOverrides still calls
+listDiff and is unchanged.
+
+Reproduced (out/reviewfix/probes/p_migrate.mjs, in-process, own database — the reviewer's
+own probe): "rows the file gained after the copy: spill-supporter-overview spill-email-src
+/ hidden by the migration: spill-supporter-overview spill-email-src" — 11 passed, 3 failed.
+Fixed: "hidden by the migration:" is empty — 14 passed, 0 failed.
+The Mock half in a browser (p_migrate_mock2.mjs): a demo seeded with a copy short of those
+two rows and of one link the Links page draws converts to a map that hides nothing, the
+member still sees every link they saw before, the rename the copy carried is the only
+thing that reads differently, and a second boot changes nothing — 7 passed, 0 failed.
+Suite: ops/suite_lists.mjs leg B now asserts the new rule for all three lists, that a
+director hiding the same row afterwards still hides it, and that the hide survives the
+next read — 113 passed, 0 failed against ops/dev.mjs.
+Mutation: restoring the inference (`diffRows(shipped, rows, true)`) reddens p_migrate.mjs
+and prints the two rows by name. Reverted.
+gates/parity.mjs: 0 P0, 0 P1 (2 pre-existing P2 orphans).
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ netlify/actions/content.mjs | 10 ++++++--
+ netlify/lib/merge.mjs       | 41 +++++++++++++++++++++++++++----
+ ops/suite_lists.mjs         | 48 +++++++++++++++++++++++++++++++++----
+ repo/assets/js/app.js       | 29 ++++++++++++++++------
+ 4 files changed, 110 insertions(+), 18 deletions(-)
+
+diff --git a/netlify/actions/content.mjs b/netlify/actions/content.mjs
+index df4d18b..1603d33 100644
+--- a/netlify/actions/content.mjs
++++ b/netlify/actions/content.mjs
+@@ -42,7 +42,7 @@ import { toCsv, csvCell, csvUncell, readCsvCell, parseCsv as parseNoticeCsv, hea
+ import { recordVersion, versionRows, versionMeta, versionOne, VER_KEEP } from "../lib/versions.mjs";
+ import { rateToday } from "../lib/ratelimit.mjs";
+ import { isChangeEntry, mergeBucket, mergeNoticeDoc, noticeDocRows, noticeLeafKeys,
+-         listDiff, mergeList } from "../lib/merge.mjs";
++         listDiff, listMigrate, mergeList } from "../lib/merge.mjs";
+ /* DATA-002 — the rows the static site ships for the three editable lists, derived into the
+    bundle because the server cannot read repo/modules/*.json at runtime. See
+    netlify/lib/derive-builtin-lists.mjs. */
+@@ -348,7 +348,13 @@ async function listOverrides(kind) {
+   const whole = await kvGet(LIST_WHOLE_KEY[kind], null);
+   const rows = wholesaleRows(kind, whole);
+   if (rows) {
+-    const ov = listDiff(shippedList(kind), rows);
++    /* listMigrate, NOT listDiff. A copy is not a save: it states the rows it carries and
++       nothing at all about the rows it does not, because the file has gained rows since it was
++       written. listDiff would read those absences as deliberate hides and take every such row
++       off every member's page on the first read after a deploy — see listMigrate's own header
++       in netlify/lib/merge.mjs for the full reasoning and for the price of the other direction.
++       Twin in the Mock (repo/assets/js/app.js, listOvMigrate). */
++    const ov = listMigrate(shippedList(kind), rows);
+     await asMaintenance(async () => {
+       await kvSet(LIST_OV_KEY[kind], ov);
+       await kvDel(LIST_WHOLE_KEY[kind]);
+diff --git a/netlify/lib/merge.mjs b/netlify/lib/merge.mjs
+index 085c543..f5adbb2 100644
+--- a/netlify/lib/merge.mjs
++++ b/netlify/lib/merge.mjs
+@@ -414,8 +414,9 @@ export function noticeLeafKeys(doc) {
+  * server has it derived into the bundle (netlify/lib/builtin-lists.mjs) — so a real value can
+  * be compared with a real value.
+  *
+- * THE MOCK IN repo/assets/js/app.js CANNOT IMPORT THIS and carries a mirror of both functions,
+- * beside its mirror of digest()/stableStringify()/mergeBucket(). Change one, change both.
++ * THE MOCK IN repo/assets/js/app.js CANNOT IMPORT THIS and carries a mirror of all three —
++ * listDiff, listMigrate and mergeList — beside its mirror of digest()/stableStringify()/
++ * mergeBucket(). Change one, change both.
+  */
+ 
+ /* One row's id, as a string, or "" for a row that has none — a row with no id cannot be
+@@ -431,8 +432,40 @@ const sameField = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.
+  * `shipped` is the file's rows; `list` is what the editor sent, which is the merged list it
+  * was showing. Returns the override map above. `hidden` is read off each row's own `hidden`
+  * flag (links and workshops carry one and their editors set it) AND from absence: a shipped id
+- * the save did not mention is hidden, which is the Hide-never-delete rule. */
++ * the save did not mention is hidden, which is the Hide-never-delete rule.
++ *
++ * THAT LAST INFERENCE IS THE DIFFERENCE BETWEEN THIS AND listMigrate() BELOW, and it is the
++ * only difference. It is right here because a SAVE states a complete intent: the editor was
++ * showing every row, so a row it did not send back is a row somebody removed. */
+ export function listDiff(shipped, list) {
++  return diffRows(shipped, list, true);
++}
++
++/* THE SAME CONVERSION FOR A ONE-WAY MIGRATION, WHICH MAY NEVER INFER A DELETION FROM AN ABSENCE.
++ *
++ * `rows` here is not a save. It is an OLD WHOLESALE COPY of one of these lists — a whole list
++ * stored before 3 September 2026 — and it states nothing about the rows it does not carry: it
++ * simply predates them. Read through listDiff, a copy two rows short of today's file said
++ * "hide those two", so on the first read after a deploy every shipped row added since the last
++ * pencil Save disappeared from every member's page, permanently and silently. That is the
++ * disappearance DATA-002 exists to end, reappearing at the moment of the fix.
++ *
++ * So this converts only what the copy POSITIVELY STATES — a row it carries that differs from
++ * the file becomes a field override, a row it carries that the file does not becomes an added
++ * row, a row it marks `hidden` stays hidden — and a shipped row it does not mention is LEFT
++ * ALONE. Found 4 September 2026, reviewing the previous day's own fix.
++ *
++ * THE PRICE, STATED. A removal a director made through the pre-3-September editor was recorded
++ * only by absence, and this migration does not carry it forward: that row comes back on the
++ * first read, and the director hides it again with two presses. The other direction is a row
++ * that vanishes with nothing said and no way to notice — which is not recoverable at all. A
++ * later, explicit Hide (adminSetLinkHidden, or a Remove through a pane) still hides, because
++ * that is a person stating an intent rather than a file being old. */
++export function listMigrate(shipped, rows) {
++  return diffRows(shipped, rows, false);
++}
++
++function diffRows(shipped, list, hideWhatIsAbsent) {
+   const base = new Map((Array.isArray(shipped) ? shipped : []).map((r) => [rowId(r), r]).filter(([k]) => k));
+   const rows = {}, added = [], hidden = {};
+   const seen = new Set();
+@@ -464,7 +497,7 @@ export function listDiff(shipped, list) {
+     }
+     if (Object.keys(diff).length) rows[id] = diff;
+   }
+-  for (const id of base.keys()) if (!seen.has(id)) hidden[id] = true;
++  if (hideWhatIsAbsent) for (const id of base.keys()) if (!seen.has(id)) hidden[id] = true;
+   return { v: 2, rows, added, hidden };
+ }
+ 
+diff --git a/ops/suite_lists.mjs b/ops/suite_lists.mjs
+index 39cd120..a09a659 100644
+--- a/ops/suite_lists.mjs
++++ b/ops/suite_lists.mjs
+@@ -277,7 +277,14 @@ const ACTION = { contacts: "contacts", links: "linkRegistry", workshops: "worksh
+ 
+ for (const [kind, oldKey, field, wrap] of SEEDS) {
+   /* A copy exactly as the pre-3-September code left it: the whole list, one row's words
+-     changed, one row a director had added, and one shipped row simply dropped. */
++     changed, one row a director had added, and one shipped row the copy does not carry.
++     THAT LAST ROW IS THE WHOLE ARGUMENT. A copy cannot say why it lacks a row — the director
++     may have removed it, or the FILE may have gained it in a commit written after the copy —
++     and the two are indistinguishable from inside the copy. Until 4 September 2026 this
++     migration read every such absence as a deliberate hide, so on the first read after a
++     deploy every row the file had gained since the last Save left every member's page,
++     permanently and silently. A one-way migration may never infer a deletion from an absence:
++     the row is left alone, and a director who does want it gone presses Remove once. */
+   const rows = clone(SHIPPED[kind]);
+   const changedId = String(rows[1].id);
+   const droppedId = String(rows[0].id);
+@@ -296,8 +303,10 @@ for (const [kind, oldKey, field, wrap] of SEEDS) {
+   check(`  it keeps the row that had been added`,
+         (ov.added || []).some((x) => String(x.id) === "w6-old-added"),
+         JSON.stringify(ov.added).slice(0, 200));
+-  check(`  the row the old copy had dropped is HIDDEN, not lost`, !!(ov.hidden || {})[droppedId],
+-        JSON.stringify(ov.hidden));
++  check(`  the shipped row the old copy does not carry is LEFT ALONE, not hidden`,
++        !(ov.hidden || {})[droppedId], JSON.stringify(ov.hidden));
++  check(`  so the migration hides nothing at all`,
++        Object.keys(ov.hidden || {}).length === 0, JSON.stringify(ov.hidden));
+   check(`  every other shipped row is back to the file's words`,
+         Object.keys(ov.rows || {}).length === 1, JSON.stringify(Object.keys(ov.rows || {})));
+   check(`  the old ${oldKey} key is removed`, (await kvGet(oldKey, null)) === null,
+@@ -308,11 +317,40 @@ for (const [kind, oldKey, field, wrap] of SEEDS) {
+         JSON.stringify(again[field]) === JSON.stringify(ov));
+ 
+   const merged = mergeList(SHIPPED[kind], ov);
+-  check(`  and the ${kind} list a member sees is the file, with those three differences`,
++  check(`  and the ${kind} list a member sees is the file, with those two differences`,
+         merged.length === SHIPPED[kind].length + 1 &&
+-        merged.find((x) => String(x.id) === droppedId).hidden === true &&
++        !merged.find((x) => String(x.id) === droppedId).hidden &&
+         merged.find((x) => String(x.id) === changedId)[titleField] === "changed before the migration",
+         `${merged.length} rows`);
++
++  /* AND A DIRECTOR'S OWN HIDE STILL HIDES. The migration declines to read an absence as an
++     intent; it does not decline the intent itself. Whichever way this list is hidden — the
++     links pencil's Hide, or a Remove on the contacts pane, which is a save that leaves the row
++     out — the row goes, and it survives the next read of the migrated map. */
++  {
++    const after = await listOverrides_hideOne(kind, field, droppedId);
++    check(`  a director hiding that same row afterwards still hides it`,
++          !!((after || {}).hidden || {})[droppedId], JSON.stringify((after || {}).hidden));
++    const reread = await contentRoutes[ACTION[kind]].run({ body: {}, session: { u: USER } });
++    check(`  and the hide survives the next read`,
++          !!((reread[field] || {}).hidden || {})[droppedId],
++          JSON.stringify((reread[field] || {}).hidden));
++  }
++}
++
++/* One row hidden the way this list's own editor hides one: links have a Hide of their own,
++   and the other two hide by saving the list without the row. Same store either way. */
++async function listOverrides_hideOne(kind, field, id) {
++  if (kind === "links") {
++    const r = await contentRoutes.adminSetLinkHidden.run({ body: { hidden: { [id]: true } }, session: { u: USER } });
++    return r[field];
++  }
++  const cur = mergeList(SHIPPED[kind], (await contentRoutes[ACTION[kind]].run({ body: {}, session: { u: USER } }))[field]);
++  const left = cur.filter((x) => String(x.id) !== id).map((x) => { const c = clone(x); delete c.hidden; return c; });
++  const r = kind === "contacts"
++    ? await contentRoutes.adminSaveContacts.run({ body: { contacts: left }, session: { u: USER } })
++    : await contentRoutes.adminSaveWorkshops.run({ body: { workshops: { items: left } }, session: { u: USER } });
++  return r[field];
+ }
+ 
+ /* THE ONE THING A MIGRATION ON A READ PATH MUST NOT DO. `contacts` is tier user, so a member
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 3a71c48..e02e86b 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -2881,10 +2881,11 @@
+     });
+     return { merged: merged, applied: applied, conflicts: conflicts };
+   }
+-  /* DATA-002, 3 September 2026 — MIRRORED FROM netlify/lib/merge.mjs's listDiff() and
+-     mergeList(), the same rule as ovDigest/ovMergeBucket just above: neither half can import
+-     the other, so the two copies are kept identical by hand and by gates/parity.mjs's siblings.
+-     That file's own header carries the shape, the ruling and the fault it closes.
++  /* DATA-002, 3 September 2026 — MIRRORED FROM netlify/lib/merge.mjs's listDiff(),
++     listMigrate() and mergeList(), the same rule as ovDigest/ovMergeBucket just above: neither
++     half can import the other, so the two copies are kept identical by hand and by
++     gates/parity.mjs's siblings. That file's own header carries the shape, the ruling and the
++     fault it closes.
+ 
+      IT LIVES OUT HERE, NOT INSIDE THE MOCK, because both callers need it: the Mock turns a
+      saved list into differences exactly as the server does, and the CLIENT merges the shipped
+@@ -2894,7 +2895,18 @@
+   function listSameField(a, b) {
+     return JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
+   }
+-  function listOvDiff(shipped, list) {
++  /* A SAVE states a complete intent — the editor was showing every row, so a row it did not
++     send back is a row somebody removed. That is why absence is read as a hide here. */
++  function listOvDiff(shipped, list) { return listOvDiffRows(shipped, list, true); }
++  /* AND A ONE-WAY MIGRATION MAY NEVER INFER A DELETION FROM AN ABSENCE. An old wholesale copy
++     states the rows it carries and nothing about the rows it does not: it simply predates
++     them. Read as a save, a copy two rows short of today's file hid those two rows from every
++     member permanently, on the first read after a deploy — the disappearance DATA-002 exists
++     to end, reappearing at the moment of the fix. So a shipped row the copy does not mention
++     is LEFT ALONE, and a later explicit Hide still hides. Twin of listMigrate() in
++     netlify/lib/merge.mjs, whose header carries the price of the other direction. */
++  function listOvMigrate(shipped, rows) { return listOvDiffRows(shipped, rows, false); }
++  function listOvDiffRows(shipped, list, hideWhatIsAbsent) {
+     var base = {}, order = [];
+     (shipped || []).forEach(function (r) {
+       var id = listRowIdOf(r);
+@@ -2923,7 +2935,7 @@
+       }
+       if (any) rows[id] = diff;
+     });
+-    order.forEach(function (id) { if (!seen[id]) hidden[id] = true; });
++    if (hideWhatIsAbsent) order.forEach(function (id) { if (!seen[id]) hidden[id] = true; });
+     return { v: 2, rows: rows, added: added, hidden: hidden };
+   }
+   function listOvMerge(shipped, ov) {
+@@ -5916,7 +5928,10 @@
+         if (held == null || listOvIsMap(held)) return;
+         var shipped = listShipped(kind);
+         if (!shipped) return;                 /* the file is not in hand — leave it, try later */
+-        s[slot] = listOvDiff(shipped, listOvWholesaleRows(kind, held));
++        /* listOvMigrate, NOT listOvDiff: a copy is not a save, and a shipped row it does not
++           mention is a row it PREDATES, never a row somebody removed. Same rule, same reason,
++           as netlify/actions/content.mjs's listOverrides(). */
++        s[slot] = listOvMigrate(shipped, listOvWholesaleRows(kind, held));
+         quietPut(s);
+       });
+       var putsAtStart = PUTS;
+-- 
+2.43.0
+

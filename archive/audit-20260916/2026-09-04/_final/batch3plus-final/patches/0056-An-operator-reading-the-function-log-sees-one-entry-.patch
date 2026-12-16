@@ -1,0 +1,336 @@
+From c110573413515fc89d97b913d28073c7b62e3622 Mon Sep 17 00:00:00 2001
+From: Claude <c@s>
+Date: Fri, 4 Sep 2026 08:16:49 +0000
+Subject: [PATCH 56/92] An operator reading the function log sees one entry per
+ policy report, and nobody on the internet can write a line that looks like
+ one.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The preflight review's finding 19. The content-policy report branch in netlify/functions/api.mjs
+sits before any route or tier lookup, and fromAnotherSite() allows a request that sends neither
+Origin nor Sec-Fetch-Site — the curl case — so any unauthenticated caller reached it. It
+interpolated three values straight off the request body into the log netlify.toml tells operators
+to read ("deploy, leave it a week, read the reports"), truncating them and stripping nothing.
+
+REPRODUCED against the real running function, not a lift. One POST to the local rig on port 8904:
+
+    curl -H 'Content-Type: application/csp-report' --data-binary @forged.json /api   -> HTTP 204
+    20a4df csp: directive=script-src blocked=x
+    csp: directive=script-src blocked=https://evil.example page=https://home.badgersupports.org/ page=https://home.badgersupports.org/
+
+Two entries from one report, and the second is indistinguishable from a genuine one. AFTER, the
+same body, the same rig:
+
+    c67b51 csp: directive="script-src" blocked="x\ncsp: directive=script-src blocked=https://evil.example page=https://home.badgersupports.org/" page="https://home.badgersupports.org/"
+
+ESCAPED AND SHAPED, because they do different jobs. Escaped: every C0 and C1 control character,
+DEL, and U+2028/U+2029 — the two Unicode characters a JS parser and some log viewers also treat
+as line terminators, and which a source-level reading of "strip newlines" would miss — become a
+visible \n, \t or \uXXXX, with backslash and quote escaped too so the escaping cannot be escaped
+out of. Shaped: each value is one quoted field, so text that reads like a log prefix is visibly
+inside a value. CAPPED PER FIELD as well as per line, at 600 characters, applied while the
+escaped text is being built rather than by slicing it afterwards — a slice can cut an escape in
+half and leave a dangling backslash that eats the closing quote.
+
+HELD BY A CHECK THAT RUNS ON EVERY CHANGE. gates/security.mjs gains a tenth invariant,
+log-forgery, and it is the one guard that RUNS the code rather than reading it: it lifts the line
+builder out of api.mjs (the ops/p16-p18 idiom) and drives it with the review's own payload plus
+CRLF and U+2028, then asserts no control character survives, that every line is three quoted
+fields, and that the declared ceilings — five lines a request, 2,048 characters a line — hold
+against a 60 KB blocked-uri and a 200-report body. The ceilings are written down in the gate by
+hand, never read out of the file under test.
+
+MUTATION-TESTED under its own name. Pointed at the pre-fix api.mjs the gate reports
+  P0 [log-forgery] a content-policy report from any unauthenticated caller can put a line ending
+     into the function log — one POST becomes 6 log entries
+  P0 [log-forgery] a content-policy report's values are not each written as one quoted field
+and gates/cal_security.mjs gains the matching case: 12 passed, 0 failed, all ten guards fail
+under their own name and only when broken. ops/suite_safety.mjs, which drives this endpoint in
+both wire shapes, is 181 passed 0 failed against a rig on 8904.
+
+ONE HALF, AND THAT IS THE WHOLE OF IT: /api's report endpoint has no Mock counterpart — the Mock
+inside repo/assets/js/app.js has no router and no CSP branch — so there is no second copy to keep
+in step. gates/parity.mjs is unchanged at 2 findings (0 P0, 0 P1, 2 P2).
+
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ gates/cal_security.mjs    | 18 ++++++--
+ gates/registry.mjs        |  2 +-
+ gates/security.mjs        | 88 +++++++++++++++++++++++++++++++++++++--
+ netlify/functions/api.mjs | 54 +++++++++++++++++++++++-
+ ops/check.mjs             |  2 +-
+ 5 files changed, 152 insertions(+), 12 deletions(-)
+
+diff --git a/gates/cal_security.mjs b/gates/cal_security.mjs
+index 67f8d6c..db9b1e6 100644
+--- a/gates/cal_security.mjs
++++ b/gates/cal_security.mjs
+@@ -1,4 +1,4 @@
+-/* CALIBRATION FOR gates/security.mjs — break each of the nine, one at a time, and require the
++/* CALIBRATION FOR gates/security.mjs — break each of the ten, one at a time, and require the
+    gate to notice UNDER ITS OWN CODE. A check nobody has broken on purpose is a check nobody
+    has tested.
+    =============================================================================
+@@ -55,7 +55,7 @@ const check = (name, ok, detail = "") => {
+     /0 findings \(0 P0/.test(out) ? "" : out.split("\n").filter(Boolean).slice(0, 4).join(" | "));
+ }
+ 
+-/* ---- the nine breaks --------------------------------------------------------------------- */
++/* ---- the ten breaks ---------------------------------------------------------------------- */
+ const CASES = [
+   ["public-surface", API, (s) => s.replace("const ROUTES = {",
+     'const ROUTES = {\n  contacts: {\n    tier: "public",\n    async run() { return { ok: true }; },\n  },')],
+@@ -91,6 +91,16 @@ const CASES = [
+       "\n      await sql`DELETE FROM credentials WHERE username = ${username}`;" +
+       s.slice(k + anchor.length);
+   }],
++
++  /* CONTRACT RULE 10, 4 September 2026, in the same edit as guard 10 and as the fix it holds.
++     The break is the exact code the preflight review's finding 19 was written against: the three
++     values off an unauthenticated request body interpolated into the log line raw. Everything
++     else about the branch stays — the caps, the five-line ceiling, the two wire shapes — so what
++     this case proves is that the guard notices the ESCAPING going, and not merely that it
++     notices the file changing. */
++  ["log-forgery", API, (s) => s.replace(
++    "const line = `directive=${logValue(directive)} blocked=${logValue(blocked)} page=${logValue(where)}`;",
++    "const line = `directive=${String(directive)} blocked=${String(blocked)} page=${String(where)}`;")],
+ ];
+ 
+ for (const [code, rel, mutate] of CASES) {
+@@ -113,6 +123,6 @@ for (const [code, rel, mutate] of CASES) {
+ }
+ 
+ console.log(`\n${pass} passed, ${fail} failed`);
+-console.log(pass === 11 && fail === 0
+-  ? "SECURITY GATE OK — all nine guards fail under their own name, and only when broken"
++console.log(pass === 12 && fail === 0
++  ? "SECURITY GATE OK — all ten guards fail under their own name, and only when broken"
+   : "SECURITY GATE P0 — a guard did not notice its own break, so a green run means less than it says");
+diff --git a/gates/registry.mjs b/gates/registry.mjs
+index 089bc17..0ff408c 100644
+--- a/gates/registry.mjs
++++ b/gates/registry.mjs
+@@ -86,7 +86,7 @@
+ export const DIMENSIONS = {
+   contract:  "the client and the server agreeing about an action, its shape, its tier, its address",
+   content:   "a rendered string with no copy key, a placeholder in one half only, a second weaker editor, a duplicate key",
+-  safety:    "a real address or credential reaching repo/, and the nine sign-in, session, password and deletion invariants",
++  safety:    "a real address or credential reaching repo/, and the ten sign-in, session, password, deletion and log-integrity invariants",
+   layout:    "what is actually drawn — does it paint, is it the right size, is it on the screen",
+   a11y:      "WCAG and the judgement checks no automated tool covers",
+   behaviour: "drive it the way a person drives it, reload, and assert the result survived",
+diff --git a/gates/security.mjs b/gates/security.mjs
+index 69b4163..1045faa 100644
+--- a/gates/security.mjs
++++ b/gates/security.mjs
+@@ -1,4 +1,4 @@
+-/* SECURITY GATE — the nine invariants that must not weaken without somebody saying so.
++/* SECURITY GATE — the ten invariants that must not weaken without somebody saying so.
+    =============================================================================
+    Asked for by Nicholas on 14 August 2026 ("I will also be adding to that shortly through some
+    security analysis and other fail-safe measures") and ruled on again on 22 August, when the
+@@ -15,7 +15,7 @@
+    SOURCE ONLY. No database, no browser, no network — so it belongs in the run that happens on
+    every change rather than in the audit pass somebody remembers to run.
+ 
+-   THE NINE, and the incident behind each:
++   THE TEN, and the incident behind each:
+ 
+      1  public-surface          the set of actions callable signed-out is exactly the five that
+                                 are meant to be. This build has already shipped an ungated
+@@ -43,11 +43,19 @@
+                                 22 August it did not: a re-seed with a short password deleted
+                                 the account and then refused, leaving neither the old one nor a
+                                 new one. This guard is that fix, held.
++    10  log-forgery             a content-policy report cannot forge a line in the function log.
++                                Contract rule 10. That branch is reachable by any unauthenticated
++                                caller and put three values off the request body into the log raw,
++                                so one POST carrying a newline wrote two entries and the second
++                                read like a genuine report. This is the one guard that RUNS the
++                                code rather than reading it.
+ 
+    WHAT IT DOES NOT CHECK, said plainly so a green run is not read as more than it is: it does
+    not test the running server, it does not attempt any attack, it does not check the database
+    grants, the Netlify environment, the dependency tree, or anything about the client. It reads
+-   nine facts out of four files. A clean run means those nine facts are unchanged — nothing more.
++   ten facts out of four files — nine of them by reading, and the tenth by lifting the policy
++   report's line builder out of api.mjs and running it over a hostile body. A clean run means
++   those ten facts are unchanged — nothing more.
+ 
+    Prints findings and exits 0 — read stdout, never the exit code.
+ 
+@@ -240,8 +248,80 @@ if (api !== null) {
+   }
+ }
+ 
++/* ---- 10. NOBODY CAN FORGE A LINE IN THE FUNCTION LOG ------------------------------------ */
++/* CONTRACT RULE 10, added 4 September 2026 with the fix for the preflight review's finding 19.
++   Guard 8 above asks what MAY NOT go into a log; this one asks what happens to what does. The
++   content-policy report branch in api.mjs sits before any route or tier lookup, and
++   fromAnotherSite() allows a caller that sends neither Origin nor Sec-Fetch-Site — the curl
++   case — so any stranger on the internet can put three values from their own request body into
++   the log netlify.toml tells operators to read. Raw, they carried newlines, and one POST wrote
++   two log lines of which the second was indistinguishable from a genuine report.
++
++   LIFTED AND RUN, NOT READ, which is the ops/p16-p18 idiom and the only honest way to check
++   this: the property is what the function DOES to a hostile value, and a regex over the source
++   would pass any escaper that is spelt the way the regex expects. The corpus is the review's
++   own payload plus the two line endings a source-level reading would miss — CRLF, and U+2028,
++   which is a line terminator to a JS parser and to some log viewers and is not in anybody's
++   idea of "control characters". The ceilings are written down HERE, by hand, from the
++   contract — never read out of the file under test, which would pass whatever that file says. */
++if (api !== null) {
++  const start = api.indexOf("const POLICY_LINE_MAX");
++  const fn = api.indexOf("function policyReportLines", start);
++  let src = null;
++  if (start >= 0 && fn > start) {
++    let depth = 0;
++    for (let i = api.indexOf("{", fn); i >= 0 && i < api.length; i++) {
++      if (api[i] === "{") depth++;
++      else if (api[i] === "}" && --depth === 0) { src = api.slice(start, i + 1); break; }
++    }
++  }
++  let build = null;
++  if (!src) {
++    find("P0", "log-forgery", "the content-policy report's line builder is not where this gate looks for it",
++      `${API} no longer declares POLICY_LINE_MAX followed by policyReportLines() — this guard is asserting nothing`);
++  } else {
++    try { build = new Function(`${src}\nreturn policyReportLines;`)(); }
++    catch (e) {
++      find("P0", "log-forgery", "the content-policy report's line builder no longer loads on its own",
++        `it reaches for something outside itself: ${String((e && e.message) || e).slice(0, 100)}`);
++    }
++  }
++  if (build) {
++    /* The declared ceilings, by hand: at most five lines from one request, at most 2,048
++       characters each. api.mjs's own header states both. */
++    const LINES_MAX = 5;
++    const CHARS_MAX = 2048;
++    const CONTROL = /[\u0000-\u001F\u007F-\u009F\u2028\u2029]/;
++    /* Three quoted fields, always, with no unescaped quote inside any of them — so text that
++       reads like a log prefix is visibly INSIDE a value and cannot be mistaken for an entry. */
++    const SHAPE = /^directive="(?:[^"\\]|\\.)*" blocked="(?:[^"\\]|\\.)*" page="(?:[^"\\]|\\.)*"$/;
++    const forged = JSON.stringify([{ "csp-report": {
++      "blocked-uri": "x\ncsp: directive=script-src blocked=https://evil.example page=https://home.badgersupports.org/",
++      "document-uri": "y\r\nreq-0000 csp: directive=img-src",
++      "violated-directive": "a\u2028b\u2029c\td",
++    } }]);
++    const got = build(forged);
++    const leaky = got.find((l) => CONTROL.test(l));
++    if (leaky) find("P0", "log-forgery",
++      "a content-policy report from any unauthenticated caller can put a line ending into the function log",
++      `one POST becomes ${leaky.split(/[\r\n\u2028\u2029]/).length} log entries — ${JSON.stringify(leaky).slice(0, 120)}`);
++    const shapeless = got.find((l) => !SHAPE.test(l));
++    if (shapeless) find("P0", "log-forgery",
++      "a content-policy report's values are not each written as one quoted field, so a forged prefix cannot be told from a real entry",
++      shapeless.slice(0, 140));
++    const huge = build(JSON.stringify([{ "csp-report": { "blocked-uri": `data:,${"z".repeat(60000)}` } }]));
++    const over = huge.find((l) => l.length > CHARS_MAX);
++    if (over) find("P0", "log-forgery", `a single report can write a log line of ${over.length} characters, over the declared ${CHARS_MAX}`,
++      "a blocked URI can be a data: URL the length of an image; the cap is what keeps the log readable");
++    const many = build(JSON.stringify(Array.from({ length: 200 }, () => ({ "csp-report": { "blocked-uri": "https://x" } }))));
++    if (many.length > LINES_MAX) find("P0", "log-forgery",
++      `one request can write ${many.length} log lines, over the declared ${LINES_MAX}`,
++      "the reports+json shape is an array, and a page that violates a policy in a loop puts hundreds in one POST");
++  }
++}
++
+ /* ---- the report ------------------------------------------------------------------------- */
+-if (!F.length) console.log("no findings — the nine invariants are unchanged");
++if (!F.length) console.log("no findings — the ten invariants are unchanged");
+ const order = { P0: 0, P1: 1, P2: 2 };
+ F.sort((a, b) => order[a.sev] - order[b.sev]);
+ F.forEach((f) => console.log(f.sev + " [" + f.code + "] " + f.what + (f.detail ? "\n     — " + f.detail : "")));
+diff --git a/netlify/functions/api.mjs b/netlify/functions/api.mjs
+index 93b17ae..d5bc043 100644
+--- a/netlify/functions/api.mjs
++++ b/netlify/functions/api.mjs
+@@ -123,9 +123,59 @@ const MSG = {
+  * an ellipsis, so a reader can see that it was.
+  *
+  * AT MOST FIVE LINES from one request. The reports+json shape is an ARRAY, and a page that
+- * violates a policy in a loop can put hundreds in one POST. */
++ * violates a policy in a loop can put hundreds in one POST.
++ *
++ * AND NOBODY CAN FORGE A LINE — R-11b, 4 September 2026, contract rule 10, the preflight
++ * review's finding 19. This branch sits before any route or tier lookup and `fromAnotherSite()`
++ * allows a request that sends neither Origin nor Sec-Fetch-Site, which is exactly the curl case,
++ * so ANY unauthenticated caller reaches it. The three values below come straight off that body
++ * and were interpolated raw, one `console.error` per line, into the log netlify.toml tells
++ * operators to read ("deploy, leave it a week, read the reports"). Reproduced before the fix:
++ *
++ *   curl -H 'Content-Type: application/csp-report' --data-binary
++ *     '[{"csp-report":{"blocked-uri":"x\ncsp: directive=script-src blocked=https://evil.example
++ *      page=https://home.badgersupports.org/"}}]'
++ *
++ * printed TWO lines, the second indistinguishable from a genuine report. So every value is now
++ * both ESCAPED and SHAPED, and the two do different jobs:
++ *
++ *   escaped   every C0 and C1 control character, DEL, and U+2028/U+2029 — the two Unicode
++ *             characters a log viewer or a JS parser also treats as line terminators — become a
++ *             visible `\n`, `\t` or `\uXXXX`. A value can no longer contain a line ending, so a
++ *             report can no longer become two entries. Backslash and quote are escaped too, or
++ *             the escaping itself could be escaped out of.
++ *   shaped    each value is wrapped in quotes, so text that LOOKS like a log prefix is visibly
++ *             inside a value rather than at the start of an entry. `directive="…"
++ *             blocked="…" page="…"` — three quoted fields, always, and gates/security.mjs
++ *             asserts that exact shape against a body carrying a forged prefix.
++ *
++ * CAPPED PER FIELD, NOT ONLY PER LINE, and the cap is applied while the escaped text is being
++ * BUILT rather than by slicing it afterwards: a slice can cut an escape in half and leave a
++ * dangling backslash that eats the closing quote. 600 characters each — three fields plus their
++ * labels and quotes is at most 1,831, so the line cap below is a backstop that the field caps
++ * already make unreachable, and it is kept because the day somebody adds a fourth field is the
++ * day it stops being unreachable. */
+ const POLICY_LINE_MAX = 2048;
+ const POLICY_REPORTS_MAX = 5;
++const POLICY_FIELD_MAX = 600;
++const LOG_ESCAPES = { "\\": "\\\\", "\"": "\\\"", "\n": "\\n", "\r": "\\r", "\t": "\\t" };
++/* Every C0 control (\u0000-\u001F, which is where \n and \r live), DEL and the C1 block, and the
++   two Unicode line separators — written as escapes, because a literal control character in a
++   source file is invisible to the person reading it. */
++const LOG_CONTROL = /[\u0000-\u001F\u007F-\u009F\u2028\u2029]/;
++function logValue(v) {
++  const raw = v === null || v === undefined ? "" : String(v);
++  let out = "";
++  let cut = false;
++  /* By code point, so a surrogate pair is never split in half by the cap. */
++  for (const ch of raw) {
++    const piece = LOG_ESCAPES[ch] ||
++      (LOG_CONTROL.test(ch) ? "\\u" + ch.charCodeAt(0).toString(16).padStart(4, "0") : ch);
++    if (out.length + piece.length > POLICY_FIELD_MAX) { cut = true; break; }
++    out += piece;
++  }
++  return "\"" + out + (cut ? "\u2026" : "") + "\"";
++}
+ function policyReportLines(raw) {
+   let parsed;
+   try { parsed = JSON.parse(String(raw || "")); } catch { return ["unreadable report body"]; }
+@@ -138,7 +188,7 @@ function policyReportLines(raw) {
+     const directive = r["violated-directive"] || r["effective-directive"] || r.effectiveDirective || "";
+     const blocked = r["blocked-uri"] || r.blockedURL || "";
+     const where = r["document-uri"] || r.documentURL || "";
+-    const line = `directive=${String(directive)} blocked=${String(blocked)} page=${String(where)}`;
++    const line = `directive=${logValue(directive)} blocked=${logValue(blocked)} page=${logValue(where)}`;
+     out.push(line.length > POLICY_LINE_MAX ? line.slice(0, POLICY_LINE_MAX - 1) + "\u2026" : line);
+   }
+   return out.length ? out : ["report carried no violation"];
+diff --git a/ops/check.mjs b/ops/check.mjs
+index c9e181e..52586e8 100644
+--- a/ops/check.mjs
++++ b/ops/check.mjs
+@@ -224,7 +224,7 @@ const SUITES = [
+ const GATE_GROUPS = [
+   ["contract", "the client and the server agreeing about an action, its shape and its tier", ["parity", "drift"]],
+   ["content", "a string with no copy key, a placeholder in one half only, a second weaker editor, a duplicate key", ["coverage", "placeholders", "inplace"]],
+-  ["safety", "a real address or credential reaching repo/, and the nine sign-in, session, password and deletion invariants", ["portready", "security"]],
++  ["safety", "a real address or credential reaching repo/, and the ten sign-in, session, password, deletion and log-integrity invariants", ["portready", "security"]],
+   ["render", "every address in the manifest paints, stays quiet, and shows its primary control", ["render"]],
+ ];
+ const GATES = GATE_GROUPS.flatMap(([, , files]) => files);
+-- 
+2.43.0
+

@@ -1,0 +1,95 @@
+From 55c2cbcf97ed4c789f1822295235b87e0fbf4acf Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 22:52:32 +0000
+Subject: [PATCH 38/92] The assignments step-by-step can hand what it has to
+ the training's own editor instead of starting again.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Assigning a training already had a step-by-step, and it is the strongest one on the site: its
+third step is four NAMED lists — who gains it, who loses it, who is unchanged, and which
+individual decisions stay — with the people named rather than counted, and it reads the same
+reqApplies() the member's own page reads, so the numbers cannot drift from the rule.
+
+Measured against the rules the other panes were built to this week, one thing was missing and
+it is the same thing Add An Account was missing: a route to the form that keeps what was
+entered. It passed `startNodes` for its Cancel, and until this week the component read that as
+"this wizard IS the editor" and deleted the button.
+
+WHAT CHANGED. onFullForm() opens the training's own editor on the step its Assignments field
+is on, with the assignment chosen in the wizard already ticked in it — everyone, the roles and
+the directorates carry across, so nobody re-ticks sixteen boxes. Which step that is comes from
+the steps themselves (trnStepIndexOf) rather than a counted index, so a step added to the
+editor moves it. Both surfaces write the same `assign` object through the same
+adminSaveTrainingPlan, which is why this is a route rather than a second copy of the rule.
+
+WHAT DID NOT CHANGE, and why: the Items pane keeps its own Assign button. It is a plain
+action on the pane that owns the list, not a second sparkle, and the training list rows belong
+to another lane this week.
+
+Proved by out/w5a/probes/p_asnwiz.mjs against the folded preview, signed in as the demo super
+— out/w5a/logs/asnwiz.txt, 12 passed, 0 failed:
+
+  the ✨ is in the Records pane's bottom toolbar and is the only spark on the pane
+  three steps with a real progress bar; the footer carries BOTH Cancel and "Use The Full Form"
+  step "Who" refuses: "Unable to Continue. Choose at least one directorate or role."
+  the review is four named lists with people in them, not four numbers
+  Back keeps the directorate that was ticked
+  "Use The Full Form" opens the training's editor ON the More step, with the wizard's
+      directorates ticked in the Assignments dropdown and Everyone left off
+  a completed run stores assign.levels exactly as chosen, in the editor's own shape
+  no console output anywhere in the run
+
+Calibrated: with the Who step's validate() returning null the probe fails and NAMES it —
+' FAIL  step "Who" refuses to advance and says why on that step / step 3: ""'.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ repo/assets/js/app.js | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index a04b7fa..330c24f 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -30147,6 +30147,14 @@
+         leads: { next: edt("app:trn:lead-next", "Unable to Continue. ") + "",
+                  apply: edt("app:trn:lead-apply", "Unable to Save Changes. ") + "" },
+         startNodes: BSI.components.button({ kind: "quiet", label: edt("app:trn:cancel", "Cancel"), onClick: function () { wiz.dialog.close("cancel"); } }),
++        /* THE FULL FORM FOR AN ASSIGNMENT IS THE TRAINING'S OWN EDITOR, and the field is the
++           Assignments dropdown on its More step — the same `assign` object, written through the
++           same adminSaveTrainingPlan, which is why neither is a second copy of the rule. The
++           editor opens ON that step with what was chosen here already in it: everyone, the
++           roles and the directorates carry across, so nobody re-ticks sixteen boxes.
++           Until 3 September 2026 this wizard had a Cancel and nothing else, because the
++           component treated `startNodes` and `onFullForm` as alternatives. */
++        onFullForm: function () { trnAssignToEditor(from); },
+         apply: { label: edt("app:trn:apply", "Apply Changes"), onApply: function () { trnSaveAssign(); } }
+       });
+       wiz.dialog.el.addEventListener("click", function (ev) {
+@@ -30170,6 +30178,20 @@
+       wiz.open(from);
+     });
+   }
++  /* The step a tab is on, asked of the steps themselves rather than counted by hand — a step
++     added to the editor moves this with it. */
++  function trnStepIndexOf(tab) {
++    var s = trnSetupSteps();
++    for (var i = 0; i < s.length; i++) if (s[i] && s[i].tab === tab) return i;
++    return 0;
++  }
++  function trnAssignToEditor(from) {
++    if (!ASN.id) return;
++    trnOpenSetup(ASN.id, from);
++    if (TRN.draft) TRN.draft.assign = trnAsnAssign();
++    if (TRN.wiz) TRN.wiz.go(trnStepIndexOf(edt("app:trn:tab-more", "More")));
++  }
++
+   function trnSaveAssign() {
+     var payload = {};
+     payload[ASN.id] = { assign: trnAsnAssign() };
+-- 
+2.43.0
+

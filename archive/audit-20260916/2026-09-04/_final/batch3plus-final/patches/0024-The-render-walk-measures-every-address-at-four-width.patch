@@ -1,0 +1,233 @@
+From 4e271326afa494dfd5258a75aaf8c892b1e5cd8e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Sep 2026 21:35:06 +0000
+Subject: [PATCH 24/92] The render walk measures every address at four widths
+ instead of one, and each finding names the width it was measured at.
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+RESP-001. gates/render.mjs opened one 1280-wide context and walked all 72 addresses in it, so the
+two layouts a member is most likely to be holding were rendered by nothing at all: the area
+pages drop from two columns to one and the admin rows reflow somewhere between a phone and a
+laptop, and no check had ever looked at either.
+
+390 · 768 · 1024 · 1280, and they live in gates/routes.json beside the addresses rather than
+inside the gate, for the same reason the addresses do. 390 is the narrowest phone the site
+claims to support, 768 and 1024 are the two the stylesheet breaks at, and 1280 is LAST so its
+numbers stay directly comparable with every run before this change.
+
+R1, R2, R3 and R4 are counted and reported PER WIDTH — "72 of 72 painted" summed over four
+widths would hide a width where nothing did — and every finding's `where` carries the width.
+R5 is collected at the first width only and says so: a copy key carrying two different texts is
+a fact about the build, not about the viewport, and reporting it four times would turn one
+defect into a crowd.
+
+Result on this tree, and the answer is that the item's own expectation did not hold: THERE ARE NO
+NEW FINDINGS. Recorded rather than glossed.
+
+  [R1] 390px  — 72 of 72 addresses reached, 72 painted · [R2] 0 console error(s) · [R3] 118 primary control(s) · [R4] 0 zero-height
+  [R1] 768px  — 72 of 72 addresses reached, 72 painted · [R2] 0 console error(s) · [R3] 118 primary control(s) · [R4] 0 zero-height
+  [R1] 1024px — 72 of 72 addresses reached, 72 painted · [R2] 0 console error(s) · [R3] 118 primary control(s) · [R4] 0 zero-height
+  [R1] 1280px — 72 of 72 addresses reached, 72 painted · [R2] 0 console error(s) · [R3] 118 primary control(s) · [R4] 0 zero-height
+  [R5] 2163 distinct [data-edit] keys collected at 390px, 0 carry two different texts
+  no findings
+
+Mutation, because "no new findings" is only worth reading if the new widths can produce one:
+one rule appended to repo/assets/css/intranet.css —
+  @media (max-width: 1023px) { .btn-primary { background-color: rgba(0,0,0,0) !important; } }
+— which is the transparent-primary-button defect that has shipped to production once, made to
+happen only below the desktop width. On `#/home` alone the gate reported six P0s, three at 390px
+and three at 768px, none at 1024px or 1280px:
+  P0 R3-INVISIBLE  #/home @390px  the primary button "People" has background-color rgba(0, 0, 0, 0) — alpha 0
+  P0 R3-INVISIBLE  #/home @768px  the primary button "Open Training" …
+The single-width walk this replaces would have reported nothing. The stylesheet was restored and
+`git status` shows no repo/ diff.
+
+The cost, stated: this gate is tier 1 and now does four times the walking.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TLbxsKrMXvUtWDCMnAr4oQ
+---
+ gates/render.mjs  | 94 ++++++++++++++++++++++++++++++++++++-----------
+ gates/routes.json |  2 +
+ 2 files changed, 74 insertions(+), 22 deletions(-)
+
+diff --git a/gates/render.mjs b/gates/render.mjs
+index 05fa2e4..b2b8c8f 100644
+--- a/gates/render.mjs
++++ b/gates/render.mjs
+@@ -105,6 +105,30 @@ if (!ROUTES.length) {
+   printAll(); process.exit(0);
+ }
+ 
++/* ------------------------------------------------------------------------- the widths
++   RESP-001, 3 September 2026. This gate walked every address at ONE width — 1280 — so the two
++   layouts a member is most likely to be holding were never rendered by anything: the area pages
++   drop from two columns to one, and the admin rows reflow, somewhere between a phone and a
++   laptop, and no check had ever looked. Four now, and they are in gates/routes.json beside the
++   addresses rather than in this file, for the same reason the addresses are: a list a gate keeps
++   to itself is a list every other gate has to be told about separately.
++   390 is the narrowest phone the site claims to support, 768 and 1024 are the two the CSS
++   actually breaks at, 1280 is what this gate has always used and stays the last one walked so
++   its numbers are directly comparable with every run before this change.
++   THE WALK IS THE SAME WALK AT EACH ONE. Every finding names the width it was measured at, and
++   R1/R2/R3/R4 report per width; R5 is the one judgement that spans them, because a copy key
++   carrying two different texts is a fact about the build and not about the viewport. */
++const WIDTHS = (Array.isArray(manifest.widths) && manifest.widths.length ? manifest.widths : [1280])
++  .map(Number).filter(n => n > 0);
++if (process.env.BSI_RENDER_WIDTHS) {
++  WIDTHS.length = 0;
++  for (const w of process.env.BSI_RENDER_WIDTHS.split(',')) { const n = Number(w.trim()); if (n > 0) WIDTHS.push(n); }
++}
++if (!WIDTHS.length) {
++  find('P0', 'NO-WIDTHS', MANIFEST, 'the manifest holds no widths — nothing was walked.');
++  printAll(); process.exit(0);
++}
++
+ /* ------------------------------------------------------------------------- the preview file */
+ /* THE PREVIEW IS REFOLDED EVERY RUN — changed 27 August 2026, on Nicholas's ruling.
+    It used to fold only when the file was ABSENT, so the moment a preview existed this gate
+@@ -331,13 +355,26 @@ const MEASURE = () => {
+ };
+ 
+ const seenKeys = new Map();          /* key -> [{ text, route, tag }] */
+-let walked = 0, painted = 0, buttonsSeen = 0;
++const perWidth = new Map();          /* width -> { walked, painted, buttonsSeen, collapsed } */
++
++for (const W of WIDTHS) {
++  const tally = { walked: 0, painted: 0, buttonsSeen: 0, collapsed: 0 };
++  perWidth.set(W, tally);
++  const resized = await guard('VIEWPORT', String(W) + 'px', 'the viewport could not be resized, so this width was not walked', async () => {
++    await page.setViewportSize({ width: W, height: 1000 });
++    /* A resize is a layout, not a navigation: give the media queries a frame to settle before
++       anything is measured, or the first address of each width is measured mid-reflow. */
++    await page.waitForTimeout(300);
++    return true;
++  }, false);
++  if (!resized) continue;
+ 
+ for (const r of ROUTES) {
+-  CURRENT = r;
+-  consoleByRoute.set(r, consoleByRoute.get(r) || []);
++  const at = r + ' @' + W + 'px';
++  CURRENT = at;
++  consoleByRoute.set(at, consoleByRoute.get(at) || []);
+ 
+-  const arrived = await guard('NAV', r, 'navigating to this address threw or timed out, so nothing below was measured for it', async () => {
++  const arrived = await guard('NAV', at, 'navigating to this address threw or timed out, so nothing below was measured for it', async () => {
+     await page.evaluate(h => { location.hash = h; }, r);
+     /* Two settles, cheaply. The hash is the router's input; body[data-tour] is the site's own
+        synchronous answer to "is a walkthrough covering this". After the dismissal above the
+@@ -350,52 +387,56 @@ for (const r of ROUTES) {
+     return true;
+   }, false);
+   if (!arrived) continue;
+-  walked++;
++  tally.walked++;
+ 
+-  const m = await guard('MEASURE', r, 'measuring this address threw', () => page.evaluate(MEASURE), null);
++  const m = await guard('MEASURE', at, 'measuring this address threw', () => page.evaluate(MEASURE), null);
+   if (!m) continue;
+ 
+   /* R1 */
+   if (m.missingOutlet) {
+-    find('P0', 'R1-OUTLET', r, 'there is no #view on the page at all — the app shell did not render.');
++    find('P0', 'R1-OUTLET', at, 'there is no #view on the page at all — the app shell did not render.');
+   } else if (!m.text || m.textNodes === 0) {
+-    find('P0', 'R1-BLANK', r, `#view holds no element with visible text after the route settled (${m.textNodes} text-bearing elements, innerText ${m.text.length} chars). A member landing here sees an empty page.`);
+-  } else painted++;
++    find('P0', 'R1-BLANK', at, `#view holds no element with visible text after the route settled (${m.textNodes} text-bearing elements, innerText ${m.text.length} chars). A member landing here sees an empty page.`);
++  } else tally.painted++;
+ 
+   /* R2 */
+-  const errs = consoleByRoute.get(r) || [];
++  const errs = consoleByRoute.get(at) || [];
+   if (errs.length) {
+-    find('P0', 'R2-CONSOLE', r, `${errs.length} console error(s) while this route painted: ` +
++    find('P0', 'R2-CONSOLE', at, `${errs.length} console error(s) while this route painted: ` +
+       errs.slice(0, 4).map(t => t.slice(0, 200)).join(' | ') + (errs.length > 4 ? ` | …and ${errs.length - 4} more` : ''));
+   }
+ 
+   /* R3 — the assertion this gate was written for. */
+   for (const b of m.buttons) {
+-    buttonsSeen++;
++    tally.buttonsSeen++;
+     const who = b.id ? '#' + b.id : (b.label ? `"${b.label}"` : '.btn-primary');
+     if (!(b.alpha > 0)) {
+       if (b.hasImage) continue;   /* a picture behind it is still something you can see */
+-      find('P0', 'R3-INVISIBLE', r, `the primary button ${who} has background-color ${b.bg} — alpha 0. It is transparent. This exact defect shipped to production once behind a clean report.`);
++      find('P0', 'R3-INVISIBLE', at, `the primary button ${who} has background-color ${b.bg} — alpha 0. It is transparent. This exact defect shipped to production once behind a clean report.`);
+       continue;
+     }
+     if (b.ratio !== null && b.ratio < 4.5) {
+-      find('P0', 'R3-CONTRAST', r, `the primary button ${who} measures ${b.ratio}:1 between its text (${b.fg}) and its own background (${b.bg}). WCAG 1.4.3 wants 4.5:1.`);
++      find('P0', 'R3-CONTRAST', at, `the primary button ${who} measures ${b.ratio}:1 between its text (${b.fg}) and its own background (${b.bg}). WCAG 1.4.3 wants 4.5:1.`);
+     }
+   }
+ 
+   /* R4 */
++  tally.collapsed += m.collapsed.length;
+   for (const c of m.collapsed.slice(0, 6)) {
+-    find('P1', 'R4-COLLAPSED', r, `<${c.tag}${c.cls ? ' class="' + c.cls + '"' : ''}> has text and a computed height of 0 inside a ${c.parent} that does not — "${c.text}"`);
++    find('P1', 'R4-COLLAPSED', at, `<${c.tag}${c.cls ? ' class="' + c.cls + '"' : ''}> has text and a computed height of 0 inside a ${c.parent} that does not — "${c.text}"`);
+   }
+-  if (m.collapsed.length > 6) find('P1', 'R4-COLLAPSED', r, `…and ${m.collapsed.length - 6} more zero-height text elements on this address.`);
++  if (m.collapsed.length > 6) find('P1', 'R4-COLLAPSED', at, `…and ${m.collapsed.length - 6} more zero-height text elements on this address.`);
+ 
+-  /* R5, collected now and judged once at the end. */
+-  for (const k of m.keys) {
++  /* R5, collected now and judged once at the end. Keyed by ADDRESS, not by address-and-width:
++     a copy key is a fact about the build, so the same element measured at four widths is one
++     observation, not four, and reporting it four times would turn one defect into a crowd. */
++  if (W === WIDTHS[0]) for (const k of m.keys) {
+     const list = seenKeys.get(k.key) || [];
+     list.push({ text: k.text, route: r, tag: k.tag });
+     seenKeys.set(k.key, list);
+   }
+ }
++}
+ 
+ /* ------------------------------------------------------- R5, the one that needs every route */
+ let dupKeys = 0;
+@@ -416,11 +457,20 @@ await guard('CLOSE', 'browser', 'the browser would not close cleanly', async ()
+ /* --------------------------------------------------------------------------------- verdicts
+    Every check reports, even when it is quiet. A silent check and a check that did not run
+    read identically, and this suite has already shipped five gates that never executed. */
+-verdict(`[R1] ${walked} of ${ROUTES.length} addresses in gates/routes.json were reached, ${painted} painted at least one element with visible text`);
+-verdict(`[R2] ${[...consoleByRoute.values()].reduce((n, a) => n + a.length, 0)} console errors across those addresses, sandbox network noise excluded by shape`);
+-verdict(`[R3] ${buttonsSeen} visible .btn-primary controls measured for background alpha and text contrast`);
++/* PER WIDTH, because "72 of 72 painted" summed over four widths hides a width where nothing
++   did. One line each, and the line names the width. */
++for (const W of WIDTHS) {
++  const t = perWidth.get(W);
++  if (!t) { verdict(`[R1] ${W}px — NOT WALKED, the viewport would not resize`); continue; }
++  const errs = [...consoleByRoute.entries()].filter(([k]) => k.endsWith(' @' + W + 'px'))
++    .reduce((n, [, a]) => n + a.length, 0);
++  verdict(`[R1] ${W}px — ${t.walked} of ${ROUTES.length} addresses reached, ${t.painted} painted at least one element with visible text` +
++    `  ·  [R2] ${errs} console error(s)  ·  [R3] ${t.buttonsSeen} primary control(s) measured  ·  [R4] ${t.collapsed} zero-height text element(s)`);
++}
++verdict(`[R2] ${[...consoleByRoute.values()].reduce((n, a) => n + a.length, 0)} console errors across every address at every width, sandbox network noise excluded by shape`);
++verdict(`[R3] ${[...perWidth.values()].reduce((n, t) => n + t.buttonsSeen, 0)} visible .btn-primary controls measured for background alpha and text contrast`);
+ verdict(`[R4] ${findings.filter(f => f.code === 'R4-COLLAPSED').length} zero-height text elements reported, hidden and off-screen patterns excluded`);
+-verdict(`[R5] ${seenKeys.size} distinct [data-edit] keys collected across the walk, ${dupKeys} carry two different texts`);
++verdict(`[R5] ${seenKeys.size} distinct [data-edit] keys collected at ${WIDTHS[0]}px, ${dupKeys} carry two different texts`);
+ 
+ printAll();
+ process.exit(0);
+diff --git a/gates/routes.json b/gates/routes.json
+index 30e78ce..e8ce89c 100644
+--- a/gates/routes.json
++++ b/gates/routes.json
+@@ -74,6 +74,8 @@
+     "#/resources/s/food",
+     "#/training"
+   ],
++  "widths": [390, 768, 1024, 1280],
++  "widthNotes": "RESP-001, 3 September 2026. gates/render.mjs walked every address at 1280 alone, so the two layouts a member is most likely to be holding were rendered by nothing: the area pages drop from two columns to one and the admin rows reflow between a phone and a laptop, and no check had ever looked. 390 is the narrowest phone the site claims to support; 768 and 1024 are the two the stylesheet actually breaks at; 1280 is what this gate has always used and is LAST in the list so its numbers stay directly comparable with every run before this change. The list lives here rather than inside the gate for the same reason the addresses do \u2014 a list a gate keeps to itself is a list every other gate has to be told about separately.",
+   "notes": {
+     "#/": "The bare hash. Not in any of the six historical arrays — it is the address the site opens on before a route is chosen, and routeTable() lists it first. Added here because a render check that never loads the default address is not checking the front door.",
+     "#/admin/trainingpages": "Admin > Training > Training Pages. Super-only. REAL PANE: ADMIN_PANES entry id:\"trainingpages\", dispatched by `if (p.id === \"trainingpages\") return adminTrainingPages(p);`. Added 3 September 2026 with PH-2 — the third Training card, one row per gated training with a Shown / Hidden control. Listed here in the same edit as the pane: gates/render.mjs walks this file, and a pane no gate opens reads exactly like a pane with nothing wrong.",
+-- 
+2.43.0
+
