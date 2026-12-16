@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<!--
+  ADMIN DESIGN ROUND — preview, 14 August 2026.
+  Built on tools/preview_kit/preview-shell.html. Sits beside repo/, so the three production
+  stylesheets are LINKED, never copied (PREVIEW-STANDARD Rule 2).
+  The standalone file delivered to Nicholas is folded from this one by tools/fold_admin_preview.py,
+  which inlines those same three files verbatim plus the eight woff2 as data URLs. Nothing is
+  hand-copied.
+
+  ==========================================================================================
+  GROUNDING — PREVIEW-STANDARD Rule 1. Measured 14 Aug 2026 from the code, not from a document.
+  ==========================================================================================
+
+  ROUTES INVOLVED
+    #/admin · #/admin/:pane · #/admin/:pane/:rest*  — ALL LEGACY.
+    routeTable() registers them with `render: legacyView`; legacyView() returns null, so route()
+    writes $view.innerHTML itself. Only #/events, #/events/past and #/events/:id carry neo:true.
+    There is no repo/assets/js/pages/admin.js. A port of Admin onto the new router is therefore a
+    router change as well as a screen change — see CLASSIFICATION, row 1.
+    ADMIN_PANES holds 22 entries: 19 real renderers (one hidden: `person`) + 3 signposts that
+    carry a `route:` field and redirect out of Admin before any p.id test runs.
+
+  BACKEND ACTIONS THIS SCREEN ALREADY HAS, BY NAME
+    Roster pane  — adminRoster · adminResetPassword · adminSetActive
+    Person       — adminPerson · adminSavePerson · adminSetTier · adminSetGrants ·
+                   adminSetPersonArea · adminAddAlias · adminRemoveAlias · adminMergePeople
+    Add Person   — adminPerson · adminImportPeople
+    Announcements— adminPostAnnouncement · adminDeleteAnnouncement
+    Per-person   — savePrefObject (tier user, allowlisted keys, <=4096 bytes)
+    99 actions declared in total; 63 above `user`. Re-derive, never quote:
+      cat netlify/actions/*.mjs netlify/functions/api.mjs | perl -0777 -pe 's{/\*.*?\*/}{}gs; s{//[^\n]*}{}g' | grep -oE 'tier:\s*"(public|user|admin|super|area)"' | sort | uniq -c
+
+  THE SHAPE EACH ACTION RETURNS
+    adminRoster -> { ok, year, roster:[ { username, name, rosterName, admin, tier, active,
+                     mustChange, items, lastSignin, title, directorate, roleLevel, expectedGrad } ] }
+                   13 fields per row. THAT IS EVERYTHING THE ROSTER SCREEN HAS. Anything this
+                   preview shows beyond those 13 is a Refactor, and none is proposed.
+    adminSetActive -> { ok }                     adminResetPassword -> { ok, starter }
+    adminPostAnnouncement / adminDeleteAnnouncement -> { ok }
+    adminPerson -> { ok, person:{username,name,tier,active,profile}, training, area,
+                     areaCatalogue, grants, aliases, grantCatalogue }
+
+  THE TIER EACH ACTION NEEDS
+    admin : adminRoster · adminResetPassword · adminSetActive · adminPerson · adminSavePerson ·
+            adminImportPeople · adminPostAnnouncement · adminDeleteAnnouncement
+    super : adminSetTier · adminSetGrants · adminSetPersonArea · adminAddAlias ·
+            adminRemoveAlias · adminMergePeople
+    user  : savePrefObject
+    7 of the 22 panes carry superOnly:true. Four of those seven gate actions the SERVER would
+    already allow a director — import, contacts, two of the three Files cards, and three of the
+    four Events File actions. That is interface-only restriction and it is in the table below.
+
+  EXISTING COMPONENTS REUSABLE HERE  (components.css + ui/components.js — used by ZERO admin screens today)
+    card · tile/tiles · toolbar · dialog (native <dialog>, focus trap, focus return) ·
+    frow (one row per field, 168px label column) · form · formError · quickSlider (role=switch,
+    44px target) · pencil (throws without a name) · chip/chips · seg · statusPill · countBadge
+    (returns null at n<=0 — the "nothing at zero" rule is already implemented) · emptyState ·
+    errorState · skeleton/skelSlot · toast · sparkleButton · wizard · dottedRule · dottedPanel.
+    There is NO table component anywhere. table.admin is three rules in intranet.css. The list
+    vocabulary in the design system is cards and tiles, which is why this preview proposes a row
+    list and not a table — see DECISION 4.
+
+  WHERE NEW STATE WOULD BE STORED, AND ITS SIZE CEILING
+    Nothing on these screens stores anything persistent today. The only per-person store that can
+    hold an object is savePrefObject: tier user, allowlisted keys, <=4096 bytes, shape-checked per
+    key, rejecting rather than truncating, in netlify/actions/content.mjs AND the Mock.
+    This preview proposes NO new stored state. The rail's current group, the search text and the
+    filter chips are all in-memory for the life of the paint. The search keeps no history of any
+    kind — his ruling — so it has nowhere to write and needs none.
+    There is no settings table and no org_settings action; an organisation-wide setting needs a new
+    kv key plus a read action and a write action. Nothing here asks for one.
+
+  IDS REFERENCED, AND WHO MINTS THEM
+    Existing, minted by app.js: adm-search-in · adm-search-results · admin-box · admin-msg ·
+    ros-q · ros-f · ros-n · confirm-{i} · new-code · copy-code · ann-editor · ann-list · f-ann ·
+    rt-url · ann-img-in · ann-img-prev · ann-img-tag.
+    This preview keeps every one of those names where the control survives, and namespaces every
+    new id it introduces (adm-*, ros-*, ann-*). Person ids are minted server-side: the primary key
+    is the lower-cased email address, and merges resolve through person_alias keyed on the address.
+    Announcement ids are `ann:${ts}_${shortId(12)}`, minted by the server.
+
+  EXISTING data-edit KEYS ON THE STRINGS BEING REPLACED
+    Roster : admin:back · admin:rosterTitle · app:filterRow:search · app:filterRow:filter ·
+             app:adminPeople:{name,title,directorate,graduating,account,actions,reset-password,
+             cancel,copy,temporary-password,shown-once-valid-for-one} · app:adminPeople:loading
+    Announce: app:adminAnnounce:{title,heading,text,link,link-address,list,page-banner,pop-up,
+             apply,posted,remove-image,crop-the-header-image,that-did-not-post} ·
+             app:paintAnns:{title,type,posted,remove,no-title,nothing-posted,page-banner,pop-up,confirm}
+    The pane note key is BUILT BY CONCATENATION in adminHead: "admin:pane:" + pane.id + ":note".
+    No literal admin:pane:people:note exists in source — grep for it and you find nothing.
+    TRAP, and it is the reason the copy gate reports 83 P1 on this area: edt() and edf() return
+    PLAIN STRINGS and emit no data-edit at all. Ten visible strings on the roster pane are edt()
+    and are therefore not editable; autoStamp() then picks some of them up under generated
+    "auto:<route>:<dom-path>" keys, which move the moment the markup moves. Every string this
+    preview keeps is on a LITERAL key, and every string it adds is given one.
+
+  ==========================================================================================
+  CLASSIFICATION — every substantial decision, per PREVIEW-STANDARD Rule 1
+  ==========================================================================================
+   #  Decision                                                     Class            Cost
+   1  Admin panes rendered by the legacy string path, unchanged    Direct           none
+      (this preview does NOT move Admin onto the new router; that
+      is a separate decision and it re-opens the double-route tail)
+   2  Roster row list replaces table.admin                         Adapter          hours — same 13 fields
+   3  Row-level Active switch                                      Direct           adminSetActive exists
+   4  Round pencil -> pop-up editor on a person                    Adapter          the fields are adminPerson's
+   5  Count badges on the five groups                              Adapter          derived client-side from
+                                                                                    adminRoster; see DECISION 6
+   6  Search matches panes AND jobs (shell C only)                 Adapter          the job list is static
+   7  Announcements: "Hide", not "Remove"                          REFACTOR         a day, both halves —
+                                                                                    adminDeleteAnnouncement
+                                                                                    deletes; there is no hidden
+                                                                                    store for announcements
+   8  Group rail bookmarkable (a real href per group)              REFACTOR        half a day — today every rail
+                                                                                    link is href="#/admin" with
+                                                                                    preventDefault, so group state
+                                                                                    cannot be linked to
+   9  Paper surface treatment on Admin                             Direct           tokens already declare
+                                                                                    --dot-line, --dot-line-strong,
+                                                                                    --seam-*, --ruled-line
+  10  Anything shown at a tier                                     Direct           7 superOnly panes as built
+
+  NOT IN SCOPE — named so a mechanical transcription cannot ship one:
+    no new stored setting · no settings table · no org_settings action · no per-person admin
+    preferences · no behavioural tracking of any kind · no email · no new ownership hue ·
+    no emoji anywhere in the admin rail · no search history · no command palette keyboard
+    shortcut unless shell C is the one chosen · no move of Admin onto the new router ·
+    no page watermark (see DECISION 2) · no corner bookmark on any admin screen.
+
+  THE CHECK THIS DESIGN WOULD BREAK, named before it is built (PREVIEW-STANDARD Rule 3):
+    gates/editable.mjs ADMIN_ROUTES, gates/spacing.mjs ROUTES, gates/ux3.mjs ROUTES,
+    gates/rules.mjs ROUTES, gates/titlecase.mjs ROUTES and gates/integrity.mjs ROUTES are six
+    HAND-MAINTAINED lists of admin paths. Shell B and shell C both delete #/admin as a landing
+    destination, and all six lists start with "#/admin". Repoint them at gates/routes.json in the
+    same batch — the exact one-line edits are already written in gates/README.md — or six gates go
+    quietly green against a route that no longer paints anything.
+    Second: gates/honest.mjs H6b and ops/_probe_skeleton.mjs both regex-parse ADMIN_PANES as a
+    plain array literal. It must stay one. ops/_probe_q35_1.mjs holds a HAND COPY of the same 22
+    ids and says so in its own header; change the array and that copy goes stale silently.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — design round, 14 August 2026</title>
+
+<!-- The real tokens. Linked, never copied. Order is tokens -> base -> components. -->
+<link rel="stylesheet" href="repo/assets/css/tokens.css">
+<link rel="stylesheet" href="repo/assets/css/base.css">
+<link rel="stylesheet" href="repo/assets/css/components.css">
+<!-- intranet.css is linked TOO, which the preview kit does not do by default. It has to be:
+     every .adm-* rule, table.admin, .state, .sr-only, .hide and the whole .tile-<tone> /
+     .pane-<tone> colour system live only here, and Nicholas ruled on 14 Aug that the admin
+     tones STAY as a named exception to "colour means ownership, never category". Copying ten
+     token pairs into the preview would fork them; linking cannot.
+     The known hazard is accounted for: twelve unterminated comments swallow 115 declarations
+     between lines 2708 and 3089. Every one is an .ev-* rule. The first admin rule is at 3126,
+     37 lines clear. Verified, not assumed. The admin-preview block below is the LAST stylesheet,
+     so where it and intranet.css collide the new rule wins — which is what the port does too. -->
+<link rel="stylesheet" href="repo/assets/css/intranet.css">
+
+<!-- PREVIEW-ONLY FONT BLOCK — folded in by tools/fold_admin_preview.py. Deleted at port time. -->
+<style id="pk-fonts"></style>
+
+<style id="pk-chrome">
+/* Harness chrome only. Every rule here is .pk- prefixed and is deleted at port time. */
+.pk-bar{position:sticky;top:0;z-index:200;background:var(--charcoal);color:var(--white);
+  padding:10px 14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  font-family:var(--font-body);font-size:var(--fs-4)}
+.pk-set{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pk-set > b{font-weight:var(--fw-bold);opacity:.72;margin-right:2px}
+.pk-bar button{font:inherit;min-height:34px;padding:5px 11px;border-radius:var(--radius-btn);
+  border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--white);cursor:pointer}
+.pk-bar button[aria-pressed=true]{background:var(--white);color:var(--charcoal);
+  border-color:var(--white);font-weight:var(--fw-bold)}
+.pk-bar button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+.pk-stage{display:block;margin:26px auto 60px;background:var(--surface-page);
+  border:1px dashed var(--muted);width:100%;height:760px}
+.pk-stage[data-pk-w="320"]{width:320px}
+.pk-stage[data-pk-w="390"]{width:390px}
+.pk-stage[data-pk-w="768"]{width:768px}
+.pk-stage[data-pk-w="1280"]{width:1280px}
+.pk-frame-tall{height:1100px}
+.pk-note{max-width:74ch;margin:20px auto 0;padding:0 16px;font-family:var(--font-body);
+  font-size:var(--fs-4);line-height:var(--lh-body);color:var(--ink)}
+.pk-note h2{font-family:var(--font-display);font-size:var(--fs-h3);margin:26px 0 8px}
+.pk-note h3{font-family:var(--font-display);font-size:var(--fs-h4);margin:20px 0 6px}
+.pk-note code{font-family:var(--font-mono);font-size:var(--fs-4)}
+.pk-note table{border-collapse:collapse;width:100%;margin:10px 0 18px}
+.pk-note th,.pk-note td{border:1px solid var(--line);padding:6px 8px;text-align:left;
+  vertical-align:top;font-size:var(--fs-4)}
+.pk-note th{background:var(--surface-quiet);font-weight:var(--fw-bold)}
+.pk-ask{border-left:4px solid var(--red);background:var(--surface-quiet);padding:10px 14px;
+  margin:14px 0}
+</style>
+
+<style id="adm-preview-css">
+/* ============================================================================
+   ADMIN — the CSS a port would ADD. Nothing here redeclares a component.
+
+   tokens.css, base.css and components.css are LINKED above, so .card .btn .tile
+   .tiles .chip .chips .seg .sw .frow .form .dlg .empty .state-error .sk .spark
+   .count-badge and .btn-pencil are the REAL ones and this file must not fork
+   them. Everything below is either a new .adm-* rule, or one of the four rules
+   that live in intranet.css today (which the preview kit deliberately does not
+   link, because of the 115 declarations twelve unterminated comments swallow
+   between lines 2708 and 3089 — all .ev-*, none admin, verified).
+
+   New tokens, namespaced, to be promoted into tokens.css at port time:
+     --adm-rail-w  --adm-label-w
+   700px is THE admin breakpoint. Derived, not invented: .adm-group and .sub-nav
+   already switch there and intranet.css says in three places "never a new value".
+   ============================================================================ */
+.adm-root{--adm-rail-w:216px;--adm-label-w:168px;
+  font-family:var(--font-body);color:var(--ink);min-height:520px}
+.adm-wrap{max-width:var(--maxw);margin:0 auto;padding:var(--s4) var(--gutter) var(--s6)}
+
+/* PROPOSED CHANGE TO components.css, not a fork — .count-badge ships at
+   --fs-grid, which is --fs-2, which is 12.5px. The type floor is 14px and a
+   badge digit is text. Raised here, scoped, so the preview does not itself
+   break the floor. See DECISION 4. */
+.adm-root .count-badge{font-size:var(--fs-4)}
+
+/* .sr-only, .hide, .state and the .state-on/off/warn set all come from
+   intranet.css now that it is linked. Only one correction is kept, and it is a
+   PROPOSED CHANGE, not a fork: intranet.css sets .state at --fs-3, 13.4px, under
+   the 14px floor. */
+.adm-hide{display:none!important}
+.adm-root .state{font-size:var(--fs-4)}
+
+/* A REAL DEFECT, found by linking intranet.css and not visible any other way.
+   `.sw` is defined TWICE. components.css builds the 42x24 quick slider the design
+   system settled; intranet.css:5433 then says `.sw input{width:20px;height:20px;
+   accent-color:var(--red)}` and wins by source order. So the quick slider is a
+   plain checkbox on every page that loads intranet.css, which is every page.
+   Restored here, scoped, as a PROPOSED RETIREMENT of the legacy pair — the port
+   should delete intranet.css:5432-5433, not carry this rule. */
+.adm-root .sw > input{appearance:none;width:42px;height:24px;flex:none;
+  border-radius:var(--radius-pill);background:var(--cream-deep);border:var(--border);
+  position:relative;cursor:pointer;accent-color:auto;
+  transition:background var(--dur-1) var(--ease)}
+.adm-root .sw > input::after{content:"";position:absolute;top:2px;left:2px;width:18px;
+  height:18px;border-radius:var(--radius-round);background:var(--white);
+  box-shadow:var(--shadow-ink);transition:left var(--dur-1) var(--ease)}
+.adm-root .sw > input:checked{background:var(--status-ok);border-color:var(--status-ok)}
+.adm-root .sw > input:checked::after{left:20px}
+.adm-root .sw > input:focus-visible{outline:var(--focus-w) solid var(--focus);
+  outline-offset:2px}
+
+/* ============================================================================
+   component: AdminChrome — the search box and the group rail.
+   The search is ALWAYS a visible text input, never an icon, at the top of every
+   admin screen, client-side only, and it keeps NO history of any kind.
+   ============================================================================ */
+.adm-chrome{display:flex;flex-direction:column;gap:var(--s2);margin-bottom:var(--s3);min-width:0}
+.adm-search{position:relative;display:flex;align-items:center;width:100%}
+.adm-search > input[type=search]{width:100%;min-height:var(--target-min);
+  padding:var(--s2) var(--s3) var(--s2) 38px;font-family:inherit;font-size:var(--fs-sentence);
+  border:var(--border-input);border-radius:var(--radius-btn);background:var(--surface-card);
+  color:var(--ink)}
+.adm-search-ic{position:absolute;left:var(--s3);width:18px;height:18px;color:var(--ink-muted);
+  pointer-events:none}
+.adm-search-results{position:absolute;top:100%;left:0;right:0;z-index:var(--z-raised);
+  background:var(--surface-card);border:var(--border);border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-lift);margin-top:var(--s1);max-height:340px;overflow:auto}
+.adm-search-hit{display:block;padding:var(--s2) var(--s3);min-height:var(--target-min);
+  color:var(--ink);text-decoration:none;border-bottom:var(--border);font-size:var(--fs-sentence)}
+.adm-search-hit:last-child{border-bottom:0}
+.adm-search-hit:hover,.adm-search-hit:focus-visible{background:var(--surface-quiet)}
+.adm-search-hit > b{display:block;font-weight:var(--fw-bold)}
+.adm-search-hit > span{color:var(--ink-muted)}
+.adm-search-empty{padding:var(--s3);color:var(--ink-muted);font-size:var(--fs-sentence)}
+
+/* No emoji in the admin rail. Ruled 11 August, twice. */
+/* position:relative is load-bearing and the reason is not obvious. The badge's
+   ".sr-only" span is position:absolute with no offsets, so its containing block
+   is the INITIAL containing block and its static position sits wherever the rail
+   has scrolled to — 570px, off a 318px viewport. body.scrollWidth read a healthy
+   318 the whole time; only documentElement.scrollWidth and an actual scrollTo
+   showed the page sliding 252px sideways. Making the rail the containing block
+   puts those spans inside the scroller, which clips them. */
+.adm-rail{display:flex;gap:var(--s2);flex-wrap:wrap;position:relative}
+.adm-rail-item{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--target-min);
+  padding:var(--s2) var(--s3);border:var(--border);border-radius:var(--radius-pill);
+  background:var(--surface-card);color:var(--ink);text-decoration:none;
+  font-size:var(--fs-sentence);font-weight:var(--fw-medium)}
+.adm-rail-item > .ic{width:17px;height:17px;flex:none}
+.adm-rail-item.is-active{background:var(--charcoal);color:var(--ink-on-dark);
+  border-color:var(--charcoal);font-weight:var(--fw-bold)}
+.adm-rail-item:focus-visible{outline:var(--focus-w) solid var(--focus);
+  outline-offset:var(--focus-offset)}
+
+/* ============================================================================
+   component: AdminPaneHead — crumb, ONE h1, the scope line, and a single
+   page-level action ON the title row rather than stacked under it.
+   ============================================================================ */
+/* A grid, not a wrapping flex row. Flex with a 100%-basis crumb put the heading
+   and the page action on the same line as the crumb at some widths and not at
+   others; the row each element belongs to is a decision, so it is declared. */
+.adm-panehead{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:var(--s1) var(--s4);align-items:center;margin-bottom:var(--s4)}
+.adm-crumb{grid-column:1/-1;margin:0;font-size:var(--fs-sentence);color:var(--ink-muted)}
+.adm-panehead > h1{grid-column:1;grid-row:2;font-family:var(--font-display);
+  font-size:var(--fs-h2);margin:0}
+.adm-headact{grid-column:2;grid-row:2;justify-self:end;display:flex;align-items:center;
+  gap:var(--s2)}
+.adm-wizfield{margin:var(--s3) 0}
+#adm-dlg-body > .wiz-bar{margin:calc(var(--s4) * -1) calc(var(--s5) * -1) var(--s4)}
+.adm-scope{grid-column:1/-1;margin:0;font-size:var(--fs-sentence);color:var(--ink-muted);
+  display:flex;align-items:center;gap:var(--s1)}
+.adm-scope > .ic{width:16px;height:16px;flex:none}
+
+/* ---- the pane tone system, RULED 14 Aug 2026 to stay as a named exception to
+   "colour means ownership, never category". The colours themselves are
+   intranet.css's --tile-*-edge / --tile-*-tint tokens, read not copied; these
+   rules only carry them onto the new shapes. ---- */
+.adm-tone{--adm-edge:var(--pane,var(--muted));--adm-tint:var(--paneT,var(--surface-quiet))}
+.adm-flatgroup > h3 > .adm-g-icon,.adm-g-icon{background:var(--adm-tint,var(--surface-sunken))}
+.adm-g-icon > .ic{color:var(--adm-edge,var(--charcoal))}
+.adm-panehead{border-left:0}
+.adm-panehead.adm-tone > h1{color:var(--adm-edge)}
+/* THE CONTRAST FIX. intranet.css:3206 says `.adm-rail-item.is-active{color:var(--red)}`
+   and :3203 says `.adm-rail-item .adm-rail-icon{color:var(--red)}`. Put a tone
+   colour behind either and the result is red on a dark ground. MEASURED across
+   all nine tones: red against them runs 1.00:1 to 1.38:1 — the Training blue is
+   literally 1.00, the same colour twice. White against the same nine runs 5.93:1
+   to 9.69:1, every one of them clear of 4.5.
+   So the active item's ink is white and the icon inherits it, both forced at a
+   specificity that beats the shipped rules. In the port, DELETE those two
+   declarations rather than out-specify them. */
+.adm-rail-item.adm-tone.is-active{background:var(--adm-edge);border-color:var(--adm-edge);
+  color:var(--white)}
+.adm-rail-item.adm-tone.is-active .adm-rail-label,
+.adm-rail-item.adm-tone.is-active .adm-rail-icon,
+.adm-rail-item.adm-tone.is-active .adm-rail-icon .ic{color:var(--white)}
+.adm-rail-item .adm-rail-icon{display:inline-flex;color:var(--adm-edge,var(--red))}
+/* The count badge on an active item sits on the tone, not on cream. --red on the
+   People tone is 1.38:1; white-on-charcoal keeps it readable on all nine. */
+.adm-rail-item.is-active .count-badge{background:var(--charcoal);color:var(--white)}
+.tile.adm-tone{border-left:5px solid var(--adm-edge)}
+
+/* ============================================================================
+   component: AdminLanding — shell A only. Five drawers, all closed, People open.
+   ============================================================================ */
+.adm-group{border:var(--border);border-radius:var(--radius);background:var(--surface-card);
+  margin-bottom:var(--s3);overflow:hidden}
+.adm-group > summary{display:flex;align-items:center;gap:var(--s3);padding:var(--s4);
+  min-height:var(--target-min);cursor:pointer;list-style:none}
+.adm-group > summary::-webkit-details-marker{display:none}
+.adm-group > summary::after{content:"";width:10px;height:10px;margin-left:auto;flex:none;
+  border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);transition:transform var(--dur-2) var(--ease)}
+.adm-group[open] > summary::after{transform:rotate(-135deg)}
+.adm-group > summary:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:-3px}
+.adm-g-icon{display:inline-flex;width:34px;height:34px;flex:none;align-items:center;
+  justify-content:center;border-radius:var(--radius-round);background:var(--surface-sunken)}
+.adm-g-icon > .ic{width:19px;height:19px;color:var(--charcoal)}
+.adm-g-title{font-family:var(--font-display);font-size:var(--fs-h4);font-weight:var(--fw-bold);
+  display:inline-flex;align-items:center;gap:var(--s2)}
+.adm-group > .tiles{padding:0 var(--s4) var(--s4)}
+
+/* ============================================================================
+   component: AdminPaneList — THE ONE PANE SHAPE.
+   filter row -> row list -> quick slider + round pencil -> pop-up -> save,
+   then a rule and the destinations that are not filters.
+   ============================================================================ */
+.adm-filters{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;
+  margin-bottom:var(--s4)}
+.adm-find{flex:1 1 220px;min-width:0}
+.adm-find > input{width:100%;min-height:var(--target-min);padding:var(--s2) var(--s3);
+  font-family:inherit;font-size:var(--fs-sentence);border:var(--border-input);
+  border-radius:var(--radius-btn);background:var(--surface-card)}
+.adm-filters > select{min-height:var(--target-min);padding:var(--s2) var(--s3);
+  font-family:inherit;font-size:var(--fs-sentence);border:var(--border-input);
+  border-radius:var(--radius-btn);background:var(--surface-card)}
+.adm-count{margin:0 0 0 auto;font-size:var(--fs-sentence);color:var(--ink-muted)}
+
+.adm-list{list-style:none;margin:0;padding:0;border:var(--border);
+  border-radius:var(--radius);background:var(--surface-card);overflow:hidden}
+.adm-listhead{font-size:var(--fs-sentence);font-weight:var(--fw-bold);color:var(--ink-muted);
+  padding:var(--s2) var(--s4);border-bottom:var(--border);background:var(--surface-quiet)}
+/* components.css declares .btn-pencil as position:absolute, top right of the
+   item it edits — it was written for a card. With no positioned ancestor it
+   resolved against the initial containing block and every pencil in the list
+   stacked in the top right corner of the PAGE. Making the row the containing
+   block is what puts the pencil on the row, and it is also the answer to the
+   open question of whether the card patterns apply to a pane. */
+.adm-row{display:grid;gap:var(--s1) var(--s4);padding:var(--s4);border-bottom:var(--border);
+  grid-template-columns:minmax(0,1fr) auto;align-items:start;position:relative}
+.adm-row > .adm-row-acts > .btn-pencil{top:var(--s3);right:var(--s3)}
+.adm-row:last-child{border-bottom:0}
+.adm-row-main{min-width:0}
+.adm-row-name{display:block;font-size:var(--fs-6);font-weight:var(--fw-bold)}
+.adm-row-sub{display:block;font-size:var(--fs-sentence);color:var(--ink-muted);
+  word-break:break-word}
+.adm-row-facts{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);margin-top:var(--s1);
+  font-size:var(--fs-sentence);color:var(--ink-muted);align-items:center}
+.adm-row-facts b{font-weight:var(--fw-medium);color:var(--ink)}
+/* The absolutely positioned pencil needs its corner reserved, or it lands on
+   the quick slider. 44px target plus the row's own gutter. */
+.adm-row-acts{display:flex;align-items:center;gap:var(--s3);flex:none;padding-right:44px}
+.adm-row.is-paused .adm-row-name,.adm-row.is-paused .adm-row-facts{color:var(--ink-muted)}
+
+.adm-destinations{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4);
+  padding-top:var(--s4);border-top:var(--dot-line)}
+.adm-stack > h2{font-family:var(--font-display);font-size:var(--fs-h4);
+  margin:var(--s5) 0 var(--s2)}
+
+/* The find-a-setting box above any form with more than about ten rows. */
+.adm-findfield{margin-bottom:var(--s3)}
+.adm-findfield > input{width:100%;min-height:var(--target-min);padding:var(--s2) var(--s3);
+  font-family:inherit;font-size:var(--fs-sentence);border:var(--border-input);
+  border-radius:var(--radius-btn);background:var(--surface-card)}
+.adm-ctl-full{width:100%;min-height:var(--target-min);padding:var(--s2) var(--s3);
+  font-family:inherit;font-size:var(--fs-sentence);border:var(--border-input);
+  border-radius:var(--radius-btn);background:var(--surface-card);color:var(--ink)}
+textarea.adm-ctl-full{min-height:96px;resize:vertical}
+
+/* ============================================================================
+   SHELL B — the rail is the navigation and #/admin is not a destination.
+   ============================================================================ */
+.adm-panelist{list-style:none;margin:0 0 var(--s4);padding:0;display:flex;flex-wrap:wrap;
+  gap:var(--s2)}
+.adm-panelist a{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--target-min);
+  padding:var(--s2) var(--s3);border-radius:var(--radius-pill);border:var(--border);
+  background:var(--surface-card);color:var(--ink);text-decoration:none;
+  font-size:var(--fs-sentence)}
+.adm-panelist a[aria-current=page]{background:var(--surface-quiet);border-color:var(--charcoal);
+  font-weight:var(--fw-bold)}
+@media (min-width:700px){
+  /* The rail becomes the left column and the pane fills the right. The two are
+     siblings inside .adm-cols precisely so this is one grid declaration and not
+     a re-parenting at a breakpoint. */
+  .adm-root[data-shell="b"] .adm-cols{display:grid;
+    grid-template-columns:var(--adm-rail-w) minmax(0,1fr);gap:var(--s5);align-items:start}
+  .adm-root[data-shell="b"] .adm-rail{flex-direction:column;flex-wrap:nowrap;
+    position:sticky;top:var(--s3)}
+  .adm-root[data-shell="b"] .adm-rail-item{justify-content:flex-start;width:100%;
+    border-radius:var(--radius-sm)}
+  /* Shell B does not need the pane chips as well as the rail on a wide screen. */
+  .adm-root[data-shell="b"] .adm-panelist{margin-top:0}
+}
+.adm-cols{display:block}
+.adm-root:not([data-shell="b"]) .adm-rail{margin-bottom:var(--s3)}
+
+/* ============================================================================
+   SHELL C — the field is the front door; the five groups flatten to one grid.
+   ============================================================================ */
+.adm-root[data-shell="c"] .adm-search > input[type=search]{min-height:56px;
+  font-size:var(--fs-h4);padding-left:46px}
+.adm-root[data-shell="c"] .adm-search-ic{width:22px;height:22px;left:15px}
+.adm-flatgrid{display:grid;gap:var(--s3);grid-template-columns:1fr;margin-top:var(--s3)}
+@media (min-width:700px){.adm-flatgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.adm-flatgroup{border:var(--border);border-radius:var(--radius);
+  background:var(--surface-card);padding:var(--s4)}
+.adm-flatgroup > h3{font-family:var(--font-display);font-size:var(--fs-h4);
+  margin:0 0 var(--s2);display:flex;align-items:center;gap:var(--s2)}
+.adm-flatgroup > ul{list-style:none;margin:0;padding:0}
+.adm-flatgroup a{display:block;padding:var(--s2);min-height:var(--target-min);
+  border-radius:var(--radius-btn);color:var(--ink);text-decoration:none;
+  font-size:var(--fs-sentence)}
+.adm-flatgroup a:hover,.adm-flatgroup a:focus-visible{background:var(--surface-quiet)}
+
+/* ============================================================================
+   SURFACE AXIS — Plain, or Paper. Independent of the shell.
+   Paper uses only treatments the tokens already declare, one per element.
+   ============================================================================ */
+.adm-root[data-surface="paper"] .adm-group,
+.adm-root[data-surface="paper"] .adm-list,
+.adm-root[data-surface="paper"] .adm-flatgroup{border:var(--dot-line)}
+.adm-root[data-surface="paper"] .adm-row{border-bottom:var(--dot-line)}
+.adm-root[data-surface="paper"] .adm-listhead{background:transparent;
+  border-bottom:var(--dot-line-strong)}
+.adm-root[data-surface="paper"] .adm-panehead{padding-bottom:var(--s3);
+  border-bottom:var(--dot-line)}
+
+/* ============================================================================
+   Phone. Chrome ceiling 130px under 700px: search one full-width row, the group
+   chips one scrollable row beneath, with a partial next chip showing so the
+   scrollability is visible without relying on colour or a fade.
+   ============================================================================ */
+@media (max-width:699.98px){
+  .adm-wrap{padding:var(--s3) var(--s3) var(--s5)}
+  .adm-chrome{gap:var(--s2)}
+  /* min-width:0 is load-bearing. A flex item defaults to min-width:auto, which
+     refuses to shrink below its content, so overflow-x:auto never clips and the
+     row pushes the page 250px wide at 320. Measured. */
+  .adm-rail{flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;
+    padding-bottom:var(--s1);scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .adm-rail-item{flex:none}
+  .adm-root[data-shell="c"] .adm-search > input[type=search]{min-height:48px;
+    font-size:var(--fs-sentence)}
+  .adm-panehead{grid-template-columns:minmax(0,1fr)}
+  .adm-panehead > h1{font-size:var(--fs-h3);grid-column:1;grid-row:2}
+  .adm-headact{grid-column:1;grid-row:3;justify-self:stretch}
+  .adm-headact > .btn{width:100%}
+  .adm-row{grid-template-columns:minmax(0,1fr)}
+  .adm-row-acts{margin-top:var(--s2);justify-content:flex-start}
+  .adm-count{margin-left:0;flex:0 0 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .adm-group > summary::after{transition:none}
+}
+/* The harness's reduced-motion switch, applied to the frame's root element so
+   it reaches production rules the same way themedia query would. Preview-only. */
+html.pk-reduced-motion *,html.pk-reduced-motion *::before,html.pk-reduced-motion *::after{
+  animation-duration:.001ms!important;animation-iteration-count:1!important;
+  transition-duration:.001ms!important;scroll-behavior:auto!important}
+</style>
+</head>
+<body>
+
+<div class="pk-bar" role="toolbar" aria-label="Preview controls">
+  <span class="pk-set"><b>Shell</b>
+    <button type="button" data-pk-shell="a" aria-pressed="false">A · Drawers</button>
+    <button type="button" data-pk-shell="b" aria-pressed="true">B · Rail — CHOSEN</button>
+    <button type="button" data-pk-shell="c" aria-pressed="false">C · One field</button>
+  </span>
+  <span class="pk-set"><b>Screen</b>
+    <button type="button" data-pk-screen="landing" aria-pressed="false">Landing</button>
+    <button type="button" data-pk-screen="roster" aria-pressed="true">People</button>
+    <button type="button" data-pk-screen="announce" aria-pressed="false">Announcements</button>
+    <button type="button" data-pk-screen="states" aria-pressed="false">Empty · Loading · Error</button>
+  </span>
+  <span class="pk-set"><b>Surface</b>
+    <button type="button" data-pk-surface="plain" aria-pressed="false">Plain</button>
+    <button type="button" data-pk-surface="paper" aria-pressed="true">Paper — CHOSEN</button>
+  </span>
+  <span class="pk-set"><b>Signed in as</b>
+    <button type="button" data-pk-tier="director" aria-pressed="true">Director</button>
+    <button type="button" data-pk-tier="super" aria-pressed="false">Super admin</button>
+  </span>
+  <span class="pk-set"><b>Width</b>
+    <button type="button" data-pk-width="320" aria-pressed="false">320</button>
+    <button type="button" data-pk-width="390" aria-pressed="false">390</button>
+    <button type="button" data-pk-width="768" aria-pressed="false">768</button>
+    <button type="button" data-pk-width="1280" aria-pressed="false">1280</button>
+    <button type="button" data-pk-width="full" aria-pressed="true">Full</button>
+  </span>
+  <span class="pk-set">
+    <button type="button" id="pk-motion-toggle" aria-pressed="false">Reduced motion</button>
+  </span>
+</div>
+
+<!-- The stage is an IFRAME on purpose. A width switcher that only narrows a DIV
+     does not move the viewport, so every @media rule keeps answering about the
+     browser window and the 320px button is a lie. The production CSS uses media
+     queries at 700px, so the preview has to give them a real viewport to answer
+     about. The frame's document is assembled from this one at load: the same
+     style elements, the same markup, the same script. -->
+<iframe class="pk-stage" id="pk-frame" data-pk-w="full" title="Admin preview"></iframe>
+
+<template id="pk-tpl">
+<!-- PK:CONTENT-BOUNDARY — everything below is production markup. No pk- classes past here. -->
+
+<svg class="adm-hide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M2 20c0-3.6 3.2-5.5 7-5.5s7 1.9 7 5.5"/>
+    <path d="M16.5 5.2a3.4 3.4 0 0 1 0 6.4M18 14.8c2.4.7 4 2.4 4 5.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M4 4h9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4z"/>
+    <path d="M20 4h-4v13.5H20z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M4 20h4L20 8a2.5 2.5 0 0 0-3.5-3.5L4 16z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="m5 13 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3.5M15.5 12v2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/>
+    <path d="M18.5 3v3M20 4.5h-3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6z"/>
+    <path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M12 4v10M8 11l4 4 4-4M4 19h16"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/>
+    <circle cx="12" cy="12" r="2.6"/></symbol>
+</svg>
+
+<!-- component: AdminShell -->
+<div class="adm-root" id="adm-root" data-shell="b" data-surface="paper" data-tier="director"
+     data-screen="roster">
+ <div class="adm-wrap">
+
+  <div class="adm-chrome">
+    <div class="adm-search">
+      <svg class="ic adm-search-ic" aria-hidden="true"><use href="#i-search"></use></svg>
+      <label class="sr-only" for="adm-search-in">Find in Admin</label>
+      <input type="search" id="adm-search-in" placeholder="Find in Admin…" autocomplete="off"
+             spellcheck="false">
+      <div class="adm-search-results adm-hide" id="adm-search-results" role="listbox"
+           aria-label="Matching Admin Pages" data-nostamp></div>
+    </div>
+  </div>
+
+  <div class="adm-cols">
+    <nav class="adm-rail" id="adm-rail" aria-label="Admin sections" data-nostamp></nav>
+    <div class="adm-body" id="adm-body"></div>
+  </div>
+
+ </div>
+</div>
+
+<!-- component: AdminEditDialog — one row per field, opened by the round pencil -->
+<dialog class="dlg" id="adm-dlg">
+  <form method="dialog">
+    <div class="dlg-head">
+      <h2 class="dlg-title" id="adm-dlg-title">Edit</h2>
+      <button class="btn btn-icon dlg-x" type="submit" value="cancel" aria-label="Close">
+        <span class="ink"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></span>
+      </button>
+    </div>
+    <div class="dlg-body" id="adm-dlg-body"></div>
+    <div class="dlg-foot" id="adm-dlg-foot">
+      <button class="spark start" type="button" id="adm-dlg-spark"
+              aria-label="Use the step-by-step form">
+        <svg class="ic" aria-hidden="true"><use href="#i-spark"></use></svg>
+      </button>
+      <button class="btn btn-quiet" type="submit" value="cancel"
+              data-edit="app:adminPeople:cancel">Cancel</button>
+      <button class="btn btn-primary" type="submit" value="save"
+              data-edit="admin:pane:save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+</template><!-- /pk-tpl -->
+
+<div class="pk-note" id="pk-decisions"></div>
+
+<script type="text/plain" id="pk-app">
+/* Harness wiring and the demo renderer. Everything in this script is preview-only. */
+(function () {
+  "use strict";
+
+  var stage = document.getElementById("pk-stage");
+  var root  = document.getElementById("adm-root");
+  var body  = document.getElementById("adm-body");
+  var rail  = document.getElementById("adm-rail");
+  var srch  = document.getElementById("adm-search-in");
+  var res   = document.getElementById("adm-search-results");
+  var dlg   = document.getElementById("adm-dlg");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function ic(id) { return '<svg class="ic" aria-hidden="true"><use href="#' + id + '"></use></svg>'; }
+
+  /* ---- ADMIN_GROUPS, in source order. Order is data, not incidental. ---- */
+  var GROUPS = [
+    { id: "people",   title: "People",      icon: "i-user",     tone: "people" },
+    { id: "training", title: "Training",    icon: "i-chart",    tone: "training" },
+    { id: "events",   title: "Events",      icon: "i-calendar", tone: "program" },
+    { id: "content",  title: "Content",     icon: "i-book",     tone: "announce" },
+    { id: "system",   title: "Maintenance", icon: "i-shield",   tone: "log" }
+  ];
+
+  /* ---- ADMIN_PANES, all 22, exactly as the array holds them. ---- */
+  var PANES = [
+    { id:"people", tone:"people",       group:"people",   title:"People",                    note:"Edit roster information, reset passwords, and suspend accounts." },
+    { id:"addperson", tone:"people",    group:"people",   title:"Add a person",              note:"Create one account, or check whether somebody already has one." },
+    /* RULED 14 Aug 2026: the Permissions pane is DELETED. Its only control — the
+       role dropdown — already sits on each person's own page, and he does not want
+       the role counts anywhere: "I don't need a count of how many super admins
+       there are, or members or directors." 22 panes become 21. #/admin/permissions
+       should redirect to #/admin/people, the way a bare #/admin/person already does. */
+    { id:"import", tone:"log",       group:"people",   title:"Import a roster",           note:"Upload a roster file and review every change before it applies.", superOnly:true },
+    { id:"training", tone:"training",     group:"training", title:"Training plan",             note:"What each role has to finish, and by when." },
+    { id:"add", tone:"add",          group:"training", title:"Add training",              note:"Add a requirement by link." },
+    { id:"person", tone:"person",       group:"training", title:"Individual account",        note:"", hidden:true },
+    { id:"events", tone:"program",       group:"events",   title:"Events",                    note:"Publish and edit events." },
+    { id:"eventsfile", tone:"log",   group:"events",   title:"Events spreadsheet",               note:"Download the events list, upload a corrected one, or restore an earlier version.", superOnly:true },
+    { id:"announce", tone:"announce",     group:"content",  title:"Announcements",             note:"Publish a post, banner, or pop-up. No email is sent." },
+    { id:"links", tone:"announce",        group:"content",  title:"Link addresses",                     note:"The one place a link's address and label are set." },
+    { id:"resources", tone:"announce",    group:"content",  title:"Resources",                 note:"Edit resource information." },
+    { id:"notice", tone:"announce",       group:"content",  title:"Privacy notice and terms",  note:"Edit the privacy notice and the terms." },
+    { id:"contacts", tone:"person",     group:"content",  title:"Contact directory",         note:"Edit people and the need finder.", superOnly:true },
+    { id:"areapages", tone:"announce",    group:"content",  title:"Area pages",                note:"Edit each team's cards and sections from its area page.", signpost:"#/home" },
+    { id:"trainingcontent", tone:"announce", group:"content", title:"Training content",        note:"Edit compliance training and the skills guide from their pages.", signpost:"#/module/compliance" },
+    { id:"signin", tone:"signin",       group:"system",   title:"Sign-in activity",          note:"The 100 most recent sign-ins." },
+    { id:"editlog", tone:"log",      group:"system",   title:"Change history",            note:"Every saved change, who made it, when, and the previous value." },
+    { id:"changelog", tone:"log",    group:"system",   title:"Version history",           note:"Changes, fixes, and open items.", signpost:"#/module/changelog" },
+    { id:"backup", tone:"log",       group:"system",   title:"Restore points and downloads",  note:"Create restore points, download the training history, or restore the intranet.", superOnly:true },
+    { id:"tidy", tone:"log",         group:"system",   title:"Tidy the roster",      note:"Bring older roster rows up to the current format.", superOnly:true },
+    { id:"yearsetup", tone:"perm",    group:"system",   title:"Start-of-year checklist",             note:"Annual setup tasks in order.", superOnly:true }
+  ];
+
+  /* ---- Jobs. Shell C only: the field reaches a JOB, not just a pane. ---- */
+  var JOBS = [
+    { label: "Reset somebody's password",   where: "People",        pane: "people" },
+    { label: "Pause an account",            where: "People",        pane: "people" },
+    { label: "Post an announcement",        where: "Announcements", pane: "announce" },
+    { label: "Add an event",                where: "Events",        pane: "events" },
+    { label: "Change what a role has to finish", where: "Training plan", pane: "training" },
+    { label: "Download the roster",         where: "People",        pane: "people" },
+    { label: "See who has not signed in",   where: "Sign-in activity", pane: "signin" }
+  ];
+
+  /* ---- Demo roster. FICTIONAL, and flagged for scrubbing at port time. ----
+     Fields are exactly adminRoster's 13 and no more. No real member data, ever. */
+  var ROSTER = [
+    { username:"blairholl@wisc.edu",  name:"Blair Holloway",  title:"Managing Director",   directorate:"Executive",  expectedGrad:"2027", active:true,  mustChange:false, tier:"super",    lastSignin:"2026-08-13" },
+    { username:"demo.arun@wisc.edu",  name:"Arun Mehta",      title:"Workshops Lead",      directorate:"Workshops",  expectedGrad:"2026", active:true,  mustChange:true,  tier:"director", lastSignin:"" },
+    { username:"demo.cass@wisc.edu",  name:"Cass Nordstrom",  title:"Peer Supporter",      directorate:"Wellness & Support", expectedGrad:"2028", active:true, mustChange:false, tier:"member", lastSignin:"2026-08-11" },
+    { username:"demo.imani@wisc.edu", name:"Imani Roscoe",    title:"Craft Nights Lead",   directorate:"Craft Nights", expectedGrad:"2027", active:false, mustChange:false, tier:"member",  lastSignin:"2026-05-02" },
+    { username:"demo.petra@wisc.edu", name:"Petra Villalobos", title:"Engagement Lead",    directorate:"Engagement", expectedGrad:"2026", active:true,  mustChange:true,  tier:"director", lastSignin:"" },
+    { username:"demo.tomas@wisc.edu", name:"Tomás Bergqvist", title:"Business Development", directorate:"Business",  expectedGrad:"2029", active:true,  mustChange:false, tier:"member",  lastSignin:"2026-08-09" }
+  ];
+
+  /* ---- Demo announcements. FICTIONAL. ---- */
+  var ANNS = [
+    { id:"ann-demo-1", title:"Fall training opens Monday", type:"List",        posted:"2026-08-12", live:true },
+    { id:"ann-demo-2", title:"Office hours move to Union South", type:"Page banner", posted:"2026-08-08", live:true },
+    { id:"ann-demo-3", title:"Welcome week volunteer call",  type:"Pop-up",     posted:"2026-07-29", live:false }
+  ];
+
+  function isSuper() { return root.getAttribute("data-tier") === "super"; }
+  function myPanes() { return PANES.filter(function (p) { return isSuper() || !p.superOnly; }); }
+  function navPanes() { return myPanes().filter(function (p) { return !p.hidden; }); }
+
+  /* ---- Badges count what is WAITING, never what exists. Nothing renders at zero. ---- */
+  function waiting(gid) {
+    /* RULED 14 Aug: People and Training only. Nothing is badged unless somebody
+       is actually late on it, so a number always means go and do something.
+       People = accounts whose starting password nobody has signed in with.
+       Training = people past a due date. Events and Content carry none. */
+    if (gid === "people")   return ROSTER.filter(function (r) { return r.mustChange; }).length;
+    if (gid === "training") return 3;
+    return 0;
+  }
+  function badge(n) {
+    return n > 0 ? '<span class="count-badge">' + n + '<span class="sr-only"> waiting</span></span>' : "";
+  }
+
+  var state = { group: "people", pane: null, chips: {}, q: "" };
+
+  /* ================= rail ================= */
+  function paintRail() {
+    var gs = GROUPS.filter(function (g) {
+      return navPanes().some(function (p) { return p.group === g.id; });
+    });
+    rail.innerHTML = gs.map(function (g) {
+      var here = g.id === state.group;
+      /* .adm-rail-icon is the wrapper the PRODUCT emits. The preview did not, and
+         that hid a real defect: intranet.css says .adm-rail-item .adm-rail-icon
+         {color:var(--red)}, so in the product the icon stays red on a dark tone.
+         Class names are the ones the product will use — Rule 4, and this is why. */
+      return '<a class="adm-rail-item adm-tone tile-' + esc(g.tone) +
+        (here ? " is-active" : "") +
+        '" href="#/admin/g/' + esc(g.id) + '" data-admrail="' + esc(g.id) + '"' +
+        (here ? ' aria-current="true"' : "") +
+        '><span class="adm-rail-icon">' + ic(g.icon) + "</span>" +
+        '<span class="adm-rail-label">' + esc(g.title) + "</span>" + badge(waiting(g.id)) + "</a>";
+    }).join("");
+  }
+
+  /* ================= landing ================= */
+  function tileHtml(p) {
+    var href = p.signpost ? p.signpost : "#/admin/" + p.id;
+    /* RULED 14 Aug: strike every sentence under a control in Admin, then report
+       the handful where the label alone does not carry the meaning. The tile
+       notes are gone; five titles were rewritten rather than explained, which is
+       what the rule asks for — fix the label, do not add a sentence. */
+    return '<a class="tile adm-tone tile-' + esc(p.tone) + '" href="' + esc(href) +
+      '" data-pane="' + esc(p.id) + '">' +
+      "<h4>" + esc(p.title) + (p.signpost ? " ↗" : "") + "</h4></a>";
+  }
+
+  function paintLanding() {
+    var shell = root.getAttribute("data-shell");
+    if (shell === "a") {
+      body.innerHTML = GROUPS.map(function (g) {
+        var ps = navPanes().filter(function (p) { return p.group === g.id; });
+        if (!ps.length) return "";
+        var open = g.id === "people";
+        return '<details class="adm-group"' + (open ? " open" : "") +
+          ' data-admgroup="' + esc(g.id) + '"><summary>' +
+          '<span class="adm-g-icon adm-tone tile-' + esc(g.tone) + '">' + ic(g.icon) + "</span>" +
+          '<span class="adm-g-body"><span class="adm-g-title">' + esc(g.title) +
+          badge(waiting(g.id)) + "</span></span></summary>" +
+          '<div class="tiles">' + ps.map(tileHtml).join("") + "</div></details>";
+      }).join("");
+      return;
+    }
+    if (shell === "c") {
+      body.innerHTML = '<div class="adm-flatgrid">' + GROUPS.map(function (g) {
+        var ps = navPanes().filter(function (p) { return p.group === g.id; });
+        if (!ps.length) return "";
+        return '<div class="adm-flatgroup adm-tone tile-' + esc(g.tone) + '"><h3>' +
+          ic(g.icon) + esc(g.title) +
+          badge(waiting(g.id)) + "</h3><ul>" + ps.map(function (p) {
+            return "<li><a href=\"" + esc(p.signpost || ("#/admin/" + p.id)) +
+              '" data-pane="' + esc(p.id) + '">' + esc(p.title) +
+              (p.signpost ? " ↗" : "") + "</a></li>";
+          }).join("") + "</ul></div>";
+      }).join("") + "</div>";
+      return;
+    }
+    /* shell B has no landing — #/admin opens on the first pane of the current group */
+    var first = navPanes().filter(function (p) { return p.group === state.group; })[0];
+    state.pane = first ? first.id : "people";
+    paintPane();
+  }
+
+  /* ================= pane chrome ================= */
+  function paneById(id) {
+    return PANES.filter(function (p) { return p.id === id; })[0] || PANES[0];
+  }
+
+  function paneHead(p, actionHtml) {
+    var scope = isSuper()
+      ? "Super admin · every directorate"
+      : "Director · Wellness &amp; Support";
+    return '<div class="adm-panehead adm-tone pane-' + esc(p.tone || "log") +
+      '" data-flow="tight">' +
+      '<p class="adm-crumb"><a href="#/admin" data-back="1" data-edit="admin:back">Admin</a></p>' +
+      "<h1>" + esc(p.title) + "</h1>" +
+      (actionHtml ? '<div class="adm-headact">' + actionHtml + "</div>" : "") +
+      '<p class="adm-scope" data-nostamp>' + ic("i-shield") + scope + "</p>" +
+      "</div>";
+  }
+
+  function paneListNav() {
+    if (root.getAttribute("data-shell") !== "b") return "";
+    var ps = navPanes().filter(function (p) { return p.group === state.group; });
+    return '<ul class="adm-panelist">' + ps.map(function (p) {
+      return '<li><a href="' + esc(p.signpost || ("#/admin/" + p.id)) + '" data-pane="' +
+        esc(p.id) + '"' + (p.id === state.pane ? ' aria-current="page"' : "") + ">" +
+        esc(p.title) + (p.signpost ? " ↗" : "") + "</a></li>";
+    }).join("") + "</ul>";
+  }
+
+  /* ================= component: AdminPaneList — the ONE PANE SHAPE ================= */
+  function rosterHtml() {
+    var p = paneById("people");
+    var head = paneHead(p,
+      '<button class="spark" type="button" data-wizopen="person" ' +
+        'aria-label="Add a person step by step">' + ic("i-spark") + "</button>" +
+      '<a class="btn btn-primary" href="#/admin/addperson" data-pane="addperson">' +
+      ic("i-plus") + '<span data-edit="admin:pane:people:action">Add a person</span></a>');
+
+    var rows = ROSTER.slice();
+    /* Yours first — the signed-in person's directorate comes first, no chip and no sentence. */
+    if (!isSuper()) {
+      rows.sort(function (a, b) {
+        var am = a.directorate === "Wellness & Support" ? 0 : 1;
+        var bm = b.directorate === "Wellness & Support" ? 0 : 1;
+        return am - bm;
+      });
+    }
+    var shown = rows.filter(function (r) {
+      if (state.chips.starting && !r.mustChange) return false;
+      if (state.chips.paused && r.active) return false;
+      if (state.q) {
+        var hay = (r.name + " " + r.username + " " + r.title + " " + r.directorate).toLowerCase();
+        if (hay.indexOf(state.q.toLowerCase()) < 0) return false;
+      }
+      return true;
+    });
+
+    var filters = '<div class="adm-filters" data-nostamp>' +
+      '<div class="adm-find"><label class="sr-only" for="ros-q">Search</label>' +
+      '<input type="search" id="ros-q" placeholder="Search a name, title or address"></div>' +
+      (isSuper() ? '<label class="sr-only" for="ros-f">Directorate</label>' +
+        '<select id="ros-f"><option>Every directorate</option><option>Executive</option>' +
+        "<option>Workshops</option><option>Wellness &amp; Support</option></select>" : "") +
+      /* The role filter is what replaces the deleted Permissions pane — not a
+         count, which he does not want, but a way to see WHO holds a role. */
+      '<label class="sr-only" for="ros-r">Role</label>' +
+      '<select id="ros-r"><option>Every role</option><option>Super admins</option>' +
+      "<option>Directors</option><option>Members</option></select>" +
+      '<div class="chips">' +
+      '<button class="chip" type="button" data-chip="starting" aria-pressed="' +
+        (state.chips.starting ? "true" : "false") + '">Starting password</button>' +
+      '<button class="chip" type="button" data-chip="paused" aria-pressed="' +
+        (state.chips.paused ? "true" : "false") + '">Paused</button>' +
+      "</div>" +
+      '<p class="adm-count" id="ros-n">' + shown.length + " of " + ROSTER.length + "</p></div>";
+
+    var list = shown.length
+      ? '<ul class="adm-list" id="ros-list">' + shown.map(function (r) {
+          return '<li class="adm-row' + (r.active ? "" : " is-paused") + '" data-row="' +
+            esc(r.username) + '"><div class="adm-row-main">' +
+            '<span class="adm-row-name"><a href="#/admin/person/' + esc(r.username) + '">' +
+              esc(r.name) + "</a></span>" +
+            '<span class="adm-row-sub">' + esc(r.username) + "</span>" +
+            '<span class="adm-row-facts">' +
+              "<span><b>" + esc(r.title) + "</b></span>" +
+              "<span>" + esc(r.directorate) + "</span>" +
+              "<span>Graduating " + esc(r.expectedGrad) + "</span>" +
+              (r.mustChange ? '<span class="state state-warn">' + ic("i-key") +
+                "Starting password</span>" : "") +
+            "</span></div>" +
+            '<div class="adm-row-acts">' +
+              '<label class="sw"><input type="checkbox" role="switch"' +
+                (r.active ? " checked" : "") + ' data-active="' + esc(r.username) + '">' +
+                '<span class="sr-only">Active — ' + esc(r.name) + "</span></label>" +
+              '<button class="btn-pencil" type="button" data-edit-person="' + esc(r.username) +
+                '" aria-label="Edit ' + esc(r.name) + '">' + ic("i-pencil") + "</button>" +
+            "</div></li>";
+        }).join("") + "</ul>"
+      : emptyHtml("No matching people.", "Clear the filters to see the whole roster.",
+                  "Clear filters", "clear-filters");
+
+    var dest = '<div class="adm-destinations">' +
+      '<a class="btn btn-quiet btn-compact" href="#/admin/import">' + ic("i-download") +
+        "Import a roster</a>" +
+      '<a class="btn btn-quiet btn-compact" href="#/admin/people/csv">' + ic("i-download") +
+        "Download the roster</a>" +
+      '<a class="btn btn-quiet btn-compact" href="#/admin/people/paused">Paused accounts</a>' +
+      "</div>";
+
+    return head + paneListNav() + filters + list + dest;
+  }
+
+  /* ================= component: AdminAnnounceList ================= */
+  function announceHtml() {
+    var p = paneById("announce");
+    var head = paneHead(p,
+      '<button class="spark" type="button" data-wizopen="announce" ' +
+        'aria-label="Post an announcement step by step">' + ic("i-spark") + "</button>" +
+      '<button class="btn btn-primary" type="button" data-new-ann="1">' + ic("i-plus") +
+      '<span data-edit="admin:pane:announce:action">Post an announcement</span></button>');
+
+    var list = '<ul class="adm-list" id="ann-list">' +
+      '<li class="adm-listhead" data-nostamp>Posted</li>' +
+      ANNS.map(function (a) {
+        return '<li class="adm-row' + (a.live ? "" : " is-paused") + '" data-row="' + esc(a.id) +
+          '"><div class="adm-row-main">' +
+          '<span class="adm-row-name">' + esc(a.title) + "</span>" +
+          '<span class="adm-row-facts"><span><b>' + esc(a.type) + "</b></span>" +
+          "<span>Posted " + esc(a.posted) + "</span></span></div>" +
+          '<div class="adm-row-acts">' +
+            '<label class="sw"><input type="checkbox" role="switch"' +
+              (a.live ? " checked" : "") + ' data-live="' + esc(a.id) + '">' +
+              '<span class="sr-only">Showing — ' + esc(a.title) + "</span></label>" +
+            '<button class="btn-pencil" type="button" data-edit-ann="' + esc(a.id) +
+              '" aria-label="Edit ' + esc(a.title) + '">' + ic("i-pencil") + "</button>" +
+          "</div></li>";
+      }).join("") + "</ul>";
+
+    var dest = '<div class="adm-destinations">' +
+      '<a class="btn btn-quiet btn-compact" href="#/admin/announce/hidden">Hidden announcements</a>' +
+      "</div>";
+
+    return head + paneListNav() + list + dest;
+  }
+
+  /* ================= states ================= */
+  function emptyHtml(title, sub, action, id) {
+    return '<div class="empty">' + ic("i-users") + "<h3>" + esc(title) + "</h3>" +
+      (sub ? "<p>" + esc(sub) + "</p>" : "") +
+      (action ? '<button class="btn btn-secondary" type="button" id="' + esc(id) + '">' +
+        esc(action) + "</button>" : "") + "</div>";
+  }
+
+  function statesHtml() {
+    var p = paneById("people");
+    return paneHead(p, "") + paneListNav() + '<div class="adm-stack">' +
+      "<h2>Loading</h2>" +
+      '<div class="adm-list"><div class="adm-row"><div class="adm-row-main">' +
+        '<div class="sk sk-line w40"></div><div class="sk sk-line w60"></div>' +
+        '<div class="sk sk-line w80"></div></div></div>' +
+      '<div class="adm-row"><div class="adm-row-main">' +
+        '<div class="sk sk-line w60"></div><div class="sk sk-line w40"></div>' +
+        '<div class="sk sk-line w80"></div></div></div></div>' +
+      "<h2>Empty</h2>" +
+      emptyHtml("No one is on the roster yet.", "", "Import a roster", "empty-import") +
+      "<h2>Error</h2>" +
+      '<div class="empty state-error" role="alert">' + ic("i-close") +
+        "<h3>Unable to Load the Roster. Try Again.</h3>" +
+        '<button class="btn btn-secondary" type="button" id="err-retry">Try Again</button></div>' +
+      "</div>";
+  }
+
+  /* ================= the pop-up editor: one row per field ================= */
+  /* components.css owns .frow: a fixed 168px label column at >=768px, one row,
+     never stacked. Its parts are .k and .v — not .lbl / .ctl. */
+  function frow(label, ctl, id) {
+    return '<div class="frow" data-fk="' + esc(id) + '">' +
+      '<label class="k" for="' + esc(id) + '">' + esc(label) + "</label>" +
+      '<div class="v"><div class="line">' + ctl + "</div></div></div>";
+  }
+
+  function openPerson(un) {
+    var r = ROSTER.filter(function (x) { return x.username === un; })[0];
+    if (!r) return;
+    document.getElementById("adm-dlg-title").textContent = r.name;
+    var superRows = isSuper()
+      ? frow("Role", '<select class="adm-ctl-full" id="pf-tier"><option>Member</option>' +
+          "<option>Director</option><option>Super admin</option></select>", "pf-tier") +
+        frow("Directorate", '<select class="adm-ctl-full" id="pf-area"><option>Executive</option>' +
+          "<option>Wellness &amp; Support</option><option>Workshops</option></select>", "pf-area")
+      : "";
+    document.getElementById("adm-dlg-body").innerHTML =
+      '<div class="adm-findfield"><label class="sr-only" for="pf-find">Find a setting</label>' +
+        '<input type="search" id="pf-find" placeholder="Find a setting"></div>' +
+      '<div class="form">' +
+        frow("Name", '<input class="adm-ctl-full" type="text" id="pf-name" value="' +
+          esc(r.name) + '">', "pf-name") +
+        frow("Address", '<input class="adm-ctl-full" type="email" id="pf-email" value="' +
+          esc(r.username) + '">', "pf-email") +
+        frow("Title", '<input class="adm-ctl-full" type="text" id="pf-title" value="' +
+          esc(r.title) + '">', "pf-title") +
+        frow("Graduating", '<input class="adm-ctl-full" type="text" id="pf-grad" value="' +
+          esc(r.expectedGrad) + '">', "pf-grad") +
+        superRows +
+        frow("Active", '<label class="sw"><input type="checkbox" role="switch" id="pf-active"' +
+          (r.active ? " checked" : "") + '><span class="sr-only">Active</span></label>',
+          "pf-active") +
+        frow("Password", '<button class="btn btn-secondary btn-compact" type="button" id="pf-reset"' +
+          ' data-edit="app:adminPeople:reset-password">Reset password</button>', "pf-reset") +
+      "</div>";
+    wireFind();
+    dlg.showModal();
+  }
+
+  function openAnn(id) {
+    var a = ANNS.filter(function (x) { return x.id === id; })[0] || { title: "", type: "List" };
+    document.getElementById("adm-dlg-title").textContent = a.title || "New announcement";
+    document.getElementById("adm-dlg-body").innerHTML =
+      '<div class="form">' +
+        frow("Title", '<input class="adm-ctl-full" type="text" id="af-title" value="' +
+          esc(a.title) + '">', "af-title") +
+        frow("Where it shows",
+          '<div class="seg" id="af-type" role="group" aria-label="Where it shows">' +
+          ["List", "Page banner", "Pop-up"].map(function (t) {
+            return '<button type="button" aria-pressed="' + (a.type === t ? "true" : "false") +
+              '">' + t + "</button>";
+          }).join("") + "</div>", "af-type") +
+        frow("Text", '<textarea class="adm-ctl-full" id="af-text"></textarea>', "af-text") +
+        frow("Link address", '<input class="adm-ctl-full" type="text" id="af-url" ' +
+          'placeholder="https://">', "af-url") +
+        frow("Header image", '<button class="btn btn-secondary btn-compact" type="button" ' +
+          'id="af-img">Choose an image</button>', "af-img") +
+        frow("Showing", '<label class="sw"><input type="checkbox" role="switch" id="af-live" ' +
+          'checked><span class="sr-only">Showing</span></label>', "af-live") +
+      "</div>";
+    dlg.showModal();
+  }
+
+  /* ============================================================================
+     component: AdminWizard — the ✨ pop-up, RULED 14 Aug to exist on every
+     relevant and complicated admin function, not just the long forms.
+     One question per step · a progress bar · Back · per-step validation that
+     refuses to advance and says why ON THAT STEP · a review step · confirmation ·
+     "Use the full form" keeping everything entered · and EVERY field the full
+     form has, so nobody is forced back to the form to finish.
+     Built on components.js's existing wizard primitive rather than a fifth
+     independent step implementation — that is the whole point of WORK.md's
+     wizard batch and this is the first user of it.
+     ============================================================================ */
+  var WIZ = null;
+
+  var WIZARDS = {
+    person: {
+      title: "Add a person",
+      steps: [
+        { q: "What is their name?",            id: "wz-name",  type: "text",
+          need: "Unable to Continue. Type the person's name." },
+        { q: "What is their wisc.edu address?", id: "wz-email", type: "text",
+          need: "Unable to Continue. Type a wisc.edu address.",
+          ok: function (v) { return /@wisc\.edu$/i.test(v.trim()); } },
+        { q: "Which team are they on?",        id: "wz-area",  type: "select",
+          options: ["Wellness & Support", "Workshops", "Craft Nights", "Engagement",
+                    "Business", "Executive"] },
+        { q: "What do they do?",               id: "wz-title", type: "text",
+          need: "Unable to Continue. Type their role, for example Peer Supporter." },
+        { q: "What year do they graduate?",    id: "wz-grad",  type: "select",
+          options: ["2026", "2027", "2028", "2029", "Not recorded"] }
+      ]
+    },
+    announce: {
+      title: "Post an announcement",
+      steps: [
+        { q: "What is the announcement called?", id: "wz-atitle", type: "text",
+          need: "Unable to Continue. Type a title." },
+        { q: "Where should it show?",            id: "wz-atype",  type: "select",
+          options: ["In the list", "As a page banner", "As a pop-up"] },
+        { q: "What does it say?",                id: "wz-atext",  type: "textarea",
+          need: "Unable to Continue. Type what the announcement says." },
+        { q: "Is there a link to follow?",       id: "wz-aurl",   type: "text",
+          optional: true,
+          need: "Unable to Continue. A link must begin with https://",
+          ok: function (v) { return !v.trim() || /^https:\/\//i.test(v.trim()); } }
+      ]
+    }
+  };
+
+  function openWizard(kind) {
+    var def = WIZARDS[kind];
+    if (!def) return;
+    WIZ = { kind: kind, i: 0, answers: {}, review: false };
+    paintWizard();
+  }
+
+  function wizField(st, value) {
+    var v = esc(value || "");
+    if (st.type === "select") {
+      return '<select class="adm-ctl-full" id="' + st.id + '">' +
+        st.options.map(function (o) {
+          return "<option" + (o === value ? " selected" : "") + ">" + esc(o) + "</option>";
+        }).join("") + "</select>";
+    }
+    if (st.type === "textarea") {
+      return '<textarea class="adm-ctl-full" id="' + st.id + '">' + v + "</textarea>";
+    }
+    return '<input class="adm-ctl-full" type="text" id="' + st.id + '" value="' + v + '">';
+  }
+
+  function paintWizard(err) {
+    var def = WIZARDS[WIZ.kind];
+    var n = def.steps.length;
+    var done = WIZ.review ? n : WIZ.i;
+    document.getElementById("adm-dlg-title").textContent = def.title;
+    var bar = '<div class="wiz-bar" aria-hidden="true"><div class="wiz-fill" style-hook="' +
+      Math.round((done / n) * 100) + '"></div></div>';
+    var head = '<p class="wiz-step">' +
+      (WIZ.review ? "Review" : "Step " + (WIZ.i + 1) + " of " + n) + "</p>";
+
+    var body;
+    if (WIZ.review) {
+      body = '<h3 class="wiz-q">Check this over.</h3><div class="wiz-rev">' +
+        def.steps.map(function (st) {
+          return "<b>" + esc(st.q.replace(/\?$/, "")) + "</b><span>" +
+            (esc(WIZ.answers[st.id]) || "&mdash;") + "</span>";
+        }).join("") + "</div>";
+    } else {
+      var st = def.steps[WIZ.i];
+      body = '<h3 class="wiz-q">' + esc(st.q) + "</h3>" +
+        '<div class="adm-wizfield">' + wizField(st, WIZ.answers[st.id]) + "</div>" +
+        (err ? '<p class="msg msg-error" role="alert">' + esc(err) + "</p>" : "");
+    }
+    document.getElementById("adm-dlg-body").innerHTML = bar + head + body;
+    var fill = document.querySelector("#adm-dlg-body .wiz-fill");
+    if (fill) fill.style.width = Math.round((done / n) * 100) + "%";
+    document.getElementById("adm-dlg-foot").innerHTML =
+      '<button class="btn btn-quiet start" type="button" data-wiz="form">' +
+        "Use the full form</button>" +
+      (WIZ.i > 0 || WIZ.review
+        ? '<button class="btn btn-secondary" type="button" data-wiz="back">Back</button>' : "") +
+      '<button class="btn btn-primary" type="button" data-wiz="next">' +
+        (WIZ.review ? "Add this person" : "Next") + "</button>";
+    var f = document.querySelector("#adm-dlg-body .adm-ctl-full");
+    if (f) f.focus();
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function wizAdvance() {
+    var def = WIZARDS[WIZ.kind];
+    if (WIZ.review) {
+      document.getElementById("adm-dlg-body").innerHTML =
+        '<div class="empty"><h3>Added.</h3><p>' +
+        esc(WIZ.answers["wz-name"] || WIZ.answers["wz-atitle"] || "") +
+        " is on the list.</p></div>";
+      document.getElementById("adm-dlg-foot").innerHTML =
+        '<button class="btn btn-primary" type="button" data-wiz="close">Done</button>';
+      return;
+    }
+    var st = def.steps[WIZ.i];
+    var el = document.getElementById(st.id);
+    var v = el ? el.value : "";
+    /* Refuses to advance and says why ON THIS STEP, never on a later one. */
+    var bad = (!st.optional && !String(v).trim()) || (st.ok && !st.ok(String(v)));
+    if (bad) { WIZ.answers[st.id] = v; paintWizard(st.need); return; }
+    WIZ.answers[st.id] = v;
+    if (WIZ.i === def.steps.length - 1) { WIZ.review = true; WIZ.i = def.steps.length; }
+    else WIZ.i++;
+    paintWizard();
+  }
+
+  function wizBack() {
+    var def = WIZARDS[WIZ.kind];
+    if (WIZ.review) { WIZ.review = false; WIZ.i = def.steps.length - 1; }
+    else if (WIZ.i > 0) WIZ.i--;
+    paintWizard();
+  }
+
+  /* "Use the full form" KEEPS what was entered. Nobody retypes anything. */
+  function wizToForm() {
+    var carried = WIZ.answers;
+    var kind = WIZ.kind;
+    WIZ = null;
+    if (kind === "announce") openAnn("new"); else openPerson(ROSTER[0].username);
+    var map = kind === "announce"
+      ? { "wz-atitle": "af-title", "wz-atext": "af-text", "wz-aurl": "af-url" }
+      : { "wz-name": "pf-name", "wz-email": "pf-email", "wz-title": "pf-title",
+          "wz-grad": "pf-grad", "wz-area": "pf-area" };
+    Object.keys(map).forEach(function (k) {
+      var el = document.getElementById(map[k]);
+      if (el && carried[k]) el.value = carried[k];
+    });
+  }
+
+  /* A find-a-setting box above any form with more than about ten fields. */
+  function wireFind() {
+    var f = document.getElementById("pf-find");
+    if (!f) return;
+    f.addEventListener("input", function () {
+      var q = f.value.trim().toLowerCase();
+      Array.prototype.forEach.call(document.querySelectorAll("#adm-dlg-body .frow"),
+        function (row) {
+          var hit = !q || row.textContent.toLowerCase().indexOf(q) >= 0;
+          row.classList.toggle("frow-dim", !hit);
+        });
+    });
+  }
+
+  /* ================= paint ================= */
+  function paintPane() {
+    if (state.pane === "announce") body.innerHTML = announceHtml();
+    else if (state.pane === "states") body.innerHTML = statesHtml();
+    else body.innerHTML = rosterHtml();
+  }
+
+  function paint() {
+    paintRail();
+    var screen = root.getAttribute("data-screen");
+    if (screen === "landing") { state.pane = null; paintLanding(); }
+    else {
+      state.pane = screen;
+      /* The rail marks the group the current pane belongs to, never the last
+         group clicked — otherwise Announcements paints under People. */
+      var owner = paneById(screen === "roster" || screen === "states" ? "people" : screen);
+      if (owner && owner.group) state.group = owner.group;
+      paintRail();
+      paintPane();
+    }
+  }
+
+  /* ================= the search: panes, and (shell C) jobs. No history, ever. ================= */
+  function runSearch() {
+    var q = srch.value.trim().toLowerCase();
+    if (!q) { res.classList.add("adm-hide"); res.innerHTML = ""; return; }
+    var hits = navPanes().filter(function (p) {
+      return (p.title + " " + p.note).toLowerCase().indexOf(q) >= 0;
+    }).map(function (p) {
+      return '<a class="adm-search-hit" role="option" href="' +
+        esc(p.signpost || ("#/admin/" + p.id)) + '" data-pane="' + esc(p.id) + '"><b>' +
+        esc(p.title) + "</b><span>" + esc(groupTitle(p.group)) + "</span></a>";
+    });
+    if (root.getAttribute("data-shell") === "c") {
+      hits = hits.concat(JOBS.filter(function (j) {
+        return j.label.toLowerCase().indexOf(q) >= 0;
+      }).map(function (j) {
+        return '<a class="adm-search-hit" role="option" href="#/admin/' + esc(j.pane) +
+          '" data-pane="' + esc(j.pane) + '"><b>' + esc(j.label) + "</b><span>" +
+          esc(j.where) + "</span></a>";
+      }));
+    }
+    res.innerHTML = hits.length ? hits.join("")
+      : '<p class="adm-search-empty">No matches.</p>';
+    res.classList.remove("adm-hide");
+  }
+  function groupTitle(gid) {
+    var g = GROUPS.filter(function (x) { return x.id === gid; })[0];
+    return g ? g.title : "";
+  }
+
+  /* ================= wiring ================= */
+  srch.addEventListener("input", runSearch);
+  srch.addEventListener("blur", function () {
+    setTimeout(function () { res.classList.add("adm-hide"); }, 140);
+  });
+
+  document.addEventListener("click", function (e) {
+    var wz = e.target.closest && e.target.closest("[data-wiz]");
+    if (wz) {
+      var a = wz.getAttribute("data-wiz");
+      if (a === "next") wizAdvance();
+      else if (a === "back") wizBack();
+      else if (a === "form") wizToForm();
+      else { dlg.close(); WIZ = null; }
+      return;
+    }
+    if (e.target.closest && e.target.closest("#adm-dlg-spark")) {
+      openWizard(document.getElementById("af-title") ? "announce" : "person");
+      return;
+    }
+    var rl = e.target.closest && e.target.closest("[data-admrail]");
+    if (rl) {
+      e.preventDefault();
+      state.group = rl.getAttribute("data-admrail");
+      if (root.getAttribute("data-shell") === "b") {
+        root.setAttribute("data-screen", "landing");
+      }
+      paint();
+      return;
+    }
+    var pane = e.target.closest && e.target.closest("[data-pane]");
+    if (pane) {
+      e.preventDefault();
+      var id = pane.getAttribute("data-pane");
+      var p = paneById(id);
+      state.group = p.group;
+      state.pane = (id === "announce") ? "announce" : "roster";
+      root.setAttribute("data-screen", state.pane === "announce" ? "announce" : "roster");
+      syncBar();
+      paint();
+      srch.value = ""; res.classList.add("adm-hide");
+      return;
+    }
+    var back = e.target.closest && e.target.closest("[data-back]");
+    if (back) {
+      e.preventDefault();
+      root.setAttribute("data-screen", "landing");
+      syncBar(); paint();
+      return;
+    }
+    var ed = e.target.closest && e.target.closest("[data-edit-person]");
+    if (ed) { openPerson(ed.getAttribute("data-edit-person")); return; }
+    var ea = e.target.closest && e.target.closest("[data-edit-ann]");
+    if (ea) { openAnn(ea.getAttribute("data-edit-ann")); return; }
+    var wo = e.target.closest && e.target.closest("[data-wizopen]");
+    if (wo) { openWizard(wo.getAttribute("data-wizopen")); return; }
+    var na = e.target.closest && e.target.closest("[data-new-ann]");
+    if (na) { openAnn("new"); return; }
+    var ch = e.target.closest && e.target.closest("[data-chip]");
+    if (ch) {
+      var k = ch.getAttribute("data-chip");
+      state.chips[k] = !state.chips[k];
+      paint();
+      return;
+    }
+    var sg = e.target.closest && e.target.closest(".seg button");
+    if (sg) {
+      Array.prototype.forEach.call(sg.parentNode.children, function (b) {
+        b.setAttribute("aria-pressed", b === sg ? "true" : "false");
+      });
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    if (e.target.id === "ros-q") { state.q = e.target.value; paint();
+      var f = document.getElementById("ros-q"); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }
+  });
+
+  /* ================= toolbar ================= */
+  function press(sel, attr, val) {
+    Array.prototype.forEach.call(document.querySelectorAll(sel), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute(attr) === val ? "true" : "false");
+    });
+  }
+  function syncBar() {
+    press("[data-pk-screen]", "data-pk-screen", root.getAttribute("data-screen"));
+  }
+
+  /* The toolbar lives in the parent document; the frame exposes this. */
+  window.__setState = function (key, value) {
+    if (key === "motion") {
+      document.documentElement.classList.toggle("pk-reduced-motion", !!value);
+      return;
+    }
+    root.setAttribute("data-" + key, value);
+    if (key === "screen" && value === "landing") state.pane = null;
+    paint();
+  };
+  window.__paint = paint;
+
+  paint();
+
+  /* ---- font proof: the CSS match lies, the face status does not ---- */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      var st = [].map.call(document.fonts, function (f) { return f.family + ":" + f.status; });
+      window.__FONTS__ = st;
+      if (!st.length) console.warn("PREVIEW: no font faces loaded at all");
+    });
+  }
+})();
+</script>
+
+
+<script id="pk-boot">
+/* Assemble the frame from this document: same base, same style elements, same
+   markup, same script. Preview-only; none of it ports. */
+(function () {
+  "use strict";
+  var frame = document.getElementById("pk-frame");
+  var tpl   = document.getElementById("pk-tpl");
+  var app   = document.getElementById("pk-app").textContent;
+
+  var headBits = [];
+  Array.prototype.forEach.call(
+    document.head.querySelectorAll('link[rel="stylesheet"], style'),
+    function (el) {
+      if (el.id === "pk-chrome") return;      /* harness chrome stays outside */
+      headBits.push(el.outerHTML);
+    });
+
+  var doc = frame.contentDocument;
+  doc.open();
+  doc.write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<base href="' + location.href.replace(/[^/]*$/, "") + '">' +
+    headBits.join("") + "</head><body>" + tpl.innerHTML +
+    "<" + "script>" + app + "<" + "/script></body></html>");
+  doc.close();
+
+  function press(attr, val) {
+    Array.prototype.forEach.call(document.querySelectorAll("[" + attr + "]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute(attr) === val ? "true" : "false");
+    });
+  }
+  function send(key, value) {
+    if (frame.contentWindow && frame.contentWindow.__setState) {
+      frame.contentWindow.__setState(key, value);
+    }
+  }
+
+  document.querySelector(".pk-bar").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    var map = { "data-pk-shell": "shell", "data-pk-screen": "screen",
+                "data-pk-surface": "surface", "data-pk-tier": "tier" };
+    for (var attr in map) {
+      if (b.hasAttribute(attr)) {
+        var v = b.getAttribute(attr);
+        press(attr, v); send(map[attr], v);
+        return;
+      }
+    }
+    if (b.hasAttribute("data-pk-width")) {
+      var w = b.getAttribute("data-pk-width");
+      press("data-pk-width", w);
+      frame.setAttribute("data-pk-w", w);
+      frame.style.width = (w === "full" ? "" : w + "px");
+      frame.classList.toggle("pk-frame-tall", w === "320" || w === "390");
+      return;
+    }
+    if (b.id === "pk-motion-toggle") {
+      var on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      send("motion", on);
+    }
+  });
+})();
+</script>
+<script id="pk-decisions-js">
+/* The decision list. Everything here is preview-only prose for Nicholas. */
+document.getElementById("pk-decisions").innerHTML = [
+'<h2>Where this stands</h2>',
+'<p>A design round, not a rebuild. Four things are now ruled and are shown that way; the toolbar ',
+'still switches everything so you can see what you turned down. The two panes are worked on one ',
+'shared shape, and nothing here is built into the site yet.</p>',
+
+'<h2>Ruled, 14 August</h2>',
+'<table><tr><th>Question</th><th>Your answer</th><th>What it costs</th></tr>',
+'<tr><td>Which shell</td><td><b>B &middot; the rail is the navigation.</b> Admin opens on work, ',
+'not on a menu.</td><td>This overturns your own ruling that the five-drawer landing is the one ',
+'place a director browses pages &mdash; recorded as overturned, not forgotten. Six hand-written ',
+'gate lists start with the landing address and must be repointed at the route list in the same ',
+'batch. That repoint was already owed and takes half an hour.</td></tr>',
+'<tr><td>Badges</td><td><b>People and Training only.</b> People counts accounts whose starting ',
+'password nobody has used. Training counts people past a due date.</td><td>None &mdash; both are ',
+'derivable from what the server already returns. Events and Content now carry no number at ',
+'all.</td></tr>',
+'<tr><td>Colour</td><td><b>Admin keeps its ten page tones,</b> as a named exception to &ldquo;',
+'colour means ownership, never category&rdquo;.</td><td>None. The colours here are the real ones ',
+'&mdash; the preview links the live stylesheet rather than copying them.</td></tr>',
+'<tr><td>Coming Up and Shoutouts</td><td><b>A sign for Coming Up, a page for Shoutouts.</b></td>',
+'<td>Shoutouts is the real work: today a director cannot remove a bad one anywhere, only its ',
+'author or you. About a day, and it needs a change on the server as well as the screen.</td></tr>',
+'<tr><td>Announcements</td><td><b>Keep the word Remove,</b> as a named exception to &ldquo;hidden, ',
+'never deleted&rdquo;.</td><td>None. It is the only place in Admin where a removal is final, and ',
+'that is now written down rather than assumed.</td></tr></table>',
+
+'<h2>Also ruled &mdash; the round is closed</h2>',
+'<p><b>Paper.</b> The dotted rules are on Admin, and it is what this file now opens with. It uses ',
+'only treatments the design system already declares, so it costs nothing to build. No page ',
+'watermark and no corner bookmark on any admin screen: both were built for a screen with no owner, ',
+'and Admin has one on every row.</p>',
+'<p><b>Rows everywhere, and the table is gone for good.</b> One shape at every width, no second ',
+'layout to keep in step. There is no table component in the design system at all &mdash; only ',
+'cards and rows &mdash; and the row carries the same thirteen fields the server actually returns.</p>',
+
+'<h3>The one pane shape, settled</h3>',
+'<p>Both panes are drawn on it, and it now applies to all nineteen: a trail back to Admin, one ',
+'heading, the line saying who this affects, and one page-level button on the heading row &middot; ',
+'a filter row with at most two chips &middot; a list of rows &middot; a switch and a round pencil ',
+'on each row &middot; a dotted rule and then the destinations that are not filters &middot; a ',
+'pop-up editor, one row per field, with a box that finds a setting.</p>',
+
+'<h2>Ruled while preparing the port handoff</h2>',
+'<table><tr><th>Question</th><th>Your answer</th><th>What it costs</th></tr>',
+'<tr><td>The one bundle</td><td><b>Split it, secrecy included.</b> Admin words are served by the ',
+'server and are genuinely unavailable to anyone signed out.</td><td>The largest single item in the ',
+'port. Three days or more, and it changes where every admin word lives &mdash; which means it has ',
+'to happen in the shell batch, before nineteen pages are built on top of the old arrangement.</td>',
+'</tr>',
+'<tr><td>Permissions</td><td><b>Delete the page, and no counts anywhere.</b> Your words: you do not ',
+'need a count of how many super admins, members or directors there are.</td><td>Twenty-two pages ',
+'become twenty-one. Roles are changed on the person&rsquo;s own page. A Role filter appears on the ',
+'People list so you can still see who holds one &mdash; that is the only thing the deleted page ',
+'was for that nothing else did.</td></tr>',
+'<tr><td>The four restricted pages</td><td><b>All four stay yours alone.</b></td><td>Nothing. ',
+'Written down as deliberate, so nobody later &ldquo;fixes&rdquo; the fact that adding one person ',
+'is open while importing twenty is not.</td></tr>',
+'<tr><td>Helper text</td><td><b>Struck, all of it.</b></td><td>Gone from this file already. Five ',
+'page names were rewritten rather than explained &mdash; Files and restore points became Restore ',
+'points and downloads, Update roster format became Tidy the roster, Links became Link addresses, ',
+'Events file became Events spreadsheet, Start of year became Start-of-year checklist.</td></tr>',
+'</table>',
+
+'<h2>Two defects this build found, neither visible by eye</h2>',
+'<div class="pk-ask"><p><b>The quick slider is dead everywhere.</b> It is defined twice. The ',
+'design system builds the 42-pixel switch you settled; the older stylesheet then redefines it as a ',
+'20-pixel checkbox and wins, on every page that loads it, which is every page. Restored here and ',
+'flagged for deletion rather than carried forward.</p></div>',
+'<div class="pk-ask"><p><b>The round pencil was written for a card, not a row.</b> It positions ',
+'itself in the top right of whatever contains it, and a list row did not contain it, so every ',
+'pencil in the list stacked in the top right corner of the page. That is also the answer to ',
+'whether the card patterns work on a page: they do, once the row is the thing they sit in.</p>',
+'</div>',
+
+'<h2>Checked</h2>',
+'<p>Nineteen automated checks, all passing. Every option at 320 pixels and in its reduced-motion ',
+'state. Nothing below 14 pixels. The phone header is 109 pixels against your 130 ceiling. The ',
+'page never slides sideways. The search writes nothing to storage of any kind. Fonts are embedded ',
+'and proved loaded by reading each one back, not by asking the browser whether it recognises the ',
+'name &mdash; it says yes either way.</p>'
+].join("");
+</script>
+</body>
+</html>

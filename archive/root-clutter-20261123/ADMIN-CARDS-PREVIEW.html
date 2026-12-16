@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<!--
+  ADMIN SIDE-CARD PREVIEW — 15 August 2026. PREVIEW ONLY. Nothing here is ported, published or
+  wired to the live site; the Intranet is untouched by the session that produced this file.
+
+  WHY IT EXISTS. His instruction: "The current Admin navigation direction is not correct. The goal
+  is to return to the earlier concept where Admin options are presented as a set of side cards, not
+  as a long list of menu items." The rail shipped that morning as commit 96dc68b and IS LIVE.
+
+  Built on tools/preview_kit/preview-shell.html. Sits beside repo/, so the four production
+  stylesheets are LINKED, never copied (PREVIEW-STANDARD Rule 2). The standalone copy is folded by
+  tools/fold_admin_preview.py, which inlines those files verbatim plus the eight woff2 faces.
+  The icon sprite is lifted verbatim from ADMIN-PREVIEW.html and repo/index.html. The section and
+  tool inventory is GENERATED from repo/assets/js/app.js. Nothing in this file is hand-typed from
+  a description of the product.
+
+  ==========================================================================================
+  GROUNDING — PREVIEW-STANDARD Rule 1. Measured 15 Aug 2026 from the code, not from a document.
+  ==========================================================================================
+
+  WHAT IS ON THE LIVE SITE RIGHT NOW, which is what this replaces
+    Commit 96dc68b, Netlify deploy 6a7f9a5eca1a9b00087c87c4, home.badgersupports.org.
+    #/admin has NO SCREEN OF ITS OWN — it redirects to the first pane of the first section.
+    Navigation is a row of five pills (.adm-rail-item) plus a list of that section's panes
+    (.adm-panelist). The five-drawer landing, the tile grid and every count badge were deleted
+    the same day. THE TILE GRID IS THE "EARLIER CONCEPT" THIS PREVIEW RETURNS TO, and its markup
+    is recoverable from git — a card model is a REVIVAL here, not an invention.
+
+  ROUTES INVOLVED — ALL LEGACY, none on the new router
+    #/admin/:pane · #/admin/:pane/:rest*   registered by routeTable() with render: legacyView,
+    which returns null so route() writes $view.innerHTML itself. There is no pages/admin.js.
+    #/admin itself is NO LONGER IN gates/routes.json — it left when the landing was deleted, and
+    gates/route_manifest.mjs RM2 is what required that. A side-card HOME SCREEN puts it back, and
+    that is a route-manifest change in the same edit. Classified below.
+
+  THE SECTIONS AND TOOLS THIS SCREEN SHOWS — all real, none invented
+    5 sections (ADMIN_GROUPS) and 20 visible tools (ADMIN_PANES minus `person`, which is hidden
+    and reachable only by clicking a name). 17 open an admin pane; 3 are signposts carrying a
+    `route:` field that redirect OUT of Admin (Area Pages -> #/home, Training Content ->
+    #/module/compliance, Version History -> #/module/changelog). 6 are super-only.
+
+  BACKEND ACTIONS THIS SCREEN NEEDS
+    NONE. Navigation reads ADMIN_PANES and ADMIN_GROUPS, both client-side literals. The tools it
+    links to call the actions they already call. This screen adds no request of any kind.
+    The one exception is the words themselves: since the bundle split (15 Aug) every admin string
+    is served by `adminText`, tier admin, and is absent from the published bundle. A card model
+    changes nothing about that — it draws the same keys.
+
+  THE TIER
+    renderAdmin() redirects a non-director to #/home; myPanes() filters superOnly for a director.
+    The tier switch in the toolbar drives exactly that filter and nothing else.
+
+  EXISTING COMPONENTS REUSABLE HERE
+    .tile / .tile-icon / .tile-body / .tile-title  — the retired tile grid's own classes, still in
+      intranet.css and still correct. The tool cards below extend them rather than replacing them.
+    .tile-<tone> and .pane-<tone> — the ten tone classes, which set --pane and --paneT. Unchanged.
+    .card, .btn, .btn-primary, .crumb, .adm-search, .adm-panehead — all reused as they stand.
+    NOTHING NEW IS INVENTED that components.css already answers.
+
+  WHERE NEW STATE WOULD BE STORED
+    Which section is open is derived from the address, exactly as the rail derives it today.
+    NOTHING IS STORED. No preference, no "last section", no record of what anybody opened —
+    iron rule 9, and a "last section visited" would be a record of what somebody opened.
+
+  IDS REFERENCED, AND WHO MINTS THEM
+    Pane ids are literals in ADMIN_PANES. This screen mints none.
+
+  EXISTING data-edit KEYS ON THE STRINGS BEING REPLACED
+    Every section and tool title below carries the key the live site already uses —
+    app:top:people, app:top:people-2, app:top:backup and so on, and admin:pane:<id>:title for the
+    tile titles the grid used to stamp. Reused, never re-minted: an edit a director has already
+    saved must survive this change.
+
+  CLASSIFICATION — PREVIEW-STANDARD Rule 1
+    The side-card home screen            NEW ROUTE ON AN OLD RENDERER. #/admin has to paint again,
+                                         which means restoring it to gates/routes.json and giving
+                                         renderAdmin() a branch. Adapter, not Refactor: no action,
+                                         shape or tier moves. The deleted landing's own markup is
+                                         in git, so this is closer to a revert than a build.
+    Side cards + tool cards              Direct. Both are .tile with more padding.
+    Tool cards opening a pane            Direct. Same hrefs the tiles used.
+    Keeping the search box               Direct. adminSearchHtml() is untouched.
+    The restrained line under a section  UNDECIDED, AND IT CONTRADICTS A STANDING RULING —
+                                         see the toolbar switch and the note in the file.
+    Count badges                         NOT PROPOSED. He removed them on 15 Aug and this preview
+                                         does not put them back anywhere.
+
+  THE CHECK THIS DESIGN WOULD BREAK, named before it is built
+    gates/route_manifest.mjs RM2. It derives whether #/admin may be in the manifest from whether a
+    landing renderer exists in app.js, so restoring the home screen without restoring the route —
+    or the reverse — fails under its own name. That is the behaviour, not a problem.
+    Also ops/_probe_adminrail.mjs, which asserts #/admin redirects and that no drawer exists. Both
+    assertions become wrong the day this is approved; they are rewritten in the port, not deleted.
+  ==========================================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — side-card navigation preview</title>
+
+<link rel="stylesheet" href="repo/assets/css/tokens.css">
+<link rel="stylesheet" href="repo/assets/css/base.css">
+<link rel="stylesheet" href="repo/assets/css/components.css">
+<link rel="stylesheet" href="repo/assets/css/intranet.css">
+
+<!-- PREVIEW-ONLY FONT BLOCK — folded in by tools/fold_admin_preview.py. Deleted at port time. -->
+<style id="pk-fonts"></style>
+<style id="pk-chrome">
+/* Harness chrome only. Every rule here is .pk- prefixed and is deleted at port time. */
+.pk-bar{position:sticky;top:0;z-index:200;background:var(--charcoal);color:var(--white);
+  padding:10px 14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  font-family:var(--font-body);font-size:var(--fs-4)}
+.pk-set{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pk-set > b{font-weight:var(--fw-bold);opacity:.72;margin-right:2px}
+.pk-bar button{font:inherit;min-height:34px;padding:5px 11px;border-radius:var(--radius-btn);
+  border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--white);cursor:pointer}
+.pk-bar button[aria-pressed=true]{background:var(--white);color:var(--charcoal);
+  border-color:var(--white);font-weight:var(--fw-bold)}
+.pk-bar button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+.pk-stage{display:block;margin:26px auto 60px;background:var(--surface-page);
+  border:1px dashed var(--muted);width:100%;height:760px}
+.pk-stage{min-height:900px}
+.pk-stage[data-pk-w="320"]{width:320px}
+.pk-stage[data-pk-w="390"]{width:390px}
+.pk-stage[data-pk-w="768"]{width:768px}
+.pk-stage[data-pk-w="1280"]{width:1280px}
+.pk-frame-tall{height:1100px}
+.pk-note{max-width:74ch;margin:20px auto 0;padding:0 16px;font-family:var(--font-body);
+  font-size:var(--fs-4);line-height:var(--lh-body);color:var(--ink)}
+.pk-note h2{font-family:var(--font-display);font-size:var(--fs-h3);margin:26px 0 8px}
+.pk-note h3{font-family:var(--font-display);font-size:var(--fs-h4);margin:20px 0 6px}
+.pk-note code{font-family:var(--font-mono);font-size:var(--fs-4)}
+.pk-note table{border-collapse:collapse;width:100%;margin:10px 0 18px}
+.pk-note th,.pk-note td{border:1px solid var(--line);padding:6px 8px;text-align:left;
+  vertical-align:top;font-size:var(--fs-4)}
+.pk-note th{background:var(--surface-quiet);font-weight:var(--fw-bold)}
+.pk-ask{border-left:4px solid var(--red);background:var(--surface-quiet);padding:10px 14px;
+  margin:14px 0}
+</style>
+<style id="pk-screen">
+/* ==========================================================================================
+   THE SIDE-CARD ADMIN. Every class is prefixed .adm- and every rule is scoped by two classes,
+   as the production CSS rule requires. Names are the ones a port would use.
+
+   NOTHING HERE REDEFINES A TOKEN. The three custom properties this screen adds are namespaced
+   to it (--adm-side-w, --adm-card-min, --adm-gap) and would be promoted into tokens.css at port
+   time. --pane and --paneT are READ, never declared: they are set by the .tile-<tone> classes
+   already in intranet.css, which is why every card carries one.
+   ========================================================================================== */
+/* --adm-row and --adm-rowgap are the whole staircase fix: ONE step, read by both columns. */
+.adm-cards{--adm-side-w:268px;--adm-card-min:264px;--adm-gap:var(--s4);
+  --adm-row:80px;--adm-rowgap:var(--s2);
+  padding-top:var(--s5);padding-bottom:var(--s5)}
+/* --adm-i is each tool card's position in its section, set inline by the renderer so the
+   stagger below has something to count. Declared here so it is never read undeclared: a
+   component reading a custom property no ancestor declares is a defect this build has already
+   shipped once, when a dialog had no --acc-ink and a whole rail went invisible. */
+.adm-cards .adm-toolcard{--adm-i:0}
+/* PREVIEW-ONLY: the frame carries no site header or nav, so the page would otherwise start hard
+   against the top edge. The live app's own header supplies this. Deleted at port time. */
+.adm-cards .adm-chrome{margin-bottom:var(--s4)}
+
+/* ---- component: AdminShell — one object, two columns ---------------------------------------
+   REWORKED 15 Aug 2026 on his review of round one, verbatim: "I don't like the staircase
+   spacing and where the title sits, try and make it more cohesive, maybe it needs a faint line
+   separating the two, try to either maybe introduce dynamic motion or something, there is also
+   no need for the subtitle."
+
+   THE STAIRCASE WAS A RHYTHM MISMATCH, not a margin. The side cards stepped every 84px
+   (76 tall + an 8px gap) and the tool cards every 96px (84 + 12), so from the third row down no
+   two rows across the two columns lined up and the eye read a diagonal. Both columns now share
+   ONE step — --adm-row plus --adm-rowgap — so row three is level with row three at every width.
+   That is the whole fix, and it is why both cards read their height from the same property
+   rather than each carrying its own number. */
+.adm-cards .adm-shell{display:block}
+@media (min-width:860px){
+  .adm-cards .adm-shell{display:grid;grid-template-columns:var(--adm-side-w) minmax(0,1fr);
+    gap:0;align-items:start}
+  /* THE FAINT LINE HE ASKED FOR. One hairline, --line, the site's only border colour — not a
+     second rule colour and not a shadow. The main column carries it as a left border so it
+     always runs the full height of whichever column is taller. */
+  .adm-cards .adm-main{padding-left:var(--adm-gap);border-left:1px solid var(--line);
+    min-height:calc((var(--adm-row) + var(--adm-rowgap)) * 5)}
+  .adm-cards .adm-sidecards{padding-right:var(--adm-gap)}
+}
+
+/* ---- component: AdminHeader — the title and the search, above both columns ------------------
+   THE TITLE MOVED OUT OF THE MAIN COLUMN. It used to sit at the top of the right-hand column
+   with the scope line under it, which pushed the first tool card down a row and started the
+   staircase before the rhythm mismatch finished it. Both columns now begin at the same y.
+   THE SUBTITLE IS GONE — his instruction. It said "Super admin · every directorate", which is
+   a fact about the reader rather than about the screen, and the tools a person cannot open are
+   already absent rather than greyed. */
+.adm-cards .adm-header{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;
+  margin:0 0 var(--s3);padding:0 0 var(--s3);border-bottom:1px solid var(--line)}
+.adm-cards .adm-header h1{margin:0;display:flex;align-items:center;gap:var(--s2);
+  font-size:var(--fs-h2);line-height:1.1;min-width:0}
+.adm-cards .adm-header .adm-sectiondot{display:grid;place-items:center;flex:0 0 auto;
+  width:36px;height:36px;border-radius:var(--radius-sm);background:var(--paneT);color:var(--pane)}
+.adm-cards .adm-header .adm-sectiondot .ic{width:20px;height:20px;margin:0}
+.adm-cards .adm-header .adm-search{margin-left:auto;flex:0 1 320px;min-width:200px}
+@media (max-width:559.98px){
+  .adm-cards .adm-header .adm-search{margin-left:0;flex:1 1 100%}
+}
+
+/* ---- component: AdminSideCards — the navigation --------------------------------------------
+   LARGE CARDS, NOT PILLS. His instruction: "The side navigation should use large, clearly
+   clickable cards, not small navigation pills or a standard vertical text menu."
+   The whole card is the target and the anchor IS the card, so there is no dead area on it. */
+.adm-cards .adm-sidecards{display:flex;flex-direction:column;gap:var(--adm-rowgap);margin:0;
+  padding:0;list-style:none}
+.adm-cards .adm-sidecard{display:flex;align-items:center;gap:var(--s3);width:100%;
+  min-height:var(--adm-row);padding:var(--s3);box-sizing:border-box;
+  border:1px solid var(--line);border-left:4px solid var(--pane,var(--muted));
+  border-radius:var(--radius);background:var(--white);text-decoration:none;color:var(--charcoal);
+  transition:background var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),
+             transform var(--dur-2) var(--ease)}
+.adm-cards .adm-sidecard-ic{display:grid;place-items:center;flex:0 0 auto;width:44px;height:44px;
+  border-radius:var(--radius-sm);background:var(--paneT,var(--cream));color:var(--pane,var(--charcoal));
+  transition:background var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
+.adm-cards .adm-sidecard-ic .ic{width:22px;height:22px;margin:0}
+.adm-cards .adm-sidecard-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.adm-cards .adm-sidecard-title{font-family:var(--font-display);font-size:var(--fs-6);
+  line-height:1.15;font-weight:700}
+/* THE LINE UNDER A SECTION NAME IS NOT IN THIS FILE. It was a switch in round one and he ruled
+   it OFF on 15 Aug 2026, so the control is stripped rather than left adjustable — a settled
+   choice with a toggle still on it invites re-opening and stops the toolbar showing what is
+   genuinely still open (PREVIEW-STANDARD Rule 5). The rule it upholds is his own, twice: "I
+   really hate helper text" (11 Aug) and "strike every sentence under a control in Admin"
+   (14 Aug). The section notes still exist in ADMIN_GROUPS and the admin search still reads
+   them; nothing was deleted from the product. */
+@media (hover:hover){
+  .adm-cards .adm-sidecard:hover{background:var(--paneT,var(--cream));border-color:var(--pane)}
+  .adm-cards .adm-sidecard:hover:not(.is-active){transform:translateX(2px)}
+}
+.adm-cards .adm-sidecard:focus-visible{outline:var(--focus-w,3px) solid var(--red);outline-offset:2px}
+
+/* THE ACTIVE STATE. "A strong but simple active state so users always know which Admin section
+   they are viewing" — his words. The card fills with its own section colour and the words go
+   white. Measured on this file at every section: 5.93:1 to 9.69:1 for both label and icon. The
+   red that used to sit here runs 1.00:1 to 1.38:1 against the same tones, so it is nowhere in
+   this file. The notch on the right is what ties the card to the column beside it — the active
+   card reaches across the hairline instead of stopping short of it. */
+.adm-cards .adm-sidecard.is-active{background:var(--pane);border-color:var(--pane);position:relative}
+.adm-cards .adm-sidecard.is-active .adm-sidecard-title,
+.adm-cards .adm-sidecard.is-active .adm-sidecard-ic{color:var(--white)}
+.adm-cards .adm-sidecard.is-active .adm-sidecard-ic{background:rgba(255,255,255,.18)}
+@media (min-width:860px){
+  .adm-cards .adm-sidecard.is-active::after{content:"";position:absolute;
+    right:calc(var(--adm-gap) * -1 - 1px);top:50%;width:10px;height:10px;
+    margin-top:-5px;transform:rotate(45deg);
+    background:var(--pane);border-radius:2px}
+}
+
+/* SMALL SCREENS KEEP CARDS. His instruction: "If the desktop side-card layout cannot reasonably
+   fit on mobile, adapt it into an equally visual card-based selector rather than reverting to a
+   dense text list." Below 860px the column becomes a two-across grid of the same cards, which
+   fits five at 320px with no horizontal scroll and no smaller target. */
+@media (max-width:859.98px){
+  .adm-cards .adm-sidecards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:var(--adm-rowgap);margin:0 0 var(--s3);padding:0 0 var(--s3);
+    border-bottom:1px solid var(--line)}
+  .adm-cards .adm-sidecard{min-height:64px;flex-direction:column;align-items:flex-start;
+    justify-content:center;gap:var(--s1);padding:var(--s2) var(--s3)}
+  .adm-cards .adm-sidecard-ic{width:32px;height:32px}
+  .adm-cards .adm-sidecard-ic .ic{width:18px;height:18px}
+  .adm-cards .adm-sidecard-title{font-size:var(--fs-5)}
+}
+@media (max-width:359.98px){
+  .adm-cards .adm-sidecards{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---- component: AdminToolGrid — the tools in the open section -------------------------------
+   SAME ROW STEP AS THE SIDE CARDS. --adm-row and --adm-rowgap are read here and there and
+   nowhere else, so the two columns cannot drift apart again the next time one of them is
+   adjusted. That is the staircase fix. */
+.adm-cards .adm-toolgrid{display:grid;gap:var(--adm-rowgap);
+  grid-template-columns:repeat(auto-fill,minmax(var(--adm-card-min),1fr));margin:0;padding:0;
+  list-style:none}
+.adm-cards .adm-toolcard{display:flex;align-items:center;gap:var(--s3);
+  min-height:var(--adm-row);padding:var(--s3);box-sizing:border-box;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--white);text-decoration:none;color:var(--charcoal);
+  position:relative;
+  transition:border-color var(--dur-1) var(--ease),background var(--dur-1) var(--ease),
+             transform var(--dur-1) var(--ease)}
+.adm-cards .adm-toolcard-ic{display:grid;place-items:center;flex:0 0 auto;width:38px;height:38px;
+  border-radius:var(--radius-sm);background:var(--paneT,var(--cream));color:var(--pane,var(--charcoal))}
+.adm-cards .adm-toolcard-ic .ic{width:20px;height:20px;margin:0}
+.adm-cards .adm-toolcard-body{min-width:0;display:flex;flex-direction:column;gap:3px}
+.adm-cards .adm-toolcard-title{font-weight:700;font-size:var(--fs-5);line-height:1.2}
+.adm-cards .adm-toolcard-meta{display:flex;align-items:center;gap:5px;font-size:var(--fs-4);
+  color:var(--muted)}
+.adm-cards .adm-toolcard-meta .ic{width:14px;height:14px;margin:0}
+.adm-cards .adm-toolcard-go{margin-left:auto;flex:0 0 auto;color:var(--muted);
+  transition:transform var(--dur-1) var(--ease),color var(--dur-1) var(--ease)}
+.adm-cards .adm-toolcard-go .ic{width:18px;height:18px;margin:0}
+@media (hover:hover){
+  .adm-cards .adm-toolcard:hover{border-color:var(--pane);background:var(--paneT)}
+  .adm-cards .adm-toolcard:hover .adm-toolcard-go{color:var(--pane);transform:translateX(3px)}
+}
+.adm-cards .adm-toolcard:focus-visible{outline:var(--focus-w,3px) solid var(--red);outline-offset:2px}
+
+/* ---- MOTION -------------------------------------------------------------------------------
+   "Try to either maybe introduce dynamic motion or something" — his words. One movement, used
+   once: when a section is chosen, its tools come up in sequence, about a fifth of a second
+   apart, so the eye is told the right-hand column belongs to the card just clicked. The stagger
+   is capped at nine so a long section never turns into a slow reveal.
+
+   IT IS TURNED OFF, NOT SHORTENED, for anyone who asks for reduced motion — both by the media
+   query and by the preview toolbar, because a person who has set the preference is not asking
+   for a faster animation. */
+@keyframes adm-rise { from { opacity:0; transform:translateY(9px) } to { opacity:1; transform:none } }
+.adm-cards .adm-toolcard{animation:adm-rise var(--dur-3) var(--ease) both;
+  animation-delay:calc(var(--adm-i) * 32ms)}
+.adm-cards .adm-header h1{animation:adm-rise var(--dur-2) var(--ease) both}
+@media (prefers-reduced-motion:reduce){
+  .adm-cards .adm-toolcard,.adm-cards .adm-header h1{animation:none}
+  .adm-cards .adm-sidecard,.adm-cards .adm-toolcard,.adm-cards .adm-toolcard-go,
+  .adm-cards .adm-sidecard-ic{transition:none}
+}
+.adm-cards[data-motion="true"] .adm-toolcard,
+.adm-cards[data-motion="true"] .adm-header h1{animation:none}
+.adm-cards[data-motion="true"] .adm-sidecard,
+.adm-cards[data-motion="true"] .adm-toolcard,
+.adm-cards[data-motion="true"] .adm-toolcard-go,
+.adm-cards[data-motion="true"] .adm-sidecard-ic{transition:none}
+
+/* ---- THE MARKS BESIDE A TITLE, and the step-by-step icon ------------------------------------
+   A mark replaces a sentence. "Super admin only" and "Opens #/module/compliance" were both lines
+   under the title; they are a shield and an arrow-out now, sitting on the title's own line, each
+   carrying its sentence as its accessible name so a screen reader still hears it. His
+   instruction, 15 Aug 2026, and it is rule 0 applied one level down: if the label does not carry
+   the meaning, fix the label — do not write a sentence under it. */
+.adm-cards .adm-mark{display:inline-flex;align-items:center;margin-left:6px;
+  color:var(--muted);vertical-align:-3px}
+.adm-cards .adm-mark .ic{width:15px;height:15px;margin:0}
+
+/* THE SPARKLE — two candidate homes, both drawn, switchable from the toolbar, because where it
+   goes in a CARD model is genuinely open. On a real page the design system already settled it:
+   bottom toolbar, never the header, never the default route, never the only route. What is new
+   here is whether the SECTION screen should mark which tools have one at all. */
+/* Centred and flex:none, so it never competes with the title for width — a sparkle that pushes
+   "Restore Points and Downloads" onto three lines has cost more than it bought. */
+.adm-cards .adm-spark-card{display:grid;place-items:center;flex:0 0 auto;width:30px;height:30px;
+  border-radius:99px;background:var(--paneT);color:var(--pane)}
+.adm-cards .adm-spark-card .ic{width:16px;height:16px;margin:0}
+.adm-cards[data-spark="page"] .adm-spark-card{display:none}
+.adm-cards[data-spark="card"] .adm-dest-actions{display:none}
+/* NAMED adm-dest-actions, NOT adm-dest-bar. The first draft called it -bar, which is already
+   the class on every grey placeholder bar inside the sketch above — so this rule landed on all
+   of them and gave each one a top border and 16px of padding. Two things with one class name is
+   the same defect as two things with one edit key; the collision is silent and it renders. */
+.adm-cards .adm-dest-actions{display:flex;align-items:center;gap:var(--s3);
+  padding-top:var(--s3);border-top:1px dotted var(--dot-line)}
+.adm-cards .adm-dest-actionsnote{font-size:var(--fs-4);color:var(--muted)}
+.adm-cards .adm-dest-actions .btn-primary{margin-left:auto}
+
+/* ---- component: AdminDestination — what a tool card opens ---------------------------------
+   PREVIEW-ONLY, and it says so on screen. It stands in for the real pane so the navigation
+   model can be judged end to end; the real panes are unchanged and are not redrawn here. */
+.adm-cards .adm-dest{border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--white);padding:var(--s4)}
+.adm-cards .adm-dest-head{display:flex;align-items:center;gap:var(--s3);margin:0 0 var(--s3);
+  padding:0 0 var(--s3);border-bottom:1px dotted var(--dot-line)}
+.adm-cards .adm-dest-ic{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;
+  border-radius:var(--radius-sm);background:var(--paneT);color:var(--pane)}
+.adm-cards .adm-dest-ic .ic{width:21px;height:21px;margin:0}
+.adm-cards .adm-dest h2{margin:0;font-size:var(--fs-h3)}
+.adm-cards .adm-dest-addr{margin:0;font-size:var(--fs-4);color:var(--muted);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.adm-cards .adm-dest-sketch{display:flex;flex-direction:column;gap:var(--s2);margin:0 0 var(--s4)}
+.adm-cards .adm-dest-row{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) 0;
+  border-bottom:1px dotted var(--dot-line)}
+.adm-cards .adm-dest-bar{height:12px;border-radius:6px;background:var(--cream-deep)}
+.adm-cards .adm-dest-note{margin:0 0 var(--s4);padding:var(--s3);border-radius:var(--radius-sm);
+  background:var(--cream);font-size:var(--fs-4);color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="pk-bar" role="toolbar" aria-label="Preview controls">
+  <span class="pk-set"><b>Signed in as</b>
+    <button type="button" data-pk-tier="director" aria-pressed="true">Director</button>
+    <button type="button" data-pk-tier="super" aria-pressed="false">Super admin</button>
+  </span>
+  <span class="pk-set"><b>The step-by-step icon</b>
+    <button type="button" data-pk-spark="both" aria-pressed="true">On the card and the page</button>
+    <button type="button" data-pk-spark="card" aria-pressed="false">On the card only</button>
+    <button type="button" data-pk-spark="page" aria-pressed="false">On the page only</button>
+  </span>
+  <span class="pk-set"><b>Width</b>
+    <button type="button" data-pk-width="320" aria-pressed="false">320</button>
+    <button type="button" data-pk-width="390" aria-pressed="false">390</button>
+    <button type="button" data-pk-width="768" aria-pressed="false">768</button>
+    <button type="button" data-pk-width="1280" aria-pressed="false">1280</button>
+    <button type="button" data-pk-width="full" aria-pressed="true">Full</button>
+  </span>
+  <span class="pk-set">
+    <button type="button" id="pk-motion-toggle" aria-pressed="false">Reduced motion</button>
+  </span>
+</div>
+
+<!-- The stage is an IFRAME on purpose. A width switcher that only narrows a DIV does not move
+     the viewport, so every @media rule keeps answering about the browser window and the 320px
+     button is a lie. The production CSS uses media queries at 700px and this screen adds one at
+     860px, so the preview has to give them a real viewport to answer about. -->
+<iframe class="pk-stage" id="pk-frame" data-pk-w="full" title="Admin side-card preview"></iframe>
+
+<template id="pk-tpl">
+<svg class="adm-hide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M2 20c0-3.6 3.2-5.5 7-5.5s7 1.9 7 5.5"/>
+    <path d="M16.5 5.2a3.4 3.4 0 0 1 0 6.4M18 14.8c2.4.7 4 2.4 4 5.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M4 4h9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4z"/>
+    <path d="M20 4h-4v13.5H20z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M4 20h4L20 8a2.5 2.5 0 0 0-3.5-3.5L4 16z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="m5 13 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3.5M15.5 12v2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18l-1.8-5.4L4.7 10.8 10.2 9z"/>
+    <path d="M18.5 3v3M20 4.5h-3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6z"/>
+    <path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M12 4v10M8 11l4 4 4-4M4 19h16"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/>
+    <circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14l4-4m-5.5 1.5-2.8 2.8a3.5 3.5 0 0 0 4.95 4.95l2.8-2.8M15.5 12.5l2.8-2.8a3.5 3.5 0 0 0-4.95-4.95l-2.8 2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L17 13l4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 5.2 2 2 0 0 1 6 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5.5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M9 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<!-- `.page` is the REAL container class — base.css sets max-width:var(--maxw), auto margins and
+     the gutters. The live app renders every screen into <main id="view" class="page">, so this is
+     the element a port writes into, not a wrapper the preview invents. -->
+<main class="page adm-cards" id="adm-root" data-tier="director" data-spark="both">
+
+  <!-- component: AdminHeader — the section name and the search on ONE line, above both columns.
+       The title used to sit at the top of the right-hand column, which started both the offset
+       he called a staircase and the question of where it belonged. Up here it heads the whole
+       screen, both columns start at the same y, and the hairline under it is the first half of
+       the "faint line separating the two" he asked for; the second half is the vertical rule
+       between the columns.
+       The search field itself is LIFTED AS IT STANDS — adminSearchHtml() draws it today and a
+       port does not touch it. -->
+  <div class="adm-header" id="adm-header"></div>
+
+  <div class="adm-shell">
+    <!-- component: AdminSideCards -->
+    <nav aria-label="Admin sections">
+      <ul class="adm-sidecards" id="adm-sidecards" data-nostamp></ul>
+    </nav>
+    <!-- component: AdminSectionPanel -->
+    <div class="adm-main" id="adm-main"></div>
+  </div>
+
+</main>
+</template><!-- /pk-tpl -->
+
+<script type="text/plain" id="pk-app">
+/* Preview-only wiring. None of this ports: a real build reads ADMIN_PANES and ADMIN_GROUPS in
+   app.js and renders with the same helpers every other admin screen uses. */
+(function () {
+  "use strict";
+
+  var root  = document.getElementById("adm-root");
+  var side  = document.getElementById("adm-sidecards");
+  var main  = document.getElementById("adm-main");
+  var head  = document.getElementById("adm-header");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function ic(id) { return '<svg class="ic" aria-hidden="true"><use href="#' + id + '"></use></svg>'; }
+
+  /* ADMIN_GROUPS and ADMIN_PANES, GENERATED from repo/assets/js/app.js by
+     tools/extract_admin_inventory.py on 15 August 2026 — never typed. Every id, title,
+     icon, tone, group, superOnly flag and signpost route below is the value the live
+     site carries today. The one field this preview adds is `sub`, and it is marked. */
+  var GROUPS = [
+    { id: "people", tone: "people", icon: "i-user", title: "People", note: "Roster members, permissions, and sign-in access." },
+    { id: "training", tone: "training", icon: "i-chart", title: "Training", note: "Training requirements, assignments, and due dates." },
+    { id: "events", tone: "program", icon: "i-calendar", title: "Events", note: "Published content and terminology." },
+    { id: "content", tone: "announce", icon: "i-book", title: "Content", note: "Member-Facing Content" },
+    { id: "system", tone: "log", icon: "i-shield", title: "Maintenance", note: "Organization-Wide Settings" },
+  ];
+  var PANES = [
+    { id: "signin", group: "system", tone: "signin", icon: "i-shield", title: "Sign-In Activity", nav: "Sign-ins", note: "View Sign-In Activity" },
+    { id: "backup", group: "system", tone: "import", icon: "i-download", title: "Restore Points and Downloads", nav: "Restore Points", note: "Create restore points, download the training history, or restore the intranet.", superOnly: true },
+    { id: "people", group: "people", tone: "people", icon: "i-user", title: "People", note: "Edit roster information, reset passwords, and suspend accounts." },
+    { id: "import", group: "people", tone: "import", icon: "i-download", title: "Import Roster", nav: "Import", superOnly: true },
+    { id: "addperson", group: "people", tone: "people", icon: "i-plus", title: "Add Person", nav: "Add Person", note: "Add or Update Accounts" },
+    { id: "tidy", group: "system", tone: "import", icon: "i-check", title: "Tidy the Roster", nav: "Tidy", superOnly: true },
+    { id: "yearsetup", group: "system", tone: "perm", icon: "i-check", title: "Start-of-Year Checklist", nav: "Start of Year", note: "Annual setup tasks in order, with links to each page.", superOnly: true },
+    { id: "training", group: "training", tone: "training", icon: "i-chart", title: "Training Plan", nav: "Plan", note: "Manage Training Plans" },
+    { id: "add", group: "training", tone: "add", icon: "i-plus", title: "Add Training", nav: "Add", note: "Add Training by Link" },
+    { id: "announce", group: "content", tone: "announce", icon: "i-bell", title: "Announcements", note: "Publish a post, banner, or pop-up. No email is sent." },
+    { id: "links", group: "content", tone: "announce", icon: "i-link", title: "Link Addresses" },
+    { id: "contacts", group: "content", tone: "person", icon: "i-users", title: "Contact Directory", nav: "Contacts", note: "Edit People and Need Finder", superOnly: true },
+    { id: "resources", group: "content", tone: "announce", icon: "i-phone", title: "Resources", note: "Edit Resource Information" },
+    { id: "notice", group: "content", tone: "announce", icon: "i-shield", title: "Privacy Notice and Terms", nav: "Notice", note: "Edit Privacy Notice and Terms" },
+    { id: "areapages", group: "content", tone: "announce", icon: "i-home", title: "Area Pages", nav: "Area Pages", note: "Edit each team’s cards and sections from its area page using Edit Page.", signpost: "#/home" },
+    { id: "trainingcontent", group: "content", tone: "announce", icon: "i-book", title: "Training Content", nav: "Training Text", note: "Edit Compliance Training and the Skills Guide from their pages using Edit. Revised sections retain the original training wording for reference.", signpost: "#/module/compliance" },
+    { id: "events", group: "events", tone: "program", icon: "i-calendar", title: "Events", note: "Publish and Edit Events" },
+    { id: "eventsfile", group: "events", tone: "import", icon: "i-download", title: "Events Spreadsheet", note: "Download the events list as a file, upload a corrected one, or restore an earlier version.", superOnly: true },
+    { id: "editlog", group: "system", tone: "log", icon: "i-pencil", title: "Change History", nav: "Changes", note: "View every saved change, including who made it, when, and the previous value." },
+    { id: "changelog", group: "system", tone: "log", icon: "i-clock", title: "Version History", nav: "Changes", note: "Changes, fixes, and open items.", signpost: "#/module/changelog" },
+  ];
+  /* `note` is carried on every section and tool above because the ADMIN SEARCH reads it — it is
+     how typing "backup" finds Restore Points and Downloads. It is never drawn. */
+
+  function isSuper() { return root.getAttribute("data-tier") === "super"; }
+  function myPanes() { return PANES.filter(function (p) { return isSuper() || !p.superOnly; }); }
+  function paneOf(id) { return PANES.filter(function (p) { return p.id === id; })[0] || null; }
+  function toolsIn(gid) { return myPanes().filter(function (p) { return p.group === gid; }); }
+  /* A section with nothing in it for this person is not drawn at all — the same rule
+     adminNavGroups() applies today. */
+  function myGroups() { return GROUPS.filter(function (g) { return toolsIn(g.id).length > 0; }); }
+
+  var state = { group: "people", tool: null };
+
+  /* ================= component: AdminSideCards ================= */
+  function paintSide() {
+    var gs = myGroups();
+    if (!gs.filter(function (g) { return g.id === state.group; }).length) state.group = gs[0].id;
+    side.innerHTML = gs.map(function (g) {
+      var here = g.id === state.group;
+      return '<li><a class="adm-sidecard tile-' + esc(g.tone) + (here ? " is-active" : "") +
+        '" href="#/admin/' + esc(g.id) + '" data-side="' + esc(g.id) + '"' +
+        (here ? ' aria-current="true"' : "") + ">" +
+        '<span class="adm-sidecard-ic">' + ic(g.icon) + "</span>" +
+        '<span class="adm-sidecard-body">' +
+        '<span class="adm-sidecard-title" data-edit="admin:group:' + esc(g.id) + ':title">' +
+        esc(g.title) + "</span></span></a></li>";
+    }).join("");
+  }
+
+  /* ================= component: AdminHeader =================
+     ONE LINE: the section name, then the search. NO SUBTITLE — his instruction. The line that
+     stood under the title read "Super admin · every directorate", which is a fact about the
+     reader rather than about the screen, and it is already true by construction: a tool this
+     person cannot open is absent from the grid, not greyed out in it. */
+  function paintHeader(g) {
+    head.className = "adm-header tile-" + g.tone;
+    head.innerHTML =
+      "<h1>" + '<span class="adm-sectiondot">' + ic(g.icon) + "</span>" +
+      '<span data-edit="admin:group:' + esc(g.id) + ':title">' + esc(g.title) + "</span></h1>" +
+      '<div class="adm-search">' +
+        '<svg class="ic adm-search-ic" aria-hidden="true"><use href="#i-search"></use></svg>' +
+        '<label class="sr-only" for="adm-search-in">Find in Admin</label>' +
+        '<input type="search" id="adm-search-in" placeholder="Find in Admin…" autocomplete="off" spellcheck="false">' +
+      "</div>";
+  }
+
+  /* THE FUNCTIONS THAT GET A STEP-BY-STEP, from design-round ruling 15 — "anything with more
+     than about four fields, or a step that cannot be undone". His list, mapped to pane ids;
+     Assign training is on it and is not here because its pane is hidden and reached only by
+     clicking a name. Twelve of the twenty visible tools. */
+  var WIZARD = { addperson:1, import:1, add:1, announce:1, events:1, eventsfile:1, resources:1,
+                 contacts:1, links:1, backup:1, tidy:1, yearsetup:1 };
+
+  function toolCard(p) {
+    /* NO LINE UNDER THE TITLE. His instruction, 15 Aug 2026: "I don't want the 'Super admin only'
+       helper text, just put a shield icon next to the title." The shield now sits beside the
+       words with the sentence as its accessible name, so nothing is lost to a screen reader and
+       nothing is added to the screen. The signpost line went with it, unasked — it said "Opens
+       #/module/compliance" under the title and was the same shape of sentence; the ↗ on the card
+       already says the tool leaves Admin. Say if that one should come back.
+
+       THE SPARKLE. Where it goes is the open question — see the toolbar switch. It marks a tool
+       that has a step-by-step version, and the design system's standing rule is that it is never
+       the only route and never the default one, so the card itself still opens the full page. */
+    var href = p.signpost ? p.signpost : "#/admin/" + p.id;
+    var marks = "";
+    if (p.superOnly) marks += '<span class="adm-mark" title="Super admin only">' +
+      ic("i-shield") + '<span class="sr-only">Super admin only</span></span>';
+    if (p.signpost) marks += '<span class="adm-mark" title="Opens ' + esc(p.signpost) + '">' +
+      ic("i-ext") + '<span class="sr-only">Opens ' + esc(p.signpost) + '</span></span>';
+    return '<li><a class="adm-toolcard tile-' + esc(p.tone) + '" href="' + esc(href) +
+      '" data-tool="' + esc(p.id) + '" data-block="pane:' + esc(p.id) + '">' +
+      '<span class="adm-toolcard-ic">' + ic(p.icon) + "</span>" +
+      /* THE MARK GOES INSIDE THE TITLE SPAN, not beside it. The card body is a flex COLUMN, so a
+         mark placed next to the title became a second ROW — the shield sat under the words,
+         which is the sentence it replaced wearing a different shape. Inline inside the title it
+         wraps with the words and reads as part of the label, which is what he asked for. The
+         edit key still stamps the title element, and the mark's own words are sr-only, so the
+         editor's stored string is unchanged. */
+      '<span class="adm-toolcard-body">' +
+      '<span class="adm-toolcard-title" data-edit="admin:pane:' + esc(p.id) + ':title">' +
+      esc(p.title) + marks + "</span>" +
+      "</span>" +
+      (WIZARD[p.id] ? '<span class="adm-spark-card spark" title="Step-by-step">' + ic("i-spark") +
+        '<span class="sr-only">Step by step</span></span>' : "") +
+      /* ALWAYS THE PLAIN ARROW. It is the "this opens" affordance every card carries, and a
+         signpost was drawing ↗ here as well as beside its title — the same fact twice on one
+         card. The inline mark says it leaves Admin; this says the card is a door. */
+      '<span class="adm-toolcard-go" aria-hidden="true">' + ic("i-arrow") +
+      "</span></a></li>";
+  }
+
+  function paintSection() {
+    var g = GROUPS.filter(function (x) { return x.id === state.group; })[0];
+    var tools = toolsIn(g.id);
+    paintHeader(g);
+    main.innerHTML =
+      '<ul class="adm-toolgrid" data-block-list="admin:' + esc(g.id) + '">' +
+      tools.map(toolCard).join("") + "</ul>";
+    /* THE STAGGER'S COUNTER, set here rather than in the CSS because CSS cannot count. Capped
+       at 9 so a seven-tool section reveals in about a fifth of a second and a longer one never
+       turns into a slow wipe. */
+    Array.prototype.forEach.call(main.querySelectorAll(".adm-toolcard"), function (el, i) {
+      el.style.setProperty("--adm-i", String(Math.min(i, 9)));
+    });
+  }
+
+  /* ================= component: AdminDestination =================
+     PREVIEW ONLY. It stands in for the pane a tool card opens, so the whole path — section,
+     tool, destination — can be judged without rebuilding nineteen screens. Every real pane is
+     untouched by this session. */
+  var SKETCH = {
+    list:  { rows: 5, label: "a list of records, each with a quick slider and a round pencil" },
+    form:  { rows: 4, label: "one row per field, saved from the bottom toolbar" },
+    file:  { rows: 3, label: "download, upload, and the history of earlier versions" },
+    steps: { rows: 6, label: "steps in order, each ticked off as it is done" }
+  };
+  var SHAPE = {
+    people: "list", addperson: "form", import: "file", training: "list", add: "form",
+    announce: "list", links: "list", resources: "list", contacts: "list", notice: "form",
+    events: "list", eventsfile: "file", signin: "list", editlog: "list",
+    backup: "file", tidy: "list", yearsetup: "steps"
+  };
+
+  function paintDest(p) {
+    paintHeader(GROUPS.filter(function (x) { return x.id === p.group; })[0]);
+    var sk = SKETCH[SHAPE[p.id] || "list"];
+    var rows = "";
+    for (var i = 0; i < sk.rows; i++) {
+      rows += '<div class="adm-dest-row"><span class="adm-dest-bar" style="width:' +
+        (34 + (i % 3) * 14) + '%"></span><span class="adm-dest-bar" style="width:' +
+        (12 + (i % 2) * 8) + '%;margin-left:auto"></span></div>';
+    }
+    main.innerHTML =
+      /* ONE LABEL, ARROW AND WORDS TOGETHER — his instruction, 15 Aug 2026. The class was on the
+         paragraph and the link sat inside it, so the anchor was a plain inline box containing a
+         BLOCK svg (base.css: `img, svg, video, canvas { display: block }`) and the arrow took a
+         line of its own above the words. `.crumb` is display:inline-flex and belongs ON THE
+         ANCHOR, which is where adminHead() already puts it in the product. Same defect class as
+         the ↗ on Home's crisis strip, which drops to a second line for exactly this reason. */
+      '<a class="crumb" href="#" data-back="1">' + ic("i-arrow") +
+        "<span>Back to " +
+        esc((GROUPS.filter(function (x) { return x.id === p.group; })[0] || {}).title || "Admin") +
+        "</span></a>" +
+      '<div class="adm-dest tile-' + esc(p.tone) + '">' +
+        '<div class="adm-dest-head">' +
+          '<span class="adm-dest-ic">' + ic(p.icon) + "</span>" +
+          "<span><h2>" + esc(p.title) + "</h2>" +
+          '<p class="adm-dest-addr">' + esc(p.signpost || ("#/admin/" + p.id)) + "</p></span>" +
+        "</div>" +
+        '<p class="adm-dest-note">This is where the preview stops. On the live site this card ' +
+          "opens the existing " + esc(p.title) + " page, unchanged — " + esc(sk.label) + ". " +
+          "Nothing inside any admin page is redesigned by this preview.</p>" +
+        '<div class="adm-dest-sketch" aria-hidden="true">' + rows + "</div>" +
+        /* THE BOTTOM TOOLBAR, and the sparkle's settled home on a real page: design system,
+           11 Aug 2026 — "a long form carries the ✨ sparkle wizard in its BOTTOM toolbar",
+           never in the header, never the default route, never the only route. It is drawn here
+           so the card position and the page position can be judged against each other rather
+           than described. Only a tool that has a step-by-step gets one. */
+        (WIZARD[p.id]
+          ? '<div class="toolbar adm-dest-actions" role="toolbar" aria-label="Page actions">' +
+              '<button class="spark" type="button" aria-label="Add step by step">' + ic("i-spark") + "</button>" +
+              '<span class="adm-dest-actionsnote">the step-by-step lives here on the page itself</span>' +
+              '<button class="btn btn-primary" type="button">Save</button>' +
+            "</div>"
+          : "") +
+      "</div>";
+  }
+
+  /* ================= wiring ================= */
+  function paint() {
+    paintSide();
+    if (state.tool) { var p = paneOf(state.tool); if (p) { paintDest(p); return; } state.tool = null; }
+    paintSection();
+  }
+
+  document.addEventListener("click", function (e) {
+    var back = e.target.closest && e.target.closest("[data-back]");
+    if (back) { e.preventDefault(); state.tool = null; paint(); return; }
+    var s = e.target.closest && e.target.closest("[data-side]");
+    if (s) { e.preventDefault(); state.group = s.getAttribute("data-side"); state.tool = null; paint(); window.scrollTo(0, 0); return; }
+    var t = e.target.closest && e.target.closest("[data-tool]");
+    if (t) { e.preventDefault(); state.tool = t.getAttribute("data-tool"); paint(); window.scrollTo(0, 0); return; }
+  });
+
+  /* The toolbar in the parent document drives these two and nothing else. */
+  window.__setState = function (key, value) {
+    if (key === "tier") { root.setAttribute("data-tier", value); state.tool = null; paint(); }
+    else if (key === "spark") { root.setAttribute("data-spark", value); }
+    else if (key === "motion") { root.setAttribute("data-motion", value); }
+  };
+
+  paint();
+})();
+</script>
+<script id="pk-boot">
+/* Assemble the frame from this document: same base, same style elements, same
+   markup, same script. Preview-only; none of it ports. */
+(function () {
+  "use strict";
+  var frame = document.getElementById("pk-frame");
+  var tpl   = document.getElementById("pk-tpl");
+  var app   = document.getElementById("pk-app").textContent;
+
+  var headBits = [];
+  Array.prototype.forEach.call(
+    document.head.querySelectorAll('link[rel="stylesheet"], style'),
+    function (el) {
+      if (el.id === "pk-chrome") return;      /* harness chrome stays outside */
+      headBits.push(el.outerHTML);
+    });
+
+  var doc = frame.contentDocument;
+  doc.open();
+  doc.write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<base href="' + location.href.replace(/[^/]*$/, "") + '">' +
+    headBits.join("") + "</head><body>" + tpl.innerHTML +
+    "<" + "script>" + app + "<" + "/script></body></html>");
+  doc.close();
+
+  function press(attr, val) {
+    Array.prototype.forEach.call(document.querySelectorAll("[" + attr + "]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute(attr) === val ? "true" : "false");
+    });
+  }
+  function send(key, value) {
+    if (frame.contentWindow && frame.contentWindow.__setState) {
+      frame.contentWindow.__setState(key, value);
+    }
+  }
+
+  document.querySelector(".pk-bar").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    var map = { "data-pk-tier": "tier", "data-pk-spark": "spark" };
+    for (var attr in map) {
+      if (b.hasAttribute(attr)) {
+        var v = b.getAttribute(attr);
+        press(attr, v); send(map[attr], v);
+        return;
+      }
+    }
+    if (b.hasAttribute("data-pk-width")) {
+      var w = b.getAttribute("data-pk-width");
+      press("data-pk-width", w);
+      frame.setAttribute("data-pk-w", w);
+      frame.style.width = (w === "full" ? "" : w + "px");
+      frame.classList.toggle("pk-frame-tall", w === "320" || w === "390");
+      return;
+    }
+    if (b.id === "pk-motion-toggle") {
+      var on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      send("motion", on);
+    }
+  });
+})();
+</script>
+</body>
+</html>

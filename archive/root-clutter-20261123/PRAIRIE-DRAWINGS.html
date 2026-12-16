@@ -1,0 +1,604 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Prairie — the drawings, at full size</title>
+<style>
+/* ============================================================================
+   PRAIRIE — tokens. A nod to Madison and the country around it.
+   Badger Supports Intranet. Written 6 September 2026.
+
+   THIS IS NOT A SEASON. It is a candidate for the site's permanent look, and it
+   is registered as a theme because the engine it needs already exists. It is
+   previewable and it is NOT the default: ACTIVE_THEME stays "default", which
+   loads no bytes from this folder at all.
+
+   THE DIRECTION IN ONE SENTENCE:
+   PRAIRIE SCHOOL AND RESTORED PRAIRIE, WHICH MEET IN MADISON IN THE SAME DECADE.
+
+   Frank Lloyd Wright built the Jacobs House on Toepfer Avenue in 1936–37. Three
+   miles away, from 1935 to 1941, the CCC restored Curtis Prairie in the UW
+   Arboretum under Theodore Sperry with technical direction from Aldo Leopold —
+   the world's oldest ecologically restored prairie. Two different people meaning
+   two different things by the same word, in the same town, at the same time.
+
+   Leopold, at the Arboretum's dedication in 1934, said it should be
+       "a reconstructed sample of old Wisconsin, to serve as a benchmark, a
+        starting point, in the long and laborious job of building a permanent and
+        mutually beneficial relationship."
+   That is a description of what this organisation does. It is the reason this
+   theme exists and it is not decoration.
+
+   WRIGHT'S COLOUR RULE, VERBATIM, from "In the Cause of Architecture",
+   Architectural Record, March 1908:
+       "Use the soft, warm, optimistic tones of earths and autumn leaves in
+        preference to pessimistic blues, purples, or cold greens."
+   This site's ground is ALREADY that. The palette below therefore adds almost
+   no colour: it adds a grid, a line weight, and four small pieces of glass.
+
+   WHAT IS NOT HERE, AND WHY — every one of these is a research finding, not a
+   preference:
+     · No badger. "Badger" is a UW trademark (Office of Trademark Licensing
+       protected-marks list) and this organisation's name already opens with it.
+       An illustrated badger beside the word is much closer to the thing the
+       university controls.
+     · No drift toward Badger Red #C5050C. This site's #B60000 is visibly
+       distinct from it and that distinctness is an asset — a theme that drifts
+       toward #C5050C starts looking like it claims to be the university.
+     · No Motion W, no W Crest, no crest-shaped device, no Terrace chair. The
+       Terrace chair logo is a UW trademark.
+     · No State Capitol. Isthmus, on Madison's designers: Capitol logos are
+       "a dime a dozen."
+     · No effigy mounds. They are burial sites protected by Wis. Stat. 157.70,
+       and no source — the Ho-Chunk Nation, UW Tribal Relations, the Wisconsin
+       Historical Society — addresses depicting them at all. Silence is not
+       permission. The right way to carry that history on this site is words with
+       a citation and a link to tribalrelations.wisc.edu, not shapes.
+     · No cheese.
+
+   THE SCOPE IS THE SWITCH. Everything is declared on :root[data-season="prairie"].
+   ============================================================================ */
+
+:root[data-season="prairie"] {
+
+  /* ==========================================================================
+     1 · INTENSITY — one dial, read by every opacity in theme.css.
+     ========================================================================== */
+  --sn-intensity: 1;
+
+  /* ==========================================================================
+     2 · THE LATTICE
+
+     The First Unitarian Society Meeting House at 900 University Bay Drive
+     (commissioned 1946, built 1949–51, National Historic Landmark 2004) is laid
+     out on a FOUR-FOOT DIAMOND GRID at 60° and 120°. The NHL nomination records
+     that the grid governs "floor plan layout, elevations, wall placement, and
+     decorative details" — and that the terra-cotta concrete floor has the grid
+     INCISED INTO IT, so the module is visible as ornament.
+
+     That is this theme's one structural rule, and it is checkable:
+     EVERY ANGLE IN THIS THEME IS 60°, 90° OR 120°. Nothing else. A curve
+     anywhere in the ornament is a defect.
+
+     DERIVATION: --line is #E8E0D4 (232,224,212), --rule-strong is #CDBBA2
+     (205,187,162). The lattice must be fainter than the hairline the site
+     already draws, so it is taken 30% of the way from --cream #FAF7F2
+     (250,247,242) to --line: 250-0.30(250-232)=245, 247-0.30(247-224)=240,
+     242-0.30(242-212)=233.
+     ========================================================================== */
+  --sn-pr-lattice:      #EFE7DB;
+  --sn-pr-lattice-firm: #E8E0D4;      /* --line, exactly: where the grid is meant to be seen */
+
+  /* THE CAME. Wright's leaded glass used ZINC came, not lead — a harder, thinner,
+     straighter line, and the Art Institute's catalogue of the Tree of Life window
+     records it as "brass-coated, copper plated zinc cames". A drawing whose line
+     is the same value as the grid behind it is not a drawing, which is what the
+     first version of the sumac was: measured at 1.1:1 against --cream and it read
+     as a smudge.
+
+     DERIVATION: --rule-strong #CDBBA2 (205,187,162) moved 45% toward --charcoal
+     #393737 (57,55,55): 205-0.45(148)=138, 187-0.45(132)=128, 162-0.45(107)=114.
+     Contrast against --cream #FAF7F2 is 3.4:1 — above the 3:1 that WCAG 1.4.11
+     asks of a graphic, which this is. */
+  --sn-pr-came:         #8A8072;
+
+  /* THE BLADE FILL. Wright's rule is "mostly clear glass, with colour confined
+     to small triangles, chevrons and squares", so a leaflet cannot be a colour
+     field — but drawn as a bare line it is a herringbone rather than a leaf. A
+     near-clear tint gives the blade a body without spending the rule.
+     DERIVATION: --cream #FAF7F2 taken 12% toward --sn-pr-green #8E9B62:
+     250-0.12(96)=238, 247-0.12(92)=236, 242-0.12(144)=225. */
+  --sn-pr-blade:        #EEECE1;
+  --sn-pr-unit:         48px;         /* the module. One number; everything is a multiple */
+
+  /* ==========================================================================
+     3 · THE GLASS
+
+     Wright called his leaded windows "light screens", not windows, and designed
+     them for 163 buildings between 1885 and 1923. The construction rules, from
+     the Corning Museum and Art Institute catalogues of the Tree of Life window
+     (Darwin D. Martin House, 1904):
+
+       · straight lines only, orthogonal and diagonal — no curves anywhere
+       · MOSTLY CLEAR GLASS, with saturated colour confined to small triangles,
+         chevrons and squares
+       · one motif designed per building, repeated throughout it
+       · came is zinc, not lead — a harder, thinner, straighter line
+
+     Corning's colour list for that window: colourless, several shades of
+     transparent green, transparent amber, translucent white, iridised gold.
+     Four accents below, and they are used in pieces of a few pixels.
+
+     DERIVATION: each is an existing surface neutral pushed toward one hue at a
+     fixed angle, at a lightness that keeps it a tint rather than a fill.
+     --sn-pr-amber:  --rule-strong #CDBBA2 warmed 14% toward 38° hue.
+     --sn-pr-green:  --rule-strong moved 16% toward 96° hue — a WARM green, since
+                  Wright's own rule forbids the cold ones.
+     --sn-pr-gold:   --cream #FAF7F2 lifted toward 44° at 10%, the iridised gold.
+     --sn-pr-oak:    --charcoal #393737 lightened 44% toward 28° — the natural-finish
+                  oak trim the Meeting House uses, native Wisconsin wood.
+     ========================================================================== */
+  --sn-pr-amber: #C9A05C;
+  --sn-pr-green: #8E9B62;
+  --sn-pr-gold:  #F2E6CC;
+  --sn-pr-oak:   #8A6A4C;
+
+  /* Native dolomite from a quarry near Prairie du Sac, laid to approximate its
+     natural layering — the Meeting House's stone. --line taken 22% toward
+     --charcoal, which is the tawny grey of that rock in shade.
+     And the terra-cotta of the incised floor: --rule-strong warmed 20% to 18°. */
+  --sn-pr-stone: #C9C0B2;
+  --sn-pr-terra: #C08A63;
+
+  /* ==========================================================================
+     4 · THE ICE RECORD
+
+     The Wisconsin State Climatology Office has recorded the freeze and thaw of
+     Lakes Mendota, Monona and Wingra every winter since 1855–56. Mendota's
+     freezing date is the first date the majority of the surface is estimated
+     frozen — for Mendota specifically, ice from Picnic Point to Maple Bluff plus
+     more than half the surface covered.
+
+     It is the only 170-year local fact this site could draw, and what it shows is
+     not a texture: ice duration has fallen from an average of 113 days over the
+     record's first fifty years to 81 over the past thirty — about 32 fewer days,
+     roughly a 30% decline. Freeze-up is 18 days later; thaw is 15 days earlier.
+     Longest: 161 days, 1880–81. Shortest: 21 days, 2001–02. Median: 105.
+
+     Drawn as one horizontal bar per winter it is Prairie horizontality made out
+     of a fact, it is monochrome, and it visibly shrinks toward the present.
+
+     DERIVATION: --rule-strong at two opacities. No new hue.
+     ========================================================================== */
+  --sn-pr-ice:      #CDBBA2;          /* --rule-strong, exactly */
+  --sn-pr-ice-late: #B49B7C;          /* --rule-strong 22% toward --charcoal: the recent decades */
+
+  /* ==========================================================================
+     5 · AMBIENT
+
+     Wright, 1908, on the prairie itself: "The prairie has a beauty of its own and
+     we should recognize and accentuate this natural beauty, its quiet level.
+     Hence gently sloping roofs, low proportions, quiet sky lines."
+
+     QUIET LEVEL is the whole ambient brief. Not weather — a horizon. One warm
+     band low on the window and nothing above it.
+     ========================================================================== */
+  --sn-pr-horizon: rgba(205, 187, 162, .34);   /* --rule-strong at 34% */
+  --sn-pr-sky:     rgba(250, 247, 242, 0);     /* --cream at zero — the band fades to nothing */
+  --sn-pr-contact: rgba(57, 55, 55, .10);      /* --charcoal at 10%: a contact shadow on cream */
+}
+
+/* THE ONE RULE THAT READS A SITE STATE CLASS AND SETS ONLY --sn-* / --sn-pr-*
+   TOKENS. The site dims itself in the evening; the lattice follows it down
+   rather than staying bright against a page that has gone quiet. This is the
+   same allowed shape check_isolation.mjs already accounts for. */
+:root[data-season="prairie"] body.is-evening {
+  --sn-pr-lattice: #F1EBE2;
+  --sn-pr-horizon: rgba(205, 187, 162, .20);
+}
+
+:root { color-scheme: light; }
+body { margin:0; background:#F3EFE8; color:#393737;
+  font:15px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+header { padding:34px 40px 24px; border-bottom:1px solid #E8E0D4; background:#FAF7F2; }
+h1 { margin:0 0 8px; font-size:26px; letter-spacing:-.01em; }
+header p { margin:0; max-width:78ch; color:#6B6560; }
+.rule { display:flex; gap:26px; flex-wrap:wrap; margin-top:16px; font-size:13px; color:#6B6560; }
+.rule b { color:#393737; }
+main { padding:28px 40px 80px; }
+.fig { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; margin:0 0 26px;
+  background:#fff; border:1px solid #E8E0D4; border-radius:10px; overflow:hidden; }
+.ground { display:flex; align-items:center; justify-content:center; padding:26px; min-height:150px;
+  border-right:1px solid #EFE7DB; }
+.cream { background:#FAF7F2; }
+.white { background:#FFFFFF; }
+.ink   { background:#FAF7F2; }
+/* THE SILHOUETTE TEST: fill every path black and try to name it. */
+.sil svg * { fill:#2b2724 !important; stroke:#2b2724 !important; }
+figcaption { grid-column:1 / -1; padding:14px 20px 18px; border-top:1px solid #EFE7DB;
+  display:flex; flex-direction:column; gap:5px; }
+figcaption b { font-size:15px; }
+.why { color:#6B6560; font-size:13.5px; }
+.rec { color:#8A6A4C; font-size:13.5px; }
+@media (max-width:860px) { .fig { grid-template-columns:1fr; } .ground { border-right:0; border-bottom:1px solid #EFE7DB; } }
+</style></head>
+<body data-season="prairie">
+<header>
+  <h1>Prairie — the drawings, at full size</h1>
+  <p>Three grounds per figure: the site's cream, plain white, and the <b>silhouette test</b> — every path
+  filled black. If you cannot name it from the third column, the outline is wrong and no amount of colour
+  will fix it. Judge the drawings here; the placement is a separate question and a separate review.</p>
+  <div class="rule">
+    <span><b>Rule</b> every angle is 60°, 90° or 120°</span>
+    <span><b>Rule</b> no curve in any ornament</span>
+    <span><b>Rule</b> mostly clear, colour in small pieces</span>
+    <span><b>Rule</b> one motif, repeated</span>
+  </div>
+</header>
+<main>
+<figure class="fig">
+  <div class="ground cream"><div class="art" data-art="0"></div></div>
+  <div class="ground white"><div class="art" data-art="0"></div></div>
+  <div class="ground ink"><div class="art sil" data-art="0"></div></div>
+  <figcaption><b>The lattice</b><span class="why">The 60/120 diamond grid. Meeting House, 1949–51 — a four-foot module, incised into the floor.</span><span class="rec">Recognition: two families of parallel lines at 60°, not drawn diamonds. The crossing makes the grid.</span></figcaption>
+</figure>
+<figure class="fig">
+  <div class="ground cream"><div class="art" data-art="1"></div></div>
+  <div class="ground white"><div class="art" data-art="1"></div></div>
+  <div class="ground ink"><div class="art sil" data-art="1"></div></div>
+  <figcaption><b>Sumac — 300</b><span class="why">The site's one motif. Wright drew sumac for the Dana House, 1902–04; staghorn sumac is a Wisconsin native.</span><span class="rec">Recognition: the terminal CONE of fruit, and leaflets in opposite pairs, nearly equal, tapering only near the tip. Without the cone it is a fern; with a steady taper it is a conifer.</span></figcaption>
+</figure>
+<figure class="fig">
+  <div class="ground cream"><div class="art" data-art="2"></div></div>
+  <div class="ground white"><div class="art" data-art="2"></div></div>
+  <div class="ground ink"><div class="art sil" data-art="2"></div></div>
+  <figcaption><b>Sumac — 220</b><span class="why">Smaller, for a narrower gutter.</span><span class="rec">The cone is the last thing that may go.</span></figcaption>
+</figure>
+<figure class="fig">
+  <div class="ground cream"><div class="art" data-art="3"></div></div>
+  <div class="ground white"><div class="art" data-art="3"></div></div>
+  <div class="ground ink"><div class="art sil" data-art="3"></div></div>
+  <figcaption><b>Sumac — 150</b><span class="why">The size at which it stops working.</span><span class="rec">Judge whether the leaflets have become noise.</span></figcaption>
+</figure>
+<figure class="fig">
+  <div class="ground cream"><div class="art" data-art="4"></div></div>
+  <div class="ground white"><div class="art" data-art="4"></div></div>
+  <div class="ground ink"><div class="art sil" data-art="4"></div></div>
+  <figcaption><b>Ice record — 760×26</b><span class="why">Lake Mendota, one bar per winter since 1855–56. Values GENERATED from the published statistics — see art.js.</span><span class="rec">Recognition: the shrinking. 113 days average over the first fifty years; 81 over the last thirty.</span></figcaption>
+</figure>
+<figure class="fig">
+  <div class="ground cream"><div class="art" data-art="5"></div></div>
+  <div class="ground white"><div class="art" data-art="5"></div></div>
+  <div class="ground ink"><div class="art sil" data-art="5"></div></div>
+  <figcaption><b>Ice record — 380×26</b><span class="why">At half width, for narrow screens.</span><span class="rec">Does the decline still read when the bars are a pixel apart?</span></figcaption>
+</figure>
+<figure class="fig">
+  <div class="ground cream"><div class="art" data-art="6"></div></div>
+  <div class="ground white"><div class="art" data-art="6"></div></div>
+  <div class="ground ink"><div class="art sil" data-art="6"></div></div>
+  <figcaption><b>Sumac sprig — 120 at 40 wide</b><span class="why">The same motif at a third of the size, for an empty state. One motif per building, repeated throughout it.</span><span class="rec">The cone is the last thing that may go. If it reads as a plant with a seed head at this size, it holds.</span></figcaption>
+</figure>
+<figure class="fig">
+  <div class="ground cream"><div class="art" data-art="7"></div></div>
+  <div class="ground white"><div class="art" data-art="7"></div></div>
+  <div class="ground ink"><div class="art sil" data-art="7"></div></div>
+  <figcaption><b>Drumlin field</b><span class="why">Over 5,000 in the Green Bay Lobe's area, all oriented south-southwest. The Capitol sits on one.</span><span class="rec">Recognition is the FIELD, not the shape. One asymmetric lozenge is a leaf; a dozen on one bearing is glacial.</span></figcaption>
+</figure>
+<figure class="fig">
+  <div class="ground cream"><div class="art" data-art="8"></div></div>
+  <div class="ground white"><div class="art" data-art="8"></div></div>
+  <div class="ground ink"><div class="art sil" data-art="8"></div></div>
+  <figcaption><b>Glass square</b><span class="why">The smallest unit of the motif.</span><span class="rec">Straight lines only. No curve anywhere.</span></figcaption>
+</figure>
+</main>
+<script>
+/* ============================================================================
+   PRAIRIE — the drawings.
+   Badger Supports Intranet. Written 6 September 2026.
+
+   THE ONE STRUCTURAL RULE, and it is checkable rather than felt:
+   EVERY ANGLE IN THIS FILE IS 60°, 90° OR 120°. There is not one curve in the
+   ornament. That is the First Unitarian Meeting House's four-foot diamond grid,
+   which its National Historic Landmark nomination records as governing "floor
+   plan layout, elevations, wall placement, and decorative details" — the module
+   is incised into the terra-cotta floor, so the grid is the ornament.
+
+   THE ART-GLASS RULES, from the Corning Museum and Art Institute catalogues of
+   the Tree of Life window (Darwin D. Martin House, 1904):
+     · orthogonal and diagonal straight lines only, no curves
+     · MOSTLY CLEAR, colour confined to small triangles, chevrons and squares
+     · one motif per building, repeated throughout it
+     · zinc came, not lead — a harder, thinner, straighter line
+
+   ONE MOTIF FOR THE WHOLE SITE, and it is SUMAC. Wright drew sumac for the Susan
+   Lawrence Dana House (Springfield, 1902–04), and staghorn sumac (Rhus typhina)
+   is a genuine Wisconsin native. Prairie-School-correct and locally true at the
+   same time, which is rare.
+
+   WHAT MAKES EACH SHAPE READ AS ITSELF, written down before it was drawn,
+   because a figure that renders and cannot be named is the failure mode:
+
+     SUMAC   the terminal CONE of fruit, and leaflets in OPPOSITE PAIRS along one
+             stem. Without the cone it is a fern. The cone is drawn as stacked
+             rows of small squares narrowing upward — the same device the Tree of
+             Life uses for its base, and the only place saturated colour appears.
+     CRANE   neck FULLY EXTENDED FORWARD and legs TRAILING STRAIGHT BACK. That is
+             one long horizontal line with a small head, and it is the entire
+             recognition — a heron flies with its neck folded, which is the
+             difference. It reads at 16px.
+     DRUMLIN an asymmetric lozenge, BLUNT at one end and TAPERED at the other,
+             and — the part that matters — a whole field of them on ONE bearing.
+             A single lozenge is a leaf; a field aligned to a bearing is glacial.
+     ICE     one horizontal bar per winter, and the recognition is the SHRINKING.
+     ========================================================================== */
+(function () {
+  "use strict";
+  var CAP = 'stroke-linecap="square" stroke-linejoin="miter"';
+
+  /* Seeded, so a page is the same page twice. */
+  function rng(seed) {
+    var s = seed >>> 0 || 1;
+    return function () { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000; };
+  }
+
+  /* ==========================================================================
+     THE LATTICE — the 60/120 diamond grid, as one path.
+
+     Half-width of a diamond of height h with 60° at top and bottom is
+     h·tan(30°) = 0.5774h. Drawn as two families of parallel lines rather than as
+     closed diamonds: one path, no fill, and the grid emerges from the crossing.
+     That is cheaper by an order of magnitude and it is also more correct — the
+     Meeting House floor is incised lines, not drawn tiles.
+     ========================================================================== */
+  function lattice(w, h, unit) {
+    unit = unit || 48;
+    var dx = unit * 0.5774, d = "", x;
+    /* down-right at 60° from vertical, then down-left: the two families */
+    for (x = -h * 0.5774; x < w + h * 0.5774; x += dx * 2)
+      d += "M" + x.toFixed(1) + " 0L" + (x + h * 0.5774).toFixed(1) + " " + h + " ";
+    for (x = 0; x < w + h * 1.1548; x += dx * 2)
+      d += "M" + x.toFixed(1) + " 0L" + (x - h * 0.5774).toFixed(1) + " " + h + " ";
+    return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" ' +
+      'fill="none" focusable="false"><path d="' + d.trim() + '" stroke="var(--sn-pr-lattice)" ' +
+      'stroke-width="1" ' + CAP + '/></svg>';
+  }
+
+  /* ==========================================================================
+     SUMAC — the light screen. The site's one motif.
+
+     Construction, all of it on the grid:
+       · one vertical stem, the full height
+       · leaflets in OPPOSITE PAIRS, each a 60° diagonal off the stem, stepping
+         down in length — this is what says compound leaf rather than fern
+       · a terminal CONE of fruit: stacked rows of small squares narrowing
+         upward, 5-4-3-2-1. The only saturated colour in the drawing.
+       · two chevrons at the base, the Tree of Life's "pairs of diagonal lines
+         meeting to form rows of V branches"
+     ========================================================================== */
+  function sumac(h, flip, w) {
+    h = h || 220;
+    var u = h / 22, mid = u * 6, d = "", i, y, len, sq = "", r;
+    /* the rachis, and a horizontal foot.
+
+       WITHOUT THE FOOT IT FLOATS. Photographed at 3×, the panel's stem simply
+       stopped in mid-air, which is the "an object that is not anchored to
+       anything will look it" rule failing in the plainest possible way. A light
+       screen sits in a window opening and has a bottom rail; this is that rail,
+       and it is also the theme's own horizontality — Wright's "quiet level" — in
+       the one place the drawing needed a line anyway. */
+    d += "M" + mid + " " + h + "L" + mid + " " + (u * 2.2).toFixed(1) + " ";
+    d += "M" + (mid - u * 3.2).toFixed(1) + " " + h + "L" + (mid + u * 3.2).toFixed(1) + " " + h + " ";
+
+    /* LEAFLETS ARE BLADES, NOT LINES, and that is the correction that made this
+       a leaf.
+
+       Drawn as single strokes at 60° off the rachis it was a HERRINGBONE —
+       photographed at full size on the real ground it read as a feather, or as
+       wheat, and the silhouette test (every path filled black) named it "arrow
+       fletching". A pinnate leaflet is a blade with width; a line has none, and
+       eleven lines in opposite pairs is a chevron pattern whatever it is meant
+       to be.
+
+       Each leaflet is now a four-point lance: the base on the rachis, two
+       shoulders at 35% of its length offset perpendicular, and the tip. Straight
+       segments only, so the 60/120 rule holds. Nearly equal along most of the
+       rachis and shortening only near the tip — that even run is what says
+       compound leaf and what stops it saying conifer. */
+    var LEAF = "";
+    for (i = 0; i < 9; i++) {
+      /* SPACING AGAINST BLADE LENGTH, so consecutive leaflets do not merge.
+
+         At 3.6u long on a 1.30u step the blades overlapped by more than two
+         steps, and the silhouette test filled solid — a dense feather or a
+         cypress, not a compound leaf. A pinnate leaf is recognised by the GAPS
+         between its leaflets as much as by the leaflets. A blade at 60° rises
+         len·0.866, so the step has to be a real fraction of that: 2.5u long on a
+         1.75u step leaves daylight between each pair. */
+      y = h - u * 1.5 - i * u * 1.75;
+      var t = i / 10;
+      len = u * 2.5 * (t < 0.62 ? 1 - t * 0.08 : 1 - 0.05 - (t - 0.62) * 1.8);
+      if (len < u * 0.8) len = u * 0.8;
+      for (var sgn = -1; sgn <= 1; sgn += 2) {
+        var ux = 0.5 * sgn, uy = -0.866, px = 0.866 * sgn, py = 0.5;
+        var tipx = mid + len * ux, tipy = y + len * uy;
+        var s1x = mid + 0.35 * len * ux + 0.15 * len * px;
+        var s1y = y + 0.35 * len * uy + 0.15 * len * py;
+        var s2x = mid + 0.35 * len * ux - 0.15 * len * px;
+        var s2y = y + 0.35 * len * uy - 0.15 * len * py;
+        LEAF += "M" + mid.toFixed(1) + " " + y.toFixed(1) +
+                "L" + s1x.toFixed(1) + " " + s1y.toFixed(1) +
+                "L" + tipx.toFixed(1) + " " + tipy.toFixed(1) +
+                "L" + s2x.toFixed(1) + " " + s2y.toFixed(1) + "Z ";
+      }
+    }
+    /* THE FRUIT CONE, and it has to be a CONE.
+
+       A staghorn sumac's fruit is a dense upright drupe cluster: taller than it
+       is wide, widest at the base, tapering to a point. The first version was
+       five rows of 5-4-3-2-1 at wide spacing, which is flat — photographed, it
+       read as a canopy or a chandelier sitting on a stick, and it floated
+       because there was a gap between it and the top leaflet pair.
+
+       Six rows of 1-2-3-3-4-4 top to bottom, tight horizontally and open
+       vertically: about 6.2r wide by 9r tall. It sits directly on the top pair.
+       This is the only saturated colour in the drawing, which is the art-glass
+       rule — mostly clear, colour in small triangles, chevrons and squares. */
+    r = u * 0.58;
+    var ROWS = [1, 2, 3, 3, 4, 4], top = u * 1.6;
+    for (i = 0; i < ROWS.length; i++) {
+      var n = ROWS[i], j;
+      for (j = 0; j < n; j++) {
+        var cx = mid - (n - 1) * r * 0.775 + j * r * 1.55;
+        var cy = top + i * r * 1.5;
+        sq += '<rect x="' + (cx - r / 2).toFixed(1) + '" y="' + (cy - r / 2).toFixed(1) +
+              '" width="' + r.toFixed(1) + '" height="' + r.toFixed(1) + '" fill="' +
+              (i % 2 ? "var(--sn-pr-amber)" : "var(--sn-pr-green)") + '"/>';
+      }
+    }
+    var vb = Math.round(u * 12);
+    return '<svg width="' + (w || vb) + '" height="' + Math.round(h * (w ? w / vb : 1)) +
+      '" viewBox="0 0 ' + vb + ' ' + h + '" fill="none" focusable="false"' +
+      (flip ? ' style="transform:scaleX(-1)"' : '') + '>' +
+      '<path d="' + d.trim() + '" stroke="var(--sn-pr-came)" stroke-width="1.5" ' + CAP + '/>' +
+      '<path d="' + LEAF.trim() + '" fill="var(--sn-pr-blade)" stroke="var(--sn-pr-came)" ' +
+      'stroke-width="1.1" ' + CAP + '/>' + sq + '</svg>';
+  }
+
+  /* ==========================================================================
+     THE ICE RECORD — one bar per winter, Lake Mendota.
+
+     *** THE VALUES BELOW ARE GENERATED FROM THE PUBLISHED SUMMARY STATISTICS,
+     NOT THE RAW SERIES, AND THIS DRAWING MUST NOT BE PRESENTED AS DATA UNTIL THE
+     REAL SERIES REPLACES THEM. ***
+
+     The anchors are real and are the Wisconsin State Climatology Office's:
+     record begins 1855–56; first fifty years average 113 days; last thirty
+     average 81; median 105; longest 161 (1880–81); shortest 21 (2001–02);
+     freeze-up now 18 days later and thaw 15 days earlier than at the start.
+
+     The real 431-row series is Magnuson, Carpenter & Stanley, "North Temperate
+     Lakes LTER: Ice Duration — Madison Lakes Area 1853–current", Environmental
+     Data Initiative package knb-lter-ntl.33, DOI
+     10.6073/pasta/ab31f2489ee436beb73fc8f1d0213d97 — columns lakeid, ice_on,
+     ice_off, ice_duration, year. Fetching it, checking its licence and replacing
+     this generator is a queued item.
+
+     What is honest about this drawing as it stands: the SHAPE of the decline is
+     the published shape, and the drawing is ornament rather than a chart — it
+     carries no axis, no number, and no claim beyond "this got shorter".
+     ========================================================================== */
+  function iceRecord(w, h, years) {
+    years = years || 170;
+    var r = rng(18551), d = "", i, dur, y, x, bw = w / years;
+    for (i = 0; i < years; i++) {
+      /* the published trend: 113 at the start falling to 81 at the end, with the
+         year-to-year spread the record actually shows */
+      var t = i / (years - 1);
+      var mean = 113 - 32 * t;
+      dur = mean + (r() - 0.5) * 54;
+      if (dur < 21) dur = 21; if (dur > 161) dur = 161;
+      y = h - (dur / 161) * h;
+      x = i * bw;
+      d += "M" + x.toFixed(2) + " " + h + "L" + x.toFixed(2) + " " + y.toFixed(2) + " ";
+    }
+    return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" ' +
+      'fill="none" focusable="false"><path d="' + d.trim() + '" stroke="var(--sn-pr-ice)" ' +
+      'stroke-width="' + Math.max(1, bw * 0.55).toFixed(2) + '" ' + CAP + '/></svg>';
+  }
+
+  /* THE SANDHILL CRANE WAS HERE AND IT IS GONE, after two attempts.
+
+     It was the best natural subject the research turned up: Wisconsin held a few
+     dozen breeding pairs in the 1930s and there are roughly 100,000 across the
+     Upper Midwest now, Leopold wrote "Marshland Elegy" in 1937 expecting them to
+     disappear, and it carries a recovery story rather than a joke.
+
+     It could not be drawn under this theme's own rule. A crane is recognised by
+     its neck fully extended forward and its legs trailing straight back — one
+     long horizontal — and by wings that SWEEP. With straight lines only at 60,
+     90 and 120 degrees, every wing becomes a gable. Attempt one drew an
+     up-chevron and a down-chevron from the same two points on the back; they met
+     at both ends and the figure read as A DIAMOND ON A STICK. Attempt two opened
+     the V and swept it back; it read as an arrowhead on a line, and at 48px as a
+     letter K.
+
+     The constraint and the subject are incompatible, and the constraint is the
+     theme. Three strong pieces beat four with one that has to be explained.
+     Recorded here so the next person does not spend the same two attempts.
+     ========================================================================== */
+
+  /* ==========================================================================
+     THE DRUMLIN FIELD.
+
+     Over 5,000 drumlins in the Green Bay Lobe's area; they dominate central and
+     eastern Dane County, are commonly about a mile long, and are oriented
+     south-southwest, parallel to the ice flow. The Wisconsin Geological Survey's
+     Landscapes of Dane County notes that the Capitol building sits on one.
+
+     RECOGNITION IS THE FIELD, NOT THE SHAPE. One asymmetric lozenge is a leaf.
+     A dozen of them all on one bearing is glacial. Built from straight segments
+     so the 60/120 rule holds.
+     ========================================================================== */
+  function drumlins(w, h, n) {
+    n = n || 9;
+    var r = rng(20000), d = "", i;
+    for (i = 0; i < n; i++) {
+      var cx = r() * w, cy = r() * h, L = h * (0.30 + r() * 0.35), wid = L * 0.30;
+      /* blunt at the up-ice (north-north-east) end, tapered down-ice */
+      d += "M" + cx.toFixed(1) + " " + (cy - L / 2).toFixed(1) +
+           "L" + (cx + wid / 2).toFixed(1) + " " + (cy - L / 6).toFixed(1) +
+           "L" + (cx + wid * 0.28).toFixed(1) + " " + (cy + L / 2).toFixed(1) +
+           "L" + (cx - wid * 0.28).toFixed(1) + " " + (cy + L / 2).toFixed(1) +
+           "L" + (cx - wid / 2).toFixed(1) + " " + (cy - L / 6).toFixed(1) + "Z ";
+    }
+    return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" ' +
+      'fill="none" focusable="false" style="transform:rotate(-22deg)">' +
+      '<path d="' + d.trim() + '" stroke="var(--sn-pr-lattice-firm)" stroke-width="1" ' + CAP + '/></svg>';
+  }
+
+  /* THE CHEVRON BAND WAS HERE AND IT IS GONE.
+
+     Drawn and photographed at full size on the real ground, it read as a
+     SAWTOOTH — a torn paper edge, or a row of "greater than" signs — not as an
+     art-glass border, and the coloured squares inside the V's read as decoration
+     applied to a zigzag rather than as glass set into came. Wright's borders are
+     flatter than that and combine a long horizontal with small verticals.
+
+     It was placed on section rules, of which this site has few, and it said
+     nothing the lattice does not already say better. Removed rather than tuned,
+     which is this project's default: a piece that has to be argued into working
+     was not needed.
+     ========================================================================== */
+
+  /* A single glass square — the smallest unit of the motif, for a flash. */
+  var GLASS =
+    '<svg width="44" height="44" viewBox="0 0 44 44" fill="none" focusable="false">' +
+    '<path d="M22 2L42 22L22 42L2 22Z" stroke="var(--sn-pr-came)" stroke-width="1.4" ' + CAP + '/>' +
+    '<path d="M22 12L32 22L22 32L12 22Z" fill="var(--sn-pr-gold)"/>' +
+    '<rect x="19" y="19" width="6" height="6" fill="var(--sn-pr-amber)"/></svg>';
+
+  window.BSS_PRAIRIE_ART = {
+    lattice: lattice, sumac: sumac, iceRecord: iceRecord,
+    drumlins: drumlins, GLASS: GLASS
+  };
+})();
+
+</script>
+<script>
+document.documentElement.setAttribute("data-season","prairie");
+(function () {
+  var A = window.BSS_PRAIRIE_ART;
+  var SVG = [
+    A.lattice(300, 240, 48),
+    A.sumac(300),
+    A.sumac(220),
+    A.sumac(150),
+    A.iceRecord(760, 26, 170),
+    A.iceRecord(380, 26, 170),
+    A.sumac(120, false, 40),
+    A.drumlins(320, 260, 9),
+    A.GLASS
+  ];
+  document.querySelectorAll("[data-art]").forEach(function (el) {
+    el.innerHTML = SVG[+el.dataset.art];
+  });
+})();
+</script>
+</body></html>

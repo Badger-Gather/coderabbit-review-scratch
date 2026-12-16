@@ -1,0 +1,71 @@
+obs	disposition	note
+INT-272	ACTIONED	§1 Law 1 — a subject the check could not measure is a failure under its own id; print measured = listed (merged with 304, 332). Partial fold of "**Every static check owes two numbers: what it found, and how many" widened from static to every iterating check.
+INT-278	ACTIONED	§1 Law 2, negative-input bullet — key each subject by something invariant under the change being tested; look for the same bug one level down. Extends the held line "**select the subject by the identifier the test created it with, never".
+INT-294	ACTIONED	§1 Law 2 — new bullet "When a calibration disagrees with you, suspect the instrument first" (merged with the old suspect-the-check-first bullet): a red row has two claims; re-derive the typed expectation from a stated rule.
+INT-301	ACTIONED	§16 Operating rules — outcome vs mechanism; set the state opposite its default and repeat the action before naming a mechanism.
+INT-302	ACTIONED	Rule 0 — every catch in a check prints the error it caught; a domain-shaped finding from a catch reads as a measurement. Second half (prove a reused list is visible by running a must-fail case) FOLDED to "2. **A check that has never failed is not evidence.** Every check ships its calibration in the same edit —".
+INT-304	ACTIONED	§1 Law 1 (a SKIP is a failure, not a note — score becomes a ceiling) and §1 Law 2 anchor bullet (anchor on a member, not the head), merged with 272 and 331.
+INT-309	ACTIONED	§4/§5 — a harness reset is not neutral; assert the page is reachable (no :modal dialog, no inert ancestor) before reporting a failure from a flow that types.
+INT-310	ACTIONED	§3 round-trip paragraph — a round trip cannot see a handler that persists then throws; assert the screen before the reload as well as the store after.
+INT-312	ACTIONED	§16 Operating rules — a transfer's success line is acceptance, not arrival; read back a content hash or commit id after any cross-boundary write.
+INT-323	FOLDED	§16: "**A suite stopped early proves NOTHING about what came after it**, and "three known failures" is a" and "- **Prove a failure is pre-existing by RUNNING it, not by reasoning about whose edit it looks like.**"
+INT-325	FOLDED	§16: "- **A check that fails on the day a ruling removed what it asserts is the thing that changed, not the site.**"
+INT-326	FOLDED	§16: "- **Read what a gate's list MEANS before deleting a row from it.** An IGNORE row that goes stale is free; an"
+INT-330	ACTIONED	§16 Operating rules — a constant and every predicate consuming it are one unit; prove a type/sentinel change with a truth table. Warning-as-claim half merged into the §16 stated-rule bullet.
+INT-331	ACTIONED	§1 Law 2 anchor bullet — anchor a mutation or a code-lifting regex on the thing it is after; grep for patterns spanning landmarks before inserting between them (merged with 304).
+INT-332	ACTIONED	§10 Leaks — keep a self-scanning check's reference data in a file the scan does not walk; a missing reference file is a failure (also named in Law 1).
+INT-335	ACTIONED	§16 — merged bullet "A rule stated in prose is enforced nowhere until each implementation is audited against it": grep every list against the rule its own header states. Absorbs the old comment-asserts-a-check and paragraph-to-assertion rules.
+INT-336	ACTIONED	Rule 0 (positive signal enforced in every loop of the runner) and the §16 stated-rule bullet (audit every call site, not the statement). Partial fold of "**Require a positive signal.** A gate prints a findings line, a tally or a verdict, and its absence is a".
+obs	disposition	note
+262	ACTIONED	Decoration — marks, figures and drawings (pixel-diff visibility for anything drawn behind content; pre-flight line added)
+263	ACTIONED	Decoration — marks, figures and drawings (merged with 264: ask the renderer via elementFromPoint)
+264	ACTIONED	Decoration — marks, figures and drawings (merged with 263: text by Range.getClientRects line boxes, controls by box)
+267	ACTIONED	Decoration — section lead (mechanism review is not a drawing review) + 'Anchor every figure' composition rule; its pumpkin ellipse-fan clause DISCARDED as superseded by INT-270
+268	ACTIONED	Decoration — marks, figures and drawings (merged with 280: a guard or house rule that keeps refusing wins; two attempts then cut, record in place)
+269	ACTIONED	Decoration — marks, figures and drawings (construction rules as numbers from a named work's physical production)
+270	ACTIONED	Decoration — marks, figures and drawings (silhouette read by curvature breaks; continuous-shape outline); supersedes INT-267 pumpkin clause
+273	ACTIONED	Decoration — marks, figures and drawings (depth layer chosen by what the object physically is; merged into the anchoring bullet)
+274	ACTIONED	Decoration — marks, figures and drawings (visible is not legible; reveal boundary set by the identifying feature; pre-flight line)
+280	ACTIONED	Decoration — marks, figures and drawings (merged with 268)
+281	ACTIONED	Decoration — 'Read the tree before inventing, removing or adding' (inventory what ships before designing a new system)
+282	ACTIONED	Decoration — marks, figures and drawings (marks, never scenes; pre-flight line)
+295	ACTIONED	Decoration — 'Read the tree...' bullet (grep every consumer before removing an asset; pre-flight line); later than 281 and overrides 281's retire-five outcome
+296	ACTIONED	Decoration — 'Read the tree...' bullet (measure the set's numeric ranges before adding; pre-flight line); spec pointer docs/MADISON-LANDMARKS.md added to The card
+297	ACTIONED	Decoration — 'Read the tree...' bullet (check an outside research figure against the local artefact; import structure, derive values)
+300	ACTIONED	Surfaces and edges (a translucency complaint is a claim about two surfaces; dial set by worst ground; pre-flight line)
+303	ACTIONED	Stylesheets (every preference-override declaration carries !important; measure under emulated media; pre-flight line)
+305	ACTIONED	Lists (a control that stores a preference and repaints owes the repaint the un-stored state; pre-flight line)
+314	ACTIONED	Showing him a screen (a preview's own rules go in <body>; re-render the packaged artefact; pre-flight line)
+315	ACTIONED	Stylesheets (::before/::after on shared surface classes are spent; grep first, else add a real element; pre-flight line)
+316	ACTIONED	Stylesheets (merged with 319: compare rendered element and parentElement against siblings before touching a rule; prove a selector matches with querySelectorAll). Partial fold of its 'prove it applies' half to: **Then verify by reading `getComputedStyle` off the rendered element, never the rule.**
+318	ACTIONED	Type floor (named --fs-1 11.5px, the design record's one exception .ev-date .dow/.mon, and the sub-floor token grep; pre-flight line). Method half folds to: **a prohibition is written so it can be grepped, and grepped against the tree before it is believed.**
+319	ACTIONED	Stylesheets (merged with 316)
+321	FOLDED	- **A custom property crosses only DOWNWARD.** `--x` declared on a heading is invisible to
+324	FOLDED	**Before adding a value to a colour family, check that every existing member means the same KIND of  [and line 65:] message, look for the single token before designing two fixes.**
+333	ACTIONED	Stylesheets (flex-basis sum is the wrap budget; min-width:0 cannot prevent a wrap; place the break with a flex-basis-100% ::after on a marker class)
+350	ACTIONED	Stylesheets (an override at equal specificity, media queries included, goes after its base) + Editing 'One row per field' (a <label> row label resets stacked margin; measure label top against field top); pre-flight lines
+obs	disposition	note
+265	FOLDED	Iron rules, rule 3: "**One copy of anything, ever — and that includes CONTROL FLOW.**" — also "**A shared CONSTANT needs the same treatment as a shared shape**"; a preview helper is still a copy
+266	ACTIONED	Where the work lives — delivered-script bullet: ESM scripts use fileURLToPath(import.meta.url), never URL pathname
+271	ACTIONED	CSS, DOM and code rules — new bullet: mounted layers inherit relative element resets; read computed width first; neutralise once in the shared layer
+275	ACTIONED	CSS, DOM and code rules — merged with 276: truths absolute, preferences yield when they would leave nothing
+276	ACTIONED	CSS, DOM and code rules — merged with 275: scale a guard to the lifetime of what it guards; near-total refusal means wrong case
+277	ACTIONED	Rule 0 — new bullet: the set of occasions/observances is his governance decision; institution's governing documents first; put the set to him with evidence
+279	FOLDED	Where the work lives: "**Do not `pkill -f` anything in this container** — the pattern matches the shell running it. Enumerate with `ps -eo pid,args`, then `kill` the pids."
+293	ACTIONED	Iron rule 2, parity-values sub-bullet: a guard both halves enforce runs the same transform; compare both predicates pairwise over the same inputs when either is edited
+298	ACTIONED	Verifying — ignore-rule bullet (track verifiers, ignore outputs) and git-mv bullet widened to subject-tree moves, tools included; the tree-move half was a partial fold of "After any `git mv`, grep the moved file for its own old basename and grep the tree for it too."
+299	ACTIONED	Where the work lives — new bullet merged with 313: where unlink is refused git is append-only; switch branches before edits with index equal to target
+306	ACTIONED	Documents rot — new bullet: -live/-current/-latest files are claims about a moment; dump the live source as a numbered plan step
+307	ACTIONED	Iron rule 1 — new sub-bullet: a generated index's scanned sources are part of its contract; decode encoded artefacts before asserting absence
+308	ACTIONED	Verifying — new bullet after the routes bullet: render and diff every cell of a two-dimension address grammar; drop cells with no meaning
+311	ACTIONED	Documents rot — new bullet merged with 327 and 328 (taxonomy): a code comment is a claim; guards report when they fire
+313	ACTIONED	Verifying — new calibration bullet (prove the restore and take sha256 before the break) + Where the work lives (restore by truncating write from git show)
+322	ACTIONED	Rule 0 — new bullet under 'Do not re-grow the stack': a document is three edits (file, AUTHORITATIVE in tools/docs_budget.py, README table) + git add -N + docs_budget --strict
+327	ACTIONED	Documents rot — merged into the code-comment bullet: count a named constant's readers against the literal it stands for; the literal is the job
+328 (taxonomy)	ACTIONED	Iron rule 3 (grep literal VALUES too; a gate's failure text names only the copies it knows; run the gate) + Documents rot code-comment bullet (verify 'generated from this' by grepping for the import)
+328 (hook)	ACTIONED	Verifying — new bullet merged with 329: prove the path reaches a hooked id or a read property; open the screen and watch it fire
+329	ACTIONED	Verifying — merged with 328 (hook): an always-undefined property fails silently; read the object's shape where it is built
+337	FOLDED	Where the work lives: "**A change delivered to his disk but not committed is not yours any more** — it joins the next commit anybody makes, under their message." — corollary folds to "**Re-read every file at the moment you write it, and never carry a body across a pause**"
+338	ACTIONED	Documents rot (count line gains 'date it and label it a snapshot') + Iron rule 1 MAP.md sub-bullet revised: prose states the command, not 'points at MAP.md' (later finding overrides the earlier line)
+349	ACTIONED	CSS, DOM and code rules — new bullet: outside an open modal everything is inert, popovers included; move the control inside the topmost modal
+351	ACTIONED	Orchestrated build loop — interruption bullet generalised to the session's own lost context: find -newer the last checkpoint and diff against the last delivered copy before planning
