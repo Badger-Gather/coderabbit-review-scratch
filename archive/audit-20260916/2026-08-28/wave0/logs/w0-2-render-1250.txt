@@ -1,0 +1,34 @@
+
+What a directorate card may put in an href
+================================================================
+  ok   the site still defines esc()
+  ok   the site still defines safeCardHref()
+  ok   the site still defines areaCardHTML()
+  ok   a card stored with "javascript:alert(document.cookie)" paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "JaVaScRiPt:alert(1)" paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "  javascript:alert(1)" paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "java\tscript:alert(1)" paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "data:text/html;base64,PHNjcmlwdD5hbGVydCg paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "vbscript:msgbox(1)" paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with "file:///etc/passwd" paints no link at all
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with https://example.org/handbook is still a link
+  ok   …and leaves the site
+  ok   a card stored with http://example.org/handbook is still a link
+  ok   …and leaves the site
+  ok   a card stored with #/training is still a link
+  ok   …and stays inside the site
+  ok   a card stored with /help is still a link
+  ok   …and stays inside the site
+  ok   a card stored with mailto:hello@badgersupports.org is still a link
+  ok   …and stays inside the site
+  ok   the renderer writes the checked address, not the stored one
+
+28 passed, 0 failed
+

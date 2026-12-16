@@ -1,0 +1,10 @@
+commit df8cbd46f0ef57daf3c76de7c75f9384e97549c2
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Sat Aug 29 10:31:03 2026 -0500
+
+    Every spreadsheet the site hands you opens as words, including one person's
+
+ MAP.md                 |  68 +++++++++----------
+ ops/p16_csvformula.mjs | 172 +++++++++++++++++++++++++++++++++++++++++--------
+ repo/assets/js/app.js  | 109 ++++++++++++++++++++-----------
+ 3 files changed, 250 insertions(+), 99 deletions(-)

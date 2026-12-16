@@ -1,0 +1,23 @@
+commit dfef27ca37a6c7f0e81ab272c6a03ea8aac45ebd
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Fri Aug 28 12:44:59 2026 -0500
+
+    Coming back to a remembered device follows the same country rule as signing in
+    
+    The privacy notice tells members that signing in from outside the United States
+    is refused, and the sign-in form did refuse it. The other way in did not: a
+    browser that had been told to remember somebody handed out a full session and a
+    fresh thirty-day token from anywhere in the world.
+    
+    The rule now lives in one place and both doors read it, so there is no longer a
+    version of it that can be forgotten. A refusal is written to the sign-in log
+    under the same words either way, and it happens before the remembered device is
+    used up — otherwise anyone abroad could switch off somebody's remembered browser
+    just by failing. AUTH-002 in the 28 August register.
+
+ MAP.md                    | 68 +++++++++++++++++++++++------------------------
+ netlify/functions/api.mjs | 48 +++++++++++++++++++++++----------
+ netlify/lib/auth.mjs      | 31 +++++++++++++++++++++
+ ops/suite_safety.mjs      | 65 ++++++++++++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js     | 31 ++++++++++++++++++---
+ 5 files changed, 192 insertions(+), 51 deletions(-)

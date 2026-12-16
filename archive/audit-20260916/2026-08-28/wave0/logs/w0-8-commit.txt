@@ -1,0 +1,23 @@
+commit 46422420874cc27461d5cef5e0f9e8df1f69c390
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Fri Aug 28 13:06:17 2026 -0500
+
+    The site starts telling us what a locked-down browser policy would break
+    
+    The live site sends no content policy at all, so a piece of script that got
+    stored somewhere it should not be has nothing standing behind it. This adds one
+    in listen-only mode: browsers report what it would have stopped and then load it
+    anyway, so members see no change and we find out what the real rule would cost
+    before anything is enforced.
+    
+    Every allowance in it was measured against the built site rather than copied from
+    an example, and walking all seventy-one addresses signed in as a director found
+    one thing reading the code had not: the home page asks Instagram over the network
+    before it shows the embed, so an enforced policy without that line would have
+    shown every member the fallback card. The built site now reports nothing at all.
+    SEC-008 in the 28 August register. It is not enforcing and must not be switched
+    to enforcing on the strength of a laptop walk.
+
+ MAP.md       |  2 +-
+ netlify.toml | 49 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 50 insertions(+), 1 deletion(-)

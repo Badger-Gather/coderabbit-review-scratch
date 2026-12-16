@@ -1,0 +1,12 @@
+ M MAP.md
+ M netlify/actions/content.mjs
+ M netlify/actions/people.mjs
+ M netlify/actions/training.mjs
+ M netlify/lib/csv.mjs
+ M netlify/lib/evfile.mjs
+ M ops/p13_rosterexport.mjs
+ M ops/p16_csvformula.mjs
+ M ops/suite_safety.mjs
+ M repo/assets/js/app.js
+?? docs/audit/
+?? node_modules

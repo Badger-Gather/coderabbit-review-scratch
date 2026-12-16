@@ -1,0 +1,14 @@
+
+The safety refusals — http://127.0.0.1:8888
+================================================================
+ FAIL  a super admin can put somebody in the SPILL Response Coordinator seat
+         {"ok":false,"error":"No matching account."}
+ FAIL  the coordinator desk answers a super admin
+         {"ok":false,"error":"Something went wrong. Try again."}
+ FAIL  the coordinator desk answers the SPILL Response Coordinator it exists for
+         {"ok":false,"error":"Your session ended. Sign in to continue.","auth":true}
+ FAIL  a member who is not the Response Coordinator is refused, in the desk's own words
+         {"ok":false,"error":"Your session ended. Sign in to continue.","auth":true}
+
+0 passed, 4 failed
+

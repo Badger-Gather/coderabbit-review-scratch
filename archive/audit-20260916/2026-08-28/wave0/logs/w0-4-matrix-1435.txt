@@ -1,0 +1,21 @@
+# adminResetPassword — the target's tier, the axis logs/matrix-0840.txt does not have
+# http://127.0.0.1:8888 — tier admin — re-driven 28 August 2026
+# OK = a six-digit code came back · REF = refused, with the sentence · auth = not signed in
+
+caller      target:member             target:director           target:super              
+signedout   auth                      auth                      auth                      
+member      REF                       REF                       REF                       
+director    OK                        REF                       REF                       
+areadir     OK                        REF                       REF                       
+super       OK                        OK                        OK                        
+
+# the refusals, in the words the caller is shown
+#   member -> mx-target-mem@wisc.edu: This page is for directors.
+#   member -> mx-target-dir@wisc.edu: This page is for directors.
+#   member -> mx-super@wisc.edu: This page is for directors.
+#   director -> mx-target-dir@wisc.edu: Only a super admin can reset another director's password.
+#   director -> mx-super@wisc.edu: Only a super admin can reset a super admin's password.
+#   areadir -> mx-target-dir@wisc.edu: Only a super admin can reset another director's password.
+#   areadir -> mx-super@wisc.edu: Only a super admin can reset a super admin's password.
+# done.
+

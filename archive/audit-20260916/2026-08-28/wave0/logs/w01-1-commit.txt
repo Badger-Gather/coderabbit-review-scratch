@@ -1,0 +1,11 @@
+commit 4f4c7a0230208bfb14a1713eed42d9829a1f4331
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Sat Aug 29 10:09:36 2026 -0500
+
+    A training called Prototype can be removed again like any other
+
+ MAP.md                       | 68 ++++++++++++++++++++++----------------------
+ netlify/actions/training.mjs | 14 ++++++++-
+ ops/suite_safety.mjs         | 63 ++++++++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js        | 15 +++++++++-
+ 4 files changed, 124 insertions(+), 36 deletions(-)

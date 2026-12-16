@@ -1,0 +1,5 @@
+Scratch file, left behind because `rm` is denied in this run.
+
+The real log is w0-4-expiry-repro-1400.txt beside it. This held the first eight lines of it while
+that file was being stripped of a minified PGlite bundle line the stack trace had dragged in.
+Nothing here is evidence; delete it.

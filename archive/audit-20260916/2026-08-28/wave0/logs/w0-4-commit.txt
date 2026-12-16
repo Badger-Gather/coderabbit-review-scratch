@@ -1,0 +1,32 @@
+commit 10ae87340128ab4c88daed072bd22c1419700161
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Fri Aug 28 12:37:53 2026 -0500
+
+    A director resets a member's password, and the code stops working the same day
+    
+    Two changes to the same action. A director could reset any colleague's password
+    except a super admin's, and the six-digit code came back in the reply — so one
+    director could take over another's account, and with it that director's page and
+    everything they are allowed to do. Resetting a member's password is the job, and
+    that is untouched; anything above a member is now Nicholas's to do.
+    
+    And the code lasted for ever. It now stops working twelve hours after it is
+    issued, the same length as a signed-in session, because it is handed over in
+    person and used there and then. Codes already in the database are dated from when
+    they were issued, so nothing old survives and nobody standing at a desk holding a
+    fresh one is turned away.
+    
+    The demo half refuses the same people. It cannot expire anything — it has no
+    clock — and that is stated in the morning report rather than papered over.
+    AUTH-001 in the 28 August register, both halves reproduced before the fix.
+
+ MAP.md                                             |  76 ++++++-------
+ netlify/actions/people.mjs                         |  40 +++++--
+ .../migrations/012_reset_expiry/migration.sql      |  43 ++++++++
+ netlify/lib/auth.mjs                               |  53 ++++++++-
+ ops/check.mjs                                      |   7 ++
+ ops/p15_resetexpiry.mjs                            | 121 +++++++++++++++++++++
+ ops/p1_order.mjs                                   |  42 ++++++-
+ ops/suite_safety.mjs                               |  50 +++++++++
+ repo/assets/js/app.js                              |  19 +++-
+ 9 files changed, 395 insertions(+), 56 deletions(-)

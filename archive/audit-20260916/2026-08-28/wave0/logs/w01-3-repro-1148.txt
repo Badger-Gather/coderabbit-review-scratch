@@ -1,0 +1,31 @@
+app.js as at: 2333fd1
+
+7 CSV quoter bodies in app.js
+ FAIL  app.js:1288 cell writes a formula straight out — "=HYPERLINK(\"x\")" -> "\"=HYPERLINK(\"\"x\"\")\"", the backend writes "\"'=HYPERLINK(\"\"x\"\")\""
+ FAIL  app.js:5063 csvCellM writes a formula straight out — "=HYPERLINK(\"x\")" -> "\"=HYPERLINK(\"\"x\"\")\"", the backend writes "\"'=HYPERLINK(\"\"x\"\")\""
+ FAIL  app.js:6925 (anonymous) writes a formula straight out — "=HYPERLINK(\"x\")" -> "\"=HYPERLINK(\"\"x\"\")\"", the backend writes "\"'=HYPERLINK(\"\"x\"\")\""
+  ok   app.js:7292 (anonymous) answers exactly as the backend
+  ok   app.js:26243 (anonymous) answers exactly as the backend
+ FAIL  app.js:29176 csvCell writes a formula straight out — "=HYPERLINK(\"x\")" -> "\"=HYPERLINK(\"\"x\"\")\"", the backend writes "\"'=HYPERLINK(\"\"x\"\")\""
+ FAIL  app.js:31660 evWorkbookToCsv writes a formula straight out — "=HYPERLINK(\"x\")" -> "=\nH\nY\nP\nE\nR\nL\nI\nN\nK\n(\n\"\"\"\"\nx\n\"\"\"\"\n)", the backend writes "\"'=HYPERLINK(\"\"x\"\")\""
+ FAIL  the Save-one-person download writes: Katherine (Katie) Bell,"=HYPERLINK(""http://evil"",""click"")"
+
+6 quoter(s) writing formulas
+
+
+=== the same script against the working tree, after the fix ===
+app.js as at: the working tree
+
+2 CSV quoter bodies in app.js
+  ok   app.js:1305 csvFileCell answers exactly as the backend
+ FAIL  app.js:1310 csvWireCell writes a formula straight out — "=HYPERLINK(\"x\")" -> "\"=HYPERLINK(\"\"x\"\")\"", the backend writes "\"'=HYPERLINK(\"\"x\"\")\""
+  ok   the Save-one-person download writes: Katherine (Katie) Bell,"'=HYPERLINK(""http://evil"",""click"")"
+
+1 quoter(s) writing formulas
+
+
+NOTE: the one FAIL above is csvWireCell, and it is deliberate — see ops/p16_csvformula.mjs,
+which holds it to the backend rule WITH THE PREFIX TAKEN OFF and asserts by name which builders
+reach it. This scratch script knows only one rule and so reports the wire quoter as a difference;
+p16 is the check that knows there are two kinds. At 2333fd1 there was no such distinction and all
+five of the failures above were plain defects.

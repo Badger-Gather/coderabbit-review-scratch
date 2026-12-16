@@ -1,0 +1,39 @@
+rows before: 115   rows after: 115
+BEFORE spillDesk user auth ref ref ref ref ref ref auth
+AFTER  spillDesk user auth REF:spill REF:spill OK REF:spill REF:spill OK auth
+BEFORE adminAddEventType admin auth REF:dir REF:dir REF:dir ref ref ref auth
+AFTER  adminAddEventType admin auth REF:dir REF:dir REF:dir OK ref ref auth
+BEFORE adminDeleteRequirement admin auth REF:dir REF:dir REF:dir OK OK OK auth
+AFTER  adminDeleteRequirement admin auth REF:dir REF:dir REF:dir ref ref ref auth
+BEFORE adminSaveOverrides admin auth REF:dir REF:dir REF:dir OK OK OK auth
+AFTER  adminSaveOverrides super auth REF:dir REF:dir REF:dir REF:super REF:super OK auth
+
+--- what each of the four is ---
+(before = docs/audit/2026-08-28/logs/matrix-0840.txt, the audit's own baseline)
+
+spillDesk               W0-1. Before, EVERY principal got the router's generic refusal ("ref")
+                        because the handler threw a ReferenceError before it reached its gate.
+                        Now the SPILL Response Coordinator and the super admin get the desk, and
+                        everybody else gets the desk's own sentence. This row IS the fix.
+
+adminSaveOverrides      W0-9, and Nicholas's ruling of 28 August. admin -> super; a director and
+                        an area director are now refused, a super admin still saves.
+
+adminAddEventType       NOT THIS WAVE — an artefact of which baseline the diff picked. The audit
+                        ran matrix.mjs THREE times against one warm rig. matrix-0838 is its first
+                        full run on a fresh database ("roster dry run: created 7 updated 0") and
+                        reads "director OK, areadir ref, super ref" — IDENTICAL to this run.
+                        matrix-0840, the row above, is a later run on the same database
+                        ("created 0 updated 7"), by which time the director had already created
+                        that event type, so all three hit "There is already a type called …".
+                        Against the run that is actually comparable, this row did not move.
+
+adminDeleteRequirement  MINE, from W0-3, and named rather than buried. The matrix calls this
+                        action with NO id at all. Before, `String(body.id || "")` was "", nothing
+                        matched it, and the action answered {ok:true, removed:true} — claiming to
+                        have removed something when it had removed nothing. The isSafeKey guard
+                        refuses a name that is empty, so it now says so instead.
+                        A director removing a requirement on screen always sends an id, so the
+                        empty case is only reachable by a hand-made request. The new answer is
+                        honest and the old one was not — but it is a behaviour change wider than
+                        the item asked for, and reversing it is one condition on one line.

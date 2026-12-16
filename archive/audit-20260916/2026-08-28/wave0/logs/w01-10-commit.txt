@@ -1,0 +1,9 @@
+commit aeccb919f28873456a9f0dee700c3ddce4465b6b
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Sat Aug 29 13:19:32 2026 -0500
+
+    The queue names the commit that fixed the style saves, and a link sent as a number is still text
+
+ QUEUE.md             |  2 +-
+ ops/suite_safety.mjs | 43 ++++++++++++++++++++++++++++++++++++-------
+ 2 files changed, 37 insertions(+), 8 deletions(-)

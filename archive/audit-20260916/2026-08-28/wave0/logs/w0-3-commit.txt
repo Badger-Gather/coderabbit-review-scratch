@@ -1,0 +1,28 @@
+commit 880e930e3acc2ffec6d949bdd11c6ab70ea224f1
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Fri Aug 28 12:27:30 2026 -0500
+
+    A name typed into a request cannot reach into how the site works
+    
+    A director saving the training plan could send a requirement whose name was one
+    of three words JavaScript treats as a way into every object at once. The site
+    wrote to that place instead of to a requirement, and from then on every member's
+    training list came back empty — including members that director had never heard
+    of. Watched happen: a bystander's list went from two items to none.
+    
+    One rule now says which names may be stored, and eight places that turn a typed
+    name into a stored one ask it first, in both halves. The names the site really
+    uses are untouched, and that is deliberate: a theme colour is written --like-this
+    and a wording edit is stamped with a path, so a rule that demanded plain words
+    would have silently thrown away work directors have already done.
+    
+    SEC-001 in the 28 August register, reproduced on the rig before it was fixed.
+
+ MAP.md                       | 82 +++++++++++++++++++------------------
+ netlify/actions/content.mjs  | 13 ++++++
+ netlify/actions/training.mjs | 23 +++++++++++
+ netlify/lib/merge.mjs        | 15 +++++++
+ netlify/lib/safekey.mjs      | 95 +++++++++++++++++++++++++++++++++++++++++++
+ ops/suite_safety.mjs         | 97 ++++++++++++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js        | 72 ++++++++++++++++++++++++++++++++
+ 7 files changed, 357 insertions(+), 40 deletions(-)

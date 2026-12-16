@@ -1,0 +1,20 @@
+commit 6d2830b6027dc99232fd9f0ec60e4c3d95e18291
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Fri Aug 28 12:04:51 2026 -0500
+
+    The SPILL Response Coordinator's desk loads again
+    
+    The desk asked the database for the signed-in person by a name the file does
+    not define, so it failed for everybody who opened it — the Response Coordinator
+    it exists for, and the super admin. The demo half was written by hand and got it
+    right, which is why the preview showed the desk opening and nothing went red.
+    
+    A new suite drives the real server rather than the demo, and holds the desk open
+    for the coordinator, refuses a member who is not in that seat, and would have
+    caught this on the day it was written. SPILL-1 in the 28 August register.
+
+ MAP.md                      |   5 +-
+ netlify/actions/content.mjs |   8 ++-
+ ops/check.mjs               |  10 ++++
+ ops/suite_safety.mjs        | 136 ++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 156 insertions(+), 3 deletions(-)

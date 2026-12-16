@@ -1,0 +1,40 @@
+
+A reset code stops working
+================================================================
+ FAIL  the window is stated once, as a named number of hours
+         RESET_CODE_TTL_HOURS = undefined
+ FAIL  the credentials table carries an expiry
+         username, kind, algo, hash, salt, iterations, updated_at
+file:///Users/nicholassinn/Documents/Claude/Projects/Badger%20Supports%20(2)/BSS%20Intranet%20Transfer%20v23/node_modules/@electric-sql/pglite/dist/chunk-EADU5A67.js:1
+
+error: column "expires_at" of relation "credentials" does not exist
+    at ye.Ve (file:///Users/nicholassinn/Documents/Claude/Projects/Badger%20Supports%20(2)/BSS%20Intranet%20Transfer%20v23/node_modules/@electric-sql/pglite/dist/chunk-EADU5A67.js:1:17602)
+    at ye.nt (file:///Users/nicholassinn/Documents/Claude/Projects/Badger%20Supports%20(2)/BSS%20Intranet%20Transfer%20v23/node_modules/@electric-sql/pglite/dist/chunk-EADU5A67.js:1:14988)
+    at ye.parse (file:///Users/nicholassinn/Documents/Claude/Projects/Badger%20Supports%20(2)/BSS%20Intranet%20Transfer%20v23/node_modules/@electric-sql/pglite/dist/chunk-EADU5A67.js:1:13740)
+    at pe.execProtocol (file:///Users/nicholassinn/Documents/Claude/Projects/Badger%20Supports%20(2)/BSS%20Intranet%20Transfer%20v23/node_modules/@electric-sql/pglite/dist/index.js:3:239489)
+    at async pe.l (file:///Users/nicholassinn/Documents/Claude/Projects/Badger%20Supports%20(2)/BSS%20Intranet%20Transfer%20v23/node_modules/@electric-sql/pglite/dist/chunk-A7RFOIQ7.js:8:1911)
+    at async file:///Users/nicholassinn/Documents/Claude/Projects/Badger%20Supports%20(2)/BSS%20Intranet%20Transfer%20v23/node_modules/@electric-sql/pglite/dist/chunk-A7RFOIQ7.js:8:2130 {
+  length: 134,
+  severity: 'ERROR',
+  code: '42703',
+  detail: undefined,
+  hint: undefined,
+  position: '77',
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'parse_target.c',
+  line: '1071',
+  routine: 'checkInsertTargets'
+}
+
+Node.js v24.18.0
+
+
+[the minified PGlite bundle line in the stack trace is elided; the error is the one above:
+ column "expires_at" of relation "credentials" does not exist]

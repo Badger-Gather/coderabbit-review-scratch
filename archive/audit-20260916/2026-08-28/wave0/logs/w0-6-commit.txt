@@ -1,0 +1,21 @@
+commit 35738b5f368bea3ba849719e11e42a19c98a558b
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Fri Aug 28 12:49:26 2026 -0500
+
+    A colour or a size a director sets is saved as a colour or a size
+    
+    Setting a heading's colour or a picture's width stored the words "object Object"
+    instead of the setting, so nothing changed on the page and nothing said why. It
+    has been doing that since the seventh of August. The demo always got it right,
+    which is why every check stayed green.
+    
+    Links and icons are still stored as text, because they are text. The size limit
+    on a saved setting is now measured against what would actually be stored — it was
+    being measured against those same fifteen characters, so it had never once
+    refused anything. What was already overwritten is not recoverable here; the edit
+    log holds what the old values were. DATA-001, and DBGIT-2 in the queue.
+
+ QUEUE.md                    |  1 +
+ netlify/actions/content.mjs | 19 +++++++++++++--
+ ops/suite_safety.mjs        | 57 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 75 insertions(+), 2 deletions(-)

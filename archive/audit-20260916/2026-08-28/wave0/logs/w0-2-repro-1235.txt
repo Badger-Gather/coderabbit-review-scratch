@@ -1,0 +1,27 @@
+
+The safety refusals — http://127.0.0.1:8888
+================================================================
+  ok   a super admin can put somebody in the SPILL Response Coordinator seat
+  ok   the coordinator desk answers a super admin
+  ok   the coordinator desk answers the SPILL Response Coordinator it exists for
+  ok   a member who is not the Response Coordinator is refused, in the desk's own words
+ FAIL  a card whose address is a script is refused, and the refusal says which card
+         {"ok":true,"areas":{"programs":{"cards":[{"id":"xss","title":"Payroll","desc":"Open payroll","url":"javascript:alert(document.cookie)","tone":"","tab":""}],"tabs":[],"psg":{},"editedBy":"safety-areadir@wisc.edu","editedAt":"2026-08-28T17:07
+ FAIL  nothing script-shaped reached the store
+         {"ok":true,"areas":{"programs":{"psg":{},"tabs":[],"cards":[{"id":"xss","tab":"","url":"javascript:alert(document.cookie)","desc":"Open payroll","tone":"","title":"Payroll"}],"editedAt":"2026-08-28T17:07:44.585Z","editedBy":"safety-areadir@wisc.edu"}}}
+ FAIL  a card address beginning data is refused too
+         {"ok":true,"areas":{"programs":{"cards":[{"id":"xss","title":"Payroll","desc":"Open payroll","url":"data:text/html;base64,PHNjcmlwdD4=","tone":"","tab":""}],"tabs":[],"psg":{},"editedBy":"safety-aread
+ FAIL  a card address beginning vbscript is refused too
+         {"ok":true,"areas":{"programs":{"cards":[{"id":"xss","title":"Payroll","desc":"Open payroll","url":"vbscript:msgbox(1)","tone":"","tab":""}],"tabs":[],"psg":{},"editedBy":"safety-areadir@wisc.edu","ed
+ FAIL  a card address beginning JaVaScRiPt is refused too
+         {"ok":true,"areas":{"programs":{"cards":[{"id":"xss","title":"Payroll","desc":"Open payroll","url":"JaVaScRiPt:alert(1)","tone":"","tab":""}],"tabs":[],"psg":{},"editedBy":"safety-areadir@wisc.edu","e
+ FAIL  a card address beginning file is refused too
+         {"ok":true,"areas":{"programs":{"cards":[{"id":"xss","title":"Payroll","desc":"Open payroll","url":"file:///etc/passwd","tone":"","tab":""}],"tabs":[],"psg":{},"editedBy":"safety-areadir@wisc.edu","ed
+  ok   an https:// card still saves
+  ok   an in-site address still saves
+ FAIL  a bare host is stored with the https:// the site adds for them
+         {"ok":true,"areas":{"programs":{"cards":[{"id":"bare","title":"Forms","desc":"","url":"forms.gle/abc","tone":"","tab":""}],"tabs":[],"psg":{},"editedBy":"safety-areadir@wisc.edu","editedAt":"2026-08-28T17:07:44.632Z"}}}
+
+6 passed, 7 failed
+
+

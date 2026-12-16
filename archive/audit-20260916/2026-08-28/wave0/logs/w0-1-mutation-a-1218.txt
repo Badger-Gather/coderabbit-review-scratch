@@ -1,0 +1,12 @@
+
+The safety refusals — http://127.0.0.1:8888
+================================================================
+  ok   a super admin can put somebody in the SPILL Response Coordinator seat
+  ok   the coordinator desk answers a super admin
+ FAIL  the coordinator desk answers the SPILL Response Coordinator it exists for
+         {"ok":false,"error":"This is for the SPILL Response Coordinator."}
+  ok   a member who is not the Response Coordinator is refused, in the desk's own words
+
+3 passed, 1 failed
+
+

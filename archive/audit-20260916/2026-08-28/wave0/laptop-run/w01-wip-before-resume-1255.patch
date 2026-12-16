@@ -1,0 +1,143 @@
+diff --git a/netlify/lib/fields.mjs b/netlify/lib/fields.mjs
+index f70a4b1..ef52dca 100644
+--- a/netlify/lib/fields.mjs
++++ b/netlify/lib/fields.mjs
+@@ -43,10 +43,17 @@ export const FIELDS = [
+   /* THE FIVE NAMES HERE ARE NORMATIVE FROM 12 AUGUST 2026, not a hint: the roster upload sets
+      `profile.area` when this cell matches one of them exactly, and stores the cell as a plain
+      label when it does not. They are NOT imported from netlify/lib/store.mjs's closed set,
+-     though they are its five titles — ops/p2_registry.mjs proves the registry by copying THIS
+-     FILE ALONE into a temp directory and importing it, so a relative import here breaks that
+-     check. gates/drift.mjs closes the gap instead: it fails if any of the five titles in
+-     store.mjs stops appearing in this sentence. */
++     though they are its five titles. gates/drift.mjs closes the gap instead: it fails if any of
++     the five titles in store.mjs stops appearing in this sentence.
++     CORRECTED 29 August 2026. This used to say a relative import here would break
++     ops/p2_registry.mjs, which copies this file alone into a temp directory. That had already
++     stopped being true — the file's first line imports ./store.mjs — and the consequence was
++     not a red check but a dead one: p2_registry died at its seventh case with
++     ERR_MODULE_NOT_FOUND, printed no FAIL line, and ops/check.mjs read the crash as `ok`. The
++     copy now points its relative imports at the real library, so this file may import what it
++     needs. What remains true is the reason these five are written out rather than derived: a
++     value a person reads in a column guide should not move because a title was renamed
++     somewhere else, and drift.mjs is what makes the two agree. */
+   { key: "directorate", label: "Directorate", type: "text", tone: "role",
+     aliases: ["team", "area", "department"],
+     takes: "Engagement, Programs, Wellness & Support, Business Development, Badger SPILL, or Executive. An exact match assigns them to that directorate; anything else is stored as a label only." },
+@@ -344,10 +351,17 @@ export function resolvePayroll(profile) {
+ 
+ /* DATA-005, 28 August 2026 — THE FOURTH QUOTER, AND THE ONE PLACE THE RULE IS WRITTEN TWICE.
+  *
+- * It is written twice on purpose and the reason is above, at the directorate field: this file is
+- * kept import-light because ops/p2_registry.mjs copies it ALONE into a temp directory to prove
+- * that adding one field to the registry needs no other edit. Importing netlify/lib/csv.mjs here
+- * would be a fifth thing that has to travel with it.
++ * It was written twice because this file was believed to be import-light: ops/p2_registry.mjs
++ * copies it ALONE into a temp directory to prove that adding one field to the registry needs no
++ * other edit, and importing netlify/lib/csv.mjs here would have been a second thing that had to
++ * travel with it.
++ *
++ * THAT CONSTRAINT IS GONE, 29 August 2026, and this comment is corrected rather than removed
++ * because the arrangement it describes is still what the code does. The claim had already
++ * stopped being true — line 1 imports ./store.mjs — and the temp copy now points its relative
++ * imports at the real library, so this file may import whatever it needs. The mirror stays for
++ * now because changing it is a change to what this function IS, not to a constraint on it, and
++ * nothing about the mirror is unsafe while something checks it.
+  *
+  * So the rule is mirrored by hand, the same arrangement netlify/lib/sanitize.mjs describes for
+  * the two sanitisers — and, as there, something checks that the two agree rather than trusting
+diff --git a/ops/check.mjs b/ops/check.mjs
+index c47792c..937d8bb 100644
+--- a/ops/check.mjs
++++ b/ops/check.mjs
+@@ -217,9 +217,28 @@ console.log("\nReading the source");
+ for (const [label, file] of SOURCE_CHECKS) {
+   const r = run(file);
+   const t = tally(r.out);
+-  const clean = t ? t.fail === 0 : !/FAIL/.test(r.out);
+-  line(clean, label, t ? `${t.pass} passed, ${t.fail} failed` : (clean ? "" : "see output"));
+-  if (!clean) console.log(r.out.split("\n").filter((l) => /FAIL/.test(l)).slice(0, 6).map((l) => "        " + l).join("\n"));
++  /* RIG-DEAD-2, 29 August 2026 — A CHECK THAT CRASHED IS A CHECK THAT FAILED, NOT A CLEAN ONE.
++     `r.ok` was computed by run() above and never read. A check that died — a bad import, a
++     thrown lift, a syntax error — printed no `FAIL` line and no tally, so `!/FAIL/.test(out)`
++     was true and the runner said `ok`. `ops/p2_registry.mjs` had been dead this way for some
++     time (it copies netlify/lib/fields.mjs alone into a temp directory, and that file imports
++     ./store.mjs), and the 28 August baseline — the audit's and Wave 0's — reported it green.
++     Wave 0 then added `p14_cardhref.mjs`, which had the same shape.
++     This is the whole class, closed once: a non-zero exit is never clean, whatever was printed.
++     Safe for every check in the list — the ones that can fail set their exit code only when
++     their own tally is non-zero, which this already reads. */
++  const crashed = !r.ok && !t;
++  const clean = r.ok && (t ? t.fail === 0 : !/FAIL/.test(r.out));
++  line(clean, label, t ? `${t.pass} passed, ${t.fail} failed`
++                       : (crashed ? "it did not run — see below" : (clean ? "" : "see output")));
++  if (crashed) {
++    /* The last lines, because a stack trace's cause is at the top and its location at the
++       bottom, and the bottom is the part that says which file to open. */
++    const tail = r.out.split("\n").filter((l) => l.trim()).slice(-8);
++    console.log(tail.map((l) => "        " + l).join("\n"));
++  } else if (!clean) {
++    console.log(r.out.split("\n").filter((l) => /FAIL/.test(l)).slice(0, 6).map((l) => "        " + l).join("\n"));
++  }
+ }
+ 
+ /* ---- what actually gets published ----
+diff --git a/ops/p16_csvformula.mjs b/ops/p16_csvformula.mjs
+index 3f95926..dacd613 100644
+--- a/ops/p16_csvformula.mjs
++++ b/ops/p16_csvformula.mjs
+@@ -8,11 +8,13 @@
+  * WHAT IT GUARDS THAT A GREP CANNOT. This backend had FOUR quoters — three byte-identical and a
+  * fourth that had already drifted (it tested `[",\n]` with no carriage return) — plus a fifth in
+  * the browser that builds the roster file. Three are now one function. The two that remain
+- * separate cannot import it and say so in their own comments: netlify/lib/fields.mjs is kept
+- * import-light because ops/p2_registry.mjs copies it alone, and repo/assets/js/app.js is the
+- * other half of the build. So this file RUNS all of them over the same corpus and requires
+- * byte-identical output — the same arrangement netlify/lib/sanitize.mjs describes for the two
+- * sanitisers, with something actually checking it.
++ * separate say so in their own comments: repo/assets/js/app.js is the other half of the build
++ * and genuinely cannot import a backend library, and netlify/lib/fields.mjs mirrors the rule by
++ * hand — for a reason that stopped being true, and is corrected in that file as of 29 August
++ * 2026 (ops/p2_registry.mjs's temp copy resolves its imports now, so nothing forces the mirror;
++ * it stays because it is safe while this file checks it). So this file RUNS all of them over the
++ * same corpus and requires byte-identical output — the same arrangement netlify/lib/sanitize.mjs
++ * describes for the two sanitisers, with something actually checking it.
+  *
+  * AND IT COUNTS THE EXPORTS, because "every export goes through the one quoter" is a claim about
+  * the whole backend and a passing unit test says nothing about it.
+diff --git a/ops/p2_registry.mjs b/ops/p2_registry.mjs
+index be3d706..95e8017 100644
+--- a/ops/p2_registry.mjs
++++ b/ops/p2_registry.mjs
+@@ -87,10 +87,29 @@ check("every column of the template is understood by the parser — the template
+ /* ---- 3. add a field, and look ---- */
+ 
+ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bsi-registry-"));
+-const src = fs.readFileSync(path.join(ROOT, "netlify", "lib", "fields.mjs"), "utf8");
++const LIB = path.join(ROOT, "netlify", "lib");
++const src = fs.readFileSync(path.join(LIB, "fields.mjs"), "utf8");
+ const added = `  { key: "busPass", label: "Bus pass", type: "text", tone: "you",
+     aliases: ["metro pass", "transit"], takes: "Whether they have one." },\n];`;
+-fs.writeFileSync(path.join(tmp, "fields.mjs"), src.replace(/\n\];/, "\n" + added));
++/* RIG-DEAD-2, 29 August 2026 — THE COPY HAS TO BE ABLE TO IMPORT WHAT THE ORIGINAL IMPORTS.
++   This wrote fields.mjs into an empty directory and imported it. The day that file gained
++   `import { spillRoleFromWord } from "./store.mjs"` the import resolved to a path in the temp
++   directory that does not exist, and this check died at the case below with
++   ERR_MODULE_NOT_FOUND — printing no FAIL line, so ops/check.mjs read the crash as `ok` and
++   tier 1 stayed green over a check that had not run at all. Both halves of that are fixed;
++   check.mjs now treats a non-zero exit as not clean.
++   EVERY RELATIVE IMPORT IS POINTED AT THE REAL LIBRARY, rather than copying the named files
++   beside it. A list of files to copy is a list somebody has to maintain, and the failure when
++   they do not is this one again; a rewrite needs no list, and it resolves transitively —
++   store.mjs is loaded from its own directory, so its own imports resolve normally.
++   WHAT THE COPY STILL PROVES IS UNCHANGED: fields.mjs is the ONLY file edited, and the four
++   consumers below pick the new field up with no other edit. */
++const rewired = src.replace(/(\bfrom\s*)(["'])\.\/([^"']+)\2/g,
++  (_m, kw, q, rel) => `${kw}${q}${url.pathToFileURL(path.join(LIB, rel)).href}${q}`);
++check("the registry's own imports could be pointed at the real library for the copy below",
++  rewired !== src || !/\bfrom\s*["']\.\//.test(src),
++  "fields.mjs has a relative import this check does not know how to rewrite");
++fs.writeFileSync(path.join(tmp, "fields.mjs"), rewired.replace(/\n\];/, "\n" + added));
+ 
+ const extended = await import(url.pathToFileURL(path.join(tmp, "fields.mjs")).href);
+ check("adding one field to the registry puts it in the template with no other edit",

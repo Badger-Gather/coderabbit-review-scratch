@@ -1,0 +1,20 @@
+
+The safety refusals — http://127.0.0.1:8888
+================================================================
+  ok   a super admin can put somebody in the SPILL Response Coordinator seat
+  ok   the coordinator desk answers a super admin
+  ok   the coordinator desk answers the SPILL Response Coordinator it exists for
+  ok   a member who is not the Response Coordinator is refused, in the desk's own words
+  ok   a card whose address is a script is refused, and the refusal says which card
+  ok   nothing script-shaped reached the store
+  ok   a card address beginning data is refused too
+  ok   a card address beginning vbscript is refused too
+  ok   a card address beginning JaVaScRiPt is refused too
+  ok   a card address beginning file is refused too
+  ok   an https:// card still saves
+  ok   an in-site address still saves
+  ok   a bare host is stored with the https:// the site adds for them
+
+13 passed, 0 failed
+
+

@@ -1,0 +1,11 @@
+commit c7176f8d27ae76f9e083a8d23bd007081971e4a4
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Sat Aug 29 10:18:48 2026 -0500
+
+    A roster upload cannot set another director's password
+
+ MAP.md                     | 68 +++++++++++++++++------------------
+ netlify/actions/people.mjs | 60 +++++++++++++++++++++++++++----
+ ops/suite_safety.mjs       | 90 ++++++++++++++++++++++++++++++++++++++++++++++
+ repo/assets/js/app.js      | 45 ++++++++++++++++++-----
+ 4 files changed, 214 insertions(+), 49 deletions(-)

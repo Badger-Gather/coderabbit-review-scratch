@@ -1,0 +1,24 @@
+# adminImportPeople, Starting password column — the target's tier, the axis
+# logs/matrix-0840.txt does not have for this action either
+# http://127.0.0.1:8888 — tier admin — re-driven 29 August 2026
+# SET = the uploaded password signs that account in afterwards
+# LEFT = the row applied, the column was refused and the reply named the row
+# auth = not signed in · ref = the whole action refused
+
+caller      target:member             target:director           target:super              
+signedout   auth                      auth                      auth                      
+member      ref                       ref                       ref                       
+director    SET                       LEFT                      LEFT                      
+areadir     SET                       LEFT                      LEFT                      
+super       SET                       SET                       SET                       
+
+# what the uploader is told, in the words the reply carries
+#   member -> member: This page is for directors.
+#   member -> director: This page is for directors.
+#   member -> super: This page is for directors.
+#   director -> director: The Starting password column was left as it is on row 2. Only a super admin can reset another director's passw
+#   director -> super: The Starting password column was left as it is on row 2. Only a super admin can reset a super admin's password
+#   areadir -> director: The Starting password column was left as it is on row 2. Only a super admin can reset another director's passw
+#   areadir -> super: The Starting password column was left as it is on row 2. Only a super admin can reset a super admin's password
+# done.
+

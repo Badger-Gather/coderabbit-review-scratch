@@ -1,0 +1,56 @@
+
+The safety refusals — http://127.0.0.1:8888
+================================================================
+  ok   a super admin can put somebody in the SPILL Response Coordinator seat
+  ok   the coordinator desk answers a super admin
+  ok   the coordinator desk answers the SPILL Response Coordinator it exists for
+  ok   a member who is not the Response Coordinator is refused, in the desk's own words
+  ok   a card whose address is a script is refused, and the refusal says which card
+  ok   nothing script-shaped reached the store
+  ok   a card address beginning data is refused too
+  ok   a card address beginning vbscript is refused too
+  ok   a card address beginning JaVaScRiPt is refused too
+  ok   a card address beginning file is refused too
+  ok   an https:// card still saves
+  ok   an in-site address still saves
+  ok   a bare host is stored with the https:// the site adds for them
+  ok   a bystander has training assigned to them before any of this
+  ok   a training-plan save keyed __proto__ is refused
+  ok   and a member nobody named still has exactly the training they had
+  ok   a training-plan save keyed constructor is refused too
+  ok   a training-plan save keyed prototype is refused too
+  ok   a training assignment keyed __proto__ is refused
+  ok   a requirement removal keyed __proto__ is refused
+  ok   a stated preference keyed __proto__ is refused
+  ok   page wording keyed __proto__ is refused
+  ok   a page link keyed __proto__ is refused
+  ok   a saved style keyed __proto__ is refused
+  ok   a theme token keyed __proto__ is refused
+  ok   nothing hung a stray property on a bare object in the process
+  ok   the key shapes this site really uses still save
+  ok   an ordinary requirement id still saves
+  ok   an ordinary preference still saves
+  ok   a director can still reset a member's password
+  ok   a director cannot reset another director's password
+  ok   a director still cannot reset a super admin's password
+  ok   a super admin can reset a director's password
+  ok   the person can sign in with the code they were handed
+  ok   a member can sign in and ask to be remembered
+  ok   signing in from outside the United States is still refused
+  ok   coming back to a remembered device from outside the United States is refused too
+  ok   both refusals are in the sign-in log under the same note
+  ok   the same device still works from inside the United States
+  ok   a remembered device still works when nobody can determine the country
+  ok   a style saves
+ FAIL  a saved style comes back as a style, not as the words “object Object”
+         "[object Object]"
+  ok   a link is still stored as text
+  ok   an icon is still stored as text
+ FAIL  a style too big to store is reported as dropped, not stored
+         []
+ FAIL  …and it really is not stored
+         "[object Object]"
+
+43 passed, 3 failed
+
+

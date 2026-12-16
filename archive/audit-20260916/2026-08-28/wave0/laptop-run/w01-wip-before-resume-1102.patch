@@ -1,0 +1,708 @@
+diff --git a/MAP.md b/MAP.md
+index 4ff40ce..6690112 100644
+--- a/MAP.md
++++ b/MAP.md
+@@ -84,7 +84,7 @@ check proves the Mock. `ops/dev.mjs` is the only local rig that drives the publi
+ 
+ | File | Size | What it is |
+ |---|---:|---|
+-| `repo/assets/js/app.js` | 2091 KB | BADGER SUPPORTS INTRANET — the whole application ORIENTATION FOR SOMEONE READING THIS COLD This is a single-page app in one file, deliberately: |
++| `repo/assets/js/app.js` | 2093 KB | BADGER SUPPORTS INTRANET — the whole application ORIENTATION FOR SOMEONE READING THIS COLD This is a single-page app in one file, deliberately: |
+ | `repo/assets/js/config.js` | 7 KB | Badger Supports Intranet — configuration. API_URL: |
+ | `repo/assets/js/copy-index.js` | 70 KB | GENERATED. Do not hand-edit — it is rebuilt every time the preview is folded, from app.js and modules/*.json. |
+ | `repo/assets/js/editor.js` | 137 KB | Badger Supports intranet fork of edit-layer/assets/editor.js. |
+@@ -138,45 +138,45 @@ Areas: **Engagement** (`engagement`) · **Programs** (`programs`) · **Wellness
+ 
+ ### Inside `app.js` — which function paints which screen
+ 
+-`repo/assets/js/app.js` is 33,960 lines and 1,053 functions — 77% of the front end in one file. The row above tells you it is the whole application, which is the one thing you already knew. **This table is the part worth reading: go straight to the line rather than grepping for the screen.** Derived from `route()` and the admin pane dispatch, never hand-written.
++`repo/assets/js/app.js` is 33,988 lines and 1,055 functions — 77% of the front end in one file. The row above tells you it is the whole application, which is the one thing you already knew. **This table is the part worth reading: go straight to the line rather than grepping for the screen.** Derived from `route()` and the admin pane dispatch, never hand-written.
+ 
+ | Screen | Painted by | `app.js` line |
+ |---|---|---:|
+-| `#/account` | `renderAccount()` | 26090 |
+-| `#/admin` | `renderAdmin()` | 27089 |
+-| `#/admin/announce` | `adminAnnounce()` | 28960 |
+-| `#/admin/backup` | `adminBackup()` | 31837 |
+-| `#/admin/contacts` | `adminContacts()` | 32386 |
+-| `#/admin/editlog` | `adminEditLog()` | 32565 |
+-| `#/admin/eventroles` | `adminEventsScreen()` | 26396 |
+-| `#/admin/events` | `adminEventsScreen()` | 26396 |
+-| `#/admin/eventsfile` | `adminEventsScreen()` | 26396 |
+-| `#/admin/eventtypes` | `adminEventsScreen()` | 26396 |
+-| `#/admin/eventweekly` | `adminEventsScreen()` | 26396 |
+-| `#/admin/import` | `adminImport()` | 29454 |
+-| `#/admin/links` | `adminLinks()` | 31107 |
+-| `#/admin/notice` | `adminNotice()` | 32718 |
+-| `#/admin/people` | `adminPeople()` | 27293 |
+-| `#/admin/person` | `adminOnePerson()` | 28607 |
+-| `#/admin/resources` | `adminResources()` | 31981 |
+-| `#/admin/signin` | `adminSignin()` | 33738 |
+-| `#/admin/tidy` | `adminTidy()` | 29361 |
+-| `#/admin/training` | `adminTraining()` | 27650 |
+-| `#/admin/trainingrecords` | `adminTrainingRecords()` | 27694 |
+-| `#/admin/yearsetup` | `adminYearSheets()` | 30799 |
+-| `#/announcements` | `renderAnnouncements()` | 14937 |
+-| `#/area` | `renderArea()` | 16891 |
+-| `#/home` | `renderHome()` | 13911 |
+-| `#/module` | `renderModule()` | 17754 |
+-| `#/notice` | `renderNotice()` | 18732 |
+-| `#/person` | `renderPerson()` | 17581 |
+-| `#/resources` | `renderFinder()` | 22967 |
+-| `#/signin` | `renderSignin()` | 12826 |
++| `#/account` | `renderAccount()` | 26118 |
++| `#/admin` | `renderAdmin()` | 27117 |
++| `#/admin/announce` | `adminAnnounce()` | 28988 |
++| `#/admin/backup` | `adminBackup()` | 31865 |
++| `#/admin/contacts` | `adminContacts()` | 32414 |
++| `#/admin/editlog` | `adminEditLog()` | 32593 |
++| `#/admin/eventroles` | `adminEventsScreen()` | 26424 |
++| `#/admin/events` | `adminEventsScreen()` | 26424 |
++| `#/admin/eventsfile` | `adminEventsScreen()` | 26424 |
++| `#/admin/eventtypes` | `adminEventsScreen()` | 26424 |
++| `#/admin/eventweekly` | `adminEventsScreen()` | 26424 |
++| `#/admin/import` | `adminImport()` | 29482 |
++| `#/admin/links` | `adminLinks()` | 31135 |
++| `#/admin/notice` | `adminNotice()` | 32746 |
++| `#/admin/people` | `adminPeople()` | 27321 |
++| `#/admin/person` | `adminOnePerson()` | 28635 |
++| `#/admin/resources` | `adminResources()` | 32009 |
++| `#/admin/signin` | `adminSignin()` | 33766 |
++| `#/admin/tidy` | `adminTidy()` | 29389 |
++| `#/admin/training` | `adminTraining()` | 27678 |
++| `#/admin/trainingrecords` | `adminTrainingRecords()` | 27722 |
++| `#/admin/yearsetup` | `adminYearSheets()` | 30827 |
++| `#/announcements` | `renderAnnouncements()` | 14965 |
++| `#/area` | `renderArea()` | 16919 |
++| `#/home` | `renderHome()` | 13939 |
++| `#/module` | `renderModule()` | 17782 |
++| `#/notice` | `renderNotice()` | 18760 |
++| `#/person` | `renderPerson()` | 17609 |
++| `#/resources` | `renderFinder()` | 22995 |
++| `#/signin` | `renderSignin()` | 12854 |
+ 
+ **Regions of the file that are not a screen:**
+ 
+-- line 26327 — ADMIN-TEXT:BEGIN — a built-in default below this line is stripped from the published bundle and served by the function
+-- line 33953 — ADMIN-TEXT:END
++- line 26355 — ADMIN-TEXT:BEGIN — a built-in default below this line is stripped from the published bundle and served by the function
++- line 33981 — ADMIN-TEXT:END
+ 
+ ## 4. The back end — `netlify/`
+ 
+@@ -369,7 +369,7 @@ flowchart LR
+   subgraph LIB["lib/ — shared rules, one fact each"]
+     L_netlify_lib_db_mjs["db.mjs<br/>13 importers"]
+     L_netlify_lib_store_mjs["store.mjs<br/>9 importers"]
+-    L_netlify_lib_csv_mjs["csv.mjs<br/>4 importers"]
++    L_netlify_lib_csv_mjs["csv.mjs<br/>6 importers"]
+     L_netlify_lib_notice_mjs["notice.mjs<br/>4 importers"]
+     L_netlify_lib_progress_mjs["progress.mjs<br/>4 importers"]
+     L_netlify_lib_sanitize_mjs["sanitize.mjs<br/>4 importers"]
+@@ -392,7 +392,7 @@ flowchart LR
+ |---|---:|
+ | `netlify/lib/db.mjs` | 13 |
+ | `netlify/lib/store.mjs` | 9 |
+-| `netlify/lib/csv.mjs` | 4 |
++| `netlify/lib/csv.mjs` | 6 |
+ | `netlify/lib/notice.mjs` | 4 |
+ | `netlify/lib/progress.mjs` | 4 |
+ | `netlify/lib/sanitize.mjs` | 4 |
+@@ -401,18 +401,18 @@ flowchart LR
+ | `netlify/lib/evtime.mjs` | 3 |
+ | `netlify/lib/merge.mjs` | 3 |
+ 
+-<details><summary>Every import inside <code>netlify/</code> — 84 edges across 20 files</summary>
++<details><summary>Every import inside <code>netlify/</code> — 86 edges across 20 files</summary>
+ 
+ | File | Imports |
+ |---|---|
+ | `netlify/actions/content.mjs` | `lib/builtin-admintext.mjs`, `lib/builtin-content.mjs`, `lib/builtin-homecards.mjs`, `lib/csv.mjs`, `lib/db.mjs`, `lib/evstore.mjs`, `lib/merge.mjs`, `lib/notice.mjs`, `lib/progress.mjs`, `lib/ratelimit.mjs`, `lib/safekey.mjs`, `lib/sanitize.mjs`, `lib/store.mjs`, `lib/versions.mjs`, `lib/weburl.mjs` |
+ | `netlify/actions/events.mjs` | `lib/csv.mjs`, `lib/db.mjs`, `lib/evfile.mjs`, `lib/evinterest.mjs`, `lib/evmark.mjs`, `lib/evstore.mjs`, `lib/evteam.mjs`, `lib/evtime.mjs`, `lib/evvalid.mjs`, `lib/sanitize.mjs`, `lib/store.mjs`, `lib/versions.mjs` |
+-| `netlify/actions/people.mjs` | `actions/content.mjs`, `lib/auth.mjs`, `lib/db.mjs`, `lib/fields.mjs`, `lib/grants.mjs`, `lib/progress.mjs`, `lib/sanitize.mjs`, `lib/store.mjs`, `lib/yearsetup.mjs` |
++| `netlify/actions/people.mjs` | `actions/content.mjs`, `lib/auth.mjs`, `lib/csv.mjs`, `lib/db.mjs`, `lib/fields.mjs`, `lib/grants.mjs`, `lib/progress.mjs`, `lib/sanitize.mjs`, `lib/store.mjs`, `lib/yearsetup.mjs` |
+ | `netlify/actions/training.mjs` | `actions/content.mjs`, `lib/builtin-modules.mjs`, `lib/builtin-training.mjs`, `lib/csv.mjs`, `lib/db.mjs`, `lib/evmark.mjs`, `lib/evteam.mjs`, `lib/notice.mjs`, `lib/progress.mjs`, `lib/safekey.mjs`, `lib/sanitize.mjs`, `lib/store.mjs`, `lib/weburl.mjs` |
+ | `netlify/functions/api.mjs` | `actions/content.mjs`, `actions/events.mjs`, `actions/people.mjs`, `actions/training.mjs`, `lib/auth.mjs`, `lib/db.mjs`, `lib/editlog.mjs`, `lib/grants.mjs`, `lib/notice.mjs`, `lib/progress.mjs`, `lib/ratelimit.mjs`, `lib/store.mjs` |
+ | `netlify/lib/auth.mjs` | `lib/db.mjs`, `lib/notice.mjs` |
+ | `netlify/lib/editlog.mjs` | `lib/csv.mjs`, `lib/db.mjs` |
+-| `netlify/lib/evfile.mjs` | `lib/weburl.mjs` |
++| `netlify/lib/evfile.mjs` | `lib/csv.mjs`, `lib/weburl.mjs` |
+ | `netlify/lib/evinterest.mjs` | `lib/db.mjs` |
+ | `netlify/lib/evmark.mjs` | `lib/evtime.mjs` |
+ | `netlify/lib/evstore.mjs` | `lib/db.mjs`, `lib/merge.mjs` |
+diff --git a/netlify/actions/content.mjs b/netlify/actions/content.mjs
+index e8a97b0..2f6cec6 100644
+--- a/netlify/actions/content.mjs
++++ b/netlify/actions/content.mjs
+@@ -30,7 +30,7 @@ import {
+    shared one). b4_do says to use THIS ONE, csv.mjs's, and NOT that older local parser — keeping
+    both names distinct is what makes it possible to tell, at any call site, which one is running,
+    rather than the second declaration silently shadowing the first. */
+-import { toCsv, csvCell, parseCsv as parseNoticeCsv, headerOf, cellReader } from "../lib/csv.mjs";
++import { toCsv, csvCell, csvUncell, readCsvCell, parseCsv as parseNoticeCsv, headerOf, cellReader } from "../lib/csv.mjs";
+ import { recordVersion, versionRows, versionMeta, versionOne, VER_KEEP } from "../lib/versions.mjs";
+ import { rateToday } from "../lib/ratelimit.mjs";
+ import { isChangeEntry, mergeBucket, mergeNoticeDoc, noticeDocRows, noticeLeafKeys } from "../lib/merge.mjs";
+@@ -847,13 +847,19 @@ export const contentRoutes = {
+         }
+         const storedText = (theirsRowsByKey.get(key) || {}).text || "";
+ 
+-        /* EXCEL'S LEADING APOSTROPHE. Strip at most one, only when the cell starts with it
+-           followed by a character Excel treats as a formula opener, and only when the STORED
+-           text does not itself start with an apostrophe — a value that genuinely begins with
+-           one is left exactly as uploaded. */
+-        if (/^'[-=+@]/.test(text) && !storedText.startsWith("'")) {
+-          text = text.slice(1);
+-          repairs.apostrophe.push(key);
++        /* EXCEL'S LEADING APOSTROPHE — and, since 28 August, this site's own: csvCell() puts
++           one on any cell that would otherwise open a formula, so a heading beginning `=` is
++           exported with one and arrives back here carrying it.
++
++           THE RULE IS csvUncell()'s, and the list of characters with it — this used to carry
++           its own narrower `[-=+@]`, which missed the leading tab and carriage return the
++           export also guards. What stays here is the EXTRA condition only this importer can
++           apply: it holds the stored text beside the uploaded one, so a heading that genuinely
++           begins with an apostrophe is left exactly as uploaded rather than losing it. That is
++           the residual csv.mjs declares, and this is the one door that does not pay it. */
++        if (!storedText.startsWith("'")) {
++          const stripped = csvUncell(text);
++          if (stripped !== text) { text = stripped; repairs.apostrophe.push(key); }
+         }
+ 
+         /* ENTITY CONVERSION, BOTH DIRECTIONS. A spreadsheet program may double-encode an entity
+@@ -1518,7 +1524,9 @@ export const contentRoutes = {
+       let created = 0, updated = 0, unchanged = 0;
+       grid.slice(1).forEach((row, n) => {
+         if (!row || !row.length || row.every((c) => !String(c == null ? "" : c).trim())) return;
+-        const cell = (i) => (i < 0 ? "" : String(row[i] == null ? "" : row[i]).trim());
++        /* csvUncell — this file is one the site exports and reads back. See
++           netlify/lib/csv.mjs. */
++        const cell = (i) => (i < 0 ? "" : readCsvCell(row[i]));
+         const need = cell(iNeed);
+         if (!need) {
+           problems.push({ row: n + 2, message: fmt("srv:soy:contacts-needs-need",
+@@ -1601,7 +1609,9 @@ export const contentRoutes = {
+       let created = 0, updated = 0, unchanged = 0;
+       grid.slice(1).forEach((row, n) => {
+         if (!row || !row.length || row.every((c) => !String(c == null ? "" : c).trim())) return;
+-        const cell = (i) => (i < 0 ? "" : String(row[i] == null ? "" : row[i]).trim());
++        /* csvUncell — this file is one the site exports and reads back. See
++           netlify/lib/csv.mjs. */
++        const cell = (i) => (i < 0 ? "" : readCsvCell(row[i]));
+         const label = cell(iLabel), url = cell(iUrl);
+         if (!label || !url) {
+           problems.push({ row: n + 2, message: fmt("srv:soy:links-needs-both",
+@@ -2621,7 +2631,10 @@ function csvToResources(csv, current) {
+   const before = new Map((current.items || []).map((i) => [i.id, i]));
+   const idx = (c) => head.indexOf(c);
+   const items = rows.slice(1).map((r) => {
+-    const get = (c) => (idx(c) === -1 ? "" : String(r[idx(c)] == null ? "" : r[idx(c)]).trim());
++    /* csvUncell — the resources workbook is handed out, edited and handed back, and a resource
++       name beginning `-` or an `@handle` in a contact column is ordinary. See
++       netlify/lib/csv.mjs. */
++    const get = (c) => (idx(c) === -1 ? "" : readCsvCell(r[idx(c)]));
+     const id = get("id");
+     /* START FROM THE EXISTING ROW. A file with ten columns is an edit to ten fields, not a
+        replacement of forty-one — otherwise every narrow spreadsheet quietly empties the rest
+diff --git a/netlify/actions/people.mjs b/netlify/actions/people.mjs
+index ea3befd..fbb633c 100644
+--- a/netlify/actions/people.mjs
++++ b/netlify/actions/people.mjs
+@@ -14,6 +14,7 @@ import { kvGet, kvSet, kvPrefix, acadYear, shownName, rosterNameOf, nameKey, six
+ import { makeCredential, aliasesFor, resetCodeExpiry } from "../lib/auth.mjs";
+ import { bagForYear } from "../lib/progress.mjs";
+ import { parseCsv } from "./content.mjs";
++import { readCsvCell } from "../lib/csv.mjs";
+ import { plain } from "../lib/sanitize.mjs";
+ 
+ const ok = (extra = {}) => ({ ok: true, ...extra });
+@@ -710,7 +711,10 @@ export const peopleRoutes = {
+ 
+       grid.slice(1).forEach((r, n) => {
+         const rowNo = n + 2;                       // 1 is the header, and people count from 1
+-        const cell = (key) => (cols.has(key) ? String(r[cols.get(key)] == null ? "" : r[cols.get(key)]).trim() : "");
++        /* csvUncell: the roster export is the file most likely to arrive back here, and this
++           reader is what the columns the registry does NOT own go through — the email address,
++           the name, the Permission cell, the Starting password. See netlify/lib/csv.mjs. */
++        const cell = (key) => (cols.has(key) ? readCsvCell(r[cols.get(key)]) : "");
+         const username = cell("username").toLowerCase();
+         const reject = (reason) => rows.push({ row: rowNo, username, state: "reject", reason });
+ 
+diff --git a/netlify/actions/training.mjs b/netlify/actions/training.mjs
+index a2826d5..37dbf24 100644
+--- a/netlify/actions/training.mjs
++++ b/netlify/actions/training.mjs
+@@ -20,7 +20,7 @@ import { moduleItemsOf, MODULE_ITEMS } from "../lib/builtin-modules.mjs";
+ import { noticeOutstandingFor, acceptanceIndex, currentNotice, accepts } from "../lib/notice.mjs";
+ import { normalizeWebUrl } from "../lib/weburl.mjs";
+ import { isSafeKey, firstUnsafeKey, unsafeKeyMessage, PROTOTYPE_KEYS } from "../lib/safekey.mjs";
+-import { toCsv } from "../lib/csv.mjs";
++import { toCsv, readCsvCell } from "../lib/csv.mjs";
+ /* SOY-4 - the CSV parser adminImportTrainingPlan reads its sheet with. The same one
+    people.mjs reaches for, from the same place, rather than a third parser. */
+ import { parseCsv } from "./content.mjs";
+@@ -1129,7 +1129,9 @@ export const trainingRoutes = {
+            than refusing the sheet, because that is what this importer does with every other
+            unusable row and somebody has to be able to see which line to fix. */
+         if (!isSafeKey(id)) { problems.push({ row: n + 2, message: unsafeKeyMessage(id) }); return; }
+-        const cell = (i) => (i < 0 ? null : String(row[i] == null ? "" : row[i]).trim());
++        /* csvUncell — this sheet is one the site hands out and takes back, and a requirement
++           title beginning `-` is ordinary. See netlify/lib/csv.mjs. */
++        const cell = (i) => (i < 0 ? null : readCsvCell(row[i]));
+         const want = {};
+         if (iTitle >= 0) want.title = cell(iTitle);
+         if (iReq >= 0) want.off = /^(no|false|0|off)$/i.test(cell(iReq) || "");
+diff --git a/netlify/lib/csv.mjs b/netlify/lib/csv.mjs
+index 90359d1..49988c4 100644
+--- a/netlify/lib/csv.mjs
++++ b/netlify/lib/csv.mjs
+@@ -45,6 +45,49 @@ export const csvCell = (v) => {
+   return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+ };
+ 
++/* DATA-005, THE WAY BACK IN — 29 August 2026, and it is the other half of the rule above.
++ *
++ * Every file this site writes is also a file it reads. The roster is exported, edited and
++ * uploaded again — that round trip has its own suite, `ops/p13_rosterexport.mjs`, and its own
++ * name on the screen. The start-of-year workbook is handed out, filled in and handed back. The
++ * events file and the resources file both round-trip. So the apostrophe csvCell() adds for the
++ * spreadsheet's benefit arrives back here, and nothing took it off: measured on the rig, an
++ * Instagram handle of `@katiebell` was exported as `'@katiebell` and re-imported as
++ * `'@katiebell` — stored, and shown to that member on their own profile as their handle.
++ * It does not accumulate: an apostrophe is not itself a formula character, so the next export
++ * leaves it alone. It is worse than that. One apostrophe that stays is now part of the member's
++ * record, indistinguishable from something they typed, and the only way back is to notice and
++ * retype it.
++ *
++ * EXACTLY ONE, AND ONLY WHERE csvCell() WOULD HAVE PUT ONE. The two functions are one rule read
++ * in the two directions, so they share FORMULA_START_RE rather than each carrying a list.
++ *
++ * THE RESIDUAL, STATED RATHER THAN DISCOVERED: a value that a person genuinely typed beginning
++ * with an apostrophe AND then a formula character — `'=x`, meant that way — loses the apostrophe
++ * on a round trip. That is the cost of not asking the file where it came from, and it is the
++ * right trade: the value it protects is a typing convention almost nobody means, and the value
++ * it costs is every Instagram handle, every phone number beginning `+`, and every majors cell
++ * reading `- none -` on this roster. The one importer that CAN tell — the notice wording
++ * importer, which holds the stored text beside the uploaded one — keeps its own extra condition
++ * and calls this for the rest (netlify/actions/content.mjs).
++ *
++ * IT IS NOT IN parseCsv(). A parser's job is to say what bytes the file holds; this says what a
++ * value MEANS, which is the reader's job and belongs where a cell becomes a stored value — so
++ * that the one importer with more information can decide differently. */
++export const csvUncell = (v) => {
++  const s = String(v == null ? "" : v);
++  return s.charAt(0) === "'" && FORMULA_START_RE.test(s.slice(1)) ? s.slice(1) : s;
++};
++
++/* WHAT A READER ACTUALLY WANTS, and it is not quite csvUncell(). Every importer trims a cell —
++ * a spreadsheet pads them — and trimming BEFORE the guard comes off is not the same as trimming
++ * after: `'<tab>=1+2` survives the trim because the apostrophe is in front, and then hands back
++ * a value with a leading tab that the same cell without the guard would have lost. Two of the
++ * five guarded characters ARE whitespace, so the order is not a detail.
++ * csvUncell() itself must not trim: the notice wording importer reads its cells untrimmed on
++ * purpose (netlify/actions/content.mjs) because wording may legitimately end in a space. */
++export const readCsvCell = (v) => csvUncell(String(v == null ? "" : v).trim()).trim();
++
+ /* Quoted fields and embedded newlines, written out rather than split(",") because a
+    description with a comma in it is the normal case, not the edge one. A leading byte-order
+    mark is stripped: Excel writes one and it silently corrupts the first column name, which
+@@ -85,7 +128,7 @@ export function headerOf(rows) {
+ export function cellReader(head, row) {
+   return (c) => {
+     const i = head.indexOf(c);
+-    return i === -1 ? "" : String(row[i] == null ? "" : row[i]).trim();
++    return i === -1 ? "" : readCsvCell(row[i]);
+   };
+ }
+ 
+@@ -124,6 +167,6 @@ export function matchColumns(head, cols) {
+ export function cellAt(at, row) {
+   return (c) => {
+     const i = at.get(c);
+-    return i === undefined ? "" : String(row[i] == null ? "" : row[i]).trim();
++    return i === undefined ? "" : readCsvCell(row[i]);
+   };
+ }
+diff --git a/netlify/lib/evfile.mjs b/netlify/lib/evfile.mjs
+index fa666b9..aea77d6 100644
+--- a/netlify/lib/evfile.mjs
++++ b/netlify/lib/evfile.mjs
+@@ -27,6 +27,7 @@
+  * scheme, or an empty cell — and refuses, by name, a cell that has words and no address, which
+  * is the shape a lost link actually arrives in.
+  */
++import { csvUncell } from "./csv.mjs";
+ 
+ /* Accepts =HYPERLINK("url") and =HYPERLINK("url","label"), either quote, any case, and
+    tolerates the leading `+` some spreadsheets write instead of `=`. Group 1 is the address —
+@@ -110,7 +111,13 @@ export const DATE_SERIAL_MAX = 80000;
+ const CELL_NBSP = /[\u00a0\u2007\u202f]/g;
+ const CELL_GONE = /[\u200b-\u200d\u2060\ufeff]/g;
+ export function tidy(raw) {
+-  return String(raw == null ? "" : raw).replace(CELL_NBSP, " ").replace(CELL_GONE, "").trim();
++  /* DATA-005, the way back in, 29 August 2026 - AND THE APOSTROPHE THIS SITE'S OWN EXPORT PUT
++     THERE. The events file is handed out, filled in and handed back; since 28 August every cell
++     that would open a formula leaves with a leading apostrophe, and nothing took it off.
++     It happens HERE, before any column decides what the cell means, for the same reason the
++     invisible spaces above are handled here - and specifically before linkText() below, whose
++     =HYPERLINK(...) pattern needs the `=` to be the first character. */
++  return csvUncell(String(raw == null ? "" : raw).replace(CELL_NBSP, " ").replace(CELL_GONE, "").trim());
+ }
+ 
+ /* AN =HYPERLINK CELL, UNWRAPPED TO THE WORDS IT SHOWS.
+diff --git a/ops/p13_rosterexport.mjs b/ops/p13_rosterexport.mjs
+index f8a1b45..00f3925 100644
+--- a/ops/p13_rosterexport.mjs
++++ b/ops/p13_rosterexport.mjs
+@@ -32,6 +32,13 @@ if (process.env.BOOTSTRAP_SECRET) fx.BOOTSTRAP_SECRET = process.env.BOOTSTRAP_SE
+ if (process.env.DEMO_PASSWORD) fx.DEMO_PASSWORD = process.env.DEMO_PASSWORD;
+ 
+ const { FIELDS, templateCsv } = await import("../netlify/lib/fields.mjs");
++/* THE REAL QUOTER, 29 August 2026 — and it is the reason this suite went green through a
++   regression it is named after. It used to assemble the file with a `cell` of its own that
++   quoted and nothing else, so the file it round-tripped was not the file the site produces:
++   since 28 August every export puts a leading apostrophe on a cell that would open a formula,
++   and nothing took it off on the way back in. A member's Instagram handle came home as
++   `'@katiebell` and this check said "the round trip changes nothing". */
++const { csvCell } = await import("../netlify/lib/csv.mjs");
+ 
+ let pass = 0, fail = 0;
+ const check = (name, ok, detail = "") => {
+@@ -78,10 +85,16 @@ const SEED = {
+   gssfTitle: "Programme Coordinator", psgSlot: "M 5:00", peerFacilitator: "Yes",
+   payrollSlot: "01 ED", workdayId: "123456", minHrs: "5", maxHrs: "10",
+   pronouns: "she/her", phone: "(608) 555-0100", expectedGrad: "Spring 2029",
+-  tshirt: "M", majors: "Psychology", instagram: "katiebell", linkedin: "katie-bell",
+-  funFact: "Can name every lake in Dane County", favProgram: "Craft Nights",
++  /* THREE OF THESE OPEN A SPREADSHEET FORMULA, on purpose, 29 August 2026. A handle begins `@`,
++     a majors cell somebody has emptied reads `- none -`, and a fun fact is free text a member
++     owns. The export guards all three with a leading apostrophe; if nothing takes it off again
++     the round trip below reports three changes, which is what it did before csvUncell existed.
++     They are still NORMALISED values — the tidying is ops/p9_importtidy.mjs's subject, and what
++     is under test here is loss. */
++  tshirt: "M", majors: "- none -", instagram: "@katiebell", linkedin: "katie-bell",
++  funFact: "=1+2 lakes in Dane County", favProgram: "Craft Nights",
+ };
+-const cell = (v) => { const t = String(v == null ? "" : v); return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
++const cell = csvCell;
+ const seedCsv = templateCsv() + FIELDS.map((f) => cell(SEED[f.key])).join(",") + "\n";
+ const seeded = await api("adminImportPeople", { csv: seedCsv, apply: true, only: [TARGET] });
+ check("the person was created with every field filled in", seeded && seeded.ok === true,
+diff --git a/ops/p16_csvformula.mjs b/ops/p16_csvformula.mjs
+index b56a36a..3f95926 100644
+--- a/ops/p16_csvformula.mjs
++++ b/ops/p16_csvformula.mjs
+@@ -23,8 +23,8 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import url from "node:url";
+-import { csvCell, toCsv } from "../netlify/lib/csv.mjs";
+-import { rowToCsv } from "../netlify/lib/fields.mjs";
++import { csvCell, csvUncell, readCsvCell, toCsv } from "../netlify/lib/csv.mjs";
++import { rowToCsv, readCell, FIELDS } from "../netlify/lib/fields.mjs";
+ import { csv as editlogCsv } from "../netlify/lib/editlog.mjs";
+ import { APP_JS } from "./where.mjs";
+ 
+@@ -244,6 +244,57 @@ const rowLine = rowToCsvCell('=HYPERLINK("x")');
+ check("the field registry's row builder escapes a formula cell too",
+       rowLine.some((c) => c.includes(`'=HYPERLINK`)), rowLine.join(",").slice(0, 200));
+ 
++/* ---- 3c · THE WAY BACK IN ----
++   29 August 2026. csvUncell() takes off exactly the apostrophe csvCell() put on, and
++   readCsvCell() is what every importer actually calls: the guard off, and the trim on both
++   sides of it, because two of the five guarded characters are themselves whitespace.
++
++   THE ROUND TRIP IS THE ASSERTION, not the strip in isolation: whatever csvCell writes, reading
++   it back must give the value that went in. */
++{
++  const field = FIELDS.find((f) => f.key === "funFact");
++  const unq = (out) => (out.startsWith('"') ? out.slice(1, -1).replace(/""/g, '"') : out);
++  const back = [];
++  for (const v of [...HOSTILE, ...ORDINARY]) {
++    const wire = unq(csvCell(v));
++    if (csvUncell(wire) !== v) {
++      back.push(`csv.mjs: ${JSON.stringify(v)} -> ${JSON.stringify(wire)} -> ${JSON.stringify(csvUncell(wire))}`);
++    }
++    /* And the reader every importer actually calls, which trims on both sides of the guard. */
++    if (readCsvCell(wire) !== v.trim()) {
++      back.push(`readCsvCell: ${JSON.stringify(v)} -> ${JSON.stringify(wire)} -> ${JSON.stringify(readCsvCell(wire))}`);
++    }
++  }
++  check(`every one of the ${HOSTILE.length + ORDINARY.length} cells survives being written and read again`,
++        back.length === 0, back.slice(0, 3).join(" · "));
++
++  /* AND THE FIELD REGISTRY'S READER IS ASSERTED **NOT** TO DO IT, which is the decision in this
++     rule and the reason it is a check rather than a comment. `readCell` serves two callers: the
++     roster IMPORT, whose cells come out of a file, and `adminSavePerson`, whose values come out
++     of the edit-a-person FORM. An apostrophe a director typed into a form box is theirs and has
++     to survive. So the strip belongs on the CSV path — where people.mjs reads its columns — and
++     nowhere else. The obvious place to put a reader rule is the reader, and that would have been
++     wrong here; this is what says so. */
++  check("the field registry's reader does not strip — it also serves the edit-a-person form",
++        readCell(field, "'=1+2").value === "'=1+2",
++        JSON.stringify(readCell(field, "'=1+2").value));
++
++  /* THE NEGATIVE CASE. Only in front of a character the writer would have guarded — a reader
++     that stripped every leading apostrophe would pass every case above and quietly edit
++     `'tis the season` into `tis the season` on the first upload. */
++  const keep = ["'tis the season", "Rock 'n' Roll", "''double", "'", "'x", "''=1+2"];
++  const eaten = keep.filter((v) => csvUncell(v) !== v);
++  check("an apostrophe that is part of the words is left alone", eaten.length === 0,
++        eaten.map((v) => `${JSON.stringify(v)} -> ${JSON.stringify(csvUncell(v))}`).join(" · "));
++
++  /* AND THE GUARD DOES NOT ACCUMULATE, which is worth an assertion because it reads as though it
++     might. If a stored value ever did keep its apostrophe, the NEXT export would not add a
++     second one: an apostrophe is not itself a formula character, so csvCell leaves it alone. The
++     damage of the regression this closes was one apostrophe that stayed, not a growing pile. */
++  check("a value that already begins with an apostrophe is exported unchanged",
++        csvCell("'@katiebell") === "'@katiebell", JSON.stringify(csvCell("'@katiebell")));
++}
++
+ /* ---- 4 · the edit log, which renders objects as JSON and then quotes ---- */
+ const logCsv = editlogCsv([{
+   ts: new Date(0).toISOString(), actor_name: "=1+2", actor: "a@wisc.edu", tier: "director",
+diff --git a/ops/suite_safety.mjs b/ops/suite_safety.mjs
+index b2b9c6b..19b9cad 100644
+--- a/ops/suite_safety.mjs
++++ b/ops/suite_safety.mjs
+@@ -24,6 +24,10 @@ import url from "node:url";
+    go on passing after somebody changed the rule. This imports the predicate itself and asks
+    it — it is still the server's answer being tested, through the server's own rule. */
+ import { isSafeKey } from "../netlify/lib/safekey.mjs";
++/* Same exception, same reason: the file the browser hands a director is built by the site's own
++   quoter, and a suite that assembled its own would round-trip a file the site never produces —
++   which is exactly how the apostrophe regression got past ops/p13_rosterexport.mjs. */
++import { csvCell } from "../netlify/lib/csv.mjs";
+ 
+ const HERE = path.dirname(url.fileURLToPath(import.meta.url));
+ const SITE = process.env.SITE || "http://127.0.0.1:8888";
+@@ -708,4 +712,148 @@ const superStill = await signIn(SUPER, SUPER_PW);
+ check("…and the super admin's own password is untouched",
+       superStill && superStill.ok === true, JSON.stringify(superStill).slice(0, 200));
+ 
++/* ==================================================================================
++   W01-4 · DATA-005, the way back in — what was exported comes back as it was
++
++   W0-7 taught every export to put a leading apostrophe on a cell that would otherwise open a
++   spreadsheet formula. Nothing was taught to take it off again, and every one of these files is
++   one the site hands out and takes back: the roster is exported, edited and uploaded (that
++   round trip has its own suite and its own button), the events and resources workbooks
++   round-trip, and the start-of-year workbook is handed out and handed back.
++
++   So an Instagram handle typed `@katiebell` was exported as `'@katiebell` and stored, on the
++   member's own profile, as `'@katiebell`. A majors cell reading `- none -` and a fun fact of
++   `=1+2` did the same. It does not pile up — an apostrophe is not itself a formula character,
++   so the next export leaves it alone — and that is the worse outcome, not the better one: one
++   apostrophe that stays is indistinguishable from something the member typed, and nothing on
++   any screen explains it or offers a way back.
++
++   THE FILE IS BUILT THROUGH THE REAL QUOTER HERE, which is the reason no check caught it:
++   ops/p13_rosterexport.mjs assembled its own file with a pristine `cell` that never wrote an
++   apostrophe, so the suite named "the roster export, and uploading it again" round-tripped a
++   file the site would never actually produce.
++
++   THE RESIDUAL, and it is declared rather than hidden: a value somebody genuinely typed as an
++   apostrophe followed by a formula character loses that apostrophe on a round trip. The one
++   importer that can tell the difference — the notice wording importer, which holds the stored
++   text beside the uploaded one — still does.
++   ================================================================================== */
++
++const RT = "safety-roundtrip@wisc.edu";
++const RT_PW = "local-safety-rt-1";
++await signIn(SUPER, SUPER_PW);
++
++/* The four values, as a member or a director would type them into their own profile. `phone`
++   is here for a reason worth writing down: `+1 608 555 0100` DOES begin a formula character,
++   but the registry normalises a phone on the way in, so what is stored is `(608) 555-0100` and
++   the guard never fires on it. Asserted anyway — a normaliser that stopped running would make
++   this the fifth case that matters. */
++const TYPED = {
++  funFact: "=1+2",
++  instagram: "@katiebell",
++  majors: "- none -",
++  phone: "+1 608 555 0100",
++};
++const STORED = { ...TYPED, phone: "(608) 555-0100" };
++
++const seedCols = ["Email", "Name", "Permission", "Starting password", "Fun fact", "Instagram", "Majors", "Phone"];
++const seedCsv = seedCols.join(",") + "\n"
++  + [RT, "Robin Roundtrip", "member", RT_PW, TYPED.funFact, TYPED.instagram, TYPED.majors, TYPED.phone]
++      .map(cell).join(",") + "\n";
++const rtSeed = await api("adminImportPeople", { csv: seedCsv, apply: true, only: [RT] });
++check("a member can be created with a fun fact, a handle and a majors cell that look like formulas",
++      rtSeed && rtSeed.ok === true && rtSeed.imported === 1, JSON.stringify(rtSeed).slice(0, 300));
++
++const rtBefore = await api("adminPerson", { username: RT });
++const profBefore = ((rtBefore || {}).person || {}).profile || {};
++for (const [k, v] of Object.entries(STORED)) {
++  check(`…and ${k} is stored as it was typed`, profBefore[k] === v,
++        `stored ${JSON.stringify(profBefore[k])}, typed ${JSON.stringify(v)}`);
++}
++
++/* THE ROUND TRIP, THROUGH THE REAL EXPORT AND THE REAL QUOTER. `csvCell` is imported rather
++   than re-written here for exactly the reason this defect existed. */
++const rtExport = await api("adminRosterExport", {});
++const rtRow = ((rtExport || {}).rows || []).find((r) => r.username === RT) || {};
++check("the export carries the member", rtExport && rtExport.ok === true && rtRow.username === RT,
++      JSON.stringify(rtExport).slice(0, 200));
++
++const expCols = ["Email", "Name", "Permission", "Fun fact", "Instagram", "Majors", "Phone"];
++const expKeys = ["username", "name", "tier", "funFact", "instagram", "majors", "phone"];
++const rtFile = expCols.join(",") + "\n" + expKeys.map((k) => csvCell(rtRow[k])).join(",") + "\n";
++check("the file the site would really hand over guards the formula cells",
++      rtFile.includes("'=1+2") && rtFile.includes("'@katiebell") && rtFile.includes("'- none -"),
++      JSON.stringify(rtFile).slice(0, 300));
++
++const rtBack = await api("adminImportPeople", { csv: rtFile, apply: true, only: [RT] });
++check("that file uploads again", rtBack && rtBack.ok === true, JSON.stringify(rtBack).slice(0, 300));
++check("…and the upload reports nothing changed",
++      ((rtBack.rows || []).find((r) => r.username === RT) || {}).state === "nochange"
++        || (((rtBack.rows || []).find((r) => r.username === RT) || {}).changes || []).length === 0,
++      JSON.stringify((rtBack.rows || []).find((r) => r.username === RT)).slice(0, 300));
++
++const rtAfter = await api("adminPerson", { username: RT });
++const profAfter = ((rtAfter || {}).person || {}).profile || {};
++for (const [k, v] of Object.entries(STORED)) {
++  check(`${k} survives the round trip exactly`, profAfter[k] === v,
++        `after ${JSON.stringify(profAfter[k])}, before ${JSON.stringify(v)}`);
++}
++
++/* AND A SECOND TRIP. Not because the damage compounds — it does not — but because one trip
++   proves the strip fires and two prove the strip is not itself doing damage: a reader that took
++   an apostrophe off every value would pass the first round and eat a real one on the second. */
++const rtExport2 = await api("adminRosterExport", {});
++const rtRow2 = ((rtExport2 || {}).rows || []).find((r) => r.username === RT) || {};
++const rtFile2 = expCols.join(",") + "\n" + expKeys.map((k) => csvCell(rtRow2[k])).join(",") + "\n";
++await api("adminImportPeople", { csv: rtFile2, apply: true, only: [RT] });
++const rtAfter2 = await api("adminPerson", { username: RT });
++const profAfter2 = ((rtAfter2 || {}).person || {}).profile || {};
++check("and after a second round trip the member still has what they typed",
++      expKeys.every((k) => !(k in STORED) || profAfter2[k] === STORED[k]),
++      JSON.stringify(profAfter2).slice(0, 300));
++
++/* THE EVENTS FILE, the same question one importer over. Tier super, which is what this import
++   already is. */
++const evCsv = ["name,date,startTime,endTime,location,scope",
++               [csvCell("=Kickoff Social"), "2026-10-01", "17:00", "18:00",
++                csvCell("=Union South"), "whole"].join(",")].join("\n") + "\n";
++const evBack = await api("adminImportEvents", { csv: evCsv, apply: true });
++check("an events file whose name begins `=` uploads", evBack && evBack.ok === true,
++      JSON.stringify(evBack).slice(0, 300));
++const evList = await api("events", {});
++const evHit = ((evList || {}).events || []).find((e) => /Kickoff Social/.test(String(e.name || "")));
++check("…and the event is stored with the name that was typed, apostrophe and all removed",
++      !!evHit && evHit.name === "=Kickoff Social",
++      JSON.stringify((evHit || {}).name));
++
++/* THE RESOURCES FILE. Same shape, tier admin. */
++const resCsv = ["id,name,what",
++                [csvCell("w01-4-probe"), csvCell("=Crisis Line"), csvCell("- available now -")].join(",")].join("\n") + "\n";
++const resBack = await api("adminImportResources", { csv: resCsv, apply: true });
++check("a resources file whose name begins `=` uploads", resBack && resBack.ok === true,
++      JSON.stringify(resBack).slice(0, 260));
++const resList = await api("resources", {});
++const resHit = (((resList || {}).resources || {}).items || []).find((i) => i.id === "w01-4-probe");
++check("…and the resource keeps the name and the description that were typed",
++      !!resHit && resHit.name === "=Crisis Line" && resHit.what === "- available now -",
++      JSON.stringify(resHit).slice(0, 200));
++
++/* THE NEGATIVE CASE, and it is the one that keeps the rule honest: exactly ONE apostrophe comes
++   off, and only in front of a formula character. A value that is merely quoted, or that has an
++   apostrophe in front of an ordinary letter, is untouched. */
++const KEEPER = "safety-keeper@wisc.edu";
++const KEEP = { funFact: "'tis the season", majors: "Rock 'n' Roll Studies", instagram: "''double" };
++const keepCsv = ["Email,Name,Fun fact,Majors,Instagram",
++                 [KEEPER, "Casey Keeper", KEEP.funFact, KEEP.majors, KEEP.instagram].map(cell).join(",")].join("\n") + "\n";
++const keepIn = await api("adminImportPeople", { csv: keepCsv, apply: true, only: [KEEPER] });
++check("a member with apostrophes that are part of the words can be created",
++      keepIn && keepIn.ok === true, JSON.stringify(keepIn).slice(0, 240));
++const keepBack = await api("adminPerson", { username: KEEPER });
++const keepProf = ((keepBack || {}).person || {}).profile || {};
++check("an apostrophe in front of an ordinary letter is left alone",
++      keepProf.funFact === KEEP.funFact && keepProf.majors === KEEP.majors,
++      JSON.stringify(keepProf).slice(0, 240));
++check("…and two apostrophes in front of ordinary letters are both left alone",
++      keepProf.instagram === KEEP.instagram, JSON.stringify(keepProf.instagram));
++
+ console.log(`\n${pass} passed, ${fail} failed\n`);
+diff --git a/repo/assets/js/app.js b/repo/assets/js/app.js
+index 11479ca..b56e955 100644
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -1311,6 +1311,27 @@
+     var t = (v === null || v === undefined) ? "" : (typeof v === "object" ? JSON.stringify(v) : String(v));
+     return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+   }
++  /* csvUncell — THE WAY BACK IN, and the twin of netlify/lib/csv.mjs's function of the same
++     name. Every file this site writes is also a file it reads: the roster is exported, edited
++     and uploaded again; the events and resources workbooks round-trip; the start-of-year
++     workbook is handed out and handed back. So the apostrophe csvFileCell puts on for the
++     spreadsheet's benefit arrives back at the importers, and until 29 August nothing took it
++     off — an Instagram handle typed as `@katiebell` came back stored as `'@katiebell`, which
++     then stays: an apostrophe is not itself a formula character, so the next export does not
++     add a second one, and the one that is there is now part of the member's record.
++     Exactly one, and only before a character csvFileCell would have guarded, so the two are one
++     rule read in the two directions. The residual is stated in csv.mjs: a value a person
++     genuinely typed as `'=x` loses that apostrophe on a round trip. */
++  function csvUncell(v) {
++    var s = (v === null || v === undefined) ? "" : String(v);
++    return s.charAt(0) === "'" && /^[=+\-@\t\r]/.test(s.slice(1)) ? s.slice(1) : s;
++  }
++  /* WHAT A READER ACTUALLY WANTS, and it is not quite csvUncell(): trimming BEFORE the guard
++     comes off is not the same as trimming after, because two of the five guarded characters ARE
++     whitespace. Twin of readCsvCell() in netlify/lib/csv.mjs. */
++  function readCsvCell(v) {
++    return csvUncell(String(v === null || v === undefined ? "" : v).trim()).trim();
++  }
+ 
+   /* Same columns, same order, same escaping as csv() in netlify/lib/editlog.mjs. prev and
+      next stay as JSON in one cell each: a change has no fixed shape, and spreading it over
+@@ -7118,9 +7139,10 @@
+         var items = [];
+         for (var ri = 1; ri < rows.length; ri++) {
+           (function (r, ri2) {
++            /* csvUncell — twin of csvToResources' `get` in netlify/actions/content.mjs. */
+             var get = function (c) {
+               var ix = head.indexOf(c);
+-              return ix === -1 ? "" : String(r[ix] == null ? "" : r[ix]).trim();
++              return ix === -1 ? "" : readCsvCell(r[ix]);
+             };
+             var id = get("id");
+             if (!id && !get("name")) return;
+@@ -7246,10 +7268,12 @@
+            numbers, same order, same answers — ops/_probe_evcells.mjs runs both over one table
+            of cases and fails if they ever disagree. */
+         var pad2M = function (n) { var s = String(n); return s.length < 2 ? "0" + s : s; };
++        /* csvUncell before linkTextM below, whose =HYPERLINK pattern needs the `=` first \u2014
++           the same order netlify/lib/evfile.mjs's tidy() uses, for the same reason. */
+         var tidyM = function (raw) {
+-          return String(raw == null ? "" : raw)
++          return csvUncell(String(raw == null ? "" : raw)
+             .replace(/[\u00a0\u2007\u202f]/g, " ")
+-            .replace(/[\u200b-\u200d\u2060\ufeff]/g, "").trim();
++            .replace(/[\u200b-\u200d\u2060\ufeff]/g, "").trim());
+         };
+         var CELL_LINK_M = /^[=+]\s*hyperlink\s*\(\s*(?:"((?:[^"]|"")*)"|'([^']*)')\s*(?:[,;]\s*(?:"((?:[^"]|"")*)"|'([^']*)')\s*)?\)\s*$/i;
+         var linkTextM = function (raw) {
+@@ -7521,7 +7545,9 @@
+             var rawRows = [];
+             for (var ri2 = 1; ri2 < rows2.length; ri2++) {
+               var r2 = rows2[ri2];
+-              var getE = function (c) { var ix = atE[c]; return ix === undefined ? "" : String(r2[ix] == null ? "" : r2[ix]).trim(); };
++              /* csvUncell — twin of cellAt() in netlify/lib/csv.mjs, which is what the server's
++                 events importer reads through. */
++              var getE = function (c) { var ix = atE[c]; return ix === undefined ? "" : readCsvCell(r2[ix]); };
+               var base = byIdE[getE("id")] || {}, e2 = {};
+               Object.keys(base).forEach(function (k) { e2[k] = base[k]; });
+               known2.forEach(function (c) {
+@@ -8876,7 +8902,9 @@
+           var tierIgnoredRows = [], areaIgnoredRows = [], areaNotSetRows = [], superPwIgnoredRows = [], peerPwIgnoredRows = [];
+           grid.slice(1).forEach(function (r, n) {
+             var rowNo = n + 2;
+-            function cell(k) { return cols[k] === undefined ? "" : String(r[cols[k]] == null ? "" : r[cols[k]]).trim(); }
++            /* csvUncell — the roster export is the file most likely to come back through here.
++               Twin: the `cell` in netlify/actions/people.mjs's adminImportPeople. */
++            function cell(k) { return cols[k] === undefined ? "" : readCsvCell(r[cols[k]]); }
+             var u = cell("username").toLowerCase();
+             function reject(reason) { out.push({ row: rowNo, username: u, state: "reject", reason: reason }); }
+             var blank = true;

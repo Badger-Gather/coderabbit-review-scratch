@@ -1,0 +1,30 @@
+commit 7e0a7a8a398b92161755cefa19a0ceb08b3e9978
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Fri Aug 28 12:58:51 2026 -0500
+
+    A downloaded spreadsheet opens as words, not as instructions
+    
+    Anything a member can type is somewhere in a file a director downloads: a fun
+    fact, a list of majors, a shoutout, an event description. If that text began with
+    an equals sign, Excel treated the cell as a formula and ran it when the director
+    opened the roster. The roster carries phone numbers, Workday numbers and payroll
+    slots, so what was in reach was real.
+    
+    Every cell that starts with one of the five characters a spreadsheet reads as an
+    instruction now gets a leading apostrophe, which those programs show as plain
+    text. The site had five separate pieces of code writing these files and one of
+    them had already drifted apart from the others; three are now one, and the two
+    that have to stay separate are held to the same answer by a check that runs all
+    of them over the same list of nasty values. That check found the demo's events
+    download, which the register had not listed. DATA-005 in the 28 August register.
+
+ MAP.md                      |  81 +++++++++---------
+ netlify/actions/content.mjs |  10 +--
+ netlify/lib/csv.mjs         |  29 ++++++-
+ netlify/lib/editlog.mjs     |  13 ++-
+ netlify/lib/fields.mjs      |  19 ++++-
+ ops/check.mjs               |   6 ++
+ ops/p16_csvformula.mjs      | 197 ++++++++++++++++++++++++++++++++++++++++++++
+ ops/suite_safety.mjs        |  51 ++++++++++++
+ repo/assets/js/app.js       |  21 ++++-
+ 9 files changed, 374 insertions(+), 53 deletions(-)

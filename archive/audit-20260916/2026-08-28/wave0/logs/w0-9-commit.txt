@@ -1,0 +1,22 @@
+commit 2333fd116147ef4e66a8d25116861c997eb36b88
+Author: Nicholas Sinn <nicholas@badgersupports.org>
+Date:   Fri Aug 28 13:11:57 2026 -0500
+
+    Only a super admin can change the words on a page
+    
+    The pencil that edits page wording has always been shown to super admins alone,
+    and the code next to it says so in as many words. The request behind it was open
+    to any director, so a director could rewrite the wording, links, icons, colours
+    and block order of every page on the site by sending it directly. Nothing on
+    screen changes; what changes is that the request now agrees with the screen.
+    
+    AUTH-003 in the 28 August register, confirmed on the rig that morning and ruled
+    by Nicholas that afternoon: supers only. No named permission mentions this
+    action, so nobody loses anything they had been granted, and the backend refuses
+    to start if one ever does. The demo half refuses the same people.
+
+ MAP.md                      | 74 ++++++++++++++++++++++-----------------------
+ netlify/actions/content.mjs | 12 +++++++-
+ ops/suite_safety.mjs        | 38 +++++++++++++++++++++++
+ repo/assets/js/app.js       | 10 ++++++
+ 4 files changed, 96 insertions(+), 38 deletions(-)

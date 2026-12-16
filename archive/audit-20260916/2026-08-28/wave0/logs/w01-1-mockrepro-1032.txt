@@ -1,0 +1,22 @@
+the Mock as at: 2333fd1
+ FAIL  the demo files "Prototype" under "prototype"
+  ok   the demo files "Constructor" under "constructor-2"
+  ok   the demo files "__proto__" under "proto"
+  ok   the demo files "Bystander Skills" under "bystander-skills-2"
+  ok   the demo files "Fire Safety" under "fire-safety"
+  ok   a repeat of an existing title is still "spill-training-2"
+  ok   a slug somebody was recorded against is still "retired-thing-2"
+
+1 failed
+
+the Mock as at: the working tree
+  ok   the demo files "Prototype" under "prototype-2"
+  ok   the demo files "Constructor" under "constructor-2"
+  ok   the demo files "__proto__" under "proto"
+  ok   the demo files "Bystander Skills" under "bystander-skills-2"
+  ok   the demo files "Fire Safety" under "fire-safety"
+  ok   a repeat of an existing title is still "spill-training-2"
+  ok   a slug somebody was recorded against is still "retired-thing-2"
+
+0 failed
+

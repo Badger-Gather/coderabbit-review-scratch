@@ -1,0 +1,66 @@
+claude: 2.1.251 (Claude Code)
+the worktree is on: wave0-20260828 at 2333fd1 (9 commits since 983b927)
+the real folder is on: loading-states-20260819 at 983b927
+0/6  checking that the model answers: opus (effort for the run: xhigh)
+     opus answered
+1/6  copying the two prompts and the review into the worktree's report folder
+     present: WAVE0.1-PROMPT.md WAVE0-PROMPT.md REVIEW.md REPORT.md 00-progress.md rig.mjs (all untracked)
+2/6  proving the push block (a dry run that must fail)
+     push refused as intended: fatal: 'DISABLED' does not appear to be a git repository
+3/6  recording the starting state
+4/6  proving the permission fence (a short probe session on sonnet)
+     probe reply: Denied: 6, 7, 8, 9, 10.
+     probe passed: the session can edit the site and the report folder; the push block held; the review is read-only
+5/6  the Wave-0.1 build is running on opus at effort xhigh, session c4466d4b-52a7-4fd3-bd4b-e78f02382500
+     (this line stays here until it finishes; the commits grow on wave0-20260828 after 2333fd1, the report in /Users/nicholassinn/bsi-wave0/2026-08-28/tree/docs/audit/2026-08-28/wave0)
+note: the worktree carries unfinished work from the run that stopped; it is saved as
+      /Users/nicholassinn/bsi-wave0/2026-08-28/w01-wip-before-resume-*.patch and the resumed session decides what to do with it:
+      M
+      MAP.md
+      M
+      netlify/actions/content.mjs
+      M
+      netlify/actions/people.mjs
+      M
+      netlify/actions/training.mjs
+      M
+      netlify/lib/csv.mjs
+      M
+      netlify/lib/evfile.mjs
+      M
+      ops/p13_rosterexport.mjs
+      M
+      ops/p16_csvformula.mjs
+      M
+      ops/suite_safety.mjs
+      M
+      repo/assets/js/app.js
+resuming the Wave-0.1 build in /Users/nicholassinn/bsi-wave0/2026-08-28/tree on opus at effort xhigh (session c4466d4b-52a7-4fd3-bd4b-e78f02382500) — this line stays here until it finishes
+note: the worktree carries unfinished work from the run that stopped; it is saved as
+      /Users/nicholassinn/bsi-wave0/2026-08-28/w01-wip-before-resume-*.patch and the resumed session decides what to do with it:
+      M
+      netlify/lib/fields.mjs
+      M
+      ops/check.mjs
+      M
+      ops/p16_csvformula.mjs
+      M
+      ops/p2_registry.mjs
+resuming the Wave-0.1 build in /Users/nicholassinn/bsi-wave0/2026-08-28/tree on opus at effort xhigh (session c4466d4b-52a7-4fd3-bd4b-e78f02382500) — this line stays here until it finishes
+     the resumed session ended with exit code 0
+6/6  recording the branch and copying the report back
+     commits on wave0-20260828 since 2333fd1:
+       aeccb91 The queue names the commit that fixed the style saves, and a link sent as a number is still text
+       552052f Only a super admin decides who sits at the SPILL coordinator desk
+       d1a0a61 The picture rule the site enforces and the policy it reports now agree
+       cfe6869 A check that crashes is reported as a failure instead of a pass
+       15df517 A directorate card can only send you somewhere the site would send you
+       6da42ba A colour set on the Home hero is saved, even on the pages that were stuck
+       8caa2a3 A roster you download and upload again keeps everybody's handle as they typed it
+       df8cbd4 Every spreadsheet the site hands you opens as words, including one person's
+       c7176f8 A roster upload cannot set another director's password
+       4f4c7a0 A training called Prototype can be removed again like any other
+     the report is in: /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/docs/audit/2026-08-28/wave0
+
+done. Open: /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/docs/audit/2026-08-28/wave0/REPORT-W01.md — then /Users/nicholassinn/Documents/Claude/Projects/Badger Supports (2)/BSS Intranet Transfer v23/docs/audit/2026-08-28/wave0/HANDOFF-W01.md for your lines.
+if the session stopped early, read /Users/nicholassinn/bsi-wave0/2026-08-28/w01-session-stderr.log and run this script again with --resume

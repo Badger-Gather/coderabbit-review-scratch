@@ -1,0 +1,38 @@
+
+What a directorate card may put in an href
+================================================================
+  ok   the site still defines esc()
+  ok   the site still defines safeCardHref()
+  ok   the site still defines areaCardHTML()
+ FAIL  a card stored with "javascript:alert(document.cookie)" paints no link at all
+         <a data-block="acard:c1" class="acard" href="javascript:alert(document.cookie)"><span class="acard-t" data-nostamp>Payroll</span><p data-nostamp>Open payroll</p></a>
+  ok   …and the card is still on the page, as plain text
+ FAIL  a card stored with "JaVaScRiPt:alert(1)" paints no link at all
+         <a data-block="acard:c1" class="acard" href="JaVaScRiPt:alert(1)"><span class="acard-t" data-nostamp>Payroll</span><p data-nostamp>Open payroll</p></a>
+  ok   …and the card is still on the page, as plain text
+ FAIL  a card stored with "  javascript:alert(1)" paints no link at all
+         <a data-block="acard:c1" class="acard" href="  javascript:alert(1)"><span class="acard-t" data-nostamp>Payroll</span><p data-nostamp>Open payroll</p></a>
+  ok   …and the card is still on the page, as plain text
+ FAIL  a card stored with "java\tscript:alert(1)" paints no link at all
+         <a data-block="acard:c1" class="acard" href="java	script:alert(1)"><span class="acard-t" data-nostamp>Payroll</span><p data-nostamp>Open payroll</p></a>
+  ok   …and the card is still on the page, as plain text
+ FAIL  a card stored with "data:text/html;base64,PHNjcmlwdD5hbGVydCg paints no link at all
+         <a data-block="acard:c1" class="acard" href="data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg=="><span class="acard-t" data-nostamp>Payroll</span><p data-nostamp>Open payroll</p></a>
+  ok   …and the card is still on the page, as plain text
+ FAIL  a card stored with "vbscript:msgbox(1)" paints no link at all
+         <a data-block="acard:c1" class="acard" href="vbscript:msgbox(1)"><span class="acard-t" data-nostamp>Payroll</span><p data-nostamp>Open payroll</p></a>
+  ok   …and the card is still on the page, as plain text
+ FAIL  a card stored with "file:///etc/passwd" paints no link at all
+         <a data-block="acard:c1" class="acard" href="file:///etc/passwd"><span class="acard-t" data-nostamp>Payroll</span><p data-nostamp>Open payroll</p></a>
+  ok   …and the card is still on the page, as plain text
+  ok   a card stored with https://example.org/handbook is still a link
+  ok   …and leaves the site
+  ok   a card stored with http://example.org/handbook is still a link
+  ok   …and leaves the site
+  ok   a card stored with #/training is still a link
+  ok   …and stays inside the site
+  ok   a card stored with /help is still a link
+  ok   …and stays inside the site
+  ok   a card stored with mailto:hello@badgersupports.org is still a link
+  ok   …and stays inside the site
+  ok   the renderer writes the checked address, not the stored one

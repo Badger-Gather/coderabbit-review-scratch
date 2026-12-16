@@ -1,0 +1,18 @@
+
+The demo's four spreadsheet downloads — http://127.0.0.1:63301/
+================================================================
+  ok   signed in to the demo
+  ok   the demo answers on the same door every screen uses
+  ok   a resource whose title begins `=` could be planted through the demo's own save
+  ok   adminNoticeCsv answers
+  ok   …and no cell in adminNoticeCsv's file begins a formula
+  ok   adminNoticeDocCsv answers
+  ok   …and no cell in adminNoticeDocCsv's file begins a formula
+  ok   adminResourcesCsv answers
+  ok   …and no cell in adminResourcesCsv's file begins a formula
+  ok   adminEditsCsv answers
+  ok   …and no cell in adminEditsCsv's file begins a formula
+  ok   the resources download still carries the title that looks like a formula, as text
+
+12 passed, 0 failed
+
