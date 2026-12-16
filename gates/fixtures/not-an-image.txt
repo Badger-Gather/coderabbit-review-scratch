@@ -1,0 +1,2 @@
+Not an image. verify_v8 uploads this to prove the photo picker refuses a non-image
+with a plain instruction rather than an error code.

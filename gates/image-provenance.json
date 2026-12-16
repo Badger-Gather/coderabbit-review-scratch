@@ -1,0 +1,1154 @@
+{
+  "version": 1,
+  "about": "The provenance record for every image that ships with Connect. Each entry names the file, the SHA-256 and byte size of its bundled bytes, and the source those bytes came from. gates/image-provenance.mjs fails when a bundled image's bytes change without its entry changing to match, and when a shipped default points at an image with no entry. To change a picture deliberately: change the file and its entry in the same commit, and record the new source — for a photograph, the Drive file it came from, fetched and compared, never a filename that merely matches.",
+  "images": {
+    "repo/assets/img/animals-red.png": {
+      "sha256": "e1740688ffee436ea351875d4224fe48e4c685ab776d16645e1a2ca0379d8b98",
+      "bytes": 7832,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/app-icon-192.png": {
+      "sha256": "506793f629241a74e8420e85fe16a8e7408a706a3520273424ee8793d93bbb2d",
+      "bytes": 7679,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/app-icon-512.png": {
+      "sha256": "b0192896a0bcb33cd7a0f2cc3b5f169fb7439a960567265b8946fcc46ef01295",
+      "bytes": 24006,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/apple-touch-icon.png": {
+      "sha256": "341e32473883e7a3bc0e0483bf60890e066b4d91a9a34f0792f0c25d478d3725",
+      "bytes": 7852,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/arch-red.png": {
+      "sha256": "3e03bca639352bc5fa986baa647ddc8b6d534ba8670bbb79ee916f9acba33548",
+      "bytes": 4254,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/bascom-red.png": {
+      "sha256": "fc988d48101cf53dc086809e93dd4a78cb20e6217a28d3b9b6eec3d266bf9b28",
+      "bytes": 4545,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/bss-hand-cream.png": {
+      "sha256": "c421e25a30ddd9261a5f27f9505beedda0fd09934cbcbffd951f4c89929293b7",
+      "bytes": 5930,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/bss-lockup-red.png": {
+      "sha256": "3b3272c470adf9ae9d69a2d0c812b9dbdf99df4b218408c381c4a77361fa3c9e",
+      "bytes": 43275,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/bss-lockup-red.webp": {
+      "sha256": "ffd000b4226722ae75eda5f6f70b2cb0c6091a30dbe8e89f40351823a91063d4",
+      "bytes": 23214,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/bss-logo.png": {
+      "sha256": "e7c589f94787fadb7d771c6a5b7e1572354f8353171057eddb2a2535fd7cea59",
+      "bytes": 13996,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/bss-mark.png": {
+      "sha256": "59b4b4f7cdf5380cc24b725457ee961c2e24254447cfb3b3a471ae95de36465a",
+      "bytes": 3661,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/capitol-red.png": {
+      "sha256": "57b0f71ec34224b8a59b9c4d7858151d84460c0706eb39041a6e6f946bf94c64",
+      "bytes": 4834,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/carillon-red.png": {
+      "sha256": "8c3ac3e288b00d31e8181fc1640585c02e4b4be987d68f71e744c4d0036f5eb8",
+      "bytes": 2852,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/carillon-white.png": {
+      "sha256": "fe70f36dbd7efacc38563f38d23bf871cd108f89a0b39daf5f0dec18ad0b0f81",
+      "bytes": 2582,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/ACC_BAD.png": {
+      "sha256": "fbe5d190de8cd1c62a587b76ba5449cdccbeefab5c63b4470740be8d63a862cd",
+      "bytes": 18193,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/ACC_GOOD.png": {
+      "sha256": "053fd262a2824178de06b13075d2fc02ecd21014bc11947ab6c811917cec2566",
+      "bytes": 15684,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/ALUMNI.jpg": {
+      "sha256": "a9cdce5dbf0a6601b62bf73997d3ad9742081eb4d6f01d306caa607d5ad889af",
+      "bytes": 113115,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Correction, 1 December 2026: the first seeding also recorded a Drive file for this entry, paired by position; the compliance and style-guide restore fetched those Drive files and showed the pairing was wrong — this file's slot never pointed at a Drive address, and the Drive file belongs to another slot's entry."
+      }
+    },
+    "repo/assets/img/guide/AVATAR.png": {
+      "sha256": "ea656813ec43efb744ad421c35dc63d33cfc1fda4f4c7a173a19a5c2ca9c440c",
+      "bytes": 37290,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/BIZ.jpg": {
+      "sha256": "6a1e9ff9a36a09064984bac5d3b8aae1ac7227937907cbd8aad9d1f3221fa2b8",
+      "bytes": 14657,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/BRANDKIT.png": {
+      "sha256": "3ed835ddb40d14dfecd14b4612c6b87239855ec2f5c595235f983a85e6ccc6dd",
+      "bytes": 65899,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/CC.png": {
+      "sha256": "73eb7f75bd592cf8d9d00bb0c55309eeaa26de42fe3471d43af2edb9908671fc",
+      "bytes": 1854525,
+      "source": {
+        "kind": "drive",
+        "driveId": "1WSbWoXWBlPKYHvwMCZDtSi9dfBRYbUox",
+        "driveName": "CC.jpg",
+        "note": "The original for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive); the bundled file is that download, byte for byte."
+      }
+    },
+    "repo/assets/img/guide/CLEAR.png": {
+      "sha256": "d7ef99de14f2793dfc9c88d9bb5098c9caca637bc90672f2372348b82d552f1f",
+      "bytes": 37062,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Correction, 1 December 2026: the first seeding also recorded a Drive file for this entry, paired by position; the compliance and style-guide restore fetched those Drive files and showed the pairing was wrong — this file's slot never pointed at a Drive address, and the Drive file belongs to another slot's entry."
+      }
+    },
+    "repo/assets/img/guide/DO.png": {
+      "sha256": "f72dbb97079854d1af67a29624989546e0771d3a390a2718aeab722233716b68",
+      "bytes": 32059,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/DOGS.png": {
+      "sha256": "8c250f1ce57c5f5b28c019e29581bff327543d3841666172f318676b89eed238",
+      "bytes": 2148356,
+      "source": {
+        "kind": "drive",
+        "driveId": "19dpbnlUX-Nx-6SHJbj2fer7mrbULdZQZ",
+        "driveName": "DOGS.jpg",
+        "note": "The original for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive); the bundled file is that download, byte for byte."
+      }
+    },
+    "repo/assets/img/guide/D_BUSY.png": {
+      "sha256": "2119f27dd7f730118f9c335a6226a16bd0f54957fc5bd3a42761434e691a0c8e",
+      "bytes": 35245,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/D_HEART.png": {
+      "sha256": "82f2610fa706865dda76bed634167822ab0a25f433e57d67116c2753df86fee3",
+      "bytes": 40305,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/D_RECOLOR.png": {
+      "sha256": "bd61264a33061ee36df1b405b7de76cfb29f3513b0f5f51f15961435e12500c0",
+      "bytes": 40365,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/D_ROTATE.png": {
+      "sha256": "e375cc3ae87dd8a160273f256d120171f2a998a7d8eb4b80e1a990b1316058fe",
+      "bytes": 52026,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/D_SHADOW.png": {
+      "sha256": "82d597c8904cf6d741b0a2d04417630f101cde93cbfa3dc4f2be8bbc0b506577",
+      "bytes": 57025,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/D_STRETCH.png": {
+      "sha256": "fe5d1f3bf6b2a35ce54d1f97eae9abcc0d34497f6e05ca376ede7709a3d60763",
+      "bytes": 31424,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/EBNS.jpg": {
+      "sha256": "05244334d4cfe08681f567de4dd14da7c2491f0e16f15d507e87a877fdd4fd09",
+      "bytes": 12602,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/EMAIL.png": {
+      "sha256": "513ee08dbbadcc1798c6167de3e06c2b5e99f6f8bc4a7906d44e5b3bfe006bf1",
+      "bytes": 275609,
+      "source": {
+        "kind": "drive",
+        "driveId": "1gIKe8KQjNHVGd6Rh-pS4hBh2eQNHktI4",
+        "driveName": "EMAIL.jpg",
+        "note": "The original for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive); the bundled file is that download, byte for byte."
+      }
+    },
+    "repo/assets/img/guide/FLOWERS.jpg": {
+      "sha256": "28913a11dd3be54239843211768a7756dd8dd260898c847d415c97586f77fb99",
+      "bytes": 108320,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/FLYER1.png": {
+      "sha256": "77706fd72a6db57a86ce9587dfb7dc9c4ec20bb41480717ae28344f0cb8bdef3",
+      "bytes": 88172,
+      "source": {
+        "kind": "drive",
+        "driveId": "1amgRupHlNt2RlC2mPepm59tXAfKu1vwI",
+        "driveName": "FLYER1.jpg",
+        "note": "The original for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive); the bundled file is that download, byte for byte."
+      }
+    },
+    "repo/assets/img/guide/FLYERD.png": {
+      "sha256": "7ed6f3720153e32f5769ce016f874d55c5a84dcc0bb4e21d151d0473b3c86e50",
+      "bytes": 13960,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/FLYER_BW.png": {
+      "sha256": "f7fdecd890bf2dcf8fd2a2733fde105199add7b292bb53c48894a1a9704080f7",
+      "bytes": 81667,
+      "source": {
+        "kind": "drive",
+        "driveId": "1o8e6xHJS6jWgDYHzcPILHpYA3zL2Nrz3",
+        "driveName": "FLYER_BW.jpg",
+        "note": "The original for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive); the bundled file is that download, byte for byte."
+      }
+    },
+    "repo/assets/img/guide/LOGO.png": {
+      "sha256": "a8865e952ae15b07968827ea9648acbff60e41d263854440a67297e57e127add",
+      "bytes": 74592,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/MARK_HAND.png": {
+      "sha256": "661d53a8dbfc4cc1813567019c095a742e33ff4c88ea7989962864f3285c43b2",
+      "bytes": 40511,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Correction, 1 December 2026: the first seeding also recorded a Drive file for this entry, paired by position; the compliance and style-guide restore fetched those Drive files and showed the pairing was wrong — this file's slot never pointed at a Drive address, and the Drive file belongs to another slot's entry."
+      }
+    },
+    "repo/assets/img/guide/MEME.jpg": {
+      "sha256": "ab615490e539f53e425b980ff7e835d4729e80529ef87a6f5f6823be1d2d8116",
+      "bytes": 88569,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/OFFICE.jpg": {
+      "sha256": "3b13bfe9a63f37a76439d58eaff77b873313265e12f058d413d8d1571f40df81",
+      "bytes": 180364,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Correction, 1 December 2026: the first seeding also recorded a Drive file for this entry, paired by position; the compliance and style-guide restore fetched those Drive files and showed the pairing was wrong — this file's slot never pointed at a Drive address, and the Drive file belongs to another slot's entry."
+      }
+    },
+    "repo/assets/img/guide/QR_DO.png": {
+      "sha256": "53999a09adbd9f9dc5cbb5494465187670d97e7249c3075c083ea5849ffff6ad",
+      "bytes": 14237,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/QR_DONT.png": {
+      "sha256": "874b6a394a1f9376014c976578174c3e22fb577595f6f97923025c3f8ac372eb",
+      "bytes": 7226,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/READ.png": {
+      "sha256": "54ecee573c067083f639cbf3d387872be7714416c95d9dd5d67a147c0b93314b",
+      "bytes": 11864,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/RECAP.png": {
+      "sha256": "cc544f440b8aa951ebe7ab716de462a66ac57698ee05a32b35271fea9e9fc484",
+      "bytes": 2129013,
+      "source": {
+        "kind": "drive",
+        "driveId": "15pzUsZtNgkK-DB-32EpzBpvKrUuC0zJh",
+        "driveName": "RECAP.jpg",
+        "note": "The original for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive); the bundled file is that download, byte for byte."
+      }
+    },
+    "repo/assets/img/guide/RECAP_POST.png": {
+      "sha256": "5d5a47dab0b34d7f6e97ecc5684bc4ccbbfd5f336d11e743b5ecf3f01d6d8fc3",
+      "bytes": 2204900,
+      "source": {
+        "kind": "drive",
+        "driveId": "1EBdpwgphHbhG0tG4amhgS4rXiH1lu9VY",
+        "driveName": "RECAP.png",
+        "note": "The original for the guide's RECAP_POST slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive); the bundled file is that download, byte for byte. The RECAP slots named a different Drive file (15pzUsZtNgkK-DB-32EpzBpvKrUuC0zJh), which is guide/RECAP.png; the 30 November 2026 fix had pointed both slots at RECAP.png, so this slot now has its own bundled file and style-guide.json points at it."
+      }
+    },
+    "repo/assets/img/guide/REV.png": {
+      "sha256": "5c9b23448d52aaec94c0b512b27b848de04f5c93c6f850e2b3e0800ea27fe540",
+      "bytes": 35203,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Correction, 1 December 2026: the first seeding also recorded a Drive file for this entry, paired by position; the compliance and style-guide restore fetched those Drive files and showed the pairing was wrong — this file's slot never pointed at a Drive address, and the Drive file belongs to another slot's entry."
+      }
+    },
+    "repo/assets/img/guide/SAFE.png": {
+      "sha256": "62430845171c9c6c45a40b4e82168762df395866e0ae336edf0d0e319f7ad776",
+      "bytes": 10453,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/TOTE.png": {
+      "sha256": "40686bdf955a58d3610644f78d0b9113ea81de7e8e8aa0ea373456e59b9978ef",
+      "bytes": 84607,
+      "source": {
+        "kind": "drive",
+        "driveId": "1T9IcxRbe6DFBcNyy8QkW5PRN0V8KP8IL",
+        "driveName": "TOTE.png",
+        "note": "The original for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive); the bundled file is that download, byte for byte."
+      }
+    },
+    "repo/assets/img/guide/T_ALUM.jpg": {
+      "sha256": "f30d7dfcd85c5fd874a6e2c636343b289b876a5853f192a914c3f38976fec88f",
+      "bytes": 20813,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/T_CRAFT.jpg": {
+      "sha256": "c0c10e7481bfcae6b5b1e3b43dda85c1c8c212e8415d4f9d51cb4a50ac3703fe",
+      "bytes": 33812,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/T_LEAD.jpg": {
+      "sha256": "398256b979729ace9f4fd4e4c33b232fe635fea5ef78e06f27ce76cfabe0dc21",
+      "bytes": 24884,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/T_PEER.jpg": {
+      "sha256": "2d814895b85b6078ee62c9256e6305376fe4bf87baa859d179d117a46c893459",
+      "bytes": 32202,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/T_RES.jpg": {
+      "sha256": "892c9b99ee69949740462963794fd608b245aed9fda796a76af820da01695ff4",
+      "bytes": 15863,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/T_WORK.jpg": {
+      "sha256": "f4775ea213f0ac98fbf9292795fcca2af2c9487a0595ca814a0c4880b78065f7",
+      "bytes": 26516,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/UP1.jpg": {
+      "sha256": "24a68affbd49c664f10d396eac7e07253175088667d7651f75bdc2deff0b7677",
+      "bytes": 125589,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Correction, 1 December 2026: the first seeding also recorded a Drive file for this entry, paired by position; the compliance and style-guide restore fetched those Drive files and showed the pairing was wrong — this file's slot never pointed at a Drive address, and the Drive file belongs to another slot's entry."
+      }
+    },
+    "repo/assets/img/guide/VOICE.jpg": {
+      "sha256": "37a24a73932b065ce2c64ad31721273d54655356e50cdf1435487109833c9e38",
+      "bytes": 90850,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/guide/WEEK.png": {
+      "sha256": "e056e6202b3facd08e7130f3eab131e0fc4321032de27d28c5180dd6287bfb30",
+      "bytes": 1421583,
+      "source": {
+        "kind": "drive",
+        "driveId": "1UwZ3Wu99d1fUIhAoiZ8H1roEsqNBE3tx",
+        "driveName": "WEEK.png",
+        "note": "The original for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive); the bundled file is that download, byte for byte."
+      }
+    },
+    "repo/assets/img/guide/WORK2.jpg": {
+      "sha256": "bb3beb3ab06dc46c07eed33e694f9ba8906595328aa8b6af927a4631215652c4",
+      "bytes": 101286,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Correction, 1 December 2026: the first seeding also recorded a Drive file for this entry, paired by position; the compliance and style-guide restore fetched those Drive files and showed the pairing was wrong — this file's slot never pointed at a Drive address, and the Drive file belongs to another slot's entry."
+      }
+    },
+    "repo/assets/img/guide/WW1.jpg": {
+      "sha256": "62160dd5db68cfb969b75647be843e59f865e6c79570d8047f808f542df4c22b",
+      "bytes": 204946,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Correction, 1 December 2026: the first seeding also recorded a Drive file for this entry, paired by position; the compliance and style-guide restore fetched those Drive files and showed the pairing was wrong — this file's slot never pointed at a Drive address, and the Drive file belongs to another slot's entry."
+      }
+    },
+    "repo/assets/img/guide/grain.png": {
+      "sha256": "07d28efbd78f038de7bd621cdff5635f798b2bd86ff8aa499c09c0c827fdab40",
+      "bytes": 64962,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/lady-red.png": {
+      "sha256": "a8577ba9c2578407ec24098618b56adbc2e9b511e87d98e58a019e9cbef1ceda",
+      "bytes": 5195,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/musichall-red.png": {
+      "sha256": "2b9fd7c53e79f7058f19862aebffd7ef639430ffcb72a3db19fd5ab77361a861",
+      "bytes": 4721,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/observatory-red.png": {
+      "sha256": "30f09478b555cbf9c5b22d78b51810e48f2a053b4c68ea4b2e89f2b7b0ecf71e",
+      "bytes": 4419,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/photos/area-business.jpg": {
+      "sha256": "e85604626c241f56044fba68e6a6b079797d4cfb363a717528c32dcbe151b5e7",
+      "bytes": 190460,
+      "source": {
+        "kind": "drive",
+        "driveId": "1aCRhMsUqFtAmuLTrUMMT7sg_xZsiKNm7",
+        "driveName": "lillycake.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/area-engagement.jpg": {
+      "sha256": "38445acd1ea520d1b026467caeeff6fce9ac5b73ff0c331e9e54948b664f9c90",
+      "bytes": 68222,
+      "source": {
+        "kind": "drive",
+        "driveId": "1lzNGbSuB5y-ueGEe8VzNJsJKkxkbFL2W",
+        "driveName": "commsbanner.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/area-executive.jpg": {
+      "sha256": "126082b395cbbfb30cac48e4c3ff95684d75c45a53692469a6a0a2087d72d872",
+      "bytes": 279682,
+      "source": {
+        "kind": "drive",
+        "driveId": "1rcLdcI05JQcIEa5qQczD1IRi2zFee4b3",
+        "driveName": "lucyandjosie.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/area-programs.jpg": {
+      "sha256": "11c3553d442a17004f2b1695a9acfe5ca88c50f41083c9ee8cf6123d98484e12",
+      "bytes": 56154,
+      "source": {
+        "kind": "drive",
+        "driveId": "1LvldZG_Td_g08FEunfwEKqIrhmQ-F8C0",
+        "driveName": "programshero.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/area-spill.png": {
+      "sha256": "dbe88e662bb62965bedd0a55c73c0840fd107faf0dc7327d064ceef35713f5ab",
+      "bytes": 116502,
+      "source": {
+        "kind": "repo",
+        "note": "The Badger SPILL card's bundled logo. It was already the original when the other directorate cards were repointed on 30 November 2026, and the restore left it untouched."
+      }
+    },
+    "repo/assets/img/photos/area-wellness.jpg": {
+      "sha256": "f9a08a99d7e442334711de7e97393ec7ed3f8b217e331de9e148ec62c1076c5b",
+      "bytes": 57573,
+      "source": {
+        "kind": "drive",
+        "driveId": "1Sir6JiQtGAAyKZVi1vZCJ7Mwe_nrwK_h",
+        "driveName": "wellnessbanner.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/fig-name-tags.jpg": {
+      "sha256": "3c399758bed13cad63be4dfb13c7024915e6c593daa4e9800b919a8e3eed80f1",
+      "bytes": 236698,
+      "source": {
+        "kind": "drive",
+        "driveId": null,
+        "driveName": null,
+        "note": "Bundled 29 November 2026 (commit 4dfbec48): the file of record is the 21 August 2026 screenshot in the Executive drive's Intranet Images folder. Its Drive file ID was not recorded."
+      }
+    },
+    "repo/assets/img/photos/g1.jpg": {
+      "sha256": "bfa7fb7156ab56bdce851cfdfc938521044c0a180ca35f9d22b7b3c9cf7810d5",
+      "bytes": 145965,
+      "source": {
+        "kind": "drive",
+        "driveId": "1WOl_u6TMxVsRhY2FiiN0XSiHnzqVhe46",
+        "driveName": "Screenshot 2026-08-17 at 10.50.08 AM.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/g2.jpg": {
+      "sha256": "4f7c8198cce70f51f1a44d56bc98c2b961f73c89a0b44dea5a2f9a5cacc188ce",
+      "bytes": 17560,
+      "source": {
+        "kind": "drive",
+        "driveId": "10eiyFwXdKxSN_Fj_B7UvTB44i-2oV7Ql",
+        "driveName": "13.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/g3.jpg": {
+      "sha256": "d8276481fccbd29d39f122b45a4e343abab7e2443397454d0bb03fbbb3d733f3",
+      "bytes": 13380,
+      "source": {
+        "kind": "drive",
+        "driveId": "18YndGvT53UZtD8BuLouPfA6gX-jNbaKu",
+        "driveName": "12.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/g4.jpg": {
+      "sha256": "9511aba6005378bb49620fe1e693a78ce89a9028b3cf0f3e1eb5b8c3198a4891",
+      "bytes": 22550,
+      "source": {
+        "kind": "drive",
+        "driveId": "1G2xsaPQQbtKzqQcmEt1mSiS3NJb4PRYO",
+        "driveName": "11.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/g5.jpg": {
+      "sha256": "b9708a728ab69e1a5fbe5d593450a9b2bb540863cf56666b1b323ef773d47f0e",
+      "bytes": 18222,
+      "source": {
+        "kind": "drive",
+        "driveId": "10j0gISImHh7W6UJNwEYQ8UKp6wz6kL-0",
+        "driveName": "10.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/g6.jpg": {
+      "sha256": "463869cc63c4c43bac62c0bdad959cdf6419774e9210c83afa7d94666a722495",
+      "bytes": 19466,
+      "source": {
+        "kind": "drive",
+        "driveId": "1_iq2gq0JnUT6J8f_JqoYoViaOX9kmzge",
+        "driveName": "9.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/hero-bracelets.jpg": {
+      "sha256": "344797be077504a2528486f6fe6a587258b51e2182d095100dd5d8d6cc654a48",
+      "bytes": 67309,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/photos/hero-craftnight.jpg": {
+      "sha256": "db1ab9c672c984412fdf89762a8668d497b928d9f9e999f115d890ecbf640c96",
+      "bytes": 339286,
+      "source": {
+        "kind": "drive",
+        "driveId": "1eVuiid9Z-G8ukB4jgGyy4Vp-HaI6w5wu",
+        "driveName": "Screenshot 2026-08-21 at 11.15.56 AM.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/hero-hub.jpg": {
+      "sha256": "ff317fce53d715d671ce5cb059c758f6d05a3b2472cc743b61e596dee772c105",
+      "bytes": 373966,
+      "source": {
+        "kind": "drive",
+        "driveId": "10y0pTom51YMXnCnILmoVZvo__gaZjT-L",
+        "driveName": "homebanner.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/lead-engagement.jpg": {
+      "sha256": "cc411bedf55582ba645923e4418f71fec9eca8f74cdbe6fd856c8e020c5d3bcd",
+      "bytes": 272439,
+      "source": {
+        "kind": "drive",
+        "driveId": "1XD_4QsiwwkaKXtr_Asqw86o7BSNtNOLE",
+        "driveName": "IMG_0998.JPG",
+        "note": "A chosen replacement, approved by Nicholas's tap 03:09 CST 30 November 2026: the slot's original Drive file (1waZ8s5FdNkj5ciFHMtHU6nxsZAZckSCE) is deleted, so this photograph from the Engagement library was picked for the slot and cropped to the card's shape."
+      }
+    },
+    "repo/assets/img/photos/mod-communications.jpg": {
+      "sha256": "a20b6fcc1c8690774475634d1ab64e88513cacb2509e6db744c3dacbd8e3ade7",
+      "bytes": 180503,
+      "source": {
+        "kind": "drive",
+        "driveId": "1G2FUDswnV8C8llRUs1CFNb7rSDWcMKVk",
+        "driveName": "Screenshot 2026-08-21 at 10.38.13 AM.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/mod-documentation.jpg": {
+      "sha256": "519428e381d0faed569eaa54237a9a1129b2d93440728d9ec7508c79c9835ad8",
+      "bytes": 255878,
+      "source": {
+        "kind": "drive",
+        "driveId": "1aAMUP7v4iOKmii6wrevxC46slmH1EG-8",
+        "driveName": "Screenshot 2026-08-21 at 10.39.46 AM.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/mod-eligibility.jpg": {
+      "sha256": "7dabe5bb05673101fa1dd23c434859dc19771b7b7c021bc60ccba1267890ecad",
+      "bytes": 158737,
+      "source": {
+        "kind": "drive",
+        "driveId": "1Hi626aNbFMhrd4rRZ7ZWFo6Bhs5s6sum",
+        "driveName": "Screenshot 2026-08-21 at 10.21.13 AM.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/mod-overview.jpg": {
+      "sha256": "f602b911b3caff3a8c23fd049be084650bb2df818283086aa098be7bf10d644f",
+      "bytes": 220732,
+      "source": {
+        "kind": "drive",
+        "driveId": "1o5_U1GJj_NGzQuCDoFPN7chhawlmWQbZ",
+        "driveName": "Screenshot 2026-08-21 at 10.37.01 AM.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/mod-payroll.jpg": {
+      "sha256": "2e69d6af23500ec29ee7c4cc17a8f1d9c5f9513f288fef318382e0d329a18c65",
+      "bytes": 380455,
+      "source": {
+        "kind": "drive",
+        "driveId": "1eUXk5r8Yvm5pbJ4olvy91gryUtpXhdAH",
+        "driveName": "Screenshot 2026-08-21 at 10.38.31 AM.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/mod-programming.jpg": {
+      "sha256": "e7ebee0c0760e6bebc8a413a17a886ba9c932faafd800569e29d50f3f1b2dab9",
+      "bytes": 234877,
+      "source": {
+        "kind": "drive",
+        "driveId": "1afejSls7gKwq5LIDi-DlByjBWT7bHvTC",
+        "driveName": "Screenshot 2026-08-21 at 10.36.17 AM.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/mod-reporting.jpg": {
+      "sha256": "db1ab9c672c984412fdf89762a8668d497b928d9f9e999f115d890ecbf640c96",
+      "bytes": 339286,
+      "source": {
+        "kind": "drive",
+        "driveId": "1eVuiid9Z-G8ukB4jgGyy4Vp-HaI6w5wu",
+        "driveName": "Screenshot 2026-08-21 at 11.15.56 AM.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/photos/mod-space.jpg": {
+      "sha256": "cbb14cc21172ee335403f87e86ca729c418022a1b9eb47daaedee4a843f43c18",
+      "bytes": 180646,
+      "source": {
+        "kind": "drive",
+        "driveId": "1NB7H084miOIBgStFyUBNAPO-wM528IPW",
+        "driveName": "Screenshot 2026-08-21 at 11.14.36 AM.png",
+        "note": "The original photograph for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted PNG to JPG at native size. The bytes recorded here are the bundled JPG's."
+      }
+    },
+    "repo/assets/img/redgym-red.png": {
+      "sha256": "4d42ce3c72ec3fc1eed4544400a2735e38cab2029c916f95cea8eba7b19fc08c",
+      "bytes": 4933,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/sciencehall-red.png": {
+      "sha256": "e51242c116e828c902531d0841a92ed25b9a65bc9ceaca0fd08fc6a9989c4f33",
+      "bytes": 6165,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/skills/DOGS.jpg": {
+      "sha256": "bd83b7299e91462b56c45c9f1330dae7b64dadb59cb44ced7c7d261379914c51",
+      "bytes": 77568,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/skills/READ.webp": {
+      "sha256": "7ada0ff056c6f1daaeb2d87a499cac3ba7c7c9608d858429ba70ae63700308ae",
+      "bytes": 4130,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/SAFE.webp": {
+      "sha256": "8d11498c9802843f208f0ceb07aaf8c4daf11abc1ddb177a82e014df3cff7c7e",
+      "bytes": 2498,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/STICKER.jpg": {
+      "sha256": "2c4b80b1ccf1ac9325b1314f1d7103e7367139062924a78184fbb26ba3b28ff7",
+      "bytes": 117208,
+      "source": {
+        "kind": "drive",
+        "driveId": "1nhk7cuBPVz0EbZhq3p3x_T5kUPxBxHG6",
+        "driveName": "STICKER.jpg",
+        "note": "The original for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive); the bundled file is that download, byte for byte."
+      }
+    },
+    "repo/assets/img/skills/T_CRAFT.jpg": {
+      "sha256": "5b48b4af05cc70200ebdc96bf60e31da5ac719f0cb0d67d5cc2cde09b80c9fe7",
+      "bytes": 27795,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/skills/WEEK.jpg": {
+      "sha256": "73131250344811781779460b5482fa5681081bf6668df5445216e2293f213b97",
+      "bytes": 67439,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/skills/WORK2.jpg": {
+      "sha256": "a6f355435efd65944b749936d5637314cf751f0b099a2c066e0fa2c501db5548",
+      "bytes": 69569,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/skills/accessibility.webp": {
+      "sha256": "2d748b9ff26433bacd258ab58fe2cbc7328d02afec76d6a0f4d704f477ee2b9b",
+      "bytes": 48088,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/apps.webp": {
+      "sha256": "6b81721d60bad207e43f468f877bb622fc38d77628a4e28f8c86c8bdbe8c2cfe",
+      "bytes": 41528,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/artist.webp": {
+      "sha256": "27fc986c019d0eed0e0c3b486d4b175086f80ea99aad2d680d41cba44454da6e",
+      "bytes": 41578,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/asm.webp": {
+      "sha256": "6acd817a5feac3526ff41dbd1bad2df50962cad288dbb70b94948a29c2a3ed5e",
+      "bytes": 295984,
+      "source": {
+        "kind": "drive",
+        "driveId": "1IzccnMLwCnQP0h5x1Ul42ddwHlCGWSK2",
+        "driveName": "ASM.jpg",
+        "note": "The original for this slot, restored 1 December 2026: downloaded at full quality from this Drive file (Executive shared drive) and converted JPG to PNG at native size to match the bundled file's name. The bytes recorded here are the bundled PNG's. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/bgremover.webp": {
+      "sha256": "54fe73f7f2644b7d481a9c1f708c9596aa8ed62f8a65be0ecb3162749fd8bf61",
+      "bytes": 45060,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/brandkit.webp": {
+      "sha256": "08e3e41a80864ef808b1e026509055d48bbbaf315b994d3414ddd78956ce0c98",
+      "bytes": 36792,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/brandtemplates.webp": {
+      "sha256": "3ba05cdb2e1ffde7eccfb3e3fe4111b3e2d09dac2dd3aa9f2b239f789dc274fe",
+      "bytes": 37878,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/colors.webp": {
+      "sha256": "8ba77a14f719e7a4aa8d51296bb7dfda6dd566e5d9edba50bd9cea44613938ca",
+      "bytes": 42818,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/corners.webp": {
+      "sha256": "8132d045cfaf5da1fe2704afad50cd2e5bf1414be652389105947af953fde6a0",
+      "bytes": 22642,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/duotone.webp": {
+      "sha256": "42e73f922bfca02d6dd226f6a38c68f47511cf0529a58c0a2091f090c3031b95",
+      "bytes": 28232,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/editphoto.webp": {
+      "sha256": "a33a6db5e75cc71ce424475a5ea26a0cdcae7c682a59b979a32e686c9c080466",
+      "bytes": 30604,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/eraser.webp": {
+      "sha256": "3c4d93159db6877cda3b87efef443f9a0bad2518de0960d114473a60e9b7efb1",
+      "bytes": 34794,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/fonts.webp": {
+      "sha256": "f05199cf4dbb84b8e8c4efb5b742e18c6541c6c6ecac681805ad5b0cc9b64da0",
+      "bytes": 43470,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/fontweight.webp": {
+      "sha256": "5f126f40206d87daa1abcd497add37d6e85deb2a5f8941d9619927bc34475c47",
+      "bytes": 34918,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/frames.webp": {
+      "sha256": "ed6ffb6e9ecc8a84847f32b65d28dc4bb705b6a4bc74b5da59fac21d8e26ce30",
+      "bytes": 31838,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/gdrive.webp": {
+      "sha256": "45640d9ebc92919a7fba2c826e20cdf9814caac6f4bfa07d7aae6be04dc89d04",
+      "bytes": 22770,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/outline.webp": {
+      "sha256": "3de4db010058a68f239045169437173e75200c6323c85be79b4c30d0a664aa6c",
+      "bytes": 40042,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/position.webp": {
+      "sha256": "8657a996b793a0825ac63fc62eed3891d55891d5dc113e99145ebd70b2fbdafe",
+      "bytes": 36612,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/qrcustomize.webp": {
+      "sha256": "6d49bc4ace6eb6a9f5fcca1a06eb64ced8f8693f2d57e8469d12eb5995710c0d",
+      "bytes": 21186,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/resize.webp": {
+      "sha256": "920e11a044eb257aba3061441df894cb61d4e2d9323ea4d9d07763c8a4e3fb1b",
+      "bytes": 43714,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/shapeeffects.webp": {
+      "sha256": "ca23ef9b44bfc3da0066338a7c754685022f2de0747d4ec19b91143a6a556721",
+      "bytes": 33268,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/size.webp": {
+      "sha256": "602c7ff4a5de5cd2428b5abe865a898d3fb4cab6666375426cb8912c79eac8be",
+      "bytes": 7886,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/strokes.webp": {
+      "sha256": "58abfc0bef602d8a88fdf1d6631794aa10092457e79134e5b19c2401ab8997d1",
+      "bytes": 40106,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/texteffects.webp": {
+      "sha256": "b3fccfdaebe3ef9b0b35d6951e2b8fc1ba7eac182f11f82f3b646f76c9636803",
+      "bytes": 38208,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/transparency.webp": {
+      "sha256": "128090552438b67b3315e676a3cb931cf2239641db2da9f7c2f9b18d3ab00218",
+      "bytes": 19046,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/waves.webp": {
+      "sha256": "654f3b2856d013d10abaa051ef09c578b1d2f8b01452a6d5ce5b8b2e3abd53f4",
+      "bytes": 52088,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026. Converted from PNG to lossless WebP on 10 December 2026 (Connect audit set F8, card Q-1033); the WebP bytes decode pixel-identically to the PNG bytes previously recorded here."
+      }
+    },
+    "repo/assets/img/skills/work-dropin.jpg": {
+      "sha256": "e3df3f4ed9b7c81961f5f750dba0ea1ca787b5daf2e1c68c6f5b34fc690677b9",
+      "bytes": 73531,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/skills/work-hoofers.jpg": {
+      "sha256": "bc770fcd19eb3c6574f87c928ba47c0e4d95061af2b30777d41d93a60844d106",
+      "bytes": 18165,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/skills/work-openhouse.jpg": {
+      "sha256": "b7c9598a98263890916690e97ed3f27c6c476d3070b1fc8a9cc9e52fd312cda8",
+      "bytes": 79317,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/skills/work-peergroup.jpg": {
+      "sha256": "e5f5193d9ce86c9c5ee865edeea78709da835051c40b2c1da9c13331f40d94ce",
+      "bytes": 70316,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/skills/work-programs.jpg": {
+      "sha256": "c61dd151435bbaf8be3f7ff3b4ab14ea6fc88c8431a2defa75269ed5c5407a70",
+      "bytes": 59971,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/skills/work-uhs.jpg": {
+      "sha256": "6943bf92f5316fbf65995e023888fbc53914ab59f0344396e934eadcc59bc491",
+      "bytes": 68789,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/skills/work-welcomeback.jpg": {
+      "sha256": "68bda440a4cff97befa76ae0ace455003dca8c10413b04aa7a03f62a230a3b25",
+      "bytes": 29065,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/skills/work-wiscwelcome.jpg": {
+      "sha256": "ec9b190a34e9c8133a63fc02b75a37989a18a013910f5e809ae3285dfa0ac05d",
+      "bytes": 57746,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/spill-logo-wide.png": {
+      "sha256": "0d87768c373e6707c085cbb7c3d2daf612a0e3fd0ac8073af1af9a77c1a4e9da",
+      "bytes": 169711,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/spill-logo.png": {
+      "sha256": "4b054424a60421444554cd2cbeb204765549c3d4d24c32a9fa515af2b2452167",
+      "bytes": 102513,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/union-red.png": {
+      "sha256": "c84ebf63f68b666335c3bd97dfae942f7b07e60ec4150d826be49af7b91d53be",
+      "bytes": 5686,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    },
+    "repo/assets/img/union-white.png": {
+      "sha256": "8434b02776dcd9ab4b6735d9a602f4de0250b73a781a92e06cf9439a20661c02",
+      "bytes": 4719,
+      "source": {
+        "kind": "repo",
+        "note": "In-repo artwork; no external source. Recorded at this manifest's first seeding, 1 December 2026."
+      }
+    }
+  }
+}

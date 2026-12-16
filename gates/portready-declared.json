@@ -1,0 +1,325 @@
+{
+ "note": "Every address gates/portready.mjs treats as declared, and why. The gate reads this file; its own source carries no addresses, which is the rule it exists to enforce. An address in repo/ that is not here and not derived from the contact registry or ops/resource-addresses.json still fires. This narrows the gate, it does not switch it off.",
+ "forkNote": "FORKING THIS SYSTEM: every entry below belongs to Badger Supports and is wrong for another organisation. Replace the groups with your own; keep the shape, keep a reason on every group, and never widen a rule to make a finding go away. The gate's job is catching real personal data in a repository that goes public once pushed.",
+ "gate": "gates/portready.mjs",
+ "groups": [
+  {
+   "kind": "demo",
+   "label": "the fictional seed",
+   "reason": "Invented people. The real roster was replaced with invented names on 27 July 2026; these are the names that survived that swap. Adding a name here is a deliberate act, and it should be.",
+   "addresses": [
+    "aubreyrasm@wisc.edu",
+    "bellamysand@wisc.edu",
+    "billieduff@wisc.edu",
+    "blairholl@wisc.edu",
+    "cassidythib@wisc.edu",
+    "dallasunde@wisc.edu",
+    "devonibar@wisc.edu",
+    "elleryvasq@wisc.edu",
+    "emersonfair@wisc.edu",
+    "finleywhit@wisc.edu",
+    "galexion@wisc.edu",
+    "harperjarv@wisc.edu",
+    "hollisyarb@wisc.edu",
+    "indigozele@wisc.edu",
+    "jamieashf@wisc.edu",
+    "kaikowa@wisc.edu",
+    "keatonbeau@wisc.edu",
+    "lennoxcard@wisc.edu",
+    "marindela@wisc.edu",
+    "marlowebren@wisc.edu",
+    "nicoever@wisc.edu",
+    "noorlind@wisc.edu",
+    "oakleyfont@wisc.edu",
+    "peytongall@wisc.edu",
+    "quinnelli@wisc.edu",
+    "reesehart@wisc.edu",
+    "robinalva@wisc.edu",
+    "rowangrim@wisc.edu",
+    "sagemore@wisc.edu",
+    "sashacast@wisc.edu",
+    "shilohisle@wisc.edu",
+    "tamsinjuni@wisc.edu",
+    "tealnaka@wisc.edu",
+    "tperson@wisc.edu",
+    "valeking@wisc.edu",
+    "vesperokon@wisc.edu",
+    "wilderlark@wisc.edu",
+    "wrenpemb@wisc.edu",
+    "zoraquin@wisc.edu"
+   ]
+  },
+  {
+   "kind": "demo",
+   "label": "Badger SPILL, 24 August 2026",
+   "reason": "Eight more, invented the same way and checked against the roster the same way: five coordinators and leadership, three Student Supporters. None is a real person's, and no real Student Supporter's address is in this repo.",
+   "addresses": [
+    "rosalindok@wisc.edu",
+    "theomarch@wisc.edu",
+    "ninaberg@wisc.edu",
+    "jonaskell@wisc.edu",
+    "priyavenk@wisc.edu",
+    "aoifedonn@wisc.edu",
+    "malikferr@wisc.edu",
+    "junehallo@wisc.edu"
+   ]
+  },
+  {
+   "kind": "demo",
+   "label": "the Alumni Advisor, 4 September 2026",
+   "reason": "Invented the same way as the rest, added in the same edit that gave the post an address of its own: the seed had been declaring it under the Executive Director's key, so a second person existed in the file with no address of their own.",
+   "addresses": [
+    "yarrowmerc@wisc.edu"
+   ]
+  },
+  {
+   "kind": "demo",
+   "label": "the three the suites sign in as",
+   "reason": "Fixture accounts the check suites authenticate with. Not people.",
+   "addresses": [
+    "director@wisc.edu",
+    "demo@wisc.edu",
+    "volunteer@wisc.edu"
+   ]
+  },
+  {
+   "kind": "org",
+   "label": "role addresses the organisation publishes itself",
+   "reason": "Not a person. A role address on the organisation's own domain is the only kind that may appear in a file that goes public. hello@ is the general inbox in the footer of his intranet emails of August 2026, kept in the footer of the intranet's own emails (WELCOME-EMAIL, 9 Oct 2026). sinn@ is in this table on a different footing, recorded here so the declaration is honest: it is a person's account on the organisation's domain, and it appears in the code because the Web Administrator designation is pinned to that one account (WEB-ADMIN-TIER, 14 November 2026) — the pin cannot be enforced without naming it.",
+   "addresses": [
+    "directors@badgersupports.org",
+    "nicholas@badgersupports.org",
+    "sinn@badgersupports.org",
+    "accessibility@badgersupports.org",
+    "admin@badgersupports.org",
+    "hello@badgersupports.org"
+   ]
+  },
+  {
+   "kind": "org",
+   "label": "the newsletter archive mailing lists, 21 November 2026",
+   "reason": "The two Google Groups list addresses the Announcements & Newsletters archive imports from. Organisational list addresses, published to the membership the lists serve; the Mock seed names which list each demo entry came through (NL-1).",
+   "addresses": [
+    "leaders-badgersupports@g-groups.wisc.edu",
+    "staff-badgersupports@g-groups.wisc.edu"
+   ]
+  },
+  {
+   "kind": "placeholder",
+   "label": "placeholders",
+   "reason": "Addresses that are placeholders by construction — example.org and .invalid are reserved by RFC 2606 precisely so they can never resolve and can never belong to anyone — plus two typed into forms by the import tests, and the goals template's example row (GOAL_EXAMPLE_EMAIL in repo/assets/js/app.js, 7 Oct 2026), which the paste box skips by that address, so it never becomes anybody's goal. And the two invented senders on the Mock's demo public-website forms (Website Forms, 20 Oct 2026), moved from example.edu, which RFC 2606 does not reserve, to example.org on 21 Oct 2026. And three more invented the same way for the Mock's demo volunteer application, recommendation letter and email-list sign-up (Application Forms, 24 Oct 2026). And one more invented the same way for the Mock's demo roster email sample (evRosterSampleM in repo/assets/js/app.js, Event Sign-Ups, 16 Nov 2026), declared at the pass-5 assembly.",
+   "addresses": [
+    "you@wisc.edu",
+    "you@example.org",
+    "verify.one@wisc.edu",
+    "example@wisc.edu",
+    "riley.example@example.org",
+    "sam.placeholder@example.org",
+    "casey.referee@example.org",
+    "jordan.sample@example.org",
+    "taylor.example@example.org",
+    "mina@example.org"
+   ]
+  },
+  {
+   "kind": "placeholder",
+   "label": "the Mail Center's preview person, 12 November 2026",
+   "reason": "The fictional person and applicant the Mail Center's template previews are drawn for (MC_SAMPLE_PERSON / MC_SAMPLE_APP in the mail preview, both halves). example.org is the reserved, never-deliverable example domain; the address belongs to nobody and a preview is never sent.",
+   "addresses": [
+    "fictional@example.org"
+   ]
+  },
+  {
+   "kind": "org",
+   "label": "weekly meeting leads and training-plan additions",
+   "reason": "The organisation’s own team addresses in the roles Connect itself shows every member: the weekly meeting leads (netlify/actions/events.mjs, repo/assets/js/app.js) and the people named as additions in the training plan (repo/modules/training.json). Baked in from the production values at the owner’s direction, 28 November 2026.",
+   "addresses": [
+    "mmgagliardi@wisc.edu",
+    "ljheideman@wisc.edu",
+    "lschmaling@wisc.edu",
+    "lrmartin3@wisc.edu",
+    "epmorse@wisc.edu",
+    "lkaras@wisc.edu",
+    "gdelfrate@wisc.edu",
+    "hmolson4@wisc.edu",
+    "egardner5@wisc.edu",
+    "jmlee38@wisc.edu"
+   ]
+  }
+ ],
+ "publicContacts": [
+  {
+   "address": "employee.access@wisc.edu",
+   "reason": "Employee Disability Resources office line, published by UW"
+  },
+  {
+   "address": "angel.cartagena@wisc.edu",
+   "reason": "Divisional Disability Representative for VCSA — in the author’s deck and UW-published"
+  },
+  {
+   "address": "valerie.donovan@wisc.edu",
+   "reason": "campus reporting contact transcribed from the public site"
+  },
+  {
+   "address": "survivorservices@uhs.wisc.edu",
+   "reason": "UHS Survivor Services’ own departmental address — arrived with the Phase 8 resource import, inside the description the workbook transcribed from UHS. Checked on uhs.wisc.edu/survivor-services 28 July 2026: UHS publishes it themselves, and it is a role address, not a person’s"
+  },
+  {
+   "address": "hiring@badgersupports.org",
+   "reason": "Badger Supports' own hiring contact, published on the Leadership Onboarding form page (repo/onboarding.html) and named in its missing-information email — joining, staff and volunteer questions route there (Nicholas's ruling, 16 November 2026). A role address, not a person's."
+  },
+  {
+   "address": "request@asm.wisc.edu",
+   "reason": "ASM's published accommodation contact, in the standard grant line the Brand & Style Guide's Compliance section carries (style guide merge, 23 November 2026). A role address ASM publishes itself, already public on the standalone guide."
+  },
+  {
+   "address": "accommodations@recwell.wisc.edu",
+   "reason": "Published contact address of Rec Well Accessibility and Accommodation Requests, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "admissions@grad.wisc.edu",
+   "reason": "Published contact address of The Graduate School, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "ambassadors@hoofers.org",
+   "reason": "Published contact address of Hoofer Ambassadors Access Fund, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "apidasc@studentaffairs.wisc.edu",
+   "reason": "Published contact address of Asian Pacific Islander Desi American (APIDA) Student Center, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "bcc@studentaffairs.wisc.edu",
+   "reason": "Published contact address of Black Cultural Center, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "boxoffice@union.wisc.edu",
+   "reason": "Published contact address of Wisconsin Union Theater student tickets, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "ccas@ccas.wisc.edu",
+   "reason": "Published contact address of Advising if you have no major yet (CCAS), carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "clc@chem.wisc.edu",
+   "reason": "Published contact address of Chemistry Learning Center, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "clp@doit.wisc.edu",
+   "reason": "Published contact address of Computer Lending Program, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "eblingreserves@hsl.wisc.edu",
+   "reason": "Published contact address of Ebling Library Course Reserves, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "facilitator@datascience.wisc.edu",
+   "reason": "Published contact address of Data Science Help Desk and Facilitation, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "finaid@finaid.wisc.edu",
+   "reason": "Published contact address of Financial Aid Advising, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "graaskamp@wsb.wisc.edu",
+   "reason": "Published contact address of Graaskamp Real Estate Tutoring, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "information@prelaw.wisc.edu",
+   "reason": "Published contact address of Center for Pre-Law Advising, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "isc@studentaffairs.wisc.edu",
+   "reason": "Published contact address of Indigenous Student Center, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "jay.king@wisc.edu",
+   "reason": "Published contact address of Find Your People, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "lcc@studentaffairs.wisc.edu",
+   "reason": "Published contact address of Latine Cultural Center, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "lessons@hooferriding.org",
+   "reason": "Published contact address of Hoofer Riding Club, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "mcnair.scholars@wisc.edu",
+   "reason": "Published contact address of Ronald E. McNair Scholars Program, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "mhs-outreach@uhs.wisc.edu",
+   "reason": "Published contact address of Thrive Workshops, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "onwisconsin@admissions.wisc.edu",
+   "reason": "Published contact address of Coming back after time away, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "openairrd@gmail.com",
+   "reason": "Published contact address of Recovery Dharma Madison, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "openseat@asm.wisc.edu",
+   "reason": "Published contact address of The Open Seat, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "questions@prehealth.wisc.edu",
+   "reason": "Published contact address of Center for Pre-Health Advising, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "rosa@law.wisc.edu",
+   "reason": "Published contact address of Restraining Order & Survivor Advocacy Clinic, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "suicideprevention@uhs.wisc.edu",
+   "reason": "Published contact address of Suicide Prevention and Mental Health Promotion, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "wcenter@writing.wisc.edu",
+   "reason": "Published contact address of Writing Center, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  },
+  {
+   "address": "wif@office365.wisc.edu",
+   "reason": "Published contact address of Wisconsin Idea Fellowship, carried in the resource catalog's own text. Baked in from the production catalog, 28 November 2026."
+  }
+ ],
+ "publicContactsNote": "Named campus staff and office lines whose address the institution publishes itself. Transcribed from the compliance deck and the public site; removing them would make the page wrong. Each one was checked against the publisher on the date in its reason.",
+ "trainingAddresses": [
+  {
+   "address": "report-spam@doit.wisc.edu",
+   "reason": "REAL, and the university’s own: UW-Madison’s published address for forwarding a suspicious message, on it.wisc.edu/learn/learn-how-to-recognize-and-report-phishing/ (checked 8 August 2026). The training is required to teach it"
+  },
+  {
+   "address": "officedesk.mail119@bk.ru",
+   "reason": "FICTIONAL — the invented sender of exercise 1. bk.ru is a real free-webmail host and is the lesson; the local part is invented and is nobody’s"
+  },
+  {
+   "address": "priya.venkatesan.bsupports@gmail.com",
+   "reason": "FICTIONAL — the invented sender of exercises 2 and 6, impersonating an invented advisor"
+  },
+  {
+   "address": "priya.venkatesan@wisc.edu",
+   "reason": "FICTIONAL — the fictional Alumni Advisor’s known address, established in the scenario text itself — sheet note 4, ruled 3 Sep 2026"
+  },
+  {
+   "address": "nadiapetr@wisc.edu",
+   "reason": "FICTIONAL — an invented Director of Business Development, the genuine sender in the one exercise that is legitimate. Follows the demo seed’s own naming convention so it reads as part of the site’s fictional world rather than as anyone’s NetID"
+  },
+  {
+   "address": "rosavill@wisc.edu",
+   "reason": "FICTIONAL — an invented Faculty Advisor whose account exercise 5 treats as stolen, which is the point of that exercise. Same invented naming convention"
+  },
+  {
+   "address": "g.merrifield@northsprig-print.com",
+   "reason": "FICTIONAL — an invented vendor contact. northsprig-print.com is an invented domain, never rendered as a link"
+  },
+  {
+   "address": "accounts@northsprig-billing.net",
+   "reason": "FICTIONAL — the invented reply-to on the same exercise, at a second invented domain. The mismatch between the two is what the exercise teaches"
+  }
+ ],
+ "trainingAddressesNote": "The phishing training's addresses. One is REAL and the university's own — the module is required to teach it. The rest are fictional and belong to nobody; they exist only as the content of the exercises. A fixed, authored set, not a generated library: change the fiction and the gate fires again, which is the behaviour worth having.",
+ "_removed_20260916": "GATES-21. Four declared addresses appear NOWHERE in the corpus this gate walks — all of repo/ plus the non-calibration files in gates/ — so they declared nothing. A declaration that matches no address is the mirror of the rule at the top of this file: an address with no reason beside it is not allowlisted, and a reason with no address beside it is not a decision, it is a record of a tree that has moved. Removing them makes the gate STRICTER, never looser: if any of these ever appears in the repo again it fires as undeclared, a human looks at it, and re-declaring costs one line — which is the behaviour this file was built for. Their reasons are kept here verbatim so re-declaring needs no research: test@wisc.edu (placeholder, placeholders) — Addresses that are placeholders by construction — example.org and .invalid are reserved by RFC 2606 precisely so they can never resolve and can never belong to anyone — plus two typed into forms by the import tests. || director.a@example.invalid (placeholder, placeholders) — Addresses that are placeholders by construction — example.org and .invalid are reserved by RFC 2606 precisely so they can never resolve and can never belong to anyone — plus two typed into forms by the import tests. || uwprivacy@wisc.edu (publicContacts) — UW privacy office, published || priya@badgersupports.org (trainingAddresses) — FICTIONAL — the invented Alumni Advisor’s own address inside the fiction, named in the explanation of exercise 1 so the reader can see what the real one would have looked like. No such mailbox exists and no real person holds it || Kept honest from here by the declared-row assertion in gates/portready.mjs, which runs at TIER 1 and prints `N of M declared addresses appear in the corpus` on every run, so a clean line is a measurement rather than a silence."
+}

@@ -1,0 +1,81 @@
+{
+  "_why": "ONE list, run by BOTH halves. netlify/lib/fields.mjs and the port in repo/assets/js/app.js each read every row below and must produce the same answer. ops/p2_registry.mjs runs the backend against it; ops/_probe_rosterimport.mjs runs the browser against it. A copy nothing compares is the defect this project has paid for four times; a copy something compares is a port.",
+  "_added": "31 July 2026, with the demo roster import and the bare-year rule.",
+
+  "term": [
+    ["Spring 2028", "Spring 2028"],
+    ["spring 2028", "Spring 2028"],
+    ["SPRING 2028", "Spring 2028"],
+    ["  Spring   2028 ", "Spring 2028"],
+    ["spring2028", "Spring 2028"],
+    ["Spring-2028", "Spring 2028"],
+    ["2027", "Spring 2027"],
+    ["'27", "Spring 2027"],
+    ["Fall 27", "Fall 2027"],
+    ["2029 spring", "Spring 2029"],
+    ["May 2027", "Spring 2027"],
+    ["Spring of 2027 (Master's)", "Spring 2027"],
+    ["2029, May", "Spring 2029"],
+    ["Fall 2026", "Fall 2026"],
+    ["December 2026", "Fall 2026"],
+    ["12/2026", "Fall 2026"],
+    ["5/2028", "Spring 2028"],
+    ["Summer 2027", "Summer 2027"],
+    ["Winter 2027", "Winter 2027"],
+    ["Spring", "Spring"],
+    ["N/A", ""],
+    ["ERROR: No onboarding email match for [x@wisc.edu]", ""],
+    ["", ""]
+  ],
+
+  "phone": [
+    ["(414)-758-5306", "(414) 758-5306"],
+    ["9525295124", "(952) 529-5124"],
+    ["608-751-6168", "(608) 751-6168"],
+    ["1-608-751-6168", "(608) 751-6168"],
+    ["608.555.0192", "(608) 555-0192"],
+    ["60850177663", "60850177663"],
+    ["N/A", ""]
+  ],
+
+  "slot": [
+    ["01 ed", "01 ED"],
+    ["10i pf", "10I PF"],
+    ["  v&od ", "V&OD"],
+    ["N/A", ""]
+  ],
+
+  "training": [
+    ["Yes", "done"],
+    ["TRUE", "done"],
+    ["completed", "done"],
+    ["No", "todo"],
+    ["Needs training", "todo"],
+    ["Not required", "excused"],
+    ["exempt", "excused"],
+    ["", "blank"],
+    ["-", "blank"]
+  ],
+
+  "tier": [
+    ["member", "member"],
+    ["Director", "director"],
+    ["SUPER", "super"],
+    ["TRUE", "director"],
+    ["FALSE", "member"],
+    ["wizard", ""]
+  ],
+
+  "blank": [
+    ["N/A", true],
+    ["n/a", true],
+    ["None", true],
+    ["#N/A", true],
+    ["  ", true],
+    ["-", true],
+    ["tbd", true],
+    ["ERROR: No onboarding email match for [x@wisc.edu]", true],
+    ["Spring 2028", false],
+    ["0", false]
+  ]
+}

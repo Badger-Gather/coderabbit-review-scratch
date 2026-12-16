@@ -1,0 +1,102 @@
+{
+  "_comment": [
+    "Figures this project has repeatedly got wrong. honest.mjs re-measures each one from source",
+    "on every run and reports a document that states a different number. A figure without a date",
+    "and a machine is not a figure; both are required fields here.",
+    "",
+    "`value` is what honest.mjs re-derives and compares against. `staleValues` are numbers known",
+    "to be wrong that must not reappear in any document — that is what makes this a ratchet",
+    "rather than a snapshot."
+  ],
+  "machine": "laptop (macOS) for the figures re-measured 6 Oct 2026; each figure names its own date and machine",
+  "recorded": "2026-10-06",
+  "figures": [
+    {
+      "id": "action_count",
+      "what": "actions in the router's ROUTES table",
+      "value": 189,
+      "staleValues": [
+        54,
+        60,
+        62,
+        118,
+        119,
+        "fifty-four",
+        "sixty",
+        132
+      ],
+      "derivedFrom": "gates/honest.mjs H7e's enumeration of netlify/functions/api.mjs and its route tables, 6 Oct 2026: 189, the same total MAP.md prints (SWP-18). Earlier: 132 on 2 October 2026 — netlify/functions/api.mjs ROUTES, 2 October 2026 — the eight inline plus contentRoutes, peopleRoutes, trainingRoutes, eventRoutes, usageRoutes and goalRoutes; MAP.md prints the measured total on every rebuild",
+      "pattern": "\\b__N__[-\\s]?actions?\\b|\\bactions?\\D{0,12}\\b__N__\\b|\\b__N__[-\\s]?action\\b"
+    },
+    {
+      "id": "tier_count",
+      "what": "how many tiers the router recognises",
+      "value": 5,
+      "staleValues": [
+        4
+      ],
+      "derivedFrom": "netlify/functions/api.mjs — public, user, admin, area, super",
+      "note": "api.mjs's own comment listed four for weeks, omitting `area`.",
+      "pattern": "\\b__N__\\s+tiers?\\b|tiers?\\D{0,8}__N__\\b"
+    },
+    {
+      "id": "coverage_uncovered",
+      "what": "uncovered strings on a freshly extracted tree",
+      "value": 407,
+      "staleValues": [
+        101,
+        151,
+        234,
+        236,
+        455,
+        527
+      ],
+      "derivedFrom": "gates/coverage.mjs as ops/check.mjs runs it, 6 Oct 2026, laptop: 407, equal to gates/coverage-baseline.json (SWP-18). Earlier: 2 October 2026, laptop, with the staff-goals port: app.js 287 + backend 166 + index.html 2 = 455.",
+      "note": "236 and 234 are stale: both were July figures the tree never matched after 1 August (288 at 22ee3e1, 543 at af97c9f), and the baseline was re-cut to 527 on 16 September 2026 — see gates/coverage-baseline.json. 151 is now stale for the same reason 101 was, one step further on. 101 was taken while repo/apps-script/Code.gs existed and 37 of the 101 lived there. 151 was taken AFTER that file was deleted but while coverage.mjs was still scanning the dead path — a missing scan target returned silently and printed as 'Code.gs 0 covered', so the server half of the corpus read as clean while nothing was scanned. Repointing the scan at the Netlify backend and adding an ESM parse fallback (acorn was reading the .mjs actions as classic scripts) restored that half and took the count to 236. The corpus got wider; the copy did not get worse. gates/coverage-baseline.json keeps that July history under `previous` and in its note. 527 joins the stale list on 2 October 2026: EDIT_LABELS moved into coverage.mjs's GENERATED category (app.js's unkeyable mirror of netlify/lib/editlog.mjs's LABEL map, which ops/p5_editlog.mjs parses as strict JSON), and netlify/actions/goals.mjs joined BACKEND_FILES contributing zero. gates/coverage-baseline.json carries the reasoning.",
+      "pattern": "__N__\\s+uncovered|uncovered\\D{0,12}__N__|baseline\\D{0,10}__N__"
+    },
+    {
+      "id": "check_mjs_seconds",
+      "what": "wall-clock seconds for ops/check.mjs",
+      "value": 621,
+      "staleValues": [
+        90,
+        25
+      ],
+      "derivedFrom": "measured 6 Oct 2026, laptop (macOS), one run of `node ops/check.mjs` without --browser on the Batch 5 tree: 621 s, from its log's creation to its last line (the check no longer prints its own total) (SWP-18). Earlier: 31 July 2026, container, single run: 25.0 s.",
+      "note": "Six documents say ~90 s. The six fresh databases are much cheaper than recorded.",
+      "pattern": "check\\.mjs\\D{0,30}__N__\\s*(?:s\\b|sec|seconds)|__N__\\s*(?:s\\b|seconds)\\D{0,20}check\\.mjs|~\\s*__N__\\s*(?:s\\b|seconds)"
+    },
+    {
+      "id": "fast_gates_ms",
+      "what": "the five fast gates, combined, serial",
+      "value": 13663,
+      "staleValues": [
+        1318
+      ],
+      "derivedFrom": "measured 6 Oct 2026, laptop (macOS), one run each, node start-up included: parity 452 · drift 207 · portready 2318 · coverage 1503 · placeholders 9183 (SWP-18). Earlier: 31 July 2026, container: parity 87 · drift 72 · portready 133 · coverage 399 · placeholders 665 = 1318.",
+      "pattern": "five fast gates\\D{0,40}__N__|__N__\\s*(?:ms|s\\b)\\D{0,30}fast gates"
+    },
+    {
+      "id": "waitfortimeout_gates",
+      "what": "page.waitForTimeout occurrences across gates/*.mjs",
+      "value": 144,
+      "staleValues": [
+        310,
+        402
+      ],
+      "derivedFrom": "counted 6 Oct 2026 across gates/*.mjs ONLY, the way gates/honest.mjs H8 counts them (every `waitForTimeout(` match): 144. SWP-25 (GATE-H8): the ceiling stood at 402 from 31 July while the tree fell to 144, so 258 new hard waits could have landed before the ratchet fired; the 434 a September note quoted was a larger gate set since retired. Lowered to the count, read from this one place; H8 passes at 144 and fires at 145 (checked 6 Oct 2026). Earlier: counted 31 July 2026 across gates/*.mjs ONLY: 402. The 407 first recorded here included ops/*.mjs (5 more), which the gate does not count.",
+      "note": "This is a RATCHET ceiling. It may go down. honest.mjs fails if it goes up.",
+      "pattern": "__N__\\D{0,25}waitForTimeout|waitForTimeout\\D{0,25}__N__"
+    }
+  ],
+  "documentsToCheck": [
+    "RUN.md",
+    "CLAUDE.md",
+    "TRANSFER.md",
+    "AUDIT.md",
+    "gates/README.md",
+    "gates/gates.md",
+    "docs/Master_Prompt___Badger_Supports_Intranet___Complete_16phase___20260727.md"
+  ]
+}
