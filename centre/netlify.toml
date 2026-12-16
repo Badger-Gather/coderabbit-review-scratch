@@ -1,0 +1,27 @@
+# The centre console's own Netlify site (Connect multi-organisation
+# Phase 5). Separate from every instance: its own site, its own database
+# (CENTRE_DATABASE_URL), published by the owner's command only. Nothing
+# here is created or deployed by this build.
+[build]
+  publish = "site"
+  functions = "functions"
+
+[[redirects]]
+  from = "/api"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/texts.js"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"

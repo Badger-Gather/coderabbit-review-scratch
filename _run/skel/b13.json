@@ -1,0 +1,74 @@
+{
+ "title": "batch 13 — the shapes that already existed and were wrong",
+ "shapes": {
+  "home": {
+   "seq": [
+    "hero",
+    "cards:2x2",
+    "text:1",
+    "cards:3x3",
+    "cards:2x2"
+   ],
+   "lines": 3
+  },
+  "finder": {
+   "seq": [
+    "bar",
+    "bar",
+    "blk:60",
+    "panels:3x2",
+    "text:1"
+   ]
+  },
+  "changelog": {
+   "seq": [
+    "bar",
+    "text:1",
+    "panel:6",
+    "text:1",
+    "panels:2x8"
+   ]
+  },
+  "admin": {
+   "seq": [
+    "bar",
+    "panel:24"
+   ]
+  },
+  "track": {
+   "seq": [
+    "hero",
+    "panel:4",
+    "blk:200",
+    "panel:8"
+   ]
+  },
+  "skills": {
+   "seq": [
+    "bar",
+    "panel:28"
+   ]
+  }
+ },
+ "routes": [
+  "#/",
+  "#/home",
+  "#/resources",
+  "#/module/changelog",
+  "#/admin",
+  "#/admin/people",
+  "#/admin/section/content",
+  "#/module/compliance",
+  "#/module/skills-guide"
+ ],
+ "tall": {
+  "#/": "Home is 3,661px at hand-off. One screen of it, by his ruling: the welcome, the two-up row, the section head, one row of directorate cards, the two-up foot.",
+  "#/home": "The same address as #/ — one screen.",
+  "#/resources": "The finder is 2,459px. One screen: the band, the search bar, the map strip, five rows, a line.",
+  "#/module/changelog": "The changelog is 8,699px — eleven screens. One screen, by his ruling.",
+  "#/admin/people": "The people pane is 7,511px of roster; every #/admin address shares one shape, and this one is judged against one screen.",
+  "#/module/compliance": "The compliance track is 2,159px. One screen: the hero, the intro panel, the path, one panel.",
+  "#/module/skills-guide": "The Skills Guide is 1,287px at hand-off. One screen: the band and one tall card."
+ },
+ "log": "**Batch 13 — the shapes that already existed and were wrong.** Home is one screen of itself (hero, two-up, section head, one row of cards, the two-up foot); the finder draws the band, the search bar, a plain map strip, three rows and a line instead of a three-column grid; the changelog and the compliance track and the Skills Guide are one screen each; every admin pane is the band and one long panel. Each named `tall` where the page is taller than the screen."
+}

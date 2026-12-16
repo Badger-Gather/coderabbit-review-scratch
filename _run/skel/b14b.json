@@ -1,0 +1,51 @@
+{
+ "title": "the pages with no registry type — Events, Account, a person, Announcements, the notice",
+ "shapes": {
+  "events": {
+   "seq": [
+    "blk:82",
+    "panels:2x11"
+   ]
+  },
+  "account": {
+   "seq": [
+    "blk:60",
+    "panels:3x8"
+   ]
+  },
+  "person": {
+   "seq": [
+    "panels:3x8"
+   ]
+  },
+  "announcements": {
+   "seq": [
+    "bar",
+    "text:1",
+    "panel:16"
+   ]
+  },
+  "notice": {
+   "seq": [
+    "panel:26"
+   ]
+  }
+ },
+ "routes": [
+  "#/events",
+  "#/events/evseed1",
+  "#/events/past",
+  "#/account",
+  "#/person/robinalva@wisc.edu",
+  "#/announcements",
+  "#/notice"
+ ],
+ "tall": {
+  "#/events": "The events list is 1,172px inside one flow wrapper. One screen.",
+  "#/events/evseed1": "The same list with one event open — one screen.",
+  "#/account": "The account page is 1,153px of panels. One screen.",
+  "#/person/robinalva@wisc.edu": "A person's page is 1,153px of panels. One screen."
+ },
+ "comment": "the pages with no registry type, chosen by route in skelShapeFor(): Events (one flow wrapper of panels), Account, a person, Announcements, the notice",
+ "log": "**The pages with no registry type — not a batch in the plan, added because the landing criterion (no SK4) needs them:** Events opens with a plain block then panels (its whole list is one flow wrapper); Account and a person's page are panels; Announcements is the band, a line and a panel; the notice is one panel. Chosen by route in `skelShapeFor()`."
+}

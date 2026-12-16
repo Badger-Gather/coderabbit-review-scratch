@@ -1,0 +1,21 @@
+{
+ "title": "batch 10 — the legal page",
+ "shapes": {
+  "legal": {
+   "seq": [
+    "bar",
+    "text:1",
+    "text:1",
+    "panels:2x12"
+   ]
+  }
+ },
+ "routes": [
+  "#/module/legal"
+ ],
+ "tall": {
+  "#/module/legal": "Three very long cards, 18,504px — about twenty screens. His ruling, 27 August 2026, with the number in front of him: the grey stand-in fills only what fits on screen and the real page grows past it when it lands."
+ },
+ "comment": "batch 10 — Legal: the band, a line, the jump list, then the long cards — one screen, his ruling",
+ "log": "**Batch 10 — Privacy and Terms.** `legal: { seq: [\"bar\",\"text:1\",\"text:1\",\"panels:2x12\"] }` — the band, a line, the jump list, then one screen of the three very long cards, by his ruling (`tall`, 18,504px)."
+}

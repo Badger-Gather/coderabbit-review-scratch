@@ -1,0 +1,30 @@
+{
+ "title": "batch 14 — the six area pages",
+ "shapes": {
+  "area": {
+   "seq": [
+    "blk:150",
+    "panel:4",
+    "panels:2x8"
+   ]
+  }
+ },
+ "routes": [
+  "#/area/business",
+  "#/area/engagement",
+  "#/area/executive",
+  "#/area/programs",
+  "#/area/spill",
+  "#/area/wellness"
+ ],
+ "tall": {
+  "#/area/business": "An area page is 1,700–2,100px: its head, its section, its two columns. One screen of it, by his ruling.",
+  "#/area/engagement": "An area page is 1,700–2,100px: its head, its section, its two columns. One screen of it, by his ruling.",
+  "#/area/executive": "An area page is 1,700–2,100px: its head, its section, its two columns. One screen of it, by his ruling.",
+  "#/area/programs": "An area page is 1,700–2,100px: its head, its section, its two columns. One screen of it, by his ruling.",
+  "#/area/spill": "An area page is 1,700–2,100px: its head, its section, its two columns. One screen of it, by his ruling.",
+  "#/area/wellness": "An area page is 1,700–2,100px: its head, its section, its two columns. One screen of it, by his ruling."
+ },
+ "comment": "batch 14 — an area page: its own header block (which the shared shape knew nothing about), a section, then the two columns — one screen",
+ "log": "**Batch 14 — the six area pages.** `area: { seq: [\"blk:150\",\"panel:4\",\"panels:2x8\"] }`, chosen by route in `skelShapeFor()` instead of borrowing `_`: the directorate head as a plain block, a section panel, then the two columns — one screen (`tall`)."
+}

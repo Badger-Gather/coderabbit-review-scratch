@@ -1,0 +1,21 @@
+{
+ "title": "batch 12 — the design system page",
+ "shapes": {
+  "design-system": {
+   "seq": [
+    "bar",
+    "text:1",
+    "text:1",
+    "panels:2x12"
+   ]
+  }
+ },
+ "routes": [
+  "#/module/design-system"
+ ],
+ "tall": {
+  "#/module/design-system": "Nine long cards, 14,342px — about eighteen screens. His ruling, 27 August 2026: one screen of grey, and the real page grows past it."
+ },
+ "comment": "batch 12 — the design system: the band, a line, the jump list, then very long cards — one screen, his ruling",
+ "log": "**Batch 12 — the Design System page.** `design-system: { seq: [\"bar\",\"text:1\",\"text:1\",\"panels:2x12\"] }` — the band, a line, the jump list, one screen of the nine long cards, by his ruling (`tall`, 14,342px)."
+}

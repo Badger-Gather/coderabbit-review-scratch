@@ -1,0 +1,22 @@
+{
+ "title": "batch 9 — the help page",
+ "shapes": {
+  "help": {
+   "seq": [
+    "bar",
+    "text:1",
+    "panel:6",
+    "text:1",
+    "panels:2x8"
+   ]
+  }
+ },
+ "routes": [
+  "#/module/help"
+ ],
+ "tall": {
+  "#/module/help": "A card, a jump list and two long cards, 3,431px. One screen of it, by his ruling."
+ },
+ "comment": "batch 9 — Help: the band, a line, a card, the jump list, two long cards — one screen",
+ "log": "**Batch 9 — Help.** `help: { seq: [\"bar\",\"text:1\",\"panel:6\",\"text:1\",\"panels:2x8\"] }` — the band, a line, a card, the jump list, the two long cards cut to one screen (`tall`)."
+}

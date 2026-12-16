@@ -1,0 +1,41 @@
+gates/cal_roundtrip.mjs — full run, 14 September 2026
+Run in a cloud sandbox from a copy of the tree at commit 6c4e72b (the machine the repair
+was made from has no browser). Each case breaks one thing, refolds the preview, runs the
+whole roundtrip suite, restores the file and refolds again.
+
+CAUGHT  an event edit updates nothing in the store
+CAUGHT  the announcement image blanks on write — the defect exactly as it shipped
+CAUGHT  a completion updates the bag but is never persisted
+SKIP    the contacts list is accepted and never persisted  — anchor moved; the break could not be applied to repo/assets/js/app.js
+SKIP    the edit layer reports a successful save and stores nothing  — anchor moved; the break could not be applied to repo/assets/js/app.js
+SKIP    a refused picture link posts anyway, with the picture silently dropped  — anchor moved; the break could not be applied to repo/assets/js/app.js
+CAUGHT  the picture link is stored exactly as pasted, so it renders as a broken image
+CAUGHT  pressing the selected Events control rebuilds the page off-screen — the defect as it was committed
+CAUGHT  the Events List/Month radiogroup has no keyboard
+CAUGHT  the chosen view is styled for aria-pressed only — the defect as it was committed
+CAUGHT  the Links Board/List radiogroup has no keyboard
+CAUGHT  the Tab stop stays on the first option instead of following the choice
+CAUGHT  the Links switch loses the class that draws its chosen option
+CAUGHT  every Events press that changes the address navigates again, as when it was committed (the same-address half is case 8)
+CAUGHT  Home and End choose nothing
+CAUGHT  an arrow held with Alt still chooses
+CAUGHT  an auto-repeated arrow still chooses
+CAUGHT  ArrowDown chooses nothing
+CAUGHT  ArrowUp chooses nothing
+CAUGHT  the last option does not wrap to the first
+CAUGHT  an arrow held with Cmd still chooses
+CAUGHT  an arrow held with Ctrl still chooses
+CAUGHT  List/Month on the Weekly Meetings list navigates again, as round 1 of the fix did
+CAUGHT  the chosen Links view pressed again repaints and saves the preference again
+CAUGHT  the Events switch drops focus after a press
+CAUGHT  Links drops focus after its repaint
+CAUGHT  an arrow on the unchosen Links option leaves focus there
+CAUGHT  an Alt arrow is cancelled before the browser sees it
+CAUGHT  List on the Weekly Meetings month navigates again
+CAUGHT  the chosen Links option takes focus even from a click into its own label
+CAUGHT  a Ctrl arrow is cancelled before the browser sees it
+CAUGHT  a Cmd arrow is cancelled before the browser sees it
+CAUGHT  an arrow key typed into an editable option label chooses instead of moving the caret
+CAUGHT  an in-place Events press repaints but leaves the address behind
+
+31/34 cases confirmed

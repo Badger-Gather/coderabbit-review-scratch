@@ -1,0 +1,17 @@
+{
+ "title": "batch 7 — the links",
+ "shapes": {
+  "links": {
+   "seq": [
+    "bar",
+    "bar",
+    "panels:6x5"
+   ]
+  }
+ },
+ "routes": [
+  "#/module/links"
+ ],
+ "comment": "batch 7 — Links: the band, the search bar, then a long list of bands",
+ "log": "**Batch 7 — Links.** `links: { seq: [\"bar\",\"bar\",\"panels:6x5\"] }` — the band, the search bar, then six bands standing in for the list."
+}

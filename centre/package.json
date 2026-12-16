@@ -1,0 +1,13 @@
+{
+  "name": "connect-centre-console",
+  "private": true,
+  "type": "module",
+  "description": "The Connect centre console: its own site, its own database, published by the owner's command only.",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.0",
+    "pg": "^8.13.0"
+  }
+}

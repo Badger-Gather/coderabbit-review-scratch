@@ -1,0 +1,17 @@
+{
+ "title": "batch 6 — the shoutouts",
+ "shapes": {
+  "shoutouts": {
+   "seq": [
+    "bar",
+    "text:1",
+    "panel:20"
+   ]
+  }
+ },
+ "routes": [
+  "#/module/shoutouts"
+ ],
+ "comment": "batch 6 — Shoutouts: the band, a line, the form card and its reserved slot",
+ "log": "**Batch 6 — Shoutouts.** `shoutouts: { seq: [\"bar\",\"text:1\",\"panel:20\"] }` — the band, a line, one card the height of the form and its reserved slot."
+}

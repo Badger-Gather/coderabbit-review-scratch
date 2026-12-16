@@ -1,0 +1,950 @@
+{
+ "taken": "2026-08-28",
+ "note": "Digests (first 16 hex of sha256 of the JSON value) of every override the cleanup deletes — the script refuses a key whose live value no longer matches. Full values are in the run-time backup the script writes outside the repo.",
+ "overrides_digest": {
+  "text": {
+   "smoke.key": "7c19d4e04263bdfd",
+   "ui.access": "f5fdd8cec53fb95b",
+   "admin:intro": "aa1f0578bbe0270b",
+   "find:review": "7f4dadc1375f5608",
+   "events:intro": "786c4ecedd67b52b",
+   "home:igTitle": "d84b7fdadf065c2e",
+   "find:verified": "80b7c59cd127a974",
+   "home:heroText": "d897bede356c0d70",
+   "chrome:footer1": "46f4d2c861d375ca",
+   "chrome:footer2": "12ae32cb1ec02d01",
+   "chrome:footer3": "0b57e967ff55ce5d",
+   "home:areasText": "80b7c59cd127a974",
+   "home:heroTitle": "c7820a4bf3697ac8",
+   "home:shoutText": "0bd0c376af460b79",
+   "req:brand:note": "42671ae244fb62a0",
+   "help:hours:body": "90244424df56476c",
+   "help:training:h": "4f90dc45d6ed4ad3",
+   "events:admin:add": "b071c943d8da1500",
+   "find:lastChecked": "d5c56a7b3af7257f",
+   "home:reportTitle": "025632c06cd40658",
+   "chrome:footerFund": "4844e464396a8a05",
+   "chrome:footerHelp": "80b7c59cd127a974",
+   "module:links:note": "6bea8cab2718370f",
+   "chrome:footerLegal": "b57831b255553ed1",
+   "events:admin:panel": "1beb01e34ccd52f4",
+   "help:training:body": "5bfb7796001303b1",
+   "module:report:note": "a836b4e330779661",
+   "account:signoutNote": "d63acb38013f35f5",
+   "admin:eventtax:note": "80b7c59cd127a974",
+   "admin:pane:add:note": "f4be940c994a195b",
+   "module:report:title": "f0c6de4b3f741425",
+   "req:compliance:note": "80b7c59cd127a974",
+   "admin:pane:tidy:note": "80b7c59cd127a974",
+   "area:executive:blurb": "771dd3e25bd34184",
+   "home:quicknav:report": "025632c06cd40658",
+   "module:training:foot": "80b7c59cd127a974",
+   "req:compliance:title": "e59848f6946ee58d",
+   "admin:pane:links:note": "80b7c59cd127a974",
+   "chrome:footerA11yMail": "767d7be002cbfbec",
+   "events:admin:settings": "83909f82446ee9c3",
+   "events:empty:upcoming": "e2aa5b8ea28814e2",
+   "req:skills-guide:note": "20910c20e4fb52dd",
+   "admin:pane:events:note": "ce012a37f5fc64f3",
+   "admin:pane:import:note": "80b7c59cd127a974",
+   "admin:pane:notice:note": "3128dd6c89fe64b9",
+   "admin:pane:person:note": "1784ec1719c1d4b1",
+   "admin:pane:signin:note": "894d6d1c73818252",
+   "area:wellness:ownTitle": "dce7b7e5f8d3456e",
+   "auto:resources:div4>p3": "80b7c59cd127a974",
+   "auto:resources:div5>p3": "80b7c59cd127a974",
+   "admin:pane:person:title": "f659e0277740b0fa",
+   "admin:pane:announce:note": "91c4e5ff1b8e7919",
+   "admin:pane:contacts:note": "f7521b6546aab752",
+   "admin:pane:training:note": "4d098bf3047482e6",
+   "area:executive:teamTitle": "dbfe7b6e8bd1434e",
+   "admin:pane:addperson:note": "dd5de72720bde54a",
+   "admin:pane:contacts:title": "3a06e3d5f917209c",
+   "admin:pane:resources:note": "8f530a52c532cb4c",
+   "area:business:peopleTitle": "a043357a720131ed",
+   "area:programs:peopleTitle": "a043357a720131ed",
+   "admin:pane:addperson:title": "0192a421745c138f",
+   "admin:pane:permissions:note": "a0fdf4c80d2609f2",
+   "auto:module/training:div2>p": "80b7c59cd127a974",
+   "auto:home:div4>section>div3>a": "f5099ce6a2ecefaf",
+   "auto:module/report:div>button": "3248b5e2b4c05807",
+   "auto:module/jobaids/billable:p": "d77fba7c047aaba0",
+   "auto:module/report:div4>div2>p": "33c4e066bf52bd1f",
+   "auto:module/report:div>button2": "fcd0ba30da3feb33",
+   "auto:module/report:div>button3": "81b7480c6b1f4e1c",
+   "links:item:this-intranet:label": "05209651e2c59ca6",
+   "track:sec:eligibility:s14:html": "4da9657ebe977bda",
+   "track:sec:eligibility:s86:html": "d78455c9705150aa",
+   "track:sec:programming:s25:html": "0c2f609fad619cdc",
+   "auto:events:div>div>div3>button": "3d21535300bb4d21",
+   "help:hours:go:module-compliance": "7f8d5384a42b59fe",
+   "app:paintMyTraining:records-note": "83a9161d9d23d370",
+   "auto:home:div4>div>section>div2>a": "85d640066187108d",
+   "people:group:executive-leadership": "598a5d71d1a7e3b1",
+   "track:sec:programming:s82:fig:cap": "80b7c59cd127a974",
+   "links:item:brand-style-guide:label": "9fbd90f221b2087e",
+   "app:reqRow:this-one-is-self-reported": "2efe48f149021428",
+   "links:item:accountability-tracker:label": "1231b66bf6d6ee9f",
+   "people:group:advisors-and-campus-partners": "f11c87c63293eaf2",
+   "app:paintMyTraining:where-to-raise-something": "cb71d1ab27321649",
+   "auto:resources/c/mentalemotionalhealth:div5>p3": "80b7c59cd127a974",
+   "app:paintMyTraining:resources-for-when-someone-needs": "04e66082190be1bf",
+   "app:paintMyTraining:the-procedures-as-quick-reference": "d51a5bd2befb1c3e",
+   "auto:area/business:div2>div2>section>div2>div>div3>span4": "80b7c59cd127a974",
+   "auto:area/business:div2>div2>section>div2>div>div3>span3>span2>span2": "f95626767324acfe",
+   "auto:module/compliance/payroll:div>div2>section>div>div>div3>div>button": "20da89bf85f31e3d",
+   "track:sec:documentation:quiz:q:where-do-the-materials-you-made-1oxg:option:canva-only-since-that-is-where-t-1wil": "3bc4386826887b92"
+  },
+  "links": {
+   "chrome:footerA11yMail": "6e29ce46fe8dea37",
+   "help:hours:go:module-compliance": "7f054747ba110820"
+  },
+  "styles": {
+   "home:cta2": "a84825a47165f38b",
+   "area:business:photo": "a84825a47165f38b",
+   "track:eligibility:photo": "a84825a47165f38b"
+  }
+ },
+ "contacts_list": [
+  {
+   "id": "c1",
+   "url": "https://internal.badgersupports.org",
+   "area": "executive",
+   "kind": "",
+   "need": "Report a Concern or Mistake",
+   "note": "",
+   "role": "the Managing Director",
+   "tone": "urgent",
+   "label": "",
+   "match": [
+    "managing director",
+    "executive director"
+   ],
+   "urlLabel": "Open Feedback Form"
+  },
+  {
+   "id": "c2",
+   "url": "",
+   "area": "executive",
+   "kind": "",
+   "need": "Media Requests",
+   "note": "",
+   "role": "the Executive Director",
+   "tone": "comms",
+   "label": "",
+   "match": [
+    "executive director",
+    "managing director"
+   ],
+   "urlLabel": ""
+  },
+  {
+   "id": "c3",
+   "url": "",
+   "area": "business",
+   "kind": "",
+   "need": "Payroll and Timekeeping",
+   "note": "",
+   "role": "the Director of Business Development",
+   "tone": "money",
+   "label": "",
+   "match": [
+    "financial director",
+    "business",
+    "operations"
+   ],
+   "urlLabel": ""
+  },
+  {
+   "id": "c5",
+   "url": "",
+   "area": "programs",
+   "kind": "",
+   "need": "Workshop Requests",
+   "note": "",
+   "role": "the Director of Programs",
+   "tone": "program",
+   "label": "",
+   "match": [
+    "workshop",
+    "programs"
+   ],
+   "urlLabel": ""
+  },
+  {
+   "id": "c6",
+   "url": "",
+   "area": "programs",
+   "kind": "",
+   "need": "Craft Night Requests",
+   "note": "",
+   "role": "the Director of Programs",
+   "tone": "program",
+   "label": "",
+   "match": [
+    "craft",
+    "programs"
+   ],
+   "urlLabel": ""
+  },
+  {
+   "id": "c8",
+   "url": "",
+   "area": "wellness",
+   "kind": "",
+   "need": "Peer Support and Facilitation",
+   "note": "",
+   "role": "Director of Education",
+   "tone": "help",
+   "label": "",
+   "match": [
+    "Education"
+   ],
+   "urlLabel": ""
+  },
+  {
+   "id": "c9",
+   "url": "",
+   "area": "engagement",
+   "kind": "",
+   "need": "Brand, Design, and Social Media",
+   "note": "",
+   "role": "the Director of Engagement",
+   "tone": "comms",
+   "label": "",
+   "match": [
+    "engagement",
+    "communication"
+   ],
+   "urlLabel": ""
+  },
+  {
+   "id": "c13",
+   "url": "",
+   "area": "executive",
+   "kind": "",
+   "need": "Board Advisor",
+   "note": "Resolved from the roster by title. Board Advisor and Alumni Advisor are the same post — both titles are matched, and the roster spelling stays as payroll has it. The UHS advisor is a different contact and belongs in its own row.",
+   "role": "the Board Advisor",
+   "tone": "help",
+   "label": "",
+   "match": [
+    "board advisor",
+    "alumni advisor"
+   ],
+   "urlLabel": ""
+  }
+ ],
+ "quizov": {
+  "compliance:eligibility": [
+   {
+    "q": "You need a workplace accommodation for a disability. Who does the training recommend you contact first? ",
+    "id": "q1",
+    "src": "This module · Disability Accommodations",
+    "why": "Lists three routes, starting with the Executive or Managing Director, then the Employee Disability Resources office at 608-263-2407, then the Divisional Disability Representative. McBurney handles student academic accommodations, which is a different process from an employee accommodation.",
+    "answer": 0,
+    "options": [
+     "The Executive or Managing Director of Badger Supports",
+     "The McBurney Disability Resource Center",
+     "Your own directorate's Director",
+     "University Health Services"
+    ],
+    "whyWrong": "Incorrect. Employee disability accommodations follow a different process from student academic accommodations. Start with the Executive or Managing Director, then use the listed University routes."
+   },
+   {
+    "q": "A religious observance falls on your assigned Peer Support Group. What does the training ask?",
+    "id": "q2",
+    "src": "This module · Religious Accommodations",
+    "why": "Contact the Director in charge of that meeting or program. Badger Supports will accommodate the time off, and early notice is what makes coverage possible. Workday is for hours, not for absence requests.",
+    "answer": 0,
+    "options": [
+     "Contact the Director in charge of that meeting or program",
+     "Swap with another facilitator without notifying the Director",
+     "Mark yourself unavailable on the sign-up sheet",
+     "Submit a request through Workday"
+    ],
+    "whyWrong": "Incorrect. Contact the Director responsible for the meeting or program early enough to arrange coverage. Workday records hours; it does not process absence requests."
+   },
+   {
+    "q": "Which of these on its own puts good standing at risk?",
+    "id": "q3",
+    "src": "This module · Good Standing Requirements and Attendance & Communication",
+    "why": "Repeated missed commitments or poor communication may affect good standing. One absence handled with prompt notice is exactly what the same section asks for, the hour range is guidance rather than a floor, and optional development is optional.",
+    "answer": 0,
+    "options": [
+     "Repeated missed commitments with no communication",
+     "Working the low end of your allocated hours",
+     "Missing one shift and telling the Director the day before",
+     "Not attending an optional professional development session"
+    ],
+    "whyWrong": "Incorrect. One absence with prompt notice follows the expected process; repeated missed commitments or poor communication may affect good standing."
+   },
+   {
+    "q": "You turn your ankle carrying supplies into a Craft Night. What does the training ask of you?",
+    "id": "q4",
+    "src": "This module · Work-Related Injuries & Worker's Compensation",
+    "why": "All work-related injuries and illnesses must be reported within 24 hours of the occurrence. Inside that window the Employee's Work Injury and Illness Report goes to the listed supervisor for Badger Supports. The duty does not depend on how badly it turned out, and Workday handles hours rather than injuries.",
+    "answer": 0,
+    "options": [
+     "Report it within 24 hours and send the Work Injury and Illness Report to the listed supervisor",
+     "Mention it to your Director at the next team meeting",
+     "Report it only if you end up missing a shift",
+     "Log it in Workday alongside your hours for that day"
+    ],
+    "whyWrong": "Incorrect. Report work-related injuries within 24 hours and submit the required form to the listed supervisor."
+   }
+  ],
+  "compliance:communications": [
+   {
+    "q": "A student journalist asks about the Student Mental Health Hub. What should you do?",
+    "id": "q1",
+    "src": "This module · Media Requests and Official Statements",
+    "why": "Media requests must be forwarded to the Executive Director, Managing Director, or directors@badgersupports.org. Only authorized representatives may respond on behalf of Badger Supports.",
+    "answer": 0,
+    "options": [
+     "Forward it to an authorized representative",
+     "Respond only to the factual questions",
+     "Send the public mission statement",
+     "Refer the journalist to UHS"
+    ],
+    "whyWrong": "Incorrect. Responding to any part of a media request is still an organizational response. Forward the request to an authorized representative."
+   },
+   {
+    "q": "Where may a Craft Night poster go?",
+    "id": "q2",
+    "src": "This module · Postering Policies",
+    "why": "Posters go only on designated, clearly-marked bulletin boards, and posting in residence halls, Memorial Union or Union South goes through a separate process with University Housing or the Wisconsin Union.",
+    "answer": 0,
+    "options": [
+     "A designated, clearly-marked bulletin board",
+     "A residence hall noticeboard, if a resident puts it up",
+     "Inside Memorial Union, on any public board",
+     "A light pole on a busy path"
+    ],
+    "whyWrong": "Incorrect. Residence halls and Wisconsin Union spaces require separate approval, and posters may not be placed on light poles. Review Postering Policies."
+   },
+   {
+    "q": "You want to chalk a sidewalk for Stress Awareness Month. What is allowed?",
+    "id": "q3",
+    "src": "This module · Chalking Policy",
+    "why": "Water-soluble materials only, and nothing under an overhang or covering, on planters, steps, or any surface where precipitation cannot wash it away. Spray chalk is named as prohibited.",
+    "answer": 0,
+    "options": [
+     "Water-soluble chalk on a university sidewalk in the open",
+     "Spray chalk, since it washes off in the rain",
+     "Chalk under an arch so it survives the weather",
+     "Chalk on the planters outside the SAC"
+    ],
+    "whyWrong": "Incorrect. Only water-soluble chalk on uncovered, rain-exposed pavement is allowed; spray chalk and covered or non-pavement surfaces are prohibited."
+   },
+   {
+    "q": "Which of these still needs the ASM logo and disclaimer?",
+    "id": "q4",
+    "src": "This module · ASM Logo & Disclaimer",
+    "why": "ASM resources include printing costs, development costs and paid employee time, so a post made on the clock carries the logo and disclaimer like anything printed. Business cards and stickers under 2 by 5 inches are the named exceptions, and any other exemption needs SSFC approval in writing before the order.",
+    "answer": 0,
+    "options": [
+     "An Instagram post designed on paid employee time",
+     "A business card",
+     "A sticker smaller than 2 by 5 inches",
+     "Nothing digital, only print"
+    ],
+    "whyWrong": "Incorrect. ASM resources include paid employee time. Business cards and stickers under 2 by 5 inches are exceptions; other exemptions require written SSFC approval."
+   },
+   {
+    "q": "Which of these does the AI policy rule out completely?",
+    "id": "q5",
+    "src": "This module · AI Generated Imagery and Text",
+    "why": "AI must never be used to generate photographs or representations of Badger Supports events, peer-support groups, or people associated with the organisation — visual documentation has to reflect real, lived experiences. Outlining, brainstorming and technical adjustments to a real image are permitted, with your own revision and judgment applied.",
+    "answer": 0,
+    "options": [
+     "Generating an image of a peer support group for a promotional post",
+     "Using AI to outline a meeting agenda that you then rewrite",
+     "Using AI to remove the background from a real event photo",
+     "Asking AI for Craft Night ideas that you assess before using"
+    ],
+    "whyWrong": "Incorrect. AI may support brainstorming, outlining, and technical edits to real images, but it may not generate representations of events, peer-support groups, or associated people."
+   }
+  ]
+ },
+ "linkRegistry": {
+  "entries": [
+   {
+    "id": "public-site",
+    "url": "https://badgersupports.org",
+    "label": "Public Website",
+    "owner": "engagement",
+    "short": "badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "brand-style-guide",
+    "url": "https://style.badgersupports.org",
+    "label": "Brand & Style Guide",
+    "owner": "engagement",
+    "short": "style.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "this-intranet",
+    "url": "https://home.badgersupports.org",
+    "label": "Badger Supports Intranet",
+    "owner": "engagement",
+    "short": "home.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "instagram",
+    "url": "https://insta.badgersupports.org",
+    "label": "Instagram",
+    "owner": "engagement",
+    "short": "insta.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "team-canva",
+    "url": "https://canva.badgersupports.org",
+    "label": "Team Canva",
+    "owner": "engagement",
+    "short": "canva.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "canva-templates",
+    "url": "https://templates.badgersupports.org",
+    "label": "Canva Templates",
+    "owner": "engagement",
+    "short": "templates.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "event-photos",
+    "url": "https://photos.badgersupports.org",
+    "label": "Event Photos",
+    "owner": "engagement",
+    "short": "photos.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "printing-folder",
+    "url": "https://printing.badgersupports.org",
+    "label": "Printing Folder",
+    "owner": "engagement",
+    "short": "printing.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "email-signature-guide",
+    "url": "https://signature.badgersupports.org",
+    "label": "Email Signature Guide",
+    "owner": "engagement",
+    "short": "signature.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "comms-dashboard",
+    "url": "https://comms.badgersupports.org",
+    "label": "Communications Dashboard",
+    "owner": "engagement",
+    "short": "comms.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "shared-drive",
+    "url": "https://drive.badgersupports.org",
+    "label": "Shared Drive",
+    "owner": "everyone",
+    "short": "drive.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "team-handbook",
+    "url": "https://handbook.badgersupports.org",
+    "label": "Team Handbook",
+    "owner": "executive",
+    "short": "handbook.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "onboarding-form",
+    "url": "https://onboarding.badgersupports.org",
+    "label": "Onboarding Form",
+    "owner": "everyone",
+    "short": "onboarding.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "links-directory",
+    "url": "https://links.badgersupports.org",
+    "label": "Links Directory",
+    "owner": "everyone",
+    "short": "links.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "governing-documents",
+    "url": "https://policy.badgersupports.org",
+    "label": "Governing Documents",
+    "owner": "everyone",
+    "short": "policy.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "accountability-tracker",
+    "url": "https://payroll.badgersupports.org",
+    "label": "Accountability Tracker",
+    "owner": "everyone",
+    "short": "payroll.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "pay-period-schedule",
+    "url": "https://payperiod.badgersupports.org",
+    "label": "Pay Period Schedule",
+    "owner": "everyone",
+    "short": "payperiod.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "report-a-concern",
+    "url": "https://internal.badgersupports.org",
+    "label": "Report a Concern",
+    "owner": "everyone",
+    "short": "internal.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "locked-out-of-the-hub",
+    "url": "https://locked.badgersupports.org",
+    "label": "Locked Out of the Hub",
+    "owner": "programs",
+    "short": "locked.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "workday-via-myuw",
+    "url": "https://my.wisc.edu",
+    "label": "MyUW (Workday)",
+    "owner": "business",
+    "short": "my.wisc.edu",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "calendar",
+    "url": "https://calendar.badgersupports.org",
+    "label": "Calendar",
+    "owner": "executive",
+    "short": "calendar.badgersupports.org",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "uw-titleix",
+    "url": "https://compliance.wisc.edu/titleix/",
+    "label": "UW Title IX",
+    "owner": "wellness",
+    "short": "compliance.wisc.edu/titleix",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "uw-conduct",
+    "url": "https://conduct.students.wisc.edu/",
+    "label": "Student Conduct",
+    "owner": "wellness",
+    "short": "conduct.students.wisc.edu",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "uw-mcburney",
+    "url": "https://mcburney.wisc.edu",
+    "label": "McBurney Disability Resource Center",
+    "owner": "wellness",
+    "short": "mcburney.wisc.edu",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "uw-osas",
+    "url": "https://osas.wisc.edu/",
+    "label": "Office of Student Assistance and Support",
+    "owner": "wellness",
+    "short": "osas.wisc.edu",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "uw-2115",
+    "url": "https://policy.wisc.edu/library/UW-2115",
+    "label": "UW-2115",
+    "owner": "business",
+    "short": "policy.wisc.edu/library/UW-2115",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "uw-519",
+    "url": "https://policy.wisc.edu/library/UW-519",
+    "label": "UW-519",
+    "owner": "business",
+    "short": "policy.wisc.edu/library/UW-519",
+    "lastChecked": "2026-07-27"
+   },
+   {
+    "id": "bss-housing-hub",
+    "url": "https://www.badgersupports.org/initiatives/housing-hub",
+    "note": "Shared Link - Used on the Initiatives and Resources pages.",
+    "label": "Housing Hub",
+    "owner": "wellness",
+    "short": "badgersupports.org/initiatives/housing-hub",
+    "lastChecked": "2026-08-01"
+   },
+   {
+    "id": "bss-mh-hub",
+    "url": "https://www.badgersupports.org/about/mh-hub",
+    "note": "Shared Link - Used on the Initiatives and Resources pages.",
+    "label": "Student Mental Health Hub",
+    "owner": "wellness",
+    "short": "badgersupports.org/about/mh-hub",
+    "lastChecked": "2026-08-01"
+   },
+   {
+    "id": "bss-dogs-on-call",
+    "url": "https://www.badgersupports.org/initiatives/dogs-on-call",
+    "note": "Shared Link - Used on the Initiatives and Resources pages.",
+    "label": "Dogs on Call",
+    "owner": "programs",
+    "short": "badgersupports.org/initiatives/dogs-on-call",
+    "lastChecked": "2026-08-01"
+   },
+   {
+    "id": "bss-little-hearts",
+    "url": "https://www.badgersupports.org/initiatives/little-hearts",
+    "note": "Shared Link - Used on the Initiatives and Resources pages.",
+    "label": "Little Hearts Project",
+    "owner": "programs",
+    "short": "badgersupports.org/initiatives/little-hearts",
+    "lastChecked": "2026-08-01"
+   },
+   {
+    "id": "bss-join-a-group",
+    "url": "https://www.badgersupports.org/join/join-a-group",
+    "note": "Shared Link - Used on the Initiatives and Resources pages.",
+    "label": "Join a Peer Support Group",
+    "owner": "programs",
+    "short": "badgersupports.org/join/join-a-group",
+    "lastChecked": "2026-08-01"
+   },
+   {
+    "id": "bss-request-workshop",
+    "url": "https://www.badgersupports.org/request-a-workshop",
+    "note": "Shared Link - Used on the Initiatives and Resources pages.",
+    "label": "Request a Workshop",
+    "owner": "programs",
+    "short": "badgersupports.org/request-a-workshop",
+    "lastChecked": "2026-08-01"
+   },
+   {
+    "id": "uw-basic-needs",
+    "url": "https://basicneeds.students.wisc.edu",
+    "note": "Shared Link - Used on the Initiatives and Resources pages.",
+    "label": "UW Basic Needs",
+    "owner": "wellness",
+    "short": "basicneeds.students.wisc.edu",
+    "lastChecked": "2026-08-01"
+   },
+   {
+    "id": "uw-bus-pass",
+    "url": "https://transportation.wisc.edu/commuter-solutions/bus/student-bus-pass-program/",
+    "note": "Shared Link - Used on the Initiatives and Resources pages.",
+    "label": "Student Bus Pass",
+    "owner": "business",
+    "short": "transportation.wisc.edu student bus pass",
+    "lastChecked": "2026-08-01"
+   },
+   {
+    "id": "cal",
+    "url": "https://cal.badgersupports.org",
+    "label": "Calendar",
+    "owner": "everyone",
+    "short": "cal.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "agenda",
+    "url": "https://agenda.badgersupports.org",
+    "label": "Meeting Agendas",
+    "owner": "everyone",
+    "short": "agenda.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "commwb",
+    "url": "https://commwb.badgersupports.org",
+    "label": "Communications Workbook",
+    "owner": "engagement",
+    "short": "commwb.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "exit",
+    "url": "https://exit.badgersupports.org",
+    "label": "Exit Survey",
+    "owner": "everyone",
+    "short": "exit.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "updates",
+    "url": "https://updates.badgersupports.org",
+    "label": "Updates Form",
+    "owner": "everyone",
+    "short": "updates.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "recommend",
+    "url": "https://recommend.badgersupports.org",
+    "label": "Recommendation Form",
+    "owner": "everyone",
+    "short": "recommend.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "author",
+    "url": "https://author.badgersupports.org",
+    "label": "Author Form",
+    "owner": "everyone",
+    "short": "author.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "feedback",
+    "url": "https://feedback.badgersupports.org",
+    "label": "Feedback Form",
+    "owner": "everyone",
+    "short": "feedback.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "ai",
+    "url": "https://ai.badgersupports.org",
+    "label": "AI Use Policy and Guidelines",
+    "owner": "everyone",
+    "short": "ai.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "budgets",
+    "url": "https://budgets.badgersupports.org",
+    "label": "GSSF Purchasing Tracker",
+    "owner": "business",
+    "short": "budgets.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "housing",
+    "url": "https://housing.badgersupports.org",
+    "label": "Housing Hub",
+    "owner": "programs",
+    "short": "housing.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "toolkit",
+    "url": "https://toolkit.badgersupports.org",
+    "label": "Housing Toolkit",
+    "owner": "programs",
+    "short": "toolkit.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "vol",
+    "url": "https://vol.badgersupports.org",
+    "label": "Volunteer Dashboard",
+    "owner": "wellness",
+    "short": "vol.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "references",
+    "url": "https://references.badgersupports.org",
+    "label": "Training References",
+    "owner": "wellness",
+    "short": "references.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "request",
+    "url": "https://request.badgersupports.org",
+    "label": "Workshop Request Form",
+    "owner": "programs",
+    "short": "request.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "workshops",
+    "url": "https://workshops.badgersupports.org",
+    "label": "Workshops Request",
+    "owner": "programs",
+    "short": "workshops.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "craft",
+    "url": "https://craft.badgersupports.org",
+    "label": "Craft Nights",
+    "owner": "craft",
+    "short": "craft.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "pass",
+    "url": "https://pass.badgersupports.org",
+    "label": "Password / Access Sheet",
+    "owner": "Executive",
+    "short": "pass.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "join",
+    "url": "https://join.badgersupports.org",
+    "label": "Join a Group",
+    "owner": "programs",
+    "short": "join.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "apply",
+    "url": "https://apply.badgersupports.org",
+    "label": "Get Involved",
+    "owner": "programs",
+    "short": "apply.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "house",
+    "url": "https://house.badgersupports.org",
+    "label": "Open House",
+    "owner": "programs",
+    "short": "house.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "mhh",
+    "url": "https://mhh.badgersupports.org",
+    "label": "Mental Health Hub",
+    "owner": "programs",
+    "short": "mhh.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "access",
+    "url": "https://access.badgersupports.org",
+    "label": "MHH Access List",
+    "owner": "programs",
+    "short": "access.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "res",
+    "url": "https://res.badgersupports.org",
+    "label": "Health Resources",
+    "owner": "wellness",
+    "short": "res.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "bizwb",
+    "url": "https://bizwb.badgersupports.org",
+    "label": "Business Workbook",
+    "owner": "business",
+    "short": "bizwb.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "linkedin",
+    "url": "https://linkedin.badgersupports.org",
+    "label": "LinkedIn",
+    "owner": "engagement",
+    "short": "linkedin.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "cards",
+    "url": "https://cards.badgersupports.org",
+    "label": "Referral Cards Form",
+    "owner": "programs",
+    "short": "cards.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "referral",
+    "url": "https://referral.badgersupports.org",
+    "label": "Resource Referral Form",
+    "owner": "wellness",
+    "short": "referral.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "hearts",
+    "url": "https://hearts.badgersupports.org",
+    "label": "Little Hearts",
+    "owner": "programs",
+    "short": "hearts.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "usq",
+    "url": "https://usq.badgersupports.org",
+    "label": "University Square",
+    "owner": "programs",
+    "short": "usq.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "sac",
+    "url": "https://sac.badgersupports.org",
+    "label": "Student Activity Center",
+    "owner": "programs",
+    "short": "sac.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "mendota",
+    "url": "https://mendota.badgersupports.org",
+    "label": "Mendota Lodge Directions",
+    "owner": "programs",
+    "short": "mendota.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "fb",
+    "url": "https://fb.badgersupports.org",
+    "label": "Day One Feedback Form",
+    "owner": "wellness",
+    "short": "fb.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "exec",
+    "url": "https://exec.badgersupports.org",
+    "label": "Exec Ops Spreadsheets",
+    "owner": "executive",
+    "short": "exec.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   },
+   {
+    "id": "win",
+    "url": "https://win.badgersupports.org",
+    "label": "WIN Page",
+    "owner": "everyone",
+    "short": "win.badgersupports.org",
+    "lastChecked": "2026-08-15"
+   }
+  ],
+  "updated": "2026-08-15",
+  "version": 2
+ },
+ "training_plan_notes": {
+  "brand": "Review the Badger Supports Brand Guide",
+  "ai-use": "Review and acknowledge the policy.",
+  "compliance": "Complete this training before Fall 2026 Training. ",
+  "skills-guide": "Review Canva Skills"
+ }
+}

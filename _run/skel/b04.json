@@ -1,0 +1,21 @@
+{
+ "title": "batch 4 — the report page",
+ "shapes": {
+  "report": {
+   "seq": [
+    "bar",
+    "hero",
+    "cards:2x4",
+    "panel:3",
+    "panel:3",
+    "text:1"
+   ],
+   "lines": 3
+  }
+ },
+ "routes": [
+  "#/module/report"
+ ],
+ "comment": "batch 4 — Reporting a Concern: the band, a hero card, a two-column grid, two panels, a line",
+ "log": "**Batch 4 — Reporting a Concern.** `report: { seq: [\"bar\",\"hero\",\"cards:2x4\",\"panel:3\",\"panel:3\",\"text:1\"] }` — the band, the hero card, the two-column grid the page draws, two panels, a line."
+}

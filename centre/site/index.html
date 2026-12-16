@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centre Console — Connect</title>
+<link rel="stylesheet" href="/console.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><strong>Connect</strong> <span>Centre Console</span></div>
+  <div class="who"><span id="who"></span> <button id="signOut" hidden>Sign Out</button></div>
+</header>
+
+<main>
+  <section id="viewSignin" class="card">
+    <h1>Sign In</h1>
+    <form id="signinForm">
+      <label>Email <input id="signinEmail" type="email" autocomplete="username" required></label>
+      <label>Password <input id="signinPassword" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign In</button>
+    </form>
+    <p><button id="passkeySignin" type="button">Sign In with a Passkey</button></p>
+    <p class="msg" id="signinMsg" role="alert"></p>
+  </section>
+
+  <section id="viewPassword" class="card" hidden>
+    <h1>Change Your Password</h1>
+    <p>Your starting password works once. Set your own — at least 15 characters — to continue.</p>
+    <form id="passwordForm">
+      <label>Current Password <input id="pwCurrent" type="password" autocomplete="current-password" required></label>
+      <label>New Password <input id="pwNext" type="password" autocomplete="new-password" required></label>
+      <button type="submit">Set Password</button>
+    </form>
+    <p class="msg" id="passwordMsg" role="alert"></p>
+  </section>
+
+  <div id="viewMain" hidden>
+    <nav class="tabs">
+      <button data-tab="instances" class="on">Instances</button>
+      <button data-tab="passkeys">Passkeys</button>
+      <button data-tab="admins">Admins</button>
+      <button data-tab="audit">Audit</button>
+    </nav>
+    <p class="msg" id="mainMsg" role="alert"></p>
+
+    <section id="tab-instances">
+      <div class="card">
+        <h2>Register an instance</h2>
+        <p>Paste the instance's organisation config. The record shows whether its channel is pinned or closed.</p>
+        <textarea id="regConfig" rows="6" spellcheck="false"></textarea>
+        <label>Base URL <input id="regBaseUrl" type="text" placeholder="https://…"></label>
+        <button id="regBtn" type="button">Register</button>
+      </div>
+      <div id="instanceList"></div>
+      <div id="instanceDetail"></div>
+    </section>
+
+    <section id="tab-passkeys" hidden>
+      <div class="card">
+        <h2>Your Passkeys</h2>
+        <p>A passkey verifies a consequential act — a status read, a disable, a reinstatement. The console asks for it at the moment of the act and signs with the centre's key only when the proof verifies.</p>
+        <div id="passkeyList"></div>
+        <button id="addPasskey" type="button">Add a Passkey</button>
+      </div>
+    </section>
+
+    <section id="tab-admins" hidden>
+      <div class="card"><h2>Admins</h2><div id="adminList"></div></div>
+    </section>
+
+    <section id="tab-audit" hidden>
+      <div class="card"><h2>Audit</h2><div id="auditList"></div></div>
+    </section>
+  </div>
+</main>
+<script src="/texts.js"></script>
+<script src="/console.js"></script>
+</body>
+</html>

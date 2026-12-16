@@ -1,0 +1,610 @@
+# Phase C — the values that refused to snap
+
+Every hand-typed value in `intranet.css`, `components.css`, `base.css`, `pages.css` and `training.css`
+that has no token holding exactly its value in the same role family. None was changed: a nearest-but-
+not-equal snap moves pixels, and phase C is invisible by definition. Each line is one decision —
+keep it as a named exception, or move it to the token named beside it (and accept the shift).
+The Skills Guide sheet is not in this list; it is phase G's.
+**219 distinct values, 372 sites.**
+
+## font-size — 44 distinct values, 100 sites
+
+- **`1rem`** ×16 — nearest --fs-5 (.96rem, 0.64px away)
+    - `intranet.css` `.contact-need` (font-size)
+    - `intranet.css` `.search-top input` (font-size)
+    - `intranet.css` `.step-body` (font-size)
+    - `intranet.css` `.ack-sign input` (font-size)
+    - `intranet.css` `.rs-name` (font-size)
+    - `intranet.css` `.area-tabs button` (font-size)
+    - `intranet.css` `.res-urgent .urg-h` (font-size)
+    - `intranet.css` `.rs-filters > summary` (font-size)
+    - …and 8 more
+- **`1.15rem`** ×7 — nearest --fs-h4 (1.0625rem, 1.4px away)
+    - `intranet.css` `.cl-v` (font-size)
+    - `intranet.css` `.ev-mth-emo` (font-size)
+    - `intranet.css` `.ev-mth-h` (font-size)
+    - `intranet.css` `.notice-doc h2` (font-size)
+    - `intranet.css` `.notice-dlg-doc h2` (font-size)
+    - `intranet.css` `.rs-dlg-t` (font-size)
+    - `intranet.css` `.anot-head` (font-size)
+- **`1.02rem`** ×5 — nearest --fs-6 (1.05rem, 0.48px away)
+    - `intranet.css` `.res-title` (font-size)
+    - `intranet.css` `.person-name` (font-size)
+    - `intranet.css` `.ab-out` (font-size)
+    - `intranet.css` `.outcome-bar p` (font-size)
+    - `intranet.css` `.ev-railname` (font-size)
+- **`1.5rem`** ×5 — nearest --fs-h2 (1.625rem, 2px away)
+    - `intranet.css` `.adm-panehead .pane-h` (font-size)
+    - `components.css` `.note-card .who` (font-size)
+    - `components.css` `.ev-hero-title` (font-size)
+    - `components.css` `.wiz-q` (font-size)
+    - `components.css` `.ev-evdate .dnum` (font-size)
+- **`12.5px`** ×5 — nearest --fs-2 (.78rem, 0.02px away)
+    - `components.css` `.chip .n` (font-size)
+    - `components.css` `.ev-month>summary .n` (font-size)
+    - `components.css` `.evr-cell .dn` (font-size)
+    - `components.css` `18 Aug 2026. Their replacements — .mk-line, .mk-rest, .ev-peek and the` (font-size)
+    - `components.css` `.ev-more` (font-size)
+- **`1.1rem`** ×4 — nearest --fs-h4 (1.0625rem, 0.6px away)
+    - `intranet.css` `h3` (font-size)
+    - `intranet.css` `.formula` (font-size)
+    - `intranet.css` `.hc-answer` (font-size)
+    - `intranet.css` `.ev-name` (font-size)
+- **`1.2rem`** ×4 — nearest --fs-h3 (1.25rem, 0.8px away)
+    - `intranet.css` `.people-group` (font-size)
+    - `intranet.css` `.cl-head h2` (font-size)
+    - `intranet.css` `.ds-swf-font` (font-size)
+    - `intranet.css` `.step-card h3` (font-size)
+- **`1.75rem`** ×4 — nearest --fs-h2 (1.625rem, 2px away)
+    - `intranet.css` `.dash-stat b` (font-size)
+    - `components.css` `.ev-ag-when .dnum` (font-size)
+    - `components.css` `.ev-sheet-band h3` (font-size)
+    - `components.css` `.ev-hero-when .dnum` (font-size)
+- **`1.45rem`** ×3 — nearest --fs-h2 (1.625rem, 2.8px away)
+    - `intranet.css` `h2` (font-size)
+    - `intranet.css` `.step h2` (font-size)
+    - `intranet.css` `.fold-h` (font-size)
+- **`1.6rem`** ×3 — nearest --fs-h2 (1.625rem, 0.4px away)
+    - `intranet.css` `.code-big` (font-size)
+    - `intranet.css` `h1` (font-size)
+    - `intranet.css` `.avatar-lg` (font-size)
+- **`1.3rem`** ×3 — nearest --fs-h3 (1.25rem, 0.8px away)
+    - `intranet.css` `.mistake-note` (font-size)
+    - `intranet.css` `.ans-h` (font-size)
+    - `intranet.css` `.adm-panehead .pane-h` (font-size)
+- **`1.35rem`** ×2 — nearest --fs-h3 (1.25rem, 1.6px away)
+    - `intranet.css` `.thanks` (font-size)
+    - `intranet.css` `.shout-who` (font-size)
+- **`1.08rem`** ×2 — nearest --fs-h4 (1.0625rem, 0.28px away)
+    - `intranet.css` `.yes-h,.no-h` (font-size)
+    - `intranet.css` `.adm-g-title` (font-size)
+- **`1.24rem`** ×2 — nearest --fs-h3 (1.25rem, 0.16px away)
+    - `intranet.css` `.sec-head h2` (font-size)
+    - `intranet.css` `.spot-box h2` (font-size)
+- **`1.55rem`** ×2 — nearest --fs-h2 (1.625rem, 1.2px away)
+    - `intranet.css` `.sticky .lbl` (font-size)
+    - `intranet.css` `.signin-screen .signin-kick` (font-size)
+- **`15px`** ×2 — nearest --fs-5 (.96rem, 0.36px away)
+    - `intranet.css` `.ros-mark-off` (font-size)
+    - `intranet.css` `.adm-cards .adm-spark-card` (font-size)
+- **`2rem`** ×2 — nearest --fs-datenum (2rem, 0px away)
+    - `intranet.css` `.signin-screen .signin-h` (font-size)
+    - `training.css` `.trn-stat > .n` (font-size)
+- **`1.7rem`** ×2 — nearest --fs-h2 (1.625rem, 1.2px away)
+    - `intranet.css` `.tr-say h2` (font-size)
+    - `components.css` `.ev-icon .rand` (font-size)
+- **`26px`** ×2 — nearest --fs-h2 (1.625rem, 0px away)
+    - `components.css` `.ev-drop .ico` (font-size)
+    - `components.css` `.ev-tot .n` (font-size)
+- **`16px`** ×1 — nearest --fs-5 (.96rem, 0.64px away)
+    - `intranet.css` `body` (font-size)
+- **`1.95rem`** ×1 — nearest --fs-datenum (2rem, 0.8px away)
+    - `intranet.css` `h1` (font-size)
+- **`1.4rem`** ×1 — nearest --fs-h3 (1.25rem, 2.4px away)
+    - `intranet.css` `.kicker` (font-size)
+- **`1.16rem`** ×1 — nearest --fs-h3 (1.25rem, 1.4px away)
+    - `intranet.css` `.area-card-title` (font-size)
+- **`1.12rem`** ×1 — nearest --fs-h4 (1.0625rem, 0.92px away)
+    - `intranet.css` `.route-card h2` (font-size)
+- **`1.25rem`** ×1 — nearest --fs-h3 (1.25rem, 0px away)
+    - `intranet.css` `.mod-head .kicker` (font-size) — *a Caveat note-face size; no note token at 1.25rem (review, 27 Aug)*
+- **`1.03rem`** ×1 — nearest --fs-6 (1.05rem, 0.32px away)
+    - `intranet.css` `.init-lede` (font-size)
+- **`29px`** ×1 — nearest --fs-h2 (1.625rem, 3px away)
+    - `intranet.css` `.ev-dnum` (font-size)
+- **`14px`** ×1 — nearest --fs-4 (.90rem, 0.4px away)
+    - `intranet.css` `.ev-time` (font-size)
+- **`24px`** ×1 — nearest --fs-h2 (1.625rem, 2px away)
+    - `intranet.css` `.ev-ico-q` (font-size)
+- **`2.35rem`** ×1 — nearest --fs-datenum (2rem, 5.6px away)
+    - `intranet.css` `.signin-screen .signin-h` (font-size)
+- **`1.22rem`** ×1 — nearest --fs-h3 (1.25rem, 0.48px away)
+    - `intranet.css` `.rs-card .rs-name` (font-size)
+- **`2.3rem`** ×1 — nearest --fs-datenum (2rem, 4.8px away)
+    - `intranet.css` `.tr-ring-n` (font-size)
+- **`1.65rem`** ×1 — nearest --fs-h2 (1.625rem, 0.4px away)
+    - `intranet.css` `.tr-caveat` (font-size)
+- **`1.85rem`** ×1 — nearest --fs-datenum (2rem, 2.4px away)
+    - `intranet.css` `.overcard h1` (font-size)
+- **`1.42rem`** ×1 — nearest --fs-h3 (1.25rem, 2.7px away)
+    - `intranet.css` `.overcard h1` (font-size)
+- **`clamp(1.75rem,1.3rem+1.3vw,2.1rem)`** ×1 — no token in this family
+    - `intranet.css` `.dp-area .dp-sech-mid h2` (font-size)
+- **`12px`** ×1 — nearest --fs-1 (.72rem, 0.48px away)
+    - `intranet.css` `.rf-opt[aria-pressed="true"]::before` (font-size)
+- **`17px`** ×1 — nearest --fs-h4 (1.0625rem, 0px away)
+    - `intranet.css` `.mp-wrap .mp-tool` (font-size)
+- **`11px`** ×1 — nearest --fs-dateedge (.6875rem, 0px away)
+    - `components.css` `.you-ini` (font-size) — *initials, not a date edge; and under the 14px floor*
+- **`inherit`** ×1 — no token in this family
+    - `components.css` `.site-nav-link > .lbl, .chip > .lbl` (font-size)
+- **`1.15em`** ×1 — nearest --fs-h4 (1.0625rem, 1.4px away)
+    - `components.css` `.ev-month>summary .em` (font-size)
+- **`2.4rem`** ×1 — nearest --fs-datenum (2rem, 6.4px away)
+    - `components.css` `.ev-hero-when .dnum` (font-size)
+- **`1.375rem`** ×1 — nearest --fs-h3 (1.25rem, 2px away)
+    - `components.css` `.ev-sheet-band h3` (font-size)
+- **`100%`** ×1 — no token in this family
+    - `base.css` `html:where(:not(.bsi-legacy))` (font-size)
+
+## border-radius — 9 distinct values, 23 sites
+
+- **`2px`** ×7 — nearest --radius-marker (3px, 1px away)
+    - `intranet.css` `.adm-cards .adm-sidecard.is-active::after` (border-radius)
+    - `intranet.css` `.sk-pin` (border-radius)
+    - `intranet.css` `.ds-swf-space span` (border-radius)
+    - `intranet.css` `.dp-area .dp-note` (border-radius)
+    - `components.css` `.sk-note` (border-radius)
+    - `components.css` `.note-card` (border-radius)
+    - `components.css` `.site-nav-link[aria-current="page"]::after` (border-radius)
+- **`4px`** ×4 — nearest --radius-marker (3px, 1px away)
+    - `intranet.css` `:focus-visible` (border-radius)
+    - `intranet.css` `.signin-screen .signin-help > summary:focus-visible` (border-radius)
+    - `components.css` `.mk-line` (border-radius)
+    - `pages.css` `.ev-legend > .ev-legend-i > i` (border-radius)
+- **`6px`** ×3 — nearest --radius-btn (6px, 0px away)
+    - `intranet.css` `.fx` (border-radius)
+    - `components.css` `.ap-opt` (border-radius)
+    - `components.css` `.sk` (border-radius)
+- **`inherit`** ×2 — no token in this family
+    - `intranet.css` `.card::before,.card::after,.step::before,.step::after,.rs-card::before` (border-radius)
+    - `intranet.css` `.dir-card .dir-photo-wrap > .img-slot` (border-radius)
+- **`12px`** ×2 — nearest --radius (10px, 2px away)
+    - `intranet.css` `.rs-finder #find-q` (border-radius)
+    - `components.css` `.ctl-strong` (border-radius)
+- **`0`** ×2 — no token in this family
+    - `intranet.css` `.sk-img` (border-radius)
+    - `intranet.css` `.rf-mapstrip .mp-svg` (border-radius)
+- **`3px`** ×1 — nearest --radius-marker (3px, 0px away)
+    - `intranet.css` `.item-check::after` (border-radius) — *a checkbox tick, not an ownership marker*
+- **`10px`** ×1 — nearest --radius (10px, 0px away)
+    - `intranet.css` `.pw-toggle` (border-radius) — *a button; no button token holds 10px — nearest --radius-btn (review, 27 Aug)*
+- **`5px`** ×1 — nearest --radius-btn (6px, 1px away)
+    - `intranet.css` `.sticky` (border-radius)
+
+## letter-spacing — 12 distinct values, 43 sites
+
+- **`.04em`** ×10 — nearest --track-caps (.09em, 0.05em away)
+    - `intranet.css` `.who-h` (letter-spacing)
+    - `intranet.css` `.alias-tag` (letter-spacing)
+    - `intranet.css` `.mod-head-std > .mhs-lab` (letter-spacing)
+    - `intranet.css` `.rs-dlg-body .rs-lead` (letter-spacing)
+    - `intranet.css` `.ds-tier-tag` (letter-spacing)
+    - `intranet.css` `.ds-rule-label` (letter-spacing)
+    - `intranet.css` `.dp-area .dp-whoc .dp-who-tag` (letter-spacing)
+    - `intranet.css` `.dp-area .dp-mgroup-t` (letter-spacing)
+    - …and 2 more
+- **`.05em`** ×9 — nearest --track-caps (.09em, 0.04em away)
+    - `intranet.css` `.search-kind` (letter-spacing)
+    - `intranet.css` `.step .sec-fig-empty .fig-brief-lab` (letter-spacing)
+    - `intranet.css` `.outcome-h` (letter-spacing)
+    - `intranet.css` `.req-state` (letter-spacing)
+    - `intranet.css` `.qz-n` (letter-spacing)
+    - `intranet.css` `.ct-tag` (letter-spacing)
+    - `intranet.css` `.acct-k` (letter-spacing)
+    - `intranet.css` `.dash-cols h3` (letter-spacing)
+    - …and 1 more
+- **`.06em`** ×9 — nearest --track-caps (.09em, 0.03em away)
+    - `intranet.css` `.step-of` (letter-spacing)
+    - `intranet.css` `.step .qed-n` (letter-spacing)
+    - `intranet.css` `.mail-meta` (letter-spacing)
+    - `intranet.css` `.mail-det-h` (letter-spacing)
+    - `intranet.css` `.cl-recon-tag` (letter-spacing)
+    - `intranet.css` `.rk-word` (letter-spacing)
+    - `intranet.css` `.rs-grp-l` (letter-spacing)
+    - `intranet.css` `.evr-spill` (letter-spacing)
+    - …and 1 more
+- **`.02em`** ×5 — nearest --track-caps (.09em, 0.07em away)
+    - `intranet.css` `.req-optional` (letter-spacing)
+    - `intranet.css` `.tier-pill` (letter-spacing)
+    - `intranet.css` `.ev-hl` (letter-spacing)
+    - `intranet.css` `.rs-card .rs-lead` (letter-spacing)
+    - `components.css` `.you-ini` (letter-spacing)
+- **`.01em`** ×2 — nearest --track-caps (.09em, 0.08em away)
+    - `intranet.css` `.rs-hours` (letter-spacing)
+    - `intranet.css` `.rf-fgroup .rf-legend` (letter-spacing)
+- **`.08em`** ×2 — nearest --track-caps (.09em, 0.01em away)
+    - `intranet.css` `.spot-count` (letter-spacing)
+    - `components.css` `.wiz-step` (letter-spacing)
+- **`.12em`** ×1 — nearest --track-caps (.09em, 0.03em away)
+    - `intranet.css` `.code-big` (letter-spacing)
+- **`-.005em`** ×1 — no token in this family
+    - `intranet.css` `.signin-screen .signin-h` (letter-spacing)
+- **`-.01em`** ×1 — no token in this family
+    - `intranet.css` `.rs-card .rs-name` (letter-spacing)
+- **`.07em`** ×1 — nearest --track-caps (.09em, 0.02em away)
+    - `intranet.css` `.step-ribbon` (letter-spacing)
+- **`0`** ×1 — no token in this family
+    - `intranet.css` `.dp-area .dp-mrow-d` (letter-spacing)
+- **`.1em`** ×1 — nearest --track-caps (.09em, 0.01em away)
+    - `components.css` `.date-block > .dow, .date-block > .mon` (letter-spacing)
+
+## hex — 57 distinct values, 80 sites
+
+- **`#000000`** ×8 — nearest --charcoal (#393737, ΔRGB 96)
+    - `intranet.css` `.rf-topics.is-rail` (-webkit-mask-image)
+    - `intranet.css` `.rf-topics.is-rail` (-webkit-mask-image)
+    - `intranet.css` `.rf-topics.is-rail` (mask-image)
+    - `intranet.css` `.rf-topics.is-rail` (mask-image)
+    - `components.css` `.more-l` (mask-image)
+    - `components.css` `.more-r` (mask-image)
+    - `components.css` `.more-l.more-r` (mask-image)
+    - `components.css` `.more-l.more-r` (mask-image)
+- **`#5c5230`** ×4 — nearest --ink-disabled (#4a4644, ΔRGB 29)
+    - `intranet.css` `.rk-coord .rk-word` (color)
+    - `intranet.css` `.contact-via` (color)
+    - `intranet.css` `.ct-via` (color)
+    - `intranet.css` `.self-note` (color)
+- **`#123456`** ×2 — nearest --rsT-teal (#0b5e5b, ΔRGB 43)
+    - `intranet.css` `.st-calibration` (color)
+    - `intranet.css` `.st-calibration` (color)
+- **`#ddeee1`** ×2 — nearest --tone-green (#ddeee1, ΔRGB 0)
+    - `intranet.css` `.better` (background)
+    - `intranet.css` `.outcome-bar` (background)
+- **`#e1bf4b`** ×2 — nearest --tint-sand-edge (#e1bf4b, ΔRGB 0)
+    - `intranet.css` `.sort-row.wrong` (border-left-color)
+    - `intranet.css` `.step-check` (border-top-color)
+- **`#7a5f12`** ×2 — nearest --tile-program-edge (#7a5a1e, ΔRGB 13)
+    - `intranet.css` `.sort-row.wrong .sort-verdict` (color)
+    - `intranet.css` `.sticky.note .lbl` (color)
+- **`#3c3937`** ×2 — nearest --charcoal (#393737, ΔRGB 4)
+    - `intranet.css` `.sticky .what` (color)
+    - `intranet.css` `.rs-card .rs-what` (color)
+- **`#e8f2ec`** ×2 — nearest --tile-add-tint (#e8f2ec, ΔRGB 0)
+    - `intranet.css` `.state-req` (background)
+    - `intranet.css` `.qz-opt.right,.mail-opt.right` (background)
+- **`#fbecec`** ×2 — nearest --own-exec-tint (#fbecec, ΔRGB 0)
+    - `intranet.css` `.qz-opt.wrong,.mail-opt.wrong` (background)
+    - `intranet.css` `.mail-linkout` (background)
+- **`#6e6257`** ×2 — nearest --muted (#5c5755, ΔRGB 21)
+    - `intranet.css` `.cl-recon .cl-v,.cl-recon h2` (color)
+    - `intranet.css` `.cl-recon-tag` (color)
+- **`#6e6136`** ×2 — nearest --tile-program-edge (#7a5a1e, ΔRGB 28)
+    - `intranet.css` `.rk-coord` (border-left-color)
+    - `intranet.css` `.ct-edit.ct-space` (border-left-color)
+- **`#4f4f7d`** ×2 — nearest --tile-perm-edge (#4b3b8f, ΔRGB 27)
+    - `intranet.css` `.rk-vol` (border-left-color)
+    - `intranet.css` `.ct-edit.ct-program` (border-left-color)
+- **`#a0522d`** ×2 — nearest --rsT-brick (#93331f, ΔRGB 36)
+    - `intranet.css` `.rk-advisor` (border-left-color)
+    - `intranet.css` `.ct-edit.ct-help` (border-left-color)
+- **`#efe7da`** ×2 — nearest --surface-disabled (#ede4d6, ΔRGB 5)
+    - `intranet.css` `.mp-svg` (background)
+    - `intranet.css` `.mp-lbl` (stroke)
+- **`#93b2c6`** ×2 — nearest --state-done-edge (#b7d8c4, ΔRGB 52)
+    - `intranet.css` `.mp-water` (stroke)
+    - `intranet.css` `.mp-creek` (stroke)
+- **`#b9ae9c`** ×1 — nearest --rule-strong (#cdbba2, ΔRGB 25)
+    - `intranet.css` `.item-check` (border)
+- **`#c6bba9`** ×1 — nearest --edge-disabled (#cdbfa9, ΔRGB 8)
+    - `intranet.css` `.item-check::after` (border)
+- **`#242222`** ×1 — nearest --charcoal (#393737, ΔRGB 36)
+    - `intranet.css` `.edit-fab:hover` (background)
+- **`#fadfda`** ×1 — nearest --tone-rose (#fadfda, ΔRGB 0)
+    - `intranet.css` `.weak` (background)
+- **`#fbecc0`** ×1 — nearest --tone-yellow (#fbecc0, ΔRGB 0)
+    - `intranet.css` `.restrict` (background)
+- **`#f4faf5`** ×1 — nearest --state-done-row-bg (#f3f9f5, ΔRGB 1)
+    - `intranet.css` `.sort-row.right` (background)
+- **`#fffcf2`** ×1 — nearest --status-warn-bg (#fffaf0, ΔRGB 3)
+    - `intranet.css` `.sort-row.wrong` (background)
+- **`#fffdf6`** ×1 — nearest --state-todo-row-bg (#fffdf8, ΔRGB 2)
+    - `intranet.css` `.step-check` (background)
+- **`#f4ede2`** ×1 — nearest --rsT-bronze-t (#f4eee1, ΔRGB 1)
+    - `intranet.css` `.ip:hover .ip-pencil,.ip-pencil:focus-visible` (background)
+- **`#1f4e79`** ×1 — nearest --rsT-indigo (#26417f, ΔRGB 16)
+    - `intranet.css` `.ip-pencil:focus-visible` (outline)
+- **`#9a3b34`** ×1 — nearest --rsT-brick (#93331f, ΔRGB 24)
+    - `intranet.css` `.sticky.imp .lbl` (color)
+- **`#2a3f68`** ×1 — nearest --tint-sky-edge (#304674, ΔRGB 15)
+    - `intranet.css` `.sticky.info .lbl` (color)
+- **`#f5faf7`** ×1 — nearest --status-ok-bg (#f5faf7, ΔRGB 0)
+    - `intranet.css` `.hdr-table tr.hdr-req td` (background)
+- **`#b7d8c4`** ×1 — nearest --state-done-edge (#b7d8c4, ΔRGB 0)
+    - `intranet.css` `.state-req` (border-color)
+- **`#f7fbf8`** ×1 — nearest --status-ok-bg (#f5faf7, ΔRGB 2)
+    - `intranet.css` `.qz.right` (background)
+- **`#1b5274`** ×1 — nearest --status-info (#1f5e86, ΔRGB 22)
+    - `intranet.css` `.rk-dir .rk-word` (color)
+- **`#245038`** ×1 — nearest --status-ok-dark (#225536, ΔRGB 6)
+    - `intranet.css` `.rk-assoc .rk-word` (color)
+- **`#0a6285`** ×1 — nearest --status-info (#1f5e86, ΔRGB 21)
+    - `intranet.css` `.rk-lead` (border-left-color)
+- **`#08536f`** ×1 — nearest --rsT-teal (#0b5e5b, ΔRGB 23)
+    - `intranet.css` `.rk-lead .rk-word` (color)
+- **`#45456c`** ×1 — nearest --tint-sky-edge (#304674, ΔRGB 22)
+    - `intranet.css` `.rk-vol .rk-word` (color)
+- **`#8a4526`** ×1 — nearest --rsT-brick (#93331f, ΔRGB 21)
+    - `intranet.css` `.rk-advisor .rk-word` (color)
+- **`#a79878`** ×1 — nearest --rule-strong (#cdbba2, ΔRGB 67)
+    - `intranet.css` `.ct-edit input,.ct-edit select` (border)
+- **`#cbdeea`** ×1 — nearest --status-info-edge (#b9d3e4, ΔRGB 22)
+    - `intranet.css` `.mp-water` (fill)
+- **`#c6d8d2`** ×1 — nearest --status-ok-edge (#bedbcb, ΔRGB 11)
+    - `intranet.css` `.mp-marsh` (fill)
+- **`#dce6d3`** ×1 — nearest --line (#e8e0d4, ΔRGB 13)
+    - `intranet.css` `.mp-preserve` (fill)
+- **`#d6c9b4`** ×1 — nearest --edge-disabled (#cdbfa9, ΔRGB 17)
+    - `intranet.css` `.mp-rd-case` (stroke)
+- **`#fffdfa`** ×1 — nearest --state-todo-row-bg (#fffdf8, ΔRGB 2)
+    - `intranet.css` `.mp-rd-fill` (stroke)
+- **`#bfb09a`** ×1 — nearest --rule-strong (#cdbba2, ΔRGB 20)
+    - `intranet.css` `.mp-foot` (stroke)
+- **`#b6aba0`** ×1 — nearest --rule-strong (#cdbba2, ΔRGB 28)
+    - `intranet.css` `.mp-pin[data-n="0"] .mp-dot,.mp-key-pin[data-n="0"] .mp-dot` (stroke)
+- **`#4a4543`** ×1 — nearest --ink-disabled (#4a4644, ΔRGB 1)
+    - `intranet.css` `.mp-pin[data-n="2"] .mp-dot,.mp-key-pin[data-n="2"] .mp-dot` (stroke)
+- **`#bdb4a8`** ×1 — nearest --rule-strong (#cdbba2, ΔRGB 18)
+    - `intranet.css` `.mp-svg.is-filtered .mp-pin.is-empty .mp-dot` (stroke)
+- **`#dfd4c2`** ×1 — nearest --signup-none-edge (#e6ddd0, ΔRGB 18)
+    - `intranet.css` `.mp-bldg` (fill)
+- **`#cfc0a9`** ×1 — nearest --edge-disabled (#cdbfa9, ΔRGB 2)
+    - `intranet.css` `.mp-bldg` (stroke)
+- **`#d6c8b2`** ×1 — nearest --edge-disabled (#cdbfa9, ΔRGB 16)
+    - `intranet.css` `.mp-bldg-named` (fill)
+- **`#c2b096`** ×1 — nearest --rule-strong (#cdbba2, ΔRGB 20)
+    - `intranet.css` `.mp-bldg-named` (stroke)
+- **`#e5dccc`** ×1 — nearest --signup-none-edge (#e6ddd0, ΔRGB 4)
+    - `intranet.css` `.mp-bldg` (fill)
+- **`#d5c8b3`** ×1 — nearest --edge-disabled (#cdbfa9, ΔRGB 16)
+    - `intranet.css` `.mp-bldg` (stroke)
+- **`#ded3c0`** ×1 — nearest --signup-none-edge (#e6ddd0, ΔRGB 20)
+    - `intranet.css` `.mp-bldg-named` (fill)
+- **`#cbbca3`** ×1 — nearest --rule-strong (#cdbba2, ΔRGB 2)
+    - `intranet.css` `.mp-bldg-named` (stroke)
+- **`#f7e7e4`** ×1 — nearest --rsT-brick-t (#f8ebe7, ΔRGB 5)
+    - `intranet.css` `.rs-grp-here .rs-grp-n` (background)
+- **`#c6bce6`** ×1 — nearest --tier-super-border (#c6bce6, ΔRGB 0)
+    - `components.css` `.spark` (border)
+- **`#999999`** ×1 — nearest --rule-strong (#cdbba2, ΔRGB 63)
+    - `base.css` `.card, .tile` (border)
+
+## rgba — 69 distinct values, 98 sites
+
+- **`rgba(57,55,55,.28)`** ×5 — no token in this family
+    - `intranet.css` `.sticky-more` (border)
+    - `intranet.css` `.dp-area .dp-note::before` (box-shadow)
+    - `components.css` `.evr-hl` (box-shadow)
+    - `components.css` `0%,100%` (box-shadow)
+    - `components.css` `50%` (box-shadow)
+- **`rgba(255,255,255,0)`** ×4 — no token in this family
+    - `intranet.css` `.ann-item.ann-clamped .ann-body::after` (background)
+    - `intranet.css` `.rs-showbar` (background)
+    - `intranet.css` `.sk-b::after` (background)
+    - `intranet.css` `.sk-b::after` (background)
+- **`rgba(57,55,55,.10)`** ×4 — no token in this family
+    - `intranet.css` `.sk-pin` (box-shadow)
+    - `components.css` `.note-card::before` (border-left)
+    - `components.css` `.note-card::before` (border-right)
+    - `components.css` `.note-card::after` (background)
+- **`rgba(0,0,0,.28)`** ×3 — no token in this family
+    - `intranet.css` `.sticky:before` (box-shadow)
+    - `intranet.css` `.crop-box` (box-shadow)
+    - `intranet.css` `.rs-chip[data-tone][aria-pressed="true"]:not(:active)` (box-shadow)
+- **`rgba(182,0,0,.14)`** ×3 — no token in this family
+    - `intranet.css` `.rs-card.rs-here` (box-shadow)
+    - `intranet.css` `.rs-oursfold` (box-shadow)
+    - `components.css` `.wiz-node[data-state="now"] .pip` (box-shadow)
+- **`rgba(255,255,255,.94)`** ×2 — no token in this family
+    - `intranet.css` `.ann-item.ann-clamped .ann-body::after` (background)
+    - `intranet.css` `.mp-canvas .mp-reset` (background)
+- **`rgba(57,55,55,.25)`** ×2 — no token in this family
+    - `intranet.css` `.card-badge` (box-shadow)
+    - `intranet.css` `.crop-frame` (box-shadow)
+- **`rgba(255,255,255,.55)`** ×2 — no token in this family
+    - `intranet.css` `.sticky-more` (background)
+    - `components.css` `.note-card::after` (background)
+- **`rgba(57,55,55,.14)`** ×2 — no token in this family
+    - `intranet.css` `.sticky li` (border-top)
+    - `intranet.css` `.dp-area .dp-note` (box-shadow)
+- **`rgba(234,224,208,.34)`** ×2 — no token in this family
+    - `intranet.css` `.cl-major` (background)
+    - `intranet.css` `.cl-major` (background)
+- **`rgba(255,255,255,.62)`** ×2 — no token in this family
+    - `intranet.css` `.page-head-meta` (background)
+    - `intranet.css` `.sk-b::after` (background)
+- **`rgba(255,255,255,.6)`** ×2 — no token in this family
+    - `intranet.css` `.findhint a` (background)
+    - `intranet.css` `.mp-svg.is-filtered .mp-pin.is-empty .mp-halo` (stroke)
+- **`rgba(0,0,0,.18)`** ×2 — no token in this family
+    - `intranet.css` `.mp-canvas .mp-reset` (box-shadow)
+    - `components.css` `.ev-sheet-band .hl` (box-shadow)
+- **`rgba(255,255,255,calc(1 - var(--tex-subnav-op)`** ×2 — no token in this family
+    - `intranet.css` `.sub-nav` (background-image)
+    - `intranet.css` `.sub-nav` (background-image)
+- **`rgba(255,255,255,.92)`** ×2 — no token in this family
+    - `intranet.css` `.dp-area .dp-head-meta` (color)
+    - `components.css` `.ev-dlg .ev-sheet + .ev-x,.ev-sheet-close` (background)
+- **`rgba(20,18,18,.28)`** ×2 — no token in this family
+    - `intranet.css` `.dp-area.own-spill .dp-head .dp-scrim` (background)
+    - `intranet.css` `.dp-area.own-spill .dp-head .dp-scrim` (background)
+- **`rgba(57,55,55,.16)`** ×2 — no token in this family
+    - `components.css` `.ap-drop` (box-shadow)
+    - `components.css` `.note-card` (box-shadow)
+- **`rgba(110,65,148,.10)`** ×2 — no token in this family
+    - `components.css` `.spark` (box-shadow)
+    - `components.css` `.spark` (box-shadow)
+- **`rgba(57,55,55,.12)`** ×2 — no token in this family
+    - `components.css` `.note-card::before` (box-shadow)
+    - `components.css` `.sub-nav .sub-inner a.sub-link[aria-current="page"]:hover` (box-shadow)
+- **`rgba(182,0,0,.30)`** ×2 — no token in this family
+    - `components.css` `0%` (box-shadow)
+    - `components.css` `60%` (box-shadow)
+- **`rgba(28,26,26,.30)`** ×1 — no token in this family
+    - `intranet.css` `.hero-scrim` (background)
+- **`rgba(28,26,26,.55)`** ×1 — no token in this family
+    - `intranet.css` `.hero-scrim` (background)
+- **`rgba(28,26,26,.86)`** ×1 — no token in this family
+    - `intranet.css` `.hero-scrim` (background)
+- **`rgba(0,0,0,.45)`** ×1 — no token in this family
+    - `intranet.css` `.hero-inner p` (text-shadow)
+- **`rgba(255,255,255,.75)`** ×1 — no token in this family
+    - `intranet.css` `.hero-actions .btn-secondary` (border-color)
+- **`rgba(255,255,255,.14)`** ×1 — no token in this family
+    - `intranet.css` `.hero-actions .btn-secondary:hover` (background)
+- **`rgba(57,55,55,.5)`** ×1 — no token in this family
+    - `intranet.css` `.popup-ov` (background)
+- **`rgba(57,55,55,.45)`** ×1 — no token in this family
+    - `intranet.css` `.search-ov` (background)
+- **`rgba(255,255,255,.8)`** ×1 — no token in this family
+    - `intranet.css` `body.el-editing .hero-inner [data-edit]` (outline-color)
+- **`rgba(177,56,11,.35)`** ×1 — no token in this family
+    - `intranet.css` `.step .qed-del` (border-color)
+- **`rgba(80,60,20,.15)`** ×1 — no token in this family
+    - `intranet.css` `.sticky` (box-shadow)
+- **`rgba(80,60,20,.2)`** ×1 — no token in this family
+    - `intranet.css` `.sticky:hover` (box-shadow)
+- **`rgba(0,0,0,.22)`** ×1 — no token in this family
+    - `intranet.css` `.sticky:before` (box-shadow)
+- **`rgba(255,255,255,.9)`** ×1 — no token in this family
+    - `intranet.css` `.crop-frame` (border)
+- **`rgba(110,98,87,.34)`** ×1 — no token in this family
+    - `intranet.css` `.cl-recon-tag` (border)
+- **`rgba(255,255,255,.18)`** ×1 — no token in this family
+    - `intranet.css` `.adm-cards .adm-sidecard.is-active .adm-sidecard-ic` (background)
+- **`rgba(40,32,28,.45)`** ×1 — no token in this family
+    - `intranet.css` `.rs-dlg::backdrop` (background)
+- **`rgba(40,32,28,.28)`** ×1 — no token in this family
+    - `intranet.css` `.rs-dlg-in` (box-shadow)
+- **`rgba(182,0,0,.22)`** ×1 — no token in this family
+    - `intranet.css` `.rs-oursfold` (box-shadow)
+- **`rgba(255,255,255,.95)`** ×1 — no token in this family
+    - `intranet.css` `.mp-canvas .mp-reset` (background)
+- **`rgba(40,32,28,.22)`** ×1 — no token in this family
+    - `intranet.css` `.mp-canvas .mp-reset` (box-shadow)
+- **`rgba(57,55,55,.22)`** ×1 — no token in this family
+    - `intranet.css` `.step-ribbon` (filter)
+- **`rgba(35,26,20,.05)`** ×1 — no token in this family
+    - `intranet.css` `.home-ban .home-ban-scrim` (background)
+- **`rgba(35,26,20,.24)`** ×1 — no token in this family
+    - `intranet.css` `.home-ban .home-ban-scrim` (background)
+- **`rgba(20,18,18,.10)`** ×1 — no token in this family
+    - `intranet.css` `.dp-area .dp-head .dp-scrim` (background)
+- **`rgba(20,18,18,.76)`** ×1 — no token in this family
+    - `intranet.css` `.dp-area .dp-head .dp-scrim` (background)
+- **`rgba(30,26,26,.52)`** ×1 — no token in this family
+    - `intranet.css` `dialog.psg-dlg::backdrop` (background)
+- **`rgba(20,18,18,.82)`** ×1 — no token in this family
+    - `intranet.css` `.dp-area .dp-lead-scrim` (background)
+- **`rgba(20,18,18,.42)`** ×1 — no token in this family
+    - `intranet.css` `.dp-area .dp-lead-scrim` (background)
+- **`rgba(242,235,225,.97)`** ×1 — no token in this family
+    - `intranet.css` `.rf-mapstrip .rf-strip-lbl` (background)
+- **`rgba(242,235,225,.93)`** ×1 — no token in this family
+    - `intranet.css` `.rf-mapstrip .rf-strip-lbl` (background)
+- **`rgba(242,235,225,.05)`** ×1 — no token in this family
+    - `intranet.css` `.rf-mapstrip .rf-strip-lbl` (background)
+- **`rgba(242,235,225,0)`** ×1 — no token in this family
+    - `intranet.css` `.rf-mapstrip .rf-strip-lbl` (background)
+- **`rgba(20,18,18,.52)`** ×1 — no token in this family
+    - `intranet.css` `.dp-wdlg::backdrop` (background)
+- **`rgba(20,18,18,.88)`** ×1 — no token in this family
+    - `intranet.css` `.dp-area.own-spill .dp-head .dp-scrim` (background)
+- **`rgba(20,18,18,.78)`** ×1 — no token in this family
+    - `intranet.css` `.dp-area.own-spill .dp-head .dp-scrim` (background)
+- **`rgba(20,18,18,.04)`** ×1 — no token in this family
+    - `intranet.css` `.dp-area.own-spill .dp-head .dp-scrim` (background)
+- **`rgba(20,18,18,.80)`** ×1 — no token in this family
+    - `intranet.css` `.dp-area.own-spill .dp-head .dp-scrim` (background)
+- **`rgba(177,56,11,.22)`** ×1 — no token in this family
+    - `components.css` `:where(button, .btn)[data-armed="1"]` (box-shadow)
+- **`rgba(87,82,79,.22)`** ×1 — no token in this family
+    - `components.css` `.date-block > .time` (border-top)
+- **`rgba(57,55,55,.20)`** ×1 — no token in this family
+    - `components.css` `.bm` (filter)
+- **`rgba(110,65,148,.16)`** ×1 — no token in this family
+    - `components.css` `.spark:hover` (box-shadow)
+- **`rgba(57,55,55,.06)`** ×1 — no token in this family
+    - `components.css` `.note-card` (box-shadow)
+- **`rgba(255,255,255,.72)`** ×1 — no token in this family
+    - `components.css` `.note-card::before` (background)
+- **`rgba(230,221,208,.7)`** ×1 — no token in this family
+    - `components.css` `.sub-nav` (box-shadow)
+- **`rgba(255,255,255,.22)`** ×1 — no token in this family
+    - `components.css` `.chip[aria-pressed="true"] .n` (background)
+- **`rgba(182,0,0,.45)`** ×1 — no token in this family
+    - `components.css` `0%` (box-shadow)
+- **`rgba(182,0,0,0)`** ×1 — no token in this family
+    - `components.css` `60%` (box-shadow)
+- **`rgba(0,0,0,.20)`** ×1 — no token in this family
+    - `components.css` `.ev-sheet-band .ev-x` (box-shadow)
+
+## box-shadow — 28 distinct values, 28 sites
+
+- **`0 2px 6px rgba(57,55,55,.25)`** ×1 — no token in this family
+    - `intranet.css` `.card-badge` (box-shadow)
+- **`2px 7px 16px rgba(80,60,20,.15)`** ×1 — no token in this family
+    - `intranet.css` `.sticky` (box-shadow)
+- **`3px 10px 22px rgba(80,60,20,.2)`** ×1 — no token in this family
+    - `intranet.css` `.sticky:hover` (box-shadow)
+- **`inset 0 -2px 3px rgba(0,0,0,.28),0 2px 3px rgba(0,0,0,.22)`** ×1 — no token in this family
+    - `intranet.css` `.sticky:before` (box-shadow)
+- **`0 24px 60px rgba(0,0,0,.28)`** ×1 — no token in this family
+    - `intranet.css` `.crop-box` (box-shadow)
+- **`0 0 0 1px rgba(57,55,55,.25) inset`** ×1 — no token in this family
+    - `intranet.css` `.crop-frame` (box-shadow)
+- **`0 2px 0 rgba(0,0,0,.28)`** ×1 — no token in this family
+    - `intranet.css` `.rs-chip[data-tone][aria-pressed="true"]:not(:active)` (box-shadow)
+- **`0 1px 4px rgba(0,0,0,.18)`** ×1 — no token in this family
+    - `intranet.css` `.mp-canvas .mp-reset` (box-shadow)
+- **`0 18px 50px rgba(40,32,28,.28)`** ×1 — no token in this family
+    - `intranet.css` `.rs-dlg-in` (box-shadow)
+- **`0 0 14px rgba(182,0,0,.22),0 0 4px rgba(182,0,0,.14)`** ×1 — no token in this family
+    - `intranet.css` `.rs-oursfold` (box-shadow)
+- **`0 1px 5px rgba(40,32,28,.22)`** ×1 — no token in this family
+    - `intranet.css` `.mp-canvas .mp-reset` (box-shadow)
+- **`0 7px 16px rgba(57,55,55,.10)`** ×1 — no token in this family
+    - `intranet.css` `.sk-pin` (box-shadow)
+- **`0 7px 16px rgba(57,55,55,.14)`** ×1 — no token in this family
+    - `intranet.css` `.dp-area .dp-note` (box-shadow)
+- **`0 2px 4px rgba(57,55,55,.28)`** ×1 — no token in this family
+    - `intranet.css` `.dp-area .dp-note::before` (box-shadow)
+- **`0 0 0 3px rgba(177,56,11,.22)`** ×1 — no token in this family
+    - `components.css` `:where(button, .btn)[data-armed="1"]` (box-shadow)
+- **`0 8px 22px rgba(57,55,55,.16)`** ×1 — no token in this family
+    - `components.css` `.ap-drop` (box-shadow)
+- **`0 0 0 3px rgba(110,65,148,.10)`** ×1 — no token in this family
+    - `components.css` `.spark` (box-shadow)
+- **`0 0 0 4px rgba(110,65,148,.16)`** ×1 — no token in this family
+    - `components.css` `.spark:hover` (box-shadow)
+- **`2px 3px 0 rgba(57,55,55,.06),6px 10px 18px rgba(57,55,55,.16)`** ×1 — no token in this family
+    - `components.css` `.note-card` (box-shadow)
+- **`0 1px 2px rgba(57,55,55,.12)`** ×1 — no token in this family
+    - `components.css` `.note-card::before` (box-shadow)
+- **`inset 0 1px 0 rgba(230,221,208,.7)`** ×1 — no token in this family
+    - `components.css` `.sub-nav` (box-shadow)
+- **`0 1px 3px rgba(57,55,55,.12)`** ×1 — no token in this family
+    - `components.css` `.sub-nav .sub-inner a.sub-link[aria-current="page"]:hover` (box-shadow)
+- **`0 0 0 0 rgba(182,0,0,.45),0 8px 20px rgba(182,0,0,.30)`** ×1 — no token in this family
+    - `components.css` `0%` (box-shadow)
+- **`0 0 0 12px rgba(182,0,0,0),0 8px 20px rgba(182,0,0,.30)`** ×1 — no token in this family
+    - `components.css` `60%` (box-shadow)
+- **`0 0 0 6px rgba(110,65,148,.10)`** ×1 — no token in this family
+    - `components.css` `.spark` (box-shadow)
+- **`0 0 0 4px rgba(182,0,0,.14)`** ×1 — no token in this family
+    - `components.css` `.wiz-node[data-state="now"] .pip` (box-shadow)
+- **`0 2px 8px rgba(0,0,0,.20)`** ×1 — no token in this family
+    - `components.css` `.ev-sheet-band .ev-x` (box-shadow)
+- **`0 3px 10px rgba(0,0,0,.18)`** ×1 — no token in this family
+    - `components.css` `.ev-sheet-band .hl` (box-shadow)
+

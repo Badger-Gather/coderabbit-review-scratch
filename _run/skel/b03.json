@@ -1,0 +1,16 @@
+{
+ "title": "batch 3 — the training path",
+ "shapes": {
+  "training": {
+   "seq": [
+    "bar",
+    "panel:36"
+   ]
+  }
+ },
+ "routes": [
+  "#/module/training"
+ ],
+ "comment": "batch 3 — the training path: the band, then one tall card holding the path",
+ "log": "**Batch 3 — the training path.** `training: { seq: [\"bar\",\"panel:36\"] }` — the band, then one tall card holding the path."
+}

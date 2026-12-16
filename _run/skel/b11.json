@@ -1,0 +1,24 @@
+{
+ "title": "batch 11 — the notice documents",
+ "shapes": {
+  "notice-doc": {
+   "seq": [
+    "bar",
+    "text:1",
+    "blk:120",
+    "text:1",
+    "panel:16"
+   ]
+  }
+ },
+ "routes": [
+  "#/module/ai-policy",
+  "#/module/spill-ai-policy"
+ ],
+ "tall": {
+  "#/module/ai-policy": "A long policy card after the agree form, 1,842px — more than two screens. One screen, by his ruling.",
+  "#/module/spill-ai-policy": "The same shape as ai-policy, 1,793px. One screen, by his ruling."
+ },
+ "comment": "batch 11 — the notice documents: the band, a line, the agree form, the jump list, the long card — one screen",
+ "log": "**Batch 11 — the notice documents (AI policy, SPILL AI policy).** `notice-doc: { seq: [\"bar\",\"text:1\",\"blk:120\",\"text:1\",\"panel:16\"] }` — the band, a line, the agree form as a plain block, the jump list, one screen of the long card (`tall`)."
+}

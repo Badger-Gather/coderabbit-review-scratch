@@ -1,0 +1,18 @@
+{
+ "title": "batch 5 — the job aids",
+ "shapes": {
+  "jobaids": {
+   "seq": [
+    "bar",
+    "text:1",
+    "panels:3x1",
+    "text:1"
+   ]
+  }
+ },
+ "routes": [
+  "#/module/jobaids"
+ ],
+ "comment": "batch 5 — Job Aids: the band, a line, five rows, a note",
+ "log": "**Batch 5 — Job Aids.** `jobaids: { seq: [\"bar\",\"text:1\",\"panels:3x1\",\"text:1\"] }` — the band, a line, three rows standing in for the five (a panel is 184px at the least, so five would be a screen and a half), a note."
+}

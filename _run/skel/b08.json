@@ -1,0 +1,21 @@
+{
+ "title": "batch 8 — the initiatives",
+ "shapes": {
+  "initiatives": {
+   "seq": [
+    "bar",
+    "text:1",
+    "text:1",
+    "panels:2x12"
+   ]
+  }
+ },
+ "routes": [
+  "#/module/initiatives"
+ ],
+ "tall": {
+  "#/module/initiatives": "Six tall cards, 4,257px. One screen of them, by his ruling; the page grows past the stand-in when it lands."
+ },
+ "comment": "batch 8 — Initiatives: the band, a line, the jump list, then tall cards — one screen of them",
+ "log": "**Batch 8 — Initiatives.** `initiatives: { seq: [\"bar\",\"text:1\",\"text:1\",\"panels:2x12\"] }` — the band, a line, the jump list, then two of the six tall cards: one screen, by his ruling (`tall`)."
+}
