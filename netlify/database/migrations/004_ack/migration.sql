@@ -1,0 +1,12 @@
+-- 004 · A name against an acknowledgement.
+--
+-- Nicholas, 1 August 2026: "also have people type in their name, just for cosmetic reasons."
+--
+-- The typed name is an attribute of the acknowledgement, not a preference and not a second
+-- record, so it lives on the progress row the acknowledgement already writes. A nullable
+-- column means every existing row stays valid and every other item ignores it.
+--
+-- It is NOT matched against the roster, deliberately. A strict match locks out anyone whose
+-- roster name is not the name they use — a preferred name, a hyphen, a middle initial — and
+-- turns a nicety into a support ticket. What is stored is what the person typed.
+ALTER TABLE progress ADD COLUMN IF NOT EXISTS note TEXT;

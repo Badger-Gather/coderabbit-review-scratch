@@ -1,0 +1,30 @@
+-- 054_session_auth_at — WHEN THIS SESSION LAST PROVED ITSELF. 13 November 2026.
+--
+-- WHY. The passkey best-practice check of 13 November 2026 (V-22) found that adding or removing
+-- a passkey in My Account ran on any live session: sessions live twelve hours, and a session
+-- opened by a remembered device (a 30-day `rem:` resume) is indistinguishable from one opened
+-- by a fresh sign-in — so a session taken over hours in, or resumed from a remembered device,
+-- could bind an attacker's passkey, which then survives a password reset. The note email is
+-- detection; this column is the prevention half: the bind and remove actions now require a
+-- session whose authentication is recent (STEP_UP_FRESH_MIN in netlify/lib/auth.mjs).
+--
+-- WHAT THIS ADDS.
+--   sessions.auth_at   the moment the authentication that opened this session happened,
+--                      stamped by createSession at the sign-in itself — password, Google,
+--                      passkey, the change-password re-issue, and the invite finish, which are
+--                      all proofs given at that moment. It is NULL, deliberately, on:
+--                        · a session opened by `resume` — spending a remember token is not an
+--                          authentication, so a resumed session is never fresh, however new;
+--                        · every session row that already exists when this migration lands —
+--                          their holders are asked to sign in again once before binding or
+--                          removing a passkey, and nothing else about their session changes.
+--                      readSession surfaces it as `authAt` in the statement it already makes.
+--
+-- Not a new table, so the ARCHITECTURE.md §3 classification for person-linked tables does not
+-- arise: the column lives and dies with the session row it describes, and holds nothing about
+-- a person beyond the session's own twelve-hour life.
+--
+-- Additive and nullable: no existing read changes meaning, and no session is ended by this
+-- landing. Rollback: netlify/database/rollbacks/054_session_auth_at.sql.
+
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS auth_at TIMESTAMPTZ;

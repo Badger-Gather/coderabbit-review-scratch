@@ -1,0 +1,42 @@
+-- 007 · Trimming the sign-in log to twelve months.
+--
+-- Nicholas's privacy notice promises records are kept "for a limited period appropriate to
+-- their purpose." Nothing before this migration made that true of `signins`: logSignin()
+-- (netlify/lib/auth.mjs) has always INSERTed and nothing has ever deleted, so every row —
+-- successes and failures, and since migration 006 the city/region/country that came with
+-- them — has sat there since the day it was written. `netlify/actions/people.mjs`'s
+-- `ORDER BY ts DESC LIMIT 100` is a DISPLAY window for the admin pane; it has never removed
+-- a row, so the 101st sign-in and every one after it was still in the table, still carrying
+-- a location, only unseen. This migration is what makes the notice's sentence true.
+--
+-- WHAT IT DELETES: every signins row — ok or not, with a location or without one — more
+-- than twelve months old. No exception for a row that tripped the lockout and no exception
+-- for the location columns: Nicholas's own ruling was rows older than twelve months are
+-- deleted outright, "including the location columns", and a trim that scrubbed everything
+-- except city/region/country would leave the one part of an old row that can re-identify
+-- someone sitting there alone.
+--
+-- WHY A MIGRATION, GIVEN logSignin() NOW RUNS THIS SAME DELETE ON EVERY SIGN-IN (see
+-- auth.mjs). Migrations run once, on deploy, and this one cleans up the backlog that
+-- built up before this release — years of rows nothing had ever deleted. Without it, the
+-- promise would only start being true for rows written from here on, and every row already
+-- past twelve months would sit there until somebody happened to sign in and trip the
+-- opportunistic trim. Shipping a privacy notice next to a backlog it does not yet cover is
+-- the same false claim this release exists to fix, only postponed.
+--
+-- WHY THIS IS SAFE TO RUN ON EVERY COLD START, LIKE EVERY OTHER FILE HERE (see the note on
+-- migration 006 and netlify/lib/db.mjs, which replays every migration file in order on each
+-- local start as well as on deploy). Unlike an ADD COLUMN, a DELETE needs no IF NOT EXISTS
+-- guard to be repeatable: run it again and it deletes whatever newly qualifies — nothing,
+-- if it already ran within the same minute. Idempotent by what the statement does, not by a
+-- guard clause.
+--
+-- WHY NOT A SCHEDULED JOB. Nothing in this codebase runs on a clock. The academic-year
+-- rollover (netlify/lib/store.mjs's acadYear()) is a NAMESPACE a read computes from today's
+-- date, not a job that fires on 1 July, and there is no scheduler anywhere to extend for
+-- this. Inventing one here would be new infrastructure to keep a promise a single bounded
+-- DELETE already keeps — see the matching trim added to logSignin() in netlify/lib/auth.mjs,
+-- which runs this exact WHERE clause on every sign-in so twelve months stays true tomorrow,
+-- not only on the day this migration happened to run.
+
+DELETE FROM signins WHERE ts < NOW() - INTERVAL '12 months';

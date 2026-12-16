@@ -1,0 +1,36 @@
+-- 016 · UNDO. Drops both goal tables.
+--
+-- NOT RUN BY ANYTHING, AND IT LIVES OUTSIDE `migrations/` FOR THAT REASON — the same reason
+-- 011_events.sql does. The local rig (netlify/lib/db.mjs) replays `migration.sql` from every
+-- folder under migrations/ on every cold start, and the platform applies new migrations on
+-- every deploy, so a rollback sitting in that tree is one runner's glob away from undoing the
+-- migration it documents. It is run by hand, against the database you mean:
+--
+--     psql "$DATABASE_URL" -f netlify/database/rollbacks/016_goals.sql
+--
+-- AND THEN PUT THE CODE BACK, in the same change. This restores the SHAPE the pre-016 code
+-- expects; it cannot restore the code. `netlify/actions/goals.mjs` reads these tables on every
+-- one of its seven actions and `boot` carries the visibility row, so reverting the storage
+-- means reverting both halves — the module, its spread into the action table in
+-- netlify/functions/api.mjs, and the Mock inside repo/assets/js/app.js.
+--
+-- WHAT IT THROWS AWAY, STATED PLAINLY, because nothing else holds this data. Every goal set
+-- for every member, and every update anybody wrote against one. There is no earlier store to
+-- fall back to: goals have never lived anywhere but these two tables, and they are NOT in
+-- SITE_STORES (netlify/actions/content.mjs), so a restore point does not carry them either —
+-- they are member records, like training progress, not site content. Take a copy first if the
+-- rows matter:
+--
+--     psql "$DATABASE_URL" -c "\copy (SELECT * FROM goals) TO 'goals.csv' CSV HEADER"
+--     psql "$DATABASE_URL" -c "\copy (SELECT * FROM goal_updates) TO 'goal_updates.csv' CSV HEADER"
+--
+-- IDEMPOTENT. Re-running it against an already-rolled-back database finds no tables and stops.
+--
+-- `goals_settings` IS LEFT WHERE IT IS. It is a kv row saying whether members are shown goals
+-- at all, it is in SITE_STORES, and dropping it here would mean a re-deploy of 016 came back
+-- with the feature at its default — hidden — rather than at whatever was last chosen. Clearing
+-- it is a separate decision and a one-line DELETE.
+
+-- goal_updates goes first for readability; the cascade on goal_id would take it either way.
+DROP TABLE IF EXISTS goal_updates;
+DROP TABLE IF EXISTS goals;

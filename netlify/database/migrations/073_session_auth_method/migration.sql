@@ -1,0 +1,37 @@
+-- 073_session_auth_method — WHICH PROOF THIS SESSION LAST GAVE. 24 November 2026.
+--
+-- WHY. Migration 054 gave sessions an auth_at: WHEN the authentication that opened the
+-- session happened, renewed by stampSessionAuth() whenever the re-authentication pop-up
+-- proves the holder again. One gate needs more than the moment. Starting a View As was
+-- ruled by Nicholas to need a fresh PASSKEY proof, but the pop-up's password proof stamps
+-- auth_at exactly as its passkey proof does, so a freshness-only check (sessionFresh in
+-- netlify/lib/auth.mjs) cannot tell the two apart — and the first build of View As
+-- accepted any fresh sign-in at a gate its ruling said needed a passkey.
+--
+-- WHAT THIS ADDS.
+--   sessions.auth_method   the method of the session's most recent proof — 'password',
+--                          'google' or 'passkey', the same vocabulary as sessions.method.
+--                          Written in the two places auth_at is written: createSession
+--                          stamps the proof that opened the session, and stampSessionAuth
+--                          stamps the pop-up proof, each caller naming its own. It is
+--                          NULL, deliberately, on:
+--                            · a session opened by `resume` — spending a remember token
+--                              is not an authentication, and its auth_at is NULL with it;
+--                            · a proof whose caller did not name a method — an unrecorded
+--                              proof is not a passkey proof;
+--                            · every session row that already exists when this migration
+--                              lands. readSession reads such a row's opening method
+--                              (sessions.method) as its last proof's, which is the truth
+--                              for a row nothing has re-stamped since it opened; the first
+--                              pop-up proof it makes writes the column itself.
+--                          readSession surfaces it as `am` in the statement it already
+--                          makes, so the passkey step-up costs no query of its own.
+--
+-- Not a new table, so the ARCHITECTURE.md §3 classification for person-linked tables does
+-- not arise: the column lives and dies with the session row it describes, and holds
+-- nothing about a person beyond the session's own twelve-hour life.
+--
+-- Additive and nullable: no existing read changes meaning, and no session is ended by
+-- this landing. Rollback: netlify/database/rollbacks/073_session_auth_method.sql.
+
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS auth_method TEXT;
