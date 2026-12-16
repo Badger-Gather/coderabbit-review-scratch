@@ -1,0 +1,13 @@
+These 11 pictures moved to Google Drive links on 2026-08-22.
+Nothing in index.html points at them any more. Every byte is still in git.
+
+git checkout 1e0093d9681964efb64a898a47b7ad8009abaf84 -- images/WEEK.jpg
+git checkout 1e0093d9681964efb64a898a47b7ad8009abaf84 -- images/TOTE.jpg
+git checkout 1e0093d9681964efb64a898a47b7ad8009abaf84 -- images/STICKER.jpg
+git checkout 1e0093d9681964efb64a898a47b7ad8009abaf84 -- images/RECAP.jpg
+git checkout 1e0093d9681964efb64a898a47b7ad8009abaf84 -- images/FLYER1.jpg
+git checkout 1e0093d9681964efb64a898a47b7ad8009abaf84 -- images/FLYER_BW.jpg
+git checkout 1e0093d9681964efb64a898a47b7ad8009abaf84 -- images/EMAIL.jpg
+git checkout 1e0093d9681964efb64a898a47b7ad8009abaf84 -- images/DOGS.jpg
+git checkout 1e0093d9681964efb64a898a47b7ad8009abaf84 -- images/CC.jpg
+git checkout 1e0093d9681964efb64a898a47b7ad8009abaf84 -- images/ASM.jpg

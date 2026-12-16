@@ -1,0 +1,214 @@
+/* ============================================================================
+   HALLOWEEN — tokens. Every seasonal value, declared once, and derived.
+   Badger Supports Intranet. Written 5 September 2026.
+
+   THE DESIGN DIRECTION IS ONE SENTENCE: LANTERN LIGHT ON PAPER.
+   This site's ground is paper — a grain texture, dotted rules, perforations, one
+   hairline colour. Halloween is not a repaint of that; it is what the same page
+   looks like by candlelight, late in October. Everything below follows from that
+   and nothing below is a costume put on the interface.
+
+   THE RULE THIS FILE OBEYS, from badger-intranet-design:
+   "Six hues and a fallback. Never introduce a seventh." — and its exception:
+   "The ownership hues and the surface neutrals are different families. A new
+   neutral — a dotted rule, a paper tint — is not a seventh hue and does not spend
+   the ceiling. It must, however, be DERIVED from --line / --cream rather than
+   typed fresh."
+
+   SO: NOT ONE VALUE BELOW IS A SEVENTH OWNERSHIP HUE. Every one is either a
+   surface neutral derived from --line / --cream / --charcoal, or a LIGHT derived
+   from an existing hue by raising its lightness at a fixed hue angle. The
+   arithmetic is written beside each so the next person can check it rather than
+   trust it. The six ownership hues themselves are untouched: a Craft Nights card
+   is the same orange in October that it is in March.
+
+   THE SCOPE IS THE SWITCH. Everything is declared on
+   :root[data-season="halloween"]. Remove the attribute — which is all
+   season.js's unmount() does — and every rule in this theme stops matching in
+   the same frame. There is no seasonal value anywhere else in the tree.
+   ============================================================================ */
+
+:root[data-season="halloween"] {
+
+  /* ==========================================================================
+     1 · INTENSITY — one dial, read by every opacity in theme.css.
+
+     0 is the site exactly as it is; 1 is the setting shipped here. It exists so
+     the preview can be argued about with a slider instead of with adjectives,
+     and so that turning the season down is a one-token change rather than an
+     edit to thirty rules.
+     ========================================================================== */
+  --sn-intensity: 1;
+
+  /* ==========================================================================
+     2 · GOSSAMER — the web line.
+
+     DERIVATION: --line is #E8E0D4 (232,224,212). --rule-strong is #CDBBA2
+     (205,187,162) and is documented as "the hairline darkened — the ONLY reason
+     a second rule colour is allowed to exist". A web is fainter than a rule and
+     stronger than the hairline, so it is taken 55% of the way from --line to
+     --rule-strong: 232+0.55(205-232)=217, 224+0.55(187-224)=204, 212+0.55(162-212)=185.
+
+     CONTRAST: #D9CCB9 measures about 1.44:1 against white and 1.41:1 against
+     --cream. That is deliberate and it is compliant: WCAG 1.4.11 scopes its 3:1
+     requirement to "parts of graphics required to understand the content", and
+     the Understanding document states the exclusion in terms of graphics "for
+     aesthetic purposes that do not require the user to see or understand [them]".
+     A web here carries no information and is attached to no control. The moment
+     one becomes clickable, this token is the wrong one to use.
+     ========================================================================== */
+  --sn-web:   #D9CCB9;
+  --sn-web-w: 1px;                 /* the site's hairline weight */
+
+  /* ==========================================================================
+     3 · INK — two of them, and the difference matters.
+
+     --sn-line is the OUTLINE every filled shape carries. Schulz inked with a
+     flexible dip nib and every Peanuts shape has a contour; giving every object
+     here the same outline in the same colour is the single strongest cohesion
+     device in the set. It is what makes a pumpkin, a ghost and a leaf look like
+     one hand drew them.
+
+     --sn-ink is the SILHOUETTE fill for things that are simply black — the bat,
+     the spider, the cat's tail. In Peanuts a black thing is just black and gets
+     no outline, because an outline around a black shape is invisible anyway.
+
+     DERIVATION: --charcoal #393737 (57,55,55) moved 8% toward --own-biz #6E4194
+     for the silhouette, and darkened a further 20% for the line. Charcoal with a
+     cast — a flat #000 on cream reads as a hole punched in the page.
+     ========================================================================== */
+  --sn-ink:  #3D383E;
+  --sn-line: #2E2A2C;
+
+  /* ==========================================================================
+     4 · LANTERN — the one warm family, and it is LIGHT, not a hue.
+
+     DERIVATION: --own-craft is #A85207 — hue 28.4°, saturation 92%, lightness
+     34%. A lit gourd is that same hue at the lightness light actually has. Hold
+     the hue near 31°, raise L to 53% → #E08A2E. Nothing about the Craft Nights
+     hue changes; this is the same wavelength with a candle behind it, and it is
+     lighter and warmer than any card that hue ever paints.
+
+     ONE flat shadow, no gradient. Peanuts cels are flat colour with at most a
+     single hard-edged second tone — never a blend. --sn-gourd-shade is that
+     tone: --sn-gourd darkened 22%.
+     ========================================================================== */
+  --sn-gourd:       #E08A2E;
+  --sn-gourd-shade: #B8641A;       /* --sn-gourd darkened 22% — the cel shadow */
+  --sn-lit:         #FFDE9E;       /* the cut face, lit from inside */
+  --sn-lit-hot:     #FFF3DC;       /* the brighter offset BEHIND each cut, so the
+                                      light reads as coming through the wall */
+
+  /* THE ONE VALUE IN THIS THEME THAT IS NOT DERIVED, recorded here rather than
+     smuggled in: a pumpkin stem is green, and no hue on this site is. It is a
+     muted olive — dried, not fresh — chosen to sit as far from --own-ws's
+     blue-green as a green can while still reading as a stem. It fills a shape
+     about 20px tall that never appears beside an ownership marker. If that
+     trade is ever judged wrong, the honest alternative is a brown stem. */
+  --sn-stem: #6F7440;
+
+  /* The pool a lantern throws on the surface under it. Two stops, so the falloff
+     is soft with no blur anywhere near it. */
+  --sn-pool-in:  rgba(224,138,46, calc(.30 * var(--sn-intensity)));
+  --sn-pool-out: rgba(224,138,46, 0);
+
+  /* THE CONTACT SHADOW, and it is the reason a lantern stops floating.
+     --charcoal at 14%: dark enough to read as contact on cream, far too light to
+     be mistaken for an object. Everything in this set that STANDS on something
+     gets one; everything that hangs or flies gets a visible thread instead. */
+  --sn-contact: rgba(46,42,44,.14);
+
+  /* ==========================================================================
+     5 · THE SHEET — a ghost is the paper it is cut from.
+
+     DERIVATION: --cream #FAF7F2 warmed and lifted a shade so a ghost still reads
+     against the page it is standing on, with --line as its contour and a single
+     fold line one step darker. Two eye holes and a mouth, punched in --sn-line.
+     ========================================================================== */
+  --sn-sheet:       #FBF7EF;
+  --sn-sheet-shade: #E7DFCE;       /* --sn-sheet darkened 8% — the one fold */
+
+  /* ==========================================================================
+     6 · FOLIAGE — three leaves, one hue family.
+
+     DERIVATION: all three sit within 8° of --own-craft's 28.4° hue and differ in
+     lightness and saturation, which is what an autumn canopy actually is. None
+     is a seventh ownership hue; they are the same warm band at three values.
+     Each carries a vein colour one step darker than its own fill.
+     ========================================================================== */
+  --sn-leaf-1: #C6551C;  --sn-leaf-1-vein: #9E4114;   /* maple, deep red-orange */
+  --sn-leaf-2: #DE9426;  --sn-leaf-2-vein: #B5731A;   /* oak, amber */
+  --sn-leaf-3: #A8451A;  --sn-leaf-3-vein: #832F10;   /* birch, rust */
+
+  /* ==========================================================================
+     7 · SMALL THINGS
+     ========================================================================== */
+  --sn-tail-tip:      #FAF7F2;     /* --cream, exactly: the white tip of the tail */
+  --sn-candy:         #CC4D4D;     /* --red #B60000 lightened 30% toward white */
+  --sn-candy-stripe:  #FAF7F2;     /* --cream */
+  --sn-candy-wrap:    #CDBBA2;     /* --rule-strong, unchanged */
+
+  /* ==========================================================================
+     8 · THE MOON — the one big shape, and it lives in the ambient layer.
+
+     DERIVATION: --cream #FAF7F2 (250,247,242) warmed by dropping the blue
+     channel 12% and the green 6% → (250,232,213). Held back to #F3E9D6 so it
+     sits under the page's own white rather than competing with it.
+     ========================================================================== */
+  --sn-moon:         #F3E9D6;
+  --sn-moon-crater:  #E4D6BC;      /* --sn-moon darkened 8% ≈ --line warmed */
+  --sn-moon-halo:    rgba(244,220,170, calc(.30 * var(--sn-intensity)));
+
+  /* ==========================================================================
+     9 · AIR — the ambient weather, and the numbers that keep it legible.
+
+     THE CONSTRAINT THIS BLOCK EXISTS TO RESPECT: the ambient host paints above
+     the page's paper ground and below every piece of content, so any text that
+     sits directly on the page rather than inside a card has this layer behind
+     it. These alphas were chosen against that, and the measured contrast
+     figures for the affected text are in the delivery note. Raising any of them
+     without re-measuring is how a season quietly fails 1.4.3.
+     ========================================================================== */
+  --sn-haze-warm: rgba(244,156,78, calc(.085 * var(--sn-intensity)));
+  --sn-haze-cool: rgba( 61, 56, 62, calc(.060 * var(--sn-intensity)));
+  --sn-fog:       rgba(255,255,255, calc(.55  * var(--sn-intensity)));
+
+  /* ==========================================================================
+     10 · MOTION — reuses the site's settled durations, and names the one it
+     could not reuse.
+
+     badger-intranet-design, motion round: "A new motion either reuses a settled
+     one or names, in the delivery, which one it could not use and why."
+
+     REUSED, unchanged: --dur-wave 1500ms and --delay-wave 450ms, with the
+     bookmark's @keyframes wave angles. Everything on this site that waves, waves
+     with those numbers, so the skeleton hand and the ghost do too.
+
+     NOT REUSED, and this is the one: there is no settled DRIFT. The three
+     settled motions are a single wave, a focus brighten and a 3px card lift, all
+     of them one-shot. Ambient weather is the site's first looping motion, and it
+     is allowed here only because it arrives with the pause control that
+     season.css and season.js build — which is what WCAG 2.2.2 asks for and what
+     the site's own "nothing loops" rule was protecting.
+     ========================================================================== */
+  --sn-dur-drift: 42s;             /* one pass of the haze. Slow enough to be weather. */
+  --sn-dur-pop:   2400ms;          /* a surprise, start to gone */
+  --sn-dur-fade:  var(--dur-3);    /* 200ms — the site's "something opening" */
+  --sn-ease:      var(--ease-out); /* cubic-bezier(.2,.7,.3,1) — the site's */
+}
+
+/* ==========================================================================
+   11 · THE EVENING ALREADY EXISTS, AND THE SEASON DEFERS TO IT.
+
+   base.css:83 — `body.is-evening { background: var(--surface-page-evening) }` —
+   deepens the page cream after 19:00 and before 06:00, decided 11 August 2026.
+   That is a settled behaviour about the time of day and Halloween does not get
+   to redecide it. What the season does is lean into it: after dark the lantern
+   light is worth a little more and the haze a little less, because a warm glow
+   on a warmer ground needs less of itself to read.
+   ========================================================================== */
+:root[data-season="halloween"] body.is-evening {
+  --sn-pool-in:   rgba(244,156,78, calc(.34 * var(--sn-intensity)));
+  --sn-haze-warm: rgba(244,156,78, calc(.075 * var(--sn-intensity)));
+  --sn-haze-cool: rgba( 61, 56, 62, calc(.035 * var(--sn-intensity)));
+}

@@ -1,0 +1,245 @@
+/* ============================================================================
+   HALLOWEEN — the visual layer. Placement, light, and nothing else.
+   Badger Supports Intranet. Written 5 September 2026.
+
+   THIS FILE TOUCHES ZERO EXISTING SITE SELECTORS, and that is a checkable claim
+   rather than an intention: every selector below begins `.sn-`, which is a class
+   namespace that exists nowhere else in the 7,873 lines of this site's CSS. No
+   .card, no .btn, no .page-head, no :root override of a site token, no
+   !important against a site rule. The seasonal layer is additive nodes in three
+   hosts, and removing the hosts removes the season.
+
+   season-tools/check_isolation.mjs asserts it, and the delivery note carries the
+   count it printed.
+
+   HOW A DECORATION IS POSITIONED
+   ------------------------------
+   season.js writes `left` and `top` in DOCUMENT coordinates onto every node,
+   equal to the anchor point named in the rule ("top-left" of a card, "bottom-
+   left" of the footer, and so on). The node is then moved into its real position
+   by a transform in this file. That split is deliberate: the engine measures, the
+   stylesheet composes, and a change of taste is a change to one transform rather
+   than to the measuring code.
+   ============================================================================ */
+
+/* ==========================================================================
+   1 · THE FOREGROUND HOST
+
+   z-index 2 — above #view (1), below the sub-nav (35), the header (40) and the
+   eight things this site puts from 50 up. So a web can sit on a card and can
+   never sit on the navigation, a dialog, the edit button or a toast.
+   ========================================================================== */
+.sn-host-fore { z-index: 2; }
+
+/* ==========================================================================
+   2 · THE AMBIENT LAYER — four planes and a moon.
+
+   Every plane is a gradient on a fixed div. There is no canvas, no particle
+   loop, no requestAnimationFrame and no timer anywhere in this theme; the two
+   planes that move are moved by a keyframe on `transform` alone, which is one of
+   the two properties the compositor can animate without repainting.
+   ========================================================================== */
+
+/* Warm light rising off the bottom of the window — the lantern the page is lit
+   by, wherever it is. This is the single most load-bearing effect in the theme:
+   it is what makes the site read as evening before any creature is noticed. */
+.sn-air-warm {
+  position: absolute; inset: auto 0 0 0; height: 62vh;
+  background: radial-gradient(120% 100% at 50% 118%, var(--sn-haze-warm) 0%, transparent 68%);
+}
+
+/* A cool settling in the top corners, which is what gives the warm light
+   something to be warm against. Without it the page just looks yellow. */
+.sn-air-cool {
+  position: absolute; inset: 0 0 auto 0; height: 46vh;
+  background:
+    radial-gradient(70% 100% at 0% 0%,   var(--sn-haze-cool) 0%, transparent 62%),
+    radial-gradient(70% 100% at 100% 0%, var(--sn-haze-cool) 0%, transparent 62%);
+}
+
+/* The moon. LOW AND IN THE RIGHT GUTTER, cropped by the window edge.
+
+   It was at top-right first, and the rendered page settled it: at 7vh the header
+   (sticky, opaque, z-index 40) and the sub-nav (z-index 35) cover the top of it,
+   and #view's own content covers the rest, so what showed was a beige crescent
+   bleeding out from behind a banner. The gutter beside #view is the one strip
+   with nothing in it — 80px at 1280 — so the moon sits there, half off the
+   screen, which is also how a moon behaves. */
+/* EDGE-ANCHORED, and cropped by the window.
+
+   It was at top-right first and the rendered page settled that: the header
+   (sticky, opaque, z-index 40) and the sub-nav (35) cover the top of it, and
+   #view's content covers the rest, so what showed was a beige crescent bleeding
+   out from behind a banner. It sits in the right-hand gutter now — the one
+   strip on this site with nothing in it — below the sticky chrome, half off the
+   screen, which is also how a moon behaves. */
+.sn-moon {
+  position: absolute; top: 22vh; bottom: auto; right: -76px;
+  opacity: calc(.95 * var(--sn-intensity));
+}
+.sn-moon svg { width: 168px; height: 168px; }
+
+/* Two fog bands, low, wide, and slow. They are wider than the viewport so that
+   translating them never shows an edge. */
+.sn-fog {
+  position: absolute; left: -60%; width: 220%; pointer-events: none;
+  background: linear-gradient(90deg,
+      transparent 0%, var(--sn-fog) 22%, transparent 42%,
+      transparent 58%, var(--sn-fog) 78%, transparent 100%);
+  opacity: 0;                       /* invisible until motion is allowed */
+}
+.sn-fog-a { bottom: 0;    height: 20vh; }
+.sn-fog-b { bottom: 11vh; height: 13vh; }
+
+/* ==========================================================================
+   3 · THE STANDING DECORATIONS
+
+   Each one is positioned relative to the anchor point the engine wrote.
+   ========================================================================== */
+
+/* CORNER-ANCHORED. The engine writes the anchor at #view's own vertex, and the
+   web is drawn with its hub at its own 0,0 — so the correct transform here is
+   almost nothing. Two pixels out, so the hub sits just clear of the content's
+   rounded corner rather than exactly on the pixel.
+
+   The first version translated these 52px and 40px into the gutter, which is
+   what "floating in places that don't make sense" was describing. A corner web
+   whose hub is not on a corner is not a corner web. */
+.sn-page-web-tl { transform: translate(-2px, -2px); opacity: calc(.78 * var(--sn-intensity)); }
+
+/* The right-hand corner opens left-and-down, so the drawing is mirrored and then
+   pulled fully left of its own anchor. */
+.sn-page-web-tr { transform: translate(-100%, -2px); opacity: calc(.78 * var(--sn-intensity)); }
+.sn-page-web-tr svg { transform: scaleX(-1); }
+
+/* CORNER-ANCHORED, into the card's own corner radius. `avoid` in the engine
+   measures the mounted node against every text line-box and control on the page
+   and refuses it if they touch, so the size here is a preference and the guard
+   is the rule. */
+/* A dialog's top-left corner has real padding, which is the one corner on this
+   site with room in it. Small, and found rather than shown. */
+.sn-dlg-web { transform: translate(2px, 2px); opacity: calc(.8 * var(--sn-intensity)); }
+
+/* HANGING. The thread is the top row of the artwork, so lifting the node by one
+   pixel lands it ON the footer's dotted top rule instead of beside it. Then
+   180px further left, because the edit button is FIXED to the bottom-right of
+   the window and is not in the document at placement time — the clash guard
+   measures the document and cannot see fixed chrome, so that one is stepped
+   around by hand. */
+/* Pulled left of its own anchor into the right gutter, and dropped 96px so the
+   top of its thread finishes under the corner web above it — the bat hangs off
+   the web rather than beside it. */
+.sn-bats { transform: translate(-100%, 82px); opacity: calc(.9 * var(--sn-intensity)); }
+
+/* GROUNDED. The lantern's contact shadow is at y 51.4 in a 60-tall drawing, so
+   pulling it up by 52px puts that shadow on the footer's rule — it is standing
+   on the line, not hovering near it. */
+.sn-lantern-foot, .sn-lantern-empty { position: absolute; }
+.sn-lantern-foot  { transform: translate(10px, -58px); }
+.sn-lantern-empty { transform: translate(-76px, -46px); }
+
+/* The pool of light it throws, as a CSS radial gradient rather than a filter:
+   filter:blur() roughly quadruples in cost each time its radius doubles, and a
+   page can carry three of these. Two stops, so the falloff is soft with no blur
+   anywhere near it. */
+.sn-lantern-foot::before, .sn-lantern-empty::before {
+  content: ""; position: absolute; z-index: -1;
+  left: 50%; top: 62%;
+  width: 210px; height: 130px;
+  transform: translate(-50%, -34%);
+  background: radial-gradient(50% 50% at 50% 50%, var(--sn-pool-in) 0%, var(--sn-pool-out) 72%);
+  border-radius: 50%;
+}
+
+/* HANGING. Same idea as the bats: the strand's own top row is the line, so it
+   sits on the section rule the site already draws. */
+.sn-strand { transform: translate(26px, -2px); opacity: calc(.9 * var(--sn-intensity)); }
+
+/* ==========================================================================
+   4 · THE SURPRISES — resting positions.
+
+   Every one is mounted in the BACK host, so the visible part is whatever falls
+   outside the card it is anchored to. These transforms are the position the
+   figure holds when its keyframe is NOT running; motion.css does the travel, in
+   terms of --sn-room, which season.js sets from the measured gap.
+
+   They exist so a figure that somehow gets mounted with motion off is parked
+   out of sight rather than in the middle of the page. .sn-pop is opacity 0 as
+   well, so this is the second of two guards.
+   ========================================================================== */
+.sn-pop { opacity: 0; }             /* nothing shows until its keyframe runs */
+
+/* The parked position of each figure: entirely behind the card it is anchored
+   to. motion.css moves it out from here by --sn-show, in percentages of the
+   figure's own size. */
+/* The leaves are the one surprise built from three independent figures, so the
+   node the engine mounts is a coordinate origin rather than a drawing: its
+   children are all absolutely positioned, which means it has no size of its own
+   and no `-100%` to translate by. It sits ON the anchor and each leaf carries
+   its own arc. */
+.sn-pop-leaves { transform: translate(20px, 0); }
+.sn-lf { position: absolute; left: 0; top: 0; display: block; }
+.sn-pop-ghost  { transform: translate(-46px, 0); }
+.sn-pop-bat    { transform: translate(-16px, 0); }
+.sn-pop-tail   { transform: translate(-100%, -58px); }
+.sn-pop-candy  { transform: translate(-30px, -100%); }
+.sn-pop-eyes   { transform: translate(calc(-100% - 10px), -32px); }
+.sn-pop-spider { transform: translate(-13px, -100%); }
+/* no .sn-pop-flare: the flare is a class on the real lantern, not a figure */
+
+/* ==========================================================================
+   5 · NARROW SCREENS
+
+   The brief for this site checks 320px, not just "phone". Below the stacking
+   breakpoint the gutters go and the cards go full-bleed, so a decoration hung
+   off a corner has nothing to hang off. Rather than shrink each one, the ones
+   that need a gutter are dropped and the ones that live inside a box are kept.
+   The season is still unmistakably present: the ambient layer, the moon and the
+   footer lantern are all still there.
+   ========================================================================== */
+@media (max-width: 1100px) {
+  /* the right-hand gutter is what the bat hangs in; below this there isn't one */
+  .sn-bats            { display: none; }
+}
+
+@media (max-width: 760px) {
+  .sn-page-web-tl,
+  .sn-page-web-tr,
+  .sn-strand          { display: none; }
+  .sn-moon svg        { width: 96px; height: 96px; }
+  .sn-moon            { top: 9vh; right: 5vw; }
+  .sn-lantern-empty   { transform: translate(-52px, -30px); }
+}
+
+@media (max-width: 420px) {
+  /* At this width a card is the full column and there is no "beside a card" at
+     all. Creatures can still come from above and below, and the two that need a
+     side gutter are the two that would play into a wall. */
+  .sn-pop-tail, .sn-pop-eyes { display: none; }
+}
+
+/* ==========================================================================
+   6 · THE PAUSE CONTROL, seasonally dressed — and only just.
+
+   It stays the footer's own type, colour and size. The one seasonal thing about
+   it is a small lit dot, which is there so that somebody scanning the footer can
+   tell at a glance whether effects are running.
+   ========================================================================== */
+.sn-ctl::before {
+  content: ""; display: inline-block; vertical-align: baseline;
+  width: 7px; height: 7px; margin-right: 7px; border-radius: 50%;
+  background: var(--sn-gourd);
+}
+:root[data-season-motion="off"] .sn-ctl::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--rule-strong);
+}
+
+/* ==========================================================================
+   7 · THE PREFERENCE CARD IS NOT DECORATED, deliberately.
+
+   #sn-pref is built from the site's own .card and .btn classes and this theme
+   adds nothing to it. A control that lets somebody switch the season off should
+   not itself be wearing the season — that is the one place on the page where
+   looking ordinary is the feature.
+   ========================================================================== */

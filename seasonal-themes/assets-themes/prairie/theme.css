@@ -1,0 +1,75 @@
+/* ============================================================================
+   MADISON — placement.
+   Badger Supports Intranet. Written 6 September 2026.
+
+   Every selector begins `.sn-`, a namespace that appears nowhere in the 7,873
+   lines of this site's CSS. check_isolation.mjs asserts it.
+   ============================================================================ */
+
+.sn-host-fore { z-index: 2; }
+
+/* ==========================================================================
+   1 · THE MAP — the isthmus, as a page watermark.
+
+   The design system already defines this treatment: "the PAGE watermark: where
+   am I. Red, 360px, unfiltered, centred on the BOTTOM edge of its column." This
+   is that, moved from a card to the window, at the same opacity the site uses.
+   ========================================================================== */
+/* THE MAP, at the page watermark's own scale and position.
+
+   The design system defines this: "the PAGE watermark: where am I. Red, 360px,
+   unfiltered, centred on the BOTTOM edge of its column." This is that device,
+   answering the same question with the shape of the city rather than with a
+   building — which is the one change worth making to it.
+
+   It is the only filled thing in the theme: tested, stroked shorelines at this
+   size are wandering lines with no figure between them, and the white channel
+   between two masses IS the image. */
+.sn-map {
+  transform: translate(calc(50vw - 130px), -300px);
+  opacity: calc(var(--sn-md-op-map) * var(--sn-intensity));
+}
+.sn-map svg { width: 260px; height: 260px; }
+
+/* ==========================================================================
+   3 · THE FLAG'S DIAGONAL, down the left gutter.
+   Bottom-left to top-right at the isthmus bearing, in the site's dotted rule.
+   ========================================================================== */
+.sn-diag {
+  transform: translate(-72px, 8px);
+  opacity: calc(var(--sn-md-op-rule) * var(--sn-intensity));
+}
+
+/* ==========================================================================
+   4 · ONE FLAMINGO beside an empty state.
+   ========================================================================== */
+.sn-bird1 {
+  transform: translate(18px, -14px);
+  opacity: calc(var(--sn-md-op-bird) * var(--sn-intensity));
+}
+
+/* ==========================================================================
+   5 · NARROW SCREENS
+
+   Below the stacking breakpoint the gutters go, so the diagonal goes with them.
+   The map and the flock stay at every width — they are the theme, and the flock
+   is centred on the footer rather than hung off a gutter, so it survives.
+   ========================================================================== */
+@media (max-width: 1100px) { .sn-diag { display: none; } }
+@media (max-width: 760px) {
+  .sn-map   { transform: translate(calc(50vw - 85px), -220px); }
+  .sn-map svg { width: 170px; height: 170px; }
+}
+
+/* ==========================================================================
+   6 · THE PAUSE CONTROL — the site's footer type, with one flamingo-pink dot.
+   ========================================================================== */
+.sn-ctl::before {
+  content: ""; display: inline-block; vertical-align: baseline;
+  width: 7px; height: 7px; margin-right: 7px; border-radius: 50%;
+  background: var(--red);
+}
+:root[data-season-motion="off"] .sn-ctl::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--rule-strong);
+}

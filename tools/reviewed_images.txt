@@ -1,0 +1,8 @@
+# Reviewed override images (DEF-6). One approval per line: <sha256>  <path>, the shape
+# sha256sum writes. Written by ops/image_review.mjs when a reviewer approves a picture
+# on its screen; read by tools/precommit_check.py, which refuses a new file under
+# repo/assets/img/overrides/ whose path and sha256 do not stand here. An approval is
+# bound to the bytes reviewed: change the picture and it is reviewed again.
+#
+# No approvals stand yet (11 November 2026): the overrides folder is empty, so there
+# is nothing to grandfather here — every image that arrives waits for review.

@@ -1,0 +1,55 @@
+{
+  "commit": "7debf082c7d2f5f74497fe8f729350390b7b1595",
+  "stamped": "2026-09-05",
+  "note": "SHA-256 of every file that decides how this site looks. See BASELINE.md.",
+  "files": {
+    "assets/css/tokens.css": {
+      "sha256": "35ecc8b46d0d1db29036c69d2db60d3a626b26ad566eb2b8f5e28acda2ed5fef",
+      "bytes": 41945
+    },
+    "assets/css/base.css": {
+      "sha256": "4a4d1a77750be10db2fc9afa626c2cb0b990faae22bd6fef7eeb356ecf8ba8df",
+      "bytes": 15530
+    },
+    "assets/css/components.css": {
+      "sha256": "89ec7cf0a19d77038addb2cc30c8a2b3f763f4e0e7540ed44413d0afebab3858",
+      "bytes": 178339
+    },
+    "assets/css/intranet.css": {
+      "sha256": "c12437ca1086472a410b1fc7e3c58501180c914536d09eb813ba758c8a862538",
+      "bytes": 520426
+    },
+    "assets/css/pages.css": {
+      "sha256": "b9f37774d612ab7b6b4fdcd53509ed7ce9d7c30bfde3a02eb0333a3ea32fec16",
+      "bytes": 28842
+    },
+    "assets/css/training.css": {
+      "sha256": "1d79c9678ab843ec5eb7ec19a6522395a8a29d4ebbe39d5ec825971d792b70db",
+      "bytes": 21317
+    },
+    "assets/css/skills-guide.css": {
+      "sha256": "74d195b35b1cdd13a45d28793e2bd57d5d11bab07976f31b582cf4fe1e529bb3",
+      "bytes": 51695
+    },
+    "assets/css/fonts.css": {
+      "sha256": "44ca4963a071ff89b8afb06b067bf87b9b7f5e1223b2f7ba1f975129db53b65e",
+      "bytes": 4583
+    },
+    "index.html": {
+      "sha256": "652c55d87bbfab0a1fb70f3a86a4183699c7403ec5cb72aef44a2a7015f08d09",
+      "bytes": 42627
+    },
+    "assets/js/ui/shell.js": {
+      "sha256": "778a41c890e0064b0746295e8e0d264ecb2b9bb00ac85a144042cf7fae3881b4",
+      "bytes": 44630
+    },
+    "assets/js/ui/components.js": {
+      "sha256": "d6c1e0a0ca55eba08bf45253e8b02c3345ca04cda78e7fba1edd42194eb3be34",
+      "bytes": 58410
+    },
+    "assets/js/config.js": {
+      "sha256": "fe58fcca8699297d139b60f580d0607ec39538ba56dced6f7951c55bdad89c48",
+      "bytes": 7353
+    }
+  }
+}

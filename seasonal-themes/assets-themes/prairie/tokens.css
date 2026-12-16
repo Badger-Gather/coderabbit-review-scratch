@@ -1,0 +1,82 @@
+/* ============================================================================
+   MADISON — tokens.
+   Badger Supports Intranet. Written 6 September 2026.
+
+   NOT A SEASON. A candidate for the site's permanent look, registered as a theme
+   because the engine already exists. ACTIVE_THEME stays "default".
+
+   THE DIRECTION IN ONE SENTENCE: FILL THE HILL.
+
+   On 1 September 1979 the Pail and Shovel Party — the student government — put
+   1,008 plastic flamingos on Bascom Hill overnight. In 2009 the Madison City
+   Council made the pink plastic flamingo the city's official bird. It is now the
+   university's annual giving day; in 2025 it put 4,474 birds on the hill and
+   raised over $750,000. It is on murals across town and on Forward Madison FC's
+   crest. A student prank that became the city's emblem, on an intranet run by
+   students.
+
+   THIS FILE ADDS ALMOST NO COLOUR, AND THAT IS THE POINT. The site already owns
+   eleven Madison landmark line drawings — repo/assets/img/*-red.png, one of them
+   a pair of flamingos — and the design system already has a watermark treatment
+   for exactly this: a red line drawing, large, at a low opacity, under the
+   content. The theme uses that treatment rather than inventing a second one.
+   Every value below is the site's own --red or --line at an opacity the site
+   already uses.
+
+   WHY THE SUBJECT IS THE CITY AND NOT THE UNIVERSITY, and this is a finding
+   rather than a preference: UW's Office of Trademark Licensing claims
+   "distinctive landmarks, geographic references in the appropriate context",
+   and its protected list includes Camp Randall Stadium, Memorial Union, Memorial
+   Union Terrace, Union Terrace, the Terrace chair logo, Babcock Dairy, Wisco,
+   Badger and Bucky. The Terrace sunburst's three colours were trademarked in
+   1988 for Wisconsin Union use only, so the PATTERN is out, not just the logo.
+
+   The flamingo, the isthmus, the lakes, the city flag and the Capitol carry no
+   UW claim at all — the bird is the CITY's, by council vote — and they are
+   exactly what a student names. City and state subjects, not university ones.
+
+   THE SCOPE IS THE SWITCH: everything is on :root[data-season="prairie"], and
+   the slug stays `prairie` because five files reference the folder path.
+   ============================================================================ */
+
+:root[data-season="prairie"] {
+
+  --sn-intensity: 1;
+
+  /* ==========================================================================
+     THE LINE. The site's own brand red, at the site's own watermark opacity —
+     not a new colour and not a new treatment. `.wm-page` is "red, 360px,
+     unfiltered", and these drawings are that, moved out of the card and into
+     the page's margins.
+     ========================================================================== */
+  --sn-md-line:  var(--red);
+  --sn-md-rule:  var(--rule-strong);
+
+  /* THE WATER. The one filled shape in the theme, and the only value here that
+     is not simply a site token: the two lakes have to read as masses rather
+     than outlines or the isthmus between them is not a channel.
+
+     DERIVATION: --line #E8E0D4 (232,224,212) taken 30% toward --charcoal
+     #393737 (57,55,55): 232-0.30(175)=180, 224-0.30(169)=173, 212-0.30(157)=165.
+     A surface neutral, not a seventh ownership hue. */
+  --sn-md-water: #B4ADA5;
+
+  /* ==========================================================================
+     THE OPACITIES, taken from the design system rather than chosen.
+     The page watermark is the precedent: large, red, unfiltered, and quiet
+     enough to sit under content without competing with it.
+     ========================================================================== */
+  --sn-md-op-bird:    .30;   /* a flamingo in a margin */
+  --sn-md-op-hill:    .22;   /* the slope they stand on */
+  --sn-md-op-map:     .34;   /* the isthmus. Legible, or it is not a map */
+  --sn-md-op-rule:    .55;   /* the flag's diagonal, in the site's hairline */
+}
+
+/* The site dims in the evening; the drawings follow it down rather than staying
+   bright against a page that has gone quiet. This is the one rule that READS a
+   site state class, and it sets only --sn-* tokens — the shape check_isolation
+   already allows. */
+:root[data-season="prairie"] body.is-evening {
+  --sn-md-op-bird: .22;
+  --sn-md-op-map:  .24;
+}

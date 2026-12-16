@@ -1,0 +1,243 @@
+<!--
+  PREVIEW SHELL — a starting point, not a framework.
+
+  COPY ME to the package root, beside repo/ (i.e. to <package-root>/your-preview-name.html,
+  a sibling of the repo/ directory), then rename the file and fill in the GROUNDING block
+  below before drawing anything. The stylesheet links two paragraphs down assume that
+  location: repo/ one level below this file. If you file this somewhere else, fix the
+  three hrefs — do not fix them by copying CSS text into this file instead.
+
+  Check it before you send it: python3 tools/preview_check.py your-preview-name.html
+-->
+
+<!--
+  ============================================================================
+  GROUNDING — fill in every field before drawing anything. This is not
+  paperwork; every field below is a fact that changes what you draw, and this
+  package's evidence is that skipping it is what causes rework: two previews
+  built weeks apart each invented a --ok token at a different hex because
+  nobody checked tokens.css first, and an events prototype lost four card
+  designs because it was ported from a description instead of this file.
+
+  ROUTES INVOLVED:
+    [ which entries in copy-index.js's routes list this screen touches ]
+
+  BACKEND ACTIONS THIS SCREEN ALREADY HAS, BY NAME:
+    [ look in netlify/actions/*.mjs and netlify/functions/api.mjs — name each
+      action this screen will call. "none yet" is a valid, important answer. ]
+
+  THE SHAPE EACH ACTION RETURNS:
+    [ one line per action above — the fields on the response you will render ]
+
+  THE TIER EACH ACTION NEEDS:
+    [ signed-out / member / director / admin — whatever api.mjs enforces ]
+
+  EXISTING COMPONENTS REUSABLE HERE:
+    [ grep repo/assets/css/components.css for a class before inventing one —
+      name what you found, or state that nothing fits and why ]
+
+  WHERE NEW STATE WOULD BE STORED, AND ITS SIZE CEILING:
+    [ Postgres column/table, or client-only — and the ceiling: a row, a field
+      length, a per-member cap. "Undecided" is not an answer here. ]
+
+  IDS REFERENCED, AND WHO MINTS THEM:
+    [ member id / event id / module id / a new id this screen would mint —
+      name the minting authority for each, not just the format ]
+
+  EXISTING data-edit KEYS ON THE STRINGS BEING REPLACED:
+    [ if this reworks a live screen, grep repo/assets/js/app.js for the keys
+      already carrying its copy — reuse them, don't invent new ones for
+      unchanged strings, and see EDIT KEY COLLISION below before inventing
+      new ones for new strings ]
+
+  CLASSIFICATION — one row per decision this screen makes. Direct: an
+  existing component, unchanged. Adapter: an existing component fed new
+  data. Refactor: an existing component changed for everyone, not just here.
+  Migration: existing data reshaped to support this. New capability: nothing
+  above the netlify/repo boundary exists yet for this.
+
+    | Decision                        | Class          | Why |
+    |----------------------------------|----------------|-----|
+    | [ e.g. the card wrapper ]         | Direct         |     |
+    | [ e.g. the empty state ]          | New capability |     |
+
+  ============================================================================
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview — rename me</title>
+
+<!-- Production stylesheets, LINKED, never copied. Same order and depth as repo/index.html:
+     tokens.css before base.css before components.css. This file assumes it sits beside
+     repo/, so the paths below are one directory shallower than index.html's ("assets/…"
+     becomes "../repo/assets/…"). If tokens.css gains a value this preview needs, that is a
+     reason to open a ticket against tokens.css, not to declare a competing custom property
+     here — see RULE 6 in this file. -->
+<link rel="stylesheet" href="../repo/assets/css/tokens.css">
+<link rel="stylesheet" href="../repo/assets/css/base.css">
+<link rel="stylesheet" href="../repo/assets/css/components.css">
+
+<!-- ============================================================================
+     FONTS — PREVIEW-ONLY, and only if this design needs a face the production
+     stack doesn't already load via assets/css/fonts.css.
+
+     fonts.googleapis.com is NOT reachable from this sandbox. A <link> to it will
+     sit there doing nothing, and the page will silently fall back to the browser
+     default — which still LOOKS like a font loaded, so this is easy to miss.
+     document.fonts.check("16px 'Baloo 2'") returns true even when nothing
+     actually loaded; it only checks whether the browser WOULD be willing to use
+     that name, not whether a face is behind it. The real check is:
+       [...document.fonts].map(f => f.status)
+     — run that in the console; every entry must say "loaded", not "unloaded".
+
+     When a face genuinely needs to render identically offline, embed it as a
+     base64 data: URL inside an @font-face block, the way
+     docs/signin-rebuild/approved-preview.html does it (its first <style> block).
+     Copy the working @font-face rule(s) from there rather than re-encoding a
+     font by hand. This block is empty by default — an empty preview-only font
+     block is nothing to strip at port time. -->
+<style>
+/* PREVIEW-ONLY FONT BLOCK. Paste @font-face rules here if needed. Delete at port time. */
+</style>
+
+<style>
+/* ============================================================================
+   TOOLBAR / STAGE CHROME — every selector here is .pk-*. Nothing in this
+   block may share a name with anything in repo/assets/css/. That is the
+   whole point of the prefix: this chrome is deleted wholesale at port time
+   (search .pk- and the PK:CONTENT-BOUNDARY comment below), and a name
+   collision here would silently change production styling while this file
+   still looked right in the browser.
+   ============================================================================ */
+.pk-toolbar{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;flex-wrap:wrap;
+  align-items:center;gap:14px;padding:10px 16px;background:#26241f;color:#eee;
+  font:13px/1.3 system-ui,sans-serif}
+.pk-toolbar strong{color:var(--white)}
+.pk-toolbar button{font:inherit;background:#3c392f;color:#eee;border:1px solid #55503f;
+  border-radius:6px;padding:5px 10px;cursor:pointer}
+.pk-toolbar button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--white)}
+.pk-toolbar .pk-note{margin-left:auto;opacity:.75;font-style:italic}
+
+/* The stage is what the width/option/motion controls act on. It is scaffolding —
+   the boundary comment inside it is where "this file" ends and "the design" begins. */
+.pk-stage{margin:64px auto 40px;background:var(--white);border:1px dashed #999;
+  transition:width .15s ease;overflow:auto;max-width:100%}
+.pk-stage[data-pk-w="320"]{width:320px}
+.pk-stage[data-pk-w="390"]{width:390px}
+.pk-stage[data-pk-w="768"]{width:768px}
+.pk-stage[data-pk-w="1280"]{width:1280px}
+.pk-stage[data-pk-w="full"]{width:100%}
+
+/* Reduced motion is a real case, not a footnote — check it here, not just at port time. */
+.pk-stage.pk-reduced-motion,.pk-stage.pk-reduced-motion *{
+  animation-duration:.001ms!important;animation-iteration-count:1!important;
+  transition-duration:.001ms!important;scroll-behavior:auto!important}
+
+/* A / B / C exist so a variant can be shown without three separate files.
+   Wire real differences to these on the CONTENT side, below the boundary —
+   this rule is only the toolbar's own worked demonstration. */
+.pk-stage.pk-opt-b .wk-optvar{background:var(--cream-deep)}
+.pk-stage.pk-opt-c .wk-optvar{outline:2px solid var(--red)}
+</style>
+</head>
+<body>
+
+<div class="pk-toolbar">
+  <strong>PREVIEW KIT</strong>
+
+  <span>Width</span>
+  <button type="button" data-pk-width="320">320</button>
+  <button type="button" data-pk-width="390">390</button>
+  <button type="button" data-pk-width="768">768</button>
+  <button type="button" data-pk-width="1280">1280</button>
+  <button type="button" data-pk-width="full" aria-pressed="true">Full</button>
+
+  <span>Option</span>
+  <button type="button" data-pk-opt="a" aria-pressed="true">A</button>
+  <button type="button" data-pk-opt="b">B</button>
+  <button type="button" data-pk-opt="c">C</button>
+
+  <button type="button" id="pk-motion-toggle" aria-pressed="false">Reduced motion</button>
+
+  <span class="pk-note">Strip harness: everything .pk-* above the boundary comment below is
+    deleted at port time. Nothing past that comment may use a pk- class or reference the
+    toolbar in any way — that is what makes the strip mechanical instead of manual.</span>
+</div>
+
+<div id="pk-stage" class="pk-stage" data-pk-w="full">
+<!-- PK:CONTENT-BOUNDARY — everything below this comment, inside the stage, is the design
+     being ported. Nothing past this line may carry a class starting pk-, and nothing here
+     should need the toolbar to make sense: a director opening the ported page will never
+     see it. tools/preview_check.py treats this exact comment text as the line the harness
+     ends and the design starts, and flags any pk- class it finds after it. -->
+
+  <!-- ==========================================================================
+       WORKED EXAMPLE — the three house patterns this kit exists to get right on
+       the first try. Replace this whole block; keep the three patterns in it.
+       ========================================================================== -->
+
+  <!-- 1. A real data-edit key, screen:section:field. "resources" is a real route
+          (see copy-index.js); "hero" is the section a director would recognise on
+          the edit-index; "title" is the field. This exact shape is what lets the
+          edit layer list, search and save this string without a rebuild — a key
+          that doesn't fit screen:section:field, or that reuses another screen's
+          key by accident, is exactly what tools/preview_check.py's EDIT KEY
+          COLLISION check exists to catch before it reaches production. -->
+  <h2 class="wk-optvar" data-edit="resources:hero:title">Find the right resource, fast</h2>
+
+  <!-- 2. A list: data-block-list on the container, data-block="<type>:<id>" on
+          each child. Without both halves the edit layer has nowhere to save a
+          reorder — it refuses at edit time, not at build time, which is why this
+          pairing is worth getting right in the preview rather than discovering it
+          during the port. -->
+  <ul class="wk-optvar" data-block-list="resources:cardList">
+    <li data-block="rescard:onboarding-guide">Onboarding Guide</li>
+    <li data-block="rescard:benefits-overview">Benefits Overview</li>
+    <li data-block="rescard:it-help">IT Help</li>
+  </ul>
+
+  <!-- 3. A namespaced id: screen-prefixed, hyphenated, ≥3 characters, matching
+          the shape already used across app.js (home-res-slot, area-own, …). An
+          id like "x" or "card1" is a collision waiting to happen the day two
+          previews get merged; this shape makes that collision visible as a
+          diff, not as a bug report. -->
+  <div id="resources-card-list" class="wk-optvar">
+    <p>Card list mounts here.</p>
+  </div>
+
+</div>
+
+<script>
+/* Toolbar wiring. Vanilla, no dependencies, deleted with the rest of .pk-* at port time. */
+(function(){
+  var stage = document.getElementById('pk-stage');
+
+  document.querySelectorAll('[data-pk-width]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('[data-pk-width]').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      stage.setAttribute('data-pk-w', btn.getAttribute('data-pk-width'));
+    });
+  });
+
+  document.querySelectorAll('[data-pk-opt]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('[data-pk-opt]').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      stage.classList.remove('pk-opt-a','pk-opt-b','pk-opt-c');
+      stage.classList.add('pk-opt-' + btn.getAttribute('data-pk-opt'));
+    });
+  });
+
+  var motionBtn = document.getElementById('pk-motion-toggle');
+  motionBtn.addEventListener('click', function(){
+    var on = stage.classList.toggle('pk-reduced-motion');
+    motionBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+})();
+</script>
+</body>
+</html>

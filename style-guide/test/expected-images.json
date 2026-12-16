@@ -1,0 +1,57 @@
+{
+ "ASM": {
+  "id": "1IzccnMLwCnQP0h5x1Ul42ddwHlCGWSK2",
+  "w": 800,
+  "was": "images/ASM.jpg"
+ },
+ "CC": {
+  "id": "1WSbWoXWBlPKYHvwMCZDtSi9dfBRYbUox",
+  "w": 400,
+  "was": "images/CC.jpg"
+ },
+ "DOGS": {
+  "id": "19dpbnlUX-Nx-6SHJbj2fer7mrbULdZQZ",
+  "w": 1200,
+  "was": "images/DOGS.jpg"
+ },
+ "EMAIL": {
+  "id": "1gIKe8KQjNHVGd6Rh-pS4hBh2eQNHktI4",
+  "w": 800,
+  "was": "images/EMAIL.jpg"
+ },
+ "FLYER1": {
+  "id": "1amgRupHlNt2RlC2mPepm59tXAfKu1vwI",
+  "w": 1200,
+  "was": "images/FLYER1.jpg"
+ },
+ "FLYER_BW": {
+  "id": "1o8e6xHJS6jWgDYHzcPILHpYA3zL2Nrz3",
+  "w": 400,
+  "was": "images/FLYER_BW.jpg"
+ },
+ "RECAP": {
+  "id": "15pzUsZtNgkK-DB-32EpzBpvKrUuC0zJh",
+  "w": 400,
+  "was": "images/RECAP.jpg"
+ },
+ "RECAP_POST": {
+  "id": "1EBdpwgphHbhG0tG4amhgS4rXiH1lu9VY",
+  "w": 400,
+  "was": "images/RECAP.jpg"
+ },
+ "STICKER": {
+  "id": "1nhk7cuBPVz0EbZhq3p3x_T5kUPxBxHG6",
+  "w": 400,
+  "was": "images/STICKER.jpg"
+ },
+ "TOTE": {
+  "id": "1T9IcxRbe6DFBcNyy8QkW5PRN0V8KP8IL",
+  "w": 400,
+  "was": "images/TOTE.jpg"
+ },
+ "WEEK": {
+  "id": "1UwZ3Wu99d1fUIhAoiZ8H1roEsqNBE3tx",
+  "w": 400,
+  "was": "images/WEEK.jpg"
+ }
+}

@@ -1,0 +1,216 @@
+/* ============================================================================
+   SEASONAL LAYER — shared mechanics. No season's art is in this file.
+   Badger Supports Intranet. Written 5 September 2026.
+
+   Loaded by season.js immediately before the active season's own sheets, and
+   removed with them. When ACTIVE_THEME is "default" this file is never fetched.
+
+   WHAT LIVES HERE
+   ---------------
+   The three hosts, the motion contract, and the pause control. Everything in
+   this file would otherwise be written once per season and drift eight ways.
+
+   THE SPECIFICITY DECISION, AND WHY IT IS NOT @layer
+   --------------------------------------------------
+   Cascade layers are Baseline and would be the obvious tool. They are the wrong
+   tool HERE, measured: all 7,873 lines of this site's CSS are unlayered, and an
+   unlayered normal declaration beats every layered one no matter the order. A
+   seasonal @layer would therefore lose to every rule it needs to sit beside.
+   Scoping to the root attribute instead — `:root[data-season="halloween"] …` —
+   adds (0,1,0) over the base rule and wins honestly, and it is also the switch:
+   remove the attribute and every seasonal rule stops matching at once.
+
+   THE MOTION CONTRACT, IN ONE PLACE
+   ---------------------------------
+   Nothing seasonal animates unless `data-season-motion="on"` is on <html>.
+   season.js writes that attribute from three inputs — the pause control, the
+   person's reduced-motion setting, and forced-colors — so a season's own sheet
+   never has to remember to check any of them. A keyframe animation written
+   outside `[data-season-motion="on"]` is a defect, and it is a defect this file
+   cannot catch: check it in review.
+   ============================================================================ */
+
+/* ==========================================================================
+   1 · THE HOSTS
+
+   #bss-air   viewport space, z-index 0. Weather. Does not move with the page.
+   #bss-deco  document space, z-index 0, BEHIND all content. Creatures.
+   #bss-fore  document space, z-index 2, IN FRONT of content and behind every
+              piece of chrome. Marks that belong on the page.
+   Both document hosts are anchored at the document origin with zero height, so
+   neither can lengthen the page or create a scrollbar. Figures inside are
+   positioned in document coordinates by season.js.
+
+   z-index 0 on the first two is load-bearing and it is measured, not guessed: body
+   carries isolation:isolate so it is a stacking context, #view is
+   position:relative z-index:1, and cards are opaque white. A host at z-index 0
+   therefore paints above the paper ground and below every piece of content, and
+   an opaque card occludes anything standing behind it.
+   ========================================================================== */
+.sn-host {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;          /* hit-testing passes straight through */
+  contain: layout style;         /* nothing in here can reflow the page */
+}
+.sn-host-doc {
+  top: 0; left: 0;
+  width: 100%;
+  height: 0;                     /* zero height: cannot extend the document */
+  overflow: visible;
+}
+.sn-host-air {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;              /* weather never causes a scrollbar */
+}
+
+/* EVERY SEASONAL DRAWING IS A FIXED-SIZE SVG AND MUST NOT BE RESIZED BY THE
+   SITE'S MEDIA RESET. base.css:110 carries `img, svg, video, canvas { display:
+   block; max-width: 100% }`, which is correct for a photograph in a column and
+   wrong for a 24px leaf: `max-width: 100%` resolves against the SVG's
+   containing block, and a decoration's containing block is an absolutely
+   positioned wrapper whose own children are all absolutely positioned — so it
+   shrink-to-fits to ZERO, the percentage resolves to zero, and the drawing is
+   sized out of existence.
+
+   Measured 5 September 2026 on the leaves surprise, which is the only figure
+   with that extra nesting level: three spans, correct fills, correct rotations,
+   correct positions, correct animation names, non-zero opacity, and a
+   computed width of 0. A pixel-diff of the region with and without the node
+   was byte-identical. Nothing in the DOM was wrong; the drawing had no width.
+
+   One rule, in the shared engine rather than in Halloween, because the next
+   seven themes inherit the same reset and the same hosts. */
+.sn-host svg { max-width: none; }
+
+/* Every decoration and every surprise is placed by its top-left corner at a
+   measured point, then moved into position by its own transform. Only transform
+   and opacity are ever animated — the two properties the compositor can handle
+   without a paint. */
+.sn-deco, .sn-pop {
+  position: absolute;
+  pointer-events: none;
+  will-change: auto;             /* deliberately NOT transform: see the note below */
+}
+/* `will-change` is left at auto on purpose. It is documented as a last resort
+   for a measured problem, and a layer per decoration on a page that can carry
+   fourteen of them costs memory on exactly the low-end machines this has to be
+   cheap on. The animations here are already transform/opacity only, which is
+   what actually keeps them off the paint path. */
+
+.sn-deco svg, .sn-pop svg { display: block; overflow: visible; }
+
+/* ==========================================================================
+   2 · THE MOTION GATE
+
+   One rule, and it is the whole of the reduced-motion, paused and
+   forced-colors story for every season.
+
+   The site's own rule (badger-intranet-design, motion round) is "nothing
+   loops". A season is the one exception, and it is an exception with a price:
+   the pause control below. Anything that loops must be written inside
+   [data-season-motion="on"], so that turning motion off leaves the season
+   fully drawn and completely still.
+   ========================================================================== */
+:root[data-season-motion="off"] .sn-deco,
+:root[data-season-motion="off"] .sn-pop,
+:root[data-season-motion="off"] .sn-host * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* A surprise is motion and nothing else — with motion off it has no static form
+   worth drawing, so it is not drawn. Ambient decoration keeps its full
+   treatment; it simply stops moving. */
+:root[data-season-motion="off"] .sn-pop { display: none; }
+
+/* Belt and braces. season.js already writes data-season-motion="off" when the
+   person's setting says reduce, but a stylesheet that only works because a
+   script ran is a stylesheet with a failure mode. */
+@media (prefers-reduced-motion: reduce) {
+  .sn-deco, .sn-pop, .sn-host * { animation: none !important; transition: none !important; }
+  .sn-pop { display: none; }
+}
+
+/* ==========================================================================
+   3 · FORCED COLORS (Windows High Contrast)
+
+   In this mode the browser forces background-image to none for every value that
+   is not a url(), and forces box-shadow to none. A layer built from gradients
+   and glows therefore half-survives: the shapes go, the stray boxes stay. Half
+   a decoration is worse than none, and none of it carries information, so the
+   whole layer goes.
+   ========================================================================== */
+@media (forced-colors: active) {
+  .sn-host { display: none !important; }
+}
+
+/* ==========================================================================
+   4 · PRINT — the site already hides its own textures in print. Same rule.
+   ========================================================================== */
+@media print {
+  .sn-host { display: none !important; }
+  .sn-ctl-line { display: none !important; }
+}
+
+/* ==========================================================================
+   5 · THE PAUSE CONTROL
+
+   WCAG 2.2.2 asks for a mechanism to pause, stop or hide motion that starts by
+   itself, runs longer than five seconds and sits beside other content. This is
+   that mechanism, and it is a real control: it is NOT aria-hidden, it is a
+   button, it names the action it performs, and its state is announced through
+   the site's existing polite live region.
+
+   It borrows the footer link's own type and colour rather than inventing a
+   seasonal control, because a control that looks seasonal reads as decoration.
+   ========================================================================== */
+.sn-ctl-line { margin: 0; }
+.sn-ctl {
+  font: inherit;
+  font-size: var(--fs-4);        /* 14.4px — the site's body size and its floor */
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
+
+  /* IT IS THE SAME BOX AS THE FOOTER LINK BESIDE IT, and that was measured
+     rather than chosen.
+
+     44px is this site's target size for a control in a card or a form row, and
+     it is right there. Applied here it grew .site-footer-in from 60px to 80px at
+     1280 and from 141px to 189px at 320 — a seasonal layer changing the height
+     of the page is the one thing a seasonal layer must not do. Then 24px still
+     left 31px against the row's 23px, because the padding is on top of the
+     23.04px line box.
+
+     So it takes the footer link's own box exactly: 23px, no vertical padding, no
+     min-height. That is compliant by the same route the links beside it are —
+     WCAG 2.5.8's Inline exception, for a target "in a sentence or [whose] size
+     is otherwise constrained by the line-height of non-target text". Every one of
+     the four footer links has always relied on it. The 44px rule is not weakened
+     anywhere it actually applies; this control is simply not one of those
+     places. The footer row does not move. */
+  padding: 0 6px;
+  line-height: inherit;
+}
+.sn-ctl:hover { color: var(--charcoal); text-decoration-color: var(--rule-strong); }
+.sn-ctl:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   6 · THE FLOOR THAT APPLIES TO SEASONS TOO
+
+   No text below 14px on any screen (badger-intranet-design, sign-in round).
+   A season has no text — but a season that ever grows a caption inherits the
+   floor here rather than rediscovering it.
+   ========================================================================== */
+.sn-host, .sn-host * { font-size: var(--fs-4); }

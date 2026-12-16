@@ -1,0 +1,327 @@
+/* ============================================================================
+   HALLOWEEN — motion. Every animation in the theme, and nothing else.
+   Badger Supports Intranet. Written 5 September 2026.
+
+   THE GATE. Every rule that animates anything is inside
+   `:root[data-season-motion="on"]`. season.js writes that attribute from three
+   inputs — the pause control, prefers-reduced-motion, and forced-colors — so
+   nothing in this file needs to re-check any of them, and nothing in this file
+   can be reached when motion is off. That is why the reduced-motion state is not
+   a second set of rules to keep in step: it is the ABSENCE of this file's rules,
+   with the whole theme still drawn.
+
+   WHAT REDUCED MOTION ACTUALLY LOOKS LIKE HERE, stated so it can be checked:
+   the moon, the warm light, the cool corners, every web, every lantern with its
+   pool lit, and the sleeping bats — all present, all still. The two fog bands
+   are at opacity 0 and stay there. Surprises do not play at all, because a
+   surprise IS the motion; there is no static form of a bat leaving that is worth
+   drawing where no bat was before.
+
+   ONLY transform AND opacity ARE ANIMATED, anywhere in this file. Those are the
+   two properties a compositor can handle without a paint. There is no animated
+   filter, no animated blur, no animated background-position, no width or height,
+   no top or left.
+
+   THE WAVE IS THE ORGANISATION'S, NOT A NEW ONE.
+   badger-intranet-design: "A new motion either reuses a settled one or names, in
+   the delivery, which one it could not use and why." The angles below —
+   -9deg, 7deg, -5deg, 3deg over 1500ms from a pivot near the wrist — are lifted
+   from @keyframes wave in components.css:865, which is the corner bookmark's
+   single wave and, per that skill, "the org's wave everywhere". The skeleton
+   hand and the ghost both use it. Nothing here invents a second wave.
+   ============================================================================ */
+
+/* ==========================================================================
+   1 · THE ONLY LOOP IN THE THEME
+
+   The fog. Two bands, opposite directions, forty-two seconds a pass, easing
+   nowhere — weather has no easing. This is the site's first looping animation
+   and it exists only because it arrives with a control that stops it: WCAG 2.2.2
+   asks for a mechanism to pause, stop or hide motion that starts by itself, runs
+   past five seconds and is presented in parallel with other content, and all
+   three of those are true of this.
+
+   A browser stops CSS animation in a background tab on its own, so this costs
+   nothing while somebody is reading their email.
+   ========================================================================== */
+@keyframes sn-drift-r { from { transform: translate3d(-14%, 0, 0); } to { transform: translate3d(14%, 0, 0); } }
+@keyframes sn-drift-l { from { transform: translate3d(12%, 0, 0); }  to { transform: translate3d(-12%, 0, 0); } }
+
+:root[data-season-motion="on"] .sn-fog-a {
+  opacity: 1;
+  animation: sn-drift-r var(--sn-dur-drift) linear infinite alternate;
+}
+:root[data-season-motion="on"] .sn-fog-b {
+  opacity: 1;
+  animation: sn-drift-l calc(var(--sn-dur-drift) * 1.45) linear infinite alternate;
+}
+
+/* ==========================================================================
+   2 · ARRIVAL — one-shot, and the site's own idea.
+
+   The ambient layer fades up once when the season mounts, at the site's
+   --dur-3 (200ms) stretched to a beat that suits weather. It does not repeat on
+   navigation, because the host is never rebuilt on navigation.
+   ========================================================================== */
+@keyframes sn-settle { from { opacity: 0; } to { opacity: 1; } }
+
+:root[data-season-motion="on"] .sn-air-warm,
+:root[data-season-motion="on"] .sn-air-cool,
+:root[data-season-motion="on"] .sn-moon {
+  animation: sn-settle 900ms var(--sn-ease) 1 both;
+}
+
+/* The webs draw themselves in, once, on the pass that places them. A dash
+   offset animates `stroke-dashoffset`, which is NOT a compositor property — so
+   this uses opacity and a small scale from the corner instead, which reads as
+   the same thing and costs nothing. */
+@keyframes sn-spin-web {
+  from { opacity: 0; transform: scale(.86); }
+  to   { opacity: 1; transform: scale(1); }
+}
+:root[data-season-motion="on"] .sn-page-web-tl svg,
+:root[data-season-motion="on"] .sn-card-web svg {
+  transform-origin: 0 0;
+  animation: sn-spin-web 700ms var(--sn-ease) 1 both;
+}
+/* The right-hand web is already mirrored by a scaleX(-1) in theme.css, and a
+   keyframe that sets `transform` would overwrite it. So it gets the fade without
+   the scale — the same arrival, one property lighter. */
+@keyframes sn-fade-in { from { opacity: 0; } to { opacity: 1; } }
+:root[data-season-motion="on"] .sn-page-web-tr svg {
+  animation: sn-fade-in 700ms var(--sn-ease) 1 both;
+}
+
+/* ==========================================================================
+   3 · THE LANTERN — the one thing that breathes.
+
+   A candle is never steady, and a lantern that is perfectly still reads as a
+   sticker. This is a 6% opacity swing on the light pool only — the gourd itself
+   does not move and does not change colour, so there is no flicker in the sense
+   WCAG 2.3.1 measures: the luminance change is far under the 10% general-flash
+   threshold and the cycle is 3.4 seconds, not three per second.
+   ========================================================================== */
+@keyframes sn-candle {
+  0%, 100% { opacity: 1; }
+  38%      { opacity: .94; }
+  61%      { opacity: 1.0; }
+  74%      { opacity: .96; }
+}
+:root[data-season-motion="on"] .sn-lantern-foot::before,
+:root[data-season-motion="on"] .sn-lantern-empty::before {
+  animation: sn-candle 3400ms ease-in-out infinite;
+}
+
+/* ==========================================================================
+   4 · THE ORGANISATION'S WAVE, reused verbatim.
+
+   components.css:865. Same angles, same origin near the wrist, same 1500ms.
+   ========================================================================== */
+@keyframes sn-wave {
+  0%   { transform: rotate(0); }
+  18%  { transform: rotate(-9deg); }
+  38%  { transform: rotate(7deg); }
+  58%  { transform: rotate(-5deg); }
+  78%  { transform: rotate(3deg); }
+  100% { transform: rotate(0); }
+}
+
+/* ==========================================================================
+   5 · THE SURPRISES
+
+   Every one is a single `both`-filled one-shot: it starts at opacity 0, plays,
+   and ends at opacity 0, so a dropped animationend leaves an invisible node
+   rather than a stranded figure — and season.js removes it on a timeout anyway.
+
+   Each is built from a rise, a hold, and a retreat, because the hold is what
+   makes it read as a thing that arrived rather than a thing that flashed.
+   ========================================================================== */
+
+/* HOW A FIGURE THAT IS BEHIND THE PAGE MAKES ITSELF VISIBLE.
+
+   Each node is absolutely positioned with its TOP-LEFT at the anchor point the
+   engine measured — a card's bottom-left corner, its top-right, and so on. The
+   transforms below move it from there, and they are written in PERCENTAGES of
+   the figure's own size wherever the figure has to be part-hidden, because a
+   percentage in a transform resolves against the element itself. That is what
+   lets one rule work for a 34px hand and a 76px spider without either keyframe
+   knowing how big the other is.
+
+   THE FIRST VERSION OF THESE HAD THE SIGN WRONG, and it is worth writing down
+   because the failure was invisible in every way except by looking. A hand
+   anchored at a card's BOTTOM edge was translated UP by the measured room, which
+   put it entirely inside the card — and the card is opaque and paints over this
+   host, so the animation ran perfectly, for the full 2.6 seconds, with nothing
+   on screen. Every automated check passed: the node existed, the animation was
+   running, it cleaned itself up. Only a screenshot found it.
+
+   --sn-show is the number of pixels the engine says may stick out past the edge.
+   Everything else stays behind the card, which is the whole idea. */
+
+/* THE LEAVES — three blow out from under the card's bottom edge and away.
+
+   Each leaf is its own span inside one surprise node, so they can leave on
+   different arcs and at different times without three separate schedules.
+
+   They come out of the card's RIGHT edge and blow across the gutter beside it.
+   Out of the bottom edge they had a twenty-pixel gap to live in and a row of
+   filter chips underneath — invisible, which is the same failure the bat had.
+   The gutter is eighty to a hundred and forty pixels of clear ground, and
+   --sn-room carries its measured width into the keyframe. */
+@keyframes sn-leaf-a {
+  0%   { opacity: 0; transform: translate(-100%, -34px) rotate(0deg); }
+  16%  { opacity: 1; transform: translate(calc(var(--sn-show) - 60%), -40px) rotate(60deg); }
+  100% { opacity: 0; transform: translate(calc(var(--sn-room) + 30px), -18px) rotate(300deg); }
+}
+@keyframes sn-leaf-b {
+  0%   { opacity: 0; transform: translate(-100%, -22px) rotate(20deg); }
+  22%  { opacity: 1; transform: translate(calc(var(--sn-show) - 70%), -30px) rotate(-40deg); }
+  100% { opacity: 0; transform: translate(calc(var(--sn-room) + 10px), -6px) rotate(-260deg); }
+}
+@keyframes sn-leaf-c {
+  0%   { opacity: 0; transform: translate(-100%, -44px) rotate(-15deg); }
+  30%  { opacity: 1; transform: translate(calc(var(--sn-show) - 80%), -52px) rotate(70deg); }
+  100% { opacity: 0; transform: translate(calc(var(--sn-room) - 6px), -34px) rotate(340deg); }
+}
+/* The wrapper carries the envelope only — it has no drawing of its own, and the
+   three leaves inside it carry the travel. It used to borrow `sn-eyes` for this,
+   which worked because that keyframe happens to be opacity-only; a transform
+   added to the eyes later would have moved the leaves and nobody would have
+   connected the two. Its own name, so the coupling cannot be made by accident. */
+@keyframes sn-envelope {
+  0%   { opacity: 0; }
+  12%  { opacity: 1; }
+  84%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+:root[data-season-motion="on"] .sn-pop-leaves { animation: sn-envelope 2600ms linear 1 both; }
+:root[data-season-motion="on"] .sn-lf-a { animation: sn-leaf-a 2600ms cubic-bezier(.3,.05,.5,1) 1 both; }
+:root[data-season-motion="on"] .sn-lf-b { animation: sn-leaf-b 2600ms cubic-bezier(.3,.05,.5,1) 140ms 1 both; }
+:root[data-season-motion="on"] .sn-lf-c { animation: sn-leaf-c 2600ms cubic-bezier(.3,.05,.5,1) 300ms 1 both; }
+
+/* THE GHOST — up behind the card's TOP edge, a wave, and down. Anchored at the
+   top edge, so translating up by --sn-show shows exactly that much of its head
+   and leaves the rest behind the card. */
+@keyframes sn-rise-ghost {
+  0%   { opacity: 0; transform: translate(-46px, 0); }
+  24%  { opacity: 1; transform: translate(-46px, calc(0px - var(--sn-show))); }
+  70%  { opacity: 1; transform: translate(-46px, calc(-2px - var(--sn-show))); }
+  100% { opacity: 0; transform: translate(-46px, 0); }
+}
+:root[data-season-motion="on"] .sn-pop-ghost {
+  animation: sn-rise-ghost 2900ms var(--sn-ease) 1 both;
+}
+:root[data-season-motion="on"] .sn-pop-ghost svg {
+  transform-origin: 50% 100%;
+  animation: sn-wave var(--dur-wave) ease-in-out 640ms 1;
+}
+
+/* THE BAT — out of the gap above the card's top edge, then ACROSS that gap and
+   away at the side. It stays in the band it emerged into for the whole flight,
+   because everything in this host is behind the page and a bat that climbs out
+   of the gap climbs behind whatever is above it. Two small dips give it a
+   wingbeat without leaving the band. */
+@keyframes sn-fly-bat {
+  0%   { opacity: 0; transform: translate(-16px, 0) rotate(-6deg); }
+  16%  { opacity: 1; transform: translate(-16px, calc(0px - var(--sn-show))) rotate(4deg); }
+  44%  { opacity: 1; transform: translate(96px, calc(3px - var(--sn-show))) rotate(-7deg); }
+  72%  { opacity: 1; transform: translate(206px, calc(-2px - var(--sn-show))) rotate(6deg); }
+  100% { opacity: 0; transform: translate(320px, calc(1px - var(--sn-show))) rotate(-4deg); }
+}
+:root[data-season-motion="on"] .sn-pop-bat {
+  animation: sn-fly-bat 2200ms var(--sn-ease) 1 both;
+}
+
+/* THE TAIL — out of the card's right edge into the gutter, a flick, back in.
+   Anchored at the right edge, so it starts fully behind the card at -100% and
+   slides out by --sn-show. */
+@keyframes sn-tail {
+  0%   { opacity: 0; transform: translate(-100%, -58px) rotate(10deg); }
+  26%  { opacity: 1; transform: translate(calc(var(--sn-show) - 100%), -58px) rotate(0deg); }
+  50%  { opacity: 1; transform: translate(calc(var(--sn-show) - 100%), -60px) rotate(-9deg); }
+  72%  { opacity: 1; transform: translate(calc(var(--sn-show) - 100%), -58px) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-100%, -56px) rotate(12deg); }
+}
+:root[data-season-motion="on"] .sn-pop-tail {
+  transform-origin: 50% 0%;
+  animation: sn-tail 2400ms var(--sn-ease) 1 both;
+}
+
+/* THE SWEET — falls out of the bottom edge, bounces once in the gap, rolls off.
+   The floor of the bounce is --sn-show, so it never lands on the card below. */
+@keyframes sn-candy {
+  0%   { opacity: 0; transform: translate(-30px, -100%) rotate(0deg); }
+  14%  { opacity: 1; transform: translate(-30px, calc(var(--sn-show) * .4 - 100%)) rotate(30deg); }
+  42%  { opacity: 1; transform: translate(-22px, calc(var(--sn-show) - 100%)) rotate(160deg); }
+  58%  { opacity: 1; transform: translate(-12px, calc(var(--sn-show) * .3 - 100%)) rotate(220deg); }
+  76%  { opacity: 1; transform: translate(-2px,  calc(var(--sn-show) - 100%)) rotate(300deg); }
+  100% { opacity: 0; transform: translate(34px, calc(var(--sn-show) - 100%)) rotate(430deg); }
+}
+:root[data-season-motion="on"] .sn-pop-candy {
+  animation: sn-candy 2000ms cubic-bezier(.35,.05,.4,1) 1 both;
+}
+
+/* THE EYES — open in the gutter beside the card, look, blink, close. Anchored at
+   the card's LEFT edge, so they sit fully outside it: the wrapper never moves,
+   which is what makes it unnerving. */
+@keyframes sn-eyes {
+  0%   { opacity: 0; }
+  12%  { opacity: 1; }
+  84%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes sn-blink {
+  0%, 44%, 56%, 100% { transform: scaleY(1); }
+  50%                { transform: scaleY(.08); }
+}
+:root[data-season-motion="on"] .sn-pop-eyes {
+  animation: sn-eyes 2300ms var(--sn-ease) 1 both;
+}
+:root[data-season-motion="on"] .sn-pop-eyes .sn-eye-l,
+:root[data-season-motion="on"] .sn-pop-eyes .sn-eye-r {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation: sn-blink 2300ms linear 1;
+}
+:root[data-season-motion="on"] .sn-pop-eyes .sn-eye-r { animation-delay: 60ms; }
+
+/* THE SPIDER — down its thread into the gap above the card, a pause, back up.
+   The thread is the top 50px of the drawing, so translating the whole node pays
+   the line out for free; the body stops just clear of the card's top edge. */
+@keyframes sn-spider {
+  0%   { opacity: 0; transform: translate(-13px, -100%); }
+  22%  { opacity: 1; transform: translate(-13px, calc(var(--sn-show) - 100%)); }
+  44%  { opacity: 1; transform: translate(-13px, calc(var(--sn-show) + 3px - 100%)); }
+  62%  { opacity: 1; transform: translate(-13px, calc(var(--sn-show) - 100%)); }
+  100% { opacity: 0; transform: translate(-13px, -100%); }
+}
+:root[data-season-motion="on"] .sn-pop-spider {
+  animation: sn-spider 2900ms var(--sn-ease) 1 both;
+}
+
+/* THE FLARE — the lantern already on the page brightens for a beat.
+
+   The only surprise that is a change to something present rather than an
+   arrival, and the only one that cannot be occluded, because it happens where
+   the person is already looking. season.js puts .sn-flash-flare on the real
+   lantern node and takes it off again; nothing is mounted.
+
+   The pool of light swells and the gourd lifts a little. Both are transform and
+   opacity; the colour does not change, so there is no flash in the sense WCAG
+   2.3.1 measures. */
+@keyframes sn-flare-pool {
+  0%   { opacity: 1;   transform: translate(-50%, -30%) scale(1); }
+  30%  { opacity: 1;   transform: translate(-50%, -30%) scale(1.5); }
+  100% { opacity: 1;   transform: translate(-50%, -30%) scale(1); }
+}
+@keyframes sn-flare-gourd {
+  0%, 100% { transform: translateY(0) scale(1); }
+  28%      { transform: translateY(-3px) scale(1.05); }
+}
+:root[data-season-motion="on"] .sn-flash-flare::before {
+  animation: sn-flare-pool 1800ms var(--sn-ease) 1;
+}
+:root[data-season-motion="on"] .sn-flash-flare svg {
+  transform-origin: 50% 80%;
+  animation: sn-flare-gourd 1800ms var(--sn-ease) 1;
+}
