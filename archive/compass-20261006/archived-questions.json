@@ -1,0 +1,3405 @@
+{
+ "_comment": "Badger Compass questions retired 6 Oct 2026 by his answer (amendment 12, AM12-10): every question that gives a street address and asks which building it is, and the one alias question, because Find That Building! matches a map location to a building name and nothing pairs an address with a name. Kept whole, with their stamps, so any of them can be read or restored; ops/compass_buildings.mjs no longer writes either kind.",
+ "questions": [
+  {
+   "id": "bld-addr-armory-and-gymnasium",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-armory-and-gymnasium",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 716 Langdon St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Armory and Gymnasium (Red Gym)"
+    },
+    {
+     "id": "b",
+     "text": "Sellery Residence Hall"
+    },
+    {
+     "id": "c",
+     "text": "Chazen Museum of Art"
+    },
+    {
+     "id": "d",
+     "text": "Lathrop Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Armory and Gymnasium (Red Gym) is at 716 Langdon St. — building 0020 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-armory-and-gymnasium",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-sellery-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-chazen-museum-of-art",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-lathrop-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-armory-and-gymnasium",
+   "wh": "5bb68757",
+   "src": "30c1fcaf"
+  },
+  {
+   "id": "bld-addr-babcock-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-babcock-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1605 Linden Dr.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Babcock Hall"
+    },
+    {
+     "id": "b",
+     "text": "Hamel Music Center"
+    },
+    {
+     "id": "c",
+     "text": "Union South"
+    },
+    {
+     "id": "d",
+     "text": "Education Building"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Babcock Hall is at 1605 Linden Dr. — building 0106 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-babcock-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-hamel-music-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-union-south",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-education-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-babcock-hall",
+   "wh": "28abafd0",
+   "src": "c5b9a388"
+  },
+  {
+   "id": "bld-addr-bakke-recreation-and-wellbeing-center",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-bakke-recreation-and-wellbeing-center",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1976 Observatory Dr.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Bakke Recreation & Wellbeing Center"
+    },
+    {
+     "id": "b",
+     "text": "Babcock Hall"
+    },
+    {
+     "id": "c",
+     "text": "Armory and Gymnasium (Red Gym)"
+    },
+    {
+     "id": "d",
+     "text": "Van Hise Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Bakke Recreation & Wellbeing Center is at 1976 Observatory Dr. — building 0081 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-bakke-recreation-and-wellbeing-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-babcock-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-armory-and-gymnasium",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-van-hise-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-bakke-recreation-and-wellbeing-center",
+   "wh": "43760ab0",
+   "src": "5a91b0a5"
+  },
+  {
+   "id": "bld-addr-bascom-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-bascom-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 500 Lincoln Dr.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Bascom Hall"
+    },
+    {
+     "id": "b",
+     "text": "Educational Sciences"
+    },
+    {
+     "id": "c",
+     "text": "Education Building"
+    },
+    {
+     "id": "d",
+     "text": "Grainger Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Bascom Hall is at 500 Lincoln Dr. — building 0050 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-bascom-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-educational-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-education-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-grainger-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-bascom-hall",
+   "wh": "36ae8633",
+   "src": "77b8e72e"
+  },
+  {
+   "id": "bld-addr-birge-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-birge-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 430 Lincoln Dr.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Birge Hall"
+    },
+    {
+     "id": "b",
+     "text": "Wendt Commons"
+    },
+    {
+     "id": "c",
+     "text": "Sellery Residence Hall"
+    },
+    {
+     "id": "d",
+     "text": "Babcock Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Birge Hall is at 430 Lincoln Dr. — building 0054 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-birge-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-wendt-commons",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-sellery-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-babcock-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-birge-hall",
+   "wh": "90bae9fa",
+   "src": "108ad8ed"
+  },
+  {
+   "id": "bld-addr-camp-randall-stadium",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-camp-randall-stadium",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1440 Monroe St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Camp Randall Stadium"
+    },
+    {
+     "id": "b",
+     "text": "Bakke Recreation & Wellbeing Center"
+    },
+    {
+     "id": "c",
+     "text": "Babcock Hall"
+    },
+    {
+     "id": "d",
+     "text": "Chamberlin Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Camp Randall Stadium is at 1440 Monroe St. — building 0022 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-camp-randall-stadium",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-bakke-recreation-and-wellbeing-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-babcock-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-chamberlin-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-camp-randall-stadium",
+   "wh": "b437a455",
+   "src": "3f693bab"
+  },
+  {
+   "id": "bld-addr-chadbourne-residence-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-chadbourne-residence-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 420 N. Park St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Chadbourne Residence Hall"
+    },
+    {
+     "id": "b",
+     "text": "Bakke Recreation & Wellbeing Center"
+    },
+    {
+     "id": "c",
+     "text": "Engineering Hall"
+    },
+    {
+     "id": "d",
+     "text": "Gordon Dining and Event Center"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Chadbourne Residence Hall is at 420 N. Park St. — building 0557 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-chadbourne-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-bakke-recreation-and-wellbeing-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-engineering-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-gordon-dining-and-event-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-chadbourne-residence-hall",
+   "wh": "1f00200a",
+   "src": "7fb3ee96"
+  },
+  {
+   "id": "bld-addr-chamberlin-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-chamberlin-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1150 University Ave.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Chamberlin Hall"
+    },
+    {
+     "id": "b",
+     "text": "Hamel Music Center"
+    },
+    {
+     "id": "c",
+     "text": "The Kohl Center"
+    },
+    {
+     "id": "d",
+     "text": "Education Building"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Chamberlin Hall is at 1150 University Ave. — building 0055 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-chamberlin-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-hamel-music-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-kohl-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-education-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-chamberlin-hall",
+   "wh": "dbf79915",
+   "src": "d7c1e7de"
+  },
+  {
+   "id": "bld-addr-chazen-museum-of-art",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-chazen-museum-of-art",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 750 University Ave?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Chazen Museum of Art"
+    },
+    {
+     "id": "b",
+     "text": "Witte Residence Hall"
+    },
+    {
+     "id": "c",
+     "text": "Chemistry Building"
+    },
+    {
+     "id": "d",
+     "text": "Vilas Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Chazen Museum of Art is at 750 University Ave — building 0524 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-chazen-museum-of-art",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-witte-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-chemistry-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-vilas-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-chazen-museum-of-art",
+   "wh": "1d4fd84c",
+   "src": "095a056d"
+  },
+  {
+   "id": "bld-addr-chemistry-building",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-chemistry-building",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1101 University Ave.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Chemistry Building"
+    },
+    {
+     "id": "b",
+     "text": "Memorial Library"
+    },
+    {
+     "id": "c",
+     "text": "Law Building"
+    },
+    {
+     "id": "d",
+     "text": "Camp Randall Stadium"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Chemistry Building is at 1101 University Ave. — building 0047 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-chemistry-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-memorial-library",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-law-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-camp-randall-stadium",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-chemistry-building",
+   "wh": "91f4b332",
+   "src": "2a35ca72"
+  },
+  {
+   "id": "bld-addr-computer-sciences",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-computer-sciences",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1210 W. Dayton St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Computer Sciences"
+    },
+    {
+     "id": "b",
+     "text": "Dejope Residence Hall"
+    },
+    {
+     "id": "c",
+     "text": "Science Hall"
+    },
+    {
+     "id": "d",
+     "text": "Engineering Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Computer Sciences is at 1210 W. Dayton St. — building 0155 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-computer-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-dejope-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-science-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-engineering-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-computer-sciences",
+   "wh": "f97ad808",
+   "src": "447009db"
+  },
+  {
+   "id": "bld-addr-dejope-residence-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-dejope-residence-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 640 Elm Drive?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Dejope Residence Hall"
+    },
+    {
+     "id": "b",
+     "text": "Vilas Hall"
+    },
+    {
+     "id": "c",
+     "text": "Birge Hall"
+    },
+    {
+     "id": "d",
+     "text": "Babcock Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Dejope Residence Hall is at 640 Elm Drive — building 0567 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-dejope-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-vilas-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-birge-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-babcock-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-dejope-residence-hall",
+   "wh": "ba41a3f1",
+   "src": "f6670b2e"
+  },
+  {
+   "id": "bld-addr-education-building",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-education-building",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1000 Bascom Mall?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Education Building"
+    },
+    {
+     "id": "b",
+     "text": "Music Hall"
+    },
+    {
+     "id": "c",
+     "text": "Computer Sciences"
+    },
+    {
+     "id": "d",
+     "text": "Sellery Residence Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Education Building is at 1000 Bascom Mall — building 0400 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-education-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-music-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-computer-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-sellery-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-education-building",
+   "wh": "2613bd03",
+   "src": "a57f3ec2"
+  },
+  {
+   "id": "bld-addr-educational-sciences",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-educational-sciences",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1025 W. Johnson St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Educational Sciences"
+    },
+    {
+     "id": "b",
+     "text": "Van Hise Hall"
+    },
+    {
+     "id": "c",
+     "text": "Chazen Museum of Art"
+    },
+    {
+     "id": "d",
+     "text": "Engineering Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Educational Sciences is at 1025 W. Johnson St. — building 0154 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-educational-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-van-hise-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-chazen-museum-of-art",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-engineering-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-educational-sciences",
+   "wh": "65f03d44",
+   "src": "7a66bed4"
+  },
+  {
+   "id": "bld-addr-engineering-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-engineering-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1415 Engineering Dr.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Engineering Hall"
+    },
+    {
+     "id": "b",
+     "text": "Dejope Residence Hall"
+    },
+    {
+     "id": "c",
+     "text": "Education Building"
+    },
+    {
+     "id": "d",
+     "text": "The Kohl Center"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Engineering Hall is at 1415 Engineering Dr. — building 0408 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-engineering-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-dejope-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-education-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-kohl-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-engineering-hall",
+   "wh": "b1318146",
+   "src": "10033989"
+  },
+  {
+   "id": "bld-addr-gordon-dining-and-event-center",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-gordon-dining-and-event-center",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 770 W. Dayton St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Gordon Dining and Event Center"
+    },
+    {
+     "id": "b",
+     "text": "Chadbourne Residence Hall"
+    },
+    {
+     "id": "c",
+     "text": "Bakke Recreation & Wellbeing Center"
+    },
+    {
+     "id": "d",
+     "text": "Grainger Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Gordon Dining and Event Center is at 770 W. Dayton St. — building 1249 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-gordon-dining-and-event-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-chadbourne-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-bakke-recreation-and-wellbeing-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-grainger-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-gordon-dining-and-event-center",
+   "wh": "268e7f9d",
+   "src": "bf566d30"
+  },
+  {
+   "id": "bld-addr-grainger-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-grainger-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 975 University Ave.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Grainger Hall"
+    },
+    {
+     "id": "b",
+     "text": "Dejope Residence Hall"
+    },
+    {
+     "id": "c",
+     "text": "Camp Randall Stadium"
+    },
+    {
+     "id": "d",
+     "text": "Chazen Museum of Art"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Grainger Hall is at 975 University Ave. — building 0140 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-grainger-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-dejope-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-camp-randall-stadium",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-chazen-museum-of-art",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-grainger-hall",
+   "wh": "795ca636",
+   "src": "47c4a027"
+  },
+  {
+   "id": "bld-addr-hamel-music-center",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-hamel-music-center",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 740 University Ave?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hamel Music Center"
+    },
+    {
+     "id": "b",
+     "text": "Armory and Gymnasium (Red Gym)"
+    },
+    {
+     "id": "c",
+     "text": "Educational Sciences"
+    },
+    {
+     "id": "d",
+     "text": "Wendt Commons"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Hamel Music Center is at 740 University Ave — building 0585 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-hamel-music-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-armory-and-gymnasium",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-educational-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-wendt-commons",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-hamel-music-center",
+   "wh": "9fb6990a",
+   "src": "a8237c02"
+  },
+  {
+   "id": "bld-addr-helen-c-white-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-helen-c-white-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 600 N. Park St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Helen C. White Hall"
+    },
+    {
+     "id": "b",
+     "text": "Nicholas Recreation Center"
+    },
+    {
+     "id": "c",
+     "text": "Armory and Gymnasium (Red Gym)"
+    },
+    {
+     "id": "d",
+     "text": "Bakke Recreation & Wellbeing Center"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Helen C. White Hall is at 600 N. Park St. — building 0018 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-helen-c-white-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-nicholas-recreation-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-armory-and-gymnasium",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-bakke-recreation-and-wellbeing-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-helen-c-white-hall",
+   "wh": "a5464838",
+   "src": "0c3d4b34"
+  },
+  {
+   "id": "bld-alias-helen-c-white-hall",
+   "fmt": "building-alias",
+   "level": "medium",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-helen-c-white-hall",
+     "alias"
+    ]
+   ],
+   "prompt": "Which building is also listed as College Library?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Helen C. White Hall"
+    },
+    {
+     "id": "b",
+     "text": "The Kohl Center"
+    },
+    {
+     "id": "c",
+     "text": "Mosse Humanities Building"
+    },
+    {
+     "id": "d",
+     "text": "Engineering Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "The university’s campus map lists Helen C. White Hall as “Helen C. White Hall (College Library)”, at 600 N. Park St.",
+   "ev": [
+    {
+     "lid": "bld-helen-c-white-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-kohl-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-mosse-humanities-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-engineering-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-alias-helen-c-white-hall",
+   "wh": "580d0bd2",
+   "src": "357a1f05"
+  },
+  {
+   "id": "bld-addr-kohl-center",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-kohl-center",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 601 W. Dayton St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "The Kohl Center"
+    },
+    {
+     "id": "b",
+     "text": "Armory and Gymnasium (Red Gym)"
+    },
+    {
+     "id": "c",
+     "text": "Lathrop Hall"
+    },
+    {
+     "id": "d",
+     "text": "Helen C. White Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "The Kohl Center is at 601 W. Dayton St. — building 0225 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-kohl-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-armory-and-gymnasium",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-lathrop-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-helen-c-white-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-kohl-center",
+   "wh": "e685bf88",
+   "src": "819078d2"
+  },
+  {
+   "id": "bld-addr-lathrop-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-lathrop-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1050 University Ave.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Lathrop Hall"
+    },
+    {
+     "id": "b",
+     "text": "Nicholas Recreation Center"
+    },
+    {
+     "id": "c",
+     "text": "Vilas Hall"
+    },
+    {
+     "id": "d",
+     "text": "Birge Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Lathrop Hall is at 1050 University Ave. — building 0032 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-lathrop-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-nicholas-recreation-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-vilas-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-birge-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-lathrop-hall",
+   "wh": "a747fc0c",
+   "src": "488c5d2d"
+  },
+  {
+   "id": "bld-addr-law-building",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-law-building",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 975 Bascom Mall?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Law Building"
+    },
+    {
+     "id": "b",
+     "text": "Sellery Residence Hall"
+    },
+    {
+     "id": "c",
+     "text": "Steenbock Library"
+    },
+    {
+     "id": "d",
+     "text": "Van Hise Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Law Building is at 975 Bascom Mall — building 0430 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-law-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-sellery-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-steenbock-library",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-van-hise-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-law-building",
+   "wh": "0a7e1ae2",
+   "src": "52e9ea10"
+  },
+  {
+   "id": "bld-addr-memorial-library",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-memorial-library",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 728 State St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Memorial Library"
+    },
+    {
+     "id": "b",
+     "text": "Morgridge Hall"
+    },
+    {
+     "id": "c",
+     "text": "Dejope Residence Hall"
+    },
+    {
+     "id": "d",
+     "text": "Wisconsin Historical Society"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Memorial Library is at 728 State St. — building 0015 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-memorial-library",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-morgridge-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-dejope-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-wisconsin-historical-society",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-memorial-library",
+   "wh": "5e43905b",
+   "src": "a6129c2d"
+  },
+  {
+   "id": "bld-addr-memorial-union",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-memorial-union",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 800 Langdon St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Memorial Union"
+    },
+    {
+     "id": "b",
+     "text": "Sewell Social Sciences"
+    },
+    {
+     "id": "c",
+     "text": "Science Hall"
+    },
+    {
+     "id": "d",
+     "text": "Helen C. White Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Memorial Union is at 800 Langdon St. — building 0008 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-memorial-union",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-sewell-social-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-science-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-helen-c-white-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-memorial-union",
+   "wh": "6af40e43",
+   "src": "3beb1a1b"
+  },
+  {
+   "id": "bld-addr-morgridge-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-morgridge-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1205 University Avenue?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Morgridge Hall"
+    },
+    {
+     "id": "b",
+     "text": "Vilas Hall"
+    },
+    {
+     "id": "c",
+     "text": "Law Building"
+    },
+    {
+     "id": "d",
+     "text": "Wisconsin Historical Society"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Morgridge Hall is at 1205 University Avenue — building 0215 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-morgridge-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-vilas-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-law-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-wisconsin-historical-society",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-morgridge-hall",
+   "wh": "0d54cc90",
+   "src": "83d98bc8"
+  },
+  {
+   "id": "bld-addr-mosse-humanities-building",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-mosse-humanities-building",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 455 N. Park St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mosse Humanities Building"
+    },
+    {
+     "id": "b",
+     "text": "Helen C. White Hall"
+    },
+    {
+     "id": "c",
+     "text": "Sewell Social Sciences"
+    },
+    {
+     "id": "d",
+     "text": "Union South"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Mosse Humanities Building is at 455 N. Park St. — building 0469 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-mosse-humanities-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-helen-c-white-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-sewell-social-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-union-south",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-mosse-humanities-building",
+   "wh": "3935b6e9",
+   "src": "31a20b61"
+  },
+  {
+   "id": "bld-addr-music-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-music-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 925 Bascom Mall?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Music Hall"
+    },
+    {
+     "id": "b",
+     "text": "Helen C. White Hall"
+    },
+    {
+     "id": "c",
+     "text": "Educational Sciences"
+    },
+    {
+     "id": "d",
+     "text": "Chazen Museum of Art"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Music Hall is at 925 Bascom Mall — building 0485 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-music-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-helen-c-white-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-educational-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-chazen-museum-of-art",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-music-hall",
+   "wh": "339fc99d",
+   "src": "a9b4c6bb"
+  },
+  {
+   "id": "bld-addr-nicholas-recreation-center",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-nicholas-recreation-center",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 797 W Dayton St?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Nicholas Recreation Center"
+    },
+    {
+     "id": "b",
+     "text": "Sellery Residence Hall"
+    },
+    {
+     "id": "c",
+     "text": "Chadbourne Residence Hall"
+    },
+    {
+     "id": "d",
+     "text": "Hamel Music Center"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Nicholas Recreation Center is at 797 W Dayton St — building 0026 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-nicholas-recreation-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-sellery-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-chadbourne-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-hamel-music-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-nicholas-recreation-center",
+   "wh": "10aefbcd",
+   "src": "e964c58d"
+  },
+  {
+   "id": "bld-addr-school-of-social-work-building",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-school-of-social-work-building",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1350 University Ave.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "School of Social Work Building"
+    },
+    {
+     "id": "b",
+     "text": "Union South"
+    },
+    {
+     "id": "c",
+     "text": "The Kohl Center"
+    },
+    {
+     "id": "d",
+     "text": "Sewell Social Sciences"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "School of Social Work Building is at 1350 University Ave. — building 0453 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-school-of-social-work-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-union-south",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-kohl-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-sewell-social-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-school-of-social-work-building",
+   "wh": "a8d316e2",
+   "src": "0753bce3"
+  },
+  {
+   "id": "bld-addr-science-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-science-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 550 N. Park St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Science Hall"
+    },
+    {
+     "id": "b",
+     "text": "Morgridge Hall"
+    },
+    {
+     "id": "c",
+     "text": "Memorial Library"
+    },
+    {
+     "id": "d",
+     "text": "Birge Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Science Hall is at 550 N. Park St. — building 0053 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-science-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-morgridge-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-memorial-library",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-birge-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-science-hall",
+   "wh": "092c867d",
+   "src": "1d33293c"
+  },
+  {
+   "id": "bld-addr-sellery-residence-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-sellery-residence-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 821 W. Johnson St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sellery Residence Hall"
+    },
+    {
+     "id": "b",
+     "text": "Witte Residence Hall"
+    },
+    {
+     "id": "c",
+     "text": "Computer Sciences"
+    },
+    {
+     "id": "d",
+     "text": "Grainger Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Sellery Residence Hall is at 821 W. Johnson St. — building 1245 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-sellery-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-witte-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-computer-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-grainger-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-sellery-residence-hall",
+   "wh": "da99e5d4",
+   "src": "5d4b4332"
+  },
+  {
+   "id": "bld-addr-sewell-social-sciences",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-sewell-social-sciences",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1180 Observatory Dr.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sewell Social Sciences"
+    },
+    {
+     "id": "b",
+     "text": "Memorial Library"
+    },
+    {
+     "id": "c",
+     "text": "The Kohl Center"
+    },
+    {
+     "id": "d",
+     "text": "Helen C. White Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Sewell Social Sciences is at 1180 Observatory Dr. — building 0046 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-sewell-social-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-memorial-library",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-kohl-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-helen-c-white-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-sewell-social-sciences",
+   "wh": "01370ea1",
+   "src": "6f9a83b4"
+  },
+  {
+   "id": "bld-addr-steenbock-library",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-steenbock-library",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 550 Babcock Dr.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Steenbock Library"
+    },
+    {
+     "id": "b",
+     "text": "Babcock Hall"
+    },
+    {
+     "id": "c",
+     "text": "Vilas Hall"
+    },
+    {
+     "id": "d",
+     "text": "Grainger Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Steenbock Library is at 550 Babcock Dr. — building 0079 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-steenbock-library",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-babcock-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-vilas-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-grainger-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-steenbock-library",
+   "wh": "1c8bf7f9",
+   "src": "e2357bf8"
+  },
+  {
+   "id": "bld-addr-union-south",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-union-south",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1308 W Dayton St?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Union South"
+    },
+    {
+     "id": "b",
+     "text": "Sewell Social Sciences"
+    },
+    {
+     "id": "c",
+     "text": "Morgridge Hall"
+    },
+    {
+     "id": "d",
+     "text": "Birge Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Union South is at 1308 W Dayton St — building 0088 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-union-south",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-sewell-social-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-morgridge-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-birge-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-union-south",
+   "wh": "d5262001",
+   "src": "6c8a2042"
+  },
+  {
+   "id": "bld-addr-van-hise-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-van-hise-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 1220 Linden Dr.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Van Hise Hall"
+    },
+    {
+     "id": "b",
+     "text": "School of Social Work Building"
+    },
+    {
+     "id": "c",
+     "text": "Gordon Dining and Event Center"
+    },
+    {
+     "id": "d",
+     "text": "Science Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Van Hise Hall is at 1220 Linden Dr. — building 0482 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-van-hise-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-school-of-social-work-building",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-gordon-dining-and-event-center",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-science-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-van-hise-hall",
+   "wh": "25746ce8",
+   "src": "178d6172"
+  },
+  {
+   "id": "bld-addr-vilas-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-vilas-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 821 University Ave.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Vilas Hall"
+    },
+    {
+     "id": "b",
+     "text": "Sellery Residence Hall"
+    },
+    {
+     "id": "c",
+     "text": "Helen C. White Hall"
+    },
+    {
+     "id": "d",
+     "text": "Wendt Commons"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Vilas Hall is at 821 University Ave. — building 0545 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-vilas-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-sellery-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-helen-c-white-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-wendt-commons",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-vilas-hall",
+   "wh": "d74ee1de",
+   "src": "55d34230"
+  },
+  {
+   "id": "bld-addr-wendt-commons",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-wendt-commons",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 215 N. Randall Ave.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Wendt Commons"
+    },
+    {
+     "id": "b",
+     "text": "Engineering Hall"
+    },
+    {
+     "id": "c",
+     "text": "Union South"
+    },
+    {
+     "id": "d",
+     "text": "Dejope Residence Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Wendt Commons is at 215 N. Randall Ave. — building 0404 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-wendt-commons",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-engineering-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-union-south",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-dejope-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-wendt-commons",
+   "wh": "a550f596",
+   "src": "999d3fb4"
+  },
+  {
+   "id": "bld-addr-wisconsin-historical-society",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-wisconsin-historical-society",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 816 State St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Wisconsin Historical Society"
+    },
+    {
+     "id": "b",
+     "text": "Dejope Residence Hall"
+    },
+    {
+     "id": "c",
+     "text": "Science Hall"
+    },
+    {
+     "id": "d",
+     "text": "Engineering Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Wisconsin Historical Society is at 816 State St. — building 0016 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-wisconsin-historical-society",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-dejope-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-science-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-engineering-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-wisconsin-historical-society",
+   "wh": "e1c20b86",
+   "src": "d0282852"
+  },
+  {
+   "id": "bld-addr-witte-residence-hall",
+   "fmt": "building-address",
+   "level": "hard",
+   "obj": "building",
+   "rids": [],
+   "pairs": [
+    [
+     "bld-witte-residence-hall",
+     "address"
+    ]
+   ],
+   "prompt": "Which building is at 615 W. Johnson St.?",
+   "help": "Choose one.",
+   "pick": "one",
+   "options": [
+    {
+     "id": "a",
+     "text": "Witte Residence Hall"
+    },
+    {
+     "id": "b",
+     "text": "Birge Hall"
+    },
+    {
+     "id": "c",
+     "text": "Educational Sciences"
+    },
+    {
+     "id": "d",
+     "text": "Grainger Hall"
+    }
+   ],
+   "accept": [
+    "a"
+   ],
+   "explain": "Witte Residence Hall is at 615 W. Johnson St. — building 1246 on the university’s campus map.",
+   "ev": [
+    {
+     "lid": "bld-witte-residence-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-birge-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-educational-sciences",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    },
+    {
+     "lid": "bld-grainger-hall",
+     "f": [
+      "place",
+      "building",
+      "address",
+      "source",
+      "verified"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 1,
+   "scn": "bld-addr-witte-residence-hall",
+   "wh": "f2dc62ce",
+   "src": "8ee1cca1"
+  }
+ ]
+}

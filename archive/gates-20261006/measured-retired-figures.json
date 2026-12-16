@@ -1,0 +1,21 @@
+{
+  "_comment": [
+    "Retired from gates/measured.json on 6 Oct 2026 (SWP-18, GATES-9): the figure counted the checks of gates/verify_v8.mjs, which the 18 August tidy-up (b16c67a) deleted; gates/honest.mjs reads it only inside H9, which is retired with that suite (`const v8 = null`). Kept whole, so H9 and this figure can come back together if the suite does."
+  ],
+  "retired": [
+    {
+      "id": "verify_v8_checks",
+      "what": "the number of checks gates/verify_v8.mjs runs",
+      "value": 454,
+      "staleValues": [
+        408,
+        450,
+        455
+      ],
+      "derivedFrom": "DERIVED FROM THE CODE, NOT RUN — 14 August 2026. Every number in circulation disagreed, and the one recorded here was the least defensible of them: 455 was a single 29 July laptop run that has never been repeated, and this record's own `reproduced` flag has said false ever since. So it was re-derived by an AST expansion of gates/verify_v8.mjs, and the arithmetic is here so anyone can re-run it against the file: 424 ok() CallExpressions; PLUS 40 for loop expansion (7 sites sit inside for-of loops over literal arrays and run 6+5+12+2+4+16+2 = 47 times between them); MINUS 6 for the resources-module block (7 sites behind one if/else, and the `if` branch is the live one, because app.js redirects #/module/resources to #/resources, so #res-q is absent and resPage is false); MINUS 3 for the admin-edit block (6 sites behind one if/else, 3 run either way); MINUS 1 for ok('HARNESS COMPLETED'), which lives in the catch and does not run when nothing throws. 424 + 40 - 6 - 3 - 1 = 454 pushes in a clean run. EXPECTED_CHECKS is therefore 453, one fewer, because results.length is read as an argument before the self-count assertion pushes its own result. STILL NOT REPRODUCED BY A RUN: a completed run supersedes this, and if it disagrees the run wins.",
+      "note": "STILL NOT REPRODUCIBLE as of 31 July 2026, but the run now gets ten times further. Four hard stops were cleared that day (laptop, darwin): (1) the #tour-ov welcome overlay intercepted the first click — verify_v8 was the only browser gate that never learned to dismiss it, and gates/rules.mjs turned out to have the same defect and had been silently producing nothing for the same reason; (2) every page.click('#btn-edit') after a save clicked a hidden button, because saving deliberately no longer closes edit mode (editor.js:1182) and enterEditMode() hides .el-editbtn — the assertion 'editing ends after save' was stale against the site and is now inverted; (3) 'Done' with unsaved work raises a 'You have unsaved changes' overlay the suite predated and never dismissed, so edit mode never closed and every later check measured a page with the bar still over it; (4) verify_v8.mjs:1760 read the deleted repo/apps-script/Code.gs — repointed to netlify/lib/. Progress went 37 -> 79 -> 366 checks. THE RUN STILL DOES NOT FINISH: it stops at the admin CSV import, where repo/assets/js/app.js:3486 calls regFieldForHeader(), a function that is defined NOWHERE in repo/ or in the folded preview (the backend's equivalent is fieldForHeader, netlify/lib/fields.mjs:226). The Mock throws, no preview renders, #imp-apply never appears, and the click on it burns 30 s and ends the suite — costing ~88 unrelated checks. That is a real site bug in the demo roster import, not a harness fault, and fixing it is a repo/ change. Best measured run: 366 of 454 ran, 359 passed, 31 July 2026, laptop. 455 and 582 s remain UNVERIFIED 29 July figures; do not quote either.",
+      "pattern": "__N__\\s*(?:/\\s*__N__)?\\s*(?:checks?|assertions?|passed)|(?:checks?|assertions?)\\D{0,20}__N__",
+      "reproduced": false
+    }
+  ]
+}

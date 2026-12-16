@@ -1,0 +1,781 @@
+{
+ "_comment": "Badger Compass questions retired 16 Oct 2026 by his ruling on DEC-COMPASS-CRISIS, \"Keep them out for good\": the six Sort the Support questions that name a crisis line, a warm line, survivor advocacy or suicide-loss support, held as drafts since 6 Oct 2026 (AM12-10). Kept whole, with their stamps and versions, so any of them can be read; ops/suite_compass.mjs refuses a bank question that touches a crisis line or emergency resource, so no generator can bring one back.",
+ "questions": [
+  {
+   "id": "sort-0345858a",
+   "fmt": "sort",
+   "level": "medium",
+   "obj": "place",
+   "rids": [
+    "badgersafe",
+    "banner",
+    "sport-clubs",
+    "student-organisation-directory-win"
+   ],
+   "pairs": [
+    [
+     "badgersafe",
+     "place"
+    ],
+    [
+     "banner",
+     "place"
+    ],
+    [
+     "sport-clubs",
+     "place"
+    ],
+    [
+     "student-organisation-directory-win",
+     "place"
+    ]
+   ],
+   "prompt": "Sort each resource into every way people can use it.",
+   "help": "Some resources have several matches.",
+   "pick": "pairs",
+   "rule": "many",
+   "left": [
+    {
+     "id": "l1",
+     "text": "BadgerSAFE",
+     "rid": "badgersafe"
+    },
+    {
+     "id": "l2",
+     "text": "BANNER",
+     "rid": "banner"
+    },
+    {
+     "id": "l3",
+     "text": "Sport Clubs",
+     "rid": "sport-clubs"
+    },
+    {
+     "id": "l4",
+     "text": "Student organisation directory (WIN)",
+     "rid": "student-organisation-directory-win"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "In person"
+    },
+    {
+     "id": "r2",
+     "text": "Online"
+    },
+    {
+     "id": "r3",
+     "text": "By phone"
+    }
+   ],
+   "accept": [
+    [
+     "l1",
+     "r2"
+    ],
+    [
+     "l1",
+     "r3"
+    ],
+    [
+     "l2",
+     "r2"
+    ],
+    [
+     "l3",
+     "r1"
+    ],
+    [
+     "l4",
+     "r2"
+    ]
+   ],
+   "explain": "The catalog lists BadgerSAFE — online, by phone, by text; BANNER — online; Sport Clubs — in person, by email; Student organisation directory (WIN) — online.",
+   "ev": [
+    {
+     "rid": "badgersafe",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "banner",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "sport-clubs",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "student-organisation-directory-win",
+     "f": [
+      "modality"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 2,
+   "scn": "sort-0345858a",
+   "adv": "sort",
+   "src": "380de3cc",
+   "wh": "d71b37a4",
+   "hold": "DEC-COMPASS-CRISIS"
+  },
+  {
+   "id": "sort-e2496b53",
+   "fmt": "sort",
+   "level": "medium",
+   "obj": "place",
+   "rids": [
+    "indigenous-student-center",
+    "solstice-house-peer-warm-line",
+    "wud-film",
+    "successworks-internship-fund"
+   ],
+   "pairs": [
+    [
+     "indigenous-student-center",
+     "place"
+    ],
+    [
+     "solstice-house-peer-warm-line",
+     "place"
+    ],
+    [
+     "wud-film",
+     "place"
+    ],
+    [
+     "successworks-internship-fund",
+     "place"
+    ]
+   ],
+   "prompt": "Sort each resource into every way people can use it.",
+   "help": "Some resources have several matches.",
+   "pick": "pairs",
+   "rule": "many",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Indigenous Student Center",
+     "rid": "indigenous-student-center"
+    },
+    {
+     "id": "l2",
+     "text": "Solstice House peer warm line",
+     "rid": "solstice-house-peer-warm-line"
+    },
+    {
+     "id": "l3",
+     "text": "WUD Film",
+     "rid": "wud-film"
+    },
+    {
+     "id": "l4",
+     "text": "SuccessWorks Internship Fund",
+     "rid": "successworks-internship-fund"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "In person"
+    },
+    {
+     "id": "r2",
+     "text": "Online"
+    },
+    {
+     "id": "r3",
+     "text": "By email"
+    }
+   ],
+   "accept": [
+    [
+     "l1",
+     "r1"
+    ],
+    [
+     "l1",
+     "r3"
+    ],
+    [
+     "l2",
+     "r1"
+    ],
+    [
+     "l3",
+     "r1"
+    ],
+    [
+     "l3",
+     "r3"
+    ],
+    [
+     "l4",
+     "r2"
+    ]
+   ],
+   "explain": "The catalog lists Indigenous Student Center — in person, by phone, by email; Solstice House peer warm line — by phone, in person; WUD Film — in person, by email; SuccessWorks Internship Fund — online.",
+   "ev": [
+    {
+     "rid": "indigenous-student-center",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "solstice-house-peer-warm-line",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "wud-film",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "successworks-internship-fund",
+     "f": [
+      "modality"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 2,
+   "scn": "sort-e2496b53",
+   "adv": "sort",
+   "src": "a7bad878",
+   "wh": "deff9ce0",
+   "hold": "DEC-COMPASS-CRISIS"
+  },
+  {
+   "id": "sort-d03eef57",
+   "fmt": "sort",
+   "level": "medium",
+   "obj": "place",
+   "rids": [
+    "buckys-tuition-promise",
+    "narcotics-anonymous-badgerland-area",
+    "wud-games",
+    "alliance-of-hope-after-a-suicide"
+   ],
+   "pairs": [
+    [
+     "buckys-tuition-promise",
+     "place"
+    ],
+    [
+     "narcotics-anonymous-badgerland-area",
+     "place"
+    ],
+    [
+     "wud-games",
+     "place"
+    ],
+    [
+     "alliance-of-hope-after-a-suicide",
+     "place"
+    ]
+   ],
+   "prompt": "Sort each resource into every way people can use it.",
+   "help": "Some resources have several matches.",
+   "pick": "pairs",
+   "rule": "many",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Bucky's Tuition Promise",
+     "rid": "buckys-tuition-promise"
+    },
+    {
+     "id": "l2",
+     "text": "Narcotics Anonymous (Badgerland Area)",
+     "rid": "narcotics-anonymous-badgerland-area"
+    },
+    {
+     "id": "l3",
+     "text": "WUD Games",
+     "rid": "wud-games"
+    },
+    {
+     "id": "l4",
+     "text": "Alliance of Hope (after a suicide)",
+     "rid": "alliance-of-hope-after-a-suicide"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "In person"
+    },
+    {
+     "id": "r2",
+     "text": "Online"
+    },
+    {
+     "id": "r3",
+     "text": "By phone"
+    }
+   ],
+   "accept": [
+    [
+     "l1",
+     "r2"
+    ],
+    [
+     "l2",
+     "r1"
+    ],
+    [
+     "l2",
+     "r2"
+    ],
+    [
+     "l2",
+     "r3"
+    ],
+    [
+     "l3",
+     "r1"
+    ],
+    [
+     "l4",
+     "r2"
+    ]
+   ],
+   "explain": "The catalog lists Bucky's Tuition Promise — online; Narcotics Anonymous (Badgerland Area) — in person, online, by phone; WUD Games — in person, by email, by chat; Alliance of Hope (after a suicide) — online.",
+   "ev": [
+    {
+     "rid": "buckys-tuition-promise",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "narcotics-anonymous-badgerland-area",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "wud-games",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "alliance-of-hope-after-a-suicide",
+     "f": [
+      "modality"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 2,
+   "scn": "sort-d03eef57",
+   "adv": "sort",
+   "src": "c396ff62",
+   "wh": "29a4f663",
+   "hold": "DEC-COMPASS-CRISIS"
+  },
+  {
+   "id": "sort-9500638b",
+   "fmt": "sort",
+   "level": "medium",
+   "obj": "place",
+   "rids": [
+    "solstice-house-peer-warm-line",
+    "phamily-dinner-at-pres-house",
+    "group-fitness-classes",
+    "wud-film"
+   ],
+   "pairs": [
+    [
+     "solstice-house-peer-warm-line",
+     "place"
+    ],
+    [
+     "phamily-dinner-at-pres-house",
+     "place"
+    ],
+    [
+     "group-fitness-classes",
+     "place"
+    ],
+    [
+     "wud-film",
+     "place"
+    ]
+   ],
+   "prompt": "Sort each resource into every way people can use it.",
+   "help": "Some resources have several matches.",
+   "pick": "pairs",
+   "rule": "many",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Solstice House peer warm line",
+     "rid": "solstice-house-peer-warm-line"
+    },
+    {
+     "id": "l2",
+     "text": "PHamily Dinner",
+     "rid": "phamily-dinner-at-pres-house"
+    },
+    {
+     "id": "l3",
+     "text": "Group Fitness Classes",
+     "rid": "group-fitness-classes"
+    },
+    {
+     "id": "l4",
+     "text": "WUD Film",
+     "rid": "wud-film"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "In person"
+    },
+    {
+     "id": "r2",
+     "text": "By phone"
+    },
+    {
+     "id": "r3",
+     "text": "By email"
+    }
+   ],
+   "accept": [
+    [
+     "l1",
+     "r1"
+    ],
+    [
+     "l1",
+     "r2"
+    ],
+    [
+     "l2",
+     "r1"
+    ],
+    [
+     "l3",
+     "r1"
+    ],
+    [
+     "l4",
+     "r1"
+    ],
+    [
+     "l4",
+     "r3"
+    ]
+   ],
+   "explain": "The catalog lists Solstice House peer warm line — by phone, in person; PHamily Dinner — in person; Group Fitness Classes — in person; WUD Film — in person, by email.",
+   "ev": [
+    {
+     "rid": "solstice-house-peer-warm-line",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "phamily-dinner-at-pres-house",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "group-fitness-classes",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "wud-film",
+     "f": [
+      "modality"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 2,
+   "scn": "sort-9500638b",
+   "adv": "sort",
+   "src": "ac37a20d",
+   "wh": "79683da9",
+   "hold": "DEC-COMPASS-CRISIS"
+  },
+  {
+   "id": "sort-148193b7",
+   "fmt": "sort",
+   "level": "medium",
+   "obj": "place",
+   "rids": [
+    "uhs-individual-counseling",
+    "iss-immigration-attorney-finder",
+    "tenant-resource-center",
+    "lgbt-national-help-center"
+   ],
+   "pairs": [
+    [
+     "uhs-individual-counseling",
+     "place"
+    ],
+    [
+     "iss-immigration-attorney-finder",
+     "place"
+    ],
+    [
+     "tenant-resource-center",
+     "place"
+    ],
+    [
+     "lgbt-national-help-center",
+     "place"
+    ]
+   ],
+   "prompt": "Sort each resource into every way people can use it.",
+   "help": "Some resources have several matches.",
+   "pick": "pairs",
+   "rule": "many",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Individual Counseling",
+     "rid": "uhs-individual-counseling"
+    },
+    {
+     "id": "l2",
+     "text": "ISS Immigration Attorney Finder",
+     "rid": "iss-immigration-attorney-finder"
+    },
+    {
+     "id": "l3",
+     "text": "Tenant Resource Center",
+     "rid": "tenant-resource-center"
+    },
+    {
+     "id": "l4",
+     "text": "LGBT National Help Center",
+     "rid": "lgbt-national-help-center"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "Online"
+    },
+    {
+     "id": "r2",
+     "text": "By phone"
+    },
+    {
+     "id": "r3",
+     "text": "By email"
+    }
+   ],
+   "accept": [
+    [
+     "l1",
+     "r1"
+    ],
+    [
+     "l1",
+     "r2"
+    ],
+    [
+     "l2",
+     "r1"
+    ],
+    [
+     "l3",
+     "r2"
+    ],
+    [
+     "l3",
+     "r3"
+    ],
+    [
+     "l4",
+     "r2"
+    ]
+   ],
+   "explain": "The catalog lists Individual Counseling — in person, online, by phone; ISS Immigration Attorney Finder — online; Tenant Resource Center — in person, by phone, by email; LGBT National Help Center — by phone.",
+   "ev": [
+    {
+     "rid": "uhs-individual-counseling",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "iss-immigration-attorney-finder",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "tenant-resource-center",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "lgbt-national-help-center",
+     "f": [
+      "modality"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 2,
+   "scn": "sort-148193b7",
+   "adv": "sort",
+   "src": "adf1cab5",
+   "wh": "b28e869e",
+   "hold": "DEC-COMPASS-CRISIS"
+  },
+  {
+   "id": "sort-92f3b668",
+   "fmt": "sort",
+   "level": "medium",
+   "obj": "place",
+   "rids": [
+    "restraining-order-and-survivor-advocacy-clinic",
+    "therapy-for-black-men",
+    "student-activity-center-sac",
+    "advising-if-you-have-no-major-yet-ccas"
+   ],
+   "pairs": [
+    [
+     "restraining-order-and-survivor-advocacy-clinic",
+     "place"
+    ],
+    [
+     "therapy-for-black-men",
+     "place"
+    ],
+    [
+     "student-activity-center-sac",
+     "place"
+    ],
+    [
+     "advising-if-you-have-no-major-yet-ccas",
+     "place"
+    ]
+   ],
+   "prompt": "Sort each resource into every way people can use it.",
+   "help": "Some resources have several matches.",
+   "pick": "pairs",
+   "rule": "many",
+   "left": [
+    {
+     "id": "l1",
+     "text": "Restraining Order & Survivor Advocacy Clinic",
+     "rid": "restraining-order-and-survivor-advocacy-clinic"
+    },
+    {
+     "id": "l2",
+     "text": "Therapy for Black Men",
+     "rid": "therapy-for-black-men"
+    },
+    {
+     "id": "l3",
+     "text": "Student Activity Center (SAC)",
+     "rid": "student-activity-center-sac"
+    },
+    {
+     "id": "l4",
+     "text": "Advising if you have no major yet (CCAS)",
+     "rid": "advising-if-you-have-no-major-yet-ccas"
+    }
+   ],
+   "right": [
+    {
+     "id": "r1",
+     "text": "In person"
+    },
+    {
+     "id": "r2",
+     "text": "Online"
+    },
+    {
+     "id": "r3",
+     "text": "By email"
+    }
+   ],
+   "accept": [
+    [
+     "l1",
+     "r1"
+    ],
+    [
+     "l1",
+     "r3"
+    ],
+    [
+     "l2",
+     "r2"
+    ],
+    [
+     "l3",
+     "r1"
+    ],
+    [
+     "l4",
+     "r1"
+    ],
+    [
+     "l4",
+     "r2"
+    ]
+   ],
+   "explain": "The catalog lists Restraining Order & Survivor Advocacy Clinic — in person, by phone, by email; Therapy for Black Men — online; Student Activity Center (SAC) — in person; Advising if you have no major yet (CCAS) — in person, online, by phone.",
+   "ev": [
+    {
+     "rid": "restraining-order-and-survivor-advocacy-clinic",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "therapy-for-black-men",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "student-activity-center-sac",
+     "f": [
+      "modality"
+     ]
+    },
+    {
+     "rid": "advising-if-you-have-no-major-yet-ccas",
+     "f": [
+      "modality"
+     ]
+    }
+   ],
+   "status": "draft",
+   "v": 2,
+   "scn": "sort-92f3b668",
+   "adv": "sort",
+   "src": "0fda8f06",
+   "wh": "d3ede99a",
+   "hold": "DEC-COMPASS-CRISIS"
+  }
+ ]
+}

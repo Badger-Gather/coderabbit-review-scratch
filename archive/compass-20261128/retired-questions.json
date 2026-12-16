@@ -1,0 +1,259 @@
+{
+ "_comment": "Badger Compass questions retired 28 November 2026 by his ruling: the two Sort the Support boards sort-b39168d3 and sort-cc1cee08 cannot be made fair with their current cards — the catalog’s modality for their cards changed under them — so each was rebuilt with different cards (sort-77c12849 and sort-9da0b4bc, drafts in the bank) and the old boards are kept here whole, with their stamps and versions, so either can be read or put back by hand.",
+ "retired": [
+  {
+   "question": {
+    "id": "sort-b39168d3",
+    "fmt": "sort",
+    "level": "medium",
+    "obj": "place",
+    "rids": [
+     "esports-lounge",
+     "badger-supports-peer-support-groups",
+     "student-activity-center-sac",
+     "wud-art"
+    ],
+    "pairs": [
+     [
+      "esports-lounge",
+      "place"
+     ],
+     [
+      "badger-supports-peer-support-groups",
+      "place"
+     ],
+     [
+      "student-activity-center-sac",
+      "place"
+     ],
+     [
+      "wud-art",
+      "place"
+     ]
+    ],
+    "prompt": "Sort each resource into every way people can use it.",
+    "help": "Some resources have several matches.",
+    "pick": "pairs",
+    "rule": "many",
+    "left": [
+     {
+      "id": "l1",
+      "text": "Esports Lounge",
+      "rid": "esports-lounge"
+     },
+     {
+      "id": "l2",
+      "text": "Badger Supports Peer Support Groups",
+      "rid": "badger-supports-peer-support-groups"
+     },
+     {
+      "id": "l3",
+      "text": "Student Activity Center (SAC)",
+      "rid": "student-activity-center-sac"
+     },
+     {
+      "id": "l4",
+      "text": "WUD Art",
+      "rid": "wud-art"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "text": "In person"
+     },
+     {
+      "id": "r2",
+      "text": "Online"
+     },
+     {
+      "id": "r3",
+      "text": "By email"
+     }
+    ],
+    "accept": [
+     [
+      "l1",
+      "r1"
+     ],
+     [
+      "l2",
+      "r1"
+     ],
+     [
+      "l3",
+      "r1"
+     ],
+     [
+      "l4",
+      "r1"
+     ],
+     [
+      "l4",
+      "r3"
+     ]
+    ],
+    "explain": "The catalog lists Esports Lounge — in person; Badger Supports Peer Support Groups — in person, online; Student Activity Center (SAC) — in person; WUD Art — in person, by email.",
+    "ev": [
+     {
+      "rid": "esports-lounge",
+      "f": [
+       "modality"
+      ]
+     },
+     {
+      "rid": "badger-supports-peer-support-groups",
+      "f": [
+       "modality"
+      ]
+     },
+     {
+      "rid": "student-activity-center-sac",
+      "f": [
+       "modality"
+      ]
+     },
+     {
+      "rid": "wud-art",
+      "f": [
+       "modality"
+      ]
+     }
+    ],
+    "status": "draft",
+    "v": 2,
+    "scn": "sort-b39168d3",
+    "adv": "sort",
+    "src": "0451b1c3",
+    "wh": "296571a2"
+   },
+   "retiredOn": "2026-11-28",
+   "reason": "His ruling of 28 November 2026: rebuild the board with different cards (done as sort-77c12849). With its own cards no key or group change can make the board fair — all four are in-person now (WUD Art also by email), so the Online group can hold none of them. Kept whole, with the re-keyed answer of the detective-and-sort repair, so it can be read or put back by hand."
+  },
+  {
+   "question": {
+    "id": "sort-cc1cee08",
+    "fmt": "sort",
+    "level": "medium",
+    "obj": "place",
+    "rids": [
+     "never-use-alone",
+     "peace-english-cultural-exchange",
+     "bayview-food-pantry",
+     "recovery-dharma-madison"
+    ],
+    "pairs": [
+     [
+      "never-use-alone",
+      "place"
+     ],
+     [
+      "peace-english-cultural-exchange",
+      "place"
+     ],
+     [
+      "bayview-food-pantry",
+      "place"
+     ],
+     [
+      "recovery-dharma-madison",
+      "place"
+     ]
+    ],
+    "prompt": "Sort each resource into every way people can use it.",
+    "help": "Some resources have several matches.",
+    "pick": "pairs",
+    "rule": "many",
+    "left": [
+     {
+      "id": "l1",
+      "text": "Never Use Alone",
+      "rid": "never-use-alone"
+     },
+     {
+      "id": "l2",
+      "text": "Practicing English and Cultural Exchange",
+      "rid": "peace-english-cultural-exchange"
+     },
+     {
+      "id": "l3",
+      "text": "Bayview Food Pantry",
+      "rid": "bayview-food-pantry"
+     },
+     {
+      "id": "l4",
+      "text": "Recovery Dharma Madison",
+      "rid": "recovery-dharma-madison"
+     }
+    ],
+    "right": [
+     {
+      "id": "r1",
+      "text": "In person"
+     },
+     {
+      "id": "r2",
+      "text": "Online"
+     },
+     {
+      "id": "r3",
+      "text": "By phone"
+     }
+    ],
+    "accept": [
+     [
+      "l1",
+      "r3"
+     ],
+     [
+      "l2",
+      "r1"
+     ],
+     [
+      "l3",
+      "r1"
+     ],
+     [
+      "l4",
+      "r1"
+     ]
+    ],
+    "explain": "The catalog lists Never Use Alone — by phone; Practicing English and Cultural Exchange — in person; Bayview Food Pantry — in person; Recovery Dharma Madison — in person, online.",
+    "ev": [
+     {
+      "rid": "never-use-alone",
+      "f": [
+       "modality"
+      ]
+     },
+     {
+      "rid": "peace-english-cultural-exchange",
+      "f": [
+       "modality"
+      ]
+     },
+     {
+      "rid": "bayview-food-pantry",
+      "f": [
+       "modality"
+      ]
+     },
+     {
+      "rid": "recovery-dharma-madison",
+      "f": [
+       "modality"
+      ]
+     }
+    ],
+    "status": "draft",
+    "v": 2,
+    "scn": "sort-cc1cee08",
+    "adv": "sort",
+    "src": "1a568978",
+    "wh": "9252241f"
+   },
+   "retiredOn": "2026-11-28",
+   "reason": "His ruling of 28 November 2026: rebuild the board with different cards (done as sort-9da0b4bc). With its own cards no key or group change can make the board fair — the cards use only in person and by phone between them and no card has both, so a group stays empty and no card sits in two groups. Kept whole, with the re-keyed answer of the detective-and-sort repair, so it can be read or put back by hand."
+  }
+ ]
+}

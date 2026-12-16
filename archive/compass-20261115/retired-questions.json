@@ -1,0 +1,71 @@
+{
+ "_comment": "Questions retired in the Compass review resolution of 15 November 2026 (branch compass-review-resolution-2026-11-15). Kept for the record; not part of the live bank.",
+ "retired": [
+  {
+   "question": {
+    "id": "ch-esports-lounge",
+    "fmt": "channel",
+    "level": "easy",
+    "obj": "place",
+    "rids": [
+     "esports-lounge"
+    ],
+    "pairs": [
+     [
+      "esports-lounge",
+      "place"
+     ]
+    ],
+    "prompt": "How can people use Esports Lounge?",
+    "pick": "all",
+    "options": [
+     {
+      "id": "a",
+      "text": "In person"
+     },
+     {
+      "id": "b",
+      "text": "Online"
+     },
+     {
+      "id": "c",
+      "text": "By phone"
+     },
+     {
+      "id": "d",
+      "text": "By email"
+     },
+     {
+      "id": "e",
+      "text": "By text"
+     },
+     {
+      "id": "f",
+      "text": "By chat"
+     }
+    ],
+    "accept": [
+     "a"
+    ],
+    "explain": "The catalog lists Esports Lounge as: in person.",
+    "ev": [
+     {
+      "rid": "esports-lounge",
+      "f": [
+       "modality"
+      ]
+     }
+    ],
+    "status": "draft",
+    "v": 1,
+    "help": "Choose all that fit.",
+    "scn": "ch-esports-lounge",
+    "wide": 1,
+    "src": "be940500",
+    "wh": "dcc370c3"
+   },
+   "retiredOn": "2026-11-15",
+   "reason": "Issue Report C-ACJR3G: the only accepted answer (in person) is common sense for a physical gaming lounge, and the channel format offers no harder form. The resource keeps its name-purpose and sort questions."
+  }
+ ]
+}
