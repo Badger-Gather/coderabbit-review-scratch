@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Signing in to the Badger Supports website · Badger Supports Connect</title>
+<!-- The public website's staff sign-in, step 2 of 3 (netlify/actions/publicsite.mjs), 20 October 2026.
+     www.badgersupports.org has no accounts of its own: a director who presses Staff sign-in there arrives here,
+     this page asks Connect — with the director's own Connect session — for a one-time code, and sends the browser
+     back to the website with it. The website's server then trades the code for a signed note of who this is and
+     what they may do there (publicSsoToken). The same shape as Badger SPILL's sign-in (spill-sso.html), in Badger
+     Supports' own look, because the website is Badger Supports'. Script and styles are separate files: this
+     site's content policy allows no inline script, and its build refuses inline style blocks in HTML.
+     THE LINE UNDER THE FORM IS A PROMISE: the password goes only to Connect's own login (public-sso.js posts it to
+     /api on this origin); the website receives the signed note, which holds no password.
+     GOOGLE-SIGNIN, 30 October 2026: with Google on in Connect the form is the email field and Sign in, and the logo is
+     the button that reveals the password row for this visit (sso-door.js, signin()). The NetID and Duo sentence is gone
+     (his revision); the password line shows only on the password route; the optional quote is Connect's shared list. -->
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/public-sso.css">
+<link rel="stylesheet" href="assets/css/icon-motion.css">
+</head>
+<body>
+<main>
+  <div class="card" aria-live="polite">
+    <div class="band">
+      <span id="public-sso-logo-slot" class="logo-slot"><img class="logo" src="assets/img/bss-lockup-red.png" width="500" height="295" alt="Badger Supports"></span>
+    </div>
+    <ol class="steps" aria-label="Signing in">
+      <li class="done"><span class="dot" aria-hidden="true">✓</span><span>The website</span></li>
+      <li class="now" aria-current="step"><span class="dot" aria-hidden="true">2</span><span>Badger Supports Connect</span></li>
+      <li><span class="dot" aria-hidden="true">3</span><span>Back to the website</span></li>
+    </ol>
+    <div class="body">
+      <h1 id="public-sso-title">Signing you in to the website…</h1>
+      <p id="public-sso-status">One moment while Connect confirms your account.</p>
+      <div id="public-sso-wait" class="loader" aria-hidden="true"><span></span><span></span><span></span></div>
+      <form id="public-sso-login" hidden novalidate>
+        <p>Sign in with your Badger Supports Connect account to continue to the website's staff pages.</p>
+        <label for="public-sso-user">Email</label>
+        <input id="public-sso-user" name="username" type="email" autocomplete="username" required>
+        <div id="public-sso-pass-row">
+          <label for="public-sso-pass">Badger Supports Password</label>
+          <div class="pw-wrap">
+            <input id="public-sso-pass" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" id="public-sso-pass-show" aria-pressed="false" aria-label="Show Password"></button>
+          </div>
+        </div>
+        <p id="public-sso-login-error" class="err" role="alert" hidden></p>
+        <!-- CAPTCHA-GATE, 13 November 2026: the Turnstile check's home, drawn empty and hidden;
+             sso-door.js fills it only when Connect's answer says a challenge is required. -->
+        <div id="public-sso-captcha" hidden></div>
+        <button type="submit">Sign in</button>
+        <p class="small forgot" data-pw-only>Forgot your password? Ask a <a href="mailto:directors@badgersupports.org">Student Director</a> to reset it.</p>
+        <p class="small" data-pw-only>Your password stays with Connect. The website only learns your first name and what you may do there.</p>
+        <p id="public-sso-quote" class="quote" hidden></p>
+      </form>
+      <p id="public-sso-next" hidden>
+        <a id="public-sso-intranet" href="/">Open Connect</a> ·
+        <a id="public-sso-back" href="https://www.badgersupports.org/">Back to the website</a> ·
+        <a id="public-sso-retry" href="#">Try again</a>
+      </p>
+    </div>
+  </div>
+</main>
+<script src="assets/js/icon-motion.js"></script>
+<script src="assets/js/sso-door.js"></script>
+<script src="assets/js/public-sso.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Signing In to Badger SPILL · Badger Supports</title>
+<!-- Badger SPILL sign-in, step 2 of 3 (docs/contracts/INTRANET-API.md in the badger-spill repository).
+     This page asks the intranet — with the member's own intranet session — for a one-time code, and
+     sends the browser back to Badger SPILL with it. It never sees or sends a SPILL message. The
+     script and styles are separate files: this site's content policy allows no inline script, and
+     its build refuses inline style blocks in HTML.
+     SPILL-SSO-PAGE, 10 October 2026: Badger SPILL's own look, drawn by the Badger SPILL session and handed over
+     through Admin/Handoffs/Exchange. Every id spill-sso.js read before is unchanged; spill-sso-wait, the waiting
+     dots, is new, and the script shows it only while this page is waiting (a reload, which leaves "This sign-in
+     link is incomplete", is not waiting). spill-welcome.html wears the same band and card from the same stylesheet.
+     THE LINE UNDER THE CARD IS A PROMISE, and these are the files that keep it: the password goes only to this
+     site's own login (spill-sso.js posts it to /api on this origin), and what Badger SPILL receives is the
+     assertion spillSsoToken builds (netlify/actions/spill.mjs), which holds no password. -->
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/spill-sso.css">
+<link rel="stylesheet" href="assets/css/icon-motion.css">
+</head>
+<body>
+<main>
+  <div class="card" aria-live="polite">
+    <div class="band">
+      <span id="spill-sso-logo-slot" class="logo-slot"><img class="logo" src="assets/img/spill-logo-wide.png" width="132" height="132" alt="Badger SPILL"></span>
+    </div>
+    <ol class="steps" aria-label="Signing In">
+      <li class="done"><span class="dot" aria-hidden="true">✓</span><span>Badger SPILL</span></li>
+      <li class="now" aria-current="step"><span class="dot" aria-hidden="true">2</span><span>Badger Supports Connect</span></li>
+      <li><span class="dot" aria-hidden="true">3</span><span>Back to SPILL</span></li>
+    </ol>
+    <div class="body">
+      <h1 id="spill-sso-title">Signing In to Badger SPILL…</h1>
+      <p id="spill-sso-status">Verifying your Badger Supports Connect account.</p>
+      <div id="spill-sso-wait" class="loader" aria-hidden="true"><span></span><span></span><span></span></div>
+      <form id="spill-sso-login" hidden novalidate>
+        <p>Please sign in with your Badger Supports Connect account to continue to Badger SPILL.</p>
+        <label for="spill-sso-user">Email</label>
+        <input id="spill-sso-user" name="username" type="email" autocomplete="username" required>
+        <div id="spill-sso-pass-row">
+          <label for="spill-sso-pass">Badger Supports Password</label>
+          <div class="pw-wrap">
+            <input id="spill-sso-pass" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" id="spill-sso-pass-show" aria-pressed="false" aria-label="Show Password"></button>
+          </div>
+        </div>
+        <p id="spill-sso-login-error" class="err" role="alert" hidden></p>
+        <!-- CAPTCHA-GATE, 13 November 2026: the Turnstile check's home, drawn empty and hidden;
+             sso-door.js fills it only when Connect's answer says a challenge is required. -->
+        <div id="spill-sso-captcha" hidden></div>
+        <button type="submit">Sign In</button>
+        <p class="small forgot" data-pw-only>Forgot your password? Please contact a <a href="mailto:directors@badgersupports.org">Student Director</a> to reset it.</p>
+        <p id="spill-sso-quote" class="quote" hidden></p>
+      </form>
+      <p id="spill-sso-next" hidden>
+        <a id="spill-sso-intranet" href="/">Open Badger Supports Connect</a> ·
+        <a id="spill-sso-back" href="https://badgerspill.org/">Back to Badger SPILL</a> ·
+        <a id="spill-sso-retry" href="#">Try Again</a>
+      </p>
+    </div>
+  </div>
+</main>
+<script src="assets/js/icon-motion.js"></script>
+<script src="assets/js/sso-door.js"></script>
+<script src="assets/js/spill-sso.js"></script>
+</body>
+</html>

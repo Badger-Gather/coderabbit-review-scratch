@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Set Up Your Account · Badger Supports</title>
+<!-- A new member chooses their first password (spillAccountSetup, netlify/actions/spill.mjs). They
+     arrive from their Badger SPILL onboarding page with a one-time link; the token is in the fragment
+     and leaves the address bar at once. Same look as spill-sso.html, and like it the script and styles
+     are separate files: this site's content policy allows no inline script, and its build refuses
+     inline style blocks in HTML.
+     SPILL-SSO-PAGE, 10 October 2026: it wears the band and card of spill-sso.html, from the same stylesheet. The
+     card has no padding of its own any more, so everything under the band sits in .body. -->
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/spill-sso.css">
+<link rel="stylesheet" href="assets/css/icon-motion.css">
+</head>
+<body>
+<main>
+  <div class="card" aria-live="polite">
+    <div class="band">
+      <img class="logo" src="assets/img/spill-logo-wide.png" width="132" height="132" alt="Badger SPILL">
+    </div>
+    <div class="body">
+      <h1 id="spill-welcome-title">Set Up Your Badger Supports Connect Account</h1>
+      <p id="spill-welcome-status">Loading Account Setup…</p>
+      <form id="spill-welcome-form" hidden novalidate>
+        <p>Your account is <strong id="spill-welcome-email"></strong>.</p>
+        <p id="spill-welcome-expiry" class="small"></p>
+        <input id="spill-welcome-user" name="username" type="email" autocomplete="username" hidden readonly>
+        <label for="spill-welcome-pass">New Password (Minimum 8 Characters)</label>
+        <div class="pw-wrap">
+          <input id="spill-welcome-pass" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <button type="button" class="pw-toggle" id="spill-welcome-pass-show" aria-pressed="false" aria-label="Show Password"></button>
+        </div>
+        <label for="spill-welcome-pass2">Confirm Password</label>
+        <div class="pw-wrap">
+          <input id="spill-welcome-pass2" name="password2" type="password" autocomplete="new-password" minlength="8" required>
+          <button type="button" class="pw-toggle" id="spill-welcome-pass2-show" aria-pressed="false" aria-label="Show Password"></button>
+        </div>
+        <p id="spill-welcome-error" class="err" role="alert" hidden></p>
+        <button type="submit">Set Password</button>
+      </form>
+      <p id="spill-welcome-next" hidden>
+        <a id="spill-welcome-go" href="/">Continue</a>
+      </p>
+    </div>
+  </div>
+</main>
+<script src="assets/js/icon-motion.js"></script>
+<script src="assets/js/sso-door.js"></script>
+<script src="assets/js/spill-welcome.js"></script>
+</body>
+</html>

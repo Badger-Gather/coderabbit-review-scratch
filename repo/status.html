@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Whether each part of Badger Supports Connect is working right now.">
+<title>Connect Status · Badger Supports</title>
+<!-- The public Status page: whether each broad part of Connect is working now, readable signed out and when sign-in is
+     down. Its one read is publicStatus (netlify/actions/health.mjs), which answers from the timers' check-ins without the
+     database and sends only states and the time they were read. When that read fails, every part says Unknown: this page
+     never shows a state the server did not send. It keeps nothing about the visitor. Badger Supports' own look, from
+     public-sso.css, with status.css for the list. Script and styles are separate files: this site's content policy
+     allows no inline script, and its build refuses inline style blocks. -->
+<link rel="stylesheet" href="assets/css/public-sso.css">
+<link rel="stylesheet" href="assets/css/status.css">
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="band">
+      <img class="logo" src="assets/img/bss-lockup-red.png" width="500" height="295" alt="Badger Supports">
+    </div>
+    <div class="body">
+      <h1>Connect Status</h1>
+      <section class="st-banner is-checking" id="st-banner" aria-live="polite">
+        <span class="st-mark" id="st-mark" aria-hidden="true">…</span>
+        <div>
+          <h2 id="st-overall">Checking…</h2>
+          <p id="st-help"></p>
+        </div>
+      </section>
+      <p class="st-checked"><span id="st-checked"></span>
+        <button type="button" class="quiet" id="st-again">Check Again</button></p>
+      <h2 class="st-parts-h" id="st-parts-h">Each Part of Connect</h2>
+      <ul class="st-parts" id="st-parts" aria-labelledby="st-parts-h"></ul>
+      <p class="small">This page shows whether each part of Connect is working. It never shows anything about a person.</p>
+      <p class="st-open"><a href="/">Open Connect</a></p>
+    </div>
+  </div>
+</main>
+<noscript><p class="small">This page needs JavaScript to check each part of Connect.</p></noscript>
+<script src="assets/js/status.js"></script>
+</body>
+</html>
