@@ -1,0 +1,464 @@
+
+/* ---- STEP 5 · who is running it. The contact, then the help needed as big
+        cards. No sentence explaining what General Help covers — his
+        instruction, and rule 0 anyway. ---------------------------------- */
+function stepWho(s) {
+  var box = h("div", {});
+  var c = h("input", { type: "text", value: personName(s.contact) || s.contact, id: "ev-w-contact",
+    placeholder: "A name or an email address" });
+  add(box, section("Primary contact", c, { for: "ev-w-contact" }));
+  var note = h("div", { style: "margin-top:calc(var(--s4) * -1);margin-bottom:var(--s6)" });
+  add(box, note);
+
+  var chips = h("div", { class: "ev-choices" });
+  function paintRoles() {
+    clear(chips);
+    S.roles.filter(function (r) { return !r.hidden; }).forEach(function (r) {
+      add(chips, bigChoice({ class: cx(ownClass(s.team), "mini"), on: s.roles.indexOf(r.id) >= 0,
+        glyph: s.roles.indexOf(r.id) >= 0 ? "✓" : "", title: r.label,
+        onClick: function () {
+          var i = s.roles.indexOf(r.id);
+          if (i >= 0) s.roles.splice(i, 1); else s.roles.push(r.id);
+          paintRoles();
+        } }));
+    });
+    /* INLINE CREATION, the same seven steps a missing event type gets: search
+       what exists, select it if it fits, offer Create New if nothing does, ask
+       only the minimum, create it, select it, carry on. Nobody leaves the
+       workflow to go and maintain a lookup table. */
+    add(chips, bigChoice({ class: "mini newone", glyph: "＋", title: "New event role",
+      onClick: function () {
+        newRoleFlow("", function (rec) { s.roles.push(rec.id); paintRoles(); });
+      } }));
+  }
+  paintRoles();
+  add(box, section("Event roles needed", chips));
+
+  function match(txt) {
+    var v = String(txt || "").trim().toLowerCase();
+    if (!v) return { kind: "empty" };
+    var byMail = DEMO.people.filter(function (p) { return p.email.toLowerCase() === v; });
+    if (byMail.length === 1) return { kind: "one", p: byMail[0] };
+    var byName = DEMO.people.filter(function (p) { return p.name.toLowerCase() === v; });
+    if (byName.length === 1) return { kind: "one", p: byName[0] };
+    if (byName.length > 1) return { kind: "many", list: byName };
+    return { kind: "none" };
+  }
+  function refresh() {
+    clear(note);
+    var m = match(c.value);
+    if (m.kind === "one") { s.contact = m.p.email; add(note, h("p", { class: "msg-ok", text: "Matched " + m.p.name + "." })); }
+    else if (m.kind === "many") {
+      s.contact = c.value;
+      add(note, h("p", { class: "msg-error", role: "alert",
+        text: "Unable to Continue. More than one person is called “" + c.value + "” — " +
+              m.list.map(function (p) { return p.email; }).join(" and ") + ". Use their email address instead." }));
+    } else if (m.kind === "none") {
+      s.contact = c.value;
+      /* WARN AND CARRY ON. Somebody who has given usable information continues. */
+      add(note, h("p", { class: "msg-warn", text: "Nobody on the roster is called “" + c.value + "”. It will show as typed." }));
+    } else { s.contact = ""; }
+  }
+  c.addEventListener("input", refresh);
+  refresh();
+  return box;
+}
+function vWho(s) {
+  var v = String(s.contact || "").trim().toLowerCase();
+  if (!v) return null;                                  /* blank is a warning, not a block */
+  var byName = DEMO.people.filter(function (p) { return p.name.toLowerCase() === v; });
+  if (byName.length > 1) {
+    /* THE ONE THING THE BACKEND CANNOT RESOLVE — guessing puts a real event in
+       front of the wrong person. Block, naming both. */
+    return "Unable to Continue. More than one person is called “" + s.contact + "” — " +
+           byName.map(function (p) { return p.email; }).join(" and ") + ". Use their email address instead.";
+  }
+  return null;
+}
+
+/* ---- STEP 6 · what members should know. Two plain fields, and everything
+        that makes an event LOOK different folded into one section a
+        first-timer can skip entirely. ----------------------------------- */
+function stepAbout(s) {
+  var box = h("div", {});
+  var d = h("textarea", { id: "ev-w-desc", rows: "3", placeholder: "Bring a friend. Everything is provided." });
+  d.value = s.description;
+  var w = h("input", { type: "text", value: s.whoFor, id: "ev-w-who", placeholder: "Anyone on the team" });
+  d.addEventListener("input", function () { s.description = d.value; });
+  w.addEventListener("input", function () { s.whoFor = w.value; });
+  add(box, section("What is it", d, { for: "ev-w-desc" }));
+  add(box, section("Who is it for", w, { for: "ev-w-who" }));
+
+  /* ---- the folded half ---- */
+  var inner = h("div", {});
+
+  /* THE HIGHLIGHT FIELD carries the same glow as the primary action, so the
+     two read as one family, and the focused state is unmistakable. Below it,
+     the badge as it will actually appear. */
+  var hl = h("input", { type: "text", value: s.highlight, id: "ev-w-hl", placeholder: "Helpers Needed" });
+  var hlWrap = h("div", { class: "ev-glowfield" }, hl);
+  var hlDemo = h("div", { class: "ev-hl-demo" });
+  var hlNote = h("div", {});
+  add(inner, section("Highlight word", hlWrap, { for: "ev-w-hl" }));
+  add(inner, hlDemo);
+  add(inner, hlNote);
+
+  /* THE ICON GRID SHOWS THE ICONS. His note: "Do not rely on icon names
+     alone... Show the icon itself with its label." */
+  var icons = h("div", { class: "ev-icons" });
+  var STEMS = [["", "Pick one for me"], ["carillon", "Carillon"], ["union", "Memorial Union"],
+    ["sciencehall", "Science Hall"], ["redgym", "Red Gym"], ["capitol", "Capitol"],
+    ["bascom", "Bascom Hall"], ["observatory", "Observatory"]];
+  function paintIcons() {
+    clear(icons);
+    STEMS.forEach(function (st) {
+      var b = h("button", { class: cx("ev-icon", ownClass(s.team)), type: "button",
+        "aria-pressed": (s.icon || "") === st[0] ? "true" : "false",
+        on: { click: function () { s.icon = st[0]; paintIcons(); } } });
+      add(b, st[0] ? h("img", { src: LANDMARK[st[0]], alt: "", "aria-hidden": "true" })
+                   : h("span", { class: "rand", "aria-hidden": "true", text: "?" }));
+      add(b, h("span", { class: "nm", text: st[1] }));
+      add(icons, b);
+    });
+  }
+  paintIcons();
+  var iconSec = section("Icon", icons);
+  add(inner, iconSec);
+
+  /* NOT A CHECKBOX. A 22px box is a 22px target however big the label beside
+     it is, and every other choice in this wizard is a card. */
+  var alt = h("input", { type: "text", value: s.imagealt, id: "ev-w-alt", placeholder: "What is in the picture" });
+  alt.addEventListener("input", function () { s.imagealt = alt.value; });
+  var photoPick = h("div", { class: "ev-choices" });
+  function paintPhoto() {
+    clear(photoPick);
+    add(photoPick, bigChoice({ class: cx(ownClass(s.team), "mini"), on: !s.photo, glyph: "✎",
+      title: "Use the drawing", onClick: function () { s.photo = false; refresh(); } }));
+    add(photoPick, bigChoice({ class: cx(ownClass(s.team), "mini"), on: !!s.photo, glyph: "▣",
+      title: "Use a photo", onClick: function () { s.photo = true; refresh(); } }));
+  }
+  add(inner, section("Picture on the card", photoPick));
+  var altSec = section("Describe the photo", alt, { for: "ev-w-alt" });
+  add(inner, altSec);
+
+  add(box, advanced("Make it stand out — highlight, drawing, photo", inner));
+
+  function refresh() {
+    paintPhoto();
+    altSec.hidden = !s.photo;
+    /* a photo replaces the drawing; the two never share a card, so hide the
+       grid rather than letting somebody set a value that will not be used */
+    iconSec.hidden = !!s.photo;
+    clear(hlDemo); clear(hlNote);
+    var others = S.events.filter(function (e) { return e.highlight && e.id !== s.id; });
+    if (s.highlight.trim()) {
+      add(hlDemo, h("span", { class: "lbl", text: "On the card:" }));
+      add(hlDemo, h("span", { class: cx("evr-hl", ownClass(s.team)), text: s.highlight.trim() }));
+    }
+    if (s.highlight.trim() && others.length >= 3) {
+      add(hlNote, h("p", { class: "msg-error", role: "alert",
+        text: "Unable to Continue. 3 events already stand out: " +
+              others.slice(0, 3).map(function (e) { return e.name; }).join(", ") +
+              ". Take the highlight off one of them first." }));
+    }
+  }
+  hl.addEventListener("input", function () { s.highlight = hl.value; refresh(); });
+  refresh();
+  return box;
+}
+function vAbout(s) {
+  if (s.photo && !s.imagealt.trim()) return "Unable to Save. Describe the photo so it works with a screen reader.";
+  var others = S.events.filter(function (e) { return e.highlight && e.id !== s.id; });
+  if (s.highlight.trim() && others.length >= 3) {
+    return "Unable to Continue. 3 events already stand out: " +
+      others.slice(0, 3).map(function (e) { return e.name; }).join(", ") +
+      ". Take the highlight off one of them first.";
+  }
+  return null;
+}
+/* ---- STEP 7 · THE REVIEW SCREEN -----------------------------------------
+   It states what the BACKEND will do, not what the person typed. A review
+   that only echoes the input is decoration. Warnings sit next to the item they
+   concern, and every value is editable from here — clicking a row jumps back
+   to the step that owns it.
+   ----------------------------------------------------------------------- */
+function stepReview(s) {
+  var box = h("div", {});
+  var dates = expand(s);
+  var rows = h("div", { class: "ev-review" });
+
+  function rrow(mark, cls, title, sub, warn, jump) {
+    var r = h("div", { class: "ev-rrow" },
+      h("span", { class: "ev-mark " + cls, text: mark }),
+      h("div", { class: "gr" }, h("p", { class: "t", text: title }), sub ? h("p", { class: "s", text: sub }) : null),
+      jump != null ? h("button", { class: "btn btn-quiet btn-compact", type: "button", text: "Change",
+        on: { click: function () { WIZ.i = jump; drawWizard(); } } }) : null);
+    if (warn) add(r, h("p", { class: "msg-warn", text: warn }));
+    return r;
+  }
+
+  /* what gets CREATED, one row per record the save will actually write */
+  WIZ.newTypes.forEach(function (t) {
+    add(rows, rrow("Create", "mk-create", "Event type “" + t.label + "”",
+      "Added to the shared list. Every director can use it from now on.", null, 0));
+  });
+
+  if (WIZ.isEdit) {
+    var changed = diffAgainst(WIZ.orig, s);
+    if (!changed.length) {
+      add(rows, rrow("No change", "mk-nochange", s.name, "Nothing on this event is different.", null, null));
+    } else {
+      changed.forEach(function (c) {
+        add(rows, rrow("Update", "mk-update", c.label, c.was + "  →  " + c.now, null, c.step));
+      });
+    }
+  } else {
+    dates.forEach(function (d, i) {
+      var p = ymd(d);
+      var clash = S.events.filter(function (e) { return e.date === d && e.location && e.location === s.location; });
+      add(rows, rrow("Create", "mk-create", s.name + (dates.length > 1 ? " (" + (i + 1) + " of " + dates.length + ")" : ""),
+        DOW[dowOf(p)] + " " + p.d + " " + MONTH[p.mo - 1] + " " + p.y +
+        (s.allDay ? ", all day" : (s.start ? ", " + t12(s.start).h + " " + t12(s.start).ap : "")) +
+        (s.location ? " · " + s.location : ""),
+        pastDate(d)
+          ? "That date has already passed. It saves, but it goes straight to Past Events — members will not see it in the list."
+          : clash.length ? "“" + clash[0].name + "” is already in " + s.location + " that day. Both can go ahead." : null,
+        2));
+    });
+  }
+
+  /* what gets LINKED */
+  if (s.contact) {
+    var known = DEMO.people.filter(function (p) { return p.email === s.contact; })[0];
+    add(rows, rrow(known ? "Link" : "Keep", known ? "mk-update" : "mk-nochange",
+      known ? "Primary contact: " + known.name : "Primary contact typed as “" + s.contact + "”",
+      known ? known.email : "Nobody on the roster matches, so it is stored exactly as typed.",
+      null, 4));
+  }
+  /* what gets NORMALISED — this is the row that makes the screen honest */
+  var t = typeOf(s.type), shownTeam = draftTeam(s), inh = typeTeam(t);
+  add(rows, rrow(s.teamPicked ? "Set" : "Follow", s.teamPicked ? "mk-update" : "mk-nochange",
+    "Colour: " + teamLabel(shownTeam),
+    s.teamPicked ? "Chosen on this event. Stored on the record, so changing the type later will not move it."
+      : inh ? "From the event type “" + (t ? t.label : "") + "”. Stored on the record, so renaming the type later will not recolour this card."
+      : "“" + (t ? t.label : "") + "” has no colour of its own, so this event will be grey.",
+    (!s.teamPicked && !inh) ? "Give the type a colour in Event Settings, or set one here, and this card will carry it." : null,
+    0));
+
+  add(box, rows);
+
+  /* THE MEMBER PREVIEW. The real card component, rendered from this state —
+     not a drawing of one. If the card changes, this changes with it. */
+  add(box, h("div", { class: "ev-mp", style: "margin-top:var(--s5)" },
+    h("h4", { text: "What a member will see" }),
+    eventCard(asRecord(s, dates[0] || s.date), { flat: true })));
+  return box;
+}
+
+/* the wizard's state -> the record adminSaveEvent stores. ONE mapping, used by
+   the review screen, the member preview and the save. */
+/* ============================ THE ID IS THE SERVER'S ======================
+   19 August 2026, and this was a SHIPPING BUG, not a tidy-up.
+
+   This function minted `id: s.id || "ev-preview"` and commit() then overwrote it
+   with `"ev" + Math.random()` for every new event. Against the preview's WRITE —
+   which just pushes onto an array — that works. Against the real
+   `adminSaveEvent` it does not:
+
+       const current = inc.id ? list.find((e) => e.id === inc.id) || null : null;
+       if (inc.id && !current) return no("That event is no longer on the site —
+         somebody took it down while you had it open. Nothing has been saved.");
+
+   A client-minted id matches nothing, so EVERY event created through the wizard
+   would have been refused on the live site, with a message about somebody else
+   deleting it. The same comment in events.mjs says what to do instead: "A save
+   with NO id is a new event and is untouched by this" — cleanEvent mints
+   `ev${shortId(10)}` itself, along with createdBy and createdAt.
+
+   `editedBy` and `rev` went the same way and for the same reason. The server
+   sets `e.editedBy = who` from the session and ignores whatever arrives, so the
+   fixture address this used to send never landed — but a fixture identity in
+   shipped code is one refactor away from being trusted, and `rev: "r1"` was
+   riding out as a baseRev for a record that has no rev yet.
+
+   WHY NO CHECK CAUGHT IT: the rig's stand-in server accepted any id. A stand-in
+   more permissive than the real thing is a check that agrees with you. It
+   implements the refusal now.
+   ========================================================================== */
+function asRecord(s, date) {
+  var rec = {
+    status: s.status || "published", type: s.type,
+    /* draftTeam() is the client's copy of deriveTeam's first two rungs — an
+       explicit choice, then the type — so the review row, the member preview
+       and the record that is actually saved cannot disagree. */
+    name: s.name || "Untitled event", team: draftTeam(s),
+    date: date || s.date || todayYMD(), endDate: date || s.endDate || s.date || todayYMD(),
+    start: s.allDay ? "" : s.start, end: s.allDay ? "" : s.end,
+    location: s.location, description: s.description,
+    signupUrl: s.signupMode === "none" ? "" : s.signupUrl,
+    full: s.signupMode === "full", highlight: s.highlight,
+    tags: s.roles.slice(), whoFor: s.whoFor, contact: s.contact,
+    icon: s.icon, imagealt: s.imagealt
+  };
+  /* ONLY AN EXISTING EVENT CARRIES EITHER. A new one has no id for the server to
+     match and no rev to check against. */
+  if (s.id) { rec.id = s.id; if (s.rev) rec.rev = s.rev; }
+  return rec;
+}
+
+function diffAgainst(orig, s) {
+  var now = asRecord(s, s.date), out = [];
+  var fields = [
+    ["type", "Event type", 0, function (v) { return typeLabel(v); }],
+    ["name", "Name", 1, null], ["location", "Where", 1, null],
+    ["date", "Date", 2, null], ["start", "Starts", 2, null], ["end", "Ends", 2, null],
+    ["signupUrl", "Sign-up link", 3, null], ["full", "Sign-ups full", 3, function (v) { return v ? "Yes" : "No"; }],
+    ["contact", "Primary contact", 4, function (v) { return personName(v) || v || "None"; }],
+    ["whoFor", "Recommended for", 5, null], ["description", "Description", 5, null],
+    ["highlight", "Highlight", 5, null], ["icon", "Icon", 5, null],
+    /* THE COLOUR IS A FIELD NOW, so a change to it is reported like any other.
+       It was invisible in this list, which is half of why "the edit wizard is
+       missing the colour field" was true even before you looked for a control. */
+    ["team", "Colour", 0, function (v) { return teamLabel(v || "other"); }]
+  ];
+  fields.forEach(function (f) {
+    var a = orig[f[0]], b = now[f[0]];
+    if (String(a || "") === String(b || "")) return;
+    var fmt = f[3] || function (v) { return String(v || "—"); };
+    out.push({ label: f[1], was: fmt(a) || "—", now: fmt(b) || "—", step: f[2] });
+  });
+  var wasR = (orig.tags || []).slice().sort().join(","), nowR = now.tags.slice().sort().join(",");
+  if (wasR !== nowR) out.push({ label: "Help needed", step: 4,
+    was: (orig.tags || []).map(roleLabel).join(", ") || "None",
+    now: now.tags.map(roleLabel).join(", ") || "None" });
+  return out;
+}
+
+function commit() {
+  var s = WIZ.st, dates = expand(s);
+  if (WIZ.isEdit) {
+    WRITE.saveEvent(asRecord(s, s.date));
+    toast("Saved.");
+  } else {
+    /* NO ID. See asRecord above — the server mints it, and sending one it has
+       never seen is refused as "somebody took it down while you had it open". */
+    WRITE.createEvents(dates.map(function (d) { return asRecord(s, d); }));
+    toast(dates.length > 1 ? dates.length + " events created." : "Event created.");
+  }
+  DLG.close();
+  render();
+}
+
+/* ---- the full form, reachable from every step, keeping everything typed -- */
+function openFullForm(s) {
+  var box = h("div", {});
+  add(box, h("p", { class: "msg-ok", text: "Everything you have already entered is here." }));
+  var find = h("input", { type: "text", placeholder: "Find a setting", "aria-label": "Find a setting" });
+  add(box, find);
+  var rowsWrap = h("div", { style: "margin-top:14px" });
+  add(box, rowsWrap);
+
+  var defs = [
+    ["Event type", function () { var sel = h("select", {});
+      S.types.filter(function (t) { return !t.hidden; }).forEach(function (t) {
+        add(sel, h("option", { value: t.id, selected: t.id === s.type ? "" : null, text: t.label })); });
+      sel.addEventListener("change", function () {
+        s.type = sel.value;
+        if (!s.teamPicked) s.team = "";
+        var hue = rowsWrap.querySelector("[data-huesel]"); if (hue) hue.value = s.teamPicked ? s.team : "";
+        var note = rowsWrap.querySelector("[data-huenote]");
+        if (note) note.textContent = hueNote();
+      });
+      return sel; }],
+    /* THE SAME FIELD AS THE WIZARD'S, in the shape a long form uses: one
+       select, "Follow the event type" first and selected by default. Same
+       value written, same meaning for blank. */
+    ["Colour", function () {
+      var wrap = h("div", { style: "display:flex;flex-direction:column;gap:4px" });
+      var sel = h("select", { data: { huesel: "1" } });
+      add(sel, h("option", { value: "", selected: s.teamPicked ? null : "", text: "Follow the event type" }));
+      DEMO.teams.forEach(function (id) {
+        add(sel, h("option", { value: id, selected: s.teamPicked && s.team === id ? "" : null, text: teamLabel(id) }));
+      });
+      sel.addEventListener("change", function () {
+        s.teamPicked = !!sel.value; s.team = sel.value;
+        var note = wrap.querySelector("[data-huenote]"); if (note) note.textContent = hueNote();
+      });
+      add(wrap, sel);
+      add(wrap, h("span", { class: "frow-note", data: { huenote: "1" }, text: hueNote() }));
+      return wrap; }],
+    ["Name", txt("name")], ["Where", txt("location")],
+    ["Date", txt("date", "date")], ["Starts", txt("start", "time")], ["Ends", txt("end", "time")],
+    /* SIGN-UPS WAS A DEAD END HERE, found by running the generated file rather
+       than by reading it: the long form carried the LINK but not the two-way
+       choice, and vSignup() refuses a blank link with "Add the sign-up link, or
+       choose No sign-up needed" — naming a control this screen did not have. A
+       director who wanted an event with no sign-up could not save one from the
+       full form at all. Same two choices as the wizard's step 4, same stored
+       shape: "none" clears signupUrl and nothing else is stored. */
+    ["Sign-ups", function () {
+      var sel = h("select", { data: { signsel: "1" } });
+      [["open", "Sign Up Required"], ["none", "No Sign Up"]].forEach(function (o) {
+        add(sel, h("option", { value: o[0], selected: s.signupMode === o[0] ? "" : null, text: o[1] }));
+      });
+      sel.addEventListener("change", function () { s.signupMode = sel.value; syncSignup(); });
+      return sel; }],
+    ["Sign-up link", txt("signupUrl", "url")],
+    ["Primary contact", txt("contact")], ["Recommended for", txt("whoFor")],
+    ["Description", txt("description")], ["Highlight word", txt("highlight")]
+  ];
+  /* THE LINK ROW FOLLOWS THE CHOICE. Leaving an enabled, empty URL box under
+     "No Sign Up" is the same dead interaction the event sheet had. */
+  function syncSignup() {
+    var r = null;
+    rowsWrap.querySelectorAll(".frow").forEach(function (x) {
+      if (x.querySelector("label").textContent.trim() === "Sign-up link") r = x;
+    });
+    if (!r) return;
+    var i = r.querySelector("input");
+    var off = s.signupMode === "none";
+    if (off) { s.signupUrl = ""; i.value = ""; }
+    i.disabled = off;
+    r.style.opacity = off ? ".45" : "1";
+  }
+  function hueNote() {
+    var t = typeOf(s.type);
+    if (s.teamPicked) return "This event: " + teamLabel(s.team);
+    var inh = typeTeam(t);
+    return inh ? "This event: " + teamLabel(inh) + ", from “" + (t ? t.label : "") + "”"
+               : "“" + (t ? t.label : "") + "” has no colour of its own — this event will be grey.";
+  }
+  function txt(key, type) { return function () {
+    var i = h("input", { type: type || "text", value: s[key] || "" });
+    i.addEventListener("input", function () { s[key] = i.value; });
+    return i; }; }
+  defs.forEach(function (d) { add(rowsWrap, frow(d[0], d[1]())); });
+  syncSignup();
+
+  /* A find-a-setting box above any form with more than about ten fields.
+     Typing DIMS every row that does not match. */
+  find.addEventListener("input", function () {
+    var v = find.value.trim().toLowerCase();
+    rowsWrap.querySelectorAll(".frow").forEach(function (r) {
+      var hit = !v || r.querySelector("label").textContent.toLowerCase().indexOf(v) >= 0;
+      r.style.opacity = hit ? "1" : ".25";
+    });
+  });
+
+  var save = h("button", { class: "btn btn-primary", type: "button", text: "Save", on: { click: function () {
+    /* THE SAME CHECKS, IN THE SAME ORDER, AS THE WIZARD'S STEPS. vStand() was
+       deleted when "standing out" was folded into the Details step — its two
+       rules live in vAbout() now — and this line still called it, so Save
+       threw. Found by the static pass over the generated port file, not by
+       looking. Keep this list in step with STEPS or the two halves diverge. */
+    var bad = vType(s) || vWhat(s) || vWhen(s) || vSignup(s) || vWho(s) || vAbout(s);
+    var old = box.querySelector(".msg-error"); if (old) old.remove();
+    /* THE SAME SENTENCES. The wizard blocks Next; the form blocks Save. The
+       check is written once and both call it. */
+    if (bad) { box.appendChild(h("p", { class: "msg-error", role: "alert", text: bad })); return; }
+    commit();
+  } } });
+  var backToWiz = h("button", { class: "btn btn-quiet", type: "button", text: "Back To The Guided Steps",
+    on: { click: function () { DLG.close(); drawWizard(); } } });
+  dialog(s.id ? "Edit " + (s.name || "event") : "Add an event — full form", box, [save], backToWiz, { wide: true, roomy: true });
+}

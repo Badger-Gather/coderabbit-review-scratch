@@ -1,0 +1,373 @@
+
+<style id="ev-port-css">
+/* ===========================================================================
+   THIS BLOCK IS THE PORT. Everything in it belongs in
+   repo/assets/css/components.css (shared shapes) or a new events section.
+   The block after it, #preview-chrome, is the harness and is DELETED at port
+   time. Nothing in this block reads a custom property it does not declare or
+   inherit from a named ancestor — the training step-dot bug (rule 2) does not
+   repeat here. Every addition is namespaced --ev-*.
+   =========================================================================== */
+
+/* --- fonts. PREVIEW-ONLY as data URLs: these are the repo's own woff2 files
+       (repo/assets/fonts/), inlined because fonts.googleapis.com is unreachable
+       from the sandbox and document.fonts.check() lies about it. At port time
+       the site already serves these through fonts.css — delete this. --- */
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(__BALOO6__) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:700;font-display:swap;src:url(__BALOO7__) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:400;font-display:swap;src:url(__MONT4__) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:600;font-display:swap;src:url(__MONT6__) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:700;font-display:swap;src:url(__MONT7__) format('woff2')}
+/* Caveat is NOT inlined: nothing on this screen uses --font-note. The greeting
+   and the page-watermark name are the only two places it belongs, and neither is
+   on Events. Adding an unused 68KB face is the kind of thing a port inherits. */
+
+/* --- screen-scoped additions. Namespaced, listed here, promoted into
+       tokens.css at port time if they turn out to be wanted elsewhere.
+
+   DECLARED ON :root, NOT ON .ev-page, AND THAT IS THE WHOLE POINT.
+   PREVIEW-STANDARD.md rule 2: "A component may not read a custom property it
+   does not declare or inherit from a named ancestor. This has already shipped
+   a bug: the training step-dot rail went invisible inside a dialog because
+   --acc-ink is set by a module header and a dialog has none."
+   This preview hit the identical bug and it is recorded rather than quietly
+   fixed: --ev-date-w was declared on .ev-page, and the member-preview card
+   inside the wizard's <dialog> — which is a sibling of .ev-page, not a child —
+   resolved grid-template-columns to an invalid value and collapsed to one
+   column. The date block ran full width and the card looked broken.
+   THE CARD IS MOUNTED IN FOUR PLACES: the list, the month day pop-up, the
+   Details pop-up and the wizard's review step. Two of them are dialogs.
+   Any port that moves these back onto .ev-page reintroduces it. --- */
+:root{
+  --ev-date-w:94px;          /* compact date column, ruled 11 Aug */
+  --ev-date-num:34px;
+  --ev-title:19px;
+  --ev-body:14.5px;
+  --ev-glow:0 0 0 4px rgba(182,0,0,.13), 0 8px 20px rgba(182,0,0,.30);
+  --ev-glow-soft:0 0 0 3px rgba(182,0,0,.10), 0 4px 12px rgba(182,0,0,.20);
+  --ev-rowgap:var(--s1);   /* 6px. The density complaint was 524px vs 191px; the gap is where a card gets tall. */
+}
+
+*,*::before,*::after{box-sizing:border-box}
+/* NOT a global svg reset. Observation 26: blockifying every svg breaks
+   icon-beside-text everywhere. Scoped to the one place it is wanted. */
+.ev-page .ico{width:1em;height:1em;flex:none;vertical-align:-.125em}
+
+body{
+  margin:0; background:var(--surface-page); color:var(--ink);
+  font:var(--fw-body) var(--fs-4)/var(--lh-body) var(--font-body);
+  background-image:var(--paper-dot-img);
+  background-size:var(--paper-dot-size); background-position:var(--paper-dot-pos);
+}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:var(--lh-heading);margin:0}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:var(--focus-w) solid var(--focus);outline-offset:var(--focus-offset)}
+
+/* the seven ownership hues, exactly the classes components.js ownClass() mints */
+.own-ws{--acc:var(--own-ws);--acc-tint:var(--own-ws-tint)}
+.own-workshops{--acc:var(--own-workshops);--acc-tint:var(--own-workshops-tint)}
+.own-craft{--acc:var(--own-craft);--acc-tint:var(--own-craft-tint)}
+.own-eng{--acc:var(--own-eng);--acc-tint:var(--own-eng-tint)}
+.own-biz{--acc:var(--own-biz);--acc-tint:var(--own-biz-tint)}
+.own-exec{--acc:var(--own-exec);--acc-tint:var(--own-exec-tint)}
+.own-other{--acc:var(--own-other);--acc-tint:var(--own-other-tint)}
+
+/* THE SEVENTH OWNERSHIP HUE — declared HERE, in the ported stylesheet, not in
+   the preview's token copy. It was only in the copy, so the ported page drew
+   Student Supporter Training in grey: `--own-training` did not exist and
+   `var()` fell through. Found by running the ported file against the site's
+   own tokens.css, which is the only place that gap can show.
+   HIS #98BAD5 IS THE TINT, NOT THE INK. White on it measures 2.03:1 against a
+   floor of 4.5. #244158 is the same hue darkened until it passes — 5.23:1 on
+   his light blue, 10.65:1 on white — the same derivation the strong dotted
+   rule uses. The light blue is what you see; the dark one is what the words
+   are made of.
+   AT PORT TIME these two belong in tokens.css beside the other six pairs; they
+   are here so the stylesheet works the day it lands. */
+:root{ --own-training:#244158; --own-training-tint:#98BAD5; }
+.own-training{--acc:var(--own-training);--acc-tint:var(--own-training-tint)}
+
+/* ====================== component: EventsHead ============================ */
+.ev-page{max-width:var(--maxw);margin:0 auto;padding:var(--gutter)}
+.ev-head h1{font-size:var(--fs-h1);font-weight:var(--fw-heavy);letter-spacing:-.01em}
+.ev-head p{color:var(--ink-muted);font-size:var(--fs-sentence);margin-top:var(--s0)}
+
+/* ====================== component: EventsToolbar =========================
+   THE FIX FOR "the Events button floats awkwardly in the middle of the page".
+   Before: a bar holding the view switch and Add Event, then a SEPARATE chip row
+   underneath, leaving Add Event stranded between two rows with nothing beside
+   it. Now: ONE row. View switch left, filter chips centre, the primary action
+   pinned right and never wrapping away from the row it belongs to. Below 760px
+   the row stacks and Add Event becomes full width at the top, where a thumb is.
+   ========================================================================== */
+/* TIGHTENED 18 Aug 2026 — "too much empty space".
+   The space was real and it had two authors. (1) The chips box carried
+   `flex:1 1 auto`, so it swallowed every spare pixel and the row's slack
+   collected in one dead pool before Add Event. (2) The whole row sat inside a
+   tinted, bordered panel, which DREW that pool instead of letting it pass as
+   ordinary page background. Both are gone: the left-hand controls are one
+   group that shrinks to its content, the slack is a single ordinary gap, and
+   the panel is a rule under the row rather than a box around it. Nothing got
+   smaller than 44px — the padding came off the boxes, not the ink. */
+.ev-toolbar{
+  display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;
+  margin:var(--s4) 0 var(--s4);
+  padding:0 0 var(--s2);
+  border-bottom:var(--border);
+}
+.ev-toolbar .ev-seg{flex:none}
+/* 0 1 auto: hug the segment, never stretch. */
+.ev-toolbar .ev-chips{flex:0 1 auto;display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.ev-toolbar .ev-primary{flex:none;margin-left:auto}
+/* the hairline that says "these two groups are one row of navigation" */
+.ev-toolbar .ev-tbdiv{
+  flex:none;align-self:stretch;width:1px;min-height:26px;
+  background:var(--line);margin:0 2px;
+}
+
+/* the soft pill view switch — white pill on a cream track */
+.ev-seg{display:inline-flex;background:var(--cream-deep);border-radius:var(--radius-pill);padding:3px;gap:2px}
+.ev-seg button{
+  min-height:var(--target-min);padding:0 var(--s3);border:0;background:transparent;
+  border-radius:var(--radius-pill);font-size:var(--fs-4);font-weight:var(--fw-medium);
+  color:var(--ink-strong);cursor:pointer;
+}
+.ev-seg button[aria-pressed="true"]{background:var(--white);box-shadow:var(--shadow-ink);color:var(--ink)}
+
+/* filter chips — exactly three in the row, the fourth is pinned at the foot */
+.chip{
+  min-height:var(--target-min);padding:0 var(--s3);border:var(--border);
+  background:var(--white);border-radius:var(--radius-pill);cursor:pointer;
+  font-size:var(--fs-4);font-weight:var(--fw-medium);color:var(--ink-strong);
+  display:inline-flex;align-items:center;gap:var(--s1);
+}
+.chip[aria-pressed="true"]{background:var(--charcoal);color:var(--white);border-color:var(--charcoal)}
+.chip .n{
+  font-size:12.5px;font-weight:var(--fw-bold);background:var(--cream-deep);
+  color:var(--ink-strong);border-radius:var(--radius-pill);padding:1px 7px;
+}
+.chip[aria-pressed="true"] .n{background:rgba(255,255,255,.22);color:var(--white)}
+
+/* THE DESTINATION CHIP, GREEN. Different colour on purpose: the three chips
+   beside it filter one list, this one goes somewhere else, and a control that
+   changes the page should not look like one that narrows it.
+   GREEN RATHER THAN RED — his instruction, 18 Aug — and it is also the better
+   answer: red is already the primary action, the error colour and Executive's
+   hue, so a red chip beside a red Add Event button was three meanings in one
+   colour on one row. Measured: 5.79:1 outlined, 6.28:1 filled. */
+.chip-alt{border-color:var(--status-ok);color:var(--status-ok-dark);font-weight:var(--fw-bold);
+  box-shadow:0 0 0 3px var(--status-ok-bg)}
+.chip-alt:hover{background:var(--status-ok-bg)}
+.chip-alt[aria-pressed="true"]{background:var(--status-ok);border-color:var(--status-ok);color:var(--white);
+  box-shadow:0 0 0 4px var(--status-ok-edge)}
+
+/* ====================== component: PrimaryAction =========================
+   "Give the primary Events action a stronger highlight/glow." It is now the
+   only filled red control on the page — one emphasised button per surface —
+   and it carries a standing glow plus ONE arrival pulse. Nothing loops.
+   ========================================================================== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);
+  min-height:var(--target-min);padding:0 var(--s4);border-radius:var(--radius-btn);
+  font-size:var(--fs-4);font-weight:var(--fw-medium);cursor:pointer;
+  border:var(--border);background:var(--white);color:var(--ink);text-decoration:none;
+}
+.btn-primary{background:var(--red);border-color:var(--red);color:var(--ink-on-brand);font-weight:var(--fw-bold)}
+.btn-primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btn-secondary{background:var(--white);border-color:var(--charcoal);color:var(--ink);font-weight:var(--fw-medium)}
+.btn-quiet{background:transparent;border-color:transparent;color:var(--ink-strong)}
+.btn-quiet:hover{background:var(--surface-sunken)}
+.btn-compact{min-height:var(--target-min);padding:0 var(--s3);font-size:var(--fs-4)}
+/* COMPACT IS THE INK, NOT THE BOX. Exception 1a of the v6 rulings — "44px
+   minimum. Grow the box, never the ink." A 36px button is the defect the
+   prototype shipped three of; the text and padding are what get smaller. */
+.btn:disabled{background:var(--surface-disabled);color:var(--ink-disabled);border-color:var(--edge-disabled);cursor:not-allowed}
+/* A DISABLED CONTROL DOES NOT GLOW. .ev-primary carries a standing red halo,
+   and the Bulk Add import button is .ev-primary AND disabled until a removal is
+   ticked — so it sat there greyed out and haloed, which reads as "this is the
+   thing to press" over "you cannot press this". */
+.btn:disabled.ev-primary{box-shadow:none;animation:none}
+
+.ev-primary{box-shadow:var(--ev-glow);animation:ev-arrive 1.4s .2s 1 both}
+@keyframes ev-arrive{
+  0%{box-shadow:0 0 0 0 rgba(182,0,0,.45), 0 8px 20px rgba(182,0,0,.30)}
+  60%{box-shadow:0 0 0 12px rgba(182,0,0,0), 0 8px 20px rgba(182,0,0,.30)}
+  100%{box-shadow:var(--ev-glow)}
+}
+
+/* ====================== component: NextThreeRail ========================= */
+.evr-rail{margin:0 0 var(--s5)}
+.evr-rail h2{font-size:var(--fs-h4);font-weight:var(--fw-bold);margin-bottom:var(--s2)}
+/* AUTO-FIT, NOT repeat(3,1fr) — 19 August 2026, "fix this weird blank space".
+   Three fixed columns leave a remainder whenever the row is wider than the three
+   cards want to be, and on his screen that remainder was most of the row with
+   the cards pushed into the end of it. auto-fit makes the cards CONSUME the
+   width instead: three of them share whatever the row is, one of them fills it,
+   and there is no leftover to look wrong. It also drops to two and then one on
+   its own, so the 760px rule below is no longer doing that job.
+   minmax(0,1fr) rather than minmax(0,220px): a long event name must not push the
+   track wider than its share. */
+.evr-rail ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:var(--s3);list-style:none;margin:0;padding:0;width:100%}
+.evr-rail li{
+  background:var(--white);border:var(--border);border-left:4px solid var(--acc);
+  border-radius:var(--radius-sm);padding:var(--s3);
+}
+.evr-rail .d{font-size:var(--fs-4);font-weight:var(--fw-bold);color:var(--acc);text-transform:uppercase;letter-spacing:var(--track-caps)}
+.evr-rail .t{font-size:var(--fs-5);font-weight:var(--fw-medium);margin-top:2px}
+.evr-rail .w{font-size:var(--fs-4);color:var(--ink-muted)}
+
+/* ====================== component: MonthGroup ============================
+   Months are drop-downs — cream bar, emoji, full month name, count pill,
+   caret. First open, the rest closed. Emoji live here and stay out of admin.
+   ========================================================================== */
+.ev-month{border:var(--border);border-radius:var(--radius);background:var(--white);margin-bottom:var(--s3);overflow:hidden}
+.ev-month>summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s2);
+  min-height:var(--target-min);padding:var(--s2) var(--s3);background:var(--cream-deep);
+  font-family:var(--font-display);font-size:var(--fs-h4);font-weight:var(--fw-bold);
+}
+.ev-month>summary::-webkit-details-marker{display:none}
+.ev-month>summary .em{font-size:1.15em}
+.ev-month>summary .n{
+  margin-left:auto;font-family:var(--font-body);font-size:12.5px;font-weight:var(--fw-bold);
+  background:var(--white);border:var(--border);border-radius:var(--radius-pill);padding:2px 9px;
+}
+.ev-month>summary .car{transition:transform .18s ease;font-size:var(--fs-4);color:var(--ink-strong)}
+.ev-month[open]>summary .car{transform:rotate(90deg)}
+.ev-month>ul{list-style:none;margin:0;padding:var(--s3);display:grid;gap:var(--s3)}
+
+/* ====================== component: EventCard =============================
+   Compact by default: 94px date column, 34px day number, 19px title,
+   14.5px body. The prototype's density, not the 524px card.
+   ========================================================================== */
+.evr-card{
+  position:relative;display:grid;grid-template-columns:var(--ev-date-w) 1fr;
+  background:var(--white);border:var(--border);border-left:5px solid var(--acc);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.evr-card:hover,.evr-card:focus-within{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+.evr-card.is-hl{box-shadow:0 0 0 3px var(--acc-tint), var(--shadow)}
+.evr-card.is-off{opacity:.62}
+
+.ev-date{
+  background:var(--acc-tint);color:var(--acc);text-align:center;
+  padding:var(--s2) var(--s1);display:flex;flex-direction:column;justify-content:center;gap:1px;
+  border-right:var(--dot-line);
+}
+/* THE 11px EXCEPTION, and the only one on the site. A three-letter weekday over
+   a 34px number is a calendar glyph, not prose. Contrast measured 4.75–6.60:1
+   across all seven hues — that is the compensating control. See the addendum in
+   EVENTS-DECISIONS-V6. Nothing else may use it. */
+.ev-date .dow,.ev-date .mon{font-size:11px;font-weight:var(--fw-heavy);letter-spacing:var(--track-caps);text-transform:uppercase}
+.ev-date .dnum{font-family:var(--font-display);font-size:var(--ev-date-num);font-weight:var(--fw-heavy);line-height:var(--lh-display)}
+.ev-date .tm{margin-top:var(--s1);padding-top:var(--s1);border-top:var(--dot-line);font-size:var(--fs-4);font-weight:var(--fw-bold);color:var(--ink-strong)}
+.ev-date .tm small{display:block;font-size:var(--fs-4);font-weight:var(--fw-body);color:var(--ink-muted)}
+/* NOT 12.5px. The 12.5px exception is for month-grid blocks and count pills;
+   the 11px one is for the weekday and month lines ONLY. "to 7:30 PM" is a
+   fragment somebody reads, so it takes the 14px floor like everything else. */
+
+.evr-body{padding:var(--s2) var(--s3);min-width:0;display:flex;flex-direction:column;gap:var(--ev-rowgap)}
+
+/* --- THE DUPLICATE-LABEL FIX -------------------------------------------
+   Was: <dot> TYPE LABEL · TEAM LABEL  ->  "CRAFT NIGHT · CRAFT NIGHTS".
+   The team is DERIVED FROM THE TYPE for five of the seven teams
+   (netlify/lib/evteam.mjs teamOfType), so printing both prints one fact twice.
+   Now: the dot and the whole card carry the colour, which IS the team; the line
+   carries the type alone. His ruling, 18 Aug 2026.
+   What this costs, stated rather than hidden: on a generic type — Meeting,
+   Tabling, Hub Hours — the colour becomes the only signal of which team owns
+   it. The month heading and the Details pop-up both still name the team, and
+   the alternative was a line that changes shape from card to card.
+   ----------------------------------------------------------------------- */
+.evr-kind{display:flex;align-items:center;gap:var(--s1);font-size:var(--fs-4);font-weight:var(--fw-heavy);
+  letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--acc)}
+.evr-kind i{width:8px;height:8px;border-radius:var(--radius-round);background:var(--acc);flex:none}
+.evr-title{font-size:var(--ev-title);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.evr-title a{color:inherit;text-decoration:none}
+.evr-title a:hover{text-decoration:underline}
+.ev-where,.evr-desc{font-size:var(--ev-body);color:var(--ink-muted)}
+.evr-desc{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Helpers Needed is a HIGHLIGHT, not a pill. Filled, in the team's colour —
+   never red on all seven, which is exception 1e.
+   BIGGER AND BOLDER, 18 Aug: it was 14.4px and flat, which is the size of the
+   body text beside it, so the one thing meant to catch the eye did not. Now
+   1.0625rem, more padding, a lift, and a ring in the team's tint so it reads
+   as raised rather than merely coloured. */
+.evr-hl{align-self:flex-start;background:var(--acc);color:var(--white);border-radius:var(--radius-pill);
+  padding:6px 16px;font-size:var(--fs-h4);font-weight:var(--fw-heavy);letter-spacing:var(--track-caps);
+  text-transform:uppercase;line-height:1.15;
+  box-shadow:0 2px 6px rgba(57,55,55,.22), 0 0 0 4px var(--acc-tint)}
+.evr-card.is-hl{box-shadow:0 0 0 3px var(--acc-tint), var(--shadow-lift)}
+
+/* ====================== component: EventCardActions ======================
+   Status pill first, then the actions, all on ONE row, one emphasised button.
+   Add to Calendar is a small icon button in the LEFT corner of the row.
+   ========================================================================== */
+.ev-acts{display:flex;align-items:center;gap:var(--s1);flex-wrap:wrap;margin-top:2px}
+.ev-ical{width:var(--target-min);height:var(--target-min);border-radius:var(--radius-round);
+  border:var(--border);background:var(--white);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.pill{display:inline-flex;align-items:center;gap:var(--s1);border-radius:var(--radius-pill);
+  padding:5px 12px;font-size:var(--fs-4);font-weight:var(--fw-bold);letter-spacing:.04em;text-transform:uppercase;border:1px solid}
+.pill::before{content:"";width:7px;height:7px;border-radius:var(--radius-round);background:currentColor}
+.pill-open{color:var(--signup-open-ink);background:var(--status-warn-bg);border-color:var(--status-warn-edge)}
+.pill-full{color:var(--signup-full-ink);background:var(--status-danger-bg);border-color:var(--status-danger-edge)}
+.pill-none{color:var(--signup-none-ink);background:var(--surface-sunken);border-color:var(--line)}
+.pill-past{color:var(--ink-muted);background:var(--surface-quiet);border-color:var(--line)}
+
+/* ====================== component: EventQuickToggles =====================
+   "Make Sign-Ups Full and Hidden from Members compact toggles that do not
+   dominate the interface."
+   Before: a full-width band under every card, ~60px tall, with two 44px
+   sliders and two labels in caps — on screen for every card whether or not
+   anything needed changing. Measured on his screenshot: the band is a third of
+   the card's height.
+   Now: two small switch chips at the END of the action row, right-aligned,
+   inside the card, admin-only. The hit box is still 44px tall — it overhangs
+   the visible chip, which is the "grow the box, never the ink" rule. There is
+   no second band and no second row.
+   ========================================================================== */
+.evr-quick{display:inline-flex;gap:var(--s1);margin-left:auto;align-items:center;flex-wrap:wrap}
+.evr-sw{
+  position:relative;display:inline-flex;align-items:center;gap:var(--s1);
+  height:32px;padding:0 11px 0 8px;border:var(--border);border-radius:var(--radius-pill);
+  background:var(--surface-quiet);cursor:pointer;font-size:var(--fs-4);font-weight:var(--fw-medium);
+  color:var(--ink-strong);white-space:nowrap;
+}
+.evr-sw::after{content:"";position:absolute;inset:-6px -2px;}   /* 44px target over a 32px chip */
+.evr-sw .knob{width:26px;height:15px;border-radius:var(--radius-pill);background:var(--cream-deep);
+  border:1px solid var(--line);position:relative;flex:none;transition:background .15s ease}
+.evr-sw .knob::before{content:"";position:absolute;top:1px;left:1px;width:11px;height:11px;border-radius:var(--radius-round);
+  background:var(--white);box-shadow:var(--shadow-ink);transition:transform .15s ease}
+.evr-sw[aria-pressed="true"]{background:var(--acc-tint);border-color:var(--acc);color:var(--acc)}
+.evr-sw[aria-pressed="true"] .knob{background:var(--acc);border-color:var(--acc)}
+.evr-sw[aria-pressed="true"] .knob::before{transform:translateX(11px)}
+
+/* the round pencil — 30px circle in a 44px target, top right, directors only */
+.evr-pencil{
+  position:absolute;top:var(--s2);right:var(--s2);width:30px;height:30px;border-radius:var(--radius-round);
+  border:var(--border);background:var(--white);display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:2;box-shadow:var(--shadow-ink)
+}
+.evr-pencil::after{content:"";position:absolute;inset:-7px}
+/* THE DRAWING CLEARS THE CONTROLS. It was anchored at bottom:-6px, so on a
+   director's card the two switch chips sat straight over it and the landmark
+   read as a smudge behind a control — his report, 18 Aug, with a screenshot.
+   It now sits ABOVE the action row: the row is one 44px target plus the body's
+   own bottom padding, so that is exactly how far up it goes. Still inset 26px
+   from the right and still cropped by the card. */
+.evr-wm{position:absolute;right:var(--wm-inset);bottom:calc(var(--target-min) + var(--s4));
+  height:var(--wm-size);opacity:var(--wm-op);filter:var(--wm-filter);pointer-events:none;z-index:0}
+/* a card with no action row — the member preview inside the wizard — keeps the
+   old anchor, because there is nothing down there to collide with */
+.ev-mp .evr-wm,.evr-card.is-flat .evr-wm{bottom:-6px}
+.evr-body,.ev-date{position:relative;z-index:1}
+</style>
+
+/* the card's description is the record's own HTML, so its paragraphs are tidied
+   here rather than assumed away */
+.evr-desc > p{margin:0 0 var(--s1)}
+.evr-desc > p:last-child{margin-bottom:0}

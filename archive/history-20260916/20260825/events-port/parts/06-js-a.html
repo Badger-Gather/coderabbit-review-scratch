@@ -1,0 +1,689 @@
+
+<script>
+/* ===========================================================================
+   THE PREVIEW'S JS. Structured the way the product is structured, so the port
+   is transcription: each region below is marked "component:" and maps to one
+   function in repo/assets/js/pages/events.js or repo/assets/js/ui/components.js.
+
+   WHAT IS FAKE HERE AND MUST BE REPLACED AT PORT TIME, named so nobody has to
+   guess:
+     DEMO.events / DEMO.types / DEMO.roles / DEMO.people / DEMO.weekly
+       -> the `events` action's payload (events, types, tags, teams, now,
+          notInterested, notInterestedCounts). Nothing else is invented.
+     save()  -> H().api("adminSaveEvent", { event, baseRev })
+     addType() -> H().api("adminAddEventType", { type })   <-- the one new action
+     setFull() -> H().api("adminSetEventFull", { id, full })
+     setHidden() -> H().api("adminHideEvent", { id })  (restore: adminWithdrawEvent {restore:true})
+     nope() -> H().api("setEventInterest", { id, interested })
+   Every demo person and place below is invented and flagged for scrubbing.
+   =========================================================================== */
+(function () {
+"use strict";
+
+/* ---------------------------------------------------------------- fixtures --
+   FICTIONAL ON PURPOSE and it must stay that way — named demo people have had
+   to be chased out of a fixture in this package before. No @wisc.edu address,
+   no real name, no photograph.                                              */
+var DEMO = {
+  now: "2026-08-18T14:00:00.000Z",
+  teams: ["ws","workshops","craft","eng","biz","exec","training","other"],
+  teamLabel: { ws:"Wellness & Support", workshops:"Workshops", craft:"Craft Nights",
+               eng:"Engagement", biz:"Business Development", exec:"Executive",
+               training:"Student Supporter Training", other:"Badger Supports" },
+  /* the taxonomy as stored: [{id,label,tone,hidden,team}] */
+  types: [
+    /* NO `team` KEY ON THESE TWO ON PURPOSE — this is exactly the shape the
+       live taxonomy is in (server DEFAULT_TYPES have never carried one), and
+       it is what makes the two branches of typeTeam() reachable in the
+       preview: "Craft Night" resolves by keyword, "Dogs on Call" resolves to
+       nothing and has to be SET. A fixture that filled the field in could
+       never have shown the defect he photographed. */
+    { id:"craft",     label:"Craft Night",                          hidden:false },
+    { id:"workshop",  label:"Workshop",           team:"workshops", hidden:false },
+    { id:"peergroup", label:"Peer Support Group", team:"ws",        hidden:false },
+    { id:"tabling",   label:"Tabling",            team:"eng",       hidden:false },
+    { id:"hub",       label:"Hub Hours",          team:"ws",        hidden:false },
+    { id:"meeting",   label:"Meeting",            team:"exec",      hidden:false },
+    { id:"dogs",      label:"Dogs on Call",                         hidden:false },
+    { id:"sstraining", label:"Student Supporter Training", team:"training", hidden:false },
+    { id:"retreat",   label:"Retreat",            team:"exec",      hidden:true  }
+  ],
+  /* THE ROLES, REBUILT. His instruction, 18 Aug 2026: "just be specialty roles
+     like peer facilitator, the set-up teardown, supplies, greeter are all the
+     same, no need for helper text describing it either."
+     Setup + Teardown + Supplies + Greeter were four names for the same job and
+     are now ONE. Photographer and Peer Support Facilitator are the two that
+     genuinely need a named person. Nothing is deleted server-side — the four
+     retired ids are HIDDEN, so events that already carry them keep their label
+     and adminSaveEventTaxonomies' "an event still uses this" refusal never
+     fires. The mapping is in EVENTS-PORT.md. */
+  roles: [
+    { id:"peersupport",  label:"Peer Support Facilitator", hidden:false },
+    { id:"photographer", label:"Photographer",             hidden:false },
+    { id:"generalhelp",  label:"General Help",             hidden:false }
+  ],
+  /* THE MIGRATION HE RULED, 18 August 2026: "Change them all to General Help."
+     Five old ids collapse into three live ones. This map is the whole of it and
+     it runs ONCE, over every stored event, in its own batch with the rollback
+     written first. After it runs the five old ids are used by nothing, so
+     adminSaveEventTaxonomies will let them be dropped — which is the only
+     reason dropping them is safe at all. Until it runs they must stay HIDDEN,
+     because that action refuses to remove an id an event still uses. */
+  roleMigration: {
+    setup: "generalhelp", teardown: "generalhelp", supplies: "generalhelp",
+    greeter: "generalhelp", facilitator: "peersupport"
+  },
+  people: [
+    { name:"A. Director",  email:"director.a@example.invalid", area:"programs"   },
+    { name:"B. Director",  email:"director.b@example.invalid", area:"wellness"   },
+    { name:"C. Chair",     email:"chair.c@example.invalid",    area:"engagement" },
+    { name:"D. Chair",     email:"chair.d@example.invalid",    area:"business"   },
+    { name:"E. Lead",      email:"lead.e@example.invalid",     area:"executive"  },
+    { name:"F. Lead",      email:"lead.f@example.invalid",     area:"programs"   },
+    { name:"G. Sample",    email:"sample.g@example.invalid",   area:"wellness"   },
+    { name:"G. Sample",    email:"sample.g2@example.invalid",  area:"engagement" }   /* the ambiguous pair */
+  ],
+  /* WEEKLY MEETINGS — its own record type, not an event with a flag. No date,
+     a repeat rule, and up to three primary contacts rather than one string. */
+  /* WEEKLY MEETINGS — its own record type, not an event with a flag.
+     ONE LEAD CONTACT, his ruling 18 Aug: "it should just be an option to the
+     lead contact for that meeting, which should be editable." The old shape
+     carried an unlabelled array of two or three people, which rendered as bare
+     pills reading "A. Director  F. Lead" with nothing saying what they were.
+     `leadConfirmed:false` means the name came from the Agenda Tracker rather
+     than from somebody saying so, and it must never present as confirmed. */
+  weekly: [
+    { id:"wk-prog", team:"craft",  dir:"Programs",             day:"Tuesday",   start:"17:00", end:"18:00",
+      where:"Union South, Northwoods", agendas:"", lead:"director.a@example.invalid", leadConfirmed:true },
+    { id:"wk-ws",   team:"ws",     dir:"Wellness & Support",   day:"Wednesday", start:"18:00", end:"19:00",
+      where:"SAC Caucus Room",         agendas:"", lead:"director.b@example.invalid", leadConfirmed:true },
+    { id:"wk-eng",  team:"eng",    dir:"Engagement",           day:"Monday",    start:"17:30", end:"18:30",
+      where:"Red Gym 3rd Floor",       agendas:"", lead:"chair.c@example.invalid",    leadConfirmed:false },
+    { id:"wk-biz",  team:"biz",    dir:"Business Development", day:"Thursday",  start:"16:00", end:"17:00",
+      where:"Memorial Union",          agendas:"", lead:"chair.d@example.invalid",    leadConfirmed:false },
+    { id:"wk-exec", team:"exec",   dir:"Executive",            day:"Sunday",    start:"15:00", end:"16:30",
+      where:"Union South, Landmark",   agendas:"", lead:"lead.e@example.invalid",     leadConfirmed:true },
+    { id:"wk-camp", team:"other",  dir:"Campus Relations",     day:"Friday",    start:"12:00", end:"13:00",
+      where:"To be confirmed",         agendas:"", lead:"",                           leadConfirmed:false }
+  ],
+  events: [
+    { id:"ev1", status:"published", type:"craft", name:"Make a Vision Board", team:"craft",
+      date:"2026-09-02", endDate:"2026-09-02", start:"17:30", end:"19:30",
+      location:"SAC Caucus Room", description:"Bring a friend. Everything is provided.",
+      signupUrl:"https://example.invalid/signup/vision", full:false, highlight:"Helpers Needed",
+      tags:["generalhelp"], whoFor:"Anyone on the team", contact:"director.a@example.invalid",
+      icon:"union", editedBy:"director.a@example.invalid", rev:"r1" },
+    { id:"ev2", status:"published", type:"craft", name:"Nostalgic Crafts", team:"craft",
+      date:"2026-09-14", endDate:"2026-09-14", start:"17:30", end:"20:00",
+      location:"Lutheran Campus Ministry", description:"Friendship bracelets and paper crafts.",
+      signupUrl:"https://example.invalid/signup/nostalgic", full:false, highlight:"",
+      tags:["generalhelp","photographer"], whoFor:"Anyone on the team", contact:"director.a@example.invalid",
+      icon:"union", editedBy:"director.a@example.invalid", rev:"r1" },
+    { id:"ev3", status:"published", type:"dogs", name:"Dogs on Call at S-MHH", team:"ws",
+      date:"2026-09-18", endDate:"2026-09-18", start:"13:00", end:"15:00",
+      location:"Student Mental Health Hub", description:"Therapy dogs in the front room.",
+      signupUrl:"", full:false, highlight:"", tags:["peersupport"], whoFor:"Open to all students",
+      contact:"director.b@example.invalid", icon:"carillon", editedBy:"director.b@example.invalid", rev:"r1" },
+    { id:"ev4", status:"published", type:"workshop", name:"Navigating Housing", team:"workshops",
+      date:"2026-09-24", endDate:"2026-09-24", start:"18:00", end:"19:30",
+      location:"Science Hall 180", description:"Leases, roommates and what to do when it goes wrong.",
+      signupUrl:"https://example.invalid/signup/housing", full:true, highlight:"",
+      tags:["generalhelp"], whoFor:"Second years and up", contact:"lead.f@example.invalid",
+      icon:"sciencehall", editedBy:"lead.f@example.invalid", rev:"r1" },
+    { id:"ev5", status:"published", type:"tabling", name:"Involvement Fair Table", team:"eng",
+      date:"2026-10-01", endDate:"2026-10-01", start:"11:00", end:"15:00",
+      location:"Library Mall", description:"Two-hour shifts across the day.",
+      signupUrl:"https://example.invalid/signup/fair", full:false, highlight:"Helpers Needed",
+      tags:["generalhelp","photographer"], whoFor:"Anyone on the team", contact:"chair.c@example.invalid",
+      icon:"redgym", editedBy:"chair.c@example.invalid", rev:"r1" },
+    { id:"ev6", status:"published", type:"meeting", name:"Budget Review with SSFC", team:"biz",
+      date:"2026-10-08", endDate:"2026-10-08", start:"16:00", end:"17:00",
+      location:"Student Activity Center", description:"Bring the current spend sheet.",
+      signupUrl:"", full:false, highlight:"", tags:[], whoFor:"Directors",
+      contact:"chair.d@example.invalid", icon:"capitol", editedBy:"chair.d@example.invalid", rev:"r1" },
+    { id:"ev7", status:"withdrawn", type:"hub", name:"Hub Hours — Reading Week", team:"ws",
+      date:"2026-10-15", endDate:"2026-10-15", start:"10:00", end:"16:00",
+      location:"Student Mental Health Hub", description:"Held back until the room is confirmed.",
+      signupUrl:"", full:false, highlight:"", tags:["peersupport"], whoFor:"Open to all students",
+      contact:"director.b@example.invalid", icon:"carillon", editedBy:"director.b@example.invalid", rev:"r1" },
+    { id:"ev9", status:"published", type:"sstraining", name:"Student Supporter Training — Session 1", team:"training",
+      date:"2026-09-09", endDate:"2026-09-09", start:"17:00", end:"19:00",
+      location:"Union South, Northwoods", description:"The first of the four core sessions.",
+      signupUrl:"https://example.invalid/signup/sst1", full:false, highlight:"",
+      tags:["peersupport"], whoFor:"Everyone before they take a shift", contact:"director.b@example.invalid",
+      icon:"observatory", editedBy:"director.b@example.invalid", rev:"r1" },
+    { id:"ev8", status:"published", type:"peergroup", name:"Peer Support Group — Grief", team:"ws",
+      date:"2026-08-11", endDate:"2026-08-11", start:"18:00", end:"19:30",
+      location:"SAC Caucus Room", description:"A closed group. Ask before joining midway.",
+      signupUrl:"https://example.invalid/signup/grief", full:false, highlight:"",
+      tags:["peersupport"], whoFor:"Trained facilitators", contact:"director.b@example.invalid",
+      icon:"carillon", editedBy:"director.b@example.invalid", rev:"r1" }
+  ],
+  notInterested: ["ev6"],
+  notInterestedCounts: { ev6: 3, ev5: 1 }
+};
+
+var LANDMARK = {
+  carillon: "__IMG_CARILLON__", union: "__IMG_UNION__", sciencehall: "__IMG_SCIENCEHALL__",
+  redgym: "__IMG_REDGYM__", capitol: "__IMG_CAPITOL__", bascom: "__IMG_BASCOM__",
+  observatory: "__IMG_OBSERVATORY__"
+};
+/* Default mapping, ruled 11 Aug: carillon W&S · Science Hall Workshops ·
+   Memorial Union Craft Nights · Red Gym Engagement · Capitol Business ·
+   Bascom Executive · Observatory everything else. */
+/* ------------------------------------------------------------------ state -- */
+var S = {
+  view: "list", chip: "all", role: "director", screen: "list",
+  /* WHICH OF THE FIVE SETTINGS CARDS IS OPEN. One at a time; the deck above it
+     stays visible so the other four are always one click away. */
+  card: "events",
+  cur: "2026-09", events: null, types: null, roles: null,
+  nope: DEMO.notInterested.slice(),
+  /* the weekly layer starts OFF in the month: weekly meetings have their own
+     view now, so the month is about events unless somebody asks otherwise */
+  layers: { events:true, weekly:false },
+  /* CALENDAR OR AGENDA, and BOTH ship: his ruling, 18 Aug — "I want an option
+     to have month (time + type) + agenda be togglable options". A control on
+     the page, not a choice made once at port time.
+     What a calendar CELL carries is settled: time, then type. */
+  mview: "cal",              /* cal | agenda */
+  /* WEEKENDS. null = decide from the month's own content, true/false = the
+     person said so and that sticks. */
+  weekends: null,
+  myArea: "programs"
+};
+function reset() {
+  S.weekly = JSON.parse(JSON.stringify(DEMO.weekly));
+  S.events = JSON.parse(JSON.stringify(DEMO.events));
+  /* The preview shows the site AFTER the migration, because that is what he is
+     approving. Run it over the fixtures the same way the real one runs over
+     the rows: map, then de-duplicate, and never leave an id the taxonomy does
+     not know. */
+  S.events.forEach(function (e) {
+    var seen = {}, out = [];
+    (e.tags || []).forEach(function (r) {
+      var to = DEMO.roleMigration[r] || r;
+      if (!seen[to]) { seen[to] = 1; out.push(to); }
+    });
+    e.tags = out;
+  });
+  /* the preview's clock. Live, this is res.now off the events payload. */
+  S.now = DEMO.now;
+  S.types  = JSON.parse(JSON.stringify(DEMO.types));
+  S.roles  = JSON.parse(JSON.stringify(DEMO.roles));
+}
+reset();
+
+/* ==========================================================================
+   HOST BINDINGS — the other half of what the port swaps.
+   The core below never looks anything up in the document: it uses these four
+   names, and the preview and the live site each bind them their own way.
+     ROOT        the node the page renders into
+     DLG*        the pop-up shell
+     paintNotes  the preview's explanation panel; a no-op in production
+   ========================================================================== */
+var ROOT = document.getElementById("ev-root");
+var DLG = document.getElementById("ev-dialog");
+var DLG_T = document.getElementById("ev-dialog-title");
+var DLG_B = document.getElementById("ev-dialog-body");
+var DLG_F = document.getElementById("ev-dialog-foot");
+document.getElementById("ev-dialog-x").addEventListener("click", function () { DLG.close(); });
+
+/* ==========================================================================
+   WRITE — THE ONE ADAPTER, AND THE WHOLE REASON THE PORT IS QUICK.
+
+   No render function below this line mutates anything. Every write goes
+   through WRITE.*, and WRITE is the ONLY thing that differs between this
+   preview and the live site:
+
+     here          mutates the fixtures and repaints
+     ported        calls H().api(...) and repaints from the response
+
+   So the render code is byte-identical in both, which is the rule the events
+   port broke last time: "built from the decisions file plus a written
+   extraction, never from the prototype itself — that is why the page does not
+   match." Swap this object; transcribe nothing.
+
+   Every method names the action it becomes. Two of those actions do not exist
+   yet (adminAddEventType, adminAddEventRole — see the port document) and one
+   record type does not either (weekly meetings).
+   ========================================================================== */
+var WRITE = {
+  /* adminSaveEvent { event, baseRev } */
+  /* THE SERVER'S TWO BRANCHES, BOTH OF THEM. cleanEvent mints the id, createdBy
+     and createdAt for a record with no id; adminSaveEvent REFUSES a record whose
+     id matches nothing. This used to push whatever it was handed, which is why
+     the client minting its own id looked fine here and would have been refused
+     live on every single creation. A stand-in that is more permissive than the
+     real thing is a check that agrees with you. */
+  saveEvent: function (rec) {
+    if (rec.id) {
+      for (var i = 0; i < S.events.length; i++) {
+        if (S.events[i].id === rec.id) { S.events[i] = Object.assign({}, S.events[i], rec); return; }
+      }
+      toast("That event is no longer on the site — somebody took it down while you had it open. Nothing has been saved.");
+      return;
+    }
+    S.events.push(Object.assign({}, rec, {
+      id: "ev" + Math.random().toString(36).slice(2, 12),
+      status: rec.status || "published",
+      editedBy: "director.a@example.invalid"
+    }));
+  },
+  /* adminSaveEvent, once per generated date, each with NO id */
+  createEvents: function (recs) { recs.forEach(function (r) { WRITE.saveEvent(r); }); },
+  /* adminDuplicateEvent { id } */
+  duplicate: function (e) {
+    var copy = JSON.parse(JSON.stringify(e));
+    copy.id = "ev" + Math.random().toString(36).slice(2, 10);
+    copy.highlight = "";
+    S.events.push(copy);
+  },
+  /* adminSetEventFull { id, full } */
+  setFull: function (e, on) { e.full = !!on; },
+  /* adminHideEvent { id } / adminWithdrawEvent { id, restore:true } */
+  setHidden: function (e, on) { e.status = on ? "withdrawn" : "published"; },
+  /* setEventInterest { id, interested } — tier user, writes no edit-log row */
+  setInterest: function (id, notInterested) {
+    var i = S.nope.indexOf(id);
+    if (notInterested && i < 0) S.nope.push(id);
+    if (!notInterested && i >= 0) S.nope.splice(i, 1);
+  },
+  /* adminAddEventType { type } — NEW, tier admin, append-only */
+  addType: function (rec) { S.types.push(rec); },
+  /* adminAddEventRole { role } — NEW, tier admin, append-only */
+  addRole: function (rec) { S.roles.push(rec); },
+  /* adminSaveEventTaxonomies { types, tags } — tier SUPER. Rename, recolour,
+     reorder and hide all go through this one whole-array replace, which is
+     why they are batched into a single call rather than one per keystroke. */
+  saveTaxonomies: function () { /* the fixtures are already the state */ },
+  /* the same action; separated only so the call sites read as what they do */
+  removeType: function (id) { S.types = S.types.filter(function (x) { return x.id !== id; }); },
+  removeRole: function (id) { S.roles = S.roles.filter(function (x) { return x.id !== id; }); },
+  /* the weekly meeting record — a NEW record type, see the port document */
+  /* adminSaveWeeklyMeeting { meeting } — and it MUST actually write here, not
+     shrug at the fixtures. It was a no-op because nothing could create a weekly
+     meeting; now Event Settings has a New Weekly Meeting button, and a create
+     that silently changes nothing is the same defect the four dead Bulk Add
+     buttons were. Caught by the checks, not by looking. */
+  saveWeekly: function (w) {
+    if (!w) return;
+    for (var i = 0; i < S.weekly.length; i++) {
+      if (S.weekly[i].id === w.id) { S.weekly[i] = JSON.parse(JSON.stringify(w)); return; }
+    }
+    S.weekly.push(JSON.parse(JSON.stringify(w)));
+  },
+
+  /* ======================= THE EVENTS FILE, six methods ===================
+     Added 18 Aug 2026 for the Bulk Add card. Every one of them names the
+     server action it becomes, and the preview's half below does the SAME work
+     against the fixtures rather than returning a canned answer — which is the
+     whole reason the old card was "an example rather than a real workflow".
+     ---------------------------------------------------------------------- */
+
+  /* adminEventsCsv {} -> { ok, csv, columns, rows } */
+  fileCsv: function () {
+    return Promise.resolve({ ok: true, csv: evToCsv(S.events), columns: EV_COLS.slice(), rows: S.events.length });
+  },
+
+  /* THE WORKBOOK IS BUILT IN THE BROWSER IN BOTH HALVES — app.js already owns
+     evWorkbookBuild/Read, and the preview harness loads the SAME functions out
+     of app.js rather than a second implementation, so what you download here is
+     byte-for-byte the file the live site produces. Resolves null where no
+     builder is present, and the card offers the CSV instead. */
+  fileWorkbook: function (r) {
+    var WB = window.EVWB;
+    if (!WB || !WB.build) return Promise.resolve(null);
+    try {
+      var rows = WB.csvRows(r.csv), cols = rows.length ? rows[0] : r.columns;
+      return Promise.resolve(WB.build(cols, rows.slice(1), evDropdowns(), WB.help()));
+    } catch (e) { return Promise.reject(e); }
+  },
+
+  /* A WORKBOOK IS READ IN THE BROWSER, not on the server: the address behind a
+     hyperlink only exists inside the .xlsx, and by the time a sheet has been
+     saved as CSV it is gone. The workbook becomes the same CSV text the server
+     has always read, so there is one importer and not two. */
+  fileRead: function (f) {
+    var isWb = /\.xlsx$/i.test(f.name || "");
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onerror = function () { rej(new Error("Unable to read that file. Try downloading a fresh copy and editing that.")); };
+      fr.onload = function () {
+        if (!isWb) { res(String(fr.result || "")); return; }
+        var WB = window.EVWB;
+        if (!WB || !WB.read) { rej(new Error("Unable to read a workbook here. Save it as CSV and upload that.")); return; }
+        Promise.resolve(WB.read(fr.result)).then(function (rows) { res(WB.toCsv(rows)); },
+          function () { rej(new Error("Unable to read that workbook. Save it as .xlsx from Excel, or upload a CSV.")); });
+      };
+      if (isWb) fr.readAsArrayBuffer(f); else fr.readAsText(f);
+    });
+  },
+
+  /* adminImportEvents { csv, apply:false } -> { ok, preview } */
+  fileCheck: function (csv) { return Promise.resolve(evImport(csv, false)); },
+  /* adminImportEvents { csv, apply:true }  -> { ok, version } */
+  fileApply: function (csv) { return Promise.resolve(evImport(csv, true)); },
+  /* eventVersions {} */
+  fileVersions: function () { return Promise.resolve({ ok: true, versions: EVVERS.slice() }); },
+  /* adminRollbackEvents { v, apply } */
+  fileRollback: function (v, apply) {
+    var rec = EVVERS.filter(function (x) { return x.v === v; })[0];
+    if (!rec) return Promise.resolve({ ok: false, error: "That version is no longer stored." });
+    var d = evDiff(S.events, rec.list);
+    if (!apply) return Promise.resolve({ ok: true, preview: d });
+    S.events = JSON.parse(JSON.stringify(rec.list));
+    EVVERS.unshift({ v: EVVERS[0].v + 1, at: S.now || DEMO.now, source: "Rolled back to version " + v,
+      summary: d.added.length + " added, " + d.changed.length + " changed, " + d.removed.length + " removed",
+      list: JSON.parse(JSON.stringify(S.events)) });
+    return Promise.resolve({ ok: true, version: EVVERS[0].v });
+  }
+};
+
+/* ======================= the preview's file engine =========================
+   THE SERVER'S RULES, RUN LOCALLY, so the Bulk Add card can be exercised end to
+   end without a backend. Columns, list separators, the merge rule, the refusals
+   and the diff are all copied from netlify/actions/events.mjs — if they drift,
+   the preview lies about what an import will do, which is worse than not having
+   one. None of this is ported: it lives above the PORT CORE marker, and the
+   live WRITE calls the real actions instead.
+   ========================================================================== */
+var EV_COLS = ["id", "name", "type", "date", "endDate", "start", "end", "location",
+               "whoFor", "contact", "signupUrl", "tags", "duties", "description",
+               "imagealt", "status", "scope", "highlight"];
+var EV_LISTS = { tags: 1, duties: 1 };
+var EVVERS = [];
+
+function evCell(v) {
+  var s = v == null ? "" : String(v);
+  return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function evToCsv(list) {
+  var out = [EV_COLS.join(",")];
+  (list || []).forEach(function (e) {
+    out.push(EV_COLS.map(function (c) {
+      return evCell(Array.isArray(e[c]) ? e[c].join(";") : e[c]);
+    }).join(","));
+  });
+  return out.join("\n");
+}
+function evParseCsv(text) {
+  var rows = [], row = [], f = "", q = false, i, ch;
+  text = String(text || "").replace(/\r\n?/g, "\n");
+  for (i = 0; i < text.length; i++) {
+    ch = text.charAt(i);
+    if (q) {
+      if (ch === '"' && text.charAt(i + 1) === '"') { f += '"'; i++; }
+      else if (ch === '"') q = false;
+      else f += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(f); f = ""; }
+    else if (ch === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+    else f += ch;
+  }
+  if (f.length || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(function (r) { return r.length > 1 || String(r[0] || "").trim(); });
+}
+function evDropdowns() {
+  return {
+    type: S.types.filter(function (t) { return !t.hidden; }).map(function (t) { return t.id; }),
+    status: ["published", "withdrawn"],
+    whoFor: ["Anyone on staff or volunteering.", "Trained peer facilitators.", "New volunteers, no training needed."]
+  };
+}
+function evDiff(before, after) {
+  var was = {}, is = {}, added = [], changed = [], removed = [];
+  (before || []).forEach(function (e) { was[e.id] = e; });
+  (after || []).forEach(function (e) { is[e.id] = e; });
+  Object.keys(is).forEach(function (id) {
+    var e = is[id], old = was[id];
+    if (!old) { added.push(e.name || id); return; }
+    var fields = EV_COLS.filter(function (c) {
+      if (EV_LISTS[c]) return (old[c] || []).slice().sort().join("|") !== (e[c] || []).slice().sort().join("|");
+      return String(old[c] == null ? "" : old[c]) !== String(e[c] == null ? "" : e[c]);
+    });
+    if (fields.length) changed.push({ name: e.name || id, fields: fields });
+  });
+  Object.keys(was).forEach(function (id) { if (!is[id]) removed.push(was[id].name || id); });
+  return { added: added, changed: changed, removed: removed, total: (after || []).length };
+}
+/* THE REFUSALS, WORD FOR WORD FROM netlify/lib/evvalid.mjs — a failed action,
+   then the one step that fixes it, and never a code or a field path. */
+/* the taxonomy half of the importer, mirroring netlify/lib/evvalid.mjs
+   resolveFromTaxonomy() and the minting the server does above the row loop */
+function evResolveTax(list, raw) {
+  var s = String(raw == null ? "" : raw).trim(), low = s.toLowerCase(), i;
+  if (!s) return "";
+  for (i = 0; i < list.length; i++) if (String(list[i].id) === s) return list[i].id;
+  for (i = 0; i < list.length; i++) if (String(list[i].id).toLowerCase() === low) return list[i].id;
+  for (i = 0; i < list.length; i++) if (String(list[i].label || "").trim().toLowerCase() === low) return list[i].id;
+  return "";
+}
+function evMint(list, made, raw, what) {
+  var s = String(raw == null ? "" : raw).trim();
+  if (!s || evResolveTax(list, s)) return null;
+  var id = s.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 40);
+  if (!id) return null;
+  for (var i = 0; i < list.length; i++) if (String(list[i].id) === id) return null;
+  if (list.length >= 30) {
+    return { over: "Unable to Read That File. It names " + what + " this site does not have (“" + s +
+      "”) and there are already 30. Hide one you no longer use, then upload it again." };
+  }
+  /* NO COLOUR IS GUESSED — team stays empty and typeTeam() answers from the name. */
+  var rec = what === "an event type" ? { id: id, label: s.slice(0, 60), tone: "", hidden: false, team: "" }
+                                     : { id: id, label: s.slice(0, 60), hidden: false };
+  list.push(rec); made.push(rec);
+  return null;
+}
+
+function evImport(csv, apply) {
+  var newTypes = [], newTags = [];
+  var rows = evParseCsv(csv);
+  if (!rows.length) return { ok: false, error: "That file has no rows under its header." };
+  var head = rows[0].map(function (x) { return String(x || "").trim().toLowerCase(); });
+  var at = {}, unknown = [], known = [];
+  head.forEach(function (hcell, i) {
+    var hit = null;
+    EV_COLS.forEach(function (c) { if (c.toLowerCase() === hcell) hit = c; });
+    if (hit) { at[hit] = i; known.push(hit); } else if (hcell) unknown.push(rows[0][i]);
+  });
+  if (at.id == null) {
+    if (at.name == null) return { ok: false, error: 'That file has no "name" column.' };
+    if (at.date == null) return { ok: false, error: 'That file has no "date" column.' };
+  }
+  var before = {}, seen = {};
+  S.events.forEach(function (e) { before[e.id] = e; });
+  var out = [], i, r, id, e, c, v, n;
+  for (i = 1; i < rows.length; i++) {
+    r = rows[i]; n = i + 1;
+    id = at.id == null ? "" : String(r[at.id] || "").trim();
+    if (id && seen[id]) return { ok: false, error: "Unable to Read Row " + n + ". The ID in it is already used by row " + seen[id] + ". Give each event one row, or clear the ID to add a new one." };
+    if (id && !before[id]) return { ok: false, error: "Unable to Read Row " + n + '. No event has the ID "' + id + '". Clear the cell to add it as a new event, or paste the ID from a fresh download.' };
+    if (id) seen[id] = n;
+    e = JSON.parse(JSON.stringify(before[id] || {}));
+    for (c in at) {
+      if (!Object.prototype.hasOwnProperty.call(at, c)) continue;
+      v = String(r[at[c]] == null ? "" : r[at[c]]).trim();
+      if (EV_LISTS[c]) e[c] = v.split(/[;|]/).map(function (x) { return x.trim(); }).filter(Boolean);
+      else e[c] = v;
+    }
+    if (!String(e.name || "").trim()) return { ok: false, error: "Unable to Read Row " + n + ". Give the row a name in the Name column, then upload it again." };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(e.date || ""))) return { ok: false, error: "Unable to Read Row " + n + ". Give the row a date in the Date column, written as 2026-10-21, then upload it again." };
+    /* A TYPE THE SITE DOES NOT HAVE IS CREATED, NOT REFUSED — his ruling, 19 Aug.
+       Same three rules as the server: id or label, case-insensitive, first
+       spelling wins; previewed by name; the cap still refuses. */
+    if (e.type) {
+      var tid = evMint(S.types, newTypes, e.type, "an event type");
+      if (tid && tid.over) return { ok: false, error: tid.over };
+      e.type = evResolveTax(S.types, e.type) || e.type;
+    }
+    if (e.tags && e.tags.length) {
+      for (var ti = 0; ti < e.tags.length; ti++) {
+        var rid = evMint(S.roles, newTags, e.tags[ti], "an event role");
+        if (rid && rid.over) return { ok: false, error: rid.over };
+        e.tags[ti] = evResolveTax(S.roles, e.tags[ti]) || e.tags[ti];
+      }
+    }
+    if (!e.id) {
+      e.id = "ev" + Math.random().toString(36).slice(2, 10);
+      e.status = e.status || "published";
+    }
+    e.team = e.team || typeTeam(typeOf(e.type)) || "other";
+    out.push(e);
+  }
+  var pv = evDiff(S.events, out);
+  pv.newTypes = newTypes.map(function (t) { return t.label; });
+  pv.newTags = newTags.map(function (t) { return t.label; });
+  pv.unknownColumns = unknown;
+  pv.contactsNotFound = out.filter(function (x) {
+    return x.contact && !DEMO.people.some(function (p) { return p.email === x.contact; });
+  }).map(function (x, k) { return { row: k + 2, typed: x.contact }; });
+  if (!apply) {
+    /* A CHECK THAT WROTE WOULD BE THE WORST OF BOTH: the server mints into its
+       working copy and only kvSets on apply, so the preview does the same —
+       anything minted is rolled back out of the fixtures here. */
+    newTypes.forEach(function (t) { S.types = S.types.filter(function (x) { return x !== t; }); });
+    newTags.forEach(function (t) { S.roles = S.roles.filter(function (x) { return x !== t; }); });
+    return { ok: true, preview: pv, known: known };
+  }
+  EVVERS.unshift({ v: (EVVERS.length ? EVVERS[0].v : 0) + 1, at: S.now || DEMO.now, source: "Spreadsheet import",
+    summary: pv.added.length + " added, " + pv.changed.length + " changed, " + pv.removed.length + " removed",
+    list: JSON.parse(JSON.stringify(S.events)) });
+  S.events = out;
+  return { ok: true, version: EVVERS[0].v, applied: true };
+}
+
+
+/* ==========================================================================
+   ===== PORT CORE STARTS HERE =====
+   Everything from this line to the harness is the page, and it is copied into
+   port/events.js VERBATIM by ops. Nothing below reads a fixture, a data URL or
+   a global the live site does not have: it reads S (the payload), WRITE (the
+   adapter), LANDMARK (a stem -> file lookup) and DEMO.people / DEMO.teams /
+   DEMO.teamLabel / DEMO.weekly, all four of which the port header rebinds to
+   the real payload. Change nothing here when porting.
+   ========================================================================== */
+
+var LANDMARK_OF_TEAM = { ws:"carillon", workshops:"sciencehall", craft:"union",
+  eng:"redgym", biz:"capitol", exec:"bascom", training:"observatory", other:"observatory" };
+
+var MONTH = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var DOW   = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+/* The full names, because a weekly meeting stores "Tuesday" and the grid asks
+   with an index. Comparing DOW[i] to w.day silently matched nothing and the
+   Weekly Meetings layer drew an empty calendar with its chip switched on. */
+var DOW_FULL = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+/* Emoji live on the month bar and nowhere else. Decorative; screen readers skip. */
+var MONTH_EMOJI = ["❄️","💌","🌱","🌷","🌸","☀️","🎆","🌻","🍂","🎃","🍁","🎄"];
+
+/* -------------------------------------------------------------- tiny dom --- */
+function h(tag, attrs) {
+  var el = document.createElement(tag), a = attrs || {}, k;
+  for (k in a) {
+    if (!Object.prototype.hasOwnProperty.call(a, k) || a[k] == null) continue;
+    if (k === "text") el.textContent = a[k];
+    else if (k === "html") el.innerHTML = a[k];
+    else if (k === "class") el.className = a[k];
+    else if (k === "on") { for (var e in a.on) el.addEventListener(e, a.on[e]); }
+    else if (k === "data") { for (var dk in a.data) if (a.data[dk] != null) el.setAttribute("data-" + dk, a.data[dk]); }
+    else el.setAttribute(k, a[k]);
+  }
+  for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+  return el;
+}
+function add(el, c) {
+  if (c == null || c === false) return;
+  if (Array.isArray(c)) { c.forEach(function (x) { add(el, x); }); return; }
+  el.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
+}
+function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+function cx() { return Array.prototype.filter.call(arguments, Boolean).join(" "); }
+
+/* ------------------------------------------------------------- lookups ----- */
+function isAdmin()  { return S.role === "director" || S.role === "super"; }
+function isSuper()  { return S.role === "super"; }
+function ownClass(t){ return "own-" + (DEMO.teamLabel[t] ? t : "other"); }
+function teamLabel(t){ return DEMO.teamLabel[t] || DEMO.teamLabel.other; }
+function typeOf(id) { for (var i=0;i<S.types.length;i++) if (S.types[i].id===id) return S.types[i]; return null; }
+function typeLabel(id){ var t=typeOf(id); return t ? t.label : (id||""); }
+
+/* ============================================================ typeTeam ======
+   THE COLOUR A TYPE ACTUALLY RESOLVES TO — the client's half of the SAME two
+   steps netlify/lib/evteam.mjs `teamOfType()` runs at save.
+
+   THIS IS THE FIX FOR "every event type says Badger Supports". The server's
+   DEFAULT_TYPES (netlify/actions/events.mjs) carry NO `team` key at all — the
+   field arrived with B2 and the defaults were never rewritten — so on a site
+   whose taxonomy has not been saved since, every type record reads `team:
+   undefined`. The screen read that key raw and drew grey with the fallback
+   label; the SERVER, saving the same event, ran the keyword step and stored
+   `craft`. One event, two colours, and the one you were shown was the wrong
+   one. Reading the type through here makes the picker show what will be
+   stored, which is the whole of "colours behave consistently between event
+   creation, editing and event type settings".
+
+   Byte-for-byte the same keyword order as the server. If that list ever moves,
+   both halves move — the check in ops/ compares them. */
+function typeTeam(t) {
+  if (!t) return "";
+  if (DEMO.teamLabel[t.team] && t.team !== "other") return t.team;
+  if (t.team === "other") return "other";
+  var s = (String(t.id || "") + " " + String(t.label || "")).toLowerCase();
+  if (!s.trim()) return "";
+  if (s.indexOf("craft") >= 0) return "craft";
+  if (s.indexOf("workshop") >= 0) return "workshops";
+  if (s.indexOf("peer") >= 0 || s.indexOf("training") >= 0 || s.indexOf("wellness") >= 0) return "ws";
+  if (s.indexOf("exec") >= 0) return "exec";
+  if (s.indexOf("business") >= 0 || s.indexOf("financ") >= 0 || s.indexOf("operation") >= 0) return "biz";
+  if (s.indexOf("engagement") >= 0 || s.indexOf("outreach") >= 0) return "eng";
+  return "";
+}
+/* the same answer, but never blank — for anything that has to paint a swatch */
+function typeTeamShown(t) { return typeTeam(t) || "other"; }
+/* IS IT STORED, or are we showing what the keyword step guessed? The Event
+   Types card says so out loud, because a guess that looks identical to a
+   stored value is a guess nobody will ever correct. */
+function typeTeamIsSet(t) { return !!(t && DEMO.teamLabel[t.team]); }
+/* the colour an EVENT will end up with, for a form that has not saved yet:
+   an explicit choice, then the type, then grey. Same order as deriveTeam's
+   first three rungs; the two the browser cannot know (the contact's area, and
+   what the record already had) are the server's and are left to it. */
+function draftTeam(s) {
+  if (DEMO.teamLabel[s.team]) return s.team;
+  return typeTeam(typeOf(s.type)) || "other";
+}
+function roleLabel(id){ for (var i=0;i<S.roles.length;i++) if (S.roles[i].id===id) return S.roles[i].label; return id; }
+function usedByCount(tid){ var n=0; S.events.forEach(function(e){ if(e.type===tid) n++; }); return n; }
+function personName(addr){
+  for (var i=0;i<DEMO.people.length;i++) if (DEMO.people[i].email===addr) return DEMO.people[i].name;
+  return addr || "";
+}
+function ymd(s){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||"")); return m?{y:+m[1],mo:+m[2],d:+m[3]}:null; }
+function dowOf(p){ return p ? new Date(Date.UTC(p.y,p.mo-1,p.d)).getUTCDay() : 0; }
+function t12(t){ var m=/^(\d{1,2}):(\d{2})$/.exec(String(t||"")); if(!m) return null;
+  var hh=+m[1], ap=hh>=12?"PM":"AM", h12=hh%12; if(!h12) h12=12;
+  return { h: h12 + (m[2]==="00"?"":":"+m[2]), ap: ap }; }
+/* THE CLOCK COMES FROM THE PAYLOAD. It read DEMO.now, which the preview has
+   and the live payload does not — the page threw on its first paint against
+   the real backend and rendered nothing. Found by running the ported file
+   against the site's own component library, which is the only place a
+   fixture-vs-payload divergence can show up. */
+function todayYMD(){ return String(S.now || "").slice(0,10); }
+function isPast(e){ return String(e.endDate||e.date) < todayYMD(); }
+function isNope(id){ return S.nope.indexOf(id) >= 0; }
+
+/* SIGN-UP STATE — read off the record, never recomputed differently in two
+   places. The four states the card can draw. */
+function signupState(e){
+  if (isPast(e)) return "past";
+  if (!e.signupUrl) return "none";
+  return e.full ? "full" : "open";
+}
+function signupLabel(s){
+  return s==="open" ? "Sign-Ups Open" : s==="full" ? "Sign-Ups Full"
+       : s==="none" ? "No Sign-Up Required" : "Past Event";
+}
+function landmarkOf(e){
+  var stem = e.icon || LANDMARK_OF_TEAM[e.team] || "observatory";
+  return LANDMARK[stem] || LANDMARK.observatory;
+}

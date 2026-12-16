@@ -1,0 +1,865 @@
+
+/* ==========================================================================
+   component: TypeManager — "make event-type management much easier"
+   One row per type, everything on that row, nothing behind a second click.
+   The hue is SHOWN, not chosen: colour follows the team, so choosing the team
+   is choosing the colour and there is only one control to get wrong.
+   A type in use cannot be removed. The control says HIDE, because the backend
+   hides — never a Delete label over a hide.
+   ========================================================================== */
+/* ==========================================================================
+   component: EventAdmin — ONE COHESIVE OFFERING, 18 Aug 2026
+   His instruction: "see what settings you can move into the admin screen, some
+   of the admin functions will be replaced by this build... I want to keep the
+   wizard options and edit/add an event on the events page itself."
+
+   READ OFF THE LIVE CODE BEFORE DECIDING, not designed around it:
+     app.js adminEvents()      ~25374  Add Event · the whole table (Edit, Mark
+                                       as Full, Duplicate, Unpublish/Restore) ·
+                                       the image-purge line · a folded taxonomy
+                                       editor, super-only
+     app.js adminEventTags()   ~25512  two tables (Event types, Roles), a tone
+                                       column on types, one Save for the lot,
+                                       an Add box under each
+     app.js adminEventsFile()  ~26716  Download the workbook · Download a CSV ·
+                                       Upload · preview · version history.
+                                       superOnly:true in the pane list, but
+                                       every action it calls is tier "admin"
+     #/admin/eventtags         :24262  already redirects here
+
+   WHAT MOVES, AND WHY
+
+   STAYS ON THE EVENTS PAGE — his instruction, and it is where the work happens:
+     Add Event (the wizard) · the pencil on a card · the two quick toggles.
+
+   COMES INTO THIS SCREEN:
+     · The whole-list table. It is the only place bulk work is possible.
+     · Event types and Event roles, as row managers rather than two tables and
+       one Save button.
+     · The events file. It was its own pane, reached from Maintenance, for
+       historical reasons — it belongs where you run events. R5 keeps it
+       super-only, so the section is present and gated, not hidden.
+     · Weekly meetings. They are configuration — which team meets when, where,
+       and who leads it — and nothing owns them today.
+     · The image-purge line, which had nowhere sensible to live.
+
+   REPLACED AND DELETED:
+     · adminEventTags()'s two tables and its single Save.
+     · The tone column. `tone` is DECORATION — app.js says so beside EV_TONES,
+       "reuses the sticky tints, which carry no state meaning anywhere else" —
+       and the CARD's colour comes from `team` via evteam.mjs. Two colour
+       controls on one row, one of which does nothing visible, is the thing
+       this screen exists to stop. The field is left in the payload untouched.
+     · adminEventsFile()'s separate pane. Its route redirects here.
+     · The helper paragraph under the taxonomy heading. Rule 0.
+   ========================================================================== */
+/* ==========================================================================
+   component: EventAdmin — FIVE PANES, THE SITE'S OWN SHAPE. 19 August 2026.
+
+   His note: "the spacing and layout for the admin events area is totally off
+   and not at all how it looks with the other areas, map out the other areas and
+   rebuild the events admin area to better match."
+
+   MAPPED FIRST, then built — repo/assets/js/app.js and the intranet.css folded
+   into preview/Badger_Supports_Intranet_PREVIEW.html:
+
+     admShellOpen()      .adm-cards > .adm-header (title + search)
+                         > .adm-shell (grid: .adm-crumbrow · nav.adm-sidecards
+                           · .adm-main), 860px and up. --adm-side-w 268px,
+                           --adm-gap var(--s4), --adm-row 80px,
+                           --adm-rowgap var(--s2). ONE row step across both
+                           columns — the "staircase spacing" fix of 15 Aug.
+     adminSection()      .adm-toolgrid of .adm-toolcard, one per PANE in the
+                         group. This is the site's answer to "several things
+                         under one heading".
+     a pane renderer     adminHead(p) + '<div class="card">…</div>', written as
+                         SIBLINGS of the shell and moved into .adm-main by
+                         admShellFill().
+     inside a pane       .card · .confirm-actions (flex, gap --s2, margin-top
+                         --s3) · .table-scroll + table.admin · .muted ·
+                         .form-error · .btn .btn-compact.
+
+   WHAT I HAD BUILT, AND WHY IT LOOKED WRONG. One pane containing a deck of five
+   custom tiles and a bordered `.ev-panel`. Two faults, and the second is the one
+   he could see: it REINVENTED the section screen inside a pane, so the real side
+   cards and my tiles competed to be the navigation; and none of its spacing came
+   from --adm-row / --adm-rowgap / --adm-gap, so nothing lined up with the column
+   beside it. A bordered box inside .adm-main is a shape this admin does not have
+   anywhere else.
+
+   WHAT IT IS NOW. Five real PANES in the events group. The site's own section
+   screen at #/admin/section/events is the five-card menu — right tones, right
+   icons, right row step, hover, stagger, back-crumb — for free, and identical to
+   People, Training, Content and Maintenance because it IS them. Each pane
+   renders one `.card`. `.ev-deck`, `.evr-card` and `.ev-panel` are deleted, not
+   restyled.
+
+   ONE ARGUMENT, `card`, comes in from the pane dispatch in app.js. It defaults
+   to "events" so a direct call still works.
+   ========================================================================== */
+function adminScreen(card) {
+  var which = card || S.card || "events";
+  S.card = which;
+  /* THE PANE'S OWN CARD, and nothing else. No head, no toolbar, no deck:
+     adminHead() upstream already drew the title, the crumb and the side cards,
+     and drawing a second title under it is the duplication the 14 Aug ruling
+     named. */
+  var box = h("div", { class: "card" });
+  add(box,
+    which === "weekly" ? weeklyBlock() :
+    which === "types"  ? typesBlock()  :
+    which === "roles"  ? rolesBlock()  :
+    which === "bulk"   ? bulkCard()    : allEventsTable());
+  return box;
+}
+
+/* ---- 1 · every event, with the bulk actions ----------------------------
+   The card language one level quieter: a team edge, the date as a block, the
+   name over its type and place, the state, ONE emphasised action and a "⋯"
+   for the three rarer ones. Four equal ghost buttons per row was the mess.
+   ------------------------------------------------------------------------- */
+function allEventsTable() {
+  var box = h("div", {});
+  /* THE PRIMARY ACTION IS BACK ON THIS PANE. Deleting the screen-wide toolbar
+     with the five-tile deck took Add Event with it, and app.js's adminEvents()
+     — the pane this replaces — had one. R23 says add and edit STAY on the
+     Events page; it does not say they leave this one. Top of the card, in
+     .confirm-actions, which is where every other pane puts its action. */
+  if (isAdmin()) add(box, h("div", { class: "confirm-actions", style: "margin-bottom:var(--s3)" },
+    h("button", { class: "btn btn-primary btn-compact", type: "button", "data-key": "events:act:add",
+      on: { click: function () { openWizard(null); } } },
+      h("span", { "aria-hidden": "true", text: "＋" }), " Add Event"),
+    h("button", { class: "btn btn-secondary btn-compact", type: "button", text: "← Back To Events",
+      on: { click: function () { go("list"); } } })));
+  var find = h("input", { type: "text", placeholder: "Find an event", "aria-label": "Find an event",
+    style: "max-width:340px;margin-bottom:var(--s4)" });
+  add(box, find);
+  var list = h("div", { class: "ev-evlist" });
+  add(box, list);
+
+  function moreMenu(e, past) {
+    var body = h("div", { class: cx("ev-menu", ownClass(e.team)) });
+    if (!past) add(body, h("button", { type: "button",
+      text: (e.full ? "Reopen sign-ups" : "Mark sign-ups full"),
+      on: { click: function () { WRITE.setFull(e, !e.full); DLG.close(); render(); } } }));
+    add(body, h("button", { type: "button", text: "Duplicate this event",
+      on: { click: function () {
+        WRITE.duplicate(e); DLG.close(); toast("Copied. Update the date."); render();
+      } } }));
+    /* the word matches what the backend does: it hides, so it says Hide */
+    add(body, h("button", { type: "button", class: e.status === "withdrawn" ? "" : "danger",
+      text: e.status === "withdrawn" ? "Show to members again" : "Hide from members",
+      on: { click: function () {
+        WRITE.setHidden(e, e.status !== "withdrawn");
+        DLG.close(); render();
+      } } }));
+    dialog(e.name, body, [closeBtn("Cancel")], null, { roomy: true });
+  }
+
+  function paint() {
+    clear(list);
+    var v = find.value.trim().toLowerCase();
+    var rows = S.events.slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+    var shown = 0;
+    rows.forEach(function (e) {
+      if (v && e.name.toLowerCase().indexOf(v) < 0) return;
+      shown++;
+      var p = ymd(e.date), past = isPast(e), st = signupState(e);
+      add(list, h("div", { class: cx("ev-evrow", ownClass(e.team),
+        e.status === "withdrawn" && "is-hidden", past && "is-past") },
+        h("div", { class: "ev-evdate", "aria-hidden": "true" },
+          h("span", { class: "dow", text: p ? DOW[dowOf(p)] : "" }),
+          h("span", { class: "dnum", text: p ? String(p.d) : "" }),
+          h("span", { class: "mon", text: p ? MONTH[p.mo - 1].slice(0, 3).toUpperCase() : "" })),
+        h("div", { class: "ev-evmain" },
+          h("span", { class: "nm", title: e.name, text: e.name }),
+          h("span", { class: "sub" },
+            h("b", { text: typeLabel(e.type) }),
+            /* the year only when it is not this one — the date block already
+               carries the day and the month, and "· 2026" on every row is
+               noise that reads as information */
+            h("span", { text: (e.location ? " · " + e.location : "") +
+              (p && String(p.y) !== todayYMD().slice(0, 4) ? " · " + p.y : "") +
+              (e.status === "withdrawn" ? " · hidden from members" : "") }))),
+        h("span", { class: cx("pill", "pill-" + st), text: signupLabel(st) }),
+        h("div", { class: "ev-evacts" },
+          h("button", { class: "btn btn-secondary btn-compact", type: "button", text: "Edit",
+            on: { click: function () { openWizard(e); } } }),
+          h("button", { class: "ev-more-btn", type: "button", "aria-label": "More for " + e.name,
+            text: "⋯", on: { click: function () { moreMenu(e, past); } } }))));
+    });
+    if (!shown) add(list, h("p", { style: "padding:var(--s5);color:var(--ink-muted);text-align:center", text: "Nothing matches." }));
+  }
+  find.addEventListener("input", paint);
+  paint();
+  return box;
+}
+
+/* ---- 2 · event types --------------------------------------------------- */
+function typesBlock() {
+  var box = h("div", {});
+  add(box, h("div", { style: "display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s3)" },
+    h("button", { class: "btn btn-primary", type: "button",
+      on: { click: function () { newTypeFlow("", function () { render(); }); } } },
+      h("span", { "aria-hidden": "true", text: "＋" }), " New Event Type")));
+  /* THE WARNING PARAGRAPH IS GONE — his instruction, 19 Aug, and it named this
+     one by name. It said the same thing the row's own select already says:
+     "Not set — showing Craft Nights" is the selected option, on the control that
+     fixes it, which is where a fact about a row belongs. A paragraph above the
+     table repeating it for six rows was the sentence-under-a-control that
+     ruling 12 strikes. */
+  var list = h("div", { class: "ev-types" });
+  add(box, list);
+  function paint() {
+    clear(list);
+    S.types.forEach(function (t, idx) {
+      var n = usedByCount(t.id), tt = typeTeam(t), set = typeTeamIsSet(t);
+      var row = h("div", { class: cx("ev-trow", ownClass(tt || "other"), t.hidden && "is-hidden") });
+      add(row, h("button", { class: "ev-drag", type: "button", "aria-label": "Move " + t.label + " up",
+        on: { click: function () { if (idx > 0) { var x = S.types.splice(idx, 1)[0]; S.types.splice(idx - 1, 0, x); WRITE.saveTaxonomies(); paint(); } } } }, "↕"));
+      add(row, h("span", { class: "ev-sw-hue", "aria-hidden": "true" }));
+      var nm = h("input", { class: "nm", type: "text", value: t.label, "aria-label": "Name of " + t.label });
+      nm.addEventListener("change", function () {
+        t.label = nm.value.trim() || t.label;
+        WRITE.saveTaxonomies();
+        toast("Renamed. Events already using it keep their colour.");
+        render();
+      });
+      add(row, nm);
+      var team = h("select", { "aria-label": "Colour and owning team for " + t.label });
+      /* NOT STORED IS ITS OWN OPTION, and it is selected when the record has no
+         `team` — which is every type the server ships, because DEFAULT_TYPES in
+         netlify/actions/events.mjs has never carried the field. Showing the
+         GUESS as if it were the stored value is what made nine types read
+         "Badger Supports" on one screen and paint their real hue on another. */
+      add(team, h("option", { value: "", selected: set ? null : "",
+        text: tt ? "Not set · " + teamLabel(tt) : "Not set · grey" }));
+      DEMO.teams.forEach(function (id) {
+        add(team, h("option", { value: id, selected: set && id === t.team ? "" : null, text: teamLabel(id) }));
+      });
+      team.addEventListener("change", function () { t.team = team.value; WRITE.saveTaxonomies(); render(); });
+      add(row, team);
+      add(row, h("span", { class: "used",
+        text: (n === 0 ? "Not used yet" : n === 1 ? "1 event" : n + " events") + (t.hidden ? " · Hidden" : "") }));
+      var acts = h("div", { class: "acts" });
+      add(acts, h("button", { class: cx("btn", "btn-compact", t.hidden ? "btn-secondary" : "btn-quiet"), type: "button",
+        text: t.hidden ? "Show Again" : "Hide",
+        on: { click: function () {
+          t.hidden = !t.hidden;
+          WRITE.saveTaxonomies();
+          if (t.hidden) toast("Hidden. Events already using it are untouched.");
+          render();
+        } } }));
+      /* Delete only where the backend can actually delete. Anywhere else the
+         word would be a lie: adminSaveEventTaxonomies refuses to drop an id an
+         event still uses and says "Hide it instead of removing it." */
+      if (n === 0) add(acts, h("button", { class: "btn btn-quiet btn-compact", type: "button", text: "Delete",
+        on: { click: function () { WRITE.removeType(t.id); toast("Deleted."); render(); } } }));
+      add(row, acts);
+      add(list, row);
+    });
+    if (S.types.length >= 28) add(list, h("p", { class: "msg-warn",
+      text: S.types.length + " of 30 used. Hide one you no longer need before adding more." }));
+  }
+  paint();
+  return box;
+}
+
+/* ---- 3 · EVENT ROLES. Renamed from "Help You Can Ask For" on his
+        instruction — "you can just call them Event Roles" — and you can add
+        one, which the first build could not do. ------------------------- */
+function rolesBlock() {
+  var box = h("div", {});
+  add(box, h("div", { style: "display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s3)" },
+    h("button", { class: "btn btn-primary", type: "button",
+      on: { click: function () { newRoleFlow("", function () { render(); }); } } },
+      h("span", { "aria-hidden": "true", text: "＋" }), " New Event Role")));
+  var list = h("div", { class: "ev-types" });
+  add(box, list);
+  S.roles.forEach(function (r, idx) {
+    var n = S.events.filter(function (e) { return (e.tags || []).indexOf(r.id) >= 0; }).length;
+    var nm = h("input", { class: "nm", type: "text", value: r.label, "aria-label": "Name of " + r.label });
+    nm.addEventListener("change", function () { r.label = nm.value.trim() || r.label; WRITE.saveTaxonomies(); render(); });
+    var acts = h("div", { class: "acts" },
+      h("button", { class: cx("btn", "btn-compact", r.hidden ? "btn-secondary" : "btn-quiet"), type: "button",
+        text: r.hidden ? "Show Again" : "Hide",
+        on: { click: function () {
+          r.hidden = !r.hidden;
+          WRITE.saveTaxonomies();
+          if (r.hidden) toast("Hidden. Events already asking for it keep the label.");
+          render();
+        } } }));
+    if (n === 0) add(acts, h("button", { class: "btn btn-quiet btn-compact", type: "button", text: "Delete",
+      on: { click: function () { WRITE.removeRole(r.id); toast("Deleted."); render(); } } }));
+    add(list, h("div", { class: cx("ev-trow", "own-other", r.hidden && "is-hidden") },
+      h("button", { class: "ev-drag", type: "button", "aria-label": "Move " + r.label + " up",
+        on: { click: function () { if (idx > 0) { var x = S.roles.splice(idx, 1)[0]; S.roles.splice(idx - 1, 0, x); WRITE.saveTaxonomies(); render(); } } } }, "↕"),
+      nm,
+      h("span", { class: "used", text: (n === 1 ? "1 event" : n + " events") + (r.hidden ? " · Hidden" : "") }),
+      acts));
+  });
+  return box;
+}
+
+function newRoleFlow(seed, done) {
+  var body = h("div", {});
+  var nameI = h("input", { type: "text", value: seed || "", id: "ev-newrole-name" });
+  add(body, section("Name", nameI, { for: "ev-newrole-name" }));
+  var msg = h("div", {}); add(body, msg);
+  function check() {
+    clear(msg);
+    var v = nameI.value.trim().toLowerCase();
+    if (!v) return;
+    var near = S.roles.filter(function (r) { return r.label.toLowerCase().indexOf(v) >= 0 || v.indexOf(r.label.toLowerCase()) >= 0; });
+    if (near.length) add(msg, h("p", { class: "msg-warn",
+      text: "There is already a role called " + near.map(function (r) { return r.label; }).join(" and ") + "." }));
+  }
+  nameI.addEventListener("input", check);
+  var create = h("button", { class: "btn btn-primary", type: "button", text: "Create and Use It",
+    on: { click: function () {
+      var label = nameI.value.trim();
+      clear(msg);
+      if (!label) { add(msg, h("p", { class: "msg-error", role: "alert", text: "Unable to Create. Give the role a name." })); return; }
+      if (S.roles.length >= 30) {
+        add(msg, h("p", { class: "msg-error", role: "alert",
+          text: "Unable to Create. There are already 30 event roles. Hide one you no longer use first." }));
+        return;
+      }
+      var id = label.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 40) || ("r" + S.roles.length);
+      var rec = { id: id, label: label, hidden: false };
+      WRITE.addRole(rec);
+      toast("“" + label + "” added.");
+      if (WIZ) drawWizard(); else DLG.close();
+      done(rec);
+    } } });
+  var cancel = h("button", { class: "btn btn-quiet", type: "button", text: "Cancel",
+    on: { click: function () { if (WIZ) drawWizard(); else DLG.close(); } } });
+  dialog("New event role", body, [cancel, create], null, { wide: true, roomy: true });
+}
+
+/* ---- 4 · weekly meetings, as records ---------------------------------- */
+/* ---- 2 · weekly meetings -------------------------------------------------
+   ADDING ONE WAS MISSING ENTIRELY — his note, 19 Aug: "There's also no option to
+   add recurring events, or weekly events?" He was right twice over. This block
+   could only edit the meetings that already existed, and there was nowhere on
+   the whole screen that said the wizard can repeat an event. Both are here now,
+   and they are two different things kept apart on purpose:
+
+     A WEEKLY MEETING is a standing arrangement — this team meets Tuesdays at
+     five in the SAC Caucus Room. One record, no dates, shown in its own view.
+
+     A REPEATING EVENT is a run of real events made at once. The wizard's When
+     step already builds them (every N weeks or months, on chosen weekdays,
+     ending on a date or after a count) and each one is a separate record you can
+     move or cancel on its own. It was reachable only by starting Add Event and
+     opening a fold, so nobody browsing this screen knew it existed.
+   ------------------------------------------------------------------------- */
+function weeklyBlock() {
+  var box = h("div", {});
+  add(box, h("div", { class: "confirm-actions" },
+    h("button", { class: "btn btn-primary btn-compact", type: "button", "data-key": "events:act:addweekly",
+      on: { click: function () { editWeekly(null); } } },
+      h("span", { "aria-hidden": "true", text: "＋" }), " New Weekly Meeting"),
+    h("button", { class: "btn btn-secondary btn-compact", type: "button", "data-key": "events:act:addrepeat",
+      on: { click: function () { openWizard(null, { repeat: true }); } } },
+      h("span", { "aria-hidden": "true", text: "＋" }), " New Repeating Event")));
+  var list = h("div", { class: "ev-types" });
+  add(box, list);
+  S.weekly.forEach(function (w) {
+    var a = t12(w.start), b = t12(w.end);
+    add(list, h("div", { class: cx("ev-trow", ownClass(w.team)) },
+      h("span", { class: "ev-sw-hue", "aria-hidden": "true" }),
+      h("span", { style: "font-weight:var(--fw-medium);min-width:170px", text: w.dir }),
+      h("span", { class: "used", text: w.day + "s, " + (a ? a.h + " " + a.ap : "") + (b ? " to " + b.h + " " + b.ap : "") }),
+      h("span", { class: "used", text: w.where }),
+      h("span", { class: "used", text: personName(w.lead) ? ("Lead: " + personName(w.lead) + (w.leadConfirmed ? "" : " · not confirmed")) : "No lead set" }),
+      h("div", { class: "acts" },
+        h("button", { class: "btn btn-secondary btn-compact", type: "button", text: "Lead Contact",
+          on: { click: function () { editLead(w); } } }),
+        h("button", { class: "btn btn-quiet btn-compact", type: "button", text: "Edit",
+          on: { click: function () { editWeekly(w); } } }))));
+  });
+  if (!S.weekly.length) add(list, h("p", { class: "muted", text: "No weekly meetings yet." }));
+  return box;
+}
+
+/* ADD OR EDIT ONE. Same dialog for both — a new meeting is an empty one, which
+   is the rule the event wizard already follows. Every field on the record and
+   nothing that is not on it. */
+function editWeekly(existing) {
+  var w = existing ? JSON.parse(JSON.stringify(existing))
+    : { id: "", team: AREA_TEAM[S.myArea] || "other", dir: "", day: "Monday",
+        start: "", end: "", where: "", lead: "", leadConfirmed: false, agendas: "" };
+  var box = h("div", {});
+  var msg = h("div", {});
+
+  var dirI = h("input", { type: "text", value: w.dir || "" });
+  dirI.addEventListener("input", function () { w.dir = dirI.value; });
+  add(box, frow("Team name", dirI));
+
+  var teamS = h("select", {});
+  DEMO.teams.forEach(function (id) {
+    add(teamS, h("option", { value: id, selected: id === w.team ? "" : null, text: teamLabel(id) }));
+  });
+  teamS.addEventListener("change", function () { w.team = teamS.value; });
+  add(box, frow("Colour", teamS));
+
+  var dayS = h("select", {});
+  DOW_FULL.forEach(function (d) {
+    add(dayS, h("option", { value: d, selected: d === w.day ? "" : null, text: d }));
+  });
+  dayS.addEventListener("change", function () { w.day = dayS.value; });
+  add(box, frow("Day", dayS));
+
+  var st = h("input", { type: "time", value: w.start || "" });
+  st.addEventListener("input", function () { w.start = st.value; });
+  add(box, frow("Starts", st));
+  var en = h("input", { type: "time", value: w.end || "" });
+  en.addEventListener("input", function () { w.end = en.value; });
+  add(box, frow("Ends", en));
+
+  var wh = h("input", { type: "text", value: w.where || "" });
+  wh.addEventListener("input", function () { w.where = wh.value; });
+  add(box, frow("Where", wh));
+
+  var leadS = h("select", {});
+  add(leadS, h("option", { value: "", selected: w.lead ? null : "", text: "Not set" }));
+  DEMO.people.forEach(function (pp) {
+    add(leadS, h("option", { value: pp.email, selected: pp.email === w.lead ? "" : null, text: pp.name }));
+  });
+  leadS.addEventListener("change", function () { w.lead = leadS.value; w.leadConfirmed = !!leadS.value; });
+  add(box, frow("Lead contact", leadS));
+  add(box, msg);
+
+  var save = h("button", { class: "btn btn-primary", type: "button", text: existing ? "Save" : "Create",
+    on: { click: function () {
+      clear(msg);
+      if (!String(w.dir || "").trim()) {
+        add(msg, h("p", { class: "msg-error", role: "alert", text: "Unable to Save. Give the meeting a team name." }));
+        return;
+      }
+      if (!String(w.where || "").trim()) {
+        add(msg, h("p", { class: "msg-error", role: "alert", text: "Unable to Save. Say where it meets." }));
+        return;
+      }
+      if (!w.id) w.id = "wk" + Math.random().toString(36).slice(2, 8);
+      WRITE.saveWeekly(w);
+      DLG.close();
+      toast(existing ? "Saved." : "Weekly meeting created.");
+      render();
+    } } });
+  dialog(existing ? "Edit " + (w.dir || "weekly meeting") : "New weekly meeting",
+    box, [save, closeBtn("Cancel")], null, { roomy: true });
+}
+
+/* ==========================================================================
+   component: BulkAdd — THE REAL WORKFLOW, 18 Aug 2026
+
+   His note: "The Bulk Add workflow is incomplete. Download Workbook does not
+   work. Download CSV does not work. Upload a Corrected File is still an example
+   rather than a real workflow... Make the flow from download → edit → upload →
+   validation → import clear. Validation problems must be understandable and
+   actionable, not technical dumps."
+
+   ALL THREE WERE TRUE AND ALL THREE HAD THE SAME CAUSE: the block shipped four
+   buttons and one handler. Download The Workbook and Download A CSV Instead had
+   no `on:` at all — they were labels — and Upload A Corrected File opened a
+   dialog of six hardcoded rows about pumpkin painting.
+
+   WHAT IT IS NOW. Five numbered steps on one card, and every one of them does
+   the thing it says:
+     1  Download   real bytes, from adminEventsCsv, as .xlsx or .csv
+     2  Edit       the one rule that matters, stated once
+     3  Upload     a real file input; .xlsx is read in the browser, because the
+                   address behind a hyperlink only exists inside the workbook
+     4  Check      adminImportEvents with apply:false — the server's own answer
+     5  Import     the same call with apply:true, and the version it wrote
+
+   THE STEP YOU ARE ON IS THE ONLY ONE THAT IS OPEN, so the card is never a wall
+   of five panels; the ones behind you are ticked and the ones ahead are quiet.
+
+   WHY THE REMOVALS BLOCK IS AS LOUD AS IT IS. This file is a WHOLE-LIST REPLACE
+   on the server — csvToEvents merges rows over the current list and anything the
+   file leaves out is gone (netlify/actions/events.mjs). On a card called Bulk
+   Add, somebody will upload a file of four new rows and expect four new events.
+   Saying so quietly is not enough, so a file that removes anything cannot be
+   imported until that box is ticked on purpose.
+   ========================================================================== */
+var BULK = { step: 1, csv: null, name: "", res: null, busy: false, msg: "", bad: false, agreed: false };
+
+function bulkCard() {
+  if (!isSuper()) {
+    /* GATED, NOT HIDDEN. Every action behind it is tier "admin" on the server
+       except adminImportEvents, which is super — so a director who comes
+       looking is told where it went rather than finding an empty card. */
+    return h("p", { class: "msg-warn",
+      text: "Adding or changing many events at once with a spreadsheet is held with super admins. Ask one of them." });
+  }
+  var box = h("div", { class: "ev-bulk" });
+
+  function paint() { clear(box); build(); }
+  function say(t, bad) { BULK.msg = t || ""; BULK.bad = !!bad; paint(); }
+
+  /* ---- one step ------------------------------------------------------- */
+  function step(n, title, sub, bodyFn) {
+    var state = BULK.step === n ? "now" : BULK.step > n ? "done" : "ahead";
+    var d = h("div", { class: "ev-step is-" + state });
+    add(d, h("div", { class: "ev-step-hd" },
+      h("span", { class: "num", "aria-hidden": "true", text: state === "done" ? "✓" : String(n) }),
+      h("div", { class: "gr" },
+        h("p", { class: "t", text: title }),
+        sub ? h("p", { class: "s", text: sub }) : null),
+      state === "done" ? h("button", { class: "btn btn-quiet btn-compact", type: "button", text: "Change",
+        on: { click: function () { BULK.step = n; paint(); } } }) : null));
+    if (state === "now") add(d, h("div", { class: "ev-step-bd" }, bodyFn()));
+    return d;
+  }
+
+  function build() {
+    /* ---- 1 · DOWNLOAD -------------------------------------------------
+       NO SENTENCE UNDER A CONTROL. His instruction, 19 Aug, and the site's own
+       ruling 12 — "strike every sentence under a control in Admin". Everything
+       the note used to say is now on the workbook's own How To Fill This In
+       sheet, where somebody editing the file can actually read it. The Edit step
+       went with it: a whole step whose only content was instructions is a step
+       that exists to be read, not done. Five steps became four. -------------- */
+    add(box, step(1, "Download", null,
+      function () {
+        var wrap = h("div", { class: "confirm-actions" });
+        add(wrap, h("button", { class: "btn btn-primary btn-compact", type: "button", "data-key": "events:bulk:dl-xlsx",
+          text: BULK.busy ? "Preparing…" : "Download The Workbook",
+          disabled: BULK.busy ? "" : null,
+          on: { click: function () { download("xlsx"); } } }));
+        add(wrap, h("button", { class: "btn btn-secondary btn-compact", type: "button", "data-key": "events:bulk:dl-csv",
+          text: "Download A CSV Instead",
+          disabled: BULK.busy ? "" : null,
+          on: { click: function () { download("csv"); } } }));
+        add(wrap, h("button", { class: "btn btn-quiet btn-compact", type: "button",
+          text: "Skip To Upload",
+          on: { click: function () { BULK.step = 2; paint(); } } }));
+        return wrap;
+      }));
+
+    /* ---- 2 · UPLOAD ---------------------------------------------------- */
+    add(box, step(2, "Upload",
+      BULK.name ? BULK.name : null,
+      function () {
+        var wrap = h("div", {});
+        var input = h("input", { type: "file", id: "ev-bulk-file", class: "ev-file-in",
+          accept: ".xlsx,.csv,text/csv" });
+        input.addEventListener("change", function () {
+          var f = input.files && input.files[0];
+          if (f) read(f);
+        });
+        var drop = h("label", { class: "ev-drop", for: "ev-bulk-file" },
+          h("span", { class: "ico", "aria-hidden": "true", text: "⭳" }),
+          h("span", { class: "t", text: BULK.busy ? "Reading…" : "Choose a file, or drop one here" }),
+          h("span", { class: "s", text: ".xlsx or .csv" }));
+        /* A DROP TARGET THAT ACTUALLY TAKES A DROP. A label that only opens the
+           picker, dressed as a drop zone, is a lie somebody finds out by
+           dragging a file onto it and watching nothing happen. */
+        drop.addEventListener("dragover", function (ev) { ev.preventDefault(); drop.classList.add("is-over"); });
+        drop.addEventListener("dragleave", function () { drop.classList.remove("is-over"); });
+        drop.addEventListener("drop", function (ev) {
+          ev.preventDefault(); drop.classList.remove("is-over");
+          var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+          if (f) read(f);
+        });
+        add(wrap, input); add(wrap, drop);
+        return wrap;
+      }));
+
+    /* ---- 3 · CHECK ----------------------------------------------------- */
+    add(box, step(3, "Verification", null, function () { return reviewBlock(); }));
+
+    /* ---- 4 · IMPORT ---------------------------------------------------- */
+    add(box, step(4, "Import", null, function () { return h("div", {}); }));
+
+    if (BULK.msg) add(box, h("p", { class: BULK.bad ? "msg-error" : "msg-ok",
+      role: BULK.bad ? "alert" : null, text: BULK.msg }));
+
+    add(box, versionsFold());
+  }
+
+  /* ---- the download, and it produces real bytes ------------------------ */
+  function download(kind) {
+    BULK.busy = true; say("Preparing the file…");
+    WRITE.fileCsv().then(function (r) {
+      BULK.busy = false;
+      if (!r || !r.ok) { say((r && r.error) || "Unable to build the file. Try again.", true); return; }
+      if (kind === "csv") {
+        saveBlob("badger-supports-events.csv", r.csv, "text/csv");
+        say(r.rows + (r.rows === 1 ? " row downloaded." : " rows downloaded."));
+        return;
+      }
+      /* THE WORKBOOK, or an honest fallback. A browser that cannot build one
+         gets told to take the CSV rather than a button that quietly does
+         nothing — which is the defect this whole card exists to close. */
+      WRITE.fileWorkbook(r).then(function (bytes) {
+        if (!bytes) { say("Unable to build the workbook here. Download the CSV instead — it has the same rows.", true); return; }
+        saveBlob("badger-supports-events.xlsx", bytes,
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        say(r.rows + (r.rows === 1 ? " row downloaded." : " rows downloaded."));
+      }, function () {
+        say("Unable to build the workbook here. Download the CSV instead — it has the same rows.", true);
+      });
+    });
+  }
+
+  function saveBlob(name, data, mime) {
+    var blob = new Blob([data], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = h("a", { href: url, download: name });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  /* ---- the upload ------------------------------------------------------ */
+  function read(f) {
+    BULK.busy = true; BULK.name = f.name || ""; say("Reading " + BULK.name + "…");
+    WRITE.fileRead(f).then(function (csv) {
+      BULK.csv = csv; BULK.agreed = false;
+      say("Checking the rows…");
+      return WRITE.fileCheck(csv);
+    }).then(function (r) {
+      BULK.busy = false;
+      if (!r || !r.ok) {
+        BULK.csv = null; BULK.res = null; BULK.step = 2;
+        /* THE SERVER'S REFUSAL, VERBATIM AND NOTHING ELSE. Every one of them is
+           already written as a sentence a person can act on — "Unable to Read
+           Row 12. Give the row a date in the Date column." — by
+           netlify/lib/evvalid.mjs. Wrapping it in "Import failed (400):" is how
+           a readable sentence becomes a technical dump. */
+        say((r && r.error) || "Unable to read that file.", true);
+        return;
+      }
+      BULK.res = r.preview; BULK.step = 3; say("");
+    }, function (err) {
+      BULK.busy = false; BULK.csv = null; BULK.step = 2;
+      say(String((err && err.message) || err) ||
+        "Unable to read that workbook. Save it as .xlsx from Excel, or upload a CSV.", true);
+    });
+  }
+
+  /* ---- step 4's body: what the file will actually do ------------------- */
+  function reviewBlock() {
+    var pv = BULK.res, wrap = h("div", {});
+    if (!pv) { add(wrap, h("p", { class: "msg-warn", text: "Nothing has been uploaded yet." })); return wrap; }
+
+    var nAdd = pv.added.length, nCh = pv.changed.length, nRm = pv.removed.length;
+    if (!nAdd && !nCh && !nRm) {
+      add(wrap, h("p", { class: "msg-ok", text: "No Changes Detected." }));
+      add(wrap, h("div", { class: "ev-step-acts" },
+        h("button", { class: "btn btn-secondary", type: "button", text: "Upload A Different File",
+          on: { click: function () { BULK.csv = null; BULK.res = null; BULK.step = 2; paint(); } } })));
+      return wrap;
+    }
+
+    /* THE THREE COUNTS AS THREE THINGS, not one sentence to parse. */
+    var tot = h("div", { class: "ev-bulk-tot" });
+    [["add", nAdd, "will be added"], ["ch", nCh, "will be changed"], ["rm", nRm, "will be removed"]]
+      .forEach(function (o) {
+        add(tot, h("div", { class: cx("ev-tot", "tot-" + o[0], !o[1] && "is-zero") },
+          h("span", { class: "n", text: String(o[1]) }),
+          h("span", { class: "l", text: o[2] })));
+      });
+    add(wrap, tot);
+
+    function namesFold(label, cls, names, fmt) {
+      if (!names.length) return null;
+      var d = h("details", { class: cx("ev-bfold", cls), open: cls === "rm" ? "" : null },
+        h("summary", {}, h("span", { class: "car", "aria-hidden": "true", text: "›" }),
+          h("span", { text: names.length + " " + label })));
+      var ul = h("ul", { class: "ev-blist" });
+      names.slice(0, 200).forEach(function (x) { add(ul, h("li", { text: fmt ? fmt(x) : String(x) })); });
+      if (names.length > 200) add(ul, h("li", { class: "more", text: (names.length - 200) + " more not listed." }));
+      add(d, ul);
+      return d;
+    }
+    add(wrap, namesFold("added", "add", pv.added));
+    add(wrap, namesFold("changed", "ch", pv.changed, function (c) {
+      return c.name + " — " + c.fields.map(colWord).join(", ");
+    }));
+    add(wrap, namesFold("removed", "rm", pv.removed));
+
+    /* WHAT THE FILE INVENTS. The import creates a type or a role the file names
+       rather than refusing the row — his ruling, 19 Aug — so the check step has
+       to name them, or a misspelling becomes a permanent taxonomy entry nobody
+       saw arrive. Green, because creating one is the point, not a warning. */
+    if ((pv.newTypes && pv.newTypes.length) || (pv.newTags && pv.newTags.length)) {
+      var made = [];
+      if (pv.newTypes && pv.newTypes.length) {
+        made.push((pv.newTypes.length === 1 ? "1 new event type" : pv.newTypes.length + " new event types") +
+          ": " + pv.newTypes.join(", "));
+      }
+      if (pv.newTags && pv.newTags.length) {
+        made.push((pv.newTags.length === 1 ? "1 new event role" : pv.newTags.length + " new event roles") +
+          ": " + pv.newTags.join(", "));
+      }
+      add(wrap, h("p", { class: "msg-ok", text: "Also creating " + made.join(" · ") + "." }));
+    }
+
+    /* ---- the things that are worth saying but do not stop the import ---- */
+    if (pv.unknownColumns && pv.unknownColumns.length) {
+      add(wrap, h("p", { class: "msg-warn",
+        text: "Columns ignored: " + pv.unknownColumns.join(", ") + "." }));
+    }
+    if (pv.contactsNotFound && pv.contactsNotFound.length) {
+      add(wrap, h("p", { class: "msg-warn",
+        text: "Contact not on the roster, row " +
+          pv.contactsNotFound.map(function (c) { return c.row; }).slice(0, 8).join(", ") +
+          ". Kept as typed." }));
+    }
+
+    /* ---- REMOVAL IS A DECISION, NOT A LINE OF TEXT ---------------------- */
+    if (nRm) {
+      var ck = h("input", { type: "checkbox", id: "ev-bulk-agree", checked: BULK.agreed ? "" : null });
+      ck.addEventListener("change", function () { BULK.agreed = ck.checked; paint(); });
+      add(wrap, h("div", { class: "ev-danger" },
+        h("p", { class: "t", text: nRm === 1 ? "One event is not in this file and will be deleted."
+          : nRm + " events are not in this file and will be deleted." }),
+        /* THE CONSEQUENCE STAYS AND THE EXPLANATION GOES. Ruling 12 strikes a
+           sentence that explains a CONTROL; this one states what pressing the
+           button will destroy, which is the one thing a tick box cannot say on
+           its own. Cut from three sentences to the fact. */
+        h("p", { class: "s", text: "This file replaces the whole list." }),
+        h("label", { class: "ev-agree", for: "ev-bulk-agree" }, ck,
+          h("span", { text: "I mean to remove " + (nRm === 1 ? "that event" : "those " + nRm + " events") + "." }))));
+    }
+
+    var go = h("button", { class: "btn btn-primary ev-primary", type: "button",
+      text: BULK.busy ? "Importing…" : "Import " + (nAdd + nCh + nRm) + " " + ((nAdd + nCh + nRm) === 1 ? "change" : "changes"),
+      disabled: (BULK.busy || (nRm && !BULK.agreed)) ? "" : null,
+      on: { click: apply } });
+    add(wrap, h("div", { class: "ev-step-acts" }, go,
+      h("button", { class: "btn btn-quiet", type: "button", text: "Cancel",
+        on: { click: function () { BULK.csv = null; BULK.res = null; BULK.name = ""; BULK.step = 1; say("Nothing was imported."); } } })));
+    return wrap;
+  }
+
+  function apply() {
+    BULK.busy = true; say("Importing…");
+    WRITE.fileApply(BULK.csv).then(function (r) {
+      BULK.busy = false;
+      if (!r || !r.ok) { say((r && r.error) || "Unable to import. Nothing was changed.", true); return; }
+      BULK.csv = null; BULK.res = null; BULK.name = ""; BULK.agreed = false; BULK.step = 4;
+      say("Imported. Saved as version " + (r.version == null ? "—" : r.version) + ", which you can roll back to below.");
+      render();
+    });
+  }
+
+  /* ---- version history, folded, at the foot ---------------------------- */
+  function versionsFold() {
+    var d = h("details", { class: "ev-bfold vers" },
+      h("summary", {}, h("span", { class: "car", "aria-hidden": "true", text: "›" }),
+        h("span", { text: "Earlier versions" })));
+    var body = h("div", { class: "ev-vers" },
+      h("p", { class: "muted", text: "Loading…" }));
+    add(d, body);
+    d.addEventListener("toggle", function () {
+      if (!d.open || d.getAttribute("data-loaded")) return;
+      d.setAttribute("data-loaded", "1");
+      WRITE.fileVersions().then(function (r) {
+        clear(body);
+        var vs = (r && r.ok && r.versions) || [];
+        if (!vs.length) { add(body, h("p", { class: "muted", text: "No imports yet." })); return; }
+        vs.forEach(function (v, i) {
+          add(body, h("div", { class: cx("ev-vrow", i === 0 && "is-now") },
+            h("div", { class: "gr" },
+              h("p", { class: "t", text: "Version " + v.v + (i === 0 ? " · current" : "") }),
+              h("p", { class: "s", text: [fmtWhen(v.at), v.source, v.summary].filter(Boolean).join(" · ") })),
+            i === 0 ? null : h("button", { class: "btn btn-secondary btn-compact", type: "button", text: "Restore",
+              on: { click: function () { restore(v.v); } } })));
+        });
+      });
+    });
+    return d;
+  }
+
+  function restore(v) {
+    WRITE.fileRollback(v, false).then(function (r) {
+      if (!r || !r.ok) { say((r && r.error) || "Unable to read that version.", true); return; }
+      var pv = r.preview, body = h("div", {});
+      add(body, h("p", { text: "Going back to version " + v + " would restore " + pv.added.length +
+        ", revert " + pv.changed.length + " and remove " + pv.removed.length + "." }));
+      dialog("Restore version " + v + "?", body, [
+        h("button", { class: "btn btn-primary", type: "button", text: "Restore Version " + v,
+          on: { click: function () {
+            DLG.close();
+            WRITE.fileRollback(v, true).then(function (r2) {
+              if (!r2 || !r2.ok) { say((r2 && r2.error) || "Unable to restore.", true); return; }
+              say("Restored version " + v + "."); render();
+            });
+          } } }),
+        closeBtn("Cancel")]);
+    });
+  }
+
+  build();
+  return box;
+}
+
+/* A COLUMN NAME A PERSON RECOGNISES. The diff comes back keyed by the record's
+   own field names — `whoFor`, `signupUrl`, `imagealt` — and printing those is
+   the technical dump he asked me to stop printing. */
+var COL_WORD = {
+  name: "name", type: "event type", date: "date", endDate: "end date",
+  start: "start time", end: "end time", location: "where", whoFor: "who it is for",
+  contact: "primary contact", signupUrl: "sign-up link", tags: "event roles",
+  duties: "duties", description: "description", imagealt: "photo description",
+  status: "whether members can see it", scope: "who it is shown to", highlight: "highlight"
+};
+function colWord(c) { return COL_WORD[c] || String(c); }
+function fmtWhen(iso) {
+  var p = ymd(String(iso || "").slice(0, 10));
+  if (!p) return "";
+  return DOW[dowOf(p)] + " " + p.d + " " + MONTH[p.mo - 1] + " " + p.y;
+}
+
+/* ==========================================================================
+   render — the page
+   ========================================================================== */
+function go(screen) { S.screen = screen; render(); }
+/* the preview's explanation panel. A no-op wherever it does not exist, which
+   is everywhere except the preview — and it is a FUNCTION rather than a bare
+   `typeof` guard at each call site, because one of those call sites was missed
+   and the ported page threw on its first admin render. */
+function notes() { if (typeof paintNotes === "function") paintNotes(); }
+
+function render() {
+  clear(ROOT);
+  /* .ev-page IS THE PAGE'S LAYOUT AND THE ADMIN PANE IS NOT A PAGE. It carries
+     the reading measure and the section rhythm, which fought .adm-main's own
+     padding and left the pane indented differently from every other admin
+     screen. Set per branch, not once at the top — the footer's admin() already
+     hands back an unclassed node and this line was putting the class back on.
+     Found by the rig, not by looking at it. */
+  ROOT.className = (S.screen === "types" || S.screen === "section") ? "" : "ev-page";
+  if (S.screen === "section" && typeof admSection === "function") { admSection(ROOT); notes(); return; }
+  if (S.screen === "types") {
+    /* THE PREVIEW DRAWS THE ADMIN SHELL AROUND IT; the live site's adminHead()
+       draws the same one. admShell() is preview-only and lives in the harness —
+       a no-op guard, like notes(), so the ported file never looks for it. */
+    if (typeof admShell === "function") { admShell(ROOT, adminScreen()); notes(); return; }
+    add(ROOT, adminScreen()); notes(); return;
+  }
+
+  add(ROOT, h("div", { class: "ev-head" },
+    h("h1", { text: "Events", "data-edit": "events:title" }),
+    h("p", { text: "Upcoming events and the Badger Supports calendar. Central Time Zone.",
+      "data-edit": "events:intro" })));
+  add(ROOT, toolbar());
+  if (S.chip === "weekly") {
+    /* ITS OWN VIEW — his ruling, 18 Aug. Not a band on the list: a destination
+       reached by the red chip beside Past Events. The list, the rail and the
+       foot group are all absent here, because none of them is about weekly
+       meetings. */
+    add(ROOT, weeklySection());
+  } else if (S.view === "list") {
+    add(ROOT, listView());
+    add(ROOT, foot());
+  } else {
+    add(ROOT, monthView());
+  }
+  notes();
+}

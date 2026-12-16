@@ -1,0 +1,69 @@
+
+<style id="preview-chrome">
+/* ===========================================================================
+   THE HARNESS. Nothing below ships. DELETE THIS WHOLE BLOCK AT PORT TIME,
+   together with everything carrying class "pv-".
+   =========================================================================== */
+.pv-bar{position:sticky;top:0;z-index:50;background:var(--charcoal);color:var(--white);
+  padding:var(--s2) var(--s3);display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;
+  font-size:var(--fs-4);box-shadow:var(--shadow)}
+.pv-bar strong{font-family:var(--font-display);font-size:var(--fs-5);letter-spacing:.01em}
+.pv-set{display:flex;gap:4px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.09);border-radius:var(--radius-pill);padding:3px}
+.pv-set>span{font-size:12.5px;padding:0 var(--s2);opacity:.85;text-transform:uppercase;letter-spacing:var(--track-caps);font-weight:700}
+.pv-set button{min-height:34px;padding:0 var(--s3);border:0;border-radius:var(--radius-pill);background:transparent;
+  color:var(--white);cursor:pointer;font-size:var(--fs-4);font-weight:600}
+.pv-set button[aria-pressed="true"]{background:var(--white);color:var(--charcoal)}
+.pv-frame{margin:0 auto;transition:max-width .2s ease;background:transparent}
+.pv-note{max-width:var(--maxw);margin:var(--s4) auto 0;padding:0 var(--gutter)}
+.pv-note details{background:var(--white);border:var(--dot-line);border-radius:var(--radius);padding:var(--s3);margin-bottom:var(--s2)}
+.pv-note summary{cursor:pointer;font-weight:700;font-family:var(--font-display);font-size:var(--fs-h4);min-height:var(--target-min);display:flex;align-items:center}
+.pv-note li{margin:var(--s1) 0;font-size:var(--fs-4)}
+.pv-note code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--surface-sunken);padding:1px 5px;border-radius:4px}
+.pv-flag{display:inline-block;background:var(--status-warn-bg);border:1px solid var(--status-warn-edge);
+  color:var(--status-warn-ink);border-radius:var(--radius-pill);padding:1px 9px;font-size:12.5px;font-weight:700}
+.pv-screens{display:flex;gap:4px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- ============ PREVIEW HARNESS. Delete everything with class "pv-". ======= -->
+<div class="pv-bar" role="toolbar" aria-label="Preview controls">
+  <strong>Events preview</strong>
+  <div class="pv-set" role="group" aria-label="Screen">
+    <span>Screen</span>
+    <div class="pv-screens" id="pv-screens"></div>
+  </div>
+  <div class="pv-set" role="group" aria-label="Who is signed in">
+    <span>Signed in as</span>
+    <button type="button" data-role="member">Member</button>
+    <button type="button" data-role="director" aria-pressed="true">Director</button>
+    <button type="button" data-role="super">Super admin</button>
+  </div>
+  <div class="pv-set" role="group" aria-label="Width">
+    <span>Width</span>
+    <button type="button" data-w="320">320</button>
+    <button type="button" data-w="390">390</button>
+    <button type="button" data-w="768">768</button>
+    <button type="button" data-w="1280" aria-pressed="true">Full</button>
+  </div>
+  <div class="pv-set" role="group" aria-label="Motion">
+    <span>Motion</span>
+    <button type="button" id="pv-motion" aria-pressed="false">Reduced motion off</button>
+  </div>
+</div>
+
+<div class="pv-frame" id="pv-frame">
+  <!-- ===================== THE SCREEN ITSELF ===================== -->
+  <main class="ev-page" id="ev-root" data-slot="events"></main>
+</div>
+
+<div class="pv-note" id="pv-notes"></div>
+
+<dialog class="ev-dlg" id="ev-dialog" aria-labelledby="ev-dialog-title">
+  <div class="ev-dlg-hd">
+    <h2 id="ev-dialog-title">—</h2>
+    <button type="button" class="ev-x" id="ev-dialog-x" aria-label="Close">✕</button>
+  </div>
+  <div class="ev-dlg-bd" id="ev-dialog-body"></div>
+  <div class="ev-dlg-ft" id="ev-dialog-foot"></div>
+</dialog>

@@ -1,0 +1,484 @@
+
+/* Two labels are "the same word" when they differ only by a plural or by
+   case — the exact shape of CRAFT NIGHT · CRAFT NIGHTS. */
+function sameWord(a, b) {
+  function norm(x) { return String(x || "").toLowerCase().replace(/[^a-z]/g, "").replace(/s$/, ""); }
+  return norm(a) === norm(b);
+}
+function typeIcon(t) {
+  /* through typeTeam, not t.team — a type with no stored team drew the generic
+     observatory for every one of the nine, which is the identical-grey-cards
+     screen he photographed. */
+  return LANDMARK[LANDMARK_OF_TEAM[typeTeam(t)] || "observatory"] || LANDMARK.observatory;
+}
+
+/* ---- STEP 1 · the kind. Big cards carrying the team's colour and drawing,
+        a search box above them, and Create New AFTER the results — never
+        instead of them. -------------------------------------------------- */
+function stepType(s) {
+  var box = h("div", {});
+  var q = h("input", { type: "text", placeholder: "Search event types", "aria-label": "Search event types" });
+  add(box, section(null, q));
+  var grid = h("div", { class: "ev-choices" });
+  add(box, grid);
+  var note = h("div", {});
+  add(box, note);
+
+  function paint() {
+    clear(grid); clear(note);
+    var term = q.value.trim().toLowerCase();
+    var live = S.types.filter(function (t) { return !t.hidden; });
+    var hits = live.filter(function (t) { return !term || t.label.toLowerCase().indexOf(term) >= 0; });
+    hits.forEach(function (t) {
+      var tt = typeTeam(t);
+      add(grid, bigChoice({
+        class: ownClass(tt || "other"), on: s.type === t.id, img: typeIcon(t), title: t.label,
+        /* the sub-line is only worth a line when it SAYS something. A type with
+           no team resolved said "Badger Supports" on all nine cards, which is
+           nine lines of nothing. */
+        sub: (!tt || sameWord(t.label, teamLabel(tt))) ? null : teamLabel(tt),
+        onClick: function () {
+          s.type = t.id;
+          /* CHANGING THE TYPE RE-ASKS THE COLOUR QUESTION unless the colour was
+             set by hand. Same rule as deriveTeam's previousType rung, on the
+             same side of the wire, so the picker cannot promise one colour and
+             the save store another. */
+          if (!s.teamPicked) s.team = "";
+          if (!s.icon) s.icon = "";
+          paint(); paintHue();
+        }
+      }));
+    });
+    add(grid, bigChoice({
+      class: "newone", glyph: "＋",
+      title: term ? "Create “" + term + "”" : "Create a new type",
+      onClick: function () { newTypeFlow(term, function (t) {
+        s.type = t.id; if (!s.teamPicked) s.team = ""; q.value = ""; paint(); paintHue(); }); }
+    }));
+    if (!hits.length && term) {
+      add(note, h("p", { class: "msg-warn", text: "Nothing is called “" + term + "” yet." }));
+    }
+  }
+
+  /* ==================== THE COLOUR FIELD, back and in both paths ===========
+     His note, 18 Aug 2026: "The Edit Event wizard is missing the event color
+     field. Add it back and ensure it behaves consistently with event creation
+     and event type settings."
+
+     It was never in EITHER path. Colour was set once, silently, by the type
+     card's click handler, so a director who wanted a Craft Night in Wellness's
+     hue had nowhere to say so — and on edit the control that had made the
+     choice was the same control, meaning re-opening an event showed no trace of
+     the colour it was carrying. Both halves are fixed by the same block: it
+     sits under the type grid on step 1 of the wizard AND in the long form,
+     it SHOWS what the colour currently is and where that came from, and it is
+     collapsed until you want it, because most events want the type's colour.
+
+     WHAT IT WRITES: `team`, the one field the server honours from the client
+     (evteam.mjs deriveTeam, rung 1, checked against the closed set of eight).
+     "Follow the event type" writes "" and hands the question back to the
+     server, which is what an unset colour has always meant.
+     ====================================================================== */
+  var hue = h("div", { class: "ev-huefield" });
+  add(box, hue);
+
+  function paintHue() {
+    clear(hue);
+    if (!s.type) return;
+    var t = typeOf(s.type), inherited = typeTeam(t), shown = draftTeam(s);
+    var head = h("div", { class: "ev-huehead" },
+      h("span", { class: cx("ev-huedot", ownClass(shown)), "aria-hidden": "true" }),
+      h("span", { class: "l", text: "Colour" }),
+      h("span", { class: "v", text: teamLabel(shown) }),
+      h("span", { class: "src", text: s.teamPicked ? "set on this event"
+        : inherited ? "from the event type" : "not set on the type" }));
+    var openBtn = h("button", { class: "btn btn-quiet btn-compact", type: "button",
+      "aria-expanded": s.hueOpen ? "true" : "false",
+      text: s.hueOpen ? "Done" : "Change",
+      on: { click: function () { s.hueOpen = !s.hueOpen; paintHue(); } } });
+    add(head, openBtn);
+    add(hue, head);
+    if (!s.hueOpen) return;
+
+    var pick = h("div", { class: "ev-choices ev-huepick" });
+    /* FOLLOW THE TYPE IS A CHOICE, not the absence of one, so it is a card in
+       the same row and it can be chosen back. */
+    add(pick, bigChoice({
+      class: cx(ownClass(inherited || "other"), "mini"), on: !s.teamPicked, glyph: "↳",
+      title: "Follow the event type",
+      sub: inherited ? teamLabel(inherited) : "No colour set on this type",
+      onClick: function () { s.teamPicked = false; s.team = ""; paintHue(); }
+    }));
+    DEMO.teams.forEach(function (id) {
+      add(pick, bigChoice({ class: cx(ownClass(id), "mini"), on: s.teamPicked && s.team === id,
+        img: LANDMARK[LANDMARK_OF_TEAM[id]] || LANDMARK.observatory, title: teamLabel(id),
+        onClick: function () { s.teamPicked = true; s.team = id; paintHue(); } }));
+    });
+    add(hue, pick);
+    if (!s.teamPicked && !inherited) {
+      add(hue, h("p", { class: "msg-warn",
+        text: "“" + (t ? t.label : "") + "” has no colour of its own, so this event will be grey. " +
+              "Pick one here for this event, or give the type a colour in Event Settings and every event of that type follows it." }));
+    }
+  }
+  paintHue();
+
+  q.addEventListener("input", paint);
+  paint();
+  return box;
+}
+function vType(s) { return s.type ? null : "Unable to Continue. Choose an event type."; }
+
+/* INLINE CREATION — search, select, Create New, ask only the minimum, create
+   it, select it, carry on. Nested, and it returns exactly where it left. */
+function newTypeFlow(seed, done) {
+  var body = h("div", {});
+  var nameI = h("input", { type: "text", value: seed || "", id: "ev-newtype-name" });
+  var team = AREA_TEAM[S.myArea] || "other";
+  add(body, section("Name", nameI, { for: "ev-newtype-name" }));
+
+  var pick = h("div", { class: "ev-choices" });
+  function paintTeams() {
+    clear(pick);
+    DEMO.teams.forEach(function (id) {
+      add(pick, bigChoice({ class: cx(ownClass(id), "mini"), on: team === id,
+        img: LANDMARK[LANDMARK_OF_TEAM[id]] || LANDMARK.observatory, title: teamLabel(id),
+        onClick: function () { team = id; paintTeams(); } }));
+    });
+  }
+  paintTeams();
+  add(body, section("Which team runs it", pick));
+  var msg = h("div", {}); add(body, msg);
+
+  function check() {
+    clear(msg);
+    var v = nameI.value.trim().toLowerCase();
+    if (!v) return;
+    /* THE NEAR-MATCH WARNING — a warning, not a block. Near-duplicates are the
+       accepted cost of the 14 Aug ruling and search is what holds them down. */
+    var near = S.types.filter(function (t) {
+      var l = t.label.toLowerCase();
+      return l === v || l.indexOf(v) >= 0 || v.indexOf(l) >= 0;
+    });
+    if (near.length) add(msg, h("p", { class: "msg-warn",
+      text: "There is already a type called " + near.map(function (t) { return t.label; }).join(" and ") + "." }));
+  }
+  nameI.addEventListener("input", check);
+  check();
+
+  var create = h("button", { class: "btn btn-primary", type: "button", text: "Create and Use It",
+    on: { click: function () {
+      var label = nameI.value.trim();
+      clear(msg);
+      if (!label) { add(msg, h("p", { class: "msg-error", role: "alert", text: "Unable to Create. Give the type a name." })); return; }
+      if (S.types.length >= 30) {
+        add(msg, h("p", { class: "msg-error", role: "alert",
+          text: "Unable to Create. There are already 30 event types. Hide one you no longer use first." }));
+        return;
+      }
+      var id = label.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 40) || ("t" + S.types.length);
+      var rec = { id: id, label: label, team: team, hidden: false };
+      WRITE.addType(rec);
+      WIZ.newTypes.push(rec);
+      toast("“" + label + "” added. Every director can use it now.");
+      drawWizard();
+      done(rec);
+    } } });
+  var cancel = h("button", { class: "btn btn-quiet", type: "button", text: "Cancel",
+    on: { click: function () { drawWizard(); } } });
+  dialog("New event type", body, [cancel, create], null, { wide: true, roomy: true });
+}
+
+/* ---- STEP 2 · name and place ------------------------------------------- */
+function stepWhat(s) {
+  var box = h("div", {});
+  var n = h("input", { type: "text", value: s.name, id: "ev-w-name", placeholder: "Make a Vision Board" });
+  var l = h("input", { type: "text", value: s.location, id: "ev-w-loc", placeholder: "SAC Caucus Room" });
+  n.addEventListener("input", function () { s.name = n.value; });
+  l.addEventListener("input", function () { s.location = l.value; refresh(); });
+  add(box, section("Name", n, { for: "ev-w-name" }));
+  add(box, section("Where", l, { for: "ev-w-loc" }));
+  var w = h("div", {}); add(box, w);
+  function refresh() {
+    clear(w);
+  }
+  refresh();
+  return box;
+}
+function vWhat(s) { return s.name.trim() ? null : "Unable to Continue. Give the event a name."; }
+
+/* ---- STEP 3 · when. Times side by side, repeats folded away. ----------- */
+function stepWhen(s) {
+  var box = h("div", {});
+  var d  = h("input", { type: "date", value: s.date, id: "ev-w-date" });
+  var t1 = h("input", { type: "time", value: s.start, id: "ev-w-start" });
+  var t2 = h("input", { type: "time", value: s.end, id: "ev-w-end" });
+  add(box, section("Date", d, { for: "ev-w-date" }));
+  /* said the moment the date is chosen, not discovered a week later */
+  var pastNote = h("div", {});
+  add(box, pastNote);
+  function paintPast() {
+    clear(pastNote);
+    if (!pastDate(s.date)) return;
+    add(pastNote, h("p", { class: "msg-warn",
+      text: "That date has already passed. The event saves, but it goes straight to Past Events — members will not see it in the list." }));
+  }
+
+  var lenPick = h("div", { class: "ev-choices" });
+  function paintLen() {
+    clear(lenPick);
+    add(lenPick, bigChoice({ class: cx(ownClass(s.team), "mini"), on: !s.allDay, glyph: "🕐", title: "Set a time",
+      onClick: function () { s.allDay = false; refresh(); } }));
+    add(lenPick, bigChoice({ class: cx(ownClass(s.team), "mini"), on: !!s.allDay, glyph: "☀", title: "All day",
+      onClick: function () { s.allDay = true; s.start = ""; s.end = ""; refresh(); } }));
+  }
+  add(box, section("How long", lenPick));
+
+  var times = h("div", { class: "wiz-two" },
+    h("div", {}, h("label", { class: "wiz-lab", for: "ev-w-start", text: "Starts" }), h("div", { class: "wiz-field" }, t1)),
+    h("div", {}, h("label", { class: "wiz-lab", for: "ev-w-end", text: "Ends" }), h("div", { class: "wiz-field" }, t2)));
+  var timesSec = h("div", { class: "wiz-sec" }, times);
+  add(box, timesSec);
+
+  /* THE REPEAT RULE. Four presets and a CUSTOM — his instruction, 18 Aug.
+     Custom is every N weeks or months, on chosen weekdays, ending on a date or
+     after a number of times. It is still only an EXPANSION: the wizard turns
+     it into N ordinary events at the review screen, so nothing new is stored
+     and no backend has to keep a recurrence rule in step with the cards. */
+  var repPick = h("div", { class: "ev-choices" });
+  var custom = h("div", {});
+  var untilSec = h("div", {});
+  var count = h("div", {});
+  var until = h("input", { type: "date", value: s.repeatUntil, id: "ev-w-until" });
+  until.addEventListener("input", function () { s.repeatUntil = until.value; refresh(); });
+
+  function paintRep() {
+    clear(repPick);
+    [["none", "Does not repeat"], ["weekly", "Every week"],
+     ["fortnightly", "Every other week"], ["monthly", "Every month"],
+     ["custom", "Custom"]].forEach(function (o) {
+      add(repPick, bigChoice({ class: cx(ownClass(s.team), "mini"), on: s.repeat === o[0],
+        glyph: s.repeat === o[0] ? "✓" : (o[0] === "none" ? "—" : "↻"), title: o[1],
+        onClick: function () { s.repeat = o[0]; refresh(); } }));
+    });
+  }
+
+  function paintCustom() {
+    clear(custom);
+    if (s.repeat !== "custom") return;
+    var every = h("input", { type: "number", min: "1", max: "12", value: String(s.cEvery || 1), id: "ev-w-every" });
+    var unit = h("select", { id: "ev-w-unit" });
+    [["week", "weeks"], ["month", "months"]].forEach(function (o) {
+      add(unit, h("option", { value: o[0], selected: (s.cUnit || "week") === o[0] ? "" : null, text: o[1] }));
+    });
+    every.addEventListener("input", function () { s.cEvery = Math.max(1, Math.min(12, +every.value || 1)); refresh(); });
+    unit.addEventListener("change", function () { s.cUnit = unit.value; refresh(); });
+    add(custom, h("div", { class: "wiz-two" },
+      h("div", {}, h("label", { class: "wiz-lab", for: "ev-w-every", text: "Every" }), h("div", { class: "wiz-field" }, every)),
+      h("div", {}, h("label", { class: "wiz-lab", for: "ev-w-unit", text: "Of these" }), h("div", { class: "wiz-field" }, unit))));
+
+    if ((s.cUnit || "week") === "week") {
+      var days = h("div", { class: "ev-days" });
+      DOW.forEach(function (dn, i) {
+        var on = (s.cDays || []).indexOf(i) >= 0;
+        add(days, h("button", { class: "ev-day", type: "button", "aria-pressed": on ? "true" : "false",
+          "aria-label": DOW_FULL[i], text: dn.slice(0, 2),
+          on: { click: function () {
+            s.cDays = s.cDays || [];
+            var k = s.cDays.indexOf(i);
+            if (k >= 0) s.cDays.splice(k, 1); else s.cDays.push(i);
+            refresh();
+          } } }));
+      });
+      add(custom, section("On these days", days));
+    }
+
+    var endPick = h("div", { class: "ev-choices" });
+    [["date", "Until a date"], ["count", "After a number of times"]].forEach(function (o) {
+      add(endPick, bigChoice({ class: cx(ownClass(s.team), "mini"), on: (s.cEnd || "date") === o[0],
+        glyph: (s.cEnd || "date") === o[0] ? "✓" : "", title: o[1],
+        onClick: function () { s.cEnd = o[0]; refresh(); } }));
+    });
+    add(custom, section("Stops", endPick));
+    if ((s.cEnd || "date") === "count") {
+      var times2 = h("input", { type: "number", min: "2", max: "60", value: String(s.cTimes || 8), id: "ev-w-times" });
+      times2.addEventListener("input", function () { s.cTimes = Math.max(2, Math.min(60, +times2.value || 2)); refresh(); });
+      add(custom, section("How many times", times2, { for: "ev-w-times" }));
+    }
+  }
+
+  /* OPEN, NOT FOLDED, WHEN THE WIZARD WAS OPENED TO MAKE A REPEATING EVENT —
+     Event Settings has a "New Repeating Event" button now, and sending somebody
+     who pressed it to a shut fold called "Repeat this event" is asking them to
+     find the thing they just asked for. */
+  add(box, advanced("Repeat this event", h("div", {},
+    section("How often", repPick), custom, untilSec, count), WIZ && WIZ.wantRepeat));
+
+  function refresh() {
+    paintLen();
+    paintRep();
+    paintPast();
+    paintCustom();
+    timesSec.hidden = !!s.allDay;
+    clear(untilSec);
+    var wantsDate = (s.repeat !== "none" && s.repeat !== "custom") ||
+                    (s.repeat === "custom" && (s.cEnd || "date") === "date");
+    if (wantsDate) add(untilSec, section("Last one on", until, { for: "ev-w-until" }));
+    clear(count);
+    var dates = expand(s);
+    if (s.repeat !== "none" && dates.length > 1) {
+      /* SHOW THE DATES, not only the count. A rule somebody cannot check is a
+         rule somebody does not trust, and this runs before anything is saved. */
+      var p1 = ymd(dates[0]), pN = ymd(dates[dates.length - 1]);
+      add(count, h("p", { class: "msg-ok",
+        text: "This creates " + dates.length + " events, " +
+          DOW[dowOf(p1)] + " " + p1.d + " " + MONTH[p1.mo - 1] + " through " +
+          DOW[dowOf(pN)] + " " + pN.d + " " + MONTH[pN.mo - 1] + "." }));
+      var strip = h("div", { class: "ev-dates" });
+      dates.slice(0, 14).forEach(function (dd) {
+        var q = ymd(dd);
+        add(strip, h("span", { class: "ev-date-chip", text: DOW[dowOf(q)] + " " + q.d + " " + MONTH[q.mo - 1].slice(0, 3) }));
+      });
+      if (dates.length > 14) add(strip, h("span", { class: "ev-date-chip more", text: "+" + (dates.length - 14) + " more" }));
+      add(count, strip);
+    }
+  }
+  d.addEventListener("input", function () { s.date = d.value; s.endDate = d.value; refresh(); });
+  t1.addEventListener("input", function () { s.start = t1.value; refresh(); });
+  t2.addEventListener("input", function () { s.end = t2.value; refresh(); });
+  refresh();
+  return box;
+}
+/* ============================= THE PAST-DATE WARNING ======================
+   19 August 2026, from a real report: a director created an event, could not
+   find it, and concluded the page was "missing an August section".
+
+   IT WAS NOT. Month sections are GENERATED from the events that survive the
+   filter — there is no list of months anywhere to add one to — and the list is
+   date-sorted with the first group open, so an August event would have been the
+   first thing on the screen. What actually happens is visible() drops anything
+   isPast() and says nothing, so a date that landed in the past (a mistyped year
+   is the usual way) removes the event from the page with no trace. The record is
+   fine, the save worked, and the screen shows no sign of either.
+
+   Two places say so now: here, while the date is still being chosen, and at the
+   foot of the list, where a count makes the hidden ones findable. NOT AN ERROR —
+   a past date is legal and backfilling one is a real thing people do. It is
+   said, not refused. */
+function pastDate(d) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(d || "")) && String(d) < todayYMD();
+}
+function vWhen(s) {
+  if (!s.date) return "Unable to Continue. Give the event a date.";
+  if (!s.allDay && s.start && s.end && s.end <= s.start) return "Unable to Continue. End time must be after start time.";
+  if (s.repeat === "none") return null;
+  var byCount = s.repeat === "custom" && (s.cEnd || "date") === "count";
+  if (!byCount && !s.repeatUntil) return "Unable to Continue. Say which date the repeats stop on.";
+  if (!byCount && s.repeatUntil < s.date) return "Unable to Continue. The last repeat is before the first date.";
+  if (s.repeat === "custom" && (s.cUnit || "week") === "week" && !(s.cDays || []).length) {
+    return "Unable to Continue. Pick at least one day of the week.";
+  }
+  if (expand(s).length < 2) return "Unable to Continue. That rule produces only one date. Change it, or choose Does not repeat.";
+  return null;
+}
+
+/* THE REPEAT EXPANSION. Nothing new is stored — it produces the same list of
+   plain event records a director would have typed one at a time, which is why
+   a custom rule costs the backend nothing at all. */
+function expand(s) {
+  if (!s.date) return [];
+  if (s.repeat === "none") return [s.date];
+
+  var out = [], guard = 0, p = ymd(s.date);
+  if (!p) return [];
+  var cur = new Date(Date.UTC(p.y, p.mo - 1, p.d));
+  var iso = function (dt) { return dt.toISOString().slice(0, 10); };
+
+  if (s.repeat === "custom") {
+    var every = Math.max(1, s.cEvery || 1);
+    var unit = s.cUnit || "week";
+    var byCount = (s.cEnd || "date") === "count";
+    var want = byCount ? Math.max(2, s.cTimes || 8) : 0;
+    var stop = s.repeatUntil || "";
+    if (!byCount && !stop) return [s.date];
+
+    if (unit === "month") {
+      while (guard++ < 200) {
+        out.push(iso(cur));
+        if (byCount ? out.length >= want : false) break;
+        cur.setUTCMonth(cur.getUTCMonth() + every);
+        if (!byCount && iso(cur) > stop) break;
+      }
+      return out;
+    }
+    /* WEEKS, ON CHOSEN DAYS. Walk week by week from the start date's week,
+       stepping `every` weeks, and take each ticked weekday in that week that
+       is not before the start date. */
+    var days = (s.cDays || []).slice().sort(function (a, b) { return a - b; });
+    if (!days.length) days = [cur.getUTCDay()];
+    var weekStart = new Date(cur.getTime());
+    weekStart.setUTCDate(weekStart.getUTCDate() - weekStart.getUTCDay());   /* back to Sunday */
+    while (guard++ < 200) {
+      for (var k = 0; k < days.length; k++) {
+        var d2 = new Date(weekStart.getTime());
+        d2.setUTCDate(d2.getUTCDate() + days[k]);
+        var v = iso(d2);
+        if (v < s.date) continue;
+        if (!byCount && v > stop) { guard = 999; break; }
+        out.push(v);
+        if (byCount && out.length >= want) { guard = 999; break; }
+      }
+      if (guard === 999) break;
+      weekStart.setUTCDate(weekStart.getUTCDate() + 7 * every);
+    }
+    return out;
+  }
+
+  var stop2 = s.repeatUntil;
+  if (!stop2) return [s.date];
+  while (iso(cur) <= stop2 && guard++ < 200) {
+    out.push(iso(cur));
+    if (s.repeat === "weekly") cur.setUTCDate(cur.getUTCDate() + 7);
+    else if (s.repeat === "fortnightly") cur.setUTCDate(cur.getUTCDate() + 14);
+    else cur.setUTCMonth(cur.getUTCMonth() + 1);
+  }
+  return out;
+}
+
+/* ---- STEP 4 · sign-ups. TWO CHOICES, his ruling: "just 2 options, sign ups,
+        or no signups." Sign-Ups Full is deliberately NOT here — it is a
+        day-to-day state a director flips on the card, not a decision made
+        while setting an event up, and putting it here would be the third
+        unrelated toggle he asked to be rid of. ------------------------ */
+function stepSignup(s) {
+  var box = h("div", {});
+  var pick = h("div", { class: "ev-choices" });
+  add(box, pick);
+  var urlSec = h("div", {});
+  add(box, urlSec);
+
+  function paint() {
+    clear(pick);
+    add(pick, bigChoice({ class: ownClass(s.team), on: s.signupMode === "open", glyph: "✓",
+      title: "Sign Up Required", sub: null,
+      onClick: function () { s.signupMode = "open"; paint(); } }));
+    add(pick, bigChoice({ class: ownClass(s.team), on: s.signupMode === "none", glyph: "—",
+      title: "No Sign Up", sub: null,
+      onClick: function () { s.signupMode = "none"; paint(); } }));
+    clear(urlSec);
+    if (s.signupMode === "open") {
+      var u = h("input", { type: "url", value: s.signupUrl, id: "ev-w-url", placeholder: "https://" });
+      u.addEventListener("input", function () { s.signupUrl = u.value; });
+      add(urlSec, section("Sign-up link", u, { for: "ev-w-url" }));
+    }
+  }
+  paint();
+  return box;
+}
+function vSignup(s) {
+  if (s.signupMode === "none") { s.signupUrl = ""; s.full = false; return null; }
+  var u = s.signupUrl.trim();
+  if (!u) return "Unable to Continue. Add the sign-up link, or choose No Sign Up.";
+  if (u.indexOf("https://") !== 0) return "Unable to Continue. A sign-up address must begin with https://.";
+  return null;
+}

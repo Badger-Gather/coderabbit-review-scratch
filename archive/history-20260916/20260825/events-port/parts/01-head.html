@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events — refreshed page and wizard · Badger Supports Intranet preview</title>
+
+<!--
+================================================================================
+ GROUNDING BLOCK — PREVIEW-STANDARD.md rule 1.
+ Read off the tree on 18 August 2026. Every line below was grepped, not recalled.
+ If you are porting this file, re-check them: the code is the fact, this is a
+ claim with a date on it.
+
+ ACTIONS THIS SCREEN USES                                    tier    source
+ ---------------------------------------------------------------------------
+ events                                                      user    netlify/actions/events.mjs:557
+   -> ok({ events[], types[], tags[], tz, teams[], now,
+           notInterested[], notInterestedCounts? })
+      events[] rows carry: id status type name signupUrl date endDate start end
+        location description duties[] whoFor contact tags[] icon scope highlight
+        full fullby fullat imagealt team createdBy createdAt editedBy editedAt
+        + startUtc endUtc hasImage image rev   (server-added, eventsPayload:406)
+      notInterestedCounts is added INSIDE the isAdmin branch and is absent from a
+        member's payload entirely. Do not compute it above and strip it below.
+ setEventInterest                                            user    :575
+ adminSaveEvent                                              admin   :594
+ adminEventsCsv                                              admin   :672
+ adminImportEvents                                           admin   :695
+ eventVersions                                               admin   :790
+ adminRollbackEvents                                         admin   :798
+ adminSetEventFull                                           admin   :817
+ adminHideEvent                                              admin   :848
+ adminWithdrawEvent                                          admin   :855   (calls the same fn as adminHideEvent)
+ adminDuplicateEvent                                         admin   :863
+ adminEventPurgeStatus                                       admin   :893
+ adminSaveEventTaxonomies                                    SUPER   :909   <-- the blocker, see below
+
+ WHAT THE SERVER ACTUALLY KNOWS vs PASSES THROUGH
+ ---------------------------------------------------------------------------
+ team      DERIVED AND STORED at save by netlify/lib/evteam.mjs deriveTeam().
+           Chain: explicit choice -> the type's own team -> keyword match on the
+           type id+label -> the contact's assigned area -> what the record had ->
+           "other". NEVER recomputed on render. o.team = teamId(e.team)||"other".
+ rev       eventRev(e). adminSaveEvent refuses a write whose baseRev has moved.
+ startUtc  computed server-side from the tz database. The Mock uses the local
+           machine and says so. Do not compute it in the client.
+ id        minted server-side as `ev`+shortId(10). An id that ARRIVES is kept;
+           cleanEvent() never renumbers. A save naming an id nothing has is
+           refused by name ("gone while open"), it does not create a second row.
+
+ WHERE STATE LIVES, AND ITS CEILING
+ ---------------------------------------------------------------------------
+ event_types   kv key, array, CAP 30, whole-array replace, tier SUPER
+ event_tags    kv key, array, CAP 30, whole-array replace, tier SUPER
+ events        one row per event, migration 011_events
+ notInterested per person, netlify/lib/evinterest.mjs, declared as MAINTENANCE so
+               pressing it writes no edit-log row (iron rule 8)
+ savePref      120 CHARACTERS. Anything bigger needs savePrefObject (4KB), which
+               was specified for Home in home-training-rebuild/02 and is not built.
+
+ COMPONENTS THAT ALREADY EXIST — repo/assets/js/ui/components.js
+ ---------------------------------------------------------------------------
+ card dateCard dateBlock button pencil statusPill countBadge chip chips seg
+ frow form formError quickSlider dialog note watermark bookmark dottedRule
+ dottedPanel emptyState errorState skeleton skelSlot toast ensureLive
+ sparkleButton wizard toolbar tile
+   wizard({title,steps:[{q,render(state),validate(state)}],onFinish,onFullForm})
+   already carries the progressbar, the live region, and REFUSES TO ADVANCE when
+   validate returns a sentence. BUILD ON IT. Do not write a second one.
+   sparkleButton throws if given no accessible label.
+
+ ROUTES
+ ---------------------------------------------------------------------------
+ #/events  #/events/past  #/events/<id>   new router, BSI.pages.events
+ #/admin/events    legacy pane, app.js adminEvents() ~:25374
+ #/admin/eventtags REDIRECTS to #/admin/events (app.js :24262)
+
+ THE ONE BACKEND CHANGE THIS DESIGN NEEDS  — classified REFACTOR, both halves
+ ---------------------------------------------------------------------------
+ adminAddEventType   NEW, tier "admin", append-only, read-modify-write on the
+   stored array, honours the 30 cap, refuses a duplicate id. It is NOT a widened
+   adminSaveEventTaxonomies: widening that one hands every director the power to
+   rename, recolour and hide the whole list, which is not what was decided on
+   14 Aug. Declare the tier in BOTH halves or the router refuses it.
+   Ruled 14 Aug 2026: any director may create an event type outright, no approval.
+
+ EVERY OTHER DECISION IN THIS FILE IS "Direct" OR "Adapter" — see EVENTS-PORT.md
+================================================================================
+-->

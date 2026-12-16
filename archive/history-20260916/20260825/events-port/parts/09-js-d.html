@@ -1,0 +1,361 @@
+
+/* ==========================================================================
+   component: EvDialog  ->  components.js dialog()
+   Native <dialog>.showModal(). Escape closes, the background is inert, focus
+   returns to whatever opened it.
+   ========================================================================== */
+function dialog(title, body, footNodes, startNodes, opts) {
+  var o = opts || {};
+  /* the production build creates the shell lazily; the preview already has it
+     in the markup and defines this as a no-op */
+  if (typeof ensureDialog === "function") ensureDialog();
+  DLG_T.textContent = title;
+  DLG_T.parentNode.hidden = !!o.bare;          /* the event sheet draws its own header */
+  DLG.className = cx("ev-dlg", o.wide && "wide");
+  DLG_B.className = cx("ev-dlg-bd", o.roomy && "roomy");
+  clear(DLG_B); add(DLG_B, body);
+  clear(DLG_F);
+  DLG_F.hidden = !footNodes && !startNodes;
+  if (startNodes) add(DLG_F, startNodes);
+  add(DLG_F, h("span", { class: "sp" }));
+  if (footNodes) add(DLG_F, footNodes);
+  if (!DLG.open) DLG.showModal();
+  DLG_B.scrollTop = 0;
+  return DLG;
+}
+function closeBtn(label) {
+  return h("button", { class: "btn btn-secondary", type: "button", text: label || "Close",
+    on: { click: function () { DLG.close(); } } });
+}
+function frow(label, ctl, id) {
+  return h("div", { class: "frow" },
+    h("label", { for: id || null, text: label }),
+    h("div", { class: "ctl" }, ctl));
+}
+
+/* ==========================================================================
+   component: EventSheet — REBUILT AGAIN, 18 Aug 2026 (second pass)
+
+   His note: "The event details experience is still incorrectly designed... It
+   should be member-facing, welcoming, and provide an obvious next action...
+   The goal is not to add lots of helper text. Use layout, hierarchy, spacing,
+   and clear actions instead."
+
+   WHAT WAS STILL WRONG, and none of it was the amount of text:
+
+   · THE THREE FACTS WERE A TABLE. "When / Where / Who it is for" over three
+     values in a grid is the shape of a record, and no amount of styling makes
+     a key-value pair read like an invitation. The date is now IN THE BAND,
+     under the name, at the size the name deserves — one glance gets you what
+     it is and when — and the place sits beside it with a glyph instead of the
+     word "Where".
+   · WHY YOU WOULD GO WAS FOURTH. The description sat under the fact table,
+     below the fold on a short window. It is now the first thing under the
+     header, because it is the only part of the screen that answers the
+     question a member actually has.
+   · THE ACTION WAS IN THE FOOTER, in a row with the calendar icon, Not
+     Interested and Close — four controls of three different weights sharing
+     one strip, with the one that matters not visibly first. Sign Up is now a
+     full-width bar in the body, directly under the description. The footer
+     keeps only what it should have had: the utilities.
+   · A NO-SIGNUP EVENT GOT A DEAD GREY PILL. "No Sign-Up Required" set in the
+     same slot the button lives in reads as a disabled button — a member sees
+     the shape of an action and cannot press it. Each of the four states now
+     gets its own block that SAYS what to do: turn up, or it is full and here
+     is who to ask, or it has finished.
+   · EVENT ROLES AND "LAST EDITED BY" WERE MEMBER-FACING. Both are internal.
+     They are behind the director fold, which a member does not render.
+
+   Nothing here is a new sentence explaining the screen. It is the same facts,
+   ordered by what somebody wants first and sized accordingly.
+   ========================================================================== */
+function openDetails(e) {
+  var st = signupState(e), p = ymd(e.date), t1 = t12(e.start), t2 = t12(e.end);
+  var body = h("div", { class: cx("ev-sheet", ownClass(e.team)) });
+
+  /* ---- THE HEADER. Colour, drawing, what it is, what it is called, when. -- */
+  var band = h("div", { class: "ev-sheet-band" },
+    h("img", { class: "wm", src: landmarkOf(e), alt: "", "aria-hidden": "true" }),
+    h("button", { class: "ev-x ev-sheet-close", type: "button", "aria-label": "Close", text: "✕",
+      on: { click: function () { DLG.close(); } } }),
+    e.highlight ? h("span", { class: "hl", text: e.highlight }) : null,
+    h("p", { class: "kind", text: typeLabel(e.type) }),
+    h("h3", { text: e.name }));
+  /* THE DATE BELONGS WITH THE NAME. It was three rows down in a labelled grid;
+     a member reading a poster gets the name and the date in one look. */
+  add(band, h("p", { class: "when" },
+    h("span", { class: "d", text: p ? DOW_FULL[dowOf(p)] + " " + p.d + " " + MONTH[p.mo - 1] : "" }),
+    h("span", { class: "t", text: t1 ? t1.h + " " + t1.ap + (t2 ? " – " + t2.h + " " + t2.ap : "") : "All day" })));
+  add(band, h("p", { class: "where" },
+    h("span", { class: "ico", "aria-hidden": "true", text: "◎" }),
+    h("span", { text: e.location || "Place to be confirmed" })));
+  add(body, band);
+
+  var main = h("div", { class: "ev-sheet-main" });
+
+  /* ---- WHY YOU WOULD COME, first and in its own size. ------------------- */
+  if (e.description) add(main, h("div", { class: "lead", html: e.description }));
+  /* WHO IT IS FOR is a sentence about the reader, so it reads as one rather
+     than as the value of a field called whoFor. */
+  if (e.whoFor) add(main, h("p", { class: "forwho" },
+    h("span", { class: "ico", "aria-hidden": "true", text: "◇" }),
+    h("span", { text: e.whoFor })));
+
+  /* ---- THE NEXT ACTION, and every state has a real one. ----------------- */
+  add(main, signupBlock(e, st));
+
+  /* ---- QUIET, AND LAST: who to ask. ------------------------------------ */
+  if (e.contact) add(main, h("p", { class: "ev-sheet-ask" },
+    h("span", { text: "Questions? " }),
+    h("span", { class: "nm", text: personName(e.contact) || e.contact })));
+
+  /* ---- ADMINISTRATIVE CONTROLS, SEPARATED AND FOLDED. Not on the way to
+         signing up, and absent entirely for a member — proven absent by the
+         harness, not merely hidden by a class. ------------------------------ */
+  if (isAdmin()) {
+    var adm = h("div", {});
+    add(adm, h("div", { class: "ev-sheet-need", style: "margin-top:0" },
+      sw("Sign-Ups Full", !!e.full, function (on) { WRITE.setFull(e, on); render(); }),
+      sw("Hidden From Members", e.status === "withdrawn", function (on) {
+        WRITE.setHidden(e, on); render();
+      })));
+    var rolesOn = (e.tags || []).filter(Boolean);
+    if (rolesOn.length) {
+      /* EVENT ROLES ARE AN INTERNAL ROTA, not a thing a member is being told.
+         They were above the sign-up button on the member's screen. */
+      var need = h("div", { class: "ev-sheet-need" },
+        h("span", { style: "font-size:var(--fs-4);color:var(--ink-muted)", text: "Event roles:" }));
+      rolesOn.forEach(function (r) { add(need, h("span", { class: "ev-need", text: roleLabel(r) })); });
+      add(adm, need);
+    }
+    add(adm, h("p", { style: "font-size:var(--fs-4);color:var(--ink-muted);margin-top:var(--s3)",
+      text: "Colour: " + teamLabel(e.team) + " · Last edited by " + (personName(e.editedBy) || "—") +
+        (DEMO.notInterestedCounts[e.id]
+          ? " · hidden from their own list by " + DEMO.notInterestedCounts[e.id] + " people" : "") }));
+    add(adm, h("div", { class: "ev-sheet-need" },
+      h("button", { class: "btn btn-secondary btn-compact", type: "button", text: "Edit This Event",
+        on: { click: function () { DLG.close(); openWizard(e); } } }),
+      h("button", { class: "btn btn-quiet btn-compact", type: "button", text: "Duplicate",
+        on: { click: function () { WRITE.duplicate(e); DLG.close(); toast("Copied. Update the date."); render(); } } }),
+      h("button", { class: "btn btn-quiet btn-compact", type: "button", text: "Copy Link",
+        on: { click: function () { toast("Link copied."); } } })));
+    add(main, h("details", { class: "ev-admin" },
+      h("summary", {}, h("span", { class: "car", "aria-hidden": "true", text: "›" }),
+        h("span", { text: "Director controls" })),
+      h("div", { class: "ev-admin-body" }, adm)));
+  }
+  add(body, main);
+
+  /* ---- THE FOOTER IS UTILITIES ONLY. The action is in the body, where it is
+         full width and cannot be mistaken for one of four equal controls. --- */
+  var foot = [
+    h("button", { class: "ev-ical", type: "button", "aria-label": "Add " + e.name + " to calendar",
+      html: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+            'stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/>' +
+            '<path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+      on: { click: function () { toast("Calendar file downloaded."); } } }),
+    !isAdmin() ? h("button", { class: "btn btn-quiet btn-compact", type: "button",
+      text: isNope(e.id) ? "Show This Again" : "Not Interested",
+      on: { click: function () { toggleNope(e); DLG.close(); } } }) : null,
+    closeBtn("Close")
+  ];
+  dialog(e.name, body, foot, null, { bare: true, wide: true });
+}
+
+/* ONE BLOCK PER STATE, and every one of them ends in something to do. The old
+   screen put a grey pill in the button's slot for three of the four, which is
+   the shape of an action you are not allowed to take. */
+function signupBlock(e, st) {
+  if (st === "open") {
+    return h("a", { class: "btn btn-primary ev-primary evr-signup", href: e.signupUrl,
+      target: "_blank", rel: "noopener" },
+      h("span", { class: "t", text: "Sign Up" }),
+      h("span", { class: "s", text: "Opens the sign-up form" }));
+  }
+  if (st === "full") {
+    return h("div", { class: "ev-note is-full" },
+      h("span", { class: "ico", "aria-hidden": "true", text: "●" }),
+      h("div", { class: "gr" },
+        h("p", { class: "t", text: "Sign-ups are full" }),
+        h("p", { class: "s", text: personName(e.contact)
+          ? "Message " + personName(e.contact) + " to go on the waiting list."
+          : "Ask a director to go on the waiting list." })));
+  }
+  if (st === "past") {
+    return h("div", { class: "ev-note is-past" },
+      h("span", { class: "ico", "aria-hidden": "true", text: "◌" }),
+      h("div", { class: "gr" },
+        h("p", { class: "t", text: "This event has finished" })));
+  }
+  /* NO SIGN-UP IS GOOD NEWS AND IT LOOKS LIKE IT. "No Sign-Up Required" set in
+     grey, in the slot the button lives in, read as a button somebody had
+     switched off. */
+  return h("div", { class: "ev-note is-open" },
+    h("span", { class: "ico", "aria-hidden": "true", text: "✓" }),
+    h("div", { class: "gr" },
+      h("p", { class: "t", text: "Just turn up" }),
+      h("p", { class: "s", text: "No sign-up needed for this one." })));
+}
+
+/* ==========================================================================
+   component: EvWizard — REBUILT 18 Aug 2026
+   His note: "too compact, text-heavy and confusing... should feel approachable
+   to a student staff member using it for the first time without requiring
+   separate instructions."
+
+   What changed, and each one is a rule he gave:
+     · A STEP RAIL, not a sentence. Seven pips with names: done is green and
+       ticked, now is red and ringed, ahead is grey. The current step and what
+       remains are both visible without counting.
+     · EIGHT STEPS BECAME SEVEN. "Standing out" was a whole step for two
+       optional settings; it is now a folded section on the About step.
+     · ONE DECISION PER SCREEN, and the question is the biggest thing on it.
+     · BIG CHOICES. A 96px card with a swatch or a drawing, not a select.
+     · ADVANCED FOLDED. Repeats, photo and drawing are behind a summary that
+       says what is inside it, so a first-timer never meets them.
+     · HELPER TEXT CUT to what a field cannot be completed without. A wizard
+       step's question is one of rule 0's three named exceptions; the sentences
+       under fields are not, and most of them are gone.
+   ========================================================================== */
+var WIZ = null;
+
+function blankEvent() {
+  return { id: "", status: "published", type: "", name: "", team: "", location: "",
+    date: "", endDate: "", start: "", end: "", allDay: false,
+    signupMode: "open", signupUrl: "", full: false,
+    contact: "", roles: [], whoFor: "", description: "",
+    photo: false, imagealt: "", highlight: "", icon: "",
+    repeat: "none", repeatUntil: "",
+    /* THE COLOUR FIELD'S TWO PIECES. `team` is the stored value the server
+       honours; `teamPicked` is "somebody chose this on purpose", which is what
+       tells a deliberate Wellness-coloured craft night apart from a colour that
+       merely arrived with the type. Only `team` is saved — `teamPicked` and
+       `hueOpen` are form state and are stripped on the way out. */
+    teamPicked: false, hueOpen: false,
+    /* the custom rule's own fields. They never reach the server — expand()
+       turns them into dates and the dates are what get saved. */
+    cEvery: 1, cUnit: "week", cDays: [], cEnd: "date", cTimes: 8,
+    rev: "" };
+}
+
+function openWizard(existing, opts) {
+  var isEdit = !!existing;
+  var o = opts || {};
+  var st = existing ? Object.assign(blankEvent(), JSON.parse(JSON.stringify(existing))) : blankEvent();
+  if (existing) {
+    /* TWO SIGN-UP CHOICES, his ruling of 18 Aug: "just 2 options, sign ups, or
+       no signups". Full is NOT a third — it is a day-to-day state a director
+       flips on the card, not a decision made while setting the event up. */
+    st.signupMode = existing.signupUrl ? "open" : "none";
+    st.allDay = !existing.start;
+    st.roles = (existing.tags || []).slice();
+    /* AN EDIT OPENS WITH THE COLOUR IT IS ACTUALLY CARRYING, and it counts as
+       chosen when it differs from what the type would give — otherwise the
+       first re-save of a hand-coloured event would quietly hand the colour back
+       to the type and nobody would be told. */
+    st.team = existing.team || "";
+    st.teamPicked = !!(st.team && st.team !== typeTeam(typeOf(st.type)));
+    st.hueOpen = false;
+  }
+  /* OPENED TO MAKE A REPEATING EVENT. Event Settings' Weekly Meetings pane has a
+     button for it, so the wizard starts on the When step with the repeat rule
+     already chosen and its fold open, rather than on step 1 with the thing you
+     asked for three screens away behind a summary. */
+  if (o.repeat) { st.repeat = "weekly"; }
+  WIZ = { st: st, i: o.repeat ? 2 : 0, isEdit: isEdit, orig: existing || null,
+          newTypes: [], furthest: isEdit ? 99 : (o.repeat ? 2 : 0), wantRepeat: !!o.repeat };
+  drawWizard();
+}
+
+var STEPS = [
+  { key: "type",   nm: "Type",     q: "Event Type",                render: stepType,   validate: vType },
+  { key: "what",   nm: "Details",  q: "Details",   render: stepWhat,   validate: vWhat },
+  { key: "when",   nm: "When",     q: "When",                           render: stepWhen,   validate: vWhen },
+  { key: "signup", nm: "Sign-ups", q: "Sign-Ups",                  render: stepSignup, validate: vSignup },
+  { key: "who",    nm: "People",   q: "People",                    render: stepWho,    validate: vWho },
+  { key: "about",  nm: "About",    q: "About",                     render: stepAbout,  validate: vAbout },
+  { key: "review", nm: "Review",   q: "Review",                    render: stepReview, validate: null }
+];
+
+function drawWizard() {
+  var w = WIZ, step = STEPS[w.i];
+  if (w.i > w.furthest) w.furthest = w.i;
+  var body = h("div", {});
+
+  /* ---- the step rail ---- */
+  var rail = h("div", { class: "wiz-rail", role: "group", "aria-label": "Steps" });
+  STEPS.forEach(function (sp, n) {
+    if (n) add(rail, h("span", { class: "wiz-line", "aria-hidden": "true" }));
+    var state = n === w.i ? "now" : (n < w.furthest || w.isEdit) && stepAnswered(sp.key) ? "done" : "ahead";
+    var reachable = w.isEdit || n <= w.furthest;
+    add(rail, h("button", { class: "wiz-node", type: "button", data: { state: state },
+      "aria-current": n === w.i ? "step" : null, disabled: reachable ? null : "",
+      "aria-label": "Step " + (n + 1) + " of " + STEPS.length + ", " + sp.nm +
+        (state === "done" ? ", done" : state === "now" ? ", you are here" : ""),
+      on: { click: function () { if (reachable) { w.i = n; drawWizard(); } } } },
+      h("span", { class: "pip", "aria-hidden": "true", text: state === "done" ? "✓" : String(n + 1) }),
+      h("span", { class: "nm", "aria-hidden": "true", text: sp.nm })));
+  });
+  add(body, rail);
+
+  add(body, h("h3", { class: "wiz-q", text: step.q }));
+  add(body, step.render(w.st));
+
+  var back = h("button", { class: "btn btn-quiet", type: "button", text: "Back", disabled: w.i === 0 ? "" : null,
+    on: { click: function () { if (w.i > 0) { w.i--; drawWizard(); } } } });
+  var next = h("button", { class: "btn btn-primary", type: "button",
+    text: w.i === STEPS.length - 1 ? (w.isEdit ? "Save Changes" : "Create Event") : "Next",
+    on: { click: advance } });
+  var full = h("button", { class: "btn btn-quiet", type: "button", text: "Use The Full Form",
+    on: { click: function () { DLG.close(); openFullForm(w.st); } } });
+
+  dialog(w.isEdit ? "Edit " + (w.st.name || "Event") : "Add an Event", body, [back, next], full,
+    { wide: true, roomy: true });
+
+  function advance() {
+    var bad = step.validate ? step.validate(w.st) : null;
+    if (bad) {
+      var old = body.querySelector(".msg-error");
+      if (old) old.remove();
+      var msg = h("p", { class: "msg-error", role: "alert", text: bad });
+      body.appendChild(msg);
+      msg.scrollIntoView({ block: "nearest" });
+      return;                                       /* IT REFUSES TO ADVANCE. */
+    }
+    if (w.i === STEPS.length - 1) { commit(); return; }
+    w.i++; drawWizard();
+  }
+}
+
+function stepAnswered(k) {
+  var s = WIZ.st;
+  return { type: !!s.type, what: !!s.name, when: !!s.date, signup: true,
+           who: true, about: true, review: false }[k];
+}
+
+/* ---- the two shapes every step is built from --------------------------- */
+function section(label, node, opts) {
+  var o = opts || {};
+  var sec = h("div", { class: "wiz-sec" });
+  if (label) add(sec, h("label", { class: "wiz-lab", for: o.for || null, text: label }));
+  add(sec, h("div", { class: "wiz-field" }, node));
+  return sec;
+}
+/* PROGRESSIVE DISCLOSURE. The summary says what is inside, so nobody has to
+   open it to find out whether they need it. */
+function advanced(label, node, open) {
+  return h("details", { class: "wiz-adv", open: open ? "" : null },
+    h("summary", {}, h("span", { class: "car", "aria-hidden": "true", text: "›" }), h("span", { text: label })),
+    h("div", { style: "padding:var(--s2) var(--s3) var(--s4)" }, node));
+}
+function bigChoice(opts) {
+  var o = opts || {};
+  var b = h("button", { class: cx("ev-choice", o.class), type: "button",
+    "aria-pressed": o.on ? "true" : "false", on: { click: o.onClick } });
+  add(b, h("span", { class: "mark", "aria-hidden": "true" },
+    o.img ? h("img", { src: o.img, alt: "" }) : h("span", { text: o.glyph || "" })));
+  var txt = h("span", { class: "txt" }, h("span", { class: "t", text: o.title }));
+  if (o.sub) add(txt, h("span", { class: "s", text: o.sub }));
+  add(b, txt);
+  return b;
+}

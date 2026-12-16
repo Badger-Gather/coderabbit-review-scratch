@@ -1,0 +1,180 @@
+
+/* ==========================================================================
+   component: EventCard   ->  repo/assets/js/pages/events.js eventCard()
+   ========================================================================== */
+function eventCard(e, opts) {
+  var o = opts || {}, st = signupState(e), own = e.team || "other";
+  var p = ymd(e.date), t1 = t12(e.start), t2 = t12(e.end);
+  var card = h("article", {
+    class: cx("evr-card", ownClass(own), e.highlight && "is-hl", e.status === "withdrawn" && "is-off", o.flat && "is-flat"),
+    data: { key: "events:card", block: e.id }
+  });
+
+  /* the item watermark — 100px, grey, 10%, inset 26px, cropped by the card.
+     A card with a photograph drops it; the two never share a card. */
+  if (!o.noWatermark) add(card, h("img", { class: "evr-wm", src: landmarkOf(e), alt: "", "aria-hidden": "true" }));
+
+  add(card, h("div", { class: "ev-date", "aria-hidden": "true" },
+    h("span", { class: "dow", text: p ? DOW[dowOf(p)] : "" }),
+    h("span", { class: "dnum", text: p ? String(p.d) : "" }),
+    h("span", { class: "mon", text: p ? MONTH[p.mo - 1].slice(0, 3).toUpperCase() : "" }),
+    h("span", { class: "tm" },
+      t1 ? String(t1.h + " " + t1.ap) : "All Day",
+      t2 ? h("small", { text: "to " + t2.h + " " + t2.ap }) : null)));
+
+  var body = h("div", { class: "evr-body" });
+
+  /* Helpers Needed is the HIGHLIGHT and it sits above the title. */
+  if (e.highlight) add(body, h("span", { class: "evr-hl", text: e.highlight }));
+
+  /* --------- THE DUPLICATE-LABEL FIX, in one line ---------
+     Was:  typeLabel(e.type) + " · " + teamLabel(e.team)
+     which rendered "Craft Night · Craft Nights" because the team is derived
+     from the type. The dot beside it already carries the team's colour. */
+  add(body, h("p", { class: "evr-kind" },
+    h("i", { "aria-hidden": "true" }),
+    h("span", { text: typeLabel(e.type) })));
+
+  add(body, h("h3", { class: "evr-title" },
+    h("a", { href: "#/events/" + e.id, text: e.name,
+      on: { click: function (ev) { ev.preventDefault(); openDetails(e); } } })));
+
+  /* the readable date, for a screen reader and for print — the date block is
+     aria-hidden because it is a glyph, so this is where the date actually is */
+  add(body, h("time", { class: "vh", datetime: e.date,
+    text: (p ? DOW[dowOf(p)] + " " + p.d + " " + MONTH[p.mo - 1] + " " + p.y : "") +
+          (t1 ? ", " + t1.h + " " + t1.ap : "") }));
+
+  if (e.location)    add(body, h("p", { class: "ev-where", text: e.location }));
+  if (e.description) add(body, h("div", { class: "evr-desc", html: e.description }));
+
+  var acts = h("div", { class: "ev-acts" });
+  /* Add to Calendar is a SMALL ICON BUTTON in the left corner of the action
+     row, never a full-width or emphasised control. Inline SVG rather than an
+     emoji: an emoji is a font dependency and it renders as a hollow box
+     wherever that font is absent. At port time this is
+     c.button({ kind:"icon", icon:"calendar" }) and the sprite supplies it. */
+  add(acts, h("button", { class: "ev-ical", type: "button", "aria-label": "Add " + e.name + " to calendar",
+    html: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+          'stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/>' +
+          '<path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    on: { click: function () { toast("Calendar file downloaded."); } } }));
+  add(acts, h("span", { class: cx("pill", "pill-" + st), text: signupLabel(st) }));
+
+  /* ONE emphasised button per card. On an event that is Sign Up. */
+  if (st === "open") {
+    add(acts, h("a", { class: "btn btn-primary btn-compact", href: e.signupUrl,
+      target: "_blank", rel: "noopener", "data-key": "events:act:signup", text: "Sign Up" }));
+  }
+  add(acts, h("button", { class: "btn btn-secondary btn-compact", type: "button",
+    "data-key": "events:act:details", text: "Details",
+    on: { click: function () { openDetails(e); } } }));
+  if (!isAdmin()) {
+    add(acts, h("button", { class: "btn btn-quiet btn-compact", type: "button",
+      text: isNope(e.id) ? "Show This Again" : "Not Interested",
+      on: { click: function () { toggleNope(e); } } }));
+  }
+
+  /* --------- THE COMPACT ADMIN TOGGLES ---------
+     Two switch chips at the END of the same row. No second band, no second
+     row, and they are the only two switches on the card because they are the
+     two changed most often. Everything else is behind the pencil. */
+  if (isAdmin() && !o.flat) {
+    var quick = h("div", { class: "evr-quick" });
+    add(quick, sw("Sign-Ups Full", !!e.full, function (on) { WRITE.setFull(e, on); render(); }));
+    add(quick, sw("Hidden From Members", e.status === "withdrawn", function (on) {
+      WRITE.setHidden(e, on); render();
+    }));
+    add(acts, quick);
+  }
+  add(body, acts);
+  add(card, body);
+
+  /* the round pencil, top right, directors only, visible on touch */
+  if (isAdmin() && !o.flat) {
+    add(card, h("button", { class: "evr-pencil", type: "button", "aria-label": "Edit " + e.name,
+      html: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+      on: { click: function () { openWizard(e); } } }));
+  }
+  return card;
+}
+
+/* component: QuickSlider -> components.js quickSlider() */
+function sw(label, on, onChange) {
+  var b = h("button", { class: "evr-sw", type: "button", "aria-pressed": on ? "true" : "false" },
+    h("span", { class: "knob", "aria-hidden": "true" }), h("span", { text: label }));
+  b.addEventListener("click", function () {
+    var next = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", next ? "true" : "false");
+    onChange(next);
+  });
+  return b;
+}
+
+function toggleNope(e) {
+  WRITE.setInterest(e.id, !isNope(e.id));
+  render();
+}
+
+function toast(msg) {
+  var t = document.getElementById("ev-toast");
+  if (!t) { t = h("div", { id: "ev-toast", role: "status", "aria-live": "polite",
+    style: "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--charcoal);color:#fff;padding:12px 18px;border-radius:8px;z-index:99;font-size:14.4px;box-shadow:var(--shadow-lift)" });
+    document.body.appendChild(t); }
+  t.textContent = msg; t.style.display = "block";
+  clearTimeout(t._x); t._x = setTimeout(function () { t.style.display = "none"; }, 2600);
+}
+
+/* ==========================================================================
+   component: EventsToolbar
+   ONE ROW. This is the fix for the button floating in the middle of the page.
+   ========================================================================== */
+function toolbar() {
+  var bar = h("div", { class: "ev-toolbar" });
+
+  var seg = h("div", { class: "ev-seg", role: "group", "aria-label": "View" });
+  [["list", "List"], ["month", "Month"]].forEach(function (o) {
+    add(seg, h("button", { type: "button", "aria-pressed": S.view === o[0] ? "true" : "false", text: o[1],
+      /* Leaving the weekly VIEW is what List and Month do here — otherwise
+         pressing either changed a setting nobody could see the effect of. */
+      on: { click: function () { S.view = o[0]; if (S.chip === "weekly") S.chip = "all"; render(); } } }));
+  });
+  add(bar, seg);
+  /* the hairline, only when there is a second group to separate from */
+  if (S.view === "list") add(bar, h("span", { class: "ev-tbdiv", "aria-hidden": "true" }));
+
+  if (S.view === "list") {
+    var chips = h("div", { class: "ev-chips", role: "group", "aria-label": "Filter the list" });
+    /* THREE FILTERS. Not Interested is pinned at the foot, because it is a way
+       back rather than a way to browse. */
+    [["all", "All Events"], ["signup", "Sign-Ups Open"], ["past", "Past Events"]].forEach(function (o) {
+      add(chips, h("button", { class: "chip", type: "button", "data-key": "events:chip:" + o[0],
+        "aria-pressed": S.chip === o[0] ? "true" : "false", text: o[1],
+        on: { click: function () { S.chip = o[0]; render(); } } }));
+    });
+    /* WEEKLY MEETINGS IS A DESTINATION, NOT A FILTER — his ruling, 18 Aug: its
+       own view, reached from beside Past Events, in a different colour so it
+       does not read as a fourth way of filtering the same list. Red, because
+       that is already the site's "this is a control, not a state" colour and
+       it spends no ownership hue. */
+    add(chips, h("button", { class: "chip chip-alt", type: "button", "data-key": "events:chip:weekly",
+      "aria-pressed": S.chip === "weekly" ? "true" : "false",
+      on: { click: function () { S.chip = "weekly"; render(); } } },
+      h("span", { "aria-hidden": "true", text: "↻" }), h("span", { text: "Weekly Meetings" })));
+    add(bar, chips);
+  }
+  /* NO EMPTY SPACER IN MONTH VIEW. An empty <div class="ev-chips"> used to sit
+     here purely to push the button right; margin-left:auto does that without
+     an element, and the empty one was half of the dead space he was seeing. */
+
+  if (isAdmin()) {
+    /* THE PRIMARY ACTION. Filled red, glowing, pinned to the right of the row
+       it belongs to, and it opens the WIZARD — his ruling, 18 Aug 2026. The
+       long form is reachable from inside it and keeps everything typed. */
+    add(bar, h("button", { class: "btn btn-primary ev-primary", type: "button", "data-key": "events:act:add",
+      on: { click: function () { openWizard(null); } } }, h("span", { "aria-hidden": "true", text: "＋" }), " Add Event"));
+  }
+  return bar;
+}

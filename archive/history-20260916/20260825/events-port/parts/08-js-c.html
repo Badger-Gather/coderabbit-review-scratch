@@ -1,0 +1,531 @@
+
+/* ==========================================================================
+   component: EventsList — the next-three rail, the month drop-downs, the foot
+   ========================================================================== */
+function visible() {
+  var out = S.events.filter(function (e) {
+    if (!isAdmin() && e.status !== "published") return false;
+    if (S.chip !== "nope" && isNope(e.id) && !isAdmin()) return false;
+    return true;
+  });
+  if (S.chip === "past")   return out.filter(isPast);
+  if (S.chip === "nope")   return out.filter(function (e) { return isNope(e.id); });
+  out = out.filter(function (e) { return !isPast(e); });
+  if (S.chip === "signup") return out.filter(function (e) { return signupState(e) === "open"; });
+  return out;
+}
+
+function rail(list) {
+  if (S.chip !== "all" || !list.length) return null;
+  var wrap = h("section", { class: "evr-rail" }, h("h2", { text: "Coming Up" }));
+  var ul = h("ul");
+  list.slice(0, 3).forEach(function (e) {
+    var p = ymd(e.date), t1 = t12(e.start);
+    add(ul, h("li", { class: ownClass(e.team) },
+      h("p", { class: "d", text: (p ? DOW[dowOf(p)] + " " + p.d + " " + MONTH[p.mo - 1].slice(0, 3) : "") + (t1 ? " · " + t1.h + " " + t1.ap : "") }),
+      h("p", { class: "t", text: e.name }),
+      e.location ? h("p", { class: "w", text: e.location }) : null));
+  });
+  add(wrap, ul);
+  return wrap;
+}
+
+function listView() {
+  var list = visible().slice().sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+  var frag = document.createDocumentFragment();
+  add(frag, rail(list));
+
+  if (!list.length) {
+    add(frag, h("div", { class: "ev-empty" },
+      h("h3", { text: S.chip === "nope" ? "Nothing Hidden" : "No Events Here Yet" }),
+      h("p", { text: S.chip === "nope" ? "Events you hide from your own list will show here."
+                                       : "Events show here as soon as a director publishes one." })));
+    return frag;
+  }
+
+  /* GROUPED BY MONTH in <details>, first open, emoji before the name and a
+     count after it. The emoji is decorative and screen readers skip it. */
+  var months = [], byMonth = {};
+  list.forEach(function (e) {
+    var k = e.date.slice(0, 7);
+    if (!byMonth[k]) { byMonth[k] = []; months.push(k); }
+    byMonth[k].push(e);
+  });
+  months.forEach(function (k, i) {
+    var mo = +k.slice(5, 7), yr = k.slice(0, 4);
+    var d = h("details", { class: "ev-month", open: i === 0 ? "" : null });
+    add(d, h("summary", {},
+      h("span", { class: "car", "aria-hidden": "true", text: "›" }),
+      h("span", { class: "em", "aria-hidden": "true", text: MONTH_EMOJI[mo - 1] }),
+      h("span", { text: MONTH[mo - 1] + " " + yr }),
+      h("span", { class: "n", text: String(byMonth[k].length) })));
+    var ul = h("ul");
+    byMonth[k].forEach(function (e) { add(ul, h("li", {}, eventCard(e))); });
+    add(d, ul);
+    add(frag, d);
+  });
+  return frag;
+}
+
+function foot() {
+  var n = S.nope.length;
+  /* HOW MANY THE DEFAULT VIEW IS HIDING, and it is a director's answer to "I
+     made an event and it is not here". visible() drops everything isPast() and
+     used to say nothing, so an event whose date landed in the past — a mistyped
+     year is the usual way — left the page with no trace and the missing month
+     section read as the cause. A count with the chip beside it makes it
+     findable. Members get it too: an empty August is not a broken page. */
+  var past = S.events.filter(function (e) {
+    return isPast(e) && (isAdmin() || e.status === "published");
+  }).length;
+  return h("div", { class: "ev-foot" },
+    (past && S.chip !== "past") ? h("button", { class: "btn btn-quiet btn-compact", type: "button",
+      "data-key": "events:chip:pastcount",
+      text: past === 1 ? "1 event has already happened" : past + " events have already happened",
+      on: { click: function () { S.chip = "past"; render(); } } }) : null,
+    h("button", { class: "chip", type: "button", "data-key": "events:chip:nope",
+      "aria-pressed": S.chip === "nope" ? "true" : "false",
+      on: { click: function () { S.chip = S.chip === "nope" ? "all" : "nope"; render(); } } },
+      h("span", { text: "Not Interested" }),
+      n ? h("span", { class: "n", text: String(n) }) : null),
+    isAdmin() ? h("a", { class: "btn btn-quiet btn-compact", href: "#/admin/events",
+      "data-key": "events:one:panel", text: "Events Spreadsheet and History",
+      on: { click: function (ev) { ev.preventDefault(); go("types"); } } }) : null);
+}
+
+/* ==========================================================================
+   component: WeeklyMeetings — REBUILT 18 Aug 2026
+   His note: "prominently highlight the meeting that is most relevant to the
+   person currently viewing... The user should be able to identify their next
+   relevant meeting almost immediately."
+
+   So it is one HERO and a folded list, not a list of six equals. Three things
+   make it immediate rather than merely first:
+     · it carries the NEXT ACTUAL DATE, not the weekday rule. "Tuesdays" is a
+       rule and a rule still has to be worked out; "Tue 25 Aug" is the answer.
+     · it is the only thing in the band with the team's fill behind it.
+     · everything else is one folded strip, so nothing competes.
+   ========================================================================== */
+var AREA_TEAM = { programs: "craft", wellness: "ws", engagement: "eng", business: "biz", executive: "exec" };
+
+/* the next date a weekly rule actually falls on, counting from today */
+function nextOn(dayName) {
+  var want = DOW_FULL.indexOf(dayName);
+  if (want < 0) return null;
+  var t = ymd(todayYMD());
+  var base = new Date(Date.UTC(t.y, t.mo - 1, t.d));
+  var delta = (want - base.getUTCDay() + 7) % 7;          /* today counts as today */
+  base.setUTCDate(base.getUTCDate() + delta);
+  return ymd(base.toISOString().slice(0, 10));
+}
+
+function weeklySection() {
+  var mine = AREA_TEAM[S.myArea] || "";
+  var hero = S.weekly.filter(function (w) { return w.team === mine; })[0] || null;
+  var rest = S.weekly.filter(function (w) { return w !== hero; });
+  var sec = h("section", { class: "ev-wk" });
+
+  /* ONE LEAD CONTACT, LABELLED. The band used to carry an unlabelled row of
+     name pills, which said nothing about what those people were to the
+     meeting. It is one field now, it says what it is, and a director can
+     change it in place. */
+  function leadRow(w) {
+    var box = h("div", { class: "ev-lead" });
+    add(box, h("span", { class: "k", text: "Lead contact" }));
+    var nm = personName(w.lead);
+    if (!nm) add(box, h("span", { class: "v none", text: "Not set" }));
+    else add(box, h("span", { class: cx("v", !w.leadConfirmed && "guess"),
+      text: nm + (w.leadConfirmed ? "" : " · not confirmed") }));
+    if (isAdmin()) {
+      add(box, h("button", { class: "ev-pencil-sm", type: "button",
+        "aria-label": "Change the lead contact for " + w.dir,
+        html: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+              'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+        on: { click: function () { editLead(w); } } }));
+    }
+    return box;
+  }
+
+  function heroCard(w, kicker, isMine) {
+    var p = nextOn(w.day), t1 = t12(w.start), t2 = t12(w.end);
+    return h("div", { class: cx("ev-hero", ownClass(w.team), isMine && "is-mine") },
+      h("img", { class: "wm", src: LANDMARK[LANDMARK_OF_TEAM[w.team]] || LANDMARK.observatory,
+        alt: "", "aria-hidden": "true" }),
+      h("div", { class: "ev-hero-when" },
+        h("span", { class: "lead", text: "Next" }),
+        h("span", { class: "dow", text: p ? DOW[dowOf(p)] : "" }),
+        h("span", { class: "dnum", text: p ? String(p.d) : "" }),
+        h("span", { class: "mon", text: p ? MONTH[p.mo - 1].slice(0, 3) : "" })),
+      h("div", { class: "ev-hero-body" },
+        h("p", { class: "ev-hero-kicker" },
+          h("span", { "aria-hidden": "true", text: "↻" }),
+          h("span", { text: kicker })),
+        h("h3", { class: "ev-hero-title", text: w.dir }),
+        h("p", { class: "ev-hero-facts" },
+          h("b", { text: w.day + "s, " + (t1 ? t1.h + " " + t1.ap : "") + (t2 ? " to " + t2.h + " " + t2.ap : "") }),
+          h("span", { text: w.where })),
+        leadRow(w),
+        h("div", { class: "ev-hero-acts" },
+          h("a", { class: "btn btn-secondary btn-compact", href: "#", text: "Open Agendas",
+            on: { click: function (e) { e.preventDefault(); toast("The agenda folder link lives on the record, not in the repo."); } } }),
+          isAdmin() ? h("button", { class: "btn btn-quiet btn-compact", type: "button", text: "Edit Meeting" }) : null)));
+  }
+
+  /* YOURS FIRST, and it is the only one under its own heading. On its own view
+     there is room to show the rest as real cards rather than a folded strip —
+     the hero still leads because it is first and it is the one named. */
+  if (hero) {
+    add(sec, h("h2", { class: "ev-wk-head", text: hero.dir }));
+    add(sec, heroCard(hero, "Your weekly meeting", true));
+  }
+  if (rest.length) {
+    add(sec, h("h2", { class: "ev-wk-head", style: "margin-top:var(--s6)", text: "All Directorates" }));
+    var grid = h("div", { class: "ev-wk-grid" });
+    rest.forEach(function (w) { add(grid, heroCard(w, w.dir + " meets weekly", false)); });
+    add(sec, grid);
+  }
+  /* AN EMPTY STATE, because on the live site this list starts empty — weekly
+     meetings are a new record type and nobody has entered one yet. Without
+     this the green chip opened a blank page, which reads as broken rather than
+     as new. Found by running the folded site, not the preview: the preview's
+     fixtures always have six. */
+  if (!hero && !rest.length) {
+    add(sec, h("div", { class: "ev-empty" },
+      h("h3", { text: "No Weekly Meetings Yet" }),
+      h("p", { text: isAdmin()
+        ? "Add each team's standing meeting in Event Settings and it will show here, yours first."
+        : "Standing team meetings will show here once a director adds them." })));
+  }
+  return sec;
+}
+
+/* Changing the lead is a one-field pop-up, searchable against the roster, and
+   choosing somebody CONFIRMS them — an inferred name stops being inferred the
+   moment a person says so. */
+function editLead(w) {
+  var chosen = w.lead;
+  var box = h("div", {});
+  var q = h("input", { type: "text", placeholder: "Search the roster", "aria-label": "Search the roster" });
+  add(box, section("Find a person", q));
+  var list = h("div", { class: "ev-choices" });
+  add(box, list);
+  function paint() {
+    clear(list);
+    var term = q.value.trim().toLowerCase();
+    DEMO.people.filter(function (p) {
+      return !term || p.name.toLowerCase().indexOf(term) >= 0 || p.email.toLowerCase().indexOf(term) >= 0;
+    }).forEach(function (p) {
+      add(list, bigChoice({ class: cx(ownClass(w.team), "mini"), on: chosen === p.email,
+        glyph: chosen === p.email ? "✓" : "", title: p.name, sub: p.email,
+        onClick: function () { chosen = p.email; paint(); } }));
+    });
+    add(list, bigChoice({ class: "mini newone", on: chosen === "", glyph: "—", title: "Nobody yet",
+      onClick: function () { chosen = ""; paint(); } }));
+  }
+  q.addEventListener("input", paint);
+  paint();
+  dialog("Lead contact — " + w.dir, box, [
+    h("button", { class: "btn btn-primary", type: "button", text: "Save", on: { click: function () {
+      w.lead = chosen;
+      w.leadConfirmed = !!chosen;      /* somebody chose it, so it is confirmed */
+      WRITE.saveWeekly(w);
+      DLG.close(); toast(chosen ? "Lead contact set." : "Lead contact cleared."); render();
+    } } }),
+    closeBtn("Cancel")], null, { wide: true, roomy: true });
+}
+
+/* ==========================================================================
+   component: MonthGrid — REBUILT 18 Aug 2026
+   His note: "Full event titles inside individual calendar cells create too
+   much clutter and are not especially useful... make busy days and event
+   categories easy to understand without requiring users to read every event
+   title."
+
+   So a cell now answers two questions only — HOW BUSY and WHAT KIND — and the
+   name moves into a preview. Three marker styles are built; the port ships one
+   and deletes the other two. Which one is his call: use the Marks switch.
+   ========================================================================== */
+function stepMonth(n) {
+  var y = +S.cur.slice(0, 4), m = +S.cur.slice(5, 7) + n;
+  while (m < 1) { m += 12; y--; }
+  while (m > 12) { m -= 12; y++; }
+  S.cur = y + "-" + String(m).padStart(2, "0");
+  render();
+}
+
+/* ---- the preview a marker opens ---------------------------------------
+   HOVER ALONE WOULD NOT DO. A hover-only preview is unreachable from a
+   keyboard and does not exist on a phone, and this is the only place the
+   event's name now lives. So: pointer, focus and click all open it, Escape
+   and blur close it.                                                      */
+var PEEK = null;
+function closePeek() {
+  if (!PEEK) return;
+  if (PEEK.btn) PEEK.btn.setAttribute("aria-expanded", "false");
+  if (PEEK.el && PEEK.el.parentNode) PEEK.el.parentNode.removeChild(PEEK.el);
+  PEEK = null;
+}
+function openPeek(btn, item) {
+  closePeek();
+  if (item.w) {                       /* a weekly meeting, not an event */
+    var a = t12(item.w.start), b = t12(item.w.end);
+    var card = h("div", { class: cx("ev-peek", ownClass(item.w.team)), role: "dialog", "aria-label": item.w.dir },
+      h("p", { class: "kind" }, h("i", { "aria-hidden": "true" }), h("span", { text: "Weekly meeting" })),
+      h("p", { class: "nm", text: item.w.dir }),
+      h("p", { class: "wh", text: item.w.day + "s, " + (a ? a.h + " " + a.ap : "") + (b ? " to " + b.h + " " + b.ap : "") }),
+      h("p", { class: "lo", text: item.w.where }));
+    place(card, btn);
+    return;
+  }
+  var e = item.e, p = ymd(e.date), t1 = t12(e.start), t2 = t12(e.end), st = signupState(e);
+  var peek = h("div", { class: cx("ev-peek", ownClass(e.team)), role: "dialog", "aria-label": e.name },
+    h("p", { class: "kind" }, h("i", { "aria-hidden": "true" }), h("span", { text: typeLabel(e.type) })),
+    h("p", { class: "nm", text: e.name }),
+    h("p", { class: "wh", text: (p ? DOW[dowOf(p)] + " " + p.d + " " + MONTH[p.mo - 1] : "") +
+      (t1 ? ", " + t1.h + " " + t1.ap : ", all day") + (t2 ? " to " + t2.h + " " + t2.ap : "") }),
+    e.location ? h("p", { class: "lo", text: e.location }) : null,
+    e.description ? h("div", { class: "ds", html: e.description }) : null,
+    h("div", { class: "ft" },
+      h("span", { class: cx("pill", "pill-" + st), text: signupLabel(st) }),
+      h("button", { class: "btn btn-secondary btn-compact", type: "button", text: "Open",
+        on: { click: function () { closePeek(); openDetails(e); } } })));
+  place(peek, btn);
+
+  function place(node, anchor) {
+    document.body.appendChild(node);
+    var r = anchor.getBoundingClientRect(), n = node.getBoundingClientRect();
+    var left = Math.min(Math.max(8, r.left), window.innerWidth - n.width - 8);
+    var top = r.bottom + 8;
+    if (top + n.height > window.innerHeight - 8) top = Math.max(8, r.top - n.height - 8);
+    node.style.left = left + "px"; node.style.top = top + "px";
+    anchor.setAttribute("aria-expanded", "true");
+    PEEK = { el: node, btn: anchor };
+  }
+}
+document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closePeek(); });
+window.addEventListener("scroll", closePeek, true);
+
+/* wire() — pointer, focus and click all open the preview; blur and Escape
+   close it. Hover alone would be unreachable from a keyboard and absent on a
+   phone. Every marker style below uses this one function. */
+function wire(b, item) {
+  b.addEventListener("click", function () {
+    if (b.getAttribute("aria-expanded") === "true") { closePeek(); return; }
+    openPeek(b, item);
+  });
+  b.addEventListener("mouseenter", function () { openPeek(b, item); });
+  b.addEventListener("focus", function () { openPeek(b, item); });
+  b.addEventListener("mouseleave", function () { if (document.activeElement !== b) closePeek(); });
+}
+
+/* ---- the markers, in four styles ---------------------------------------
+   Every one of them is READABLE WITHOUT TOUCHING ANYTHING. The click still
+   opens the preview for the description and the sign-up state, but nothing a
+   person needs at a glance is behind it.
+   ------------------------------------------------------------------------- */
+/* ALWAYS A SUFFIX. Dropping the "p" on afternoon times rendered 17:00 as a
+   bare "5", which reads as a count in a cell that also carries counts. */
+function shortTime(t) {
+  var c = t12(t); return c ? c.h + (c.ap === "AM" ? "a" : "p") : "";
+}
+function itemTime(it) { return it.e ? shortTime(it.e.start) : shortTime(it.w.start); }
+function itemType(it) { return it.e ? typeLabel(it.e.type) : it.w.dir; }
+function itemTeam(it) { return it.e ? it.e.team : it.w.team; }
+function itemName(it) { return it.e ? it.e.name : it.w.dir + " weekly meeting"; }
+
+function markLine(it) {
+  var rep = !!it.w;
+  var b = h("button", { class: cx("mk-line", ownClass(itemTeam(it)), rep && "rep"), type: "button",
+    "aria-expanded": "false",
+    "aria-label": (itemTime(it) ? itemTime(it) + ", " : "") + itemType(it) + " — " + itemName(it) +
+      (rep ? ", repeats weekly" : "") });
+  if (itemTime(it)) add(b, h("span", { class: "tm", text: itemTime(it) }));
+  add(b, h("span", { class: "lb", text: itemType(it) }));
+  wire(b, it);
+  return b;
+}
+
+/* ---- the legend. Colour is only information if it decodes. -------------- */
+function legend(used) {
+  if (!used.length) return null;
+  var box = h("div", { class: "ev-legend" });
+  used.forEach(function (t) {
+    add(box, h("span", { class: cx("k", ownClass(t)) }, h("i", { "aria-hidden": "true" }),
+      h("span", { text: teamLabel(t) })));
+  });
+  add(box, h("span", { class: "k rep" }, h("i", { "aria-hidden": "true" }),
+    h("span", { text: "Repeats weekly" })));
+  return box;
+}
+
+/* ---- gather what falls in the shown month ------------------------------ */
+function monthItems(y, mo, days) {
+  var byDay = {}, i;
+  if (S.layers.events) {
+    S.events.forEach(function (e) {
+      if (!isAdmin() && e.status !== "published") return;
+      if (e.date.slice(0, 7) !== S.cur) return;
+      (byDay[+e.date.slice(8, 10)] = byDay[+e.date.slice(8, 10)] || []).push({ e: e });
+    });
+  }
+  if (S.layers.weekly) {
+    /* WHOLE-TEAM-ONLY GOVERNS EVENTS, NOT THIS LAYER. Own directorate first. */
+    var mine = AREA_TEAM[S.myArea] || "";
+    var order = S.weekly.slice().sort(function (a, b) { return (b.team === mine ? 1 : 0) - (a.team === mine ? 1 : 0); });
+    for (i = 1; i <= days; i++) {
+      var dw = new Date(Date.UTC(y, mo - 1, i)).getUTCDay();
+      order.forEach(function (w) { if (DOW_FULL[dw] === w.day) (byDay[i] = byDay[i] || []).push({ w: w }); });
+    }
+  }
+  /* earliest first inside a day, so a cell reads down the clock */
+  Object.keys(byDay).forEach(function (k) {
+    byDay[k].sort(function (a, b) {
+      return String(a.e ? a.e.start : a.w.start).localeCompare(String(b.e ? b.e.start : b.w.start));
+    });
+  });
+  return byDay;
+}
+
+/* ---- D · the agenda. The grid is dropped entirely: nothing is hidden and
+        nothing needs hovering. ----------------------------------------- */
+function agendaView(y, mo, days, byDay) {
+  var wrap = h("div", { class: "ev-agenda" });
+  var any = false;
+  for (var d = 1; d <= days; d++) {
+    var items = byDay[d];
+    if (!items || !items.length) continue;
+    any = true;
+    var dw = new Date(Date.UTC(y, mo - 1, d)).getUTCDay();
+    var rows = h("div", { class: "ev-ag-rows" });
+    items.forEach(function (it) {
+      var t = it.e ? t12(it.e.start) : t12(it.w.start);
+      var b = h("button", { class: cx("ev-ag-row", ownClass(itemTeam(it)), it.w && "rep"), type: "button",
+        "aria-expanded": "false", "aria-label": itemName(it) },
+        h("span", { class: "tm", text: t ? t.h + " " + t.ap : "All day" }),
+        h("span", { class: "nm", text: itemName(it) }),
+        h("span", { class: "ty", text: itemType(it) }),
+        h("span", { class: "lo", text: it.e ? (it.e.location || "") : it.w.where }));
+      wire(b, it);
+      add(rows, b);
+    });
+    add(wrap, h("div", { class: cx("ev-ag-day",
+      S.cur + "-" + String(d).padStart(2, "0") === todayYMD() && "today") },
+      h("div", { class: "ev-ag-when" },
+        h("span", { class: "dow", text: DOW[dw] }),
+        h("span", { class: "dnum", text: String(d) })),
+      rows));
+  }
+  if (!any) add(wrap, h("div", { class: "ev-empty" },
+    h("h3", { text: "Nothing This Month" }),
+    h("p", { text: "Use the arrows above to look at another month." })));
+  return wrap;
+}
+
+function monthView() {
+  closePeek();
+  var frag = document.createDocumentFragment();
+  var y = +S.cur.slice(0, 4), mo = +S.cur.slice(5, 7);
+
+  add(frag, h("div", { class: "ev-mnav" },
+    h("button", { class: "ev-nav", type: "button", "aria-label": "Previous month", text: "‹",
+      on: { click: function () { stepMonth(-1); } } }),
+    h("button", { class: "ev-nav", type: "button", "aria-label": "Next month", text: "›",
+      on: { click: function () { stepMonth(1); } } }),
+    h("span", { class: "now", "aria-live": "polite", text: MONTH[mo - 1] + " " + y }),
+    h("button", { class: "btn btn-secondary btn-compact", type: "button", text: "Today",
+      on: { click: function () { S.cur = todayYMD().slice(0, 7); render(); } } }),
+    h("span", { class: "sp" })));
+
+  /* CALENDAR OR AGENDA — both ship. A soft pill, the same shape as List/Month,
+     because it does the same job one level down. */
+  var mseg = h("div", { class: "ev-seg", role: "group", "aria-label": "Month layout" });
+  [["cal", "Calendar"], ["agenda", "Agenda"]].forEach(function (o) {
+    add(mseg, h("button", { type: "button", "aria-pressed": S.mview === o[0] ? "true" : "false", text: o[1],
+      on: { click: function () { S.mview = o[0]; render(); } } }));
+  });
+
+  var lay = h("div", { class: "ev-layers", role: "group", "aria-label": "Filter" },
+    mseg, h("span", { text: "Filter" }));
+  [["events", "Events"], ["weekly", "Weekly Meetings"]].forEach(function (o) {
+    add(lay, h("button", { class: "chip", type: "button", "aria-pressed": S.layers[o[0]] ? "true" : "false", text: o[1],
+      on: { click: function () { S.layers[o[0]] = !S.layers[o[0]]; render(); } } }));
+  });
+
+  var days = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+  var byDay = monthItems(y, mo, days);
+
+  var usedTeams = [];
+  Object.keys(byDay).forEach(function (k) {
+    byDay[k].forEach(function (it) { if (usedTeams.indexOf(itemTeam(it)) < 0) usedTeams.push(itemTeam(it)); });
+  });
+
+  /* WEEKENDS ARE A TOGGLE — his instruction, 18 Aug. The old behaviour was
+     automatic, which is fine until somebody wants Saturday visible on a month
+     that has nothing on one, and then there is no way to ask for it.
+     `null` means "decide from this month"; once pressed, the answer sticks. */
+  var i, weekendHas = false;
+  for (i = 1; i <= days; i++) {
+    var dW = new Date(Date.UTC(y, mo - 1, i)).getUTCDay();
+    if ((dW === 0 || dW === 6) && byDay[i] && byDay[i].length) weekendHas = true;
+  }
+  var weekendUsed = S.weekends === null ? weekendHas : !!S.weekends;
+  /* the toggle belongs to the calendar; the agenda has no columns to hide */
+  if (S.mview === "cal") {
+    add(lay, h("button", { class: "chip", type: "button", "aria-pressed": weekendUsed ? "true" : "false",
+      text: "Weekends",
+      on: { click: function () { S.weekends = !weekendUsed; render(); } } }));
+  }
+
+  add(frag, lay);
+  add(frag, legend(usedTeams));
+
+  if (S.mview === "agenda") { add(frag, agendaView(y, mo, days, byDay)); return frag; }
+
+  /* AND IT SAYS SO WHEN IT COSTS SOMETHING. Hiding weekends while things are
+     on one hides real events, so the count is stated rather than dropped. */
+  if (!weekendUsed && weekendHas) {
+    var lost = 0;
+    for (i = 1; i <= days; i++) {
+      var dL = new Date(Date.UTC(y, mo - 1, i)).getUTCDay();
+      if ((dL === 0 || dL === 6) && byDay[i]) lost += byDay[i].length;
+    }
+    add(frag, h("p", { class: "msg-warn",
+      text: lost + (lost === 1 ? " thing is" : " things are") + " on a weekend and not shown. Press Weekends to see them." }));
+  }
+
+  var first = new Date(Date.UTC(y, mo - 1, 1)), lead = first.getUTCDay();
+  var cells = [];
+  for (i = 0; i < lead; i++) cells.push(null);
+  for (i = 1; i <= days; i++) cells.push(i);
+  while (cells.length % 7) cells.push(null);
+
+  var grid = h("div", { class: "evr-grid", style: "--ev-cols:" + (weekendUsed ? 7 : 5) });
+  (weekendUsed ? DOW : DOW.slice(1, 6)).forEach(function (d) { add(grid, h("div", { class: "hd", text: d })); });
+
+  cells.forEach(function (d, idx) {
+    var dw3 = idx % 7;
+    if (!weekendUsed && (dw3 === 0 || dw3 === 6)) return;
+    var items = d ? (byDay[d] || []) : [];
+    var cell = h("div", { class: cx("evr-cell", !d && "out", items.length && "has",
+      items.length >= 2 && "busy",
+      d && S.cur + "-" + String(d).padStart(2, "0") === todayYMD() && "today") });
+    if (d) add(cell, h("span", { class: "dn", text: String(d) }));
+
+    if (items.length) {
+      /* TIME + TYPE, LOCKED 18 Aug 2026. "Type only" and "Count" are deleted,
+         not hidden behind a flag — a rejected variant left in the file is how a
+         transcription pass ships one. */
+      items.slice(0, 3).forEach(function (it) { add(cell, markLine(it)); });
+      if (items.length > 3) {
+        add(cell, h("button", { class: "mk-rest", type: "button",
+          text: "+" + (items.length - 3) + " more",
+          on: { click: function () { S.mview = "agenda"; render(); } } }));
+      }
+    }
+    add(grid, cell);
+  });
+  add(frag, grid);
+  if (!weekendUsed) add(frag, h("p", { class: "vh", text: "Weekends are not shown this month because nothing is scheduled on one." }));
+  return frag;
+}
