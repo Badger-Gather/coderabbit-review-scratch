@@ -1,0 +1,16 @@
+{
+  "BOOTSTRAP_SECRET": "local-build-key",
+  "NEWSLETTER_INGEST_KEY": "local-mail-key",
+  "MAIL_TRANSPORT_KEY": "local-send-key",
+  "EMAIL_SENDS_KEY": "local-sends-key",
+  "VOL_BACKUP_KEY": "local-backup-key",
+  "DEMO_PASSWORD": "local-demo-1",
+  "_note": "Local-rig constants only. These are the values ops/check.mjs seeds a throwaway PGlite database with; they are not secrets and they are not valid anywhere else. A real account's password never appears in a file that travels — if you need one for a live run, pass DEMO_PASSWORD and BOOTSTRAP_SECRET in the environment.",
+  "SPILL_SERVICE_KEY_ID": "local-spill",
+  "SPILL_SERVICE_SECRET": "local-spill-service-key-not-a-secret-anywhere-0001",
+  "SPILL_SSO_SECRET": "local-spill-sso-key-not-a-secret-anywhere-000001",
+  "PUBLIC_SITE_SERVICE_KEY_ID": "local-public-site",
+  "PUBLIC_SITE_SERVICE_SECRET": "local-public-site-key-not-a-secret-anywhere-001",
+  "PUBLIC_SSO_SECRET": "local-public-sso-c7d7b0435db36ac5355e47c506685b50",
+  "DEMO_PASSWORD2": "local-demo-1-Own1"
+}

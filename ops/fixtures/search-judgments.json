@@ -1,0 +1,472 @@
+{
+ "note": "Real student questions and the resource ids that should be in the top three. Asserted by ops/_probe_search.mjs, which runs inside node ops/check.mjs.",
+ "measured_on": "the open list — the direct children of #find-list. The seven Badger Supports resources are pinned above relevance and then drawn inside a CLOSED disclosure, so they are one collapsed line on screen rather than three cards; counting them would make this file an assertion about the pin instead of about the search.",
+ "sources": "ops/_bench_search.mjs built-in list (32 rows) · the FIND_SYN synonym table in repo/assets/js/app.js · the plain-language life intents in repo/modules/resources.json. The review workbook bss-resource-finder-v5-search-config.json is NOT in this tree, so the synonym groups and query hints were taken from the code table that was imported from it.",
+ "rule": "A row passes when every id it names is in the top three. Rows are kept to one to three ids for that reason.",
+ "expected_fail": "The target, not the baseline. A flagged row does not fail the run while it is still failing, and DOES fail the run the moment it starts passing — so a fix cannot quietly turn a target into a baseline.",
+ "judgments": [
+  {
+   "q": "food pantry",
+   "expect": [
+    "the-river-food-pantry-curbside-pickup",
+    "fritz-food-pantry-goodman-community-center",
+    "the-keep-food-pantry"
+   ],
+   "source": "current",
+   "note": "Re-judged 28 November 2026 against the baked production catalog: Fritz Food Pantry takes the third seat from Bayview (now fourth). All three leaders are grocery food pantries, so the ranking is accepted; Bayview's drop is named here so a future tune sees it."
+  },
+  {
+   "q": "cant afford food",
+   "expect": [
+    "the-open-seat",
+    "nutrition-access-program"
+   ],
+   "source": "current",
+   "note": "Re-judged 28 November 2026 against the baked production catalog: the Open Seat still leads (its also-known-as is this query), and the Nutrition Access Program — free frozen meals for students — takes the second seat. The River Food Pantry ranks fourth and Free Food Alert third; both are free-food routes, so the new ranking is accepted and the River's drop is named here."
+  },
+  {
+   "q": "somewhere to sleep",
+   "expect": [
+    "basic-needs-resources"
+   ],
+   "source": "corrected",
+   "expected_fail": true,
+   "note": "A student with nowhere to sleep is shown off-campus rental listings and a law clinic; the basic-needs navigator, the one route that can find a bed tonight, ranks fourth."
+  },
+  {
+   "q": "free food on campus",
+   "expect": [
+    "free-food-alert",
+    "the-open-seat"
+   ],
+   "source": "current",
+   "note": "Re-judged 28 November 2026 against the baked production catalog: the query says on campus, and the new leaders are the campus free-food programs — Free Food Alert first, the Open Seat second, the Nutrition Access Program third. The Keep, an off-campus pantry, falls out of the top three; that is the right order for this query."
+  },
+  {
+   "q": "i need a therapist",
+   "expect": [
+    "mental-health-services",
+    "mhs-let-s-talk"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "counseling appointment",
+   "expect": [
+    "mental-health-services",
+    "uwill-individual-counseling"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "feeling lonely",
+   "expect": [
+    "wud-games"
+   ],
+   "source": "corrected",
+   "expected_fail": true,
+   "note": "Three identity-specific cultural centres take the whole top three for a query that names no identity; the general social route ranks fourth."
+  },
+  {
+   "q": "grief",
+   "expect": [
+    "actively-moving-forward-young-adult-grief",
+    "agrace-grief-support-center"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "someone died",
+   "expect": [
+    "uhs-grief-support-group"
+   ],
+   "source": "corrected",
+   "expected_fail": true,
+   "note": "Two pet-bereavement resources rank second and third for a query about a person dying, above the campus grief group."
+  },
+  {
+   "q": "drinking too much",
+   "expect": [
+    "wisconsin-addiction-recovery-helpline",
+    "alcoholics-anonymous"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "narcan",
+   "expect": [
+    "free-narcan-fentanyl-test-strips"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "sexual assault",
+   "expect": [
+    "university-survivor-services",
+    "dane-county-rape-crisis-center"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "help with my resume",
+   "expect": [
+    "successworks-career-advising"
+   ],
+   "source": "corrected",
+   "note": "Career Closet is a clothing service and Beyond the Professoriate is doctoral career planning; neither is resume help, so only the advising service is asserted."
+  },
+  {
+   "q": "find a job",
+   "expect": [
+    "successworks-career-advising"
+   ],
+   "source": "corrected",
+   "note": "Same narrowing as the resume query: the clothing closet is not a way to find work."
+  },
+  {
+   "q": "tutoring for chemistry",
+   "expect": [
+    "find-tutoring-learning-support",
+    "chemistry-learning-center"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "disability accommodations",
+   "expect": [
+    "mcburney-disability-resource-center",
+    "disability-cultural-center"
+   ],
+   "source": "corrected",
+   "note": "Pregnancy and Parenting Rights ranks second on the word accommodations alone; it is not a disability accommodation route and is not asserted."
+  },
+  {
+   "q": "laptop loan",
+   "expect": [
+    "doit-computer-lending-program"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "bus pass",
+   "expect": [
+    "student-bus-pass-program"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "child care",
+   "expect": [
+    "child-care-tuition-assistance-program",
+    "occfr-child-care-search-referrals",
+    "kidskare-hourly-back-up-child-care"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "legal help",
+   "expect": [
+    "neighborhood-law-clinic"
+   ],
+   "source": "corrected",
+   "expected_fail": true,
+   "note": "Sprintax, tax-filing software for international students, ranks second for a legal query, and the two general legal clinics rank fourth and fifth."
+  },
+  {
+   "q": "free tampons",
+   "expect": [
+    "uhs-health-vending-machine"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "period products",
+   "expect": [
+    "uhs-health-vending-machine"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "lgbtq",
+   "expect": [
+    "gender-and-sexuality-campus-center"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "international student help",
+   "expect": [
+    "iss-drop-in-advising"
+   ],
+   "source": "corrected",
+   "note": "Sprintax is tax software and the attorney finder is one narrow service; the drop-in advising desk is the general door and is the only id asserted."
+  },
+  {
+   "q": "money for school",
+   "expect": [
+    "wisconsin-scholarship-hub",
+    "financial-aid-advising"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "scholarship",
+   "expect": [
+    "wisconsin-scholarship-hub",
+    "buckys-pell-pathway"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "mental health crisis",
+   "expect": [
+    "uhs-24-7-mental-health-crisis-support-line",
+    "988-suicide-crisis-lifeline"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "studnet job",
+   "expect": [
+    "successworks-career-advising"
+   ],
+   "source": "corrected",
+   "note": "A transposition typo must still reach career services; the clothing closet is not asserted."
+  },
+  {
+   "q": "food pantry hours",
+   "expect": [
+    "the-open-seat",
+    "the-river-food-pantry-curbside-pickup"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "where do i get free groceries",
+   "expect": [
+    "the-open-seat",
+    "the-keep-food-pantry"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "i am failing my classes",
+   "expect": [
+    "find-tutoring-learning-support",
+    "greater-university-tutoring-service"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "evicted",
+   "expect": [
+    "tenant-resource-center",
+    "neighborhood-law-clinic"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "cant pay my rent",
+   "expect": [
+    "tenant-resource-center",
+    "osas-crisis-loans-and-grants"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "emergency funds",
+   "expect": [
+    "emergency-support",
+    "financial-aid-advising",
+    "basic-needs-resources"
+   ],
+   "source": "current",
+   "note": "Re-measured 15 November 2026 after the aka mirroring (the completed also-known-as set, 86 of 86, mirrored from the public site's search-core build): the emergency-support hub now leads and osas-crisis-loans-and-grants falls out of the top three. Recorded as the build's own answer, read and accepted; the osas drop is named here so a future tune sees it."
+  },
+  {
+   "q": "someone to talk to",
+   "expect": [
+    "mental-health-services",
+    "mhs-let-s-talk"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "recovery meeting",
+   "expect": [
+    "smart-recovery-meetings",
+    "recovery-dharma-madison"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "stalking",
+   "expect": [
+    "university-survivor-services",
+    "stalking-resources"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "domestic violence",
+   "expect": [
+    "university-survivor-services",
+    "domestic-abuse-intervention-services"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "adhd testing",
+   "expect": [
+    "mcburney-disability-resource-center"
+   ],
+   "source": "corrected",
+   "note": "Pregnancy rights and the Disability Cultural Centre are not assessment routes; only the office that arranges testing and accommodations is asserted."
+  },
+  {
+   "q": "pregnant",
+   "expect": [
+    "pregnancy-parenting-rights-accommodations"
+   ],
+   "source": "corrected",
+   "expected_fail": true,
+   "note": "Five child-care services fill the top of the page for a student who has just found out she is pregnant; the rights and accommodations route ranks sixth."
+  },
+  {
+   "q": "naloxone",
+   "expect": [
+    "free-narcan-fentanyl-test-strips"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "first generation",
+   "expect": [
+    "first-generation-badgers",
+    "center-for-educational-opportunity-trio"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "internship",
+   "expect": [
+    "successworks-internship-fund"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "visa",
+   "expect": [
+    "iss-immigration-attorney-finder",
+    "iss-drop-in-advising"
+   ],
+   "source": "corrected",
+   "note": "Sprintax ranks second on a visa query because it is tagged for international students; tax software is not a visa route."
+  },
+  {
+   "q": "transgender health",
+   "expect": [
+    "uhs-trans-gender-diverse-health"
+   ],
+   "source": "corrected",
+   "expected_fail": true,
+   "note": "The campus trans and gender-diverse health service ranks fifth; the top three are identity centres and national helplines."
+  },
+  {
+   "q": "not sure where to start",
+   "expect": [
+    "basic-needs-resources"
+   ],
+   "source": "corrected",
+   "note": "The IT help desk and a learning-support service rank second and third on the word start; neither is a starting point for a student who does not know where to begin."
+  },
+  {
+   "q": "i need a ride",
+   "expect": [
+    "roundtrip-ride-matching",
+    "student-bus-pass-program"
+   ],
+   "source": "current",
+   "note": "Re-judged 28 November 2026 against the baked production catalog: RoundTrip ride matching still leads, and the Student Bus Pass — the general student ride route — takes the second seat. Emergency Ride Home, which serves a disrupted commute rather than a general ride request, ranks fourth; the new ranking is accepted and its drop is named here."
+  },
+  {
+   "q": "unexpected expense",
+   "expect": [
+    "osas-crisis-loans-and-grants"
+   ],
+   "source": "current"
+  },
+  {
+   "q": "writing help",
+   "expect": [
+    "writing-center"
+   ],
+   "source": "corrected",
+   "expected_fail": true,
+   "note": "The Writing Center is absent from the top three for a writing query; three general tutoring services rank above it."
+  },
+  {
+   "q": "disordered eating",
+   "expect": [
+    "eating-disorders"
+   ],
+   "source": "corrected",
+   "note": "Fixed 11 August 2026 by rung 2 of the relaxation ladder: the prefix disorder reaches Eating Concerns."
+  },
+  {
+   "q": "psychologist",
+   "expect": [
+    "counseling-psychology-training-clinic"
+   ],
+   "source": "corrected",
+   "note": "Fixed 11 August 2026 by rung 2: the prefix psycholog reaches the Counseling Psychology Training Clinic."
+  },
+  {
+   "q": "nutritionist",
+   "expect": [
+    "uhs-nutrition-services"
+   ],
+   "source": "corrected",
+   "note": "Fixed 11 August 2026 by rung 2: the prefix nutrition reaches UHS Nutrition Services."
+  },
+  {
+   "q": "linkedin profile",
+   "expect": [
+    "linkedin-learning"
+   ],
+   "source": "corrected",
+   "note": "Fixed 11 August 2026 by rung 4: profile matches no record, so it is dropped and linkedin answers."
+  },
+  {
+   "q": "cuonseling appointment",
+   "expect": [
+    "mental-health-services"
+   ],
+   "source": "corrected",
+   "note": "Fixed 11 August 2026 by rung 3: findFuzzy is now asked per word rather than once per query."
+  },
+  {
+   "q": "dental",
+   "expect": [
+    "access-community-health-centers"
+   ],
+   "source": "corrected",
+   "note": "Fixed 15 November 2026 by the aka mirroring: access-community-health-centers carries dental in its also-known-as words, so it leads this query instead of the seventy-three MENTAL health resources the one-edit typo tolerance (dental into ental) used to return."
+  },
+  {
+   "q": "notary",
+   "expect": [],
+   "expect_none": true,
+   "source": "corrected",
+   "expected_fail": true,
+   "note": "One result, Al-Anon Family Groups, reached because typo tolerance drops the o from notary and finds ntary inside voluntary. The library holds no notary service, so the right answer is none."
+  },
+  {
+   "q": "xylophone tuning",
+   "expect": [],
+   "expect_none": true,
+   "source": "corrected",
+   "note": "A constructed query no rung can answer: neither word reaches a record exactly, by prefix, by close spelling, or with the other word dropped. Fixed 11 August 2026 by rung 5 — the page now offers the sixteen need categories instead of going blank."
+  }
+ ]
+}

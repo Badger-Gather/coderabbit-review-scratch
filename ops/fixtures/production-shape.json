@@ -1,0 +1,300 @@
+{
+ "kind": "production-shape",
+ "site": "connect",
+ "generated": "2026-11-28",
+ "source": "CONNECT-PROD-VALUES-INVENTORY-2026-11-28.md and its machine-readable appendix (production kv read 2026-11-28; code baseline fc208b50). SHAPE ONLY: which stores and keys production holds, their counts, field names and differ flags. No stored value, wording, or member data appears in this file. Regenerate presence and shape with ops/export-production-shape.mjs against an authorised production read.",
+ "kvRowCount": 1308,
+ "stores": {
+  "overrides": {
+   "text": {
+    "storedEntries": 61,
+    "byState": {
+     "DIFFERS": [
+      "admin:importPick",
+      "admin:importRoster",
+      "admin:importSample",
+      "app:adminAnnounce:image-link-hint",
+      "app:compass:agg-line",
+      "app:compass:allowance",
+      "app:compass:ask",
+      "app:compass:choose-mode",
+      "app:compass:demo-pairs",
+      "app:compass:fam-help",
+      "app:compass:forget",
+      "app:compass:passport-line",
+      "app:compass:practise-one",
+      "app:compass:review-n",
+      "app:compass:title-2",
+      "app:directory:ax-spill-ss",
+      "app:directory:ax-spill-ss-2",
+      "app:directory:volunteers",
+      "app:mc:tpl-kind",
+      "app:nl:read-full-email",
+      "app:org:not-placed",
+      "app:person:on-the-roster",
+      "app:person:role-student-supporter",
+      "app:person:view-org",
+      "app:pquiz:find-dir-spill-2",
+      "app:pquiz:mode-relay-d",
+      "app:pquiz:next-clue",
+      "app:rpt:words-l",
+      "app:rpta:copy",
+      "app:sga:copy",
+      "app:signin:g-nomatch",
+      "app:top:comms",
+      "area:business:sec:comp:more",
+      "ev:signup-label:info-only",
+      "ev:signup:turn-up",
+      "ev:signup:turn-up-s",
+      "ev:weekly:turn-up",
+      "ev:weekly:turn-up-s",
+      "home:heroTitle",
+      "ui:wizard-go:your-unfinished-answers-are-back-discard"
+     ],
+     "no-default-found": [
+      "admin:group:system:title",
+      "admin:group:training:title",
+      "admin:pane:concernuse:title",
+      "admin:pane:eventsfile:title",
+      "admin:pane:import:title",
+      "app:person:training-3",
+      "area:wellness:ownTitle",
+      "area:wellness:resTitle",
+      "auto:admin/addperson:div4>p",
+      "auto:admin/projects:div>div2>div2>div2>div>p",
+      "auto:module/people:div2>div>div>div>div>div>button3#t1",
+      "auto:module/people:div2>div>div>div>div>div>button4#t1",
+      "chrome:nav:training",
+      "home:areasGloss",
+      "home:quicknav:links",
+      "home:quicknav:people",
+      "home:quicknav:resources",
+      "module:report:recorded",
+      "module:report:thanks"
+     ],
+     "same": [
+      "ev:vol:on-this",
+      "home:reportText"
+     ]
+    },
+    "note": "States are the inventory appendix's raw comparison. The inventory report's section 3.1 classification (50 effective differences, 4 identical, 1 orphaned, 1 for a hidden heading, 5 unpinned) applies the editor's merge semantics on top of these states."
+   },
+   "blocksHidden": [
+    "pane:areapages",
+    "pane:trainingcontent",
+    "doc:handbook"
+   ],
+   "stylesEntries": [
+    "module:report:thanks"
+   ]
+  },
+  "ovimg": {
+   "storedSlots": 23,
+   "slots": [
+    "home:hero",
+    "area:business:photo",
+    "area:executive:photo",
+    "area:engagement:photo",
+    "area:engagement:lead:photo",
+    "area:engagement:photo:0",
+    "area:engagement:photo:1",
+    "area:engagement:photo:2",
+    "area:engagement:photo:3",
+    "area:engagement:photo:4",
+    "area:engagement:photo:5",
+    "area:programs:photo",
+    "area:wellness:photo",
+    "track:communications:photo",
+    "track:compliance:hero",
+    "track:documentation:photo",
+    "track:eligibility:photo",
+    "track:overview:photo",
+    "track:payroll:photo",
+    "track:programming:photo",
+    "track:reporting:photo",
+    "track:space:photo",
+    "track:sec:programming:s82:fig"
+   ]
+  },
+  "resources": {
+   "shippedItems": 304,
+   "changedItems": 304,
+   "addedItems": 19,
+   "removedItems": 0,
+   "itemFields": [
+    "access",
+    "accessibility",
+    "actChan",
+    "actLabel",
+    "actUrl",
+    "added",
+    "afterHours",
+    "aka",
+    "approvalStatus",
+    "audience",
+    "avail",
+    "best",
+    "book",
+    "campus",
+    "cats",
+    "cost",
+    "costNote",
+    "eligibility",
+    "email",
+    "hidden",
+    "hiddenAt",
+    "hiddenBy",
+    "hours",
+    "languages",
+    "life",
+    "limits",
+    "long",
+    "modality",
+    "name",
+    "phone",
+    "step",
+    "tags",
+    "terms",
+    "text",
+    "topic",
+    "types",
+    "urgent",
+    "url",
+    "what",
+    "where"
+   ]
+  },
+  "links": {
+   "overrideEntries": 5,
+   "addedEntries": 2,
+   "orderChanged": true,
+   "storedListLength": 78
+  },
+  "contacts_list": {
+   "changedRows": 2,
+   "changedFields": [
+    "match",
+    "need"
+   ]
+  },
+  "notices": {
+   "legal": {
+    "shippedVersion": "2.2",
+    "productionVersion": "2.2",
+    "differs": true
+   },
+   "ai-use": {
+    "shippedVersion": "1.0",
+    "productionVersion": "1.0",
+    "differs": true
+   },
+   "spill-ai-use": {
+    "shippedVersion": "1.0",
+    "productionVersion": "1.0",
+    "differs": false
+   }
+  },
+  "mail_settings": {
+   "differingFields": [
+    "announceHeading",
+    "announceHelp",
+    "announceIntro",
+    "announcePicResources",
+    "announceSteps",
+    "announceSubject",
+    "announceUses",
+    "welcomeHelp",
+    "welcomeIntro",
+    "welcomeOn"
+   ]
+  },
+  "weekly_meetings": {
+   "shippedCount": 14,
+   "productionCount": 14,
+   "changedEntries": 9
+  },
+  "switches": {
+   "goals_settings": {
+    "present": true,
+    "differs": true,
+    "differingFields": [
+     "visible"
+    ]
+   },
+   "report_alerts": {
+    "present": true,
+    "differs": true
+   },
+   "google_signin": {
+    "present": true,
+    "differs": null
+   },
+   "reward_settings": {
+    "present": true,
+    "differs": true
+   },
+   "fieldChoices": {
+    "present": true,
+    "differs": true,
+    "differingFields": [
+     "status"
+    ]
+   },
+   "homeAnns": {
+    "present": true,
+    "differs": true,
+    "differingFields": [
+     "count"
+    ]
+   },
+   "homeEvents": {
+    "present": true,
+    "differs": false
+   },
+   "event_settings": {
+    "present": true,
+    "differs": true,
+    "differingFields": [
+     "watermarkSize"
+    ]
+   },
+   "signin_quotes": {
+    "present": true,
+    "differs": null
+   },
+   "invite_settings": {
+    "present": true,
+    "differs": null
+   },
+   "reminders_settings": {
+    "present": true,
+    "differs": false
+   },
+   "vol_settings": {
+    "present": true,
+    "differs": null
+   },
+   "proj_feature": {
+    "present": true,
+    "differs": null
+   },
+   "kb_freshness": {
+    "present": true,
+    "differs": null
+   }
+  }
+ },
+ "otherStoresPresent": {
+  "announcements (ann:)": 1,
+  "shoutouts (shout:)": 11,
+  "events (table)": 35,
+  "public_form_base:": 13,
+  "compass_review entries": 1125,
+  "area_content areas": [
+   "wellness"
+  ],
+  "public_form_words:": 0,
+  "hiring_form_defaults rows": 0,
+  "onboarding_form_versions rows": 0
+ }
+}
