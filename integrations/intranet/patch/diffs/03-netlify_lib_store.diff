@@ -1,0 +1,90 @@
+--- a/netlify/lib/store.mjs
++++ b/netlify/lib/store.mjs
+@@ -229,22 +229,40 @@ for (const a of AREAS) {
+    Supporter, which is the whole point of it being separate — his ruling, 24 August 2026. And
+    it grants nothing anywhere on the site except the Response Coordinator's desk, which is why
+    a fourth tier would have been the wrong shape for it. */
+-export const SPILL_ROLES = ["Student Supporter", "Coordinator", "Response Coordinator"];
++/* THE SIX SPILL ROLES — his ruling of 9 October 2026, when asked which labels Badger SPILL reads:
++   "These are the only roles". Trainee, Membership Coordinator, Leadership Reviewer, Identity
++   Mapping Purge, Content Editor and Technical Administrator are Badger SPILL's PERMISSION TYPES,
++   which it grants from these roles itself; the intranet neither holds nor sends them. The order is
++   his, and it is the roster's. They grant NOTHING on this site except the Response Coordinator's
++   desk; Badger SPILL decides what each one means and confirms its confidential ones itself, so an
++   intranet administrator cannot grant themselves case access by ticking a box. Read by NAME —
++   SPILL_SUPPORTER, SPILL_RESPONSE — never by position. Twin: SPILL_ROLES in repo/assets/js/app.js. */
++export const SPILL_SUPPORTER = "SPILL Student Supporter";
++export const SPILL_RESPONSE = "SPILL Response Coordinator";
++export const SPILL_ROLES = ["Associate Director of Badger SPILL", "SPILL Membership Coordinator",
++  "SPILL Operations Coordinator", SPILL_RESPONSE, "SPILL Technical Coordinator", SPILL_SUPPORTER];
++/* The spellings a roster upload is allowed to mean: each role's full name, the same name without
++   "SPILL" or "of Badger SPILL", and the short forms below. "Student Supporter" and "Response
++   Coordinator" are among them, so every record saved before 9 October 2026 reads as its SPILL role
++   without being rewritten. Anything else stores blank and the dry run says so, rather than
++   inventing a role nothing recognises.
++   THE GENERAL "Coordinator" IS NOT ONE OF THEM. It names no role, so a record that carries it reads
++   as holding none until a super admin ticks the right one. It is never read off the person's
++   title: a title is a director's to edit and a SPILL role is a super admin's (SPILL-1's other half,
++   netlify/actions/people.mjs), so a role derived from one would hand that power to every director. */
+ const SPILL_BY_WORD = new Map();
+-for (const r of SPILL_ROLES) SPILL_BY_WORD.set(r.toLowerCase(), r);
+-/* The spellings a roster upload is allowed to mean. Anything else stores blank and the dry run
+-   says so, rather than inventing a role nothing recognises. */
+-SPILL_BY_WORD.set("supporter", "Student Supporter");
+-SPILL_BY_WORD.set("student", "Student Supporter");
+-SPILL_BY_WORD.set("src", "Response Coordinator");
+-SPILL_BY_WORD.set("response", "Response Coordinator");
+-SPILL_BY_WORD.set("spill response coordinator", "Response Coordinator");
+-SPILL_BY_WORD.set("spill coordinator", "Coordinator");
+-SPILL_BY_WORD.set("spill student supporter", "Student Supporter");
++for (const r of SPILL_ROLES) {
++  SPILL_BY_WORD.set(r.toLowerCase(), r);
++  SPILL_BY_WORD.set(r.toLowerCase().replace(/^spill /, "").replace(/ of badger spill$/, ""), r);
++}
++for (const [w, short] of [["supporter", "student supporter"], ["student", "student supporter"],
++  ["trainee", "student supporter"], ["spill trainee", "student supporter"], ["src", "response coordinator"],
++  ["response", "response coordinator"], ["spill associate director", "associate director"],
++  ["associate director of spill", "associate director"]]) SPILL_BY_WORD.set(w, SPILL_BY_WORD.get(short));
+ /* MORE THAN ONE SPILL ROLE — his ruling of 3 October 2026, 23:10 ("a person may hold multiple
+    SPILL roles"), WTB-19. The cell stays one text value so every record already saved keeps
+    working: a single role reads as a list of one. Several roles are written in the roster's own
+-   order, joined by ", " — "Student Supporter, Coordinator" — and any of , ; / + & or "and"
++   order, joined by ", " — "SPILL Response Coordinator, SPILL Student Supporter" — and any of , ; / + & or "and"
+    separates them on the way in. A cell with a part nobody recognises stores nothing, and the dry
+    run says so, exactly as a single unknown word always has. */
+ const SPILL_SPLIT = /\s*(?:,|;|\/|\+|&|\band\b)\s*/i;
+@@ -265,9 +283,24 @@ export function spillRolesFromWord(raw) {
+ export function spillRoleFromWord(raw) {
+   return (spillRolesFromWord(raw) || []).join(", ");
+ }
++/* A CELL AS IT READS, ROLES FIRST. Each part that names a role becomes that role, in the roster's
++   order; a part that names none is kept as it was written, after them. What a record holds is the
++   roles alone (spillRolesOf), so a general "Coordinator" saved beside another role costs the person
++   neither; what a change did keeps the rest too (spillRolesDiff), so a change recorded before
++   9 October 2026 still reads as what it was. Twin: spillLabels in repo/assets/js/app.js. */
++function spillLabels(cell) {
++  const held = new Set(), other = [];
++  for (const part of String(cell == null ? "" : cell).split(SPILL_SPLIT)) {
++    const w = part.trim();
++    if (!w) continue;
++    const r = SPILL_BY_WORD.get(w.toLowerCase());
++    if (r) held.add(r); else if (!other.includes(w)) other.push(w);
++  }
++  return SPILL_ROLES.filter((r) => held.has(r)).concat(other);
++}
+ /** Every SPILL role a person holds — [] for none. */
+ export function spillRolesOf(prof) {
+-  return spillRolesFromWord((prof && prof.spillRole) || "") || [];
++  return spillLabels((prof && prof.spillRole) || "").filter((r) => SPILL_ROLES.includes(r));
+ }
+ /** Whether a person holds one named SPILL role, whatever else they hold. The desk asks this. */
+ export function hasSpillRole(prof, role) {
+@@ -292,7 +325,7 @@ export function spillRolesJoin(...cells) {
+ }
+ /** What moving a cell from `was` to `now` adds and removes, in the roster's order (MR-2). */
+ export function spillRolesDiff(was, now) {
+-  const a = spillRolesFromWord(was) || [], b = spillRolesFromWord(now) || [];
++  const a = spillLabels(was), b = spillLabels(now);
+   return { adds: b.filter((r) => !a.includes(r)), removes: a.filter((r) => !b.includes(r)),
+            keeps: a.filter((r) => b.includes(r)) };
+ }

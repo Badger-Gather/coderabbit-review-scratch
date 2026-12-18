@@ -1,0 +1,16 @@
+/* spill-sso.css — the stand-alone Badger SPILL sign-in page (repo/spill-sso.html). 7 October 2026.
+   A separate file because this site's build refuses inline <style> in HTML (ops/build_public.mjs). */
+:root { --ink: #2a374b; --bg: #f7f4ef; --card: #ffffff; --line: #d9d2c7; --accent: #1f5a80; --bad: #a1262b; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+main { max-width: 30rem; margin: 8vh auto; padding: 0 1rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem 1.5rem 1.25rem; }
+h1 { font-size: 1.35rem; margin: 0 0 .5rem; }
+p { margin: .5rem 0; }
+label { display: block; font-weight: 600; margin: .9rem 0 .25rem; }
+input { width: 100%; font: inherit; padding: .6rem .7rem; border: 1px solid #8a8f98; border-radius: 8px; }
+input:focus, button:focus, a:focus { outline: 3px solid var(--accent); outline-offset: 2px; }
+button { margin-top: 1rem; font: inherit; font-weight: 600; padding: .65rem 1.1rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; cursor: pointer; }
+.err { color: var(--bad); font-weight: 600; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }

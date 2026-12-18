@@ -1,0 +1,33 @@
+--- a/netlify/actions/content.mjs
++++ b/netlify/actions/content.mjs
+@@ -19,7 +19,7 @@
+ import { sql, asMaintenance } from "../lib/db.mjs";
+ import {
+   kvGet, kvSet, kvDel, kvPrefix, acadYear, shownName, rosterNameOf, nameKey,
+-  hasSpillRole, randomId, wouldEmptySuper,
++  hasSpillRole, SPILL_RESPONSE, spillRoleOf, randomId, wouldEmptySuper,
+   AREA_IDS, shortId, checkImage, IMG_MAX_CHARS, PHOTO_MAX_CHARS, normalizeImageUrl,
+   checkAnnouncementImage, isTestProfile } from "../lib/store.mjs";
+ import { normalizeWebUrl, LINK_ADDR_RE, socialUrlOf } from "../lib/weburl.mjs";
+@@ -1871,7 +1871,7 @@ export const contentRoutes = {
+          Invisible for as long as it lasted because the Mock half uses `rec` and works, so the
+          folded preview painted the desk opening. ops/suite_safety.mjs drives the server. */
+       const me = await personRow(session.u);
+-      const isResponse = hasSpillRole(me && me.profile, "Response Coordinator");   // one of their roles (WTB-19)
++      const isResponse = hasSpillRole(me && me.profile, SPILL_RESPONSE);   // one of their roles (WTB-19)
+       if (String(session.t || "") !== "super" && !isResponse) {
+         return no(fmt("srv:spill:desk-is-for-the-response-coordinator",
+           "This is for the SPILL Response Coordinator."));
+@@ -2989,9 +2989,10 @@ export const contentRoutes = {
+              two People-page groups worked in the preview and would have been blank on the live
+              site — the exact failure iron rule 2 exists to stop, found by re-reading the pair
+              rather than by any check. `area` is the stored assignment, never the free-text
+-             cell; `spillRole` is what says somebody is in Badger SPILL. */
++             cell; `spillRole` is what says somebody is in Badger SPILL, sent as the roles it holds
++             (spillRoleOf) so a label saved before 9 October 2026 arrives under its role's name. */
+           area: prof.area || "",
+-          spillRole: prof.spillRole || "",
++          spillRole: spillRoleOf(prof),
+           pronouns: prof.pronouns || "",
+           /* WIDENED 1 August 2026. The person page has shown an Expected graduation row since
+              it was written and it never once rendered, because neither half of the backend

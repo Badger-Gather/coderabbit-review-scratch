@@ -1,0 +1,32 @@
+--- a/gates/coverage-baseline.json
++++ b/gates/coverage-baseline.json
+@@ -1,21 +1,21 @@
+ {
+-  "count": 405,
+-  "recorded": "2026-10-07",
++  "count": 400,
++  "recorded": "2026-10-09",
+   "machine": "laptop (darwin)",
+   "split": {
+-    "app.js": 259,
+-    "backend": 144,
++    "app.js": 255,
++    "backend": 143,
+     "pages + ui": 0,
+     "index.html": 2
+   },
+   "previous": {
+-    "count": 407,
+-    "recorded": "2026-10-04",
++    "count": 405,
++    "recorded": "2026-10-07",
+     "split": {
+       "app.js": 259,
+-      "backend": 146,
++      "backend": 144,
+       "index.html": 2
+     }
+   },
+-  "note": "RATCHETED DOWN, 7 October 2026, with EV-11 (paste rows). Measured with `node gates/coverage.mjs` in the worktree. The paste route first ADDED four unkeyed strings (two column refusals and the restore point's label in the Mock, the label on the server) and the full check warned 411 against 407; all four were keyed, under the server's keys, and the server's own two column refusals with them (backend 146 to 144). THE RULE IS UNCHANGED AND IT MUST NEVER GO UP: ratchet down as strings are keyed. Earlier history is in the `previous` block and in the git history of this file \u2014 the 4 October cut's note (AD4OCT-2: calendar words, developer diagnostics and the other categories) is there."
++  "note": "RATCHETED DOWN, 9 October 2026, with SPILL-INTRANET (the six SPILL roles). Measured with `node gates/coverage.mjs` in the worktree and diffed string by string against main: his ruling that the six SPILL roles are the only ones took out the eleven literals that spelled the three old labels (Student Supporter, Coordinator and Response Coordinator; ten in app.js, one on the server) and added the six role names, each declared once. The names are the roster's own data, which Badger SPILL reads, so they are fixed wording and carry no key. THE RULE IS UNCHANGED AND IT MUST NEVER GO UP: ratchet down as strings are keyed. Earlier history is in the `previous` block and in the git history of this file."
+ }

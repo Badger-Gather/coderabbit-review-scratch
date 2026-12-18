@@ -1,0 +1,11 @@
+--- a/ops/commit_scope.mjs
++++ b/ops/commit_scope.mjs
+@@ -70,7 +70,7 @@ const REBUILT = [
+   /^repo\/assets\/js\/copy-index\.js$/,
+   /^repo\/assets\/js\/img-manifest\.js$/,
+   /^repo\/modules\/resources\.json$/,
+-  /^netlify\/lib\/builtin-(training|content|admintext|homecards|notice|modules|lists)\.mjs$/,
++  /^netlify\/lib\/builtin-(training|content|admintext|homecards|notice|modules|lists|resources)\.mjs$/,
+ ];
+ 
+ /* NEVER COMMITTED, whatever git thinks. Working scratch, session transfer, screenshots. */

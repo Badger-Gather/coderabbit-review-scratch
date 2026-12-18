@@ -1,0 +1,23 @@
+--- a/gates/parity.mjs
++++ b/gates/parity.mjs
+@@ -233,6 +233,20 @@ const SYMDIFF = { mockOnly: [], serverOnly: [] };
+     ['bootstrap', 'first-super setup on an empty live database behind BOOTSTRAP_SECRET; the demo is seeded and has no such state'],
+     ['ingestNewsletter', 'the leaders mailing list feeder (Apps Script in directors@) posting one email behind NEWSLETTER_INGEST_KEY; the demo has no mailbox, no feeder and no key, and ships one fictional entry instead'],
+     ['mailTransport', 'the intranet email sender (Apps Script in a Badger Supports Google account) claiming approved emails behind MAIL_TRANSPORT_KEY; the demo has no Gmail, no sender and no key, so an approved email there waits, as it would with the sender switched off'],
++    /* BADGER SPILL (netlify/actions/spill.mjs), landed 9 October 2026 (SPILL-INTRANET). Eight are called only by
++       SPILL's server, signed with SPILL_SERVICE_KEYS; the other two only by the stand-alone pages repo/spill-sso.html
++       and repo/spill-welcome.html, outside app.js. The demo has no second site, no keys and no SPILL, so there is
++       nothing for a Mock half to answer. */
++    ['spillSsoAuthorize', 'called only by repo/spill-sso.html (not app.js) to hand Badger SPILL a one-time sign-in code; the demo has no SPILL site to return to and no SPILL_SSO_SECRET'],
++    ['spillSsoToken', "Badger SPILL's server trading that code for a signed assertion behind SPILL_SERVICE_KEYS; no browser calls it"],
++    ['spillAccountStatus', "Badger SPILL's server revalidating a session behind SPILL_SERVICE_KEYS; no browser calls it"],
++    ['spillAccountFeed', "Badger SPILL's server reading the one shared roster behind SPILL_SERVICE_KEYS; no browser calls it"],
++    ['spillReadinessUpdate', "Badger SPILL's server writing profile.spillStatus behind SPILL_SERVICE_KEYS; no browser calls it"],
++    ['spillResourceExport', "Badger SPILL's server reading the approved resource list behind SPILL_SERVICE_KEYS; no browser calls it"],
++    ['spillTrainingEvents', "Badger SPILL's server reading the upcoming Student Supporter Training sessions behind SPILL_SERVICE_KEYS; no browser calls it"],
++    ['spillApplicantAccount', "Badger SPILL's server making the account for an applicant who finished onboarding, behind SPILL_SERVICE_KEYS; no browser calls it"],
++    ['spillAccountSetupLink', "Badger SPILL's server asking for that person's one-time set-up link behind SPILL_SERVICE_KEYS; no browser calls it"],
++    ['spillAccountSetup', 'called only by repo/spill-welcome.html (not app.js), the page a new member opens from Badger SPILL to choose their first password; the demo has no SPILL and no accounts SPILL made'],
+   ]);
+   const quietOnlyGs = onlyGs.filter(a => !called.has(a) && !SERVER_ONLY_BY_DESIGN.has(a));
+   const declaredOnlyGs = onlyGs.filter(a => SERVER_ONLY_BY_DESIGN.has(a));

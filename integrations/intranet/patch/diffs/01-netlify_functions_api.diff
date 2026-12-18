@@ -1,0 +1,33 @@
+--- a/netlify/functions/api.mjs
++++ b/netlify/functions/api.mjs
+@@ -79,6 +79,11 @@ import { orgRoutes } from "../actions/org.mjs";
+ import { reportRoutes } from "../actions/reports.mjs";
+ /* THE INTRANET'S EMAIL — migration 026, 8 October 2026 (WELCOME-EMAIL). That file's header carries his request. */
+ import { mailRoutes } from "../actions/mail.mjs";
++/* BADGER SPILL — migration 027, landed 9 October 2026 (SPILL-INTRANET): sign-in through the intranet, the account feed,
++   the approved resource export and the SPILL training sessions (netlify/actions/spill.mjs; contract:
++   docs/contracts/INTRANET-API.md in the badger-spill repository). Eight of its twelve actions are server-to-server and
++   carry their own lock in netlify/lib/spill-service.mjs. */
++import { spillRoutes } from "../actions/spill.mjs";
+ import crypto from "node:crypto";
+ import { AsyncLocalStorage } from "node:async_hooks";
+ 
+@@ -1014,6 +1019,7 @@ const ROUTES = {
+   ...recognitionRoutes,
+   ...reportRoutes,
+   ...mailRoutes,
++  ...spillRoutes,
+ };
+ 
+ /* The five tiers, in one place, so the router and the check below cannot drift apart.
+@@ -1366,7 +1372,9 @@ async function dispatch(req, context) {
+         const already = await asMaintenance(() => firstReply(idemKey));
+         if (already) return already;
+       }
+-      const res = await route.run({ body, req, context, session, token, setCookie });
++      /* `rawBody` — the exact text read above, for the one kind of action that must check a
++         signature over the bytes it was sent (Badger SPILL's, netlify/lib/spill-service.mjs). */
++      const res = await route.run({ body, req, context, session, token, setCookie, rawBody: text });
+       /* A REFUSAL THE HANDLER ASKED TO HAVE RECORDED. S1, 11 August 2026.
+          `writesSeen()` is zero for a refusal — nothing was written — so the rule above could
+          never produce a row for one, and the most interesting thing that can happen on a

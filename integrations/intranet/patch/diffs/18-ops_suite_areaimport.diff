@@ -1,0 +1,79 @@
+--- a/ops/suite_areaimport.mjs
++++ b/ops/suite_areaimport.mjs
+@@ -355,46 +355,57 @@ const roleCsv = (cell) => `Email,Name,Permission,SPILL role\n${ROLES},Role Holde
+ await post(sup, "adminImportPeople", {
+   csv: `Email,Name,Permission,SPILL role,Starting password\n${ROLES},Role Holder,member,Student Supporter,${ROLES_PW}\n`, apply: true });
+ const rolesOf = async () => ((((await post(sup, "adminPerson", { username: ROLES })) || {}).person || {}).profile || {}).spillRole || "";
+-check("a person starts with one role", (await rolesOf()) === "Student Supporter", await rolesOf());
++/* THE SIX ROLES, his ruling of 9 October 2026. Every value below is a role's own name or a spelling
++   store.mjs reads as one — "Student Supporter" is how every record saved before that date spells
++   SPILL Student Supporter — and the general "Coordinator" is no role at all. */
++const SS = "SPILL Student Supporter", RC = "SPILL Response Coordinator";
++check("a person starts with one role, stored under its new name", (await rolesOf()) === SS, await rolesOf());
+ await post(sup, "adminSavePerson", { username: ROLES, fields: { spillRole: "Response Coordinator; student supporter" } });
+-check("the editor's set holds both, in the roster's order", (await rolesOf()) === "Student Supporter, Response Coordinator", await rolesOf());
++check("the editor's set holds both, in the roster's order", (await rolesOf()) === `${RC}, ${SS}`, await rolesOf());
+ await post(sup, "adminSavePerson", { username: ROLES, fields: { pronouns: "Ze/Zir" } });
+-check("an unrelated save keeps both", (await rolesOf()) === "Student Supporter, Response Coordinator", await rolesOf());
++check("an unrelated save keeps both", (await rolesOf()) === `${RC}, ${SS}`, await rolesOf());
+ const oneDry = await post(sup, "adminImportPeople", { csv: roleCsv("Student Supporter"), apply: false });
+-check("a single-role file changes nothing: it adds, it never erases", rowFor(oneDry, ROLES).state === "nochange",
++check("a single-role file in the old spelling changes nothing: it adds, it never erases", rowFor(oneDry, ROLES).state === "nochange",
+   JSON.stringify(rowFor(oneDry, ROLES).diff));
+-const rplDry = await post(sup, "adminImportPeople", { csv: roleCsv("Student Supporter"), apply: false, spillMode: "replace" });
++const rplDry = await post(sup, "adminImportPeople", { csv: roleCsv(SS), apply: false, spillMode: "replace" });
+ const rplD = (rowFor(rplDry, ROLES).diff || []).find((d) => d.removes) || {};
+-check("replace mode's preview names the role it would remove", JSON.stringify(rplD.removes) === '["Response Coordinator"]', JSON.stringify(rplD));
+-const addDry = await post(sup, "adminImportPeople", { csv: roleCsv("Coordinator"), apply: false });
++check("replace mode's preview names the role it would remove", JSON.stringify(rplD.removes) === JSON.stringify([RC]), JSON.stringify(rplD));
++const addDry = await post(sup, "adminImportPeople", { csv: roleCsv("SPILL Operations Coordinator"), apply: false });
+ const addD = (rowFor(addDry, ROLES).diff || []).find((d) => d.adds) || {};
+ check("add mode's preview names the role it would add, and removes none",
+-  JSON.stringify(addD.adds) === '["Coordinator"]' && !(addD.removes || []).length, JSON.stringify(addD));
++  JSON.stringify(addD.adds) === '["SPILL Operations Coordinator"]' && !(addD.removes || []).length, JSON.stringify(addD));
++const genDry = await post(sup, "adminImportPeople", { csv: roleCsv("Coordinator"), apply: false });
++check("the general Coordinator is no SPILL role: a file naming it changes nothing and says so",
++  rowFor(genDry, ROLES).state === "nochange" && /is not a SPILL role/.test(JSON.stringify(rowFor(genDry, ROLES).tidied || [])),
++  JSON.stringify(rowFor(genDry, ROLES)).slice(0, 300));
+ await post(sup, "adminImportPeople", { csv: roleCsv("Student Supporter"), apply: true });
+-check("…and applying the single-role file keeps both", (await rolesOf()) === "Student Supporter, Response Coordinator", await rolesOf());
++check("…and applying the single-role file keeps both", (await rolesOf()) === `${RC}, ${SS}`, await rolesOf());
+ const expRow = (((await post(sup, "adminRosterExport", {})).rows) || []).find((r) => r.username === ROLES) || {};
+-check("the roster export carries both", expRow.spillRole === "Student Supporter, Response Coordinator", JSON.stringify(expRow.spillRole));
++check("the roster export carries both", expRow.spillRole === `${RC}, ${SS}`, JSON.stringify(expRow.spillRole));
+ check("roles.add adds one and keeps the rest",
+-  (await post(sup, "adminSavePerson", { username: ROLES, roles: { spillRole: { add: ["Coordinator"] } } })).ok
+-  && (await rolesOf()) === "Student Supporter, Coordinator, Response Coordinator", await rolesOf());
+-check("roles.remove removes only that one",
+-  (await post(sup, "adminSavePerson", { username: ROLES, roles: { spillRole: { remove: ["Coordinator"] } } })).ok
+-  && (await rolesOf()) === "Student Supporter, Response Coordinator", await rolesOf());
++  (await post(sup, "adminSavePerson", { username: ROLES, roles: { spillRole: { add: ["SPILL Operations Coordinator"] } } })).ok
++  && (await rolesOf()) === `SPILL Operations Coordinator, ${RC}, ${SS}`, await rolesOf());
++check("roles.remove removes only that one, named the short way",
++  (await post(sup, "adminSavePerson", { username: ROLES, roles: { spillRole: { remove: ["Operations Coordinator"] } } })).ok
++  && (await rolesOf()) === `${RC}, ${SS}`, await rolesOf());
+ const badRole = await post(sup, "adminSavePerson", { username: ROLES, roles: { spillRole: { add: ["Wizard"] } } });
+ check("an unknown role is refused in words", !badRole.ok && /SPILL role/.test(badRole.error || ""), badRole.error);
++const genRole = await post(sup, "adminSavePerson", { username: ROLES, roles: { spillRole: { add: ["Coordinator"] } } });
++check("…and so is the general Coordinator, which names no role", !genRole.ok && /SPILL role/.test(genRole.error || "")
++  && (await rolesOf()) === `${RC}, ${SS}`, genRole.error);
+ const dirTry = await post(dir, "adminSavePerson", { username: ROLES, roles: { spillRole: { remove: ["Response Coordinator"] } } });
+ check("who may assign a role has not changed: a director's roles.remove is named back, not applied",
+-  (dirTry.ignored || []).length === 1 && (await rolesOf()) === "Student Supporter, Response Coordinator", JSON.stringify(dirTry));
++  (dirTry.ignored || []).length === 1 && (await rolesOf()) === `${RC}, ${SS}`, JSON.stringify(dirTry));
+ const OLD = "roles-old@wisc.edu";
+-await post(sup, "adminImportPeople", { csv: `Email,Name,Permission,SPILL role\n${OLD},Role Holder Old,member,Coordinator\n`, apply: true });
++await post(sup, "adminImportPeople", { csv: `Email,Name,Permission,SPILL role\n${OLD},Role Holder Old,member,Technical Coordinator\n`, apply: true });
+ await post(sup, "adminMergePeople", { keep: ROLES, absorb: OLD });
+-check("a merge keeps both accounts' roles", (await rolesOf()) === "Student Supporter, Coordinator, Response Coordinator", await rolesOf());
++check("a merge keeps both accounts' roles", (await rolesOf()) === `${RC}, SPILL Technical Coordinator, ${SS}`, await rolesOf());
+ const hist = ((await post(sup, "adminEdits", { what: "adminSavePerson", limit: 50 })).edits || []).filter((e) => e.target === ROLES);
+ check("a history row's before and after name the same fields",
+   hist.length > 0 && hist.every((e) => JSON.stringify(Object.keys(e.prev || {}).sort()) === JSON.stringify(Object.keys(e.next || {}).sort())),
+   JSON.stringify(hist.map((e) => [e.prev, e.next])).slice(0, 300));
+ check("…and carries the person's name for the sentence", hist.some((e) => e.target_name === "Role Holder"), JSON.stringify(hist.map((e) => e.target_name)));
+-await post(sup, "adminSavePerson", { username: ROLES, roles: { spillRole: { remove: ["Student Supporter", "Coordinator"] } } });
++await post(sup, "adminSavePerson", { username: ROLES, roles: { spillRole: { remove: ["Student Supporter", "Technical Coordinator"] } } });
+ const holder = jarFor();
+ check("the person signs in", (await post(holder, "login", { username: ROLES, password: ROLES_PW })).ok === true);
+ check("access follows the role that is left: the Response Coordinator's desk opens", (await post(holder, "spillDesk", {})).ok === true);

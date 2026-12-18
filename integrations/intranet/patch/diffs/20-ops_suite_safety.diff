@@ -1,0 +1,38 @@
+--- a/ops/suite_safety.mjs
++++ b/ops/suite_safety.mjs
+@@ -134,7 +134,7 @@ await makeAccount({ username: SRC, name: "Sam Coordinator", password: SRC_PW,
+                     spillRole: "Response Coordinator" });
+ const seat = await api("adminPerson", { username: SRC });
+ check("a super admin can put somebody in the SPILL Response Coordinator seat",
+-      seat && seat.ok === true && ((seat.person || {}).profile || {}).spillRole === "Response Coordinator",
++      seat && seat.ok === true && ((seat.person || {}).profile || {}).spillRole === "SPILL Response Coordinator",
+       JSON.stringify(seat).slice(0, 240));
+ 
+ const superDesk = await api("spillDesk", {});
+@@ -1076,7 +1076,7 @@ check("a super admin can put somebody in the seat through the same screen",
+       JSON.stringify(sdSuperSets).slice(0, 240));
+ const sdSuperAfter = await api("adminPerson", { username: SPILLDIR });
+ check("…and it is stored",
+-      ((((sdSuperAfter || {}).person || {}).profile || {}).spillRole) === "Response Coordinator",
++      ((((sdSuperAfter || {}).person || {}).profile || {}).spillRole) === "SPILL Response Coordinator",
+       JSON.stringify(((sdSuperAfter || {}).person || {}).profile || {}).slice(0, 200));
+ 
+ /* AND THE PEOPLE PANE KEEPS WORKING FOR A DIRECTOR. The pane posts the whole record back, so
+@@ -1105,7 +1105,7 @@ check("a director cannot clear somebody's SPILL role either",
+ await signIn(SUPER, SUPER_PW);
+ const stillSet = await api("adminPerson", { username: SPILLDIR });
+ check("…and the seat is still theirs",
+-      ((((stillSet || {}).person || {}).profile || {}).spillRole) === "Response Coordinator",
++      ((((stillSet || {}).person || {}).profile || {}).spillRole) === "SPILL Response Coordinator",
+       JSON.stringify(((stillSet || {}).person || {}).profile || {}).slice(0, 200));
+ 
+ /* THE ROSTER IMPORT OBEYS THE SAME RULE, because it is the other writer of this column and a
+@@ -1133,7 +1133,7 @@ const sdImpBySuper = await api("adminImportPeople", {
+ const impSuperAfter = await api("adminPerson", { username: SPILLTGT });
+ check("a super admin's upload still sets a SPILL role",
+       sdImpBySuper && sdImpBySuper.ok === true
+-        && ((((impSuperAfter || {}).person || {}).profile || {}).spillRole) === "Student Supporter",
++        && ((((impSuperAfter || {}).person || {}).profile || {}).spillRole) === "SPILL Student Supporter",
+       JSON.stringify(((impSuperAfter || {}).person || {}).profile || {}).slice(0, 200));
+ 
+ /* AND AN ORDINARY FIELD IS UNTOUCHED BY ALL OF THIS. A guard that skipped every field on a

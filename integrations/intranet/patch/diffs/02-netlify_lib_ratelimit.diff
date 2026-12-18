@@ -1,0 +1,27 @@
+--- a/netlify/lib/ratelimit.mjs
++++ b/netlify/lib/ratelimit.mjs
+@@ -117,6 +117,11 @@ export function assertRateExemptions(routes) {
+   return ALWAYS.size;
+ }
+ 
++/* The Badger SPILL server-to-server actions (netlify/actions/spill.mjs), metered in their own bucket by
++   checkRate() below. A list of buckets, not of exemptions: none of these is ever let through unmetered. */
++const SPILL_SERVER_ACTIONS = new Set(["spillSsoToken", "spillAccountStatus", "spillAccountFeed",
++  "spillReadinessUpdate", "spillResourceExport", "spillTrainingEvents", "spillApplicantAccount", "spillAccountSetupLink"]);
++
+ /* ---------- THE SIGN-IN FLOOD CEILING ----------
+  *
+  * SEC-002, 3 September 2026. `login` is on ALWAYS above and stays there: a SPENDING guard that
+@@ -216,7 +221,11 @@ export async function checkRate({ action, username, ip }) {
+      because `__mail` is the newsletter feeder's. Still counted against `__site`. */
+   const who = username || (String(action || "") === "cspReport" ? "__csp"
+     : String(action || "") === "ingestNewsletter" ? "__mail"
+-    : String(action || "") === "mailTransport" ? "__send" : "anon");
++    : String(action || "") === "mailTransport" ? "__send"
++    /* BADGER SPILL'S SERVER — its signed calls arrive with no session from one egress address, and
++       must neither spend nor be spent by the budget signed-out members share. Its own bucket, still
++       counted against `__site`. `spillSsoAuthorize` is not here: it carries a member's session. */
++    : SPILL_SERVER_ACTIONS.has(String(action || "")) ? "__spill" : "anon");
+   const anon = !username;
+   const day = dayKey(), minute = minuteKey();
+ 

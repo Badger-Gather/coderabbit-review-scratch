@@ -1,0 +1,12 @@
+--- a/netlify/lib/editlog.mjs
++++ b/netlify/lib/editlog.mjs
+@@ -299,6 +299,9 @@ export const LABEL = {
+   adminMailSend: "Emails approved to send",
+   adminMailSet: "Emails removed, restored or held",
+   adminMailTest: "A test email to themselves",
++  /* SPILL-INTRANET, 9 October 2026 — which resources Badger SPILL may recommend (netlify/actions/spill.mjs). The derived
++     label would read "Save spill publication", the code's word for it. */
++  adminSaveSpillPublication: "Badger SPILL resource list",
+ };
+ 
+ /* "adminSaveEventTaxonomies" -> "Save event taxonomies". Only used when LABEL has no entry,

@@ -1,0 +1,15 @@
+--- a/tools/precommit_check.py
++++ b/tools/precommit_check.py
+@@ -108,6 +108,12 @@ ALLOW_PATHS = (
+     # file, 28 Aug 2026.
+     "_run/db-to-git-20260828/apply.mjs",
+     "netlify/lib/builtin-content.mjs",
++    # The server's generated copy of the resource library (SPILL-INTRANET, 9 Oct 2026), written by
++    # netlify/lib/derive-builtin-resources.mjs from repo/modules/resources.json, which is allowed
++    # above. Badger SPILL's resource export answers from it. It carries the published office
++    # contacts that file already ships and no other address: seven, each matched against
++    # resources.json and ops/resource-addresses.json on 9 Oct 2026. Named as a FILE.
++    "netlify/lib/builtin-resources.mjs",
+     "netlify/lib/fields.mjs",
+     # Two site scripts that carry the address format in their own documentation.
+     "repo/scripts/resolve_where.mjs",

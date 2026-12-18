@@ -1,0 +1,59 @@
+--- a/ops/suite_matrix.mjs
++++ b/ops/suite_matrix.mjs
+@@ -49,6 +49,8 @@
+ import fs from "node:fs";
+ import path from "node:path";
+ import url from "node:url";
++import crypto from "node:crypto";
++import { signatureBase } from "../netlify/lib/spill-service.mjs";
+ 
+ const HERE = path.dirname(url.fileURLToPath(import.meta.url));
+ const SITE = process.env.SITE || "http://127.0.0.1:8888";
+@@ -135,7 +137,32 @@ const BODIES = {
+      in the change history. */
+   mailTransport: { key: process.env.MAIL_TRANSPORT_KEY || fx.MAIL_TRANSPORT_KEY, op: "check" },
+   adminSaveArea: { area: AREA },
++  /* BADGER SPILL (netlify/actions/spill.mjs). Eight of its actions are locked by a request SIGNATURE,
++     not a body key, so post() below signs them with the rig's key (ops/fixtures/demo-account.json), and
++     the first six bodies give real answers that write nothing: a code that does not exist, an empty
++     subject list, a feed cursor past the end, no updates, and two exports (reads). The sign-in step and
++     the two director actions answer their own refusals to an empty body — "isn't set up", and a stale
++     version — which are real answers from the real handlers, not the router's. */
++  spillSsoToken: { client: "badger-spill", code: "matrix-no-such-code", verifier: "m".repeat(43), redirect: "http://127.0.0.1/never" },
++  spillAccountStatus: { subjects: [] },
++  spillAccountFeed: { since: "9999-12-31T23:59:59.999999Z|p:~", limit: 1 },
++  spillReadinessUpdate: { updates: [] },
++  spillResourceExport: { since: "matrix" },
++  spillTrainingEvents: { since: "matrix" },
++  /* An address that is not one (refused before anything is read), a subject nobody has, and a set-up
++     token that was never issued: three real refusals that write nothing. */
++  spillApplicantAccount: { email: "not an address" },
++  spillAccountSetupLink: { sub: "sub_matrix_nobody" },
++  spillAccountSetup: { token: "m".repeat(43) },
+ };
++const SPILL_SIGNED = new Set(["spillSsoToken", "spillAccountStatus", "spillAccountFeed", "spillReadinessUpdate", "spillResourceExport", "spillTrainingEvents",
++  "spillApplicantAccount", "spillAccountSetupLink"]);
++function spillSignature(raw) {
++  const ts = String(Math.floor(Date.now() / 1000));
++  const nonce = crypto.randomBytes(16).toString("base64url");
++  const sig = crypto.createHmac("sha256", fx.SPILL_SERVICE_SECRET).update(signatureBase(ts, nonce, "POST", "/api", raw)).digest("base64url");
++  return { "x-spill-key-id": fx.SPILL_SERVICE_KEY_ID, "x-spill-timestamp": ts, "x-spill-nonce": nonce, "x-spill-signature": sig };
++}
+ 
+ /* `forget` ends the session it is called with. It is a public action and belongs in the grid;
+    the cookie simply has to be re-established afterwards or every cell below it measures a
+@@ -148,10 +175,12 @@ const LIMITED = [];
+ 
+ async function post(action, body, cookie) {
+   REQUESTS++;
++  const raw = JSON.stringify({ action, ...body });
+   const res = await fetch(`${SITE}/api`, {
+     method: "POST",
+-    headers: { "content-type": "application/json", ...(cookie ? { cookie } : {}) },
+-    body: JSON.stringify({ action, ...body }),
++    headers: { "content-type": "application/json", ...(cookie ? { cookie } : {}),
++               ...(SPILL_SIGNED.has(action) ? spillSignature(raw) : {}) },
++    body: raw,
+   });
+   const set = res.headers.get("set-cookie") || "";
+   const out = await res.json();

@@ -1,0 +1,20 @@
+--- a/ops/dev.mjs
++++ b/ops/dev.mjs
+@@ -39,6 +39,17 @@ process.env.NEWSLETTER_INGEST_KEY = process.env.NEWSLETTER_INGEST_KEY || "local-
+ /* The email sender's key on the rig (WELCOME-EMAIL), so ops/suite_matrix.mjs and ops/suite_mail.mjs can reach
+    mailTransport. Local, like the two above; the live value is a Netlify variable and nowhere else. */
+ process.env.MAIL_TRANSPORT_KEY = process.env.MAIL_TRANSPORT_KEY || "local-send-key";
++/* Badger SPILL's three on the rig (netlify/lib/spill-service.mjs), so ops/suite_matrix.mjs can reach
++   the signed actions and a local Badger SPILL can sign in through this rig. Local constants like the
++   three above, read from ops/fixtures/demo-account.json; the live values are Netlify variables only. */
++{
++  const fx = JSON.parse(fs.readFileSync(path.join(HERE, "fixtures", "demo-account.json"), "utf8"));
++  process.env.SPILL_SERVICE_KEYS = process.env.SPILL_SERVICE_KEYS ||
++    JSON.stringify({ [fx.SPILL_SERVICE_KEY_ID]: { secret: fx.SPILL_SERVICE_SECRET } });
++  process.env.SPILL_SSO_SECRET = process.env.SPILL_SSO_SECRET || fx.SPILL_SSO_SECRET;
++  process.env.SPILL_SSO_CLIENTS = process.env.SPILL_SSO_CLIENTS ||
++    JSON.stringify({ "badger-spill": { redirect: ["http://localhost:8888/api/auth/callback", "http://127.0.0.1:8888/api/auth/callback"] } });
++}
+ 
+ console.log("building the pages…");
+ execFileSync("node", [path.join(HERE, "build_public.mjs")], { stdio: "inherit" });

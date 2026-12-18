@@ -1,0 +1,1476 @@
+{
+  "when": "2026-12-07T02:16:32.222Z",
+  "engine": "pa11y (HTML_CodeSniffer), WCAG2AA",
+  "base": "http://localhost:8931",
+  "pages": [
+    {
+      "page": "home",
+      "target": "/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        },
+        {
+          "code": "WCAG2AA.Principle1.Guideline1_3.1_3_1.H42.2",
+          "type": "error",
+          "message": "Heading tag found with no content. Text that is not intended as a heading should not be marked up with heading tags.",
+          "selector": "#panel-title",
+          "context": "<h2 id=\"panel-title\"></h2>"
+        },
+        {
+          "code": "WCAG2AA.Principle4.Guideline4_1.4_1_2.H91.Button.Name",
+          "type": "error",
+          "message": "This button element does not have a name available to an accessibility API. Valid names are: title , element content, aria-label , aria-labelledby .",
+          "selector": "#signin-pop-dev > dialog > div:nth-child(1) > button",
+          "context": "<button type=\"button\" class=\"icon-btn\" aria-label=\"\"><svg data-i=\"close\" aria-hidden...</button>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "home-announcement",
+      "target": "/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        },
+        {
+          "code": "WCAG2AA.Principle1.Guideline1_3.1_3_1.H42.2",
+          "type": "error",
+          "message": "Heading tag found with no content. Text that is not intended as a heading should not be marked up with heading tags.",
+          "selector": "#panel-title",
+          "context": "<h2 id=\"panel-title\"></h2>"
+        },
+        {
+          "code": "WCAG2AA.Principle4.Guideline4_1.4_1_2.H91.Button.Name",
+          "type": "error",
+          "message": "This button element does not have a name available to an accessibility API. Valid names are: title , element content, aria-label , aria-labelledby .",
+          "selector": "#signin-pop-dev > dialog > div:nth-child(1) > button",
+          "context": "<button type=\"button\" class=\"icon-btn\" aria-label=\"\"><svg data-i=\"close\" aria-hidden...</button>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-how-it-works",
+      "target": "/how-it-works/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-confidentiality",
+      "target": "/confidentiality/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-testimonials",
+      "target": "/testimonials/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-resources",
+      "target": "/resources/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-explore",
+      "target": "/explore/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-get-involved",
+      "target": "/get-involved/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-about",
+      "target": "/about/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-history",
+      "target": "/history/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-alumni",
+      "target": "/alumni/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-changelog",
+      "target": "/changelog/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-privacy",
+      "target": "/privacy/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-terms",
+      "target": "/terms/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-accessibility",
+      "target": "/accessibility/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-testimonials-all",
+      "target": "/testimonials/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "portal-signin",
+      "target": "/portal/#/signin",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        },
+        {
+          "code": "WCAG2AA.Principle1.Guideline1_3.1_3_1.H42.2",
+          "type": "error",
+          "message": "Heading tag found with no content. Text that is not intended as a heading should not be marked up with heading tags.",
+          "selector": "#panel-title",
+          "context": "<h2 id=\"panel-title\"></h2>"
+        },
+        {
+          "code": "WCAG2AA.Principle4.Guideline4_1.4_1_2.H91.Button.Name",
+          "type": "error",
+          "message": "This button element does not have a name available to an accessibility API. Valid names are: title , element content, aria-label , aria-labelledby .",
+          "selector": "#signin-pop-dev > dialog > div:nth-child(1) > button",
+          "context": "<button type=\"button\" class=\"icon-btn\" aria-label=\"\"><svg data-i=\"close\" aria-hidden...</button>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "portal-set-password",
+      "target": "/portal/#/set-password",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 1
+    },
+    {
+      "page": "portal-local-resources",
+      "target": "/portal/#/local-resources",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 25
+    },
+    {
+      "page": "portal-training-sessions",
+      "target": "/portal/#/training-sessions",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 21
+    },
+    {
+      "page": "page-recruitment-question",
+      "target": "/get-involved/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-recruitment-group",
+      "target": "/get-involved/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "page-training-joined",
+      "target": "/get-involved/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "response-invalid",
+      "target": "/response/#t=not-a-real-token-for-the-accessibility-scan-0000",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "response-sample",
+      "target": "/response/?edit=1",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\" data-edit-key=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "portal-home-supporter",
+      "target": "/portal/#/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 16
+    },
+    {
+      "page": "portal-assignments",
+      "target": "/portal/#/assignments",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 15
+    },
+    {
+      "page": "portal-practice-trainee",
+      "target": "/portal/#/practice",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 16
+    },
+    {
+      "page": "portal-queue",
+      "target": "/portal/#/queue?tab=active",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 32
+    },
+    {
+      "page": "portal-triage",
+      "target": "/portal/#/triage",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 24
+    },
+    {
+      "page": "portal-practice-send",
+      "target": "/portal/#/practice-send",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 26
+    },
+    {
+      "page": "portal-membership",
+      "target": "/portal/#/membership",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 44
+    },
+    {
+      "page": "portal-recruitment-membership",
+      "target": "/portal/#/membership?tab=recruitment",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 33
+    },
+    {
+      "page": "portal-recruitment-director",
+      "target": "/portal/#/membership?tab=recruitment",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 37
+    },
+    {
+      "page": "portal-ops-recruitment",
+      "target": "/portal/#/ops/recruitment",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 28
+    },
+    {
+      "page": "portal-recruitment-contact-options",
+      "target": "/portal/#/ops/recruitment",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 31
+    },
+    {
+      "page": "portal-recruitment-contact-cadence",
+      "target": "/portal/#/ops/recruitment",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 31
+    },
+    {
+      "page": "portal-recruitment-contact-review",
+      "target": "/portal/#/ops/recruitment",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 31
+    },
+    {
+      "page": "portal-recruitment-contact-reason",
+      "target": "/portal/#/ops/recruitment",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 31
+    },
+    {
+      "page": "portal-recruitment-availability-review",
+      "target": "/portal/#/ops/recruitment",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 31
+    },
+    {
+      "page": "portal-recruitment-approval-templates",
+      "target": "/portal/#/ops/recruitment",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 31
+    },
+    {
+      "page": "portal-recruitment-approval-reason",
+      "target": "/portal/#/ops/recruitment",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 31
+    },
+    {
+      "page": "portal-leadership",
+      "target": "/portal/#/leadership",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 30
+    },
+    {
+      "page": "portal-purge",
+      "target": "/portal/#/purge",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 23
+    },
+    {
+      "page": "portal-editor-site",
+      "target": "/portal/#/content?tab=site",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 27
+    },
+    {
+      "page": "portal-editor-theme",
+      "target": "/portal/#/content?tab=theme",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 27
+    },
+    {
+      "page": "portal-editor-email",
+      "target": "/portal/#/content?tab=email",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 93
+    },
+    {
+      "page": "portal-ops",
+      "target": "/portal/#/ops",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 25
+    },
+    {
+      "page": "portal-ops-health",
+      "target": "/portal/#/ops/health",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 24
+    },
+    {
+      "page": "portal-mail",
+      "target": "/portal/#/mail",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle3.Guideline3_2.3_2_2.H32.2",
+          "type": "error",
+          "message": "This form does not contain a submit button, which creates issues for those who cannot submit the form using the keyboard. Submit buttons are INPUT elements with type attribute \"submit\" or \"image\", or BUTTON elements with type \"submit\" or omitted/invalid.",
+          "selector": "#main > form",
+          "context": "<form role=\"search\" aria-label=\"Find an Email by Its ID\" class=\"list-bar queue-bar\"><span class=\"search-box\"><span ...</form>"
+        },
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 17
+    },
+    {
+      "page": "portal-mail-sent",
+      "target": "/portal/#/mail",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle3.Guideline3_2.3_2_2.H32.2",
+          "type": "error",
+          "message": "This form does not contain a submit button, which creates issues for those who cannot submit the form using the keyboard. Submit buttons are INPUT elements with type attribute \"submit\" or \"image\", or BUTTON elements with type \"submit\" or omitted/invalid.",
+          "selector": "#main > form",
+          "context": "<form role=\"search\" aria-label=\"Find an Email by Its ID\" class=\"list-bar queue-bar\"><span class=\"search-box\"><span ...</form>"
+        },
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 17
+    },
+    {
+      "page": "portal-announcements-editor",
+      "target": "/portal/#/ops/announcements",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 23
+    },
+    {
+      "page": "portal-announcements",
+      "target": "/portal/#/announcements",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 15
+    },
+    {
+      "page": "portal-go-menu",
+      "target": "/portal/#/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 17
+    },
+    {
+      "page": "portal-more-help",
+      "target": "/portal/#/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 17
+    },
+    {
+      "page": "portal-ops-roles",
+      "target": "/portal/#/ops/roles",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle1.Guideline1_3.1_3_1.H43.HeadersRequired",
+          "type": "error",
+          "message": "The relationship between td elements and their associated th elements is not defined. As this table has multiple levels of th elements, you must use the headers attribute on td elements.",
+          "selector": "#main > section:nth-child(5) > div:nth-child(5) > div:nth-child(4) > table",
+          "context": "<table class=\"perm-matrix\"><caption class=\"visually-hidden...</table>"
+        },
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 23
+    },
+    {
+      "page": "portal-ops-roles-person",
+      "target": "/portal/#/ops/roles",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle1.Guideline1_3.1_3_1.H43.HeadersRequired",
+          "type": "error",
+          "message": "The relationship between td elements and their associated th elements is not defined. As this table has multiple levels of th elements, you must use the headers attribute on td elements.",
+          "selector": "#main > section:nth-child(5) > div:nth-child(5) > div:nth-child(4) > table",
+          "context": "<table class=\"perm-matrix\"><caption class=\"visually-hidden...</table>"
+        },
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 23
+    },
+    {
+      "page": "portal-ops-roles-who",
+      "target": "/portal/#/ops/roles?find=who&cap=case.queue",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle1.Guideline1_3.1_3_1.H43.HeadersRequired",
+          "type": "error",
+          "message": "The relationship between td elements and their associated th elements is not defined. As this table has multiple levels of th elements, you must use the headers attribute on td elements.",
+          "selector": "#main > section:nth-child(5) > div:nth-child(5) > div:nth-child(4) > table",
+          "context": "<table class=\"perm-matrix\"><caption class=\"visually-hidden...</table>"
+        },
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 23
+    },
+    {
+      "page": "portal-ops-roles-refused",
+      "target": "/portal/#/ops/roles?find=refused",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle1.Guideline1_3.1_3_1.H43.HeadersRequired",
+          "type": "error",
+          "message": "The relationship between td elements and their associated th elements is not defined. As this table has multiple levels of th elements, you must use the headers attribute on td elements.",
+          "selector": "#main > section:nth-child(5) > div:nth-child(5) > div:nth-child(4) > table",
+          "context": "<table class=\"perm-matrix\"><caption class=\"visually-hidden...</table>"
+        },
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 23
+    },
+    {
+      "page": "portal-ops-settings",
+      "target": "/portal/#/ops/settings",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 25
+    },
+    {
+      "page": "portal-setup",
+      "target": "/portal/#/setup",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 16
+    },
+    {
+      "page": "portal-ops-settings-wizard",
+      "target": "/portal/#/ops/settings",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 25
+    },
+    {
+      "page": "portal-roster-wizard",
+      "target": "/portal/#/membership",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 33
+    },
+    {
+      "page": "apply",
+      "target": "/apply/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "status",
+      "target": "/status/",
+      "issues": [],
+      "routeLinks": 0
+    },
+    {
+      "page": "apply-session-step",
+      "target": "/apply/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "apply-last-step",
+      "target": "/apply/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "join-invalid",
+      "target": "/join/#t=not-a-real-token-for-the-accessibility-scan-0000",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "html > body > footer > div > nav > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 0
+    },
+    {
+      "page": "portal-applicants",
+      "target": "/portal/#/applicants?tab=overview",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 31
+    },
+    {
+      "page": "portal-applicants-checkin",
+      "target": "/portal/#/applicants?tab=checkin",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 31
+    },
+    {
+      "page": "portal-applicants-answers",
+      "target": "/portal/#/applicants?tab=responses",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 31
+    },
+    {
+      "page": "portal-myforms",
+      "target": "/portal/#/myforms",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 19
+    },
+    {
+      "page": "portal-myform",
+      "target": "/portal/#/myforms/topic_form",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 16
+    },
+    {
+      "page": "portal-editor-forms",
+      "target": "/portal/#/content?tab=forms",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 27
+    },
+    {
+      "page": "portal-editor-forms-preview",
+      "target": "/portal/#/content?tab=forms",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 27
+    },
+    {
+      "page": "portal-editor-forms-sent",
+      "target": "/portal/#/content?tab=forms",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 27
+    },
+    {
+      "page": "portal-today",
+      "target": "/portal/#/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 23
+    },
+    {
+      "page": "portal-today-waiting",
+      "target": "/portal/#/?show=waiting",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 22
+    },
+    {
+      "page": "portal-updates",
+      "target": "/portal/#/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 22
+    },
+    {
+      "page": "portal-search",
+      "target": "/portal/#/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 22
+    },
+    {
+      "page": "portal-more",
+      "target": "/portal/#/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 22
+    },
+    {
+      "page": "portal-account",
+      "target": "/portal/#/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 22
+    },
+    {
+      "page": "portal-tour",
+      "target": "/portal/#/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 23
+    },
+    {
+      "page": "portal-people",
+      "target": "/portal/#/people",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 32
+    },
+    {
+      "page": "portal-directory",
+      "target": "/portal/#/directory",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 17
+    },
+    {
+      "page": "portal-coverage",
+      "target": "/portal/#/coverage",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 26
+    },
+    {
+      "page": "portal-ops-signins",
+      "target": "/portal/#/ops/signins",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 136
+    },
+    {
+      "page": "portal-applicants-imported",
+      "target": "/portal/#/applicants?imported=1",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle3.Guideline3_2.3_2_2.H32.2",
+          "type": "error",
+          "message": "This form does not contain a submit button, which creates issues for those who cannot submit the form using the keyboard. Submit buttons are INPUT elements with type attribute \"submit\" or \"image\", or BUTTON elements with type \"submit\" or omitted/invalid.",
+          "selector": "#main > form",
+          "context": "<form role=\"search\" aria-label=\"All\" class=\"list-bar\"><span class=\"search-box\"><span ...</form>"
+        },
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 31
+    },
+    {
+      "page": "portal-reminders",
+      "target": "/portal/#/reminders",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 27
+    },
+    {
+      "page": "portal-held",
+      "target": "/portal/#/held",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle3.Guideline3_2.3_2_2.H32.2",
+          "type": "error",
+          "message": "This form does not contain a submit button, which creates issues for those who cannot submit the form using the keyboard. Submit buttons are INPUT elements with type attribute \"submit\" or \"image\", or BUTTON elements with type \"submit\" or omitted/invalid.",
+          "selector": "#main > form",
+          "context": "<form role=\"search\" aria-label=\"Find an Email by Its ID\" class=\"list-bar queue-bar\"><span class=\"search-box\"><span ...</form>"
+        },
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 24
+    },
+    {
+      "page": "portal-practice-review",
+      "target": "/portal/#/practice-review",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 27
+    },
+    {
+      "page": "portal-membership-upload",
+      "target": "/portal/#/membership",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 33
+    },
+    {
+      "page": "portal-queue-more",
+      "target": "/portal/#/queue",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 32
+    },
+    {
+      "page": "portal-today-trainee",
+      "target": "/portal/#/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 13
+    },
+    {
+      "page": "portal-pencil-menu",
+      "target": "/portal/#/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 21
+    },
+    {
+      "page": "home-pencil-menu",
+      "target": "/portal/#/",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 21
+    },
+    {
+      "page": "portal-help-fab",
+      "target": "/portal/#/account",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle4.Guideline4_1.4_1_2.H91.InputFile.Name",
+          "type": "error",
+          "message": "This fileinput element does not have a name available to an accessibility API. Valid names are: label element, title , aria-label , aria-labelledby .",
+          "selector": "#main > section:nth-child(2) > div:nth-child(2) > div:nth-child(2) > div:nth-child(5) > input",
+          "context": "<input type=\"file\" accept=\"image/jpeg,image/png,image/webp,image/heic,image/heif,image/*\" hidden=\"\">"
+        },
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 28
+    },
+    {
+      "page": "portal-subnav-more",
+      "target": "/portal/#/applicants",
+      "issues": [
+        {
+          "code": "WCAG2AA.Principle2.Guideline2_4.2_4_1.G1,G123,G124.NoSuchID",
+          "type": "error",
+          "message": "This link points to a named anchor \"report-bug\" within the document, but no anchor exists with that name.",
+          "selector": "#footer-links > ul > li:nth-child(4) > a",
+          "context": "<a href=\"#report-bug\" data-report-bug=\"\" aria-haspopup=\"dialog\" data-copy=\"home.footer.bug\">Report a Bug</a>"
+        }
+      ],
+      "routeLinks": 44
+    }
+  ]
+}

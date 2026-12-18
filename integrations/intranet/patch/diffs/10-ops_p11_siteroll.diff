@@ -1,0 +1,14 @@
+--- a/ops/p11_siteroll.mjs
++++ b/ops/p11_siteroll.mjs
+@@ -92,6 +92,11 @@ const NOT_A_SITE_STORE = {
+   backup_before_restore:
+     "the whole-site copy a restore saves before it writes — a copy of the site inside the site, " +
+     "and netlify/actions/content.mjs names it once as BACKUP_PREV_KEY",
++  spill_resource_publication:
++    "which resources Badger SPILL may recommend (netlify/actions/spill.mjs, 7 October 2026) — an approval " +
++    "handed to another site, not wording or a list on this one. A site rollback must not silently withdraw " +
++    "or republish what SPILL recommends; the list is changed deliberately, on its own, and every change is " +
++    "in the edit log with the count before and after",
+   event_purge_lastrun:
+     "housekeeping — when the event-image purge last ran",
+   event_purge_lastrun_ms:

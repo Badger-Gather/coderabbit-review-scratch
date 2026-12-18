@@ -1,0 +1,491 @@
+--- a/repo/assets/js/app.js
++++ b/repo/assets/js/app.js
+@@ -2005,7 +2005,8 @@
+     "adminMailQueue": "An announcement email prepared",
+     "adminMailSend": "Emails approved to send",
+     "adminMailSet": "Emails removed, restored or held",
+-    "adminMailTest": "A test email to themselves"
++    "adminMailTest": "A test email to themselves",
++    "adminSaveSpillPublication": "Badger SPILL resource list"
+   };
+   function editLabel(action) {
+     if (EDIT_LABELS[action]) return EDIT_LABELS[action];
+@@ -2450,7 +2451,7 @@
+                             "spill position",
+                             "badger spill"
+                     ],
+-                    "takes": "Blank, or one or more of Student Supporter, Coordinator and Response Coordinator, separated by commas. Set alongside their directorate, not instead of it. Only a Response Coordinator opens the coordinator desk."
++                    "takes": "Blank, or one or more of Associate Director of Badger SPILL, SPILL Membership Coordinator, SPILL Operations Coordinator, SPILL Response Coordinator, SPILL Technical Coordinator and SPILL Student Supporter, separated by commas. Set alongside their directorate, not instead of it. Only a SPILL Response Coordinator opens the coordinator desk; Badger SPILL reads every role and confirms its confidential ones itself."
+             },
+             {
+                     "key": "gssfTitle",
+@@ -2983,12 +2984,21 @@
+      leaving Wellness & Support, and `spillRole` is what says so. The two answer different
+      questions and neither replaces the other.
+      Twin: SPILL_ROLES / spillRoleFromWord / inSpill in netlify/lib/store.mjs. */
+-  var SPILL_ROLES = ["Student Supporter", "Coordinator", "Response Coordinator"];
+-  var SPILL_BY_WORD = { "supporter": "Student Supporter", "student": "Student Supporter",
+-    "src": "Response Coordinator", "response": "Response Coordinator",
+-    "spill response coordinator": "Response Coordinator", "spill coordinator": "Coordinator",
+-    "spill student supporter": "Student Supporter" };
+-  SPILL_ROLES.forEach(function (r) { SPILL_BY_WORD[r.toLowerCase()] = r; });
++  /* THE SIX SPILL ROLES — his ruling of 9 October 2026; twin of the comment on SPILL_ROLES in
++     netlify/lib/store.mjs, which carries the reasoning. Read by name, never by position; Badger
++     SPILL's permission types are its own; the general "Coordinator" names no role. */
++  var SPILL_SUPPORTER = "SPILL Student Supporter", SPILL_RESPONSE = "SPILL Response Coordinator";
++  var SPILL_ROLES = ["Associate Director of Badger SPILL", "SPILL Membership Coordinator",
++    "SPILL Operations Coordinator", SPILL_RESPONSE, "SPILL Technical Coordinator", SPILL_SUPPORTER];
++  var SPILL_BY_WORD = Object.create(null);
++  SPILL_ROLES.forEach(function (r) {
++    SPILL_BY_WORD[r.toLowerCase()] = r;
++    SPILL_BY_WORD[r.toLowerCase().replace(/^spill /, "").replace(/ of badger spill$/, "")] = r;
++  });
++  [["supporter", "student supporter"], ["student", "student supporter"], ["trainee", "student supporter"],
++   ["spill trainee", "student supporter"], ["src", "response coordinator"], ["response", "response coordinator"],
++   ["spill associate director", "associate director"], ["associate director of spill", "associate director"]
++  ].forEach(function (w) { SPILL_BY_WORD[w[0]] = SPILL_BY_WORD[w[1]]; });
+   /* MORE THAN ONE SPILL ROLE — his ruling of 3 October 2026, 23:10, WTB-19. Twin of
+      spillRolesFromWord / spillRoleFromWord / spillRolesOf / hasSpillRole in netlify/lib/store.mjs:
+      one text cell, several roles in the roster's order joined by ", ", and a part nobody
+@@ -3008,7 +3018,19 @@
+     return SPILL_ROLES.filter(function (r) { return seen[r]; });
+   }
+   function spillRoleFromWord(raw) { return (spillRolesFromWord(raw) || []).join(", "); }
+-  function spillRolesOf(p) { return spillRolesFromWord((p && p.spillRole) || "") || []; }
++  /* Twin of spillLabels / spillRolesOf in netlify/lib/store.mjs: a cell's roles in the roster's
++     order, then any part that names none, as written; what a record holds is the roles alone. */
++  function spillLabels(cell) {
++    var held = {}, other = [];
++    String(cell == null ? "" : cell).split(SPILL_SPLIT).forEach(function (part) {
++      var w = part.trim(), r = w ? SPILL_BY_WORD[w.toLowerCase()] : "";
++      if (r) held[r] = 1; else if (w && other.indexOf(w) === -1) other.push(w);
++    });
++    return SPILL_ROLES.filter(function (r) { return held[r]; }).concat(other);
++  }
++  function spillRolesOf(p) {
++    return spillLabels((p && p.spillRole) || "").filter(function (r) { return SPILL_ROLES.indexOf(r) !== -1; });
++  }
+   /* AM7-16 — twin of socialUrlOf in netlify/lib/weburl.mjs: a profile link of one of two kinds, as its own address, or "" */
+   function socialUrlOf(kind, raw) {
+     var t = String(raw == null ? "" : raw).trim();
+@@ -3034,11 +3056,14 @@
+     return SPILL_ROLES.filter(function (r) { return held[r]; }).join(", ");
+   }
+   function spillRolesDiff(was, now) {
+-    var a = spillRolesFromWord(was) || [], b = spillRolesFromWord(now) || [];
++    var a = spillLabels(was), b = spillLabels(now);
+     return { adds: b.filter(function (r) { return a.indexOf(r) === -1; }),
+              removes: a.filter(function (r) { return b.indexOf(r) === -1; }),
+              keeps: a.filter(function (r) { return b.indexOf(r) !== -1; }) };
+   }
++  /* Twin of storedCell in netlify/actions/people.mjs: what a stored cell says when a save or an
++     upload is compared with it, a SPILL role cell read as the roles it holds. */
++  function storedCell(f, prof) { return f.type === "spill" ? spillRoleOf(prof) : String(((prof || {})[f.key]) || ""); }
+   /* ONE CHECKBOX PER ROLE — MR-3, his addendum of 4 October 2026: "Replace single-choice role
+      controls with multi-select controls." Every editor of the SPILL role draws this, and reads
+      it back through spillPickValue, so every editor writes the cell one way: the roles ticked,
+@@ -4935,7 +4960,7 @@
+                         "roleLevel": "Coordinator",
+                         "directorate": "Badger SPILL",
+                         "area": "spill",
+-                        "spillRole": "Coordinator",
++                        "spillRole": "Associate Director of Badger SPILL",
+                         "pronouns": "She/Her",
+                         "minHrs": "8",
+                         "maxHrs": "10",
+@@ -4987,7 +5012,7 @@
+                         "roleLevel": "Coordinator",
+                         "directorate": "Badger SPILL",
+                         "area": "spill",
+-                        "spillRole": "Coordinator",
++                        "spillRole": "SPILL Membership Coordinator",
+                         "pronouns": "She/Her",
+                         "minHrs": "5",
+                         "maxHrs": "7",
+@@ -5013,7 +5038,7 @@
+                         "roleLevel": "Coordinator",
+                         "directorate": "Badger SPILL",
+                         "area": "spill",
+-                        "spillRole": "Coordinator",
++                        "spillRole": "SPILL Operations Coordinator",
+                         "pronouns": "He/Him",
+                         "minHrs": "5",
+                         "maxHrs": "6",
+@@ -5039,7 +5064,7 @@
+                         "roleLevel": "Coordinator",
+                         "directorate": "Badger SPILL",
+                         "area": "spill",
+-                        "spillRole": "Coordinator",
++                        "spillRole": "SPILL Technical Coordinator",
+                         "pronouns": "She/Her",
+                         "minHrs": "5",
+                         "maxHrs": "7",
+@@ -9753,7 +9778,7 @@
+       var me = String(who || "").toLowerCase();
+       return Object.keys(s.users).filter(function (k) { return s.users[k].active && (full || k === me || !mockIsTest(s, k)); }).map(function (k) {
+         var r = s.users[k];
+-        return { name: shownName(r.name), rosterName: rosterNameOf(r.name), email: k, title: r.profile.internalTitle, directorate: r.profile.directorate, roleLevel: r.profile.roleLevel, memberType: r.profile.memberType || "", area: r.profile.area || "", spillRole: r.profile.spillRole || "", pronouns: r.profile.pronouns, expectedGrad: r.profile.expectedGrad || "", minHours: r.profile.minHrs || r.profile.minHours || "", maxHours: r.profile.maxHrs || r.profile.maxHours || "", psg: r.profile.psgSlot || "", peerFacilitator: r.profile.peerFacilitator || "", bio: r.profile.bio || "", majors: r.profile.majors || "",
++        return { name: shownName(r.name), rosterName: rosterNameOf(r.name), email: k, title: r.profile.internalTitle, directorate: r.profile.directorate, roleLevel: r.profile.roleLevel, memberType: r.profile.memberType || "", area: r.profile.area || "", spillRole: spillRoleOf(r.profile), pronouns: r.profile.pronouns, expectedGrad: r.profile.expectedGrad || "", minHours: r.profile.minHrs || r.profile.minHours || "", maxHours: r.profile.maxHrs || r.profile.maxHours || "", psg: r.profile.psgSlot || "", peerFacilitator: r.profile.peerFacilitator || "", bio: r.profile.bio || "", majors: r.profile.majors || "",
+                  instagram: socialUrlOf("instagram", r.profile.instagram), linkedin: socialUrlOf("linkedin", r.profile.linkedin), photo: s.photos[k] || "" };
+       }).map(function (row) {
+         if (full && mockIsTest(s, row.email)) row.test = true;   /* AM7-2 — labelled for a director or super admin */
+@@ -11488,7 +11513,7 @@
+          director who is not the Response Coordinator must not. Its twin is
+          netlify/actions/spill.mjs; same name, same shape, same refusal sentence. */
+       if (action === "spillDesk") {
+-        if (String(rec.tier || "") !== "super" && !hasSpillRole(rec.profile || {}, "Response Coordinator")) {
++        if (String(rec.tier || "") !== "super" && !hasSpillRole(rec.profile || {}, SPILL_RESPONSE)) {
+           return done({ ok: false, error: fmt("srv:spill:desk-is-for-the-response-coordinator",
+             "This is for the SPILL Response Coordinator.") });
+         }
+@@ -13281,14 +13306,14 @@
+              roster's own spelling and order in both halves, whatever order it was typed in. */
+           var v = readRegCell(f, apIn[f.key]).value;
+           apRec.profile = apRec.profile || {};
+-          if (String(apRec.profile[f.key] || "") === v) return;
++          if (storedCell(f, apRec.profile) === v) return;
+           /* SPILL-1's other half — the twin of coreTonedBlocked() in
+              netlify/actions/people.mjs, AFTER the unchanged test for the same reason: the
+              People pane posts the whole record back, so a director's every save carries this
+              field at its stored value and only a value that would really move is dropped.
+              Ignored and named, never refused — see that file for why. */
+           if (f.tone === "core" && !apBySuper) { apIgnored.push(f.label); return; }
+-          apWas[f.key] = String(apRec.profile[f.key] || "");
++          apWas[f.key] = storedCell(f, apRec.profile);
+           if (v === "") delete apRec.profile[f.key]; else apRec.profile[f.key] = v;
+           apChanged.push(f.label);
+         });
+@@ -13299,12 +13324,12 @@
+           var apNamed = function (list) { return spillRolesFromWord([].concat(list == null ? [] : list).map(String).join(", ")); };
+           var apAdd = apNamed(apDelta.add), apRm = apNamed(apDelta.remove);
+           if (apAdd === null || apRm === null) {
+-            return done({ ok: false, error: fmt("srv:people:not-a-spill-role",
+-              "Unable to Save. Name a SPILL role: Student Supporter, Coordinator or Response Coordinator.") });
++            return done({ ok: false, error: fmt("srv:people:not-a-spill-role", "Unable to Save. Name a SPILL role: {roles}.",
++              { roles: SPILL_ROLES.join(", ") }) });
+           }
+           apRec.profile = apRec.profile || {};
+           var apSpillLabel = ((FIELD_REG.fields || []).filter(function (f) { return f.key === "spillRole"; })[0] || {}).label || "spillRole";
+-          var apBefore = String(apRec.profile.spillRole || ""), apHeld = spillRolesOf(apRec.profile);
++          var apBefore = spillRoleOf(apRec.profile), apHeld = spillRolesOf(apRec.profile);
+           var apNow = SPILL_ROLES.filter(function (r) {
+             return (apHeld.indexOf(r) !== -1 || apAdd.indexOf(r) !== -1) && apRm.indexOf(r) === -1; }).join(", ");
+           if (apNow !== apBefore) {
+@@ -13979,6 +14004,54 @@
+                       version: rec2.version, pruned: rec2.pruned });
+         })();
+       }
++      /* ------------------------------------------------- BADGER SPILL'S RESOURCE LIST (Mock half)
++         SPILL-INTRANET, 9 October 2026 — the twin of adminSpillPublication and adminSaveSpillPublication in
++         netlify/actions/spill.mjs: the same shapes, the same tier (under the director gate above), the same two
++         refusals in the same words. The catalog is the one the Resources pane edits — this half's saved list, else
++         the library the site ships — as the server's effectiveCatalog() reads kv `resources` before its built-in
++         copy. Not a restore-point store on either half (ops/p11_siteroll.mjs). Badger SPILL itself never reaches
++         the demo: the eight signed actions are server-only by design (gates/parity.mjs). */
++      if (action === "adminSpillPublication" || action === "adminSaveSpillPublication") {
++        return (function () {
++          var spShipped = (DATA.modules && DATA.modules.resources && DATA.modules.resources.items) || [];
++          var spRuntime = !!(s.resources && Object.prototype.toString.call(s.resources.items) === "[object Array]");
++          var spItems = spRuntime ? s.resources.items : spShipped;
++          var spWas = s.spill_resource_publication || {};
++          var spPub = { approvedIds: (Object.prototype.toString.call(spWas.approvedIds) === "[object Array]" ? spWas.approvedIds : []).map(String),
++                        version: Number(spWas.version) || 0, updatedAt: spWas.updatedAt || null, updatedBy: spWas.updatedBy || "" };
++          if (action === "adminSpillPublication") {
++            return done({ ok: true, publication: spPub, source: spRuntime ? "runtime" : "shipped",
++              catalog: spItems.map(function (it) {
++                return { id: String(it.id), name: String(it.name || ""), hidden: !!it.hidden, approved: spPub.approvedIds.indexOf(String(it.id)) !== -1 };
++              }) });
++          }
++          if (Number(p.expectedVersion) !== spPub.version) {
++            return done({ ok: false, error: fmt("srv:spill:stale", "Unable to Save. Somebody else changed the SPILL resource list since you opened it. Reload it and make your change again.") });
++          }
++          var spSeen = {}, spIds = [];
++          (Object.prototype.toString.call(p.approvedIds) === "[object Array]" ? p.approvedIds : []).forEach(function (x) {
++            var id = String(x).trim();
++            if (id && !spSeen[id]) { spSeen[id] = true; spIds.push(id); }
++          });
++          spIds = spIds.slice(0, 400);
++          var spKnown = {};
++          spItems.forEach(function (it) { spKnown[String(it.id)] = true; });
++          var spMissing = spIds.filter(function (id) { return !spKnown[id]; });
++          if (spMissing.length) {
++            return done({ ok: false, error: fmt("srv:spill:unknown-ids", "Unable to Save. These are not resources in the library: {ids}.", { ids: spMissing.slice(0, 10).join(", ") }) });
++          }
++          var spNext = { approvedIds: spIds, version: spPub.version + 1, updatedAt: new Date().toISOString(),
++                         updatedBy: shownName(rec.name || String(u).split("@")[0]) };
++          s.spill_resource_publication = spNext; put(s);
++          var spHidden = spItems.filter(function (it) { return it.hidden && spIds.indexOf(String(it.id)) !== -1; })
++            .map(function (it) { return String(it.id); });
++          return done({ ok: true, publication: spNext, hiddenButApproved: spHidden,
++                        _log: { summary: fmt("srv:spill:log-save", "Badger SPILL resource list: {n} approved (version {v})", { n: spIds.length, v: spNext.version }),
++                                target: "spill_resource_publication",
++                                prev: { count: spPub.approvedIds.length, version: spPub.version },
++                                next: { count: spIds.length, version: spNext.version } } });
++        })();
++      }
+       /* ------------------------------------------------- THE SIX, 1 August 2026 (Mock half)
+          Events in and out, the training history file, and rolling the whole site back. Same
+          shapes and same tiers as netlify/actions/*, which is what gates/parity.mjs proves.
+@@ -17240,14 +17313,14 @@
+               if (read.tidied) tidied.push(f.label + ": " + read.tidied);
+               if (read.value === "") return;
+               if (f.type === "spill" && !spillReplace && was) {
+-                read = { value: spillRolesJoin(((was.profile || {})[f.key]) || "", read.value), tidied: read.tidied };
++                read = { value: spillRolesJoin(spillRoleOf(was.profile), read.value), tidied: read.tidied };
+               }
+               /* SPILL-1's other half — the same rule the one-person editor asks, at the other
+                  writer of this column, and compared against what is STORED so re-uploading a
+                  roster export does not read as forty refusals. Twin: the same loop in
+                  netlify/actions/people.mjs's adminImportPeople. */
+               if (f.tone === "core" && !bySuper
+-                  && read.value !== String(((was && was.profile) || {})[f.key] || "")) {
++                  && read.value !== storedCell(f, was && was.profile)) {
+                 if (!coreTonedIgnored[f.label]) coreTonedIgnored[f.label] = [];
+                 coreTonedIgnored[f.label].push(rowNo);
+                 return;
+@@ -17358,11 +17431,10 @@
+               if (active !== !!was.active) mark(edt("app:import:f-active", "Active"), was.active ? "Yes" : "No", active ? "Yes" : "No");
+               var op = was.profile || {};
+               Object.keys(profile).forEach(function (k) {
+-                if (String(op[k] || "") !== String(profile[k])) {
+-                  var def = null;
+-                  (FIELD_REG.fields || []).forEach(function (f) { if (f.key === k) def = f; });
+-                  mark((def && def.label) || k, op[k] || "", profile[k], k);
+-                }
++                var def = null;
++                (FIELD_REG.fields || []).forEach(function (f) { if (f.key === k) def = f; });
++                var held = storedCell(def || { key: k }, op);
++                if (held !== String(profile[k])) mark((def && def.label) || k, held, profile[k], k);
+               });
+               if (password) mark(edt("app:import:f-pw", "Starting Password"), "", edt("app:import:a-new-one", "New Account"));
+             }
+@@ -17775,13 +17847,13 @@
+         Object.keys(an).forEach(function (k) { if (!(k in kn)) kn[k] = an[k]; });
+         var kProf = s.users[kp].profile || {}, gProf = s.users[ab].profile || {}, filled = [];
+         Object.keys(gProf).forEach(function (k) {
+-          if ((kProf[k] === undefined || kProf[k] === null || kProf[k] === "") && gProf[k]) { kProf[k] = gProf[k]; filled.push(k); }
+-          /* MR-2 — both accounts' SPILL roles are kept. Twin of the same branch in
+-             netlify/actions/people.mjs's adminMergePeople. */
+-          else if (k === "spillRole" && gProf[k]) {
+-            var bothR = spillRolesJoin(kProf[k], gProf[k]);
+-            if (bothR && bothR !== String(kProf[k])) { kProf[k] = bothR; filled.push(k); }
++          /* MR-2 — both accounts' SPILL roles are kept, each read as the roles it holds. Twin of the
++             same branch in netlify/actions/people.mjs's adminMergePeople. */
++          if (k === "spillRole") {
++            var mineR = spillRoleOf(kProf), bothR = spillRolesJoin(mineR, spillRoleOf(gProf));
++            if (gProf[k] && bothR !== mineR) { kProf[k] = bothR; filled.push(k); }
+           }
++          else if ((kProf[k] === undefined || kProf[k] === null || kProf[k] === "") && gProf[k]) { kProf[k] = gProf[k]; filled.push(k); }
+         });
+         kProf.grants = Array.from(new Set([].concat(kProf.grants || [], gProf.grants || [])));
+         if (!kProf.grants.length) delete kProf.grants;
+@@ -29390,7 +29462,12 @@
+     return !!spillRoleOf(p) || String(p.area || "") === "spill";
+   }
+   function isStudentSupporter(p) {
+-    return hasSpillRole(p, SPILL_ROLES[0]);   /* "Student Supporter" — the first of the three */
++    return hasSpillRole(p, SPILL_SUPPORTER);
++  }
++  /* Any SPILL role but Student Supporter: the Associate Director and the four coordinators, which
++     the People filter offers as one value (his message of 9 October 2026). */
++  function isSpillCoordinator(p) {
++    return spillRolesOf(p).some(function (r) { return r !== SPILL_SUPPORTER; });
+   }
+   /* Their whole role is Badger SPILL — this is what the two People-page groups claim, so
+      somebody who is Wellness & Support AND a Student Supporter stays under Wellness & Support
+@@ -33384,13 +33461,17 @@
+       var DIR_AX = ["grp", "dir", "type", "spill"];
+       function axOn(k) { var o = DIR_F[k], n = 0, v; for (v in o) if (o[v]) n++; return n; }
+       function anyOn() { var n = 0; DIR_AX.forEach(function (k) { n += axOn(k); }); return n; }
+-      /* EVERY SPILL ROLE IS A VALUE — MR-4, his addendum of 4 October 2026: "Display and filters
+-         show every role." A person holding two roles matches either. */
++      /* THREE VALUES, NOT SIX — his message of 9 October 2026: "in the filter, you can just have
++         whether or not they are a coordinator, and you can lump in the associate director, you
++         don't need to have an explicit filters for those, there won't be very many of them".
++         Coordinator is any SPILL role but Student Supporter, so the Associate Director and the
++         four coordinators answer to one value, and a person holding two roles matches either.
++         The person's own page, their SPILL mark and Change History still name every role
++         (MR-4, 4 October 2026). */
+       function spillOK(p) {
+         return (DIR_F.spill.in && isSpillPerson(p)) ||
+                (DIR_F.spill.ss && isStudentSupporter(p)) ||
+-               (DIR_F.spill.co && hasSpillRole(p, SPILL_ROLES[1])) ||
+-               (DIR_F.spill.rc && hasSpillRole(p, SPILL_ROLES[2]));
++               (DIR_F.spill.co && isSpillCoordinator(p));
+       }
+       function passes(p) {
+         if (axOn("dir") && !DIR_F.dir[String(p.directorate || "")]) return false;
+@@ -33440,8 +33521,7 @@
+           group("spill", edt("app:directory:ax-spill", "Badger SPILL"), [
+             ["in", edt("app:directory:ax-spill-in", "In Badger SPILL"), count(isSpillPerson)],
+             ["ss", edt("app:directory:ax-spill-ss", "Student Supporter"), count(isStudentSupporter)],
+-            ["co", edt("app:directory:ax-spill-co", "Coordinator"), count(function (p) { return hasSpillRole(p, SPILL_ROLES[1]); })],
+-            ["rc", edt("app:directory:ax-spill-rc", "Response Coordinator"), count(function (p) { return hasSpillRole(p, SPILL_ROLES[2]); })]
++            ["co", edt("app:directory:ax-spill-co", "Coordinator"), count(isSpillCoordinator)]
+           ]) +
+           '</div><div class="rf-panel-foot">' +
+           '<button type="button" class="btn btn-secondary btn-compact" data-dirclear="all">' +
+@@ -33458,8 +33538,7 @@
+         bands.forEach(function (b) { label[b.key] = b.label; });
+         var word = { in: edt("app:directory:ax-spill-in-2", "In Badger SPILL"),
+                      ss: edt("app:directory:ax-spill-ss-2", "Student Supporter"),
+-                     co: edt("app:directory:ax-spill-co-2", "Coordinator"),
+-                     rc: edt("app:directory:ax-spill-rc-2", "Response Coordinator") };
++                     co: edt("app:directory:ax-spill-co-2", "Coordinator") };
+         DIR_AX.forEach(function (ax) {
+           Object.keys(DIR_F[ax]).forEach(function (v) {
+             if (!DIR_F[ax][v]) return;
+@@ -41373,11 +41452,8 @@
+   function pqAreaName(id) { return edt("area:" + id + ":title", AREA_TITLE_OF(id)); }
+   function pqSpillName(v) {
+     if (v === "none") return edt("app:pquiz:spill-none", "Not in SPILL");
+-    if (v === SPILL_ROLES[0]) return edt("app:pquiz:spill-supporter", "Student Supporter");
+-    if (v === SPILL_ROLES[1]) return edt("app:pquiz:spill-coordinator", "Coordinator");
+-    if (v === SPILL_ROLES[2]) return edt("app:pquiz:spill-response", "Response Coordinator");
+-    /* WTB-19: only the three real roles have names; anything else is shown as it was recorded,
+-       never relabelled as a role somebody does not hold. */
++    /* A role is shown by its own name, the one the roster stores (9 October 2026); anything else as
++       it was recorded, never relabelled as a role somebody does not hold (WTB-19). */
+     return String(v || "");
+   }
+   function pqValueName(f, v) {
+@@ -53665,7 +53741,7 @@
+         '<dl class="fact-list" id="op-facts">' +
+         '<dt>' + edb("app:onePerson:f-name", "Name") + "</dt><dd>" + ipValue("name", "Name", person.name || "") + "</dd>" +
+         detFields.map(function (fd) {
+-          return "<dt>" + esc(fd.label) + "</dt><dd>" + ipValue(fd.key, fd.label, prof[fd.key] || "") + "</dd>";
++          return "<dt>" + esc(fd.label) + "</dt><dd>" + ipValue(fd.key, fd.label, fd.type === "spill" ? spillRoleOf(prof) : (prof[fd.key] || "")) + "</dd>";
+         }).join("") + "</dl></div>";
+       wireInplace(document.getElementById("op-facts"), function (key, value) {
+         var fields = {};
+@@ -59259,7 +59335,15 @@
+       '<button type="button" class="btn btn-secondary" id="rsx-save">' + icon("i-check") + (edb("app:adminResources:save-the-list", "Save the list") + "</button>") +
+       /* THE ✨, beside the two actions this list has, and the only way into the step-by-step. */
+       '<span id="rsx-spark"></span></div>' +
+-      '<p class="muted" id="rsx-save-msg" aria-live="polite"></p></section>';
++      '<p class="muted" id="rsx-save-msg" aria-live="polite"></p></section>' +
++      /* ---------------------------------------------------------------- BADGER SPILL
++         SPILL-INTRANET, 9 October 2026. Which of these resources Badger SPILL may recommend: an approval handed to
++         another site, which reads it through spillResourceExport (netlify/actions/spill.mjs). Its own card and its
++         own save, never part of the list above, and a site rollback does not carry it (ops/p11_siteroll.mjs).
++         DIRECTORS ONLY, as both actions' tier says, and neither action is in any named grant. renderAdmin
++         turns a member away before this pane draws, so the test below matters only if the pane is ever opened
++         to a member holding the resources grant: the card still would not be drawn for them. */
++      (isAdmin() ? spxCardHTML() : "");
+     skelWatch(document.getElementById("rsv-rows"), "lines", 1);
+     skelWatch(document.getElementById("rsx-rows"), "lines", 10);
+ 
+@@ -59639,6 +59723,104 @@
+       });
+     });
+ 
++    /* ---- the Badger SPILL list (SPILL-INTRANET, 9 October 2026) ----
++       `spx` is what the server answered and `spxOn` the ticks as they stand, keyed by id, so the search and the
++       paging never lose one: a row that is not drawn still has its answer here. Approved rows come first, ordered
++       when the list arrives and again after a save, never while somebody is ticking. The resource names are data,
++       so they carry no copy key. */
++    var spx = null, spxOn = {}, spxList = [], spxQ = "", spxShow = ADM_PAGE;
++    function spxCardHTML() {
++      return '<section class="card" data-flow="section" id="spx-card"><h2 id="spx-h">' + icon("i-heart") +
++        edbh("app:adminResources:spill-h", "Badger SPILL Resource List") + "</h2>" +
++        '<div class="adm-bar"><label class="sr-only" for="spx-q">' +
++        edb("app:adminResources:spill-find", "Search Badger SPILL Resources") + "</label>" +
++        '<input type="search" class="adm-find" id="spx-q" autocomplete="off" placeholder="' +
++        esc(edt("app:adminResources:spill-find-ph", "Find a resource")) + '"></div>' +
++        '<p class="muted" id="spx-meta" data-nostamp></p>' +
++        '<div class="adm-list" id="spx-rows" role="group" aria-labelledby="spx-h"></div>' +
++        '<div id="spx-page"></div>' +
++        '<div class="confirm-actions"><button type="button" class="btn btn-primary" id="spx-save">' + icon("i-check") +
++        edb("app:adminResources:spill-save", "Save Changes") + "</button></div>" +
++        '<p class="muted" id="spx-msg" aria-live="polite"></p></section>';
++    }
++    function spxOrder() {
++      var cat = (spx && spx.catalog) || [];
++      return cat.filter(function (c) { return spxOn[c.id]; }).concat(cat.filter(function (c) { return !spxOn[c.id]; }));
++    }
++    /* What the server holds, never the ticks on screen: the count, the version and who saved it. */
++    function spxMeta() {
++      var el = document.getElementById("spx-meta"), pub = (spx && spx.publication) || {};
++      if (!el || !spx) return;
++      var n = (spx.catalog || []).filter(function (c) { return c.approved; }).length;
++      el.textContent = [edf("app:adminResources:spill-count", "{n} Approved", { n: n })]
++        .concat(pub.version ? [edf("app:resver:vn", "Version {n}", { n: pub.version }), verWhen(pub.updatedAt)] : [])
++        .concat(pub.updatedBy ? [pub.updatedBy] : []).join(" · ");
++    }
++    function spxPaint() {
++      var box = document.getElementById("spx-rows");
++      if (!box || !spx) return;
++      var hits = spxList.filter(function (c) {
++        return !spxQ || String(c.name || c.id).toLowerCase().indexOf(spxQ) !== -1;
++      });
++      var shown = hits.slice(0, spxShow);
++      /* The box's id is the row's place in the list, never the resource's id: a resource added on this pane is
++         called whatever its name was, and a name is not an id. */
++      box.innerHTML = hits.length ? shown.map(function (c, i) {
++        return '<div class="adm-item' + (c.hidden ? " is-hidden" : "") + '"><div class="adm-item-lead">' +
++          '<input type="checkbox" id="spx-c' + i + '" data-spx="' + esc(c.id) + '"' + (spxOn[c.id] ? " checked" : "") + "></div>" +
++          '<div class="adm-item-main"><label class="adm-item-name" for="spx-c' + i + '" data-nostamp>' + esc(c.name || c.id) + "</label>" +
++          (c.hidden ? '<p class="adm-item-meta">' + edb("app:adminResources:spill-hidden", "Hidden") + "</p>" : "") +
++          "</div></div>";
++      }).join("") : ("<p class=\"muted\">" + edb("app:paint:nothing-matches-that", "No Matches.") + "</p>");
++      document.getElementById("spx-page").innerHTML = pageFootHTML("spx-more", shown.length, hits.length, !!spxQ);
++      pageMoreWire("spx-more", "spx-rows", function () { spxShow += ADM_PAGE; spxPaint(); });
++    }
++    function spxLoad() {
++      var box = document.getElementById("spx-rows");
++      if (!box) return;
++      skelWatch(box, "lines", 6);
++      api("adminSpillPublication", {}).then(function (r) {
++        if (!r.ok) {
++          box.innerHTML = '<p class="err">' + esc(r.error || edt("app:adminResources:spill-noload",
++            "Unable to Load the Badger SPILL Resource List. Try Again.")) + "</p>";
++          return;
++        }
++        spx = r; spxOn = {};
++        (r.catalog || []).forEach(function (c) { if (c.approved) spxOn[c.id] = true; });
++        spxList = spxOrder();
++        spxMeta(); spxPaint();
++      });
++    }
++    function spxSave() {
++      if (!spx) return;
++      var ids = (spx.catalog || []).filter(function (c) { return spxOn[c.id]; }).map(function (c) { return c.id; });
++      msg("spx-msg", edt("app:adminResources:saving", "Saving…"));
++      /* expectedVersion is the list as it was when this pane read it, so a save cannot quietly undo another
++         director's: the server refuses a stale one in its own words. */
++      api("adminSaveSpillPublication", { expectedVersion: (spx.publication || {}).version || 0, approvedIds: ids }).then(function (r) {
++        if (!r.ok) { msg("spx-msg", r.error || edt("app:adminResources:that-did-not-save", "Unable to Save. Try Again."), true); return; }
++        spx.publication = r.publication;
++        (spx.catalog || []).forEach(function (c) { c.approved = !!spxOn[c.id]; });
++        spxList = spxOrder();
++        spxMeta(); spxPaint();
++        var hid = (spx.catalog || []).filter(function (c) { return (r.hiddenButApproved || []).indexOf(c.id) !== -1; })
++          .map(function (c) { return c.name || c.id; });
++        msg("spx-msg", edf("app:adminResources:spill-saved", "Saved as Version {v}. {n} Approved.", { v: r.publication.version, n: ids.length }) +
++          (hid.length ? " " + edf("app:adminResources:spill-saved-hidden", "Not sent to Badger SPILL while hidden: {names}.", { names: hid.join(", ") }) : ""));
++      });
++    }
++    if (document.getElementById("spx-card")) {
++      document.getElementById("spx-rows").addEventListener("change", function (e) {
++        var t = e.target && e.target.closest ? e.target.closest("[data-spx]") : null;
++        if (t) spxOn[t.getAttribute("data-spx")] = !!t.checked;
++      });
++      document.getElementById("spx-q").addEventListener("input", function (e) {
++        spxQ = String(e.target.value || "").trim().toLowerCase(); spxShow = ADM_PAGE; spxPaint();
++      });
++      document.getElementById("spx-save").addEventListener("click", function () { spxSave(); });
++      spxLoad();
++    }
++
+     paintVersions();
+     paint();
+   }
+@@ -60352,7 +60534,7 @@
+     if (d.removes.length) out.push(edf("app:adminEditLog:role-removed", "Removed {roles} from {name}'s roles.", { roles: elogList(d.removes), name: name }));
+     if (d.keeps.length === 1) out.push(edf("app:adminEditLog:role-remains", "{roles} remains assigned.", { roles: d.keeps[0] }));
+     else if (d.keeps.length) out.push(edf("app:adminEditLog:role-remain", "{roles} remain assigned.", { roles: elogList(d.keeps) }));
+-    else if (!(spillRolesFromWord(now) || []).length) out.push(edt("app:adminEditLog:role-none", "No SPILL role remains assigned."));
++    else if (!spillLabels(now).length) out.push(edt("app:adminEditLog:role-none", "No SPILL role remains assigned."));
+     return out.join(" ");
+   }
+   /* The sentence's own full stop, unless the value already ended one ("…spot check." or a cut "…"). */

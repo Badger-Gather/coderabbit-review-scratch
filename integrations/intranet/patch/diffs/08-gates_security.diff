@@ -1,0 +1,21 @@
+--- a/gates/security.mjs
++++ b/gates/security.mjs
+@@ -125,7 +125,17 @@ if (auth === null) find("P0", "missing", `${AUTH} is not where this gate expects
+    account, so it has no session either, and it is locked the same way: MAIL_TRANSPORT_KEY must be set and must match
+    under sameHash(), and a wrong key gets "Unknown action.". It hands out only emails a super admin approved, and takes
+    back only what became of them. netlify/actions/mail.mjs. */
+-const DECLARED_PUBLIC = ["bootstrap", "forget", "ingestNewsletter", "login", "mailTransport", "noticeDoc", "resume"];
++/* The eight Badger SPILL server actions, landed 9 October 2026 (SPILL-INTRANET; netlify/actions/spill.mjs). Called by
++   Badger SPILL's server, which has no session here by construction, and locked by a signature over the request bytes
++   with a key from SPILL_SERVICE_KEYS, a five-minute timestamp window and a one-use nonce (netlify/lib/spill-service.mjs).
++   Any failure — or the variable unset — answers "Unknown action.", exactly like an action that does not exist.
++   And `spillAccountSetup`: the page a new member opens from their Badger SPILL onboarding page to choose their first
++   password. Signed out by definition — the account has never had a password — and locked by its token instead: 256
++   random bits, stored only as a hash, two hours to live, only for an account Badger SPILL made and that has no password
++   of its own yet, spent in the statement that sets the password. */
++const DECLARED_PUBLIC = ["bootstrap", "forget", "ingestNewsletter", "login", "mailTransport", "noticeDoc", "resume",
++  "spillAccountFeed", "spillAccountSetup", "spillAccountSetupLink", "spillAccountStatus", "spillApplicantAccount",
++  "spillReadinessUpdate", "spillResourceExport", "spillSsoToken", "spillTrainingEvents"];
+ 
+ if (api !== null) {
+   const files = [API, ...readdirSync(join(ROOT, "netlify", "actions"))

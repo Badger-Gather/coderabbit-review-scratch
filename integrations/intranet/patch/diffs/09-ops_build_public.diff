@@ -1,0 +1,33 @@
+--- a/ops/build_public.mjs
++++ b/ops/build_public.mjs
+@@ -23,7 +23,9 @@ const root = path.resolve(here, "..");
+ const { REPO: src } = await import("./where.mjs");
+ const out = path.join(root, "public");
+ 
+-const COPY = ["index.html", "manifest.webmanifest", "favicon.ico", "assets", "modules", "LICENSE", "NOTICE.md"];
++/* spill-sso.html — Badger SPILL sign-in, step 2 (netlify/actions/spill.mjs). A stand-alone page; its script is assets/js/spill-sso.js.
++   spill-welcome.html — a member Badger SPILL made an account for chooses their first password there; its script is assets/js/spill-welcome.js. */
++const COPY = ["index.html", "spill-sso.html", "spill-welcome.html", "manifest.webmanifest", "favicon.ico", "assets", "modules", "LICENSE", "NOTICE.md"];
+ 
+ /* Q20 / A168 / A169: what the browser is allowed to see. The definitions live in one place so
+    anything auditing a finished directory asserts against the same allowlist the build applied —
+@@ -771,6 +773,19 @@ const genNoticePath = path.join(root, "netlify", "lib", "builtin-notice.mjs");
+ const prevGenNotice = fs.existsSync(genNoticePath) ? fs.readFileSync(genNoticePath, "utf8") : "";
+ if (prevGenNotice !== generatedNotice) fs.writeFileSync(genNoticePath, generatedNotice);
+ 
++/* ---- the resource library, DERIVED for the backend ----
++   SPILL-INTRANET, 9 October 2026. The sixth use of this same path and for the same reason: Badger SPILL's
++   `spillResourceExport` (netlify/actions/spill.mjs) answers from the library members see, and the server cannot read
++   repo/modules/resources.json. The derivation keeps its own home, netlify/lib/derive-builtin-resources.mjs, which
++   still runs on its own; the build calls it so the copy the function ships and the library beside it cannot part,
++   which is the debt that file and derive-builtin-lists.mjs both recorded. A missing or empty library throws there
++   and takes the build with it. */
++const { deriveResources, renderGenerated: renderResources } = await import("../netlify/lib/derive-builtin-resources.mjs");
++const generatedResources = renderResources(deriveResources(src));
++const genResourcesPath = path.join(root, "netlify", "lib", "builtin-resources.mjs");
++const prevGenResources = fs.existsSync(genResourcesPath) ? fs.readFileSync(genResourcesPath, "utf8") : "";
++if (prevGenResources !== generatedResources) fs.writeFileSync(genResourcesPath, generatedResources);
++
+ /* ---- THE SHELL'S OWN CSS, LIFTED INTO index.html ----
+    P1-A3 round 1, 5 August 2026. A1 put the header, the wordmark and the finished nav in the
+    browser's FIRST painted frame; A3 then measured how far away that frame was — 13.1 s, and

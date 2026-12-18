@@ -1,0 +1,17 @@
+{
+  "base": "7fd4de9",
+  "branch": "spill-integration-20261008",
+  "branchHead": "b261f41",
+  "uncommitted": [
+    "netlify/lib/store.mjs",
+    "netlify/lib/fields.mjs",
+    "netlify/actions/people.mjs",
+    "repo/assets/js/app.js",
+    "netlify/actions/content.mjs",
+    "ops/suite_areaimport.mjs",
+    "ops/suite_peoplequiz.mjs",
+    "ops/suite_safety.mjs",
+    "gates/coverage-baseline.json",
+    "netlify/actions/spill.mjs"
+  ]
+}

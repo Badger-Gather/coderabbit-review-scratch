@@ -1,0 +1,11 @@
+--- a/netlify/lib/fields.mjs
++++ b/netlify/lib/fields.mjs
+@@ -72,7 +72,7 @@ export const FIELDS = [
+      Wellness & Support and a Student Supporter at once. */
+   { key: "spillRole", label: "SPILL role", type: "spill", tone: "core",
+     aliases: ["spill", "spill position", "badger spill"],
+-    takes: "Blank, or one or more of Student Supporter, Coordinator and Response Coordinator, separated by commas. Set alongside their directorate, not instead of it. Only a Response Coordinator opens the coordinator desk." },
++    takes: "Blank, or one or more of Associate Director of Badger SPILL, SPILL Membership Coordinator, SPILL Operations Coordinator, SPILL Response Coordinator, SPILL Technical Coordinator and SPILL Student Supporter, separated by commas. Set alongside their directorate, not instead of it. Only a SPILL Response Coordinator opens the coordinator desk; Badger SPILL reads every role and confirms its confidential ones itself." },
+   { key: "gssfTitle", label: "GSSF title", type: "text", tone: "role",
+     aliases: ["gssf", "grant title"], takes: "The title as the funding paperwork spells it." },
+   { key: "psgSlot", label: "PSG slot", type: "text", tone: "program",

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Signing in to Badger SPILL · Badger Supports</title>
+<!-- Badger SPILL sign-in, step 2 of 3 (docs/contracts/INTRANET-API.md in the badger-spill repository).
+     This page asks the intranet — with the member's own intranet session — for a one-time code, and
+     sends the browser back to Badger SPILL with it. It never sees or sends a SPILL message. The
+     script and styles are separate files: this site's content policy allows no inline script, and
+     its build refuses inline style blocks in HTML. -->
+<link rel="stylesheet" href="assets/css/spill-sso.css">
+</head>
+<body>
+<main>
+  <div class="card" aria-live="polite">
+    <h1 id="spill-sso-title">Signing you in to Badger SPILL…</h1>
+    <p id="spill-sso-status">One moment while the intranet confirms your account.</p>
+    <form id="spill-sso-login" hidden novalidate>
+      <p>Sign in with your Badger Supports Connect account to continue to Badger SPILL.</p>
+      <label for="spill-sso-user">Email</label>
+      <input id="spill-sso-user" name="username" type="email" autocomplete="username" required>
+      <label for="spill-sso-pass">Password</label>
+      <input id="spill-sso-pass" name="password" type="password" autocomplete="current-password" required>
+      <p id="spill-sso-login-error" class="err" role="alert" hidden></p>
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="spill-sso-next" hidden>
+      <a id="spill-sso-intranet" href="/">Open the intranet</a> ·
+      <a id="spill-sso-retry" href="#">Try again</a>
+    </p>
+  </div>
+</main>
+<script src="assets/js/spill-sso.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+--- a/ops/suite_peoplequiz.mjs
++++ b/ops/suite_peoplequiz.mjs
+@@ -115,7 +115,7 @@ if (clientText) {
+    The browser's demo backend (the Mock in app.js) marks answers with mockPqMark(); the server with
+    mark(). Iron rule 2's blind spot is VALUES, so both are run over the same pool and the same
+    thousand answers — valid ones and broken ones — and must agree on every one. */
+-const { markOf } = await import(path.join(ROOT, "netlify/actions/peoplequiz.mjs"));
++const { markOf, PQ_SPILL } = await import(path.join(ROOT, "netlify/actions/peoplequiz.mjs"));
+ function grab(name) {
+   const a = appSrc.indexOf(`    function ${name}(`);
+   if (a === -1) return null;
+@@ -138,16 +138,16 @@ check("the Mock's marking functions were found in app.js", mockParts.every(Boole
+ if (mockParts.every(Boolean)) {
+   const mockMark = new Function("AREA_IDS", "PQ_SPILL_M", "PQ_FACETS_M", "PQ_NAME_FMTS",
+     mockParts.join("\n") + "\nreturn mockPqMark;")(["engagement", "programs", "wellness", "business", "spill", "executive"],
+-    ["none", "Student Supporter", "Coordinator", "Response Coordinator"], PQ_FACETS, ["full", "ii", "il", "fl"]);
++    PQ_SPILL, PQ_FACETS, ["full", "ii", "il", "fl"]);
+   /* SPILL IS A LIST and a name rides along, as poolMap() builds them; one face holds two roles and
+      two share initials, so the multi-role and abbreviated-name rules are both exercised. */
+   const P = {
+     "a@x.edu": { name: "Ann Able", area: "engagement", spill: ["none"], role: "Director", year: "2027", major: "Biology", bio: "I love hiking." },
+-    "b@x.edu": { name: "Bo Baker", area: "programs", spill: ["Coordinator"], role: "Volunteer", year: "2028", major: "History", bio: "Pottery and soccer." },
++    "b@x.edu": { name: "Bo Baker", area: "programs", spill: ["SPILL Operations Coordinator"], role: "Volunteer", year: "2028", major: "History", bio: "Pottery and soccer." },
+     "c@x.edu": { name: "Cy Cole", area: "programs", spill: [], role: "", year: "", major: "", bio: "" },
+-    "d@x.edu": { name: "Di Dunn", area: "wellness", spill: ["Student Supporter", "Coordinator"], role: "Director", year: "2027", major: "Biology", bio: "coffee, hiking" },
++    "d@x.edu": { name: "Di Dunn", area: "wellness", spill: ["SPILL Student Supporter", "SPILL Operations Coordinator"], role: "Director", year: "2027", major: "Biology", bio: "coffee, hiking" },
+     "e@x.edu": { name: "Ed Dunn", area: "", spill: ["none"], role: "Coordinator", year: "2029", major: "", bio: "chess" },
+-    "f@x.edu": { name: "Flo Fox", area: "programs", spill: ["Student Supporter"], role: "Volunteer", year: "2028", major: "Art", bio: "" },
++    "f@x.edu": { name: "Flo Fox", area: "programs", spill: ["SPILL Student Supporter"], role: "Volunteer", year: "2028", major: "Art", bio: "" },
+     "g@x.edu": { name: "Gil Gray", area: "programs", spill: ["none"], role: "Volunteer", year: "2027", major: "", bio: "" },
+   };
+   const poolMap = new Map(Object.entries(P)), poolObj = P, ME2 = "z@x.edu";
+@@ -155,7 +155,7 @@ if (mockParts.every(Boolean)) {
+   let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+   const pick = (a) => a[Math.floor(rnd() * a.length)];
+   const some = (a, n) => a.filter(() => rnd() < n);
+-  const VALS = { dir: ["engagement", "programs", "wellness", "spill", "bogus"], spill: ["none", "Student Supporter", "Coordinator", "x"],
++  const VALS = { dir: ["engagement", "programs", "wellness", "spill", "bogus"], spill: ["none", "SPILL Student Supporter", "SPILL Operations Coordinator", "x"],
+     role: ["Director", "Volunteer", "Coordinator", ""], year: ["2027", "2028", "2029", "27"], major: ["Biology", "History", ""] };
+   const answers = [];
+   for (let i = 0; i < 1500; i++) {
+@@ -196,7 +196,7 @@ if (mockParts.every(Boolean)) {
+   for (let i = 0; i < 200; i++) {
+     const opts = ["b@x.edu", "c@x.edu", "f@x.edu", "g@x.edu", "a@x.edu", "d@x.edu", "e@x.edu"].filter(() => rnd() < 0.85);
+     answers.push({ fmt: "t2f", asks: ["dir"], prompt: { dir: pick(["programs", "wellness"]) }, options: opts, picks: some(opts, 0.5) });
+-    answers.push({ fmt: "t2f", asks: ["spill"], prompt: { spill: pick(["Coordinator", "Student Supporter", "none"]) }, options: opts.filter((e) => e !== "c@x.edu"), picks: some(opts, 0.5) });
++    answers.push({ fmt: "t2f", asks: ["spill"], prompt: { spill: pick(["SPILL Operations Coordinator", "SPILL Student Supporter", "none"]) }, options: opts.filter((e) => e !== "c@x.edu"), picks: some(opts, 0.5) });
+   }
+   /* WTB-33..35 — the game formats: random shapes, and shapes built to be valid over the same pool */
+   const GF = ["connect", "build", "sort"];
+@@ -214,7 +214,7 @@ if (mockParts.every(Boolean)) {
+       answers.push({ fmt, asks: [f], faces, groups, picks });
+     } else {
+       const subj = pick(E), asks = ["name", "dir"].concat(rnd() < 0.6 ? ["role"] : []).concat(rnd() < 0.6 ? ["spill"] : []);
+-      const options = { name: some(E, 0.6).slice(0, 6), dir: some(VALS.dir, 0.8), role: some(VALS.role, 0.8), spill: rnd() < 0.7 ? ["none", "Student Supporter", "Coordinator", "Response Coordinator"] : some(VALS.spill, 0.7) };
++      const options = { name: some(E, 0.6).slice(0, 6), dir: some(VALS.dir, 0.8), role: some(VALS.role, 0.8), spill: rnd() < 0.7 ? ["none", "SPILL Student Supporter", "SPILL Operations Coordinator", "SPILL Response Coordinator"] : some(VALS.spill, 0.7) };
+       answers.push({ fmt, asks: rnd() < 0.05 ? asks.reverse() : asks, subject: subj, options,
+                      picks: { name: pick(options.name.concat([""])), dir: pick(options.dir.concat([""])), role: pick(options.role.concat([""])), spill: some(options.spill, 0.5) } });
+     }
+@@ -228,13 +228,13 @@ if (mockParts.every(Boolean)) {
+       const picks = {}; for (const e of faces) picks[e] = rnd() < 0.7 ? (f === "name" ? e : P[e][f === "dir" ? "area" : "role"]) : pick(opts);
+       answers.push({ fmt: "connect", asks: [f], faces, options: opts, picks });
+     } else if (w < 0.67) {
+-      const picks = { name: pick(["d@x.edu", "a@x.edu"]), dir: pick(["wellness", "programs"]), role: pick(["Director", "Volunteer"]), spill: some(["none", "Student Supporter", "Coordinator", "Response Coordinator"], 0.5) };
++      const picks = { name: pick(["d@x.edu", "a@x.edu"]), dir: pick(["wellness", "programs"]), role: pick(["Director", "Volunteer"]), spill: some(["none", "SPILL Student Supporter", "SPILL Operations Coordinator", "SPILL Response Coordinator"], 0.5) };
+       answers.push({ fmt: "build", asks: ["name", "dir", "role", "spill"], subject: "d@x.edu",
+-                     options: { name: ["a@x.edu", "d@x.edu", "f@x.edu"], dir: ["programs", "wellness"], role: ["Director", "Volunteer"], spill: ["none", "Student Supporter", "Coordinator", "Response Coordinator"] }, picks });
++                     options: { name: ["a@x.edu", "d@x.edu", "f@x.edu"], dir: ["programs", "wellness"], role: ["Director", "Volunteer"], spill: ["none", "SPILL Student Supporter", "SPILL Operations Coordinator", "SPILL Response Coordinator"] }, picks });
+     } else {
+       const faces = ["b@x.edu", "d@x.edu", "f@x.edu", "a@x.edu", "g@x.edu"].filter(() => rnd() < 0.9);
+-      const picks = {}; for (const e of faces) picks[e] = some(["Student Supporter", "Coordinator"], 0.6);
+-      answers.push({ fmt: "sort", asks: ["spill"], faces, groups: ["Student Supporter", "Coordinator"], picks });
++      const picks = {}; for (const e of faces) picks[e] = some(["SPILL Student Supporter", "SPILL Operations Coordinator"], 0.6);
++      answers.push({ fmt: "sort", asks: ["spill"], faces, groups: ["SPILL Student Supporter", "SPILL Operations Coordinator"], picks });
+       answers.push({ fmt: "sort", asks: ["dir"], faces, groups: ["programs", "engagement", "wellness"], picks: Object.fromEntries(faces.map((e) => [e, some(["programs", "engagement", "wellness"], 0.4)])) });
+     }
+   }
+@@ -299,7 +299,7 @@ const PW = "local-quiz-1";
+ /* email, name, directorate, SPILL role, role level, expected graduation, majors, biography */
+ const PEOPLE = [
+   ["quiz-ada@wisc.edu", "Ada Fictional", "engagement", "", "Coordinator", "Spring 2029", "", ""],
+-  ["quiz-ben@wisc.edu", "Ben Fictional", "engagement", "Coordinator", "Coordinator", "Spring 2027", "Psychology", ""],
++  ["quiz-ben@wisc.edu", "Ben Fictional", "engagement", "Operations Coordinator", "Coordinator", "Spring 2027", "Psychology", ""],
+   ["quiz-cal@wisc.edu", "Cal Fictional", "programs", "Student Supporter", "Peer Facilitator", "Fall 2028", "Biology", ""],
+   ["quiz-dee@wisc.edu", "Dee Fictional", "wellness", "", "Director", "Spring 2027", "History", "I love hiking and far too much coffee."],
+   ["quiz-eli@wisc.edu", "Eli Fictional", "spill", "", "Volunteer", "Spring 2029", "", ""],   // in SPILL, no role written down
+@@ -354,12 +354,12 @@ const answers = [
+          since his WTB-25 ruling that Find Everyone has at least three right faces. */
+   { fmt: "t2f", asks: ["dir"], prompt: { dir: "programs" }, options: [BEN, CAL, DEE, FAY], picks: [CAL, BEN] },
+   /* 5 · SPILL role of Ben, right: medium 20/20 */
+-  { fmt: "f2t", asks: ["spill"], subject: BEN, options: { spill: ["none", "Student Supporter", "Coordinator", "Response Coordinator"] }, picks: { spill: "Coordinator" } },
++  { fmt: "f2t", asks: ["spill"], subject: BEN, options: { spill: ["none", "SPILL Student Supporter", "SPILL Operations Coordinator", "SPILL Response Coordinator"] }, picks: { spill: "SPILL Operations Coordinator" } },
+   /* --- forged, every one refused --- */
+   { fmt: "f2t", asks: ["name"], subject: BEN, options: { name: [BEN, "quiz-gus@wisc.edu"] }, picks: { name: BEN } },          // no-photo option
+   { fmt: "f2t", asks: ["name"], subject: BEN, options: { name: [CAL, DEE] }, picks: { name: CAL } },                         // truth missing
+   { fmt: "f2t", asks: ["name"], subject: ME, options: { name: [ME, BEN] }, picks: { name: ME } },                             // about the player
+-  { fmt: "f2t", asks: ["spill"], subject: ELI, options: { spill: ["none", "Student Supporter", "Coordinator", "Response Coordinator"] }, picks: { spill: "none" } }, // no role written down
++  { fmt: "f2t", asks: ["spill"], subject: ELI, options: { spill: ["none", "SPILL Student Supporter", "SPILL Operations Coordinator", "SPILL Response Coordinator"] }, picks: { spill: "none" } }, // no role written down
+   { fmt: "t2f", asks: ["name"], prompt: { name: BEN }, options: [BEN, "quiz-hal@wisc.edu", CAL], picks: [BEN] },             // face switched out
+   { fmt: "t2f", asks: ["dir"], prompt: { dir: "engagement" }, options: [BEN, CAL, DEE], picks: [] },                          // one face fits: refused (WTB-25)
+ ];
+@@ -405,7 +405,7 @@ const after = await api("peopleQuizSubmit", { answers: [answers[0]] });
+ check("an answer about a face that was switched out is refused", after.ok === true && after.saved === 0 && after.refused === 1, JSON.stringify(after).slice(0, 160));
+ 
+ /* ================================================================ 6 · the new kinds */
+-const SPILLS = ["none", "Student Supporter", "Coordinator", "Response Coordinator"];
++const SPILLS = ["none", "SPILL Student Supporter", "SPILL Operations Coordinator", "SPILL Response Coordinator"];
+ const POOL2 = [CAL, DEE, FAY];
+ const more = [
+   /* role, right: medium 20 */
+@@ -593,7 +593,7 @@ await signIn(DEE, PW);
+ check("not enough coins is refused with the sentence", (await api("peopleQuizBuy", { item: "badge-ace" })).error === "Unable to Buy. Earn more coins by playing, then try again.");
+ const deeB = await api("peopleQuizBoard");
+ const day = deeB.daily;
+-const truthFor = { dir: "programs", name: CAL, role: "Peer Facilitator", spill: "Student Supporter", year: "2028" };
++const truthFor = { dir: "programs", name: CAL, role: "Peer Facilitator", spill: "SPILL Student Supporter", year: "2028" };
+ const optsFor = { dir: ["programs", "wellness"], name: [CAL, FAY, "quiz-eli@wisc.edu"], role: ["Peer Facilitator", "Director"], spill: SPILLS, year: ["2027", "2028"] };
+ const oneDaily = { fmt: "f2t", asks: [day.kind], subject: CAL, options: { [day.kind]: optsFor[day.kind] }, picks: { [day.kind]: truthFor[day.kind] } };
+ const d1 = await api("peopleQuizSubmit", { answers: Array.from({ length: 5 }, () => oneDaily), challenge: day.day });
+@@ -1246,13 +1246,13 @@ check("a fixed price replaces the automatic one", econ.priceOf("boost", leader,
+ 
+ /* 14c · LIVE: three more fictional members — two share initials, one holds two SPILL roles. */
+ await signIn(SUPER, SUPER_PW);
+-const MORE = [["quiz-ivy@wisc.edu", "Ivy Fictional", "Coordinator, Student Supporter"], ["quiz-ian@wisc.edu", "Ian Fictional", ""], ["quiz-jo@wisc.edu", "Jo Fictional", "Student Supporter"]];
++const MORE = [["quiz-ivy@wisc.edu", "Ivy Fictional", "Operations Coordinator, Student Supporter"], ["quiz-ian@wisc.edu", "Ian Fictional", ""], ["quiz-jo@wisc.edu", "Jo Fictional", "Student Supporter"]];
+ const imp2 = await api("adminImportPeople", { csv: "Email,Name,Permission,Starting password,SPILL role,Role level\n" + MORE.map(([e, n, sp]) => [e, n, "member", PW, sp, "Volunteer"].map(cell).join(",")).join("\n") + "\n", apply: true });
+ check("three more fictional members arrive by upload", imp2 && imp2.ok === true, JSON.stringify(imp2).slice(0, 200));
+ for (const [e] of MORE) await api("adminSetPersonArea", { username: e, area: "programs" });
+ const ivy = await api("adminPerson", { username: "quiz-ivy@wisc.edu" });
+ const ivyRole = ((ivy && ivy.person && ivy.person.profile) || {}).spillRole;
+-check("an upload cell naming two SPILL roles is stored as both, in the roster's order", ivyRole === "Student Supporter, Coordinator", JSON.stringify(ivyRole));
++check("an upload cell naming two SPILL roles is stored as both, in the roster's order", ivyRole === "SPILL Operations Coordinator, SPILL Student Supporter", JSON.stringify(ivyRole));
+ for (const [e] of MORE) {
+   await signIn(e, PW);
+   const id = Buffer.from(e).toString("hex").slice(0, 28).padEnd(28, "b");
+@@ -1262,25 +1262,25 @@ const IVY = "quiz-ivy@wisc.edu", IAN = "quiz-ian@wisc.edu", JO = "quiz-jo@wisc.e
+ /* WTB-19, the desk: two SPILL roles that do not include Response Coordinator do not open it. */
+ await signIn(IVY, PW);
+ const ivyDesk = await api("spillDesk", {});
+-check("a member holding Coordinator and Student Supporter, but not Response Coordinator, is refused the desk",
++check("a member holding SPILL Operations Coordinator and SPILL Student Supporter, but not SPILL Response Coordinator, is refused the desk",
+       ivyDesk && ivyDesk.ok === false && /Response Coordinator/i.test(ivyDesk.error || ""), JSON.stringify(ivyDesk).slice(0, 200));
+ await signIn(JO, PW);
+ let j0 = await api("peopleQuizBoard");
+ check("a member who has not answered this week has not played this week", j0.playedWeek === false);
+-const SP = ["none", "Student Supporter", "Coordinator", "Response Coordinator"];
++const SP = ["none", "SPILL Student Supporter", "SPILL Operations Coordinator", "SPILL Response Coordinator"];
+ r = await api("peopleQuizSubmit", { answers: [
+-  { qid: "qtest-spill-a", fmt: "f2t", asks: ["spill"], subject: IVY, options: { spill: ["none", "Coordinator", "Response Coordinator"] }, picks: { spill: "Coordinator" } },
+-  { qid: "qtest-spill-b", fmt: "f2t", asks: ["spill"], subject: IVY, options: { spill: ["none", "Student Supporter", "Response Coordinator"] }, picks: { spill: "Student Supporter" } },
++  { qid: "qtest-spill-a", fmt: "f2t", asks: ["spill"], subject: IVY, options: { spill: ["none", "SPILL Operations Coordinator", "SPILL Response Coordinator"] }, picks: { spill: "SPILL Operations Coordinator" } },
++  { qid: "qtest-spill-b", fmt: "f2t", asks: ["spill"], subject: IVY, options: { spill: ["none", "SPILL Student Supporter", "SPILL Response Coordinator"] }, picks: { spill: "SPILL Student Supporter" } },
+   { qid: "qtest-spill-c", fmt: "f2t", asks: ["spill"], subject: IVY, options: { spill: SP }, picks: { spill: "none" } },
+ ] });
+ check("a person with two SPILL roles is right on either, and wrong on a role they do not hold",
+       r.saved === 3 && r.results[0].full === true && r.results[1].full === true && r.results[2].full === false, JSON.stringify(r.results));
+-check("…and only a Coordinator-or-Student-Supporter answer is marked right: a Coordinator is never graded a Student Supporter, nor the reverse",
+-      (await api("peopleQuizSubmit", { answers: [{ qid: "qtest-spill-d", fmt: "f2t", asks: ["spill"], subject: "quiz-ben@wisc.edu", options: { spill: SP }, picks: { spill: "Student Supporter" } }] })).results[0].full === false);
+-const findSS = { fmt: "t2f", asks: ["spill"], prompt: { spill: "Student Supporter" }, options: [CAL, IVY, IAN, DEE, FAY, "quiz-eli@wisc.edu"].filter((e) => e !== "quiz-eli@wisc.edu"), picks: [CAL, IVY] };
++check("…and only an answer naming a role they hold is marked right: an Operations Coordinator is never graded a Student Supporter, nor the reverse",
++      (await api("peopleQuizSubmit", { answers: [{ qid: "qtest-spill-d", fmt: "f2t", asks: ["spill"], subject: "quiz-ben@wisc.edu", options: { spill: SP }, picks: { spill: "SPILL Student Supporter" } }] })).results[0].full === false);
++const findSS = { fmt: "t2f", asks: ["spill"], prompt: { spill: "SPILL Student Supporter" }, options: [CAL, IVY, IAN, DEE, FAY, "quiz-eli@wisc.edu"].filter((e) => e !== "quiz-eli@wisc.edu"), picks: [CAL, IVY] };
+ check("Find Everyone with two right faces is refused (WTB-25)", (await api("peopleQuizSubmit", { answers: [{ qid: "qtest-two", ...findSS }] })).refused === 1);
+ await signIn(IAN, PW);
+-r = await api("peopleQuizSubmit", { answers: [{ qid: "qtest-three", fmt: "t2f", asks: ["spill"], prompt: { spill: "Student Supporter" }, options: [CAL, IVY, JO, DEE, FAY], picks: [CAL, IVY, JO] }] });
++r = await api("peopleQuizSubmit", { answers: [{ qid: "qtest-three", fmt: "t2f", asks: ["spill"], prompt: { spill: "SPILL Student Supporter" }, options: [CAL, IVY, JO, DEE, FAY], picks: [CAL, IVY, JO] }] });
+ check("Find Everyone with three right faces is kept and marked: Cal, Ivy (two roles) and Jo, all three picked", r.saved === 1 && r.results[0].full === true && r.points === 60, JSON.stringify(r.results));
+ /* abbreviated names */
+ const learned0 = (await api("peopleQuizBoard")).learned;
+@@ -1471,7 +1471,7 @@ check("a ring the player does not own is never shown", ((await api("peopleQuizBo
+   await signIn(KIM, PW);
+   const g0 = await api("peopleQuizBoard");
+   const go = (answers, rid) => api("peopleQuizSubmit", { answers, rid, mode: "practice" });
+-  const SPILLS = ["none", "Student Supporter", "Coordinator", "Response Coordinator"];
++  const SPILLS = ["none", "SPILL Student Supporter", "SPILL Operations Coordinator", "SPILL Response Coordinator"];
+   let r = await go([
+     { qid: "wtb-conn-name-01", fmt: "connect", asks: ["name"], faces: [BEN, CAL, DEE], options: [DEE, BEN, CAL], picks: { [BEN]: BEN, [CAL]: CAL, [DEE]: DEE } },
+     { qid: "wtb-conn-dir-001", fmt: "connect", asks: ["dir"], faces: [BEN, CAL, DEE, FAY], options: ["engagement", "programs", "wellness", "business"],
+@@ -1491,25 +1491,25 @@ check("a ring the player does not own is never shown", ((await api("peopleQuizBo
+   const IVYB = (spill, qid) => ({ qid, fmt: "build", asks: ["name", "dir", "role", "spill"], subject: IVY,
+     options: { name: [IAN, IVY, JO, CAL], dir: ["programs", "engagement", "wellness"], role: ["Volunteer", "Director", "Coordinator"], spill: SPILLS },
+     picks: { name: IVY, dir: "programs", role: "Volunteer", spill } });
+-  r = await go([IVYB(["Student Supporter"], "wtb-build-one-01"), IVYB(["Coordinator", "Student Supporter"], "wtb-build-two-01"), IVYB(SPILLS.slice(), "wtb-build-all-01")], "rid-wtb-build-01");
++  r = await go([IVYB(["SPILL Student Supporter"], "wtb-build-one-01"), IVYB(["SPILL Operations Coordinator", "SPILL Student Supporter"], "wtb-build-two-01"), IVYB(SPILLS.slice(), "wtb-build-all-01")], "rid-wtb-build-01");
+   check("WTB-34: a person with two SPILL roles, one chosen — partial credit, 120 of 150", rs("wtb-build-one-01").points === 120 && rs("wtb-build-one-01").max === 150 && !rs("wtb-build-one-01").full, JSON.stringify(rs("wtb-build-one-01")));
+   check("WTB-34: both roles chosen — full marks, 150", rs("wtb-build-two-01").points === 150 && rs("wtb-build-two-01").full === true, JSON.stringify(rs("wtb-build-two-01")));
+   check("WTB-34: every SPILL answer chosen is never full marks", rs("wtb-build-all-01").full === false && rs("wtb-build-all-01").points === 90, JSON.stringify(rs("wtb-build-all-01")));
+   check("WTB-34: one face named in full counts once toward names learned", r.board && r.board.learned === 1, String(r.board && r.board.learned));
+-  const onlyHeld = IVYB(["Coordinator"], "wtb-build-bad-01"); onlyHeld.options.spill = ["Student Supporter", "Coordinator"];
++  const onlyHeld = IVYB(["SPILL Operations Coordinator"], "wtb-build-bad-01"); onlyHeld.options.spill = ["SPILL Student Supporter", "SPILL Operations Coordinator"];
+   r = await go([onlyHeld], "rid-wtb-build-02");
+   check("WTB-34: refused — a SPILL row holding only the roles the person has, so choosing all would be right", r.saved === 0 && r.refused === 1, JSON.stringify({ s: r.saved, r: r.refused }));
+   const inv0 = JSON.stringify((await api("peopleQuizBoard")).inventory || {});
+-  const hinted = IVYB(["Coordinator", "Student Supporter"], "wtb-build-hint-1"); hinted.hints = ["double"];
++  const hinted = IVYB(["SPILL Operations Coordinator", "SPILL Student Supporter"], "wtb-build-hint-1"); hinted.hints = ["double"];
+   r = await go([hinted], "rid-wtb-build-03");
+   check("WTB-34: an item a format cannot use stays unconsumed — a hint sent with a build is ignored, not refused or charged",
+         r.saved === 1 && JSON.stringify(r.board.inventory || {}) === inv0, JSON.stringify({ s: r.saved, inv0, inv1: r.board && r.board.inventory }));
+ 
+-  const sortOf = (picks, qid) => ({ qid, fmt: "sort", asks: ["spill"], faces: [IVY, CAL, JO, BEN], groups: ["Student Supporter", "Coordinator"], picks });
++  const sortOf = (picks, qid) => ({ qid, fmt: "sort", asks: ["spill"], faces: [IVY, CAL, JO, BEN], groups: ["SPILL Student Supporter", "SPILL Operations Coordinator"], picks });
+   r = await go([
+-    sortOf({ [IVY]: ["Student Supporter", "Coordinator"], [CAL]: ["Student Supporter"], [JO]: ["Student Supporter"], [BEN]: ["Coordinator"] }, "wtb-sort-full-01"),
+-    sortOf({ [IVY]: ["Student Supporter", "Coordinator"], [CAL]: ["Student Supporter", "Coordinator"], [JO]: ["Student Supporter", "Coordinator"], [BEN]: ["Student Supporter", "Coordinator"] }, "wtb-sort-all-001"),
+-    { qid: "wtb-sort-bad-001", fmt: "sort", asks: ["spill"], faces: [IVY, CAL, JO, DEE], groups: ["Student Supporter", "Coordinator"], picks: {} },
++    sortOf({ [IVY]: ["SPILL Student Supporter", "SPILL Operations Coordinator"], [CAL]: ["SPILL Student Supporter"], [JO]: ["SPILL Student Supporter"], [BEN]: ["SPILL Operations Coordinator"] }, "wtb-sort-full-01"),
++    sortOf({ [IVY]: ["SPILL Student Supporter", "SPILL Operations Coordinator"], [CAL]: ["SPILL Student Supporter", "SPILL Operations Coordinator"], [JO]: ["SPILL Student Supporter", "SPILL Operations Coordinator"], [BEN]: ["SPILL Student Supporter", "SPILL Operations Coordinator"] }, "wtb-sort-all-001"),
++    { qid: "wtb-sort-bad-001", fmt: "sort", asks: ["spill"], faces: [IVY, CAL, JO, DEE], groups: ["SPILL Student Supporter", "SPILL Operations Coordinator"], picks: {} },
+   ], "rid-wtb-sort-01");
+   check("WTB-35: a person placed in every group they belong to earns full credit — 100 of 100", rs("wtb-sort-full-01").points === 100 && rs("wtb-sort-full-01").full === true, JSON.stringify(rs("wtb-sort-full-01")));
+   check("WTB-35: everyone in every group is never full marks", rs("wtb-sort-all-001").full === false && rs("wtb-sort-all-001").points === 40, JSON.stringify(rs("wtb-sort-all-001")));

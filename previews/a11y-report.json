@@ -1,0 +1,1668 @@
+{
+  "when": "2026-12-06T09:37:47.484Z",
+  "pages": [
+    {
+      "page": "home",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "home",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "home-announcement",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "home-announcement",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-how-it-works",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-how-it-works",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-confidentiality",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-confidentiality",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-testimonials",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-testimonials",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-resources",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-resources",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-explore",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-explore",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-get-involved",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-get-involved",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-about",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-about",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-history",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-history",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-alumni",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-alumni",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-changelog",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-changelog",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-privacy",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-privacy",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-terms",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-terms",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-accessibility",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-accessibility",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-testimonials-all",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-testimonials-all",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-signin",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-signin",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-set-password",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-set-password",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-local-resources",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-local-resources",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-training-sessions",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-training-sessions",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-recruitment-question",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-recruitment-question",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-recruitment-group",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-recruitment-group",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-training-joined",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "page-training-joined",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "response-invalid",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "response-invalid",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "response-sample",
+      "width": 1280,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "target": ".segmented-btn[type=\"button\"]:nth-child(1) > span:nth-child(2)"
+        }
+      ],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "response-sample",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-home-supporter",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-home-supporter",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-assignments",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-assignments",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-practice-trainee",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-practice-trainee",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-queue",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-queue",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-triage",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-triage",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-practice-send",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-practice-send",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-membership",
+      "width": 1280,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 15,
+          "target": "div[aria-label=\"Before Training (10)\"] > table > tbody > tr:nth-child(1) > td:nth-child(6) > .btn-link.record-frac"
+        }
+      ],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-membership",
+      "width": 390,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 15,
+          "target": "div[aria-label=\"Before Training (10)\"] > table > tbody > tr:nth-child(1) > td:nth-child(6) > .btn-link.record-frac"
+        }
+      ],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-membership",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-membership",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-director",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-director",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-recruitment",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-recruitment",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-contact-options",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-contact-options",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-contact-cadence",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-contact-cadence",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-contact-review",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-contact-review",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-contact-reason",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-contact-reason",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-availability-review",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-availability-review",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-approval-templates",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-approval-templates",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-approval-reason",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-recruitment-approval-reason",
+      "width": 390,
+      "violations": [
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "nodes": 1,
+          "target": ".table-wrap"
+        }
+      ],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-leadership",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-leadership",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-purge",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-purge",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-editor-site",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-editor-site",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-editor-theme",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-editor-theme",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-editor-email",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-editor-email",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-health",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-health",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-mail",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-mail",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 82,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-mail-sent",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-mail-sent",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 82,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-announcements-editor",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-announcements-editor",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-announcements",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-announcements",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-go-menu",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-go-menu",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-more-help",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-more-help",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-roles",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-roles",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-roles-person",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-roles-person",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-roles-who",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-roles-who",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-roles-refused",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-roles-refused",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-settings",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-settings",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-setup",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-setup",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-settings-wizard",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-settings-wizard",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-roster-wizard",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-roster-wizard",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "apply",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "apply",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "status",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "status",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "apply-session-step",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "apply-session-step",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "apply-last-step",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "apply-last-step",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "join-invalid",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "join-invalid",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicants",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicants",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicants-checkin",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicants-checkin",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicants-answers",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicants-answers",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-myforms",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-myforms",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-myform",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-myform",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-editor-forms",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-editor-forms",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-editor-forms-preview",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-editor-forms-preview",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-editor-forms-sent",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-editor-forms-sent",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-today",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-today",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-today-waiting",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-today-waiting",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-updates",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-updates",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-search",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-search",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-more",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-more",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-account",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-account",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-tour",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-tour",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-people",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-people",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-directory",
+      "width": 1280,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "target": ".segmented-btn:nth-child(1)"
+        }
+      ],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-directory",
+      "width": 390,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "target": ".segmented-btn:nth-child(1)"
+        }
+      ],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-coverage",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-coverage",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-signins",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-ops-signins",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicants-imported",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicants-imported",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-reminders",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-reminders",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-held",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-held",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-practice-review",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-practice-review",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-membership-upload",
+      "width": 1280,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 15,
+          "target": "div[aria-label=\"Before Training (10)\"] > table > tbody > tr:nth-child(1) > td:nth-child(6) > .btn-link.record-frac"
+        }
+      ],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-membership-upload",
+      "width": 390,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 15,
+          "target": "div[aria-label=\"Before Training (10)\"] > table > tbody > tr:nth-child(1) > td:nth-child(6) > .btn-link.record-frac"
+        }
+      ],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-queue-more",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-queue-more",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-today-trainee",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-today-trainee",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-pencil-menu",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-pencil-menu",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "home-pencil-menu",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "home-pencil-menu",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-help-fab",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-help-fab",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-subnav-more",
+      "width": 1280,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 15,
+          "target": "div[aria-label=\"Before Training (10)\"] > table > tbody > tr:nth-child(1) > td:nth-child(6) > .btn-link.record-frac"
+        }
+      ],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-subnav-more",
+      "width": 390,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 15,
+          "target": "div[aria-label=\"Before Training (10)\"] > table > tbody > tr:nth-child(1) > td:nth-child(6) > .btn-link.record-frac"
+        }
+      ],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "join-page",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "join-page",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "join-form",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "join-form",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicant",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicant",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicant-edit",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicant-edit",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicant-review",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "portal-applicant-review",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "case-steps",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "case-steps",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "assignment-steps",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "assignment-steps",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "assignment-full-form",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "assignment-full-form",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "editing-text",
+      "width": 1280,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "target": ".edit-bar-modes > .segmented-btn:nth-child(1) > span:nth-child(2)"
+        }
+      ],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "editing-text",
+      "width": 390,
+      "violations": [
+        {
+          "id": "target-size",
+          "impact": "serious",
+          "nodes": 1,
+          "target": ".a11y-fab"
+        }
+      ],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "editing-text-dialog",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "editing-text-dialog",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "home-sent",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "home-sent",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "home-break",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "home-break",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "home-break-support",
+      "width": 1280,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    },
+    {
+      "page": "home-break-support",
+      "width": 390,
+      "violations": [],
+      "horizontalOverflowPx": 0,
+      "stackedButtons": []
+    }
+  ],
+  "keyboard": {
+    "tabOrder": [
+      "Write Your SPILL",
+      "Safety Exit",
+      "Badger SPILL",
+      "how",
+      "confidential",
+      "testimonials",
+      "resources",
+      "involved",
+      "about",
+      "SPILL!",
+      "A",
+      "spill-email",
+      "spill-message",
+      "spill-submit"
+    ],
+    "breakPopupOpensWithFocusInside": true,
+    "escapeReturnsFocusTo": "break-support",
+    "bubbleGrowsWithText": true,
+    "before": 449,
+    "after": 995,
+    "counter": "1,880 of 5,000 characters",
+    "focusOutline": "none"
+  }
+}

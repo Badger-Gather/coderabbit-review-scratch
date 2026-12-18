@@ -1,0 +1,12 @@
+Subject: A SPILL needs leadership review (SPILL-0042)
+Preheader: Open the protected review in the portal.
+
+SPILL SPILL-0042 was flagged for leadership review on Wednesday, October 7, 2026 at 8:12 AM CDT.
+
+Open the leadership review: https://badgerspill.org/portal/#/leadership/sample
+
+The SPILL and any identity information are available only in the portal, after you sign in.
+
+--
+Badger SPILL · a Badger Supports program · UW–Madison
+Reference: OM-SAMPLE0001
