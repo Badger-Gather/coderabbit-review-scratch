@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found · Badger SPILL</title>
+  <meta name="description" content="That page isn't on the Badger SPILL site.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/img/favicon-64.png">
+  <!-- The branded 404 (the speed fixes, 2 December 2026): until now an address that named nothing
+       got the host's plain page. This one is the site's own — self-contained, styles inline, so it
+       renders the same at any address depth and before anything else loads. The crisis line is the
+       homepage's own words. -->
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2ebe1; color: #1d2733; font-family: ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif; line-height: 1.55; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    .logo { height: 4rem; width: auto; }
+    h1 { color: #104878; font-size: 2.2rem; line-height: 1.15; margin: 1.25rem 0 0.75rem; }
+    p { margin: 0.5rem 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+    .links a { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 999px; border: 2px solid #104878; color: #104878; font-weight: 600; text-decoration: none; }
+    .links a:first-child { background: #b60000; border-color: #b60000; color: #fff; }
+    .links a:hover { text-decoration: underline; }
+    .crisis { border: 2px solid #b60000; border-radius: 1rem; padding: 1rem 1.25rem; margin-top: 2rem; background: #fff; }
+    .crisis strong { color: #b60000; }
+    a:focus-visible { outline: 3px solid #104878; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="/assets/img/logo-wide-480.webp" alt="Badger SPILL" width="240" height="164">
+    <h1>Page not found</h1>
+    <p>The page you're looking for isn't here. It may have moved, or the address may have a typo.</p>
+    <ul class="links">
+      <li><a href="/">Badger SPILL home</a></li>
+      <li><a href="/status/">Check a SPILL's status</a></li>
+      <li><a href="/info/">About Badger SPILL</a></li>
+    </ul>
+    <div class="crisis">
+      <p><strong>Need help now?</strong> Badger SPILL isn't a crisis service. If you're in crisis, call 911, call or text 988, or call UHS 24/7 at 608-265-5600, option 9.</p>
+    </div>
+  </main>
+  <script type="module" src="/assets/js/lib/safety-exit.js"></script>
+</body>
+</html>
