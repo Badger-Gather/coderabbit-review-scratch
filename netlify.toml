@@ -1,0 +1,308 @@
+# Badger SPILL — Netlify configuration. The owner connects the repository and publishes; nothing in
+# this file turns on intake, sending or the scheduler (those are environment variables, all off by
+# default — see .env.example and docs/CONFIGURATION-CHECKLIST.md).
+
+# npm run build checks the source, then writes dist/: site/ without developer comments (ops/artifact.mjs). site/ stays
+# the authored source; the functions still read site/shared (included_files below).
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Stops a deploy whose build didn't pack every migration, before it publishes (netlify/plugins/migrations-guard):
+# on 16 October 2026 three Git builds carried none and published code ahead of the database.
+[[plugins]]
+  package = "./netlify/plugins/migrations-guard"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["netlify/database/migrations/**", "site/shared/**", "site/assets/tutorial/scenes.json", "netlify/portal-assets/**"]
+  # Development-only packages: PGlite is refused in production (SPILL_LOCAL_DB), so it must never be
+  # bundled into the deployed function; the others are test tools.
+  external_node_modules = ["@electric-sql/pglite", "embedded-postgres", "playwright", "axe-core"]
+
+# The retired Netlify address sends every page to badgerspill.org (first, so no rule below answers it). Only that exact
+# host: deploy permalinks and previews keep their own addresses. A POST there would arrive as a GET, so nothing that
+# posts (Apps Script, Connect) may use it.
+[[redirects]]
+  from = "https://badgerspill.netlify.app/*"
+  to = "https://badgerspill.org/:splat"
+  status = 301
+  force = true
+
+# The portal and the private response page are single-page apps routed by hash.
+[[redirects]]
+  from = "/portal/*"
+  to = "/portal/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/response/*"
+  to = "/response/index.html"
+  status = 200
+
+# A short address for How It Works, for anything printed or linked before the page had its full name: a permanent
+# redirect, so the address bar and search engines show the real one.
+[[redirects]]
+  from = "/how"
+  to = "/how-it-works/"
+  status = 301
+
+[[redirects]]
+  from = "/how/*"
+  to = "/how-it-works/"
+  status = 301
+
+# The information pages are one template (site/info/index.html) at every address in the list in
+# site/shared/pages.mjs, and test/pages.test.mjs keeps the two in step.
+[[redirects]]
+  from = "/how-it-works/*"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/how-it-works"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/confidentiality/*"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/confidentiality"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/testimonials/*"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/testimonials"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/resources/*"
+  to = "/info/index.html"
+  status = 200
+[[redirects]]
+  from = "/explore"
+  to = "/info/index.html"
+  status = 200
+[[redirects]]
+  from = "/explore/*"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/resources"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/get-involved/*"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/get-involved"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/history"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/history/*"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/about/*"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/alumni/*"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/alumni"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/changelog/*"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/changelog"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy/*"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms/*"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/accessibility/*"
+  to = "/info/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/accessibility"
+  to = "/info/index.html"
+  status = 200
+
+# ---- security headers ----
+# The only third-party script anywhere is the CAPTCHA (Cloudflare Turnstile) on the homepage, the
+# application and the "lost your link?" forms, and - since the CAPTCHA gate of 13 November 2026 - on
+# the master admin sign-in, which the portal block below allows for the same two Cloudflare sources.
+# Otherwise the portal loads nothing from another origin but pictures: a
+# Connect profile photo given as a link is shown from its https address (netlify/lib/domain/photos.mjs), with
+# no page address sent. Public pages never show a profile photo. An editor may paste an image link
+# (site/shared/image-link.mjs): only Google Drive pictures, served from lh3.googleusercontent.com, and
+# Badger Supports sites may appear, so public img-src names exactly those two beyond 'self' and data:.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lh3.googleusercontent.com https://badgersupports.org https://*.badgersupports.org; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    # The owner, 10 October 2026: no crawling or indexing anywhere (site/robots.txt says the same).
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet, noimageindex"
+
+# The embed page (/embed): the one page another site may frame, so people can offer the SPILL form on
+# their own pages (Get Involved › "Put the SPILL Form on Your Website"). Only what changes is named here;
+# the rest of the block above still applies — HSTS, the referrer policy, nosniff, no indexing. The
+# framing control is frame-ancestors: every current browser applies it when it is present and ignores
+# X-Frame-Options then (X-Frame-Options cannot say "any site", and netlify.toml cannot drop one global
+# header for one path). Nothing here is cached: the form's words and settings are always current.
+[[headers]]
+  for = "/embed"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lh3.googleusercontent.com https://badgersupports.org https://*.badgersupports.org; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors *; object-src 'none'; upgrade-insecure-requests"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/embed/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lh3.googleusercontent.com https://badgersupports.org https://*.badgersupports.org; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors *; object-src 'none'; upgrade-insecure-requests"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/portal/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/response/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+# The applicant's private onboarding page: its link carries a token, like the response page's.
+[[headers]]
+  for = "/join/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+# The platform admin's sign-in page (Phase 2, W8): its link carries a one-time token, like the join page's.
+[[headers]]
+  for = "/platform/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+# The application: always the current questions and sessions.
+[[headers]]
+  for = "/apply/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Scripts and styles ship under fingerprinted names (ops/artifact.mjs: a content hash in the name, changed
+# whenever the file — or anything it imports — changes), so they cache for a year: a name a browser holds can
+# only ever be served the bytes it names. The pages themselves are never cached (above), so a reload after a
+# publish names the new files and runs the new code at once. This replaces asking for every file again on
+# every load (the rule of 10 October 2026, set when an hour's caching had staff running the old portal for up
+# to an hour after a publish; the ~90 revalidation round trips it cost every load are finding 1 of
+# SPILL-SPEED-AUDIT-2026-11-25.md). Fonts and images keep the hour.
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The tutorials' recording (portal/tutorial.js) is checked as often as the scripts that read it, so the two always
+# come from the same publish.
+[[headers]]
+  for = "/assets/tutorial/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/shared/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

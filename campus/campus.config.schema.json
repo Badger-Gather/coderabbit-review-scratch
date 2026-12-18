@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SPILL campus config (multi-campus Phase 1, W1)",
+  "description": "Public, non-secret facts about one campus's SPILL instance. Validated by ops/check-campus-config.mjs, which is the gate; this schema documents the shape. Secrets never appear here: they live in Netlify environment variables (docs/CONFIGURATION-CHECKLIST.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "campus",
+    "site",
+    "intake",
+    "mail",
+    "timeZone",
+    "academicYearStart",
+    "brand",
+    "content",
+    "leadership"
+  ],
+  "properties": {
+    "campus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "institutionName",
+        "institutionShortName",
+        "programName",
+        "programShortName",
+        "operatorName",
+        "timeZoneLabel"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Slug; immutable once the instance is provisioned."
+        },
+        "institutionName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "institutionShortName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "programName": {
+          "type": "string",
+          "description": "Must end in SPILL (the licensed program name, campus-prefixed)."
+        },
+        "programShortName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operatorName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The organisation that runs the campus program; footer and legal defaults."
+        },
+        "timeZoneLabel": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How the campus's time is named in words, e.g. Madison time (Phase 1 refinement of the spec, for the settings and mail wording that names the zone)."
+        }
+      }
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin",
+        "retiredOrigins"
+      ],
+      "properties": {
+        "origin": {
+          "type": "string",
+          "description": "https, no trailing slash; must match SPILL_SITE_ORIGIN at deploy."
+        },
+        "retiredOrigins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Retired addresses that redirect to the origin (netlify.toml is checked against this list)."
+        }
+      }
+    },
+    "intake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domains"
+      ],
+      "properties": {
+        "domains": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          },
+          "description": "Exact domains a SPILL may be submitted from; ASCII only, no subdomains unless listed."
+        },
+        "replyDomain": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The one domain Replies & Exceptions shows mail from; must be one of domains, or null."
+        }
+      }
+    },
+    "applications": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "domains": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "string"
+          },
+          "description": "Domains an application address may use. Optional: defaults to intake.domains. UW\u2013Madison sets wisc.edu only, as it works today (Phase 1 refinement of the spec)."
+        }
+      }
+    },
+    "mail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defaultSenderAddress",
+        "defaultSenderName"
+      ],
+      "properties": {
+        "defaultSenderAddress": {
+          "type": "string",
+          "description": "The sender a fresh instance starts with; its domain must be one of intake.domains."
+        },
+        "defaultSenderName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "route": {
+          "enum": [
+            "campus",
+            "central"
+          ]
+        },
+        "centralService": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "timeZone": {
+      "type": "string",
+      "description": "An IANA time zone name; the program zone for deadlines' display, day boundaries and the morning emails."
+    },
+    "academicYearStart": {
+      "type": "string",
+      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "MM-DD; the program-year boundary."
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logoWide",
+        "logoSquare",
+        "favicon",
+        "titleFont"
+      ],
+      "properties": {
+        "logoWide": {
+          "type": "string",
+          "description": "A file under site/, the default for the wide logo content fields."
+        },
+        "logoSquare": {
+          "type": "string"
+        },
+        "mascot": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The mascot image, or null: a campus with no mascot renders without one."
+        },
+        "favicon": {
+          "type": "string"
+        },
+        "titleFont": {
+          "type": "string",
+          "enum": [
+            "Lazy Dog",
+            "Atkinson Hyperlegible",
+            "system-ui"
+          ],
+          "description": "One of the theme system's title-font options."
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile"
+      ],
+      "properties": {
+        "profile": {
+          "type": "string",
+          "enum": [
+            "badger",
+            "empty"
+          ],
+          "description": "badger is UW\u2013Madison's own defaults and may only be selected by campus.id uw-madison; empty starts a campus with its own names and no UW content."
+        }
+      }
+    },
+    "leadership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "defaultsIncluded"
+      ],
+      "properties": {
+        "defaultsIncluded": {
+          "type": "boolean",
+          "description": "When false, the leadership defaults that name UW services (UHS, Student of Concern, urgent help) seed empty."
+        }
+      }
+    },
+    "providers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "identity": {
+          "type": "string",
+          "enum": [
+            "connect",
+            "standalone"
+          ]
+        },
+        "roster": {
+          "type": "string",
+          "enum": [
+            "connect",
+            "standalone"
+          ]
+        },
+        "resources": {
+          "type": "string",
+          "enum": [
+            "connect",
+            "standalone"
+          ]
+        },
+        "training": {
+          "type": "string",
+          "enum": [
+            "connect",
+            "standalone"
+          ]
+        },
+        "photos": {
+          "type": "string",
+          "enum": [
+            "connect",
+            "standalone"
+          ]
+        }
+      },
+      "description": "Which provider serves each of the five services (multi-campus Phase 2, W1). Optional: an unnamed service runs on Connect, the original behaviour. UW\u2013Madison must name connect for every service \u2014 the validator refuses to build it any other way."
+    },
+    "platformAdmins": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "email"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "description": "The named Support Badgers, Inc. platform admins with read-everything access to this instance (multi-campus Phase 2, W8). Individuals only, each under their own name and address; no shared accounts. Absent or empty: no platform access."
+    },
+    "centralDisable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "centreKey"
+      ],
+      "properties": {
+        "centreKey": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$",
+          "description": "The SPILL centre's raw Ed25519 public key, base64url (multi-campus Phase 2, W7; the pin became the centre's single key on 21 November 2026 \u2014 before that, the block pinned each named platform admin's own key). The console signs its instructions with the centre key, and only inside a request that passed the authorising admin's passkey verification; the payload names that admin. Public keys only \u2014 private key material never belongs in a campus config. Absent: the channel is closed and every instruction is refused."
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "localAccounts": {
+          "type": "boolean",
+          "description": "Whether this campus's people may sign in with a local email + password (multi-campus Phase 2, W2). Defaults to false."
+        },
+        "backup": {
+          "type": "boolean",
+          "description": "Whether this campus also runs the backup sign-in door (23 November 2026): the OIDC client below used as a second door beside Connect, matched against the roster Connect syncs in. Only meaningful when providers.identity is connect; requires the oidc block."
+        },
+        "oidc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "provider",
+            "clientId"
+          ],
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "google",
+                "microsoft",
+                "custom"
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "The OIDC client id \u2014 a public identifier. The client secret is never here: it is the SPILL_OIDC_CLIENT_SECRET environment value."
+            },
+            "tenantId": {
+              "type": "string",
+              "description": "Microsoft only: the campus's tenant id (a GUID). The issuer is derived from it and the token's tenant claim is pinned to it."
+            },
+            "issuer": {
+              "type": "string",
+              "description": "Optional for google (fixed) and microsoft (derived from tenantId); required for custom \u2014 https, or http on a loopback address for a local test provider."
+            }
+          }
+        }
+      },
+      "description": "The identity provider's public facts (multi-campus Phase 2, W2). localAccounts and the OIDC client serve the standalone identity provider when providers.identity is standalone; with backup: true the same OIDC client serves the backup sign-in door beside Connect."
+    }
+  }
+}

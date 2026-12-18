@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.local/
+.netlify/
+*.log
+.DS_Store
+test-results/
+/tmp/
+previews/click-through/
+/dist/
+/netlify/portal-assets/
+
+# Finder duplicate files (names ending in " 2") are never committed
+* 2.*

@@ -1,0 +1,68 @@
+# SPILL's full gate, nightly (adopted 28 November 2026, GitHub practices review, item 4).
+#
+# The full suite — ops/check.mjs plus `npm test`, both lanes, browser lane included — is
+# too long for a per-PR gate, so it runs on a schedule instead, the estate's standing
+# rule that standing work is a built system, not an agent run. Failures surface here,
+# with the log kept, instead of inside a publish. The same known-failures list applies:
+# a failure the list names is reported as known; a failure NOT on the list is reported
+# as new, so it can be fixed; a listed failure that stops appearing is flagged stale
+# for removal. The report never fails the run (Nicholas, 28 November 2026, 23:50 CST).
+
+name: Nightly full suite
+
+on:
+  schedule:
+    # 07:23 UTC — about 01:23 in Madison, after the day's work has landed.
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-full-suite
+  cancel-in-progress: false
+
+jobs:
+  full:
+    name: full gate — both lanes in full
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: install
+        run: npm install --ignore-scripts
+
+      # Chromium and WebKit: the browser suites run cases on both engines, and a browser that is
+      # not installed is reported as not run, never as passed (audit S06, 4 December 2026) — with
+      # Chromium alone every WebKit case silently skipped here.
+      - name: browser
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: run the full gate
+        run: |
+          set +e
+          npm run check > "$RUNNER_TEMP/check.log" 2>&1
+          c1=$?
+          npm test >> "$RUNNER_TEMP/check.log" 2>&1
+          c2=$?
+          cat "$RUNNER_TEMP/check.log"
+          if [ "$c1" -ne 0 ] || [ "$c2" -ne 0 ]; then echo "CHECK_EXIT=1" >> "$GITHUB_ENV"; else echo "CHECK_EXIT=0" >> "$GITHUB_ENV"; fi
+
+      - name: known-failures report
+        run: node ops/known-failures.mjs "$RUNNER_TEMP/check.log" --check-exit="$CHECK_EXIT"
+
+      - name: keep the log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: nightly-check-log
+          path: ${{ runner.temp }}/check.log
+          retention-days: 14

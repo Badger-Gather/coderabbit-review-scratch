@@ -1,0 +1,35 @@
+{
+  "base": "56bade312cce5f0546529d56c988a090cfbd1c1f",
+  "branch": "spill-live-data-cleanup-2026-12-13",
+  "build": "SPILL live-data cleanup (Q-1208) \u2014 expired sessions, acknowledged sync_outbox rows, fixture topic_comfort rows, the unretried leadership queue row",
+  "features": [
+    {
+      "check": "post-build counts: 0 expired-and-unrevoked staff sessions, 0 view-as sessions open past expiry, 0 expired-unused auth_requests; the currently valid session untouched",
+      "id": "d6",
+      "name": "\u00a76 \u2014 expired session stores swept",
+      "status": "passing",
+      "evidence": "test/live-data-cleanup.test.mjs passed (5/5) in the execq branch run on b344ef10, 13 Dec 2026: shaped counts before, swept counts after, for every store named"
+    },
+    {
+      "check": "post-build count: no rows at or below the workbook acknowledgement remain; a standing sweep exists and its test proves an acknowledged row is removed and an unacknowledged row is kept",
+      "id": "d9",
+      "name": "\u00a79 \u2014 sync_outbox bounded",
+      "status": "passing",
+      "evidence": "test/live-data-cleanup.test.mjs passed (5/5) in the execq branch run on b344ef10, 13 Dec 2026: shaped counts before, swept counts after, for every store named"
+    },
+    {
+      "check": "post-build query: 0 topic_comfort rows carry a source_event_id with no matching event; the 995 real-source rows still join cleanly",
+      "id": "d10",
+      "name": "\u00a710 \u2014 fixture topic_comfort rows removed",
+      "status": "passing",
+      "evidence": "test/live-data-cleanup.test.mjs passed (5/5) in the execq branch run on b344ef10, 13 Dec 2026: shaped counts before, swept counts after, for every store named"
+    },
+    {
+      "check": "the row is confirmed (retried) or removed as fixture residue, with the evidence and reason in the handoff",
+      "id": "d5",
+      "name": "\u00a75 \u2014 the failed leadership_sync_queue row resolved",
+      "status": "passing",
+      "evidence": "test/live-data-cleanup.test.mjs passed (5/5) in the execq branch run on b344ef10, 13 Dec 2026: shaped counts before, swept counts after, for every store named"
+    }
+  ]
+}

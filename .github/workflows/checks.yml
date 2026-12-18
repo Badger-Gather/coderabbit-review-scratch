@@ -1,0 +1,72 @@
+# SPILL's core check, on a machine that is not Nicholas's laptop (adopted 28 November 2026,
+# GitHub practices review, item 4: CI for SPILL and Public, with the known-failures list).
+#
+# WHAT RUNS. The same commands the publisher's gate runs, narrowed to the core of them:
+# `npm run check` (registry, copy keys, templates, contrast, the action table, secrets,
+# tutorials, the artifact, campus configs, publish safety) and `npm run test:core` (the
+# test lane that never launches a browser). The full gate — both lanes — runs nightly
+# (nightly.yml), because the browser lane is long and the per-PR minutes would not stretch.
+#
+# THE REPORT. The raw exit codes are not the verdict. ops/known-failures.mjs compares
+# the log against .github/known-failures.json: a failure the list names (dated, sourced,
+# and verified identical on the pristine tip before it was listed) is reported as known;
+# a failure NOT on the list is reported as new, so it can be fixed; a listed failure
+# that stops appearing is flagged stale for removal. The report never fails the job and
+# never stops a landing (Nicholas, 28 November 2026, 23:50 CST). Nobody edits the list
+# to make a run green — an entry is added in its own commit, outside a publish, on
+# pristine evidence.
+#
+# It is read-only: it builds, it checks, it reports. It never deploys, never pushes,
+# never touches a database beyond the throwaway ones the suites make for themselves.
+
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: core check — the static gate and the core lane
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: install
+        run: npm install --ignore-scripts
+
+      - name: run the core check
+        run: |
+          set +e
+          npm run check > "$RUNNER_TEMP/check.log" 2>&1
+          c1=$?
+          npm run test:core >> "$RUNNER_TEMP/check.log" 2>&1
+          c2=$?
+          cat "$RUNNER_TEMP/check.log"
+          if [ "$c1" -ne 0 ] || [ "$c2" -ne 0 ]; then echo "CHECK_EXIT=1" >> "$GITHUB_ENV"; else echo "CHECK_EXIT=0" >> "$GITHUB_ENV"; fi
+
+      - name: known-failures report
+        run: node ops/known-failures.mjs "$RUNNER_TEMP/check.log" --check-exit="$CHECK_EXIT"
+
+      - name: keep the log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: check-log
+          path: ${{ runner.temp }}/check.log
+          retention-days: 14

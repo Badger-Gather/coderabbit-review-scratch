@@ -1,0 +1,274 @@
+# SPILL's publish gate, sharded across machines (6 December 2026, publish-speed
+# research, recommendation R2).
+#
+# WHAT RUNS. The full gate the publisher runs — `npm run check` plus `npm test`,
+# both lanes and the quarantine lane — split into shards by ops/gate-shards.mjs
+# and run as parallel jobs on GitHub's machines, while the set is assembled and
+# reviewed on Nicholas's. The shards are a partition, never a selection: every
+# test file runs in exactly one shard (the planner's --verify proves the split
+# covers the gate exactly), so together the jobs are the same full run bundled
+# proof requires on the assembled set — on machines that are not also running
+# the build agents, which is where the contention failures came from.
+#
+# WHEN. On every push of a publish-assembly branch (spill-publish-set*), so the
+# gate is already running while the fresh-context review happens, and on manual
+# dispatch. It is deliberately NOT a pull-request check and NOT a required
+# status check: nothing here gates a merge or a publish.
+#
+# THE REPORT. Each job records its exit code instead of failing, the way
+# checks.yml does. The report job joins the shard logs into one, in lane order,
+# and runs ops/known-failures.mjs over the joined log — the same report the
+# nightly produces from its single log: a failure the list names is known, a
+# failure not on the list is new and named as new. The report never fails the
+# run and never stops a landing (Nicholas, 28 November 2026, 23:50 CST).
+#
+# COST. The repo is private, so these minutes are billed. The shard counts live
+# in ops/gate-shards.mjs (CORE_SHARDS / BROWSER_SHARDS) and this workflow's
+# matrices are generated from them, so the counts exist in exactly one place;
+# they are the smallest counts that reach the wall-clock floor the browser
+# lane's slowest single file sets, because more shards would bill more setup
+# minutes for the same total test time. The estimate for one full run stands
+# in the build handoff (SPILL-SHARDED-CI-GATE-HANDOFF-2026-12-06.md).
+#
+# It is read-only: it builds, it checks, it reports. It never deploys, never
+# pushes, never touches a database beyond the throwaway ones the suites make
+# for themselves.
+
+name: Publish gate (sharded)
+
+on:
+  push:
+    branches: ['spill-publish-set*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: plan — the shard matrices, from ops/gate-shards.mjs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - id: matrix
+        run: echo "matrix=$(node ops/gate-shards.mjs --matrix)" >> "$GITHUB_OUTPUT"
+
+  check:
+    name: static check — ops/check.mjs
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: install
+        run: npm install --ignore-scripts
+
+      - name: run the static check
+        run: |
+          set +e
+          npm run check > "$RUNNER_TEMP/gate-check.log" 2>&1
+          echo $? > "$RUNNER_TEMP/gate-check.exit"
+          cat "$RUNNER_TEMP/gate-check.log"
+
+      - name: keep the log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gate-log-check
+          path: |
+            ${{ runner.temp }}/gate-check.log
+            ${{ runner.temp }}/gate-check.exit
+          retention-days: 14
+
+  core:
+    name: core lane — shard ${{ matrix.shard }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.matrix).core }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: install
+        run: npm install --ignore-scripts
+
+      - name: run this shard of the core lane
+        run: |
+          set +e
+          node ops/test.mjs --lane=core --shard=${{ matrix.shard }}/${{ strategy.job-total }} > "$RUNNER_TEMP/gate-core-${{ matrix.shard }}.log" 2>&1
+          echo $? > "$RUNNER_TEMP/gate-core-${{ matrix.shard }}.exit"
+          cat "$RUNNER_TEMP/gate-core-${{ matrix.shard }}.log"
+
+      - name: keep the log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gate-log-core-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/gate-core-${{ matrix.shard }}.log
+            ${{ runner.temp }}/gate-core-${{ matrix.shard }}.exit
+          retention-days: 14
+
+  browser:
+    name: browser lane — shard ${{ matrix.shard }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.matrix).browser }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: install
+        run: npm install --ignore-scripts
+
+      # The browsers are cached between runs, keyed on the lockfile (the
+      # Playwright version rides in it); the install step below is then a
+      # no-download pass that still lays down the system libraries. Chromium
+      # and WebKit both: a browser that is not installed is reported as not
+      # run, never as passed (audit S06, 4 December 2026).
+      - name: cache the browsers
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: browsers
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: run this shard of the browser lane
+        run: |
+          set +e
+          node ops/test.mjs --lane=browser --shard=${{ matrix.shard }}/${{ strategy.job-total }} > "$RUNNER_TEMP/gate-browser-${{ matrix.shard }}.log" 2>&1
+          echo $? > "$RUNNER_TEMP/gate-browser-${{ matrix.shard }}.exit"
+          cat "$RUNNER_TEMP/gate-browser-${{ matrix.shard }}.log"
+
+      - name: keep the log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gate-log-browser-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/gate-browser-${{ matrix.shard }}.log
+            ${{ runner.temp }}/gate-browser-${{ matrix.shard }}.exit
+          retention-days: 14
+
+  quarantine:
+    name: quarantine lane — whole, reported, never gating
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: install
+        run: npm install --ignore-scripts
+
+      - name: cache the browsers
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: browsers
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: run the quarantine lane
+        run: |
+          set +e
+          node ops/test.mjs --lane=quarantine > "$RUNNER_TEMP/gate-quarantine.log" 2>&1
+          echo $? > "$RUNNER_TEMP/gate-quarantine.exit"
+          cat "$RUNNER_TEMP/gate-quarantine.log"
+
+      - name: keep the log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gate-log-quarantine
+          path: |
+            ${{ runner.temp }}/gate-quarantine.log
+            ${{ runner.temp }}/gate-quarantine.exit
+          retention-days: 14
+
+  report:
+    name: report — the shard logs joined, the known-failures verdict
+    needs: [check, core, browser, quarantine]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: gather the shard logs
+        uses: actions/download-artifact@v7
+        with:
+          pattern: gate-log-*
+          path: ${{ runner.temp }}/gate-logs
+          merge-multiple: true
+
+      # Join in gate order — static check, core shards, browser shards,
+      # quarantine — and take the run's exit as failed if any part failed, so
+      # the known-failures report reads the joined log exactly as it reads the
+      # nightly's single log.
+      - name: join the logs and report
+        run: |
+          set +e
+          cd "$RUNNER_TEMP/gate-logs"
+          CHECK_EXIT=0
+          for f in *.exit; do [ "$(cat "$f")" = "0" ] || CHECK_EXIT=1; done
+          {
+            cat gate-check.log
+            for f in $(ls gate-core-*.log | sort -V); do cat "$f"; done
+            for f in $(ls gate-browser-*.log | sort -V); do cat "$f"; done
+            cat gate-quarantine.log
+          } > "$RUNNER_TEMP/gate-joined.log"
+          cat "$RUNNER_TEMP/gate-joined.log"
+          node ops/known-failures.mjs "$RUNNER_TEMP/gate-joined.log" --check-exit="$CHECK_EXIT"
+
+      - name: keep the joined log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gate-joined-log
+          path: ${{ runner.temp }}/gate-joined.log
+          retention-days: 14

@@ -1,0 +1,56 @@
+{
+  "name": "badger-spill",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Badger SPILL — confidential written peer support. Static site, one API function, a scheduled worker and an hourly sync, one Postgres database.",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "node ops/dev-server.mjs",
+    "build": "node ops/build.mjs",
+    "test": "node ops/test.mjs",
+    "check": "node ops/check.mjs",
+    "previews": "node ops/render-previews.mjs",
+    "screens": "node ops/screenshots.mjs",
+    "migrate": "node ops/migrate.mjs",
+    "test:pglite": "SPILL_TEST_DB=pglite node ops/test.mjs",
+    "test:core": "node ops/test.mjs --lane=core",
+    "test:browser": "node ops/test.mjs --lane=browser",
+    "test:changed": "node ops/test-changed.mjs",
+ "gate-triage": "node ops/known-failure-triage.mjs",
+    "scheduled": "node ops/scheduled.mjs",
+    "a11y": "node ops/a11y.mjs",
+ "a11y:crosscheck": "node ops/a11y-crosscheck.mjs",
+    "editable": "node ops/editable.mjs",
+    "tutorial-scenes": "node ops/tutorial-scenes.mjs",
+    "click-through": "node ops/click-through.mjs",
+    "walkthrough": "node ops/walkthrough.mjs",
+    "email-logo": "node ops/email-logo.mjs",
+    "test:console": "node --test --test-timeout=300000 console/test/*.test.mjs",
+    "smoke": "node ops/smoke-check.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.5",
+    "@netlify/database": "^2.0.1",
+    "@netlify/functions": "^6.0.2",
+    "pg": "^8.13.0",
+    "smol-toml": "^1.9.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.8",
+    "acorn": "8.19.0",
+    "axe-core": "^4.14.0",
+    "embedded-postgres": "18.4.0-beta.17",
+    "esbuild": "0.28.2",
+    "pa11y": "^10.0.0",
+    "parse5": "8.0.1",
+    "playwright": "1.62.1",
+    "puppeteer-core": "^26.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@embedded-postgres/darwin-arm64@18.4.0-beta.17": true
+  }
+}
