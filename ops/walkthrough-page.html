@@ -1,0 +1,125 @@
+<title>Badger SPILL Walkthroughs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: one sticky tab bar of four journeys; each journey is a numbered column of steps, words left, screen right, stacking on phones. */
+:root {
+  --bg: #f2ebe1; --panel: #fffdf9; --ink: #2a374b; --muted: #5d6676; --line: #d9cfc1;
+  --sky: #7aaac6; --sky-soft: #dde9f1; --pink: #e6a0ca; --pink-soft: #f7e3ef; --mint-soft: #dfece6; --sand-soft: #efe5d4;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1b2029; --panel: #232a35; --ink: #ece6dc; --muted: #a9b1be; --line: #3a4352;
+  --sky: #8dbbd6; --sky-soft: #26394a; --pink: #eeb2d5; --pink-soft: #45293b; --mint-soft: #233a31; --sand-soft: #3a3226; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #1b2029; --panel: #232a35; --ink: #ece6dc; --muted: #a9b1be; --line: #3a4352;
+  --sky: #8dbbd6; --sky-soft: #26394a; --pink: #eeb2d5; --pink-soft: #45293b; --mint-soft: #233a31; --sand-soft: #3a3226; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { padding-block: 28px 8px; }
+h1 { font: 800 clamp(1.9rem, 4vw, 2.6rem)/1.05 var(--display); margin: 0 0 6px; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 68ch; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tabs { display: flex; gap: 8px; padding-block: 12px; overflow-x: auto; }
+.tabs button { flex: none; font: 700 0.95rem/1 var(--body); color: var(--ink); background: var(--panel); border: 2px solid var(--ink); border-radius: 999px; padding: 10px 16px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+.tabs button .n { font: 800 0.8rem/1 var(--display); background: var(--sand-soft); border-radius: 999px; padding: 4px 7px; }
+.tabs button[aria-selected="true"] { background: var(--sky); color: #1d2a3b; }
+.tabs button[aria-selected="true"] .n { background: #fffdf9; color: #1d2a3b; }
+.tabs button:focus-visible, .more:focus-visible, .shot:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.intro { padding-block: 22px 6px; }
+.intro h2 { font: 800 1.6rem/1.1 var(--display); margin: 0 0 4px; }
+.intro p { margin: 0; color: var(--muted); max-width: 70ch; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+ol.steps { list-style: none; margin: 0; padding: 18px 0 60px; display: grid; gap: 28px; counter-reset: s; }
+.step { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 24px; align-items: start; counter-increment: s; }
+.words { position: sticky; top: 76px; display: grid; gap: 8px; min-width: 0; }
+.num { font: 800 1rem/1 var(--display); width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; background: var(--panel); }
+.num::before { content: counter(s); }
+.words h3 { font: 800 1.2rem/1.15 var(--display); margin: 0; text-wrap: balance; }
+.words p { margin: 0; color: var(--muted); }
+.chip { justify-self: start; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--line); background: var(--panel); }
+.chip[data-who="Email"] { background: var(--pink-soft); border-color: var(--pink); }
+.chip[data-who="Student"], .chip[data-who="Applicant"], .chip[data-who="Trainee"] { background: var(--sand-soft); }
+.chip[data-who="Student Supporter"] { background: var(--sky-soft); border-color: var(--sky); }
+.chip[data-who="Response Coordinator"], .chip[data-who="Membership Coordinator"], .chip[data-who="Associate Director"], .chip[data-who="Coordinator"] { background: var(--mint-soft); }
+.frame { min-width: 0; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: var(--panel); box-shadow: 0 14px 30px -22px rgba(20, 30, 45, 0.55); }
+.frame.email { border-radius: 10px; max-width: 640px; }
+.frame.phone { max-width: 330px; border-width: 8px; border-radius: 34px; }
+.chrome { display: flex; gap: 6px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--sand-soft); font-size: 0.8rem; color: var(--muted); }
+.chrome i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: block; }
+.chrome span { margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shot { display: block; width: 100%; padding: 0; border: 0; background: #fff; cursor: zoom-in; position: relative; max-height: 620px; overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot.tall::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.95)); }
+.frame.open .shot { max-height: none; }
+.frame.open .shot::after { display: none; }
+.more { display: block; width: 100%; font: 700 0.9rem var(--body); color: var(--ink); background: var(--sand-soft); border: 0; border-top: 1px solid var(--line); padding: 10px; cursor: pointer; }
+dialog { border: 0; padding: 0; max-width: min(1200px, 96vw); max-height: 94vh; background: var(--panel); border-radius: 12px; }
+dialog::backdrop { background: rgba(15, 20, 28, 0.75); }
+dialog img { display: block; max-width: 100%; height: auto; }
+dialog .close { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+dialog .close button { font: 700 0.9rem var(--body); border: 2px solid var(--ink); border-radius: 999px; background: var(--panel); color: var(--ink); padding: 6px 14px; cursor: pointer; }
+.note { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-block: 18px 32px; }
+@media (max-width: 760px) {
+  .step { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .words { position: static; }
+  .shot { max-height: 520px; }
+}
+@media (prefers-reduced-motion: no-preference) { .step { animation: rise 0.35s ease both; } @keyframes rise { from { transform: translateY(6px); } to { transform: none; } } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Badger SPILL, step by step</h1>
+    <p class="lede">Four journeys through badgerspill.org and the emails each one sends, captured from the current development copy with fictional people. Select any screen to see it full size.</p>
+  </header>
+</div>
+<div class="bar"><div class="wrap"><div class="tabs" role="tablist" id="tabs" aria-label="Journeys"></div></div></div>
+<main class="wrap" id="main"></main>
+<div class="wrap"><p class="note">Captured __MADE__ by <code>npm run walkthrough</code> from the development copy, run with fictional data and a local mail sink: every email shown was rendered by SPILL’s own templates, and none was sent. The pink “Development preview” band and the “Stand-In Check” CAPTCHA appear only in this copy. Live hosting, real Gmail delivery and the real Connect sign-in were not part of this run.</p></div>
+<dialog id="zoom"><div class="close"><strong id="zoom-title"></strong><button type="button" id="zoom-close">Close</button></div><img id="zoom-img" alt=""></dialog>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById("data").textContent);
+  const tabs = document.getElementById("tabs"), main = document.getElementById("main");
+  const zoom = document.getElementById("zoom");
+  const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "text") e.textContent = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } for (const k of kids.flat()) if (k) e.append(k); return e; };
+  const kind = (s) => s.who === "Email" ? "email" : /phone/.test(s.f) ? "phone" : "browser";
+  function frame(s) {
+    const k = kind(s);
+    const tall = s.hh / s.w > (k === "phone" ? 2.2 : 0.62);
+    const btn = el("button", { type: "button", class: "shot" + (tall ? " tall" : ""), "aria-label": `Open “${s.h}” full size` }, el("img", { src: s.f, alt: `${s.h}: ${s.c}`, loading: "lazy", width: s.w, height: s.hh }));
+    btn.addEventListener("click", () => { document.getElementById("zoom-img").src = s.f; document.getElementById("zoom-title").textContent = s.h; zoom.showModal(); });
+    const f = el("div", { class: `frame ${k}` });
+    if (k === "browser") f.append(el("div", { class: "chrome", "aria-hidden": "true" }, el("i"), el("i"), el("i"), el("span", { text: "badgerspill.org" })));
+    f.append(btn);
+    if (tall) { const more = el("button", { type: "button", class: "more", "aria-expanded": "false", text: "Show the whole screen" }); more.addEventListener("click", () => { const o = f.classList.toggle("open"); more.textContent = o ? "Show less" : "Show the whole screen"; more.setAttribute("aria-expanded", String(o)); }); f.append(more); }
+    return f;
+  }
+  function show(id, push) {
+    const j = DATA.find((x) => x.id === id) || DATA[0];
+    for (const b of tabs.children) b.setAttribute("aria-selected", String(b.dataset.id === j.id));
+    const whos = [...new Set(j.steps.map((s) => s.who))];
+    main.replaceChildren(
+      el("section", { class: "intro", role: "tabpanel", "aria-label": j.title }, el("h2", { text: j.title }), el("p", { text: j.intro }),
+        el("div", { class: "legend" }, whos.map((w) => el("span", { class: "chip", "data-who": w, text: w })))),
+      el("ol", { class: "steps" }, j.steps.map((s) => el("li", { class: "step" },
+        el("div", { class: "words" }, el("span", { class: "num", "aria-hidden": "true" }), el("span", { class: "chip", "data-who": s.who, text: s.who }), el("h3", { text: s.h }), el("p", { text: s.c })),
+        frame(s)))));
+    if (push) { try { history.replaceState(null, "", "#" + j.id); } catch {} window.scrollTo(0, 0); }
+    try { localStorage.setItem("spill-wt-tab", j.id); } catch {}
+  }
+  DATA.forEach((j) => tabs.append(el("button", { type: "button", role: "tab", "data-id": j.id, onclick: () => show(j.id, true) }, j.title, el("span", { class: "n", text: String(j.steps.length) }))));
+  document.getElementById("zoom-close").addEventListener("click", () => zoom.close());
+  zoom.addEventListener("click", (e) => { if (e.target === zoom) zoom.close(); });
+  let start = (location.hash || "").slice(1);
+  if (!DATA.some((j) => j.id === start)) { try { start = localStorage.getItem("spill-wt-tab") || ""; } catch { start = ""; } }
+  show(start || DATA[0].id, false);
+})();
+</script>

@@ -1,0 +1,22 @@
+[
+  {
+    "file": "netlify/actions/coordinator.mjs",
+    "contains": "This is a fictional test SPILL created by an operator",
+    "reason": "The body of a test SPILL an operator creates to check the workflow: content of a record, not website text. It is stored as the SPILL's message and read as one."
+  },
+  {
+    "file": "netlify/lib/testing.mjs",
+    "contains": "My roommate is genuinely a nice person",
+    "reason": "A fictional SPILL message the Development Mode fixtures load: content of a record, not website text, removed with the rest of the testing material."
+  },
+  {
+    "file": "netlify/lib/stepup.mjs",
+    "contains": "Verify your identity before you add a passkey.",
+    "reason": "The step-up refusal's detail (stepupRequired): the portal answers the refusal with its own proof pop-up in the portal.stepup.* words and never renders the detail; the detail is the API's fallback, like every SpillError detail."
+  },
+  {
+    "file": "netlify/lib/stepup.mjs",
+    "contains": "Verify your identity before you remove a passkey.",
+    "reason": "The step-up refusal's detail (stepupRequired): the portal answers the refusal with its own proof pop-up in the portal.stepup.* words and never renders the detail; the detail is the API's fallback, like every SpillError detail."
+  }
+]
