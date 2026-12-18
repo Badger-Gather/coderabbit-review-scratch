@@ -1,0 +1,178 @@
+/* Styles for the coord portal screens (Response Coordinator, practice administration, leadership).
+ * Theme variables only, so published colours, radii and spacing apply here too. */
+
+.tabbar { margin-bottom: calc(var(--sp) * 2); overflow-x: auto; }
+.tabbar ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.tabbar li { margin: 0; }
+.tabbar a { display: inline-block; padding: 6px 14px; border: 2px solid var(--c-outline); border-radius: 999px; background: var(--c-surface); color: var(--c-ink); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.tabbar a[aria-current="page"] { background: var(--c-primary); }
+
+.status-region:empty { display: none; }
+.status-region { margin-top: calc(var(--sp) * 1.5); }
+.portal-main > .status-region:first-of-type { margin-top: 0; }
+
+/* The Overview heading row (the owner, 25 November 2026, Preview G): the heading and its pills
+ * on one line - the stage, Test, the waiting pill, and the person working on the SPILL as a
+ * pill - with the buttons alone in the row under it. The holder's old bold line is gone. */
+.case-head { margin-bottom: var(--s3); }
+.case-head h2 { margin: 0; }
+.holder-pill { display: inline-flex; align-items: center; gap: 6px; }
+.waiting-pill { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-body); cursor: pointer; }
+.waiting-fresh { border-color: color-mix(in oklch, var(--c-muted) 55%, var(--c-surface)); }
+.waiting-warn { background: color-mix(in oklch, var(--c-partial) 17%, var(--c-surface)); border-color: var(--c-partial); }
+.waiting-danger { color: var(--c-danger); border-color: var(--c-danger); }
+/* The received date, under the waiting pill that opens it: hung from the pill's left edge, as
+ * wide as its one line needs (the portal's popover skin, narrowed to fit). */
+.received-pop { left: 0; right: auto; width: max-content; max-width: min(600px, calc(100vw - 24px)); }
+/* The Testing Mode scenario pill beside the SPILL ID in the case heading: the Test pill's
+ * treatment (badge badge-accent), sized to sit beside the heading rather than in body text.
+ * Its words read as normal text: the body font, not the heading's Lazy Dog, and without the
+ * heading's uppercase and letter spacing, which the pill would otherwise inherit. */
+#page-title .case-scenario { font-size: 1rem; white-space: normal; font-family: var(--f-body); text-transform: none; letter-spacing: normal; cursor: pointer; }
+/* The scenario pill's popover: the catalogue's account of the scenario, hung from the pill's
+ * left edge (the received date's popover manners). Its words read as normal text — the
+ * heading's display font, weight and uppercase stay with the heading. */
+.scenario-pop { left: 0; right: auto; font-family: var(--f-body); font-size: 1rem; font-weight: 400; text-transform: none; letter-spacing: normal; line-height: 1.45; }
+.scenario-pop-name { margin: 0 0 6px; font-weight: 700; }
+.scenario-pop-about { margin: 0; }
+.selectable { user-select: all; overflow-wrap: anywhere; font-size: 1rem; background: var(--c-panel); border: 2px solid var(--c-outline); border-radius: 10px; padding: 2px 8px; }
+.identity-address { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: calc(var(--sp) * 1.25); }
+/* The original message on the Screen step glows blue (the owner, 25 November 2026): it is the
+ * one thing on the step the coordinator must read first. Steady, not animated - it stays while
+ * the step is open. The blue is the site's link blue; the ring and halo match the preview
+ * glow's register. */
+.message-box.message-glow { box-shadow: 0 0 0 3px var(--c-link), 0 0 14px 6px color-mix(in oklch, var(--c-link) 28%, transparent); }
+.add-topic { margin-bottom: calc(var(--sp) * 2); }
+.add-topic summary, .test-case summary, .history summary { cursor: pointer; font-weight: 700; }
+.add-topic .cluster { align-items: flex-end; margin-top: var(--sp); }
+.add-topic .field { margin-bottom: 0; flex: 1 1 220px; }
+
+.proposal-list, .pick-list, .triage-list, .advisor-list { list-style: none; padding: 0; margin: 0 0 calc(var(--sp) * 2); }
+.proposal-list li, .pick-list li { border: 2px solid var(--c-outline); border-radius: 14px; padding: 10px 12px; background: var(--c-surface); margin-bottom: 8px; }
+
+/* The match reason (coordinator.js, whyBlock): four labelled lines in a quiet card, the
+ * comfort answers coloured with the badge tones, the comfort percentage in a circle. */
+.why-box { display: flex; align-items: center; gap: var(--s4); }
+.why-lines { flex: 1 1 auto; min-width: 0; }
+.why-val { font-weight: 700; }
+.why-tone-ok { color: var(--c-success); }
+.why-tone-part { color: var(--c-partial); }
+.why-tone-bad { color: var(--c-danger); }
+.why-tone-none { color: var(--c-muted); }
+.why-score { flex: 0 0 auto; width: 3.2em; height: 3.2em; border: 2px solid; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.why-score.why-tone-ok { color: var(--c-success); border-color: var(--c-success); background: color-mix(in oklch, var(--c-success) 13%, var(--c-surface)); }
+.why-score.why-tone-part { color: var(--c-partial); border-color: var(--c-partial); background: color-mix(in oklch, var(--c-partial) 17%, var(--c-surface)); }
+.why-score.why-tone-bad { color: var(--c-danger); border-color: var(--c-danger); }
+.triage-list > li { margin-bottom: calc(var(--sp) * 2); }
+
+/* Replies & Exceptions on the case page (coordinator.js, repliesSection): a work list, not a
+ * conversation. Each item is a full-width box on the case page's own item pattern (the proposal
+ * and pick lists above), and its heading, text and actions stack on even --s3 steps, so the
+ * actions sit with the item they belong to. This list borrowed .versions' speech bubbles until
+ * 3 December 2026: the tail corner, the soft border and the inset right edge read as chat, and
+ * the action row sat glued to the text with no step of its own. */
+.case-replies-list { list-style: none; padding: 0; margin: 0 0 var(--s4); }
+.case-replies-list > li { border: 2px solid var(--c-ink); border-radius: 14px; padding: var(--s3) var(--s4); background: var(--c-surface); margin-bottom: var(--s4); }
+.case-replies-list > li:last-child { margin-bottom: 0; }
+.case-replies-list > li > * { margin-top: 0; margin-bottom: 0; }
+.case-replies-list > li > * + * { margin-top: var(--s3); }
+.advisor-list li { padding: 4px 0; }
+
+.response-group { margin-top: calc(var(--sp) * 1.5); }
+/* Between one supporter's replies and the next: the wave divider (hr in base.css). */
+.response-group::before, .consult-form::before { content: ""; display: block; height: 8px; margin-bottom: calc(var(--sp) * 1.5); background: var(--c-wave);
+  -webkit-mask: var(--wave-line) repeat-x left center; mask: var(--wave-line) repeat-x left center; }
+.response-group:first-of-type { margin-top: 0; }
+.response-group:first-of-type::before { display: none; }
+.response-group h3 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.versions > li.is-latest { border-color: var(--c-outline); background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); }
+.response-body { margin: 6px 0 10px; }
+.recs { background: var(--c-panel); border-radius: 12px; padding: 8px 12px; }
+.response-snippet { margin: 6px 0 0 32px; color: var(--c-muted); }
+
+.package-count { font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--c-outline); display: inline-block; background: var(--c-warn-bg); }
+.package-count.is-ready { background: var(--c-surface); color: var(--c-success); border-color: var(--c-success); }
+.package-resources { padding-left: 1.4em; }
+.package-resources > li { border: 2px solid var(--c-outline); border-radius: 14px; padding: 10px 12px; background: var(--c-surface); margin-bottom: 8px; }
+.package-resources .field { margin: 8px 0; }
+.resource-adders { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: calc(var(--sp) * 2); margin: calc(var(--sp) * 2) 0; }
+.resource-adders .cluster { align-items: flex-end; }
+.resource-adders .cluster .field { flex: 1 1 200px; margin-bottom: 0; }
+.resource-adders h4 { margin: 0 0 var(--sp); }
+/* Add a Resource takes the panel's full width (the owner, 25 November 2026): the heading and
+ * Change defaults share one row, the search box spans the width, and the top four matches sit
+ * in two columns. The suggestions and supporter recommendations keep the columns below. */
+.resource-adders > .resource-search { grid-column: 1 / -1; }
+.resource-search-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: var(--sp); }
+.resource-adders .resource-search-head h4 { margin: 0; }
+.resource-pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.resource-pick-grid li { margin-bottom: 0; }
+.resource-pick-grid li.alert, .resource-pick-grid li.muted { grid-column: 1 / -1; }
+.current-package h3 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.package-preview, .practice-preview, .feedback-preview { margin-top: calc(var(--sp) * 2); }
+/* A freshly produced package preview glows once while it is scrolled into view (ui.js ›
+ * revealPreview): a ring and halo in the accent colour — the button glow's language — easing
+ * away over two seconds, over a faint tint of the same colour. The class alone paints nothing,
+ * so a glow that never animates leaves no trace. The scroll margin keeps the preview's top
+ * clear of the sticky portal header when it is landed on, and the hair of padding keeps the
+ * first and last children's margins inside the box, so the ring frames them instead of
+ * crossing them; the headings sit exactly where they sat. */
+.package-preview { scroll-margin-top: 84px; padding-block: 1px; }
+/* While the glow lasts, the box also grows a breath of room at the top, paid for out of its own
+ * top margin so nothing on the page moves: the preview heading is set in the display face, whose
+ * letters paint above their line box, and the ring would otherwise cross them. */
+.package-preview.preview-glow { border-radius: var(--r-card); animation: preview-glow 2s ease-out 1; padding-top: 12px; margin-top: calc(var(--sp) * 2 - 12px); }
+@keyframes preview-glow {
+  0% { box-shadow: 0 0 0 5px var(--c-accent), 0 0 28px 12px color-mix(in oklch, var(--c-accent) 55%, transparent); background: color-mix(in oklch, var(--c-accent) 10%, transparent); }
+  100% { box-shadow: 0 0 0 5px transparent, 0 0 28px 12px transparent; background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .package-preview.preview-glow { animation: none; } }
+.web-preview { border: 2px dashed var(--c-outline); border-radius: var(--r-card); padding: calc(var(--sp) * 2); background: var(--c-bg); }
+.web-preview h5 { font-size: 1.05rem; margin: calc(var(--sp) * 1.5) 0 var(--sp); }
+.web-preview h6 { font-size: 1rem; margin: 0 0 6px; }
+.web-preview .card { padding: calc(var(--sp) * 1.75); }
+
+.history { padding-top: calc(var(--sp) * 1.75); padding-bottom: calc(var(--sp) * 1.75); }
+.inline-heading { display: inline; font-size: 1.15rem; margin: 0; }
+.history-list { margin: calc(var(--sp) * 1.5) 0 0; padding-left: 1.4em; }
+.history-list li { margin-bottom: 4px; }
+
+.lead-urgent { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.consult-form { margin-top: calc(var(--sp) * 2); }
+.consult-form::before { margin-bottom: calc(var(--sp) * 2); }
+
+@media (max-width: 600px) {
+  .portal-main .card { padding: calc(var(--sp) * 1.75); }
+  .btn-row .btn { flex: 1 1 auto; }
+  .response-snippet { margin-left: 0; }
+  .resource-adders { grid-template-columns: 1fr; }
+  .resource-pick-grid { grid-template-columns: 1fr; }
+}
+
+/* Match Topics to Resources (topic-map-editor.js): one row per category — the Suggest tick and,
+ * at the row's other end, its Checked by default tick. The dialog carries the same editor over
+ * a SPILL's review, wide enough for the full category list. */
+.tm-cat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 3px 0; }
+.tm-cat > .check:first-child { flex: 1 1 220px; }
+dialog.topic-map-dialog { max-width: min(780px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+/* In the dialog each topic's Save sits at its row's right; the same editor's Settings fold keeps its row as it is. */
+dialog.topic-map-dialog .btn-row { justify-content: flex-end; }
+
+/* Tables become stacked, labelled cards on narrow screens (see stackable() in ui.js). */
+@media (max-width: 700px) {
+  .stack-table { overflow-x: visible; border: 0; background: transparent; }
+  .stack-table table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; width: 100%; }
+  .stack-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stack-table tr { border: 2px solid var(--c-outline); border-radius: 14px; background: var(--c-surface); margin-bottom: calc(var(--sp) * 1.25); padding: 6px 0; }
+  .stack-table td { border-bottom: 0; padding: 4px 12px; }
+  .stack-table td::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 700; color: var(--c-muted); }
+  .stack-table td:empty { display: none; }
+  /* A stacked table's headings are clipped away above, but its sort buttons stay reachable:
+   * they stand as a wrapping row of pills above the cards (table() marks the wrap .has-sort),
+   * and nothing in the row can run off the edge. */
+  .stack-table.has-sort thead { position: static; width: auto; height: auto; overflow: visible; clip: auto; display: block; margin-bottom: calc(var(--sp) * 1.25); }
+  .stack-table.has-sort thead tr { display: flex; flex-wrap: wrap; gap: 8px; border: 0; background: transparent; padding: 0; margin: 0; width: auto; }
+  .stack-table.has-sort thead th { display: none; }
+  .stack-table.has-sort thead th:has(.th-sort) { display: block; background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: 999px; padding: 4px 12px; }
+}
+

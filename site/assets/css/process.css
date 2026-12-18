@@ -1,0 +1,78 @@
+.how-a-original { --a-blue: color-mix(in oklch, var(--c-primary) 27%, var(--c-surface)); --a-pink: color-mix(in oklch, var(--c-accent) 28%, var(--c-surface)); --a-sage: color-mix(in oklch, var(--c-success) 17%, var(--c-surface)); }
+body[data-page="how"] .info-wrap { max-width: 1000px; padding-top: var(--s5); }
+.how-a-original .a-process { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row; grid-auto-columns: auto; gap: var(--s4); }
+.how-a-original .a-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; padding: var(--s5) var(--s4); gap: var(--s3); border: 2px solid var(--c-outline); border-radius: var(--r-card); }
+.how-a-original .a-stage .panel-card-icon { width: 44px; height: 44px; box-shadow: none; }
+.how-a-original .a-stage .panel-card-icon::after { width: 21px; height: 21px; top: -5px; right: -7px; font-size: .72rem; }
+.how-a-original .a-stage h2 { max-width: min(8.5em, 100%); min-width: 0; overflow-wrap: anywhere; font-size: 1.08rem; line-height: 1.2; margin: 0; }
+.a-original-text { font-size: .94rem; line-height: 1.5; }
+.a-original-text > :last-child { margin-bottom: 0; }
+.how-a-original .a-stage .a-original-text { max-width: 13em; }
+.a-delivery { display: flex; flex-direction: column; align-items: center; gap: var(--s3); width: 100%; max-width: 800px; margin: var(--s5) auto 0; padding: var(--s5); text-align: center; background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: var(--r-card); box-shadow: 0 3px 0 color-mix(in oklch, var(--c-primary) 65%, var(--c-bg)); }
+.a-delivery-heading { display: flex; align-items: center; justify-content: center; gap: var(--s3); margin-bottom: var(--s3); }
+.a-final-number { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--c-ink); color: var(--c-surface); font-size: .8rem; font-weight: 700; }
+.a-delivery h2 { font-size: 1.3rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+.a-delivery-words .a-original-text { max-width: 42em; margin: 0 auto; padding: 0; }
+.a-collection { display: block; width: min(300px, 100%); padding: 0; }
+.a-collection > svg { display: block; width: 100%; height: auto; }
+.how-uhs { display: flex; align-items: center; justify-content: center; gap: var(--s4); width: 100%; max-width: 800px; margin: var(--s5) auto 0; padding: var(--s4) var(--s5); background: color-mix(in oklch, var(--c-accent) 7%, var(--c-surface)); box-shadow: none; }
+.how-uhs .how-uhs-icon { position: static; display: inline-grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--c-outline); border-radius: 50%; box-shadow: none; }
+.how-uhs-mark { position: relative; display: block; width: 76px; height: 54px; flex: none; }
+.how-uhs .how-uhs-mark > .how-uhs-icon { position: absolute; }
+.how-uhs .how-uhs-mark > .how-uhs-peers { top: 0; left: 0; background: color-mix(in oklch, var(--c-primary) 42%, var(--c-surface)); }
+.how-uhs .how-uhs-mark > .how-uhs-heart { right: 0; bottom: 0; background: color-mix(in oklch, var(--c-accent) 58%, var(--c-surface)); }
+.how-uhs .how-uhs-words { font-size: .98rem; line-height: 1.5; text-align: center; text-wrap: balance; }
+.how-actions.how-actions-original { width: fit-content; min-width: min(360px, 100%); max-width: 100%; padding: var(--s3) var(--s5); margin: var(--s5) auto 0; gap: var(--s5); border: 2px solid var(--c-outline); border-radius: var(--r-button); background: var(--c-surface); flex-direction: row; flex-wrap: wrap; }
+.how-actions-original h2 { font-size: 1.35rem; margin: 0; }
+@media (max-width: 980px) { .how-a-original .a-process { gap: var(--s4); } .how-a-original .a-stage { padding-left: var(--s3); padding-right: var(--s3); } }
+@media (max-width: 760px) { .how-a-original .a-process { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) {
+  .how-a-original .a-process { gap: var(--s4); }
+  .how-a-original .a-stage { min-height: 0; padding: var(--s4) var(--s3); gap: var(--s3); }
+  .how-a-original .a-stage .panel-card-icon { width: 42px; height: 42px; }
+  .how-a-original .a-stage h2 { font-size: 1rem; }
+  .a-original-text { font-size: .93rem; }
+  .a-delivery { padding: var(--s5) var(--s4); }
+  .a-delivery h2 { font-size: 1.18rem; }
+  .a-delivery-heading { align-items: center; gap: var(--s3); }
+  .how-uhs { flex-direction: column; padding: var(--s4) var(--s5); gap: var(--s3); }
+  .how-uhs .how-uhs-words { font-size: .95rem; }
+  .how-actions.how-actions-original { gap: var(--s4); padding: var(--s3) var(--s4); }
+  .how-actions-original h2 { font-size: 1.2rem; }
+}
+@media (max-width: 350px) { .how-a-original .a-stage { padding-left: var(--s2); padding-right: var(--s2); } }
+@media (prefers-reduced-motion: reduce) { .how-a-original *, .how-a-original *::before, .how-a-original *::after { animation: none !important; transition: none !important; } }
+.a-collection [data-motion] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.how-a-original .a-stage .panel-card-icon svg,
+.how-uhs .how-uhs-heart svg {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+.how-a-original .a-stage svg[data-i="shield"] path:last-child {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-collection [data-motion],
+  .how-a-original .a-stage .panel-card-icon svg,
+  .how-a-original .a-stage .panel-card-icon svg path,
+  .how-uhs .how-uhs-heart svg,
+  .how-uhs .how-uhs-heart svg path {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+body[data-page="how"] .info-cta { width: fit-content; max-width: 100%; padding: var(--s3) var(--s5); margin: var(--s5) auto 0; gap: var(--s5); border: 2px solid var(--c-outline); border-radius: var(--r-button); background: var(--c-surface); }
+body[data-page="how"] .info-cta-cow { display: none; }
+body[data-page="how"] .info-cta h2 { font-size: 1.35rem; margin: 0; }
+
+.a-delivery-list { list-style: none; margin: 0; padding: 0; }

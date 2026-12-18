@@ -1,0 +1,712 @@
+/* Styles for the admin portal screens: website & email editor, operations, membership, purge.
+ * CSS variables only; every layout collapses to one column on a phone. */
+
+.tab-bar { margin: 0 0 18px; overflow-x: auto;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent); }
+.tab-bar ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.tab-bar li { margin: 0; }
+.tab-bar a { display: inline-block; padding: 8px 14px; border: 2px solid var(--c-outline); border-radius: 999px; text-decoration: none; color: var(--c-ink); font-weight: 700; background: var(--c-surface); white-space: nowrap; }
+.tab-bar a[aria-current="page"] { background: var(--c-accent); }
+/* A page's tabs with the rarely used ones behind ⋯, and its small menus, in one row (menus.js). */
+.tabs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 18px; }
+.tabs-row > .tab-bar, .tabs-row > .tabbar { margin: 0; min-width: 0; }
+.page-menu-wrap { display: inline-flex; }
+.page-menu-wrap .menu-btn.is-here { box-shadow: inset 0 0 0 2px var(--c-outline); }
+/* In a row of tabs the ⋯ reads as one of them: outlined like the test SPILL flask beside it, not bare like the header's tools. */
+.tabs-row .tool-btn.menu-btn { border-color: color-mix(in oklch, var(--c-outline) 30%, transparent); background: var(--c-surface); }
+.menu-btn .menu-caret { margin-left: 2px; display: inline-flex; }
+/* A page heading with icon buttons at its far end (ui.js › titleTools). */
+.title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.title-row > h1 { min-width: 0; overflow-wrap: anywhere; }
+.title-tools { display: flex; gap: 4px; flex-shrink: 0; margin-top: 4px; }
+
+/* The editor's Save row (portal/editor/common.js › draftToolbar), held directly under the portal's header
+ * (--editor-toolbar-top, measured) while the editor scrolls beneath it, on the .tpl-bar / .site-index
+ * pattern; those bars in turn sit under this one (common.js › placeEditorBars). */
+.editor-toolbar { position: sticky; top: var(--editor-toolbar-top, 0px); z-index: 25;
+  box-shadow: 0 6px 16px -10px color-mix(in oklch, var(--c-outline) 45%, transparent); }
+.editor-messages .alert ul { max-height: 260px; overflow: auto; }
+.editor-status { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.editor-messages:empty { display: none; }
+.editor-messages { margin-top: 12px; }
+.conflict-row { border-top: 2px solid var(--c-outline); padding-top: 10px; margin-top: 10px; }
+.conflict-value { background: var(--c-surface); border: 1px solid var(--c-outline); border-radius: 10px; padding: 8px; max-height: 220px; overflow: auto; font-size: 0.88rem; }
+
+.field-list { display: grid; gap: 0; }
+.edit-field { padding: calc(var(--sp) * 2); }
+.edit-field-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.edit-field-head .field-label { margin: 0; }
+.edit-key { margin: 2px 0 8px; overflow-wrap: anywhere; }
+.edit-key .badge { margin-left: 8px; }
+.edit-values summary { cursor: pointer; color: var(--c-link); }
+.edit-values dd { font-size: 0.92rem; }
+.edit-field textarea { min-height: 90px; }
+.edit-field input[type="file"] { min-height: 44px; padding-block: 6px; }
+
+.icon-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.icon-choice { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border: 2px solid var(--c-outline); border-radius: 12px; background: var(--c-surface); cursor: pointer; position: relative; }
+.icon-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.icon-choice:has(input:checked) { background: var(--c-primary); box-shadow: 0 3px 0 var(--c-outline); }
+body.focus-outline-on .icon-choice:has(input:focus-visible) { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+.image-control { display: grid; gap: 4px; }
+/* The image control's grid gap is a deliberate compact 4px, but the button row inside it still
+ * owns the gap below itself, at 12px of its own margin: the Alt text field then sits at the
+ * control's 16px field rhythm (4px of grid gap + 12px), not at 4px (spacing audit, 3 December 2026). */
+.image-control .btn-row { margin-bottom: var(--s3); }
+.image-preview { max-width: 220px; max-height: 160px; object-fit: contain; border: 2px dashed var(--c-outline); border-radius: 12px; padding: 6px; background: var(--c-surface); }
+.order-list { padding-left: 1.4em; }
+.order-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--c-rule); }
+.list-editor { display: grid; gap: 10px; }
+.list-item { border: 2px solid var(--c-outline); border-radius: 14px; padding: 10px 14px; background: var(--c-panel); margin: 0; }
+.list-item legend { padding: 0 6px; }
+
+.token-list { display: grid; gap: 12px; }
+.token-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--c-rule); }
+.token-row .field-label { grid-column: 1 / -1; margin: 0; }
+/* Only a Setup row spans its last child full width — there the control IS the last child.
+ * A theme row's last child is its state box, which takes the grid's auto column beside the
+ * control instead, on the control's own line. */
+.token-row.setup-token > :last-child { grid-column: 1 / -1; }
+.hex-input { width: 9ch; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.swatch-pair { display: inline-block; padding: 2px 10px; border: 1px solid var(--c-outline); border-radius: 8px; font-weight: 700; }
+.theme-preview-card { background: var(--c-bg); color: var(--c-ink); font-family: var(--f-body); font-size: var(--s-base); border: var(--b-width) solid var(--c-outline); border-radius: var(--r-card); padding: 18px; }
+.theme-preview-card a { color: var(--c-link); }
+.theme-preview-title { font-family: var(--f-title); font-size: calc(var(--s-title) * 0.6); line-height: 1.1; margin-bottom: 8px; }
+.theme-preview-error { color: var(--c-danger); font-weight: 700; }
+.theme-preview-bubble { background: var(--c-surface); border: var(--b-width) solid var(--c-outline); border-radius: var(--r-bubble); padding: 14px 18px; margin: 10px 0 14px; position: relative; }
+.theme-preview-card .btn-primary { background: var(--c-primary); color: var(--c-button-text); border-color: var(--c-outline); border-radius: var(--r-button); }
+
+.block-list { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 10px; }
+.block-list > li { margin: 0; }
+.block-item { border: 2px solid var(--c-outline); border-radius: 14px; padding: 10px 14px; background: var(--c-surface); margin: 0; }
+.block-item legend { font-weight: 700; padding: 0 6px; }
+.block-data { background: var(--c-panel); border-style: dashed; }
+.var-picker ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.var-picker li { margin: 0; }
+.var-picker .btn { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 400; }
+.check-list { list-style: none; padding: 0; }
+.check-list li { margin-bottom: 4px; }
+.email-preview { min-height: 820px; }
+.email-preview .email-frame-wrap { overflow-x: auto; margin: 10px 0; }
+/* The email editor's bar (portal/editor/email.js): previous, the list, where this one is, next — held under the sticky
+ * stack of the portal's header and the editor's Save toolbar (--tpl-top, measured) while the template scrolls beneath it. */
+.tpl-bar { position: sticky; top: var(--tpl-top, 0px); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin: 0 0 var(--s3); padding: 10px 12px; background: var(--c-surface); border: var(--b-width) solid var(--c-outline); border-radius: 14px;
+  box-shadow: 0 6px 16px -10px color-mix(in oklch, var(--c-outline) 45%, transparent); }
+/* The website editor's section index (portal/editor/site.js): the screen's sections, held under the sticky
+ * stack of the portal's header and the editor's Save toolbar (--site-idx-top, measured) on the email bar's pattern, while the field list scrolls beneath it. */
+.site-index { position: sticky; top: var(--site-idx-top, 0px); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
+  margin: 0 0 var(--s3); padding: 8px 12px; background: var(--c-surface); border: var(--b-width) solid var(--c-outline); border-radius: 14px;
+  box-shadow: 0 6px 16px -10px color-mix(in oklch, var(--c-outline) 45%, transparent); }
+.site-index-label { font-weight: 700; }
+.site-index-link { background: none; border: 0; padding: 2px 0; font: inherit; font-size: 0.92rem; color: var(--c-link); text-decoration: underline; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+.site-index-link:hover { color: var(--c-ink); }
+body.focus-outline-on .site-index-link:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.site-index-link[aria-current="true"] { color: var(--c-ink); font-weight: 700; text-decoration: none; }
+.tpl-bar select { flex: 1 1 16rem; min-width: 0; max-width: 100%; }
+.tpl-bar .tpl-pos { flex: none; min-width: 5.5em; text-align: center; }
+.tpl-bar .tpl-step { flex: none; }
+.tpl-browse summary { cursor: pointer; font-weight: 700; }
+.tpl-filters { align-items: end; }
+.tpl-filters > * { flex: 1 1 12rem; min-width: 0; }
+/* The Test Send row (editor/email.js): the recipient field flexes and the button sits at its
+ * foot, on one line even in the editor's narrow side column — the .tpl-filters shape, with
+ * the button keeping its own width instead of flexing. */
+.test-send-row { align-items: flex-end; flex-wrap: nowrap; }
+.test-send-row .field { flex: 1 1 12rem; min-width: 0; margin-bottom: 0; }
+.test-send-row > .btn { flex: none; }
+.tpl-group h3 { margin: var(--s3) 0 var(--s1); font-size: 1rem; }
+.tpl-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 6px; }
+.tpl-item { display: flex; flex-direction: column; gap: 4px; padding: 8px 12px; border: 2px solid color-mix(in oklch, var(--c-outline) 22%, transparent); border-radius: 10px;
+  color: var(--c-ink); text-decoration: none; background: var(--c-surface); height: 100%; }
+.tpl-item:hover { border-color: var(--c-outline); }
+.tpl-item[aria-current="page"] { border-color: var(--c-outline); background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); }
+/* The practice scenario summary in the email editor (editor/email.js › scenarioPanel): one box
+ * per scenario on offer, in the versions-item shape (portal.css) — the scenario's name and
+ * version at the head, then its introduction and text in the order the email carries them. */
+.scenario-summary { background: var(--c-surface); border: 2px solid color-mix(in oklch, var(--c-ink) 30%, transparent); border-radius: 20px; padding: var(--s3) var(--s4); margin-bottom: var(--s3); }
+.scenario-summary h3 { margin: 0 0 var(--s2); }
+.scenario-summary > :last-child { margin-bottom: 0; }
+.tpl-item-name { font-weight: 700; }
+.tpl-item-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tpl-item-tags .badge { font-size: 0.78rem; }
+.tpl-about-name { margin: 0 0 4px; }
+/* The top of the email editor: the email and its format beside the preview (editor/email.js › drawLook). The tiles are
+ * radios; each shows its format's band colour and headline type, and the email's usual one is marked. */
+.tpl-top-grid { display: grid; grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); gap: var(--s4); align-items: start; }
+.tpl-top-grid > * { min-width: 0; }
+@media (max-width: 1100px) { .tpl-top-grid { grid-template-columns: 1fr; } }
+/* The words being edited take the whole page width (the owner, 12 November 2026, of the mail editor in
+ * Connect: "the entire editing box should stretch across the page"). The fields and the sections were squeezed
+ * into the wide half of a split beside the checks column; here they run full width, and the side cards
+ * (checks, variables, test send) sit in a row beneath instead. */
+.tpl-editor .split { grid-template-columns: minmax(0, 1fr); }
+.tpl-editor .email-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start; }
+.tpl-editor .email-side .card { margin-bottom: 0; }
+.tpl-top .email-preview { min-height: 0; }
+.tpl-about { padding: 0 0 var(--s3); margin: 0 0 var(--s3); border-bottom: 2px solid color-mix(in oklch, var(--c-outline) 14%, transparent); }
+.tpl-about p { margin: 0 0 6px; }
+.look-tiles { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
+.look-tiles legend { padding: 0; margin-bottom: 6px; }
+.look-tile { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 12px 8px 8px;
+  border: 2px solid color-mix(in oklch, var(--c-outline) 22%, transparent); border-radius: 14px; background: var(--c-surface); cursor: pointer; }
+.look-tile:hover { border-color: var(--c-outline); }
+.look-tile.is-chosen { border-color: var(--c-outline); box-shadow: inset 0 0 0 1px var(--c-outline); background: color-mix(in oklch, var(--c-primary) 12%, var(--c-surface)); }
+.look-tile > input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+body.focus-outline-on .look-tile:has(> input:focus-visible) { outline: 3px solid var(--c-focus, var(--c-outline)); outline-offset: 2px; }
+.look-swatch { --band: color-mix(in oklch, var(--c-primary) 30%, var(--c-surface)); position: relative; display: grid; place-items: center; width: 56px; height: 44px;
+  border-radius: 10px; background: var(--band); border: 2px solid var(--c-outline); overflow: hidden; font-weight: 700; font-size: 1.1rem; color: var(--c-ink); }
+/* a soft wave across the swatch's foot, as the email's band ends */
+.look-swatch::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -9px; height: 16px; border-radius: 50%; background: var(--c-surface); }
+.look-swatch > span { position: relative; top: -4px; }
+.look-band-accent .look-swatch { --band: color-mix(in oklch, var(--c-accent) 28%, var(--c-surface)); }
+.look-band-success .look-swatch { --band: color-mix(in oklch, var(--c-success) 20%, var(--c-surface)); }
+.look-band-soft .look-swatch { --band: color-mix(in oklch, var(--c-primary) 8%, var(--c-surface)); }
+.look-words { display: grid; gap: 2px; min-width: 0; }
+.look-words .small { color: var(--c-muted); line-height: 1.3; }
+.look-usual { font-size: 0.78rem; }
+.look-options { margin-top: var(--s3); }
+.look-options summary { cursor: pointer; font-weight: 700; }
+.look-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 0 12px; }
+.look-grid > * { min-width: 0; }
+.look-grid select, .look-grid input { width: 100%; }
+.look-grid > :last-child { grid-column: 1 / -1; }
+.email-frame-wrap.mobile iframe { display: block; margin: 0 auto; }
+.email-text { background: var(--c-surface); border: 1px solid var(--c-outline); border-radius: 10px; padding: 12px; max-height: 420px; overflow: auto; font-size: 0.88rem; }
+
+/* Operations › Email Opens: a rate as a short bar beside its figure, and the weeks as a list of them. */
+.opens-rate { display: inline-flex; align-items: center; gap: 8px; }
+.opens-bar { display: inline-block; width: 64px; height: 10px; border: 2px solid var(--c-outline); border-radius: 999px; background: linear-gradient(90deg in oklch, var(--c-primary) var(--rate), var(--c-surface) var(--rate)); flex: none; }
+.opens-weeks { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.opens-weeks li { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.opens-week { min-width: 8.5em; font-weight: 700; }
+/* The calendar disc leading each week line: the task cards' disc recipe, as Coverage's week cards
+ * wear it (the Coverage treatment, the owner, 3 December 2026). */
+.opens-icon { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; flex: none;
+  background: color-mix(in oklch, var(--c-primary) 30%, var(--c-surface)); border: 2px solid color-mix(in oklch, var(--c-outline) 30%, transparent); }
+.stat-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.stat-list li { margin: 0; }
+.stat-n { display: inline-block; min-width: 2.2em; text-align: center; font-weight: 700; font-size: 1.15rem; border: 2px solid var(--c-outline); border-radius: 10px; padding: 0 6px; background: var(--c-surface); }
+/* One setting per row (the owner, 12 November 2026): the cards used to flow two or three to a row, so a label
+ * could sit beside an unrelated control and the page was hard to parse. Now every setting takes the row, its
+ * heading starts at the same place, and the control follows under it. */
+.settings-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); max-width: 64rem; }
+/* A boolean setting's state word, coloured, beside its checkbox: green On, orange Off (setting-controls.js). */
+.setting-state { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.setting h3 { margin-bottom: 4px; overflow-wrap: anywhere; }
+.setting .muted.small { overflow-wrap: anywhere; }
+/* A wizard-owned setting's value line and its way to the wizard: one tight row under the value. */
+.setting .wizard-now { overflow-wrap: anywhere; }
+.setting-go { margin-top: var(--s3); }
+.setting-go .help { margin: 0; }
+.req-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; margin-bottom: 12px; }
+textarea.mono, pre.small { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
+
+.chip-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.chip-list li { margin: 0; }
+.chip { display: inline-block; font-size: 0.78rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--c-outline); background: var(--c-surface); white-space: nowrap; }
+.chip-done { color: var(--c-success); border-color: var(--c-success); }
+.chip-todo { background: var(--c-warn-bg); }
+.chip-na { opacity: 0.7; }
+.lead { font-size: 1.1rem; font-weight: 700; }
+.diff-from { background: var(--c-diff-from); margin: 0; padding: 6px; border-radius: 8px; max-height: 260px; overflow: auto; font-size: 0.85rem; }
+.diff-to { background: var(--c-diff-to); margin: 0; padding: 6px; border-radius: 8px; max-height: 260px; overflow: auto; font-size: 0.85rem; }
+
+/* Grid children must be allowed to shrink below their content's width, or a wide table or long
+ * select pushes the page sideways on a phone. */
+.admin-split > * { min-width: 0; }
+.token-row .hex-input { width: 9ch; flex: none; }
+.token-row input[type="number"], .token-row select { max-width: 100%; }
+
+/* Visually-hidden captions and labels are position:absolute; without a positioned ancestor inside
+ * the scrolling table wrapper they escape it and widen the page on phones. */
+.portal-main .table-wrap { position: relative; }
+.chip { position: relative; }
+
+/* ---- testing mode (#/testing) and testimonials (#/content?tab=feedback) ---- */
+.plain-list { list-style: none; padding: 0; margin: 0; }
+.plain-list > li { margin-bottom: var(--s3); }
+.test-mail-viewer:empty { display: none; }
+.test-mail-viewer { margin-top: var(--s4); }
+.test-mail-frame { width: 100%; height: 720px; border: 2px solid var(--c-outline); border-radius: 14px; background: #fff; display: block; }
+.email-frame-wrap { overflow-x: auto; }
+.notes-copy { width: 100%; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+
+/* ---- Applicants (portal/applicants.js) ---- */
+.table-wrap .btn-small { white-space: nowrap; }   /* a table scrolls sideways; a button in it never breaks in two */
+/* The words in a table wrap before the table outgrows its box (the owner, 4 December 2026: the
+ * Next Step column of the Onboarding list was pushed past the right edge, out of sight): an
+ * address breaks at its own joints (breakable, in portal/people.js), and the line under a
+ * stage pill wraps like the rest of the cell text, so each narrows its own column instead of
+ * pushing the last column past the edge. A pill never wraps (the owner, 5 December 2026, over
+ * the Onboarding list's readiness chips standing as tall ovals: a chip or badge keeps its one
+ * line inside a table too — the Record column is the stages as a fraction now, short enough
+ * to need no allowance). A button still never breaks (the rule above), a stage pill keeps its
+ * one line, and outside a table none of this applies. Guarded by ops/check-clipped.mjs and
+ * test/clipped-content-browser.test.mjs. */
+.table-wrap .since-action { white-space: normal; }
+/* A tick column (Membership's forms-redo ticks): no heading word of its own, and it hugs the
+ * name column beside it (the owner, 5 December 2026: "you don't even need the word choose"). */
+.table-wrap th.col-pick, .table-wrap td.col-pick { width: 1%; padding-right: 0.15em; }
+/* The tick itself (the owner, 6 December 2026: "the option to select multiple rows is too
+ * small"): the label around it is a 44px tap target, as a table link is (portal.css), and
+ * the box is the portal forms' own checkbox size — 22px, base.css's .check input — not the
+ * browser's 13px. Guarded by ops/check-clipped.mjs. */
+.table-wrap td.col-pick .pick-cell { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; cursor: pointer; }
+.table-wrap td.col-pick input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--c-ink); flex: none; margin: 0; }
+/* Form Answers (applicants.js › renderResponses): the bar, the Files card and the answers list
+ * read as one screen (the owner, 3 December 2026: "make it visually more cohesive"). One gap
+ * step (--s4) between the three; the two tables carry the same frame — the card's own border
+ * and radius — so their shared columns (Name, Email, Sent) start at the same place and read the
+ * same way in both. Inside the Files card the table runs to the card's edges under a rule, the
+ * way the coverage week's card runs its rows full-bleed, instead of a second box in the box. */
+.fa-bar { margin-bottom: var(--s4); }
+.card.fa-files { margin-bottom: var(--s4); overflow: hidden; }
+.card.fa-files .table-wrap { border: 0; border-top: 2px solid var(--c-ink); border-radius: 0; margin: 0 calc(var(--s5) * -1) calc(var(--s5) * -1); }
+.fa-answers .table-wrap { border: var(--b-width) solid var(--c-ink); border-radius: var(--r-card); margin-bottom: var(--s4); }
+/* Operations › Mail Queue: find an email by its ID and choose what to show, side by side; one above the other on a phone. */
+.queue-filters { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); align-items: flex-start; }
+.queue-filters .field { margin-bottom: 0; flex: 1 1 18em; min-width: 0; }
+.queue-filters .field:last-child { flex: 0 1 16em; }
+.queue-find { display: flex; gap: var(--s2); align-items: center; }
+.queue-find input { flex: 1 1 auto; min-width: 0; }
+.filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 var(--s3); align-items: end; margin-bottom: var(--s3); }
+.filter-bar .btn-row { margin-bottom: var(--s4); }
+.list-tools { margin-bottom: var(--s3); }
+.checkin-list { list-style: none; padding: 0; margin: 0 0 var(--s4); }
+.checkin-list li { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: center; padding: var(--s2) 0; margin: 0;
+  border-bottom: 1px solid color-mix(in oklch, var(--c-outline) 15%, transparent); }
+.checkin-list li .check { flex: 1 1 14em; min-width: 0; font-weight: 700; }
+/* Link… in Training on Record: the applications a workbook check-in could belong to. */
+.link-candidates { list-style: none; padding: 0; margin: var(--s3) 0; max-height: 50vh; overflow-y: auto; }
+.link-candidates li { padding: var(--s2) 0; margin: 0; gap: var(--s1) var(--s3); border-bottom: 1px solid color-mix(in oklch, var(--c-outline) 15%, transparent); min-width: 0; }
+.checkin-attended .check { color: var(--c-success); }
+.answers { display: grid; gap: var(--s1) var(--s4); margin: 0; }
+.answers dt { font-weight: 700; margin-top: var(--s3); }
+.answers dt:first-child { margin-top: 0; }
+.answers dd { margin: 0; overflow-wrap: anywhere; }
+.answer-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s3); margin: 0; font-size: 0.95rem; }
+.answer-grid dt { font-weight: 400; margin: 0; }
+.answer-grid dd { margin: 0; font-weight: 700; }
+/* A row the person did not answer, in the Forms pop-up: the site's problem-row treatment -
+ * the error colour's wash across the row, as the roster preview tints a problem row
+ * (tr.has-problem), and the error colour on the words, as a field error reads
+ * (.field-error) - so a gap reads at a glance (the owner, 3 December 2026). The colour is
+ * the theme's own variable, so the dark theme carries it the same way it carries the
+ * site's other error states. */
+.answer-grid dt.not-answered-row, .answer-grid dd.not-answered { background: color-mix(in oklch, var(--c-danger) 6%, transparent); }
+.answer-grid dd.not-answered { color: var(--c-danger); }
+.answers span.not-answered { color: var(--c-danger); font-weight: 700; }
+.history-list { padding-left: 1.2em; }
+/* The uptime-history strip (people.js › historyStrip): one block a stretch of a person's
+ * time, its width the stretch's share of the span, its tone the state that stretch held —
+ * the badge tones, laid on with transparency like the rest of the portal's colour. */
+.history-strip { display: flex; gap: 3px; margin: 0 0 var(--s3); }
+.history-block { flex-basis: 0; min-width: 10px; height: 16px; border-radius: 5px; border: 1.5px solid var(--c-outline);
+  background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); }
+.history-block-ok { background: color-mix(in oklch, var(--c-success) 30%, var(--c-surface)); border-color: var(--c-success); }
+.history-block-warn { background: color-mix(in oklch, var(--c-partial) 30%, var(--c-surface)); border-color: var(--c-partial); }
+.history-block-danger { background: color-mix(in oklch, var(--c-danger) 25%, var(--c-surface)); border-color: var(--c-danger); }
+.history-block-accent { background: color-mix(in oklch, var(--c-accent) 45%, var(--c-surface)); }
+.file-figure { margin: 0 0 var(--s4); }
+.file-figure img { display: block; max-height: 70vh; width: auto; margin-bottom: var(--s2); border-radius: 8px; }
+.move-session { margin-top: var(--s3); }
+.move-session summary { cursor: pointer; font-weight: 700; margin-bottom: var(--s2); }
+@media (max-width: 600px) { .answer-grid { grid-template-columns: 1fr; } .answer-grid dd { margin-bottom: var(--s2); } }
+
+/* ---- Website & email › Forms (editor/forms.js): every section and question folds to one line ---- */
+.fold { padding: var(--s3) var(--s4); margin-bottom: var(--s3); }
+.fold > summary { cursor: pointer; font-weight: 700; list-style-position: outside; margin-left: 1em; }
+.fold[open] > summary { margin-bottom: var(--s3); }
+.fold .fold { border-width: 2px; background: var(--c-panel); }
+/* Operations: one part of the sync on its own, under Sync Now. */
+.sync-one { margin-top: var(--s3); }
+.sync-one > summary { cursor: pointer; font-weight: 700; }
+.sync-one[open] > summary { margin-bottom: var(--s2); }
+.fold-title { overflow-wrap: anywhere; }
+.fold-list { margin: var(--s3) 0; }
+.add-row { align-items: end; }
+.add-row .field { margin-bottom: 0; min-width: 12em; }
+.rows-editor { padding-left: 1.4em; }
+/* The leadership applications in the form editor (editor/leadership.js, and the picker card in
+ * editor/forms.js) keep the ordinary editor's rhythm: a check row that is a field's direct child
+ * keeps the .check layout (base.css's .field > label rule is for a field's own label, not a check
+ * row), one button row never sits straight on another, the published line keeps a field's step
+ * (16px) from the fold under it, the stage cards sit at the fold rhythm (12px) instead of the
+ * card rhythm, and the picker card's description, its last text, leaves only the card's own
+ * padding below it, like the ordinary card's closing note. */
+#fold-la-lifecycle .field > label.check { display: flex; margin-bottom: 0; }
+:is(#fold-la-lifecycle, #fold-la-template) .btn-row + .btn-row,
+:is(#fold-la-lifecycle, #fold-la-template) .btn-row + [aria-live] + .btn-row { margin-top: var(--s3); }
+.la-published { margin-bottom: var(--s4); }
+#fold-la-stages > .card { margin-bottom: var(--s3); }
+#fold-la-stages > .card:last-child { margin-bottom: 0; }
+.la-picker-help > :last-child { margin-bottom: 0; }
+.row-edit { padding: var(--s2) 0; border-bottom: 1px dashed color-mix(in oklch, var(--c-outline) 20%, transparent); }
+.rows-fieldset { margin-top: var(--s3); }
+.forms-preview { background: var(--c-bg); border-radius: 12px; padding: var(--s4); }
+/* the width of the page it previews */
+.forms-preview > * { max-width: var(--w-max); margin-inline: auto; }
+.forms-preview > .form-sheet { margin-bottom: var(--s3); }
+
+/* ---- Wizards (portal/wizard.js): one question at a time, Back and a glowing Next ---- */
+dialog.wizard { max-width: min(760px, calc(100vw - 24px)); }
+.wizard-intro { margin-top: 0; }
+.wizard-steps { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); list-style: none; padding: 0; margin: 0 0 var(--s1); }
+.wizard-steps li { display: inline-flex; align-items: center; gap: 6px; color: var(--c-muted); font-size: 0.92rem; }
+.wizard-steps .wz-n { display: inline-grid; place-items: center; width: 1.75em; height: 1.75em; border-radius: 50%;
+  border: 2px solid currentColor; font-weight: 700; font-size: 0.85rem; background: var(--c-surface); }
+.wizard-steps li.is-done { color: var(--c-ink); }
+.wizard-steps li.is-done .wz-n { background: var(--c-ink); border-color: var(--c-outline); color: var(--c-surface); }
+.wizard-steps li[aria-current="step"] { color: var(--c-ink); font-weight: 700; }
+.wizard-steps li[aria-current="step"] .wz-n { background: var(--c-accent); border-color: var(--c-outline); color: var(--c-ink); }
+.wizard-where { font-size: 0.9rem; color: var(--c-muted); margin: 0 0 var(--s3); }
+.wizard-step h3 { margin-top: 0; }
+body.focus-outline-on .wizard-step h3:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.wizard-now { margin: var(--s3) 0 0; }
+.wizard-more { margin-top: var(--s3); }
+.wizard-q { font-weight: 700; margin: var(--s3) 0 var(--s2); }
+.wizard-problem:not(:empty) { margin-top: var(--s3); }
+/* Back, Next and Cancel stay in view below a long step (the permissions list). */
+.wizard-nav { margin-top: var(--s4); align-items: center; position: sticky; bottom: calc(-1 * var(--s5)); margin-bottom: calc(-1 * var(--s5));
+  padding-block: var(--s3) var(--s5); background: var(--c-panel); border-top: 1px solid color-mix(in oklch, var(--c-outline) 20%, transparent); z-index: 1; }
+.wizard-diff th[scope="row"] { font-weight: 700; text-align: left; }
+.wizard-diff .wz-before { color: var(--c-muted); }
+
+/* ---- First-run setup walkthrough (portal/setup.js): the wizard's progress
+ * list on a page, one step on screen, Back and Next below it ---- */
+.setup-steps .wz-link { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none;
+  font: inherit; color: inherit; cursor: pointer; }
+.setup-steps .wz-link:hover .wz-label { text-decoration: underline; }
+body.focus-outline-on .setup-steps .wz-link:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.setup-step-title { margin-top: 0; }
+body.focus-outline-on .setup-step-title:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.setup-status { margin: 0 0 var(--s2); }
+.setup-facts { list-style: none; padding: 0; margin: 0 0 var(--s3); display: grid; gap: var(--s1); }
+.setup-field { margin-bottom: var(--s3); }
+.setup-tokens { display: grid; gap: var(--s2) var(--s3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.setup-safety-head { margin: var(--s3) 0 var(--s1); }
+.setup-doc { max-height: 20rem; overflow: auto; }
+.setup-doc-block { margin-bottom: var(--s3); }
+.setup-summary { list-style: none; padding: 0; margin: 0 0 var(--s3); display: grid; gap: var(--s1); }
+.setup-nav { justify-content: space-between; margin-top: var(--s4); }
+@media (max-width: 560px) { .wizard-steps li:not([aria-current]) .wz-label { display: none; } }
+.choice-cards { border: 0; padding: 0; margin: 0; display: grid; gap: var(--s2); min-width: 0; }
+.choice-card { display: flex; gap: var(--s2); align-items: flex-start; padding: var(--s2) var(--s3); border: 2px solid color-mix(in oklch, var(--c-outline) 30%, transparent);
+  border-radius: 14px; background: var(--c-surface); cursor: pointer; }
+.choice-card input { width: 22px; height: 22px; margin-top: 0.15em; accent-color: var(--c-ink); flex: none; }
+.choice-card:has(input:checked) { border-color: var(--c-outline); background: var(--c-panel); box-shadow: var(--shadow-press); }
+body.focus-outline-on .choice-card:has(input:focus-visible) { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.choice-text { display: grid; gap: 2px; min-width: 0; }
+.choice-help { color: var(--c-muted); font-size: 0.92rem; }
+
+/* ---- Operations › Settings: guided changes as cards, every setting folded by area ---- */
+.wizard-cards { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: var(--s3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.wizard-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1); padding: var(--s3); border: 2px solid var(--c-outline);
+  border-radius: 14px; background: var(--c-surface); min-width: 0; }
+.wizard-card h4 { margin: 0; font-size: 1.1rem; }
+.wizard-group { margin-top: var(--s4); padding-top: var(--s3); border-top: 2px solid color-mix(in oklch, var(--c-outline) 14%, transparent); }
+.wizard-group > h3 { margin: 0 0 2px; font-size: 1.2rem; }
+.wizard-group > .help { margin: 0; }
+.wizard-group .wizard-cards { margin-top: var(--s2); }
+.wizard-card p { margin: 0; }
+.wizard-card .wizard-now { color: var(--c-muted); flex: 1; overflow-wrap: anywhere; }
+.wizard-card .btn { margin-top: var(--s2); }
+/* A wide card takes two columns, so a card whose one button row holds two wide buttons —
+ * the Leadership Applications link card — can keep that row on one line (the split-row
+ * ruling; split-row sweep, 7 December 2026). The span comes off where the cards grid is
+ * down to one column (measured in the rig: two columns hold from a 546px viewport up):
+ * a span in a one-column grid would open an implicit column and push the card past its
+ * edge, and at that width the single column is either wide enough for the row on its own
+ * or the row wraps inside the card, as button rows do on phones. */
+.wizard-card.is-wide { grid-column: span 2; }
+@media (max-width: 560px) { .wizard-card.is-wide { grid-column: auto; } }
+/* Each group in its own colour: a dot by its heading, a band down its cards and a light tint. Most Used comes first,
+ * its cards raised, each in its own group's colour with the group's name on it. */
+.wizard-group[data-group="breaks"], .wizard-card[data-group="breaks"] { --grp: color-mix(in oklch, var(--c-accent) 55%, var(--c-primary)); }
+.wizard-group[data-group="intake"], .wizard-card[data-group="intake"] { --grp: var(--c-primary); }
+.wizard-group[data-group="offers"], .wizard-card[data-group="offers"] { --grp: var(--c-accent); }
+.wizard-group[data-group="mail"], .wizard-card[data-group="mail"] { --grp: var(--c-link); }
+.wizard-group[data-group="after"], .wizard-card[data-group="after"] { --grp: var(--c-success); }
+.wizard-group[data-group="joining"], .wizard-card[data-group="joining"] { --grp: color-mix(in oklch, var(--c-accent) 55%, var(--c-link)); }
+.wizard-group[data-group="leadership"], .wizard-card[data-group="leadership"] { --grp: var(--c-danger); }
+.wizard-group[data-group="other"], .wizard-card[data-group="other"] { --grp: var(--c-muted); }
+.wizard-group[data-group="top"] { --grp: var(--c-accent); }
+.wizard-dot { display: inline-block; flex: none; width: 0.8em; height: 0.8em; margin-right: 0.45em; border-radius: 50%; vertical-align: -0.05em;
+  background: var(--grp, var(--c-primary)); border: 2px solid var(--c-outline); }
+.wizard-group[data-group="top"] > h3 .wizard-dot { width: 1em; height: 1em; border-radius: 3px; rotate: 45deg; }
+.wizard-card[data-group] { background: color-mix(in oklch, var(--grp) 9%, var(--c-surface)); }
+.wizard-card.is-top { box-shadow: 0 4px 0 var(--c-outline); background: color-mix(in oklch, var(--grp) 16%, var(--c-surface)); }
+.wizard-card.is-top h4 { font-size: 1.2rem; }
+.wizard-chip { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+  background: var(--c-surface); border: 1.5px solid color-mix(in oklch, var(--c-outline) 35%, transparent); }
+.wizard-chip .wizard-dot { width: 0.65em; height: 0.65em; border-width: 1.5px; }
+.settings-area { padding: var(--s3) var(--s4); margin-bottom: var(--s3); border: 2px solid var(--c-outline); border-radius: 14px; background: var(--c-panel); }
+.settings-area > summary { cursor: pointer; font-weight: 700; }
+.settings-area[open] > summary { margin-bottom: var(--s3); }
+
+/* ---- Operations › Roles & Permissions (portal/permissions.js) ---- */
+/* One colour, one meaning, across the whole screen: blue is a role's standard set, green is
+ * added by an Admin, red is taken away by an Admin, pink marks the confidential groups. Tints
+ * are colour over the page, never solid bars. Each group also carries its own tint on the band
+ * behind its name and on the outline of its name pill, so the groups read as separate sections
+ * at a glance; the tint names the group only, it is drawn from the palette colours and their
+ * mixes, and pink stays with the three confidential groups alone, so a group tint never
+ * borrows a cell colour's meaning. */
+.perm-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--s2); }
+.perm-key { display: inline-flex; align-items: center; gap: 7px; padding: 2px 11px 2px 3px; border: 1.5px solid color-mix(in oklch, var(--c-outline) 35%, transparent); border-radius: 999px; font-size: 0.85rem; }
+.perm-swatch { display: inline-flex; align-items: center; justify-content: center; min-width: 1.9em; padding: 1px 5px; border-radius: 999px; font-weight: 700; }
+.perm-key.is-standard .perm-swatch, .perm-key.is-live .perm-swatch { background: color-mix(in oklch, var(--c-primary) 32%, transparent); }
+.perm-key.is-added .perm-swatch { color: var(--c-success); background: color-mix(in oklch, var(--c-success) 18%, transparent); }
+.perm-key.is-removed .perm-swatch { color: var(--c-danger); background: color-mix(in oklch, var(--c-danger) 14%, transparent); }
+/* Every role name fits whole: at 0.8rem its longest word ("Administrator") is 94px, and at 1080px each
+ * role column leaves 96px for text. A narrower screen scrolls the table in its own box, with the left
+ * column kept in view, rather than breaking a word in two. */
+.perm-matrix { font-size: 0.9rem; table-layout: fixed; width: 100%; min-width: 1080px; }
+.perm-matrix th, .perm-matrix td { padding: 5px 8px; }
+.perm-matrix thead th { vertical-align: bottom; font-size: 0.8rem; padding: 5px; overflow-wrap: break-word; background: color-mix(in oklch, var(--c-primary) 16%, var(--c-surface)); }
+.perm-matrix thead th:first-child { width: 21%; }
+.perm-matrix :is(thead th:first-child, tbody th[scope="row"]) { position: sticky; left: 0; z-index: 1; }
+.perm-matrix .perm-group th > span { position: sticky; left: 8px; }
+.perm-holders { display: block; font-weight: 400; color: var(--c-muted); font-size: 0.75rem; }
+/* On this screen pink means confidential only, so the changed-count badge is an ink outline
+ * here (its words carry its meaning); everywhere else it keeps the accent fill. */
+.perm-matrix thead .badge { margin-top: 4px; background: transparent; border: 1.5px solid var(--c-outline); color: var(--c-ink); }
+.perm-matrix tbody th[scope="row"] { font-weight: 400; text-align: left; }
+.perm-group { --group-hue: var(--c-muted); }
+.perm-group-spills, .perm-group-leadership, .perm-group-purge { --group-hue: var(--c-accent); }
+.perm-group-people { --group-hue: color-mix(in oklch, var(--c-accent) 50%, var(--c-primary)); }
+.perm-group-practice { --group-hue: var(--c-partial); }
+.perm-group-content { --group-hue: color-mix(in oklch, color-mix(in oklch, var(--c-accent) 40%, var(--c-primary)) 55%, var(--c-surface)); }
+.perm-group-operations { --group-hue: color-mix(in oklch, var(--c-partial) 62%, var(--c-danger)); }
+.perm-group-settings { --group-hue: color-mix(in oklch, var(--c-partial) 45%, var(--c-bg)); }
+.perm-group-own { --group-hue: var(--c-muted); }
+.perm-group th { background: color-mix(in oklch, var(--group-hue) 26%, var(--c-panel)); text-align: left; font-weight: 700; }
+.perm-group-pill { display: inline-block; padding: 2px 11px; border: 1.5px solid var(--group-hue); border-radius: 999px; background: color-mix(in oklch, var(--group-hue) 34%, transparent); }
+.perm-cell { text-align: center; font-weight: 700; }
+.perm-matrix td[data-mark="yes"], .perm-matrix td[data-mark="live"] { background: color-mix(in oklch, var(--c-primary) 20%, transparent); }
+.perm-added { color: var(--c-success); background: color-mix(in oklch, var(--c-success) 14%, transparent); }
+.perm-removed { color: var(--c-danger); background: color-mix(in oklch, var(--c-danger) 10%, transparent); }
+.perm-note { display: block; font-weight: 400; font-size: 0.8rem; color: var(--c-muted); }
+.perm-history { margin-top: var(--s4); }
+.perm-history summary { cursor: pointer; font-weight: 700; }
+.recruit-current > h3 { margin-bottom: var(--s2); }
+.recruit-value { display: inline-flex; align-items: center; gap: var(--s2); }
+.recruit-value .badge { white-space: normal; }
+.recruit-info { font-size: 1.1rem; }
+/* This screen's two badge tones, in the badge family's pattern (base.css): off is muted, and the
+ * pink tint is the state waiting on a person. On and approved use badge-ok; a set number badge-primary. */
+.badge-off { color: var(--c-muted); border-color: color-mix(in oklch, var(--c-outline) 40%, transparent); }
+.badge-accent-soft { background: color-mix(in oklch, var(--c-accent) 22%, var(--c-surface)); border-color: var(--c-accent); }
+.perm-set { border: 0; padding: 0; margin: var(--s4) 0 0; min-width: 0; }
+.perm-set legend { font-weight: 700; margin-bottom: var(--s2); padding: 0; }
+.perm-option { margin-bottom: var(--s2); }
+.perm-option.is-locked { color: var(--c-muted); }
+.perm-why { display: block; font-size: 0.88rem; }
+.perm-chip:not(:empty) { display: inline-block; margin-left: 4px; padding: 0 0.5em; border-radius: 999px; border: 2px solid currentColor; font-size: 0.8rem; font-weight: 700; }
+.perm-chip.is-added { color: var(--c-success); }
+.perm-chip.is-removed { color: var(--c-danger); }
+.perm-diff { margin-top: 0; }
+.perm-diff.is-added li::marker { content: "+  "; color: var(--c-success); font-weight: 700; }
+.perm-diff.is-removed li::marker { content: "✗  "; color: var(--c-danger); font-weight: 700; }
+.perm-refusals { margin: var(--s2) 0 0; }
+.filter-bar > .check { margin-bottom: var(--s4); }
+.perm-count { margin: 0 0 var(--s2); }
+.perm-matrix.is-one-role { min-width: 0; width: auto; max-width: 100%; table-layout: auto; }
+.perm-matrix.is-one-role thead th:first-child { width: auto; min-width: 14em; }
+
+/* ---- Find a permission problem (portal/permission-find.js) ---- */
+.find-views .segmented-btn { padding-inline: 16px; }
+.find-views .segmented-btn:has(.count-pill) { padding-right: 8px; }
+/* An email's preview: Desktop or Mobile (editor/email.js). */
+.segmented.preview-mode { margin-bottom: var(--s3); }
+.segmented.preview-mode .segmented-btn { padding-inline: 16px; }
+@media (max-width: 600px) { .segmented.preview-mode { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.find-found .help { margin: 0 0 var(--s2); }
+.find-results { list-style: none; padding: 0; margin: 0 0 var(--s3); display: grid; gap: var(--s2); }
+.find-results:empty { display: none; }
+.find-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s2); width: 100%; min-height: 44px; padding: var(--s2) var(--s3);
+  border: 2px solid var(--c-outline); border-radius: 12px; background: var(--c-surface); font: inherit; color: var(--c-ink); text-align: left; cursor: pointer; }
+.find-result:hover { background: color-mix(in oklch, var(--c-primary) 18%, var(--c-surface)); }
+.find-result-name { font-weight: 700; }
+.find-result-email, .find-result-labels { color: var(--c-muted); font-size: 0.88rem; overflow-wrap: anywhere; }
+.find-person:not(:empty) { margin-top: var(--s4); padding-top: var(--s3); border-top: 2px solid var(--c-outline); }
+.find-name { margin-bottom: var(--s1); font-size: 1.3rem; }
+.find-account { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); margin-top: 0; }
+.find-account .find-email { overflow-wrap: anywhere; }
+.find-block { margin: var(--s3) 0; }
+.find-person h4 { font-size: 1.05rem; margin: var(--s4) 0 var(--s2); }
+.find-labels { list-style: none; padding: 0; margin: 0 0 var(--s2); display: grid; gap: var(--s2); }
+.find-labels li, .find-live { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s2); }
+.find-label-more, .find-live > span:not(.badge) { color: var(--c-muted); font-size: 0.92rem; }
+.find-verdict { margin: var(--s3) 0; }
+.find-sub { font-weight: 700; margin-bottom: var(--s1); }
+.find-via { margin-top: 0; }
+.find-problems { list-style: none; padding: 0; margin: 0 0 var(--s3); display: grid; gap: var(--s3); }
+.find-problem { padding: var(--s2) var(--s3); border: 2px solid var(--c-outline); border-radius: 12px; background: var(--c-surface); }
+.find-problem p { margin: 0 0 var(--s2); }
+.find-problem > :last-child, .find-fix > :last-child { margin-bottom: 0; }
+.find-fix .btn-row { margin: 0 0 var(--s2); }
+.find-fix-list { margin: 0 0 var(--s2); padding-left: 1.2em; }
+.find-holds summary, .find-list summary { cursor: pointer; font-weight: 700; }
+.find-holds ul { margin: var(--s1) 0 0; padding-left: 1.2em; }
+.find-list { margin-top: var(--s3); }
+.find-group h5 { margin: var(--s3) 0 var(--s1); font-size: 0.95rem; }
+.find-group ul { margin: 0; padding-left: 1.2em; }
+.find-group li { margin-bottom: 4px; }
+.find-chip { margin-left: 2px; font-size: 0.75rem; white-space: normal; }
+.find-roles { list-style: none; padding: 0; margin: 0 0 var(--s2); display: flex; flex-wrap: wrap; gap: var(--s2); }
+.find-roles li { padding: 2px 10px; border: 2px solid var(--c-outline); border-radius: 999px; background: var(--c-surface); }
+.find-roles li.is-no { color: var(--c-muted); border-style: dashed; }
+.find-mark { font-weight: 700; }
+.find-why-short { margin: 0; padding-left: 1.1em; }
+.find-person-link { padding: 0; text-align: left; font-weight: 700; }
+
+/* ---- Roster and form answers upload (portal/roster.js, portal/form-upload.js) ---- */
+.roster-template { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); margin: var(--s2) 0; }
+.roster-template .help { margin: 0; flex: 1 1 16em; min-width: 0; }
+.roster-source { border: 0; padding: 0; margin: var(--s3) 0 0; min-width: 0; }
+.roster-source legend { font-weight: 700; padding: 0; margin-bottom: var(--s2); }
+.roster-paste { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; white-space: pre; overflow-x: auto; }
+.roster-read:empty { display: none; }
+.roster-columns { display: grid; gap: 0 var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.roster-table { font-size: 0.9rem; }
+.roster-table caption { text-align: left; font-weight: 700; padding-bottom: var(--s1); }
+.roster-table td { vertical-align: top; overflow-wrap: anywhere; }
+.roster-wrap { max-height: 55vh; overflow: auto; }
+@media (max-width: 560px) { .roster-wrap { max-height: none; } }   /* one scroll on a phone, not two */
+.roster-counts { list-style: none; padding: 0; margin: 0 0 var(--s3); display: flex; flex-wrap: wrap; gap: var(--s2); }
+.roster-count { padding: var(--s1) var(--s2); border: 2px solid var(--c-outline); border-radius: 10px; background: var(--c-surface); }
+.roster-count strong { font-size: 1.15rem; }
+.badge.roster-add, .roster-count.roster-add, .badge.roster-record, .roster-count.roster-record { color: var(--c-success); border-color: var(--c-success); }
+.badge.roster-update { background: var(--c-accent); }
+.badge.roster-skip, .roster-count.roster-skip { color: var(--c-danger); border-color: var(--c-danger); }
+.roster-problems, .roster-notes { margin: 0; padding-left: 1.1em; }
+.roster-problems { color: var(--c-danger); font-weight: 700; }
+.roster-notes { color: var(--c-muted); }
+.roster-preview tr.has-problem { background: color-mix(in oklch, var(--c-danger) 6%, transparent); }
+.roster-preview.only-problems tbody tr:not(.has-problem) { display: none; }
+.roster-will { margin: 0 0 var(--s3); }
+.roster-confirm { margin-top: var(--s3); font-weight: 700; }
+.roster-skipped { margin-top: var(--s2); }
+.roster-skipped summary { cursor: pointer; font-weight: 700; }
+
+/* Tools › Announcements (portal/announcements-editor.js). Each destination is its own container,
+ * on the settings-area pattern: a bordered panel the announcement cards sit inside. */
+.ann-destination { padding: var(--s3) var(--s4); border: var(--b-width) solid var(--c-outline); border-radius: 14px; background: var(--c-panel); }
+.ann-destination > h3 { margin: 0 0 var(--s3); }
+.ann-cards { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.ann-card { display: grid; gap: var(--s2); align-content: start; padding: var(--s3); border: var(--b-width) solid var(--c-outline); border-radius: 14px; background: var(--c-surface); min-width: 0; }
+.ann-card.is-off { background: transparent; border-style: dashed; }
+.ann-card-head { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.ann-card-head h3 { margin: 0; flex: 1 1 10em; min-width: 0; font-size: 1.05rem; }
+.ann-card-facts, .ann-card-text { margin: 0; overflow-wrap: anywhere; }
+.ann-card-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.ann-edit-remove.btn { margin-left: auto; color: var(--c-danger, var(--c-ink)); }
+.ann-card .btn-row { margin-top: auto; }
+dialog.ann-edit-dialog { max-width: min(720px, calc(100vw - 24px)); }
+.ann-edit-preview:empty { display: none; }
+.ann-edit-preview .ann-banners { border: var(--b-width) solid var(--c-outline); border-radius: 12px; overflow: hidden; }
+
+/* Operations › Bug Reports (ops.js › renderBugs). */
+.bug-list { max-width: 52rem; }
+.bug-card { display: grid; gap: var(--s2); }
+.bug-card.is-fixed, .bug-card.is-dismissed { opacity: 0.85; }
+.bug-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.bug-card-head .badge { margin-inline-start: auto; }
+.bug-words { margin: 0; overflow-wrap: anywhere; }
+a.segmented-btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* Search All Text (portal/editor/find.js): the box, and each match as a line of its words with the
+ * matches marked. The count line and the matches stack on the section's card gap (var(--s5)), the
+ * rhythm the other Website & Email tabs keep between stacked cards: when this screen's Publish bar
+ * went (3 December 2026) the matches were left on the tighter paragraph gap, half the card rhythm. */
+/* The card's own rows sit one step tighter than the gaps between cards (the owner, 3 December
+ * 2026: the card read too tall, then still too tall — so its elements were compacted, not just
+ * its gaps). One row, not five: the fields and the pill share a single line — the fields with
+ * no label lines (named by aria-label, the listBar way), then Match Capital Letters and
+ * Replace as one pill at the line's end, the checkbox the pill's left segment, the Replace
+ * fold's head its right, a divider between them (the owner, later the same day: the head
+ * alone at the row's far end read as the checkbox's, so the two are one pill; and still
+ * later: "put this all in one line", so the pill joined the fields' line and the search box
+ * gives up the width it takes). The fold open, the pill lets go and drops to its own line,
+ * where the fold takes the card's full width again, showing its fields exactly as they
+ * were. This one card's padding is var(--s4), an owner-approved exception to the card
+ * standard var(--s5); the checkbox and the fold's head keep the site's 44px tap-target
+ * height. */
+.find-bar { display: grid; gap: var(--s1) var(--s3); grid-template-columns: 1fr auto; padding: var(--s4); }
+.find-bar > .find-fields { grid-column: 1; min-width: 0; }
+.find-bar > .find-pill { justify-self: start; align-self: center; }
+.find-bar > .find-pill:not(:has(> .find-replace[open])) { grid-column: 2; }
+/* The pill wears the site's pill outline (2px ink, 999px, surface — the subnav and badge
+ * family) around its two segments. The divider is an element, not a side border, so the site's
+ * no-side-bars rule is untouched. While the fold is open none of the pill styling applies: the
+ * wrapper is a plain full-width stack, and the checkbox and the fold read exactly as they did
+ * before the pill. */
+.find-pill { display: inline-flex; align-items: stretch; }
+.find-pill:not(:has(> .find-replace[open])) { border: 2px solid var(--c-outline); border-radius: 999px; background: var(--c-surface); }
+.find-pill:not(:has(> .find-replace[open])) > .check { align-items: center; padding: 0 var(--s3) 0 var(--s4); }
+.find-pill:not(:has(> .find-replace[open])) > .check input { margin-top: 0; }
+.find-pill-div { display: none; }
+.find-pill:not(:has(> .find-replace[open])) > .find-pill-div { display: block; width: 2px; background: var(--c-ink); }
+.find-pill:not(:has(> .find-replace[open])) .find-replace > summary { display: flex; align-items: center; padding: 0 var(--s4) 0 var(--s3); }
+.find-bar > .find-pill:has(> .find-replace[open]) { grid-column: 1 / -1; justify-self: stretch; display: grid; gap: var(--s1); }
+.find-fields { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); align-items: end; }
+.find-fields > .field { flex: 0 1 14rem; min-width: 0; margin: 0; }
+.find-fields > .find-q { flex: 1 1 18rem; }
+.find-fields input, .find-fields select { width: 100%; max-width: 100%; }
+.find-fields > .search-box { flex: 1 1 18rem; max-width: none; }
+.find-fields > select { flex: 0 1 14rem; min-width: 0; width: auto; }
+.find-replace summary { cursor: pointer; font-weight: 700; list-style: none; }
+.find-replace summary::-webkit-details-marker { display: none; }
+.find-replace summary::before { content: "▸"; margin-right: 0.45em; }
+.find-replace[open] summary::before { content: "▾"; }
+.find-replace[open] summary { margin-bottom: var(--s2); }
+.find-replace-go { flex: none; }
+.find-publish:empty { display: none; }
+.find-publish { margin: 0; }
+.find-count { font-weight: 700; margin-bottom: var(--s5); }
+.find-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s5); max-width: 60rem; }
+.find-list > li { margin: 0; }
+.find-hit { display: grid; gap: 6px; padding: 10px 14px; border: 2px solid color-mix(in oklch, var(--c-outline) 22%, transparent); border-radius: 12px; background: var(--c-surface); min-width: 0; }
+.find-hit-head { display: flex; flex-wrap: wrap; gap: 4px var(--s2); align-items: baseline; justify-content: space-between; }
+.find-where { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: 0.92rem; }
+.find-snippet { margin: 0; overflow-wrap: anywhere; }
+.find-snippet mark { background: color-mix(in oklch, var(--c-primary) 55%, var(--c-surface)); color: var(--c-ink); border-radius: 3px; padding: 0 2px; }
+.find-hit .field { margin: 0; }
+.find-hit textarea, .find-hit input[type="text"] { width: 100%; max-width: 100%; }
+.find-hit-actions { align-items: center; }
+.edit-field-found { outline: 3px solid var(--c-primary); outline-offset: 3px; }
+
+/* Sync Now's results in words (run-summary.js). */
+.run-summary { display: grid; gap: var(--s2); margin-top: var(--s3); padding: var(--s3) var(--s4); border: 2px solid var(--c-outline); border-radius: 16px; background: var(--c-surface); }
+.run-lead { margin: 0; font-weight: 700; }
+.run-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.run-item { display: flex; align-items: flex-start; gap: 10px; }
+.run-mark { display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; border: 2px solid var(--c-outline); }
+.run-item.is-done .run-mark { background: color-mix(in oklch, var(--c-success) 35%, var(--c-surface)); }
+.run-item.is-failed { color: var(--c-danger); }
+.run-item.is-failed .run-mark { background: color-mix(in oklch, var(--c-danger) 14%, var(--c-surface)); border-color: var(--c-danger); }
+.run-quiet { margin: 0; color: var(--c-muted); font-size: 0.92rem; }
+.run-raw summary { cursor: pointer; color: var(--c-link); font-size: 0.92rem; }
+
+/* The applications state line: open or closed, how applications are handled and what's new, on one
+ * quiet line (people.js › render, on Supporters › Overview since the two dashboards combined,
+ * 3 December 2026); Settings and Imported are behind the Applicants views' ⋯. */
+.applicants-state { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 var(--s4); }
+/* An applicant's page: where they are in their stage, Previous / Next, and the next one waiting on you (applicants.js ›
+ * applicantNav). The buttons keep to one row; the position line wraps above them on a phone. */
+.review-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); margin: 0 0 var(--s4); }
+.review-nav-at { flex: 1 1 12rem; min-width: 0; }
+.review-nav > .btn-row { margin-left: auto; }
+
+.health-switch { display:inline-flex; align-items:center; gap:8px; }
+.health-info { font-size:1.1rem; }
+.bug-toolbar { display:flex; align-items:center; gap:12px; overflow-x:auto; max-width:100%; padding-bottom:4px; }
+.bug-toolbar > * { flex-shrink:0; }
+.bug-toolbar .bug-filter { display:inline-flex; flex-wrap:nowrap; width:max-content; margin:0; }
+.bug-filter .segmented-btn { white-space:nowrap; flex-wrap:nowrap; }
+.signins-never { margin-top:var(--s4); }

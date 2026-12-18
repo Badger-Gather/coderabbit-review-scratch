@@ -1,0 +1,69 @@
+/* The SPILLer's private response page: the three replies read like a text thread, then the
+ * resources, then what happens next. Spacing comes from the shared scale (base.css). It opens on a band (base.css › a
+ * page's band): the logo, the heading and its opening words, then the waves. */
+.response-header { max-width: var(--w-max); margin: 0 auto; padding: var(--s4) 18px 0; text-align: center; }
+.response-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--c-ink); text-decoration: none; font-size: 1.6rem; }
+.response-brand > :is(img, .logo-stage) { display: block; width: 112px; height: auto; }
+.response-main { max-width: var(--w-max); --edit-col-w: var(--w-max); margin: 0 auto; padding: var(--s4) 18px var(--s7); }
+body.focus-outline-on .response-main:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.response-main h1 { font-family: var(--f-title); font-weight: 400; font-size: 2.4rem; margin-bottom: var(--s3); }
+.response-main > h1 { text-align: center; }
+.response-top { text-align: center; margin-bottom: var(--s6); }
+.response-top > h1 { margin-top: var(--s2); }
+.response-intro { max-width: 34em; margin: 0 auto; }
+.response-intro > :last-child { margin-bottom: 0; }
+.response-main > section { margin-bottom: var(--s7); }
+.response-main > section > h2 { margin-bottom: var(--s4); }
+
+/* The replies sit in one letter panel — panel cream, the sealed family's dress (portal.css ›
+ * .concern-b) — under the band's waves, so the page's replies feel held the way they do in the
+ * response email; the bubbles stay as they are, inside it. */
+.replies { background: var(--c-panel); border: 2px solid var(--c-outline); border-radius: 26px;
+  box-shadow: var(--shadow-float); padding: var(--s5) var(--s6); }
+.replies .reply:last-child { margin-bottom: 0; }
+
+/* replies, as incoming messages */
+.reply { margin: 0 0 var(--s5); }
+.reply-from { font-family: var(--f-body); text-transform: none; letter-spacing: 0; font-size: 0.88rem; font-weight: 700; color: var(--c-muted);
+  margin: 0 0 var(--s1) var(--s4); }
+.reply-bubble { background: color-mix(in oklch, var(--c-primary) 20%, var(--c-surface)); border-radius: 24px 24px 24px 6px; padding: var(--s4) var(--s5);
+  box-shadow: var(--shadow-bubble); max-width: 40em; }
+.response-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+
+/* resources sent with the replies */
+.resource { background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: var(--r-card); padding: var(--s4) var(--s5); margin-bottom: var(--s3); }
+.resource h3 { margin-bottom: var(--s2); }
+.resource > :last-child { margin-bottom: 0; }
+.resource .note { font-style: italic; color: var(--c-muted); }
+.resource dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--s1) var(--s3); margin: var(--s3) 0; }
+.resource dt { font-weight: 700; }
+.resource dd { margin: 0; overflow-wrap: anywhere; }
+.resource-current { border-top: 2px dashed var(--c-primary); margin-top: var(--s3); padding-top: var(--s3); }
+.resources-as-sent { margin: calc(var(--s2) * -1) 0 var(--s3); }
+
+/* what happens next */
+.one-time { background: var(--c-panel); border: 2px solid var(--c-outline); border-radius: var(--r-card); padding: var(--s4) var(--s5); }
+.one-time > :last-child { margin-bottom: 0; }
+.response-main > .alert-crisis { margin-bottom: var(--s4); }
+/* optional feedback: two small forms, plainly separate. The card dresses quieter than the
+ * letter panel above it — a step toward the page ground, a hairline border — so the replies
+ * carry the page and the feedback reads as the optional extra it is. */
+.feedback { background: color-mix(in oklch, var(--c-surface) 55%, var(--c-bg));
+  border: 1px solid color-mix(in oklch, var(--c-outline) 35%, transparent); border-radius: var(--r-card); padding: var(--s4) var(--s5); }
+body.focus-outline-on .feedback h2:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.feedback-note { margin-bottom: var(--s4); }
+.feedback-note > :last-child { margin-bottom: 0; }
+.feedback-form { border-top: 2px dashed color-mix(in oklch, var(--c-outline) 25%, transparent); padding-top: var(--s4); margin-top: var(--s4); }
+.feedback-form fieldset { border: 0; padding: 0; margin: 0 0 var(--s3); min-width: 0; }
+.feedback-form legend { font-weight: 700; margin-bottom: var(--s2); }
+.rating-row { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.response-footer { max-width: var(--w-max); margin: 0 auto; padding: 0 18px var(--s7); text-align: center; font-size: 0.9rem; }
+.footer-links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s4); list-style: none; margin: 0; padding: 0; }
+.footer-links li { margin: 0; }
+.footer-links a { display: inline-block; padding: var(--s1) var(--s1); min-height: 44px; line-height: 36px; }
+@media (max-width: 600px) {
+  .replies { padding: var(--s4); }
+  .feedback { padding: var(--s3) var(--s4); }
+  .reply-bubble { padding: var(--s3) var(--s4); }
+  .resource, .one-time { padding: var(--s3) var(--s4); }
+}

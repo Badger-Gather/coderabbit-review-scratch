@@ -1,0 +1,182 @@
+/* Forms on Badger SPILL (lib/form-render.js): the application (/apply/), the applicant's page and its
+ * onboarding forms (/join/), Portal › My forms and the editor's preview of each form. One question at a
+ * time down the page, generous targets, nothing wider than a phone. Spacing comes from the shared scale
+ * (base.css). */
+
+/* ---- the two public pages share the response page's frame ---- */
+.flow-header { max-width: var(--w-max); margin: 0 auto; padding: var(--s4) 18px 0; text-align: center; }
+.flow-brand { display: inline-flex; align-items: center; color: var(--c-ink); text-decoration: none; }
+.flow-brand > :is(img, .logo-stage) { display: block; width: 112px; height: auto; }
+.flow-main { max-width: var(--w-max); --edit-col-w: var(--w-max); margin: 0 auto; padding: var(--s4) 18px var(--s7); }
+body.focus-outline-on .flow-main:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.flow-main h1 { font-size: 2rem; text-align: center; margin-bottom: var(--s4); }
+body.focus-outline-on .flow-main h1:focus, body.focus-outline-on .flow-main h2:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.flow-intro { max-width: 36em; margin: 0 auto var(--s5); }
+.flow-intro > :last-child { margin-bottom: 0; }
+/* The onboarding page opens on a band in the accent (base.css › a page's band; join.js › bandTop). */
+.flow-top { text-align: center; }
+.flow-top > .flow-intro { text-align: left; }
+.flow-top > .flow-intro:last-child { margin-bottom: 0; }
+body.has-band { --band-tone: var(--c-accent); --band-ring: var(--c-primary); }
+.flow-footer { max-width: var(--w-max); margin: 0 auto; padding: 0 18px var(--s7); text-align: center; font-size: 0.9rem; }
+.flow-footer .footer-links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s4); list-style: none; margin: 0; padding: 0; }
+.flow-footer .footer-links li { margin: 0; }
+.flow-footer .footer-links a { display: inline-block; padding: var(--s1); min-height: 44px; line-height: 36px; }
+
+/* ---- the form sheet (lib/form-flow.js): every form, and the editor's preview of it ----
+ * It floats on the page like the homepage's message window: the form's title and introduction in a
+ * coloured head, the application's steps named in a row, a card for each question, the buttons in a foot. The head's
+ * lower edge is the pop-ups' waves (lib/form-flow.js; the owner, 17 October 2026: "try to see where else is missing
+ * waves"), where an ink line and an accent stripe were. */
+.form-sheet { --sheet-band: color-mix(in oklch, var(--c-primary) 30%, var(--c-surface));
+  background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: 28px; box-shadow: var(--shadow-float); margin-bottom: var(--s5); }
+.form-sheet-head { padding: var(--s5) var(--s5) var(--s3); border-radius: 26px 26px 0 0;
+  background-color: var(--sheet-band);
+  /* light dots, drawn in place (no image file) */
+  background-image: radial-gradient(in oklch,color-mix(in oklch, var(--c-surface) 60%, transparent) 1.5px, transparent 2px);
+  background-size: 22px 22px; }
+.sheet-wave { --wave-band: var(--sheet-band); --wave-under: var(--c-surface); --wave-h: 26px; margin-top: -1px; }
+.form-sheet .form-sheet-title { margin: 0; text-align: left; font-size: clamp(1.7rem, 5.5vw, 2.3rem); line-height: 1.05; }
+body.focus-outline-on .form-sheet-title:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.form-sheet-intro { margin-top: var(--s3); }
+.form-sheet-intro:first-child { margin-top: 0; }
+.form-sheet-intro > :last-child, .form-sheet-done > :last-child { margin-bottom: 0; }
+.form-sheet.is-done { --sheet-band: color-mix(in oklch, var(--c-accent) 38%, var(--c-surface)); }
+.form-sheet-done { margin-bottom: var(--s4); }
+.form-sheet-body { padding: var(--s5); }
+.form-sheet-body > :last-child { margin-bottom: 0; }
+.form-sheet-foot { justify-content: space-between; padding: var(--s4) var(--s5); border-top: 2px solid color-mix(in oklch, var(--c-outline) 12%, transparent);
+  border-radius: 0 0 26px 26px; background: var(--c-panel); }
+.form-sheet-foot > .btn-primary:last-child, .form-sheet-foot > .btn-accent:last-child { margin-left: auto; }
+
+/* the application's steps: numbered, done ones ticked, joined by a line that fills in as you go */
+.form-steps-nav { padding: var(--s4) var(--s5) 0; }
+.form-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.form-steps > li { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; margin: 0; text-align: center; }
+.form-steps > li + li::before { content: ""; position: absolute; top: 16.5px; right: 50%; width: 100%; height: 3px; border-radius: 3px;
+  background: color-mix(in oklch, var(--c-ink) 16%, transparent); }
+.form-steps > li.is-done + li::before { background: var(--c-ink); }
+.form-steps-mark { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px;
+  border: 2px solid color-mix(in oklch, var(--c-outline) 40%, transparent); border-radius: 50%; background: var(--c-surface); color: var(--c-muted); font-weight: 700; line-height: 1; }
+.is-done .form-steps-mark { border-color: var(--c-outline); background: var(--c-primary); color: var(--c-ink); }
+.is-now .form-steps-mark { border-color: var(--c-outline); background: var(--c-accent); color: var(--c-ink); box-shadow: 0 0 0 5px color-mix(in oklch, var(--c-accent) 35%, transparent); }
+.form-steps-label { display: block; margin-top: var(--s1); padding: 0 var(--s1); font-size: 0.8rem; line-height: 1.25; color: var(--c-muted); overflow-wrap: anywhere; }
+.is-done .form-steps-label { color: var(--c-ink); }
+.is-now .form-steps-label { color: var(--c-ink); font-weight: 700; }
+.form-steps-btn { display: flex; flex-direction: column; align-items: center; width: 100%; min-height: 44px; padding: 0 0 var(--s1); border: 0; border-radius: 12px;
+  background: none; color: inherit; font: inherit; cursor: pointer; }
+.form-steps-btn:hover .form-steps-label { text-decoration: underline; text-underline-offset: 0.18em; }
+.form-steps-btn:hover .form-steps-mark { box-shadow: 0 0 0 4px color-mix(in oklch, var(--c-primary) 45%, transparent); }
+
+/* a step's heading, "Step 2 of 5" above it; a form shown whole has numbered parts */
+.form-step-title { margin: 0 0 var(--s4); font-size: clamp(1.35rem, 4.2vw, 1.7rem); line-height: 1.15; }
+body.focus-outline-on .form-step-title:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.form-step-of { display: block; margin-bottom: 2px; font-family: var(--f-body); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+  color: color-mix(in oklch, var(--c-primary) 45%, var(--c-ink)); }
+.form-part + .form-part { margin-top: var(--s5); padding-top: var(--s5); border-top: 2px dashed color-mix(in oklch, var(--c-outline) 18%, transparent); }
+.form-part-title { display: flex; align-items: center; gap: var(--s2); margin: 0 0 var(--s3); font-size: 1.35rem; }
+.form-part-num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.8em; height: 1.8em; border: 2px solid var(--c-outline);
+  border-radius: 50%; background: var(--c-accent); font-family: var(--f-body); font-size: 0.8em; font-weight: 700; }
+
+/* a card for each question; the one being answered lights up */
+.form-sheet .q { padding: var(--s4); border: 2px solid transparent; border-radius: 18px; background: color-mix(in oklch, var(--c-bg) 50%, var(--c-surface)); margin-bottom: var(--s3);
+  transition: border-color 0.15s ease, background-color 0.15s ease; }
+.form-sheet .q:focus-within { border-color: var(--c-primary); background: var(--c-surface); }
+.form-sheet .q:has([aria-invalid="true"]) { border-color: var(--c-danger); }
+@media (prefers-reduced-motion: reduce) { .form-sheet .q { transition: none; } }
+/* A legend sits across its fieldset's top border; floated, it starts inside the card, as a label does. */
+.form-sheet fieldset.q > legend, .matrix-row > legend { float: left; width: 100%; }
+.form-sheet fieldset.q > legend + *, .matrix-row > legend + * { clear: both; }
+
+.captcha-box { margin: var(--s4) 0; }
+.draft-note { text-align: center; }
+
+/* ---- one question ---- */
+.form-section > .section-text { margin-bottom: var(--s4); }
+.form-section > .section-text > :last-child { margin-bottom: 0; }
+.q { margin-bottom: var(--s5); }
+.q-label { display: block; font-weight: 700; margin-bottom: var(--s1); font-size: 1.02rem; }
+.q-optional { font-weight: 400; color: var(--c-muted); font-size: 0.88rem; }
+.q-help { margin: 0 0 var(--s2); }
+.q-help > :last-child { margin-bottom: 0; }
+.q-help ul, .q-help ol { margin-bottom: var(--s2); }
+.q-image { display: block; max-height: 320px; width: auto; border-radius: 12px; margin: var(--s2) 0; }
+.q-options { display: grid; gap: var(--s2); }
+.q-option { min-height: 44px; align-items: center; padding: var(--s1) var(--s3); border: 2px solid color-mix(in oklch, var(--c-outline) 25%, transparent);
+  border-radius: 14px; background: var(--c-surface); cursor: pointer; }
+.q-option:has(input:checked) { border-color: var(--c-outline); background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); }
+.q-option input { margin-top: 0; }
+/* .field > label (base.css) would make the box and its words a block with no gap. */
+.q-confirm > label.check { display: flex; margin-bottom: 0; }
+.q-confirm .check { padding: var(--s2) var(--s3); border: 2px solid var(--c-outline); border-radius: 14px; background: var(--c-surface); font-weight: 700; cursor: pointer; }
+.q-confirm .check:has(input:checked) { background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); }
+.q-confirm .q-help { background: color-mix(in oklch, var(--c-primary) 18%, var(--c-surface)); border: 2px solid var(--c-outline); border-radius: 14px; padding: var(--s2) var(--s3); color: var(--c-ink); font-size: 0.95rem; }
+.counter { text-align: right; }
+
+/* a grid: each row its own small group */
+.matrix { display: grid; gap: var(--s2); }
+.matrix-row { margin: 0; padding: var(--s3); border: 2px solid color-mix(in oklch, var(--c-outline) 18%, transparent); border-radius: 14px; background: var(--c-surface); min-width: 0; }
+.matrix-row:has(input:checked) { border-color: color-mix(in oklch, var(--c-outline) 45%, transparent); }
+.matrix-label { font-weight: 700; margin-bottom: var(--s2); }
+.matrix-row > .help { margin: 0 0 var(--s2); }
+.matrix-row > .help > :last-child { margin-bottom: 0; }
+.pill-row { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.q-matrix .pill-row:has(.pill-choice:nth-child(3)) .pill-choice { flex: 1 1 auto; }
+
+/* training sessions */
+.session-list { display: grid; gap: var(--s2); }
+.session-choice { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s3) var(--s4); border: 2px solid color-mix(in oklch, var(--c-outline) 25%, transparent);
+  border-radius: 14px; background: var(--c-surface); cursor: pointer; }
+.session-choice input { width: 22px; height: 22px; margin-top: 0.2em; accent-color: var(--c-ink); flex: none; }
+.session-choice:has(input:checked) { border-color: var(--c-outline); background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); }
+body.focus-outline-on .session-choice:has(input:focus-visible) { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.session-text { display: grid; gap: 2px; min-width: 0; }
+.session-when, .session-where { color: var(--c-muted); font-size: 0.95rem; overflow-wrap: anywhere; }
+
+/* uploads */
+.file-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.file-pick { cursor: pointer; }
+body.focus-outline-on .file-row input[type="file"]:focus-visible + .file-pick { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.file-status { margin: 0; overflow-wrap: anywhere; color: var(--c-success); font-weight: 700; }
+.file-status:empty { display: none; }
+
+.error-summary ul { margin: var(--s2) 0 0; }
+.error-summary a { color: var(--c-danger); }
+body.focus-outline-on .error-summary:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+
+/* ---- the applicant's page ---- */
+.path { list-style: none; padding: 0; margin: 0; counter-reset: path; }
+.path li { display: flex; gap: var(--s3); align-items: center; padding: var(--s2) 0; margin: 0; border-bottom: 1px dashed color-mix(in oklch, var(--c-outline) 20%, transparent); }
+.path li:last-child { border-bottom: 0; }
+.path-mark { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--c-outline); display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; background: var(--c-surface); }
+.path-done .path-mark { background: var(--c-primary); }
+.path-now .path-mark { background: var(--c-accent); }
+.path-later { color: var(--c-muted); }
+.path-text { flex: 1; min-width: 0; }
+.path-now .path-text { font-weight: 700; }
+.form-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); }
+.form-item { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); align-items: center; padding: var(--s3); border: 2px solid color-mix(in oklch, var(--c-outline) 20%, transparent);
+  border-radius: 14px; background: var(--c-surface); margin: 0; }
+.form-item-title { flex: 1 1 14em; min-width: 0; font-weight: 700; }
+.form-item-state { color: var(--c-muted); font-size: 0.92rem; }
+.session-card { padding: var(--s3) var(--s4); border-radius: 14px; background: var(--c-panel); border: 2px solid color-mix(in oklch, var(--c-outline) 25%, transparent); margin-bottom: var(--s3); }
+.session-card > :last-child { margin-bottom: 0; }
+.session-card strong { display: block; }
+.inline-confirm { margin-top: var(--s3); padding: var(--s3); border: 2px solid var(--c-danger); border-radius: 14px; background: var(--c-surface); }
+.inline-confirm > :last-child { margin-bottom: 0; }
+
+@media (max-width: 600px) {
+  .flow-main h1 { font-size: 1.6rem; }
+  .form-sheet { border-radius: 22px; }
+  .form-sheet-head { padding: var(--s4) var(--s4) var(--s2); border-radius: 20px 20px 0 0; }
+  .form-sheet-body { padding: var(--s4) var(--s3); }
+  .form-sheet-foot { padding: var(--s3); border-radius: 0 0 20px 20px; }
+  .form-steps-nav { padding: var(--s3) var(--s3) 0; }
+  /* the numbers alone: the step's own heading names it */
+  .form-steps-label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .form-sheet .q { padding: var(--s3); }
+  .matrix-row { padding: var(--s2) var(--s3); }
+  .pill-choice { flex: 1 1 100%; }
+  .session-choice { padding: var(--s3); }
+}

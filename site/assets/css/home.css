@@ -1,0 +1,564 @@
+/* The homepage: a navigation bar, the heading, one message window (a texting screen) with the cow
+ * hanging off its corner, a short crisis line and a small footer. Colours, fonts and sizes come from variables (Colours & type). */
+
+
+/* ---- navigation bar ---- */
+.site-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: color-mix(in oklch, var(--c-bg) 88%, var(--c-surface));
+  border-bottom: 2px solid var(--c-outline); }
+.site-nav-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; max-width: 1400px; margin: 0 auto; padding: 8px 16px; }
+.site-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--c-ink); text-decoration: none; font-size: 1.7rem; margin-right: auto; }
+
+.site-links ul { display: flex; flex-wrap: wrap; gap: 2px 4px; list-style: none; margin: 0; padding: 0; }
+.site-links li { margin: 0; }
+.site-links a { display: inline-flex; align-items: center; font-size: 1rem; color: var(--c-ink); text-decoration: none; padding: 10px 18px; min-height: 44px; border-radius: 10px; }
+/* Reserved bold width (Q-1266, 12 December 2026): the current page's link is bold, and bold
+ * words are wider — without a reserve the whole row shifted on every page change. info-pages.js
+ * wraps each link's words in .nav-t carrying the same words in data-text; the stack below keeps
+ * an invisible bold copy under the visible words, so every link is always as wide as its bold
+ * self and the current page's bold changes nothing's place. */
+.site-links .nav-t { display: inline-grid; }
+.site-links .nav-t::after { content: attr(data-text); font-weight: 700; grid-area: 1 / 1; height: 0; overflow: hidden; visibility: hidden; }
+.site-links a:hover { text-decoration: underline wavy var(--c-primary); text-underline-offset: 6px; }
+/* The current page wears a capsule pill (the owner chose it from three rendered treatments, 5 December 2026):
+ * fully rounded ends and a little more side room, the fill and ink ring as before, and the links' wavy
+ * underline standing on the item, not only on hover. */
+.site-links a[aria-current="page"] { font-weight: 700; background: color-mix(in oklch, var(--c-primary) 30%, var(--c-surface)); box-shadow: inset 0 0 0 2px var(--c-outline); border-radius: 999px; text-decoration: underline wavy var(--c-primary); text-underline-offset: 6px; }
+/* The way in for staff: a small Japanese milk bottle, as in the logo (19 October 2026), beside SPILL!. It began deliberately
+ * quiet (the owner, 17 October 2026: "more subtle, so people are less likely to click on it"); on 13 November 2026 the owner
+ * asked for the button to blend with the bar instead, so it now wears the SPILL! pill's own dress: the paper fill, the 2px ink
+ * border and the same offset ledge it presses into, and its hover lightens the way the pill's does. Signed in on this browser,
+ * it takes the accent, as before. Two alternates drawn the same day sit below as classes (.cohesion-b, .cohesion-c); add the
+ * class to the sign-in link in index.html and info/index.html to use one instead. */
+.login-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; flex: none;
+  border: 2px solid var(--c-outline); background: var(--c-panel); color: var(--c-ink); box-shadow: 0 3px 0 var(--c-outline);
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; }
+.login-icon:hover { background: color-mix(in oklch, var(--c-primary) 22%, var(--c-panel)); }
+.login-icon:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--c-outline); }
+.login-icon.is-signed-in { background: color-mix(in oklch, var(--c-accent) 55%, var(--c-panel)); }
+/* Alternate B (cohesion-b): no container at all. The bare glyph in the links' ink, a touch larger and heavier so it holds
+ * its own beside the words; the 44px tap target stays, hover keeps the bottle's tilt, focus keeps the site's outline, and
+ * signed in is a pink dot at the glyph's foot, there being no fill left to wash. */
+.login-icon.cohesion-b { position: relative; border: none; background: transparent; box-shadow: none; border-radius: 10px; }
+.login-icon.cohesion-b:hover { background: transparent; transform: rotate(-8deg); }
+.login-icon.cohesion-b:active { transform: none; box-shadow: none; }
+.login-icon.cohesion-b .login-glyph svg { width: 26px; height: 26px; stroke-width: 2; }
+.login-icon.cohesion-b.is-signed-in { background: transparent; }
+.login-icon.cohesion-b.is-signed-in::after { content: ""; position: absolute; right: 3px; bottom: 3px; width: 9px; height: 9px;
+  border-radius: 50%; background: var(--c-accent); border: 1.5px solid var(--c-outline); }
+/* Alternate C (cohesion-c): the pill's own blue fill in the round; border, ledge, press and hover lighten are the pill's
+ * (and variant A's) already. Signed in keeps the pink, now as the whole fill, so the button trades blue for pink. */
+.login-icon.cohesion-c { background: var(--c-primary); }
+.login-icon.cohesion-c:hover { background: color-mix(in oklch, var(--c-primary) 80%, var(--c-surface)); }
+.login-icon.cohesion-c.is-signed-in { background: color-mix(in oklch, var(--c-accent) 55%, var(--c-surface)); }
+/* Size alternates for variant A (size-36, size-32), drawn 13 November 2026 after a sizing survey
+ * (SPILL-PORTAL-BUTTON-SIZE-RESEARCH-2026-11-13). The link itself does not shrink: it keeps the full
+ * 44px hit area, the bar keeps its height, and only the drawn disc gets smaller, centred in the link
+ * on a ::before wearing variant A's paper fill, 2px ink border and ledge. The glyph scales in
+ * proportion (22px to 18px, then 16px) and its stroke fattens a step at each size so the line does
+ * not thin as it shrinks. 36px is one notch under today; 32px is the standard small step (Material
+ * 3's XS container, the compact avatar size). The 44px target still meets the AAA / Apple figure,
+ * and either disc alone clears the WCAG 2.2 AA floor of 24px. Size-36 is the shipped size: it
+ * sits beside login-icon in index.html and info/index.html (the owner, 13 November 2026, final).
+ * Size-32 stays as a class if a smaller step is ever wanted; with no size class the button is
+ * the 44px variant A above. */
+.login-icon.size-36, .login-icon.size-32 { position: relative; border-color: transparent; background: transparent; box-shadow: none; }
+.login-icon.size-36::before, .login-icon.size-32::before { content: ""; position: absolute; inset: 0; margin: auto; border-radius: 50%;
+  border: 2px solid var(--c-outline); background: var(--c-panel); box-shadow: 0 3px 0 var(--c-outline);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease; }
+.login-icon.size-36::before { width: 36px; height: 36px; }
+.login-icon.size-32::before { width: 32px; height: 32px; }
+.login-icon.size-36:hover, .login-icon.size-32:hover { background: transparent; }
+.login-icon.size-36:hover::before, .login-icon.size-32:hover::before { background: color-mix(in oklch, var(--c-primary) 22%, var(--c-panel)); }
+.login-icon.size-36:active, .login-icon.size-32:active { box-shadow: none; }
+.login-icon.size-36:active::before, .login-icon.size-32:active::before { box-shadow: 0 1px 0 var(--c-outline); }
+.login-icon.size-36.is-signed-in, .login-icon.size-32.is-signed-in { background: transparent; }
+.login-icon.size-36.is-signed-in::before, .login-icon.size-32.is-signed-in::before { background: color-mix(in oklch, var(--c-accent) 55%, var(--c-panel)); }
+.login-icon.size-36 .login-glyph, .login-icon.size-32 .login-glyph { position: relative; }
+.login-icon.size-36 .login-glyph svg { width: 18px; height: 18px; stroke-width: 2.2; }
+.login-icon.size-32 .login-glyph svg { width: 16px; height: 16px; stroke-width: 2.4; }
+/* The way to the form from anywhere (the owner, 10 October 2026: "an easy way to submit a spill").
+ * Fill: the link blue, paper text (the owner, 13 November 2026, choosing "Deep blue" from the
+ * SPILL! button options below): the fill alone clears 6.27:1 against the cream bar, where the
+ * earlier light blue was 2.11:1 and leaned on the border to be seen as a control; paper on
+ * the link blue is 7.14:1. Border, ledge and press are unchanged. */
+.nav-spill { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 18px; border-radius: 999px; border: 2px solid var(--c-outline);
+  background: var(--c-link); color: var(--c-panel); font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 3px 0 var(--c-outline); flex: none; }
+.nav-spill:hover { background: color-mix(in oklch, var(--c-link) 82%, var(--c-panel)); }
+.nav-spill:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--c-outline); }
+/* The pair: SPILL! and the way in are one group, not two stops on the bar (the owner, 13 November
+ * 2026: the jug should sit as the pill's paired neighbour). The bar's column gap is 14px; the way
+ * in pulls 6px back toward the pill, leaving the 8px pairing gap the sizing survey found standard
+ * between two targets that belong together. Only where the two really are neighbours: not in the
+ * folded Menu layout, where the Menu button sits between them, and not on small screens, whose
+ * gap is already the smaller step. Both hit boxes are 44px tall and the bar centres its row, so
+ * the pair already shares a centreline; the drawn disc stays centred in its hit area to match. */
+@media (min-width: 601px) {
+  .site-nav:not(.is-collapsed) .nav-spill + .login-icon { margin-left: -6px; }
+}
+.login-glyph { display: inline-flex; }
+.nav-menu-btn { display: none; font: inherit; font-weight: 700; color: var(--c-ink); background: var(--c-surface); border: 2px solid var(--c-outline);
+  border-radius: 999px; padding: 6px 14px; min-height: 44px; cursor: pointer; }
+
+/* ---- the heading ---- */
+.home-main { max-width: 720px; --edit-col-w: 720px; margin: 0 auto; padding: var(--s5) 18px var(--s6); }
+
+/* ---- the decor layer: shapes only, on the page's own ground, down the whole page
+ * (the owner, 4-5 December 2026) ----
+ * The homepage's decoration began as the sign-in card's band (base.css › .signin-band)
+ * grown to page size - a blue field, a light pool around the hero, and the band's
+ * circles become blobs - and went through rounds on the field's strength and on how
+ * far the blue should reach. The turns that settled it: the blue work happens only on
+ * the home page and the other pages are left alone; the blue background goes
+ * altogether, so the homepage sits on its normal cream ground (--c-bg) and what
+ * remains is shapes only; of the three strengths of blue shown, the owner picked the
+ * soft pale blues (option 1); the wave that closed the decorated stretch is removed;
+ * and the shapes now run down the WHOLE page, to the footer - arranged, on the
+ * owner's direction, by the published best practice for pages whose one job is a
+ * form (the research note: SPILL-HOMEPAGE-ARRANGEMENT-RESEARCH-2026-12-05).
+ *
+ * The shapes are elements (index.html › .home-decor), one per shape, drawn the
+ * standard CSS way: an eight-value border-radius whose corners carry different
+ * elliptical radii, which melts a disc into an organic shape that still reads as a
+ * circle that grew naturally, with a small blur for the soft edge. The first six
+ * keep the places the earlier rounds settled (the first four still reckon their
+ * height from the band the shapes began in, min(92vh, 780px)): the pink pair high at
+ * the sides, the blue pair beside the form's lower half, the faint pair beside the
+ * crisis card. Four more stand below them in two pairs: a faint pair beside the
+ * Learn More section (their heights are fractions of the whole page, so they follow
+ * the footer down when Learn More is opened — home.js pins every shape's place in
+ * pixels on arrival and eases that follow, so the move is a glide, not a jump) and
+ * the fullest pair of the lower page in the footer's corners. Every heart stays at
+ * the sides: no shape's heart sits
+ * inside the centred column (the column runs from about a quarter to about three
+ * quarters of the width), crossed by no words. The message window, the crisis card,
+ * the Learn More cards and the footer keep their own grounds throughout. The
+ * movement is very subtle, and it is only the decoration's: each blob slowly morphs
+ * between two nearby radius sets and drifts a few pixels on its own long cycle
+ * (19-33s), so the shapes never move in step; the lower shapes drift gently inward,
+ * toward the column, never outward off the page. A visitor who asks for reduced
+ * motion - the system's setting or the page's own panel - gets the still layer:
+ * base.css stops every animation under both, as it does for the rest of the site.
+ * The Higher contrast set drops the whole decoration.
+ *
+ * The arrangement follows the research: one focal path - the form card and its
+ * SPILL button stay the strongest, highest-contrast objects on the page, and every
+ * shape is paler and softer than they are; calm around the form - the shapes flank
+ * the column and leave the form's own stretch the quietest on the page, and the
+ * same calm is kept beside the crisis card and the Learn More cards; a frame, not a
+ * filling - the flanking pairs hold the column between them the way an arch frames
+ * a view; richness at the edges - size and strength grow only toward the bottom
+ * corners, where nothing is read; and one family - the same shapes, blur, motion
+ * and palette everywhere, because variety in colour, size and texture is what makes
+ * a page read as clutter.
+ *
+ * The next round (the owner, viewing the live page, 5 December 2026, 19:51): the
+ * decoration's whole job is to draw the eye to the form, and four things follow.
+ * The places are no longer fixed: home.js (scatterDecor) draws each shape's heart
+ * at random inside its own zone on every arrival - the zones, the calm around the
+ * form and the no-heart-behind-words rule are the constants, the arrangement is
+ * fresh each visit. The zones are measured from the form card itself, so on a wide
+ * screen the flanking shapes hug the form instead of stranding at the screen's far
+ * edges, and the draws for the shapes nearest the form lean toward it. The drift
+ * each shape follows is aimed at the form's heart (the --dx/--dy custom properties
+ * the keyframes below read, with the settled steps kept as their fallbacks), and a
+ * slow pulse travels through the shapes from the page's edges inward, arriving at
+ * the form last (home-blob-pulse; each shape's --pd delay is its place in that
+ * order) - one choreographed motion family, all of it pointing the same way, and
+ * all of it stilled with the rest under reduced motion. And the layer no longer
+ * ends in a cut: the lowest shapes are drawn wholly inside the page, and the
+ * layer's last stretch fades into the ground (the mask on .home-decor below), so
+ * no shape can end on a hard line at the footer. The research behind this round:
+ * SPILL-HOMEPAGE-BLOB-GUIDANCE-RESEARCH-2026-12-05.
+ *
+ * The colours: the pink shapes stay pink - the accent at the strengths the rounds
+ * settled (45% and 38% high on the page, 24% beside the crisis card, 20% beside
+ * Learn More, 28% in the footer's corner). The blue shapes wear shades of the
+ * primary (#7aaac6) mixed toward the white surface; the range stands on one line
+ * (the --blob-blue-* custom properties below, with the line's history recorded with
+ * it), and each shape is drawn at its own strength over the cream. The shades are token
+ * expressions, so the dark set follows them the way it followed the shapes before -
+ * no restatement needed. */
+/* The three blue shades on one line (see the note above). The line stood at the pale
+ * strength, 1 - the owner's pick (5 December 2026): primary 30% / 52% / 74% toward the
+ * surface. The same evening, viewing the live page, the owner ruled the blues still
+ * competed with the form's own blue: the deepest of them carried the primary's own
+ * saturation (its chroma measured about three quarters of the primary's), only
+ * lighter, so it advanced almost like the primary itself. The line now stands lower -
+ * 22% / 34% / 46% - so each shade's chroma sits under half the primary's and the
+ * form's blue keeps the page's only full-strength blue (the guidance research note:
+ * SPILL-HOMEPAGE-BLOB-GUIDANCE-RESEARCH-2026-12-05). Later that evening the owner approved the lighter blue but flagged a darker blue still showing in it: the deepest shade, worn at 65% and 60% by the two shapes that carry it, still read a step darker than the rest, and where two shapes cross their strengths stack into a deeper patch. The line now stands at 22% / 27% / 36%, those two shapes are drawn at 55% and 50%, and the middle shade's shapes a touch lighter with them, so the darkest single shape is clearly pale and no crossing reads darker than it. The earlier lines, 2 and 3, were:
+ * --blob-blue-1: color-mix(in oklch, var(--c-primary) 55%, var(--c-surface));
+ * --blob-blue-2: var(--c-primary); --blob-blue-3: color-mix(in oklch, var(--c-primary)
+ * 68%, var(--c-ink)); and --blob-blue-1: var(--c-primary);
+ * --blob-blue-2: color-mix(in oklch, var(--c-primary) 74%, var(--c-ink)); --blob-blue-3:
+ * color-mix(in oklch, var(--c-primary) 50%, var(--c-ink)). */
+body[data-surface="home"] { --blob-blue-1: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); --blob-blue-2: color-mix(in oklch, var(--c-primary) 27%, var(--c-surface)); --blob-blue-3: color-mix(in oklch, var(--c-primary) 36%, var(--c-surface)); }
+
+/* The decor layer's containing block: only a page that carries the layer positions its
+ * body, so the layer's full height below is that page's whole height. The layer exists
+ * only in the homepage's HTML, so no other page is positioned or changed; the body's
+ * other hanging pieces (the safety exit, the accessibility button) are fixed, not
+ * absolute, and do not move. */
+body:has(> .home-decor) { position: relative; }
+
+/* The decor layer itself: the blobs, over the page's own ground, down the whole page -
+ * there is no field under them any more. */
+.home-decor { position: absolute; left: 0; right: 0; top: 0; height: 100%; z-index: -1; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent 100%); mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent 100%); }
+html.a11y-contrast .home-decor { display: none; }
+.home-blob { position: absolute; transform: translate(-50%, -50%); }
+/* The pulse that travels inward: every shape breathes on the one cycle; home.js sets each shape's --pd
+ * delay by its distance from the form, farthest first, so the swell runs from the page's edges inward
+ * and arrives at the form last. The morph-and-drift in each shape's own keyframes reads the --dx/--dy
+ * drift home.js aims at the form; the values written in the keyframes are the settled steps, kept as
+ * fallbacks for a visit where the draw does not run. */
+@keyframes home-blob-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+.home-blob-1 { left: 12%; top: calc(min(92vh, 780px) * 0.30); width: 240px; height: 240px; background: color-mix(in oklch, var(--c-accent) 45%, transparent); filter: blur(6px);
+  border-radius: 58% 42% 55% 45% / 52% 56% 44% 48%; animation: home-blob-1 21s ease-in-out infinite alternate, home-blob-pulse 9.6s ease-in-out var(--pd, 0s) infinite; }
+.home-blob-2 { left: 88%; top: calc(min(92vh, 780px) * 0.22); width: 176px; height: 176px; background: color-mix(in oklch, var(--c-accent) 38%, transparent); filter: blur(5px);
+  border-radius: 47% 53% 44% 56% / 55% 46% 54% 45%; animation: home-blob-2 25s ease-in-out infinite alternate, home-blob-pulse 9.6s ease-in-out var(--pd, 0s) infinite; }
+.home-blob-3 { left: 80%; top: calc(min(92vh, 780px) * 0.78); width: 300px; height: 300px; background: color-mix(in oklch, var(--blob-blue-1) 62%, transparent); filter: blur(7px);
+  border-radius: 52% 48% 42% 58% / 46% 54% 46% 54%; animation: home-blob-3 23s ease-in-out infinite alternate, home-blob-pulse 9.6s ease-in-out var(--pd, 0s) infinite; }
+.home-blob-4 { left: 20%; top: calc(min(92vh, 780px) * 0.82); width: 136px; height: 136px; background: color-mix(in oklch, var(--blob-blue-3) 55%, transparent); filter: blur(4px);
+  border-radius: 48% 52% 58% 42% / 54% 46% 52% 48%; animation: home-blob-4 19s ease-in-out infinite alternate, home-blob-pulse 9.6s ease-in-out var(--pd, 0s) infinite; }
+.home-blob-5 { left: 9%; top: 950px; width: 170px; height: 170px; background: color-mix(in oklch, var(--c-accent) 24%, transparent); filter: blur(6px);
+  border-radius: 55% 45% 48% 52% / 49% 53% 47% 51%; animation: home-blob-5 27s ease-in-out infinite alternate, home-blob-pulse 9.6s ease-in-out var(--pd, 0s) infinite; }
+.home-blob-6 { left: 92%; top: 905px; width: 210px; height: 210px; background: color-mix(in oklch, var(--blob-blue-2) 46%, transparent); filter: blur(7px);
+  border-radius: 46% 54% 51% 49% / 53% 47% 55% 45%; animation: home-blob-6 31s ease-in-out infinite alternate, home-blob-pulse 9.6s ease-in-out var(--pd, 0s) infinite; }
+.home-blob-7 { left: 10%; top: 79%; width: 150px; height: 150px; background: color-mix(in oklch, var(--c-accent) 20%, transparent); filter: blur(6px);
+  border-radius: 53% 47% 50% 50% / 47% 55% 45% 53%; animation: home-blob-7 29s ease-in-out infinite alternate, home-blob-pulse 9.6s ease-in-out var(--pd, 0s) infinite; }
+.home-blob-8 { left: 91%; top: 81%; width: 190px; height: 190px; background: color-mix(in oklch, var(--blob-blue-1) 48%, transparent); filter: blur(7px);
+  border-radius: 49% 51% 45% 55% / 56% 44% 54% 46%; animation: home-blob-8 26s ease-in-out infinite alternate, home-blob-pulse 9.6s ease-in-out var(--pd, 0s) infinite; }
+.home-blob-9 { left: 11%; top: 92%; width: 230px; height: 230px; background: color-mix(in oklch, var(--blob-blue-3) 50%, transparent); filter: blur(7px);
+  border-radius: 56% 44% 52% 48% / 48% 52% 46% 54%; animation: home-blob-9 33s ease-in-out infinite alternate, home-blob-pulse 9.6s ease-in-out var(--pd, 0s) infinite; }
+.home-blob-10 { left: 90%; top: 94%; width: 250px; height: 250px; background: color-mix(in oklch, var(--c-accent) 28%, transparent); filter: blur(7px);
+  border-radius: 45% 55% 49% 51% / 52% 48% 55% 45%; animation: home-blob-10 24s ease-in-out infinite alternate, home-blob-pulse 9.6s ease-in-out var(--pd, 0s) infinite; }
+@keyframes home-blob-1 { to { border-radius: 51% 49% 47% 53% / 57% 48% 52% 43%; transform: translate(calc(-50% + var(--dx, 6px)), calc(-50% + var(--dy, -5px))) rotate(2deg); } }
+@keyframes home-blob-2 { to { border-radius: 54% 46% 52% 48% / 48% 54% 46% 52%; transform: translate(calc(-50% + var(--dx, -5px)), calc(-50% + var(--dy, 6px))) rotate(-2deg); } }
+@keyframes home-blob-3 { to { border-radius: 45% 55% 50% 50% / 53% 47% 52% 48%; transform: translate(calc(-50% + var(--dx, -7px)), calc(-50% + var(--dy, -4px))) rotate(1.5deg); } }
+@keyframes home-blob-4 { to { border-radius: 55% 45% 50% 50% / 47% 53% 45% 55%; transform: translate(calc(-50% + var(--dx, 5px)), calc(-50% + var(--dy, 5px))) rotate(-1.5deg); } }
+@keyframes home-blob-5 { to { border-radius: 48% 52% 55% 45% / 54% 46% 52% 48%; transform: translate(calc(-50% + var(--dx, 6px)), calc(-50% + var(--dy, -6px))) rotate(2deg); } }
+@keyframes home-blob-6 { to { border-radius: 53% 47% 45% 55% / 48% 54% 47% 53%; transform: translate(calc(-50% + var(--dx, -6px)), calc(-50% + var(--dy, 4px))) rotate(-2deg); } }
+@keyframes home-blob-7 { to { border-radius: 47% 53% 55% 45% / 53% 47% 52% 48%; transform: translate(calc(-50% + var(--dx, 6px)), calc(-50% + var(--dy, 5px))) rotate(-2deg); } }
+@keyframes home-blob-8 { to { border-radius: 55% 45% 50% 50% / 49% 53% 46% 54%; transform: translate(calc(-50% + var(--dx, -6px)), calc(-50% + var(--dy, 5px))) rotate(2deg); } }
+@keyframes home-blob-9 { to { border-radius: 49% 51% 46% 54% / 55% 45% 53% 47%; transform: translate(calc(-50% + var(--dx, 5px)), calc(-50% + var(--dy, -4px))) rotate(1.5deg); } }
+@keyframes home-blob-10 { to { border-radius: 52% 48% 54% 46% / 47% 53% 48% 52%; transform: translate(calc(-50% + var(--dx, -5px)), calc(-50% + var(--dy, -5px))) rotate(-1.5deg); } }
+.hero { text-align: center; padding-top: var(--s4); }
+.hero-title { font-size: clamp(2.6rem, 10vw, var(--s-title)); line-height: 1; margin: 0 0 var(--s3); color: var(--c-ink); }
+.hero-kicker { font-family: var(--f-title); text-transform: uppercase; letter-spacing: 0.06em;
+  font-size: clamp(1.3rem, 4.6vw, 1.7rem); line-height: 1.1; margin: 0 0 var(--s4); color: color-mix(in oklch, var(--c-primary) 62%, var(--c-ink)); }
+.hero-intro { max-width: 32em; margin: 0 auto; font-size: 1.08rem; text-wrap: pretty; }
+.hero-intro > :last-child { margin-bottom: 0; }
+.hero-intro:empty, .privacy-line:empty, .agree-line:empty { display: none; }
+
+/* ---- the message window: a texting screen with the cow hanging off its corner ----
+ * Soft shadow because it floats; the only hard ink ledge is under the SPILL button, which you press. */
+.spill-zone { position: relative; margin-top: 68px; }
+.chat { position: relative; background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: 28px; box-shadow: var(--shadow-float); }
+/* The cow says hello for a few seconds when it first comes into view, breathes while a mouse rests on it and reacts
+ * when clicked (home.js). Only transforms and opacity move, so the browser animates it without redrawing. Motion that
+ * starts by itself stops within five seconds (WCAG 2.2.2), and none of it plays for anyone who asks for less motion.
+ * Everything turns about the line where its belly meets the edge of the box. */
+.card-cow { position: absolute; z-index: 1; display: block; width: 168px; top: -72px; right: 28px; cursor: pointer; user-select: none; -webkit-user-select: none;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transform-origin: 50% 62%; }
+.card-cow-img { display: block; width: 100%; height: auto; transform-origin: 50% 62%; will-change: transform; -webkit-user-drag: none; }
+.card-cow.is-hello { animation: cow-breathe 1.1s ease-in-out 4, cow-sway 2.2s ease-in-out 2, cow-bob 4.4s ease-in-out 1; }
+.card-cow.is-breathing { animation: cow-breathe 1.8s ease-in-out 2; }
+@keyframes cow-breathe { 50% { scale: 1.014 1.035; } }
+@keyframes cow-sway { 25% { rotate: -1.6deg; } 75% { rotate: 1.6deg; } }
+@keyframes cow-bob { 0%, 40% { translate: 0 0; } 46% { translate: 0 -5px; } 52% { translate: 0 0; } 56% { translate: 0 -2.5px; } 60%, 100% { translate: 0 0; } }
+.cow-heart { position: absolute; top: 4%; width: 18px; height: 17px; pointer-events: none; }
+.cow-heart svg { display: block; width: 100%; height: 100%; fill: var(--c-accent); stroke: var(--c-ink); stroke-width: 2; stroke-linejoin: round; overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .card-cow.is-hello, .card-cow.is-breathing { animation: none; } }
+
+/* who it is from: one row, like the "To:" line of a new message */
+.chat-to { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s1) var(--s3);
+  padding: var(--s4) 204px var(--s4) var(--s5); border-bottom: 1px solid color-mix(in oklch, var(--c-outline) 14%, transparent); }
+.chat-to > label { justify-self: start; font-weight: 700; font-size: 0.95rem; }   /* only as wide as its words, so it stays clear of the cow */
+.chat-to input[type="email"] { min-height: 44px; padding: 0.4em 1em; border-radius: 999px; background: var(--c-panel); border: 2px solid color-mix(in oklch, var(--c-outline) 24%, transparent); }
+.chat-to input[type="email"]:focus { border-color: var(--c-outline); background: var(--c-surface); }
+.chat-to .help, .chat-to .field-error { grid-column: 1 / -1; margin: 0; }
+
+/* the conversation: Badger SPILL asks, you answer */
+.chat-thread { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); padding: var(--s5) var(--s5) var(--s4); }
+.bubble { max-width: min(32em, 88%); padding: var(--s2) var(--s4); border-radius: 22px; box-shadow: var(--shadow-bubble); line-height: 1.45; margin: 0; overflow-wrap: anywhere; }
+.bubble > :last-child { margin-bottom: 0; }
+.bubble-in { background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); color: var(--c-ink); border-bottom-left-radius: 6px; }
+label.bubble-in { font-size: 1.08rem; cursor: text; }
+/* The typing line (the owner, 4 December 2026): a line inside the texting thread, under the
+ * message label, shown about a second and a half after a visitor arrives on the page
+ * (home.js › armTypingNote). It wears the same bubble as the "What's on your mind?" label
+ * over it — the owner settled the dress after the plain-line round: the bubble classes do
+ * the dressing, this rule only keeps its own text size. It carries no arrival motion: it is
+ * simply there. The intake.typing_note setting turns it off. */
+.typing-note { font-size: 1rem; }
+.bubble-out { align-self: flex-end; background: var(--c-primary); color: var(--c-button-text); border-bottom-right-radius: 6px; }
+.bubble-out-text { margin: 0; white-space: pre-wrap; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
+.break-note { background: color-mix(in oklch, var(--c-accent) 34%, var(--c-surface)); padding: var(--s3) var(--s4); }
+.break-note h3 { font-size: 1.3rem; margin: 0 0 var(--s1); }
+.break-note p { margin-bottom: var(--s2); }
+.break-note .btn { margin-top: var(--s1); background: var(--c-surface); }
+/* Pressing SPILL on a break, for a visitor who asks for less motion: no jiggle — the notice
+ * is outlined for a moment instead, in the site's own focus outline (home.js: jiggleBreakNote). */
+.break-note.is-flagged { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+
+/* the reply box: grows as you write; the SPILL button sits inside it, bottom right */
+.composer { margin: 0 var(--s5); background: var(--c-surface); border: 2px solid color-mix(in oklch, var(--c-outline) 60%, transparent); border-radius: 24px;
+  box-shadow: inset 0 1px 3px color-mix(in oklch, var(--c-outline) 8%, transparent); transition: border-color 0.15s ease; }
+.composer:hover { border-color: color-mix(in oklch, var(--c-outline) 80%, transparent); }
+/* The composer's box is the message field's focus indicator: the field's own outline is taken
+ * away (below), so this one does not sit behind the Focus Outline choice - it shows for every
+ * keyboard visitor. With the choice on, this field looks exactly as it did. */
+.composer:has(textarea:focus-visible) { border-color: var(--c-outline); outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.composer:has(textarea[aria-invalid="true"]) { border-color: var(--c-danger); }
+.composer textarea { display: block; border: 0; background: transparent; border-radius: 22px 22px 0 0; min-height: calc(4lh + 1em); padding: var(--s3) var(--s4) var(--s1);
+  resize: none; overflow: hidden; }
+.composer textarea:focus-visible { outline: none; }
+.composer textarea[aria-invalid="true"] { box-shadow: none; }
+.composer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s2) var(--s3); padding: var(--s1) var(--s2) var(--s2) var(--s4); }
+.composer-check { margin-right: auto; }
+.composer-check .check { font-size: 0.92rem; color: var(--c-muted); align-items: center; }
+.counter { margin: 0; font-size: 0.86rem; color: var(--c-muted); }
+.btn-spill { display: inline-flex; align-items: center; gap: 0.5em; font: inherit; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1;
+  color: var(--c-button-text); background: var(--c-primary); border: 2px solid var(--c-outline); border-radius: var(--r-button); padding: 0.3em 0.35em 0.3em 1.1em; min-height: 48px;
+  cursor: pointer; box-shadow: var(--shadow-press); transition: transform 0.1s ease, box-shadow 0.1s ease; }
+.btn-spill:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--c-outline); }
+.btn-spill:disabled { opacity: 0.6; cursor: progress; }
+.send-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c-ink); color: var(--c-surface); }
+.chat-notes { padding: var(--s3) var(--s5) var(--s5); }
+/* Phones only: a compact link to the immediate-support section, directly under the send row. On a phone that
+ * section starts just below the first screenful (placement audit Finding 12, 16 November 2026); wider screens
+ * keep the page exactly as it is, so the link is not rendered there at all. */
+.immediate-support { display: none; }
+@media (max-width: 600px) {
+  .immediate-support { display: block; text-align: center; margin: 0 0 var(--s2); }
+  .immediate-support a { display: inline-flex; align-items: center; min-height: 44px; padding: var(--s1) var(--s2); color: var(--c-link); font-weight: 700;
+    text-decoration: underline; text-underline-offset: 0.18em; }
+  .immediate-support a:hover { text-decoration-thickness: 2px; }
+  #crisis-heading { scroll-margin-top: 120px; }
+}
+.chat-notes .field-error { margin: 0 0 var(--s2); }
+.chat-notes .alert { margin-bottom: var(--s3); }
+/* Under the send button, one paragraph: what sending agrees to, a bar, then "Is this confidential?" on the
+ * Privacy Policy's line. The confidential link moves as a whole and the agree line's links don't split,
+ * so the bar sits between the two wherever they fit together; where they can't (the narrowest phones),
+ * the link takes its own line without the bar. A break hides the agree line and reuses the second for
+ * its note, so the bar shows only when both do. */
+.send-notes { container: send-notes / inline-size; margin: 0; text-align: center; color: var(--c-muted); font-size: 0.9rem; text-wrap: pretty; }
+.agree-line a { white-space: nowrap; }
+/* "Our AI policy" sits between them, with a bar on each side; a break hides it with the agree line. */
+:is(.agree-line, .ai-note):not([hidden]):not(:empty) + :is(.ai-note, .privacy-line):not([hidden]):not(:empty) { display: inline-block; }
+:is(.agree-line, .ai-note):not([hidden]):not(:empty) + :is(.ai-note, .privacy-line):not([hidden]):not(:empty)::before { content: "|"; content: "|" / ""; margin-inline: 0.25em 0.5em; }
+@container send-notes (width < 17.5em) {
+  :is(.agree-line, .ai-note):not([hidden]):not(:empty) + :is(.ai-note, .privacy-line):not([hidden]):not(:empty) { display: block; }
+  :is(.agree-line, .ai-note):not([hidden]):not(:empty) + :is(.ai-note, .privacy-line):not([hidden]):not(:empty)::before { content: none; }
+}
+.chat.is-break .chat-thread { padding-top: 52px; }
+.chat.is-break .composer-bar { display: none; }
+.chat.is-break .composer textarea { border-radius: 22px; padding-bottom: var(--s3); }
+
+/* after sending, and when the form is closed: the thread alone */
+/* the thread alone starts below the cow's paws */
+#form-area > .chat-thread { padding-top: 60px; }
+.success { padding-bottom: var(--s5); }
+body.focus-outline-on .success:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.success-heading { font-size: 1.4rem; margin: 0 0 var(--s1); }
+.success-again { align-self: center; margin-top: var(--s3); }
+
+/* ---- crisis line and footer ---- */
+.crisis { margin: var(--s6) 0 0; padding: var(--s4) var(--s5); background: var(--c-surface); border: 2px dashed var(--c-outline); border-radius: 20px; }
+.crisis h2 { font-size: 1.15rem; margin: 0 0 var(--s2); }
+.crisis-body > :last-child { margin-bottom: 0; }
+.site-footer { display: flex; flex-direction: column; align-items: center; gap: var(--s1); padding: var(--s2) 16px var(--s7); text-align: center; color: var(--c-muted); font-size: 0.9rem; }
+.site-footer p { margin: 0; }
+.footer-art { height: auto; }
+.footer-links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s2); list-style: none; margin: 0; padding: 0; }
+.footer-links li { margin: 0; }
+.footer-links a { display: inline-block; color: var(--c-link); padding: var(--s1) var(--s2); min-height: 44px; line-height: 36px;
+  text-decoration: underline; text-underline-offset: 0.18em; }
+.footer-links a:hover { text-decoration-thickness: 2px; }
+.footer-links a[aria-current="page"] { font-weight: 700; color: var(--c-ink); }
+
+/* ---- resources (the break pop-up here, and the Resources page) ---- */
+#spill-form { scroll-margin-top: 140px; }
+.resource-filters { display: grid; grid-template-columns: 1fr 12rem; gap: 10px; align-items: end; }
+.resource-filters .field { margin-bottom: 10px; }
+.resource-list { list-style: none; padding: 0; margin: 0; }
+.resource-card { background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+.resource-card .resource-name { margin-bottom: 4px; font-size: 1.25rem; }
+.noscript { max-width: 760px; margin: 0 auto; padding: 12px 18px; }
+
+/* The menu folded into Menu: measured by the script (lib/info-pages.js › setupMenu, .is-collapsed); before it runs,
+ * or without it, a width that is about where the default words stop fitting. */
+.site-nav.is-collapsed .nav-spill { order: 1; }
+.site-nav.is-collapsed .nav-menu-btn { display: inline-flex; align-items: center; order: 2; }
+.site-nav.is-collapsed .login-icon { order: 3; }
+.site-nav.is-collapsed .site-links { order: 4; flex-basis: 100%; }
+.site-nav.is-collapsed .site-links ul { display: none; flex-direction: column; padding: 4px 0 8px; }
+.site-nav.is-collapsed.menu-open .site-links ul { display: flex; }
+.site-nav.is-collapsed .site-links a { width: 100%; font-size: 1.05rem; }
+@media (max-width: 980px) {
+  .site-nav:not(.is-fitted) .nav-spill { order: 1; }
+  .site-nav:not(.is-fitted) .nav-menu-btn { display: inline-flex; align-items: center; order: 2; }
+  .site-nav:not(.is-fitted) .login-icon { order: 3; }
+  .site-nav:not(.is-fitted) .site-links { order: 4; flex-basis: 100%; }
+  .site-nav:not(.is-fitted) .site-links ul { display: none; flex-direction: column; padding: 4px 0 8px; }
+  .site-nav:not(.is-fitted).menu-open .site-links ul { display: flex; }
+  .site-nav:not(.is-fitted) .site-links a { width: 100%; font-size: 1.05rem; }
+}
+/* Measuring: everything on one line at its natural width, for one moment before the page is drawn. */
+.site-nav.is-measuring .site-nav-inner, .site-nav.is-measuring .site-links ul { flex-wrap: nowrap; }
+.site-nav.is-measuring .site-nav-inner > * { flex-shrink: 0; }
+.site-nav.is-measuring .site-links a, .site-nav.is-measuring .site-brand { white-space: nowrap; }
+@media (max-width: 600px) {
+  .site-nav-inner { gap: var(--s2); padding: var(--s2) 12px; }
+  .site-brand { font-size: 1.25rem; gap: 6px; }
+
+  .nav-menu-btn { padding: 6px 12px; }
+  .nav-spill { padding: 6px 12px; font-size: 0.92rem; }
+  .login-icon { width: 44px; height: 44px; }
+  .home-main { padding-top: var(--s3); }
+  .spill-zone { margin-top: 56px; }
+  .card-cow { width: 120px; top: -52px; right: 16px; }
+  #form-area > .chat-thread { padding-top: 44px; }
+  .chat { border-radius: 24px; }
+  .chat-to { grid-template-columns: 1fr; padding: var(--s5) var(--s4) var(--s3); }
+  .chat-thread { padding: var(--s4) var(--s4) var(--s3); }
+  .bubble { max-width: 92%; }
+  .composer { margin: 0 var(--s3); }
+  .chat-notes { padding: var(--s3) var(--s4) var(--s4); }
+  .resource-filters { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .btn-spill, .login-icon, .composer { transition: none; } .login-icon:hover, .login-icon:active, .nav-spill:active { transform: none; } }
+
+/* ---- the logo (navigation bar and footer) ---- */
+.site-brand-logo { display: block; height: 68px; width: auto; }
+.footer-art { width: 140px; opacity: 1; margin-bottom: var(--s1); }
+
+/* ---- "Learn more": a quiet link under the top sentence, and cards that go to each page (also "Keep exploring" on the pages) ---- */
+.learn { margin-top: var(--s7); scroll-margin-top: 104px; }
+.learn-heading { font-size: var(--s-heading); text-align: center; margin: 0; }
+.learn-toggle { display: inline-flex; align-items: center; gap: var(--s2); font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--c-ink);
+  background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: 999px; padding: var(--s2) var(--s3) var(--s2) var(--s5); min-height: 52px; cursor: pointer;
+  box-shadow: var(--shadow-press); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.learn-toggle:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--c-outline); }
+.learn-toggle:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--c-outline); }
+.learn-chevron { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in oklch, var(--c-primary) 30%, var(--c-surface));
+  transform: rotate(90deg); transition: transform 0.18s ease; }
+.learn-toggle[aria-expanded="true"] .learn-chevron { transform: rotate(-90deg); }
+.learn-body { margin-top: var(--s5); }
+.learn-intro { text-align: center; color: var(--c-muted); margin: 0 auto var(--s5); max-width: 32em; }
+.learn-intro:empty { display: none; }
+.learn-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.learn-grid li { margin: 0; display: flex; }
+.learn-grid li[hidden] { display: none; }
+.learn-grid[data-odd] li:last-child { grid-column: 1 / -1; }
+/* icon on the left, then the title, a line of text and "Read more" */
+.learn-card { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-auto-rows: min-content; column-gap: var(--s4); row-gap: 4px; align-content: start;
+  width: 100%; text-align: left; font: inherit; color: var(--c-ink); text-decoration: none; background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: var(--r-card);
+  padding: var(--s4) var(--s5) var(--s4) var(--s4); cursor: pointer; box-shadow: var(--shadow-press); transition: transform 0.12s ease, box-shadow 0.12s ease; }
+.learn-card > :not(.learn-icon) { grid-column: 2; }
+.learn-card:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--c-outline); }
+.learn-card:active { transform: translateY(1px); box-shadow: 0 2px 0 var(--c-outline); }
+.learn-icon { grid-column: 1; grid-row: 1 / span 3; display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: color-mix(in oklch, var(--c-primary) 30%, var(--c-surface)); border: 2px solid var(--c-outline); }
+.learn-title { font-family: var(--f-title); text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.08rem; line-height: 1.15; padding-top: 2px; }
+.learn-text { font-size: 0.95rem; color: var(--c-muted); line-height: 1.55; margin-top: var(--s1); }
+.learn-text:empty { display: none; }
+.learn-more { display: inline-flex; align-items: center; gap: 0.3em; margin-top: var(--s1); color: var(--c-link); font-weight: 700; font-size: 0.93rem; }
+.learn-card:hover .learn-more span:first-child { text-decoration: underline; text-underline-offset: 0.18em; }
+@media (max-width: 600px) {
+  .site-brand-logo { height: 48px; }
+  .learn { margin-top: var(--s6); scroll-margin-top: 140px; }
+  .learn-grid { grid-template-columns: 1fr; gap: var(--s2); }
+}
+@media (max-width: 600px) { .learn-heading { font-size: 1.2rem; } .learn-toggle { padding-left: var(--s4); } }
+@media (prefers-reduced-motion: reduce) { .learn-card, .learn-toggle, .learn-chevron { transition: none; } .learn-card:hover, .learn-card:active, .learn-toggle:hover, .learn-toggle:active { transform: none; } }
+
+/* ---- sending, like a text (home.js): the words become a bubble, "Sending…", then "Received" and the answer ---- */
+#spill-form.is-sending .composer, #spill-form.is-sending .chat-notes, #spill-form.is-sent .composer, #spill-form.is-sent .chat-notes { display: none; }
+#spill-form.is-sending .chat-thread, #spill-form.is-sent .chat-thread { padding-bottom: var(--s5); }
+#spill-email:read-only { background: transparent; border-color: transparent; padding-left: 0.4em; }
+.bubble-out-wrap { align-self: flex-end; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; max-width: min(32em, 88%); }
+.bubble-out-wrap .bubble-out { max-width: 100%; transform-origin: top left; }
+.bubble-out-wrap.is-open .bubble-out-text { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.bubble-more { display: block; margin: var(--s1) 0 0 auto; padding: 2px 10px; min-height: 44px; border-radius: 999px; border: 1.5px solid currentColor; background: transparent;
+  color: inherit; font: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+.bubble-status { display: inline-flex; align-items: center; gap: 6px; margin: 0 4px; font-size: 0.84rem; font-weight: 700; color: var(--c-muted); }
+.bubble-out-wrap[data-status="received"] .bubble-status { color: var(--c-success); }
+.bubble-tick { display: inline-flex; }
+.bubble-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.typing-dots { display: inline-flex; gap: 5px; align-items: center; padding: 14px 16px; }
+.typing-dots span { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in oklch, var(--c-ink) 55%, transparent); animation: typing 1s ease-in-out infinite; }
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
+body.focus-outline-on .success-reply:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.success-async { margin-top: var(--s2); padding-top: var(--s2); border-top: 1px solid color-mix(in oklch, var(--c-outline) 18%, transparent); font-size: 0.95rem; }
+.success-async > :last-child { margin-bottom: 0; }
+.success-when { margin-top: var(--s2); }
+.success-when > :last-child { margin-bottom: 0; }
+.status-note { background: color-mix(in oklch, var(--c-accent) 34%, var(--c-surface)); }
+.status-note > div > :last-child { margin-bottom: var(--s2); }
+.status-kept { margin: 0; font-weight: 700; }
+
+/* ---- on a break: the notice first, then the support, then the (optional) box ---- */
+.break-unsent { margin: 0 0 var(--s2); padding: 4px 12px; border-radius: 999px; background: var(--c-surface); font-weight: 700; width: fit-content; max-width: 100%; }
+.break-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-top: var(--s2); }
+.break-note .break-actions .btn { margin-top: 0; background: var(--c-primary); }
+.break-all { font-weight: 700; color: var(--c-link); }
+
+/* ---- the menu: each page's icon before its name ---- */
+.site-links a { gap: 7px; }
+.nav-i { display: inline-flex; flex: none; color: color-mix(in oklch, var(--c-primary) 55%, var(--c-ink)); }
+.site-links a[aria-current="page"] .nav-i { color: var(--c-ink); }
+/* Too narrow for the icons but not yet for the names: the names alone, a little closer together (measured,
+ * .is-compact; before the script runs, a width). */
+.site-nav.is-compact .site-links .nav-i { display: none; }
+.site-nav.is-compact .site-links a { padding-inline: 7px; }
+@media (min-width: 981px) and (max-width: 1169px) {
+  .site-nav:not(.is-fitted) .site-links .nav-i { display: none; }
+  .site-nav:not(.is-fitted) .site-links a { padding-inline: 7px; }
+}
+/* No information page in the top bar (every switch off: lib/info-pages.js › navIcons): no empty menu and no Menu button. */
+.site-nav[data-no-links] .nav-menu-btn, .site-nav[data-no-links] .site-links { display: none; }
+
+/* ---- SPILL! button redesign options (owner review, 13 November 2026) ----
+ * Four alternates for the .nav-spill pill, built from the CTA research brief
+ * (SPILL-BUTTON-REDESIGN-RESEARCH-2026-11-13.md). All four keep the structure
+ * the research said to keep: 44px tall, 2px ink border, offset ink ledge,
+ * pill shape, the word SPILL prominent. What varies is the lever: fill
+ * strength, a brand cue, the words, and warmth with a deeper press.
+ * DECISION (the owner, 13 November 2026): Option 1, deep blue, is the button —
+ * its values are folded into the base .nav-spill rule above, so the shipped
+ * button needs no class. The three unchosen alternates stay below as
+ * classes, unused. */
+
+/* Option 1 — deep blue: CHOSEN; folded into the base .nav-spill rule above. */
+
+/* Option 2 — navy with the drop: the strongest fill on the bar (10.16:1
+ * against it, and cream text on it the same), with the brand's drop — the
+ * one that pours from the logo — in light blue before the word. The word
+ * carries the meaning; the drop is recognition, never a replacement. */
+.nav-spill.spill-opt-navy { background: var(--c-ink); color: var(--c-panel); gap: 9px; }
+.nav-spill.spill-opt-navy::before { content: ""; flex: none; width: 12px; height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237aaac6' d='M12 1.8c.6 0 6.8 8.3 6.8 13a6.8 6.8 0 1 1-13.6 0c0-4.7 6.2-13 6.8-13Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.nav-spill.spill-opt-navy:hover { background: color-mix(in oklch, var(--c-ink) 86%, var(--c-primary)); }
+
+/* Option 3 — the words (a LABEL CHANGE, not just a class): "Write a SPILL!"
+ * in place of "SPILL!" — the copy value of home.nav.spill, in both pages —
+ * because the guidance that holds up is verb-first and specific: the label
+ * names what the click starts. The dress stays today's; this class only
+ * gives the longer label its room. */
+.nav-spill.spill-opt-write { padding: 6px 20px; }
+
+/* Option 4 — warm pink, deeper press: the accent fill with ink text
+ * (5.87:1; the fill is 1.73:1 against the bar, so the ink border keeps
+ * carrying the boundary, as it does today), a 4px ledge, and a 1px lift
+ * on hover, so the press feedback is livelier without any looping motion. */
+.nav-spill.spill-opt-pink { background: var(--c-accent); box-shadow: 0 4px 0 var(--c-outline);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease; }
+.nav-spill.spill-opt-pink:hover { background: color-mix(in oklch, var(--c-accent) 80%, var(--c-panel)); transform: translateY(-1px); box-shadow: 0 5px 0 var(--c-outline); }
+.nav-spill.spill-opt-pink:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--c-outline); }
+@media (prefers-reduced-motion: reduce) { .nav-spill.spill-opt-pink { transition: none; } .nav-spill.spill-opt-pink:hover { transform: none; box-shadow: 0 4px 0 var(--c-outline); } }

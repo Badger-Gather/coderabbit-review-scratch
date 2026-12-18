@@ -1,0 +1,63 @@
+/* The public status page (site/status/, assets/js/status.js): a banner for the whole, then a row for each part with
+ * its state in a pill. The state's colour is a soft wash of the theme's colour, its words and mark in ink, so every
+ * state reads the same (4.5:1) whatever the theme; the mark's shape says it too, not the colour alone. */
+
+.status-page { --st-ok: var(--c-success); --st-part: var(--c-partial); --st-down: var(--c-danger); --st-pause: var(--c-primary); --st-maint: var(--c-accent); }
+.status-head { max-width: var(--w-max); margin: 0 auto; padding: var(--s5) 18px 0; text-align: center; }
+.status-brand { display: inline-block; }
+.status-brand img { display: block; width: 112px; height: auto; margin: 0 auto; }
+.status-title { margin: var(--s3) 0 0; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.1; }
+.status-main { max-width: var(--w-max); --edit-col-w: var(--w-max); margin: 0 auto; padding: var(--s5) 18px var(--s7); }
+body.focus-outline-on .status-main:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+
+/* the banner */
+.status-banner { --st: var(--c-muted); display: flex; align-items: center; gap: var(--s4); padding: var(--s4) var(--s5);
+  background: color-mix(in oklch, var(--st) 18%, var(--c-surface)); border: var(--b-width) solid var(--c-outline); border-radius: var(--r-card);
+  box-shadow: var(--shadow-press); }
+.status-banner.is-operational { --st: var(--st-ok); }
+.status-banner.is-degraded { --st: var(--st-part); }
+.status-banner.is-outage { --st: var(--st-down); }
+.status-banner.is-maintenance { --st: var(--st-maint); }
+.status-banner-mark { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--c-surface); border: var(--b-width) solid var(--c-outline); color: var(--c-ink); }
+.status-banner.is-checking .status-banner-mark svg { animation: status-spin 1.4s linear infinite; }
+@keyframes status-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .status-banner.is-checking .status-banner-mark svg { animation: none; } }
+.status-banner-words { min-width: 0; }
+.status-banner h2 { margin: 0; font-size: clamp(1.3rem, 4vw, 1.7rem); line-height: 1.15; }
+.status-banner p { margin: 4px 0 0; }
+.status-banner.is-checking #status-overall-help { min-height: 1.5em; }
+.status-checked { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3);
+  margin: var(--s3) 2px var(--s6); color: var(--c-muted); }
+
+/* the parts */
+.status-parts > h2 { font-size: 1.3rem; margin: 0 0 var(--s3); }
+.status-parts ul { list-style: none; margin: 0; padding: 0; background: var(--c-surface); border: var(--b-width) solid var(--c-outline);
+  border-radius: var(--r-card); overflow: hidden; }
+.status-part { --st: var(--c-muted); display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4); }
+.status-part + .status-part { border-top: 2px solid color-mix(in oklch, var(--c-outline) 12%, transparent); }
+.status-part.is-operational { --st: var(--st-ok); }
+.status-part.is-degraded { --st: var(--st-part); }
+.status-part.is-outage { --st: var(--st-down); }
+.status-part.is-paused { --st: var(--st-pause); }
+.status-part.is-maintenance { --st: var(--st-maint); }
+.status-part-words { min-width: 0; }
+/* The checking rows' bars, at the size of the name, help line and pill they stand in for. */
+.status-part .ld-name { height: 25px; width: 180px; max-width: 42vw; }
+.status-part .ld-help { height: 20px; width: 260px; max-width: 55vw; margin-top: 2px; }
+.status-part .ld-pill { height: 32px; width: 110px; border-radius: 999px; flex: none; }
+.status-part h3 { margin: 0; font-family: var(--f-body); font-weight: 700; text-transform: none; letter-spacing: 0; font-size: 1.05rem; }
+.status-part p { margin: 2px 0 0; color: var(--c-muted); font-size: 0.92rem; line-height: 1.4; }
+.status-pill { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; border-radius: 999px;
+  background: color-mix(in oklch, var(--st) 22%, var(--c-surface)); border: 2px solid var(--c-outline); color: var(--c-ink); font-weight: 700; font-size: 0.92rem; white-space: nowrap; }
+
+.uptime-note { margin: var(--s4) 2px 0; color: var(--c-muted); font-size: 0.92rem; }
+.uptime-note:empty { display: none; }
+.status-back { text-align: center; margin: var(--s5) 0 0; }
+.status-foot { max-width: var(--w-max); margin: 0 auto; padding: 0 18px var(--s7); text-align: center; font-size: 0.9rem; }
+
+@media (max-width: 520px) {
+  .status-banner { padding: var(--s3) var(--s4); gap: var(--s3); }
+  .status-banner-mark { width: 46px; height: 46px; }
+  .status-part { flex-wrap: wrap; padding: var(--s3); }
+}

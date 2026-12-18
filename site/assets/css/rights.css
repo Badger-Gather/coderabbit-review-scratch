@@ -1,0 +1,23 @@
+/* The submitter rights request page: the response page's shell (response.css) — it opens on
+ * a band (base.css › a page's band): the logo, the heading and its opening words, then the
+ * waves; one card holds the step. Spacing comes from the shared scale (base.css). */
+.response-header { max-width: var(--w-max); margin: 0 auto; padding: var(--s4) 18px 0; text-align: center; }
+.response-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--c-ink); text-decoration: none; font-size: 1.6rem; }
+.response-brand > :is(img, .logo-stage) { display: block; width: 112px; height: auto; }
+.response-main { max-width: var(--w-max); --edit-col-w: var(--w-max); margin: 0 auto; padding: var(--s4) 18px var(--s7); }
+body.focus-outline-on .response-main:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.response-main h1 { font-family: var(--f-title); font-weight: 400; font-size: 2.4rem; margin-bottom: var(--s3); }
+.response-top { text-align: center; margin-bottom: var(--s6); }
+.response-top > h1 { margin-top: var(--s2); }
+.response-intro { max-width: 34em; margin: 0 auto; }
+.response-intro > :last-child { margin-bottom: 0; }
+.response-main > section { margin-bottom: var(--s7); }
+.response-main > .card { max-width: 40em; margin-left: auto; margin-right: auto; }
+.response-main > .btn-row { justify-content: center; }
+.rights-kinds { border: 0; padding: 0; margin: 0 0 var(--s4); min-width: 0; }
+.rights-kinds legend { font-weight: 700; margin-bottom: var(--s2); }
+.rights-kind { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) 0; min-height: 44px; }
+.response-footer { max-width: var(--w-max); margin: 0 auto; padding: 0 18px var(--s7); text-align: center; font-size: 0.9rem; }
+.footer-links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s4); list-style: none; margin: 0; padding: 0; }
+.footer-links li { margin: 0; }
+.footer-links a { display: inline-block; padding: var(--s1) var(--s1); min-height: 44px; line-height: 36px; }

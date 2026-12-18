@@ -1,0 +1,1301 @@
+/* Badger SPILL — shared foundation for the homepage, the portal and the private response page.
+ * Every colour, font, size, radius and spacing value is a CSS variable. The values below are the
+ * supplied brand defaults; the published theme (from the Theme editor) overrides them in the page (lib/theme.js). */
+
+@font-face { font-family: "Lazy Dog"; src: url("/assets/fonts/lazydog.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("/assets/fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --c-primary: #7aaac6; --c-ink: #2a374b; --c-accent: #e6a0ca; --c-bg: #f2ebe1; --c-surface: #ffffff;
+  --c-muted: #4a5568; --c-link: #1f5a80; --c-button-text: #2a374b; --c-focus: #1f5a80; --c-danger: #a1262b;
+  --c-success: #256a46; --c-panel: #fffaf3;
+  /* Fixed tints the theme doesn't edit, named once so a page never hand-types them: warning and crisis notes, table
+   * rules, the editor's before and after, the status page's partial outage, and text on a filled success mark. */
+  --c-warn-bg: #fff3cd; --c-crisis-bg: #fdf1f6; --c-rule: #d9d2c7; --c-diff-from: #fdf1f1; --c-diff-to: #eef8f1;
+  --c-partial: #8a5a0b; --c-on-success: #ffffff;
+  --c-exit: #1f5a80;   /* the Safety Exit's blue: pinned, never themed, so the button is the same on every page and skin */
+  /* The outline colour: every border, drawn ring and press ledge reads this token, not the ink.
+   * In light it is the ink itself, so the site as drawn cannot change; the dark set below gives
+   * outlines their own softer tone, so a card's frame stops carrying text-level contrast. */
+  --c-outline: var(--c-ink);
+  --f-title: "Lazy Dog", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --s-base: 18px; --s-title: 3.6rem; --s-heading: 1.6rem;
+  --r-bubble: 36px; --r-card: 18px; --r-button: 999px; --b-width: 3px; --sp: 8px; --w-max: 760px;
+  /* Concentric radius (Q-1299, 12 December 2026): on a nested pair — a padded rounded container
+   * holding a rounded child — the child's radius is derived, never a fixed step: inner radius =
+   * outer radius − the padding between the container's edge and the child's edge, floored at 0.
+   * The derivation reads the theme tokens, so a Theme-editor change to the card radius or the
+   * spacing unit flows through both corners together. Pairs in use: popover → menu item,
+   * search-results panel → result row (portal.css) and the edit menu → its items (below), each
+   * inset by one spacing step (--s2, 8px at the default theme), so at the default theme the
+   * derived inner radius is 18 − 8 = 10px. Surfaces that are not nested parent/child pairs keep
+   * their own radius untouched. */
+  --r-nested-s2: max(0px, var(--r-card) - var(--s2));
+  /* One spacing scale, every step a multiple of the theme's spacing unit (8px by default). */
+  --s1: calc(var(--sp) * 0.5); --s2: var(--sp); --s3: calc(var(--sp) * 1.5); --s4: calc(var(--sp) * 2);
+  --s5: calc(var(--sp) * 3); --s6: calc(var(--sp) * 4); --s7: calc(var(--sp) * 6);
+  /* Two kinds of shadow, used for two things: a hard ink ledge under what you press, a soft shadow
+   * under what floats (the message window, chat bubbles, pop-ups). */
+  --shadow-press: 0 3px 0 var(--c-outline);
+  --shadow-float: 0 1px 2px color-mix(in oklch, var(--c-ink) 10%, transparent), 0 16px 36px -16px color-mix(in oklch, var(--c-ink) 42%, transparent);
+  --shadow-bubble: 0 1px 2px color-mix(in oklch, var(--c-ink) 14%, transparent);
+  --shadow-overlay: 0 2px 6px color-mix(in oklch, var(--c-ink) 14%, transparent), 0 32px 70px -24px color-mix(in oklch, var(--c-ink) 60%, transparent);
+  /* A divider is a small wave, like the milk in the logo. The SVG is only a mask; the colour comes from the token. */
+  --wave-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4q6-5 12 0t12 0' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  --c-wave: color-mix(in oklch, var(--c-ink) 40%, transparent);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: var(--s-base); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background-color: var(--c-bg); color: var(--c-ink); font-family: var(--f-body); line-height: 1.55;
+  /* warm paper grain, drawn in place (no image file); the colour underneath is the theme's page background */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.21 0 0 0 0 0.29 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+img { max-width: 100%; height: auto; }
+a { color: var(--c-link); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+/* Lazy Dog is for the title and headings only, in its own thick capitals; everything else is the body font. */
+h1, h2, h3, h4, .dialog-head h2, .title-font { font-family: var(--f-title); font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em;
+  line-height: 1.12; margin: 0 0 var(--s3); }
+/* Words that teach or warn are in the body font, in ordinary capitals, so they read at a glance: the
+ * walkthrough and the tour, every dialog (confirmations, wizards), the cards offering them, alerts, and the
+ * numbered instructions on a SPILL. Lazy Dog stays for page titles and section headings. */
+:is(dialog, .dialog-head) :is(h2, h3, h4), .tour-prompt h2, .alert :is(h2, h3), .sub-step-h, .plain-head {
+  font-family: var(--f-body); font-weight: 700; text-transform: none; letter-spacing: 0; line-height: 1.25; }
+/* A heading that follows running content gets room above it, so it belongs to what comes after. */
+:is(p, ul, ol, dl, .alert, .btn-row, .field, .check, .message-box, .help-tip, .table-wrap, .resource, .response-card, .bubble-list, .recommend-out) + :is(h2, h3) { margin-top: var(--s5); }
+h1, h2, h3, .hero-kicker { text-wrap: balance; }
+h1 { font-size: var(--s-heading); }
+h2 { font-size: calc(var(--s-heading) * 0.82); }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 var(--s3); }
+ul, ol { margin: 0 0 var(--s3); padding-left: 1.4em; }
+li { margin-bottom: var(--s1); }
+hr { border: 0; height: 8px; margin: calc(var(--sp) * 3) 0; background: var(--c-wave); -webkit-mask: var(--wave-line) repeat-x left center; mask: var(--wave-line) repeat-x left center; }
+
+/* The site's drawn focus box (the owner, 30 November 2026): off by default, and on only for a
+ * person who turns on Focus Outline in Your Account — every rule that draws the 3px box, in every
+ * stylesheet, stands behind body.focus-outline-on, which the portal sets from the person's saved
+ * choice (migration 081; netlify/actions/staff.mjs › me.focusOutline.set). Without the class the
+ * rules do not exist, so a click draws no box and the browser's own focus indication is what a
+ * keyboard shows on a real control. The class is the whole switch: no rule draws the box without it. */
+body.focus-outline-on :focus-visible { outline: 3px solid var(--c-focus); outline-offset: 3px; border-radius: 6px; }
+/* The announcement targets wear no ring at all (the same ruling the sign-in heading already
+ * carries, base.css at .signin-pop below): a page's heading, its main region, a pop-up panel and
+ * the success blocks take focus only so a screen reader lands on them — they are not controls,
+ * and a ring around a full-width heading reads as a box drawn around it, the owner's report of
+ * 30 November 2026. A click on one draws nothing, and neither does the focus the page itself
+ * sets on arrival. With Focus Outline on, the gated rules in the stylesheets outrank this one
+ * and the box returns. Keyboard focus on real controls is untouched: it keeps the browser's
+ * own ring, or the box above while the setting is on. */
+.response-main:focus, .feedback h2:focus, .success:focus, .success-reply:focus,
+.info-main:focus, .flow-main:focus, .flow-main h1:focus, .flow-main h2:focus,
+.form-sheet-title:focus, .form-step-title:focus, .error-summary:focus,
+.popover:focus, .portal-main:focus, .portal-main > h1:focus,
+.questions h2:focus, .coach-card h2:focus { outline: none; }
+/* The footer line on every page: © Badger Gather, then the policy links, on one line (wrapping on a phone). */
+.footer-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 var(--s3); }
+.footer-copy { margin: 0; color: var(--c-muted); }
+/* Short pages keep their footer at the foot of the window, not halfway up it (the owner, 17 October 2026); the portal
+ * does the same in portal.css. Every public surface stands in the rule — the homepage and the information pages
+ * (home), the form and answer pages (response), the records page (rights), the status pages (.status-page) — since
+ * the fault is the short page, not the one page: the break-mode homepage carried it until 6 December 2026, its footer
+ * riding up under the last card with the window's empty band below it. */
+body:is(.status-page, [data-surface="home"], [data-surface="response"], [data-surface="rights"]) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body:is(.status-page, [data-surface="home"], [data-surface="response"], [data-surface="rights"]) > * { flex: none; }
+body:is(.status-page, [data-surface="home"], [data-surface="response"], [data-surface="rights"]) > :is(main, footer) { width: 100%; }
+body:is(.status-page, [data-surface="home"], [data-surface="response"], [data-surface="rights"]) > main { flex: 1 0 auto; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--c-surface); color: var(--c-ink); padding: 8px 14px; border: var(--b-width) solid var(--c-outline); border-radius: 12px; }
+.skip-link:focus { left: 12px; }
+
+/* ---- the Safety Exit (every page, public and portal): a fixed pill in the bottom right corner that
+ * leaves at once for a calmer place (lib/safety-exit.js; where it goes is a setting). Fixed, so it
+ * never scrolls away. It sat at the top right until the owner moved it down and had it made smaller
+ * on 12 November 2026, and raised a little, its words unbolded, later the same day. The corner
+ * is shared: the editing pencil stacks directly above the pill, right-aligned with it, and the
+ * portal's floating help ? stacks above the pencil (portal.css's rules say by how much); the portal's
+ * phone tab bar owns the bottom edge so the pill rides above it there, and while the editing bar is open -- it takes the
+ * whole bottom right -- the pill waits in the bottom left instead. A modal pop-up cannot cover it:
+ * while one is open the pill lives inside the topmost one (lib/on-top.js) and stays clickable, and
+ * the three-Shift exit (lib/safety-exit.js) is there as well. ---- */
+.safety-exit { position: fixed; bottom: max(20px, env(safe-area-inset-bottom, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); z-index: 950;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 5px 13px 5px 11px; border-radius: var(--r-button);
+  background: var(--c-exit); color: #ffffff; font-weight: 400; font-size: 0.875rem; line-height: 1; text-decoration: none;
+  box-shadow: var(--shadow-float); }
+.safety-exit:hover { background: color-mix(in oklch, var(--c-exit) 84%, var(--c-ink)); text-decoration: underline; text-underline-offset: 3px; }
+.safety-exit:active { transform: translateY(1px); }
+.safety-exit svg { flex: none; width: 16px; height: 16px; }
+body.edit-on .safety-exit { right: auto; left: max(12px, env(safe-area-inset-left, 0px)); }
+@media (max-width: 760px) {
+  body.signed-in[data-surface="portal"] .safety-exit { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 600px) {
+  .safety-exit { padding: 5px 11px 5px 10px; }
+}
+.title-font { margin: 0; }
+
+/* ---- buttons ---- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45em; min-height: 44px; padding: 0.55em 1.25em;
+  font: inherit; font-weight: 700; border-radius: var(--r-button); border: var(--b-width) solid var(--c-outline); cursor: pointer;
+  text-decoration: none; line-height: 1.2; transition: transform 0.08s ease, box-shadow 0.08s ease;
+  /* Text-box trim (Q-1266, 12 December 2026): the label is centred on its cap height, not on
+   * the line box's descender room, in browsers that support it; the padding centring above
+   * stands unchanged everywhere else. */
+  text-box: trim-both cap alphabetic; }
+.btn:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(1px); }
+.btn:is(:disabled, [aria-disabled="true"]) { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--c-primary); color: var(--c-button-text); box-shadow: var(--shadow-press); }
+.btn-primary:active:not(:disabled), .btn-accent:active:not(:disabled) { box-shadow: 0 1px 0 var(--c-outline); transform: translateY(2px); }
+.btn-secondary { background: var(--c-surface); color: var(--c-ink); }
+.btn-accent { background: var(--c-accent); color: var(--c-ink); box-shadow: var(--shadow-press); }
+.btn-danger { background: var(--c-surface); color: var(--c-danger); border-color: var(--c-danger); }
+.btn-link { background: none; border: 0; color: var(--c-link); text-decoration: underline; padding: 0.25em 0.2em; min-height: 44px; display: inline-flex; align-items: center; font-weight: 400; }
+.btn-small { min-height: 44px; padding: 0.3em 0.9em; font-size: 0.9rem; }
+/* The next thing to do glows, so it's easy to find: a ring in the accent colour that never goes out, with
+ * a soft halo breathing around it. Just the ring and a still halo for anyone who asks for less motion;
+ * nothing glows while it is pressed or busy. */
+.btn-glow { box-shadow: var(--shadow-press), 0 0 0 5px var(--c-accent); animation: btn-glow 1.8s ease-in-out 2; }
+@keyframes btn-glow {
+  0%, 100% { box-shadow: var(--shadow-press), 0 0 0 5px var(--c-accent), 0 0 8px 5px color-mix(in oklch, var(--c-accent) 35%, transparent); }
+  50% { box-shadow: var(--shadow-press), 0 0 0 7px var(--c-accent), 0 0 28px 12px color-mix(in oklch, var(--c-accent) 75%, transparent); }
+}
+.btn-glow:active:not(:disabled) { animation: none; box-shadow: 0 1px 0 var(--c-outline), 0 0 0 5px var(--c-accent); }
+.btn-glow:disabled { animation: none; box-shadow: var(--shadow-press); }
+/* Mark Checked on an applicant's RRR / Agreement file (WF-19), while the file still waits for a
+ * reviewer: filled in the site's blue with white text and a soft halo in the same blue, so it reads
+ * as the one thing on the panel still to do. Once checked it is replaced by the calm Checked badge.
+ * The halo drops while the button is pressed or busy, and it is never the focus signal — the
+ * standard focus outline still draws around it. */
+.btn-file-check { background: var(--c-link); color: #ffffff;
+  box-shadow: var(--shadow-press), 0 0 16px 4px color-mix(in oklch, var(--c-link) 45%, transparent); }
+.btn-file-check:active:not(:disabled) { box-shadow: 0 1px 0 var(--c-outline), 0 0 16px 4px color-mix(in oklch, var(--c-link) 45%, transparent); }
+.btn-file-check:disabled { box-shadow: var(--shadow-press); }
+/* ---- icon-weight pairing (Q-1299, 12 December 2026): an icon's stroke is paired to the weight
+ * of the text it sits beside. Beside regular (400) text the icon set's own default stroke stands
+ * (1.9, site/shared/icons.mjs › iconSvg); beside bold (700) text — buttons, the SPILL button, the
+ * coordinator tab bars, the portal sub-navigation, the current-page nav link and the edit menu's
+ * primary item — the stroke is 2.2, the step the set already uses for its bold-context glyphs, so
+ * a thin icon never sits beside bold words. The click-only, single-closest-icon press rule below
+ * is unchanged. ---- */
+.btn svg, .btn-spill svg, .tabbar a svg, .tab-bar a svg, .portal-subnav a svg,
+.site-links a[aria-current="page"] svg, .edit-fab-item.is-primary svg { stroke-width: 2.2; }
+/* ---- icon motion (lib/dom.js): only icons marked data-i-motion="play" move, each in its own way.
+ * Each <path> of an icon is one of its parts (shared/icons.mjs › iconSvg), so a part can move by itself: the lock's
+ * shackle lifts, the clock's hands go round, a tick draws itself. A whole icon moves with the separate scale / rotate /
+ * translate properties, so it adds to any turn a page already gives it; a part moves with `transform`, about a point
+ * of the 24-unit grid (transform-box: view-box) or its own middle (fill-box). A marked icon with no move of its own
+ * pops. Icons without the mark are static even if another mechanism adds the class. ---- */
+svg.i-press { animation: i-pop 0.42s cubic-bezier(.3, 1.5, .5, 1); }
+svg.i-press path { transform-box: view-box; }
+svg.i-press:is([data-i="lock"], [data-i="hand"], [data-i="info"], [data-i="mail"], [data-i="users"], [data-i="check"], [data-i="clock"], [data-i="external"],
+  [data-i="upload"], [data-i="download"], [data-i="sparkle"], [data-i="clipboard"], [data-i="sun"], [data-i="menu"], [data-i="grid"], [data-i="sliders"],
+  [data-i="logout"], [data-i="help"], [data-i="flag"], [data-i="dots"], [data-i="connect"], [data-i="quote"]) { animation: none; }
+/* the lock: its shackle lifts open and drops back */
+svg.i-press[data-i="lock"] path:nth-child(1) { animation: i-shackle 0.6s ease; }
+@keyframes i-shackle { 30%, 55% { transform: translateY(-2.6px); } 75% { transform: translateY(0.4px); } }
+/* the speech bubble: its two lines type themselves */
+svg.i-press[data-i="quote"] path:nth-child(1) { animation: i-talk 0.5s ease; transform-origin: 6px 20px; }
+svg.i-press[data-i="quote"] path:nth-child(n+2) { animation: i-type 0.45s ease both; transform-origin: 8.5px 0; }
+svg.i-press[data-i="quote"] path:nth-child(3) { animation-delay: 0.12s; }
+@keyframes i-talk { 30% { transform: scale(1.06, 0.94); } 60% { transform: scale(0.97, 1.04); } }
+@keyframes i-type { from { transform: scaleX(0); } }
+/* the signpost: swings on its post */
+svg.i-press[data-i="compass"] { animation: i-sway 0.8s ease; transform-origin: 50% 100%; }
+@keyframes i-sway { 20% { rotate: 10deg; } 45% { rotate: -8deg; } 70% { rotate: 4deg; } 88% { rotate: -1.5deg; } }
+/* the heart in a hand: the heart is lifted up and beats */
+svg.i-press[data-i="hand"] path:nth-child(3) { animation: i-offer 0.65s ease; transform-origin: 12.5px 7px; }
+@keyframes i-offer { 35% { transform: translateY(-3px) scale(1.18); } 55% { transform: translateY(-3px) scale(1.04); } 70% { transform: translateY(-3px) scale(1.14); } }
+/* information: the dot of the i bounces */
+svg.i-press[data-i="info"] path:nth-child(3) { animation: i-dot 0.6s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes i-dot { 30% { transform: translateY(-3.5px); } 55% { transform: translateY(0.6px); } 75% { transform: translateY(-1.2px); } }
+/* the envelope: its flap opens and closes */
+svg.i-press[data-i="mail"] path:nth-child(2) { animation: i-flap 0.6s ease; transform-origin: 12px 7px; }
+@keyframes i-flap { 35%, 60% { transform: scaleY(-0.9); } }
+/* the phone: buzzes */
+svg.i-press[data-i="phone"] { animation: i-buzz 0.5s linear; }
+@keyframes i-buzz { 10%, 30%, 50%, 70% { translate: -1.5px 0; rotate: -6deg; } 20%, 40%, 60%, 80% { translate: 1.5px 0; rotate: 6deg; } }
+/* the heart: a double beat */
+svg.i-press[data-i="heart"] { animation: i-beat 0.6s ease; }
+@keyframes i-beat { 20% { scale: 1.2; } 40% { scale: 0.95; } 60% { scale: 1.12; } }
+/* the star: turns two points round, growing as it goes */
+svg.i-press[data-i="star"] { animation: i-star 0.7s cubic-bezier(.3, 1.2, .5, 1); }
+@keyframes i-star { 50% { scale: 1.3; } to { rotate: 144deg; } }
+/* the book: its cover swings shut on the spine */
+svg.i-press[data-i="book"] { animation: i-page 0.55s ease; transform-origin: 18% 50%; }
+@keyframes i-page { 45% { scale: 0.18 1; } }
+/* people: the one behind leans in */
+svg.i-press[data-i="users"] path:nth-child(n+3) { animation: i-peek 0.6s ease; }
+@keyframes i-peek { 40% { transform: translateX(-2.5px); } 65% { transform: translateX(0.6px); } }
+/* the tick: draws itself */
+svg.i-press[data-i="check"] path { stroke-dasharray: 21; animation: i-draw 0.45s ease-out; --i-len: 21; }
+@keyframes i-draw { from { stroke-dashoffset: var(--i-len); } to { stroke-dashoffset: 0; } }
+/* the alert: its mark flashes and the triangle jolts */
+svg.i-press[data-i="alert"] { animation: i-jolt 0.5s ease; }
+svg.i-press[data-i="alert"] path:nth-child(n+2) { animation: i-flash 0.5s steps(1); }
+@keyframes i-jolt { 15%, 45% { translate: -2px 0; } 30%, 60% { translate: 2px 0; } }
+@keyframes i-flash { 20%, 60% { opacity: 0.15; } 40%, 80% { opacity: 1; } }
+/* the clock: its hands go round once */
+svg.i-press[data-i="clock"] path:nth-child(2) { animation: i-sweep 0.75s ease-in-out; transform-origin: 12px 12px; }
+@keyframes i-sweep { to { transform: rotate(360deg); } }
+/* the cross: turns a half turn and back to itself */
+svg.i-press[data-i="close"] { animation: i-shut 0.5s ease; }
+@keyframes i-shut { 50% { scale: 0.7; } to { rotate: 180deg; } }
+/* the chevrons: each steps its own way */
+svg.i-press[data-i="chevron"] { animation: i-next 0.45s ease; }
+svg.i-press[data-i="chevronDown"] { animation: i-fall 0.45s ease; }
+svg.i-press[data-i="chevronUp"] { animation: i-rise 0.45s ease; }
+@keyframes i-next { 30% { translate: 4px 0; } 55% { translate: 0 0; } 75% { translate: 2px 0; } }
+@keyframes i-fall { 40% { translate: 0 4px; } 70% { translate: 0 -1px; } }
+@keyframes i-rise { 40% { translate: 0 -4px; } 70% { translate: 0 1px; } }
+/* a person: jumps, landing with a squash */
+svg.i-press[data-i="user"] { animation: i-jump 0.6s ease; transform-origin: 50% 100%; }
+@keyframes i-jump { 30% { translate: 0 -4px; scale: 0.94 1.06; } 60% { translate: 0 0; scale: 1.12 0.88; } 80% { scale: 0.97 1.03; } }
+/* the key: turns in the lock */
+svg.i-press[data-i="key"] { animation: i-unlock 0.7s ease; transform-origin: 42% 42%; }
+@keyframes i-unlock { 35%, 60% { rotate: -50deg; } }
+/* the external link: its arrow flies out of the box and comes back */
+svg.i-press[data-i="external"] path:nth-child(-n+2) { animation: i-out 0.5s ease; }
+@keyframes i-out { 40% { transform: translate(4px, -4px); opacity: 0; } 41% { transform: translate(-4px, 4px); opacity: 0; } 80% { transform: none; opacity: 1; } }
+/* send: launches upward and comes in again from below */
+svg.i-press[data-i="send"] { animation: i-launch 0.5s ease; }
+@keyframes i-launch { 35% { translate: 0 -7px; opacity: 0; } 36% { translate: 0 7px; opacity: 0; } 75% { translate: 0 0; opacity: 1; } }
+/* upload: the arrow lifts off its line; download: a new arrow drops onto it */
+svg.i-press[data-i="upload"] path:nth-child(-n+2) { animation: i-lift 0.55s ease; }
+svg.i-press[data-i="download"] path:nth-child(-n+2) { animation: i-land 0.55s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes i-lift { 35% { transform: translateY(-4px); } 60% { transform: translateY(0.5px); } 80% { transform: translateY(-1.5px); } }
+@keyframes i-land { from { transform: translateY(-6px); opacity: 0; } 60% { transform: translateY(1px); opacity: 1; } }
+/* the shield: braces with a glow while its tick draws */
+svg.i-press[data-i="shield"] { animation: i-guard 0.6s ease; }
+svg.i-press[data-i="shield"] path:nth-child(2) { stroke-dasharray: 9; animation: i-draw 0.5s ease-out 0.1s both; --i-len: 9; }
+@keyframes i-guard { 30% { scale: 1.14; filter: drop-shadow(0 0 3px currentColor); } 65% { scale: 0.97; } }
+/* back and forward: away and in again */
+svg.i-press[data-i="back"] { animation: i-back 0.45s ease; }
+svg.i-press:is([data-i="arrow"]) { animation: i-go 0.45s ease; }
+@keyframes i-go { 45% { translate: 5px 0; opacity: 0.4; } 46% { translate: -5px 0; } }
+@keyframes i-back { 45% { translate: -5px 0; opacity: 0.4; } 46% { translate: 5px 0; } }
+/* the sparkle: the cross bursts, the diagonals flicker */
+svg.i-press[data-i="sparkle"] path:nth-child(-n+4) { animation: i-burst 0.55s ease; transform-origin: 12px 12px; }
+svg.i-press[data-i="sparkle"] path:nth-child(n+5) { animation: i-flicker 0.55s steps(1); }
+@keyframes i-burst { 40% { transform: scale(1.35); } }
+@keyframes i-flicker { 25%, 65% { opacity: 0.1; } 45%, 85% { opacity: 1; } }
+/* the calendar: a page flips over */
+svg.i-press[data-i="calendar"] { animation: i-tear 0.6s ease; transform-origin: 50% 20%; }
+@keyframes i-tear { 45% { rotate: x 75deg; } }
+/* the clipboard: the clip clicks, the tick draws */
+svg.i-press[data-i="clipboard"] path:nth-child(1) { animation: i-clip 0.35s ease; }
+svg.i-press[data-i="clipboard"] path:nth-child(3) { stroke-dasharray: 10; animation: i-draw 0.45s ease-out 0.15s both; --i-len: 10; }
+@keyframes i-clip { 40% { transform: translateY(1.2px); } }
+/* the pencil: scribbles */
+svg.i-press[data-i="pencil"] { animation: i-scribble 0.55s linear; }
+@keyframes i-scribble { 20% { translate: 2px -1px; } 40% { translate: -1px 1px; } 60% { translate: 2px 0; } 80% { translate: -1px 1px; } }
+/* the eye: blinks */
+svg.i-press[data-i="eye"] { animation: i-blink 0.4s ease; }
+@keyframes i-blink { 45%, 55% { scale: 1 0.1; } }
+/* the magnifying glass: looks around in a little circle */
+svg.i-press[data-i="search"] { animation: i-orbit 0.6s linear; }
+@keyframes i-orbit { 25% { translate: 2.5px 0; } 50% { translate: 0 2.5px; } 75% { translate: -2.5px 0; } }
+/* the bell: rings */
+svg.i-press[data-i="bell"] { animation: i-ring 0.7s ease; transform-origin: 50% 12%; }
+@keyframes i-ring { 15% { rotate: 16deg; } 35% { rotate: -12deg; } 55% { rotate: 8deg; } 75% { rotate: -4deg; } }
+/* the sun: its rays turn an eighth, the sun swells */
+svg.i-press[data-i="sun"] path:nth-child(1) { animation: i-swell 0.6s ease; transform-origin: 12px 12px; }
+svg.i-press[data-i="sun"] path:nth-child(n+2) { animation: i-rays 0.6s ease; transform-origin: 12px 12px; }
+@keyframes i-swell { 45% { transform: scale(1.18); } }
+@keyframes i-rays { 50% { transform: rotate(22deg) scale(1.15); } to { transform: rotate(45deg); } }
+/* the tray: catches something, settling under its weight */
+svg.i-press[data-i="inbox"] { animation: i-catch 0.55s ease; transform-origin: 50% 90%; }
+@keyframes i-catch { 25% { translate: 0 -2px; } 55% { translate: 0 1px; scale: 1.08 0.9; } 80% { translate: 0 0; scale: 0.98 1.02; } }
+/* three lines: each shrinks and stretches in turn */
+svg.i-press[data-i="menu"] path { animation: i-line 0.4s ease; transform-origin: 4px 0; }
+svg.i-press[data-i="menu"] path:nth-child(2) { animation-delay: 0.07s; }
+svg.i-press[data-i="menu"] path:nth-child(3) { animation-delay: 0.14s; }
+@keyframes i-line { 45% { transform: scaleX(0.45); } }
+/* four squares: pop one after another */
+svg.i-press[data-i="grid"] path { animation: i-tile 0.35s ease; transform-box: fill-box; transform-origin: center; }
+svg.i-press[data-i="grid"] path:nth-child(2) { animation-delay: 0.06s; }
+svg.i-press[data-i="grid"] path:nth-child(3) { animation-delay: 0.18s; }
+svg.i-press[data-i="grid"] path:nth-child(4) { animation-delay: 0.12s; }
+@keyframes i-tile { 45% { transform: scale(0.55); } }
+/* the gear: one full turn */
+svg.i-press[data-i="gear"] { animation: i-turn 0.65s ease; }
+@keyframes i-turn { to { rotate: 360deg; } }
+/* the sliders: their knobs slide past each other */
+svg.i-press[data-i="sliders"] path:nth-child(3) { animation: i-knob-a 0.6s ease; }
+svg.i-press[data-i="sliders"] path:nth-child(6) { animation: i-knob-b 0.6s ease; }
+@keyframes i-knob-a { 45% { transform: translateX(-5px); } }
+@keyframes i-knob-b { 45% { transform: translateX(5px); } }
+/* the door: its arrow walks out, and in again */
+svg.i-press[data-i="logout"] path:nth-child(n+2) { animation: i-leave 0.55s ease; }
+@keyframes i-leave { 45% { transform: translateX(4px); opacity: 0; } 46% { transform: translateX(-4px); opacity: 0; } 85% { transform: none; opacity: 1; } }
+/* the question mark: tilts, puzzled */
+svg.i-press[data-i="help"] path:nth-child(n+2) { animation: i-ponder 0.65s ease; transform-origin: 12px 17px; }
+@keyframes i-ponder { 25% { transform: rotate(-16deg) translateY(-1px); } 55% { transform: rotate(10deg); } 80% { transform: rotate(-3deg); } }
+/* the globe: spins round */
+svg.i-press[data-i="globe"] { animation: i-spin-y 0.7s ease-in-out; }
+@keyframes i-spin-y { to { rotate: y 360deg; } }
+/* the pulse line: spikes */
+svg.i-press[data-i="pulse"] { animation: i-spike 0.5s ease; }
+@keyframes i-spike { 30% { scale: 1 1.45; } 55% { scale: 1 0.75; } 75% { scale: 1 1.15; } }
+/* the flask: swirled, its contents slosh */
+svg.i-press[data-i="flask"] { animation: i-swirl 0.7s ease; transform-origin: 50% 90%; }
+svg.i-press[data-i="flask"] path:nth-child(3) { animation: i-slosh 0.7s ease; transform-origin: 12px 14.5px; }
+@keyframes i-swirl { 25% { rotate: 7deg; } 55% { rotate: -6deg; } 80% { rotate: 2deg; } }
+@keyframes i-slosh { 25% { transform: rotate(-14deg); } 55% { transform: rotate(12deg); } 80% { transform: rotate(-5deg); } }
+/* the flag: waves on its pole */
+svg.i-press[data-i="flag"] path:nth-child(2) { animation: i-wave 0.7s ease; transform-origin: 5.5px 8.5px; }
+@keyframes i-wave { 25% { transform: skewY(-12deg) scaleX(0.92); } 50% { transform: skewY(8deg); } 75% { transform: skewY(-4deg) scaleX(0.97); } }
+/* the circular arrow: goes round, gathering itself */
+svg.i-press[data-i="refresh"] { animation: i-reload 0.7s cubic-bezier(.6, 0, .3, 1); }
+@keyframes i-reload { 40% { scale: 0.8; } to { rotate: 360deg; } }
+/* three dots: hop one after another, like typing */
+svg.i-press[data-i="dots"] path { animation: i-hop 0.4s ease; }
+svg.i-press[data-i="dots"] path:nth-child(2) { animation-delay: 0.08s; }
+svg.i-press[data-i="dots"] path:nth-child(3) { animation-delay: 0.16s; }
+@keyframes i-hop { 40% { transform: translateY(-3.5px); } }
+/* two links: pulled apart, then snapped together */
+svg.i-press[data-i="connect"] path:nth-child(1) { animation: i-link-a 0.55s cubic-bezier(.3, 1.5, .5, 1); }
+svg.i-press[data-i="connect"] path:nth-child(2) { animation: i-link-b 0.55s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes i-link-a { 35% { transform: translate(1.8px, -1.8px); } }
+@keyframes i-link-b { 35% { transform: translate(-1.8px, 1.8px); } }
+/* the milk bottle: tips to pour, as in the logo, its milk sloshing */
+svg.i-press[data-i="jug"] { animation: i-pour 0.8s ease; transform-origin: 72% 92%; }
+svg.i-press[data-i="jug"] path:nth-child(4) { animation: i-milk 0.8s ease; transform-origin: 12px 14.5px; }
+@keyframes i-pour { 35%, 60% { rotate: 32deg; } 80% { rotate: -4deg; } }
+@keyframes i-milk { 35%, 60% { transform: rotate(-26deg); } 80% { transform: rotate(5deg); } }
+/* the crossed-out eye: shakes its head while the stroke draws through again */
+svg.i-press[data-i="eyeoff"] { animation: i-no 0.5s ease; }
+svg.i-press[data-i="eyeoff"] path:nth-child(1) { stroke-dasharray: 26; animation: i-draw 0.45s ease-out; --i-len: 26; }
+@keyframes i-no { 20% { translate: -2.5px 0; } 40% { translate: 2.5px 0; } 60% { translate: -1.5px 0; } 80% { translate: 1px 0; } }
+@keyframes i-pop { 35% { scale: 0.78; } 70% { scale: 1.14; } }
+svg.i-press:not([data-i-motion="play"]), svg.i-press:not([data-i-motion="play"]) path { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { svg.i-press, svg.i-press path { animation: none !important; } }
+
+@media (prefers-reduced-motion: reduce) { .btn-glow { animation: none; box-shadow: var(--shadow-press), 0 0 0 5px var(--c-accent), 0 0 16px 6px color-mix(in oklch, var(--c-accent) 55%, transparent); } }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); align-items: center; margin-bottom: var(--s4); }
+/* A button row owns the gap below it, the way .segmented and the tab strips own theirs (spacing
+ * audit, 3 December 2026): before this the gap existed only when the next sibling was one of the
+ * types named in the rule below, so a row followed by a plain wrapper, a field, a fieldset or
+ * another row sat at 0px against what followed. Three shapes keep their own spacing instead of
+ * the row's 16px: a row followed by another row sits at 12px, the gap a row gets after form
+ * content; a row followed by a live region is spaced by the rules below (the region takes its
+ * gap when it has something to say, and an empty region adds none); a row inside a .stack is
+ * spaced by the stack. A card's last child already loses its bottom margin (.card > :last-child),
+ * so a row that ends a card stays flush. */
+.btn-row:has(+ .btn-row) { margin-bottom: var(--s3); }
+.btn-row:has(+ [aria-live]) { margin-bottom: 0; }
+.stack > .btn-row { margin-bottom: 0; }
+/* A pop-up's action row (25 November 2026): secondary actions sit at the row's left, Cancel and the
+ * primary at its right, the primary last. A row that is only the right-hand group takes .btn-row-end;
+ * in a split row the first button of the right-hand group carries .btn-push. */
+.btn-row-end { justify-content: flex-end; }
+.btn-row > .btn-push { margin-left: auto; }
+.check + .btn-row, .check + .btn, .field + .btn-row { margin-top: var(--s3); }
+/* What a button row produces or acts on (a result line, a table, a status) sits a step below it, not against it; so
+ * does what follows an empty live region (where a result will be said) under the row. The owner, 11 October 2026:
+ * "increase the spacing between the filter chips and the actual element". */
+.btn-row + :is(p, .table-wrap, .alert, .empty-state, .card, [aria-live]:not(:empty), .recommend-out:not(:empty)),
+.btn-row + [aria-live]:empty + :is(p, .table-wrap, .alert, .empty-state, .card) { margin-top: var(--s4); }
+
+/* ---- forms ---- */
+.field { margin-bottom: var(--s4); }
+.field > label, .field-label { display: block; font-weight: 700; margin-bottom: var(--s1); }
+.help { display: block; color: var(--c-muted); font-size: 0.9rem; margin-top: var(--s1); }
+input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="date"], input[type="time"], input[type="search"], input[type="number"], input[type="url"], input[type="datetime-local"], input[type="color"], select, textarea {
+  width: 100%; font: inherit; color: var(--c-ink); background: var(--c-surface); border: 2px solid var(--c-outline);
+  border-radius: 14px; padding: 0.6em 0.8em; min-height: 46px; }
+input[type="color"] { padding: 4px; width: 64px; height: 46px; }
+/* A dropdown's arrow keeps clear of the right edge, and its words never run under the arrow. The arrow is
+ * DRAWN, not the browser's: a native select's arrow sits where the browser puts it (measured 4-6px from the
+ * edge in Chromium) and no padding moves it, so the round-1 fix on this line changed nothing the eye could
+ * see. Every select therefore draws the site's own chevron, its right edge a fixed 14px inside the border,
+ * with the end padding reserving the room once, here, for every select on the site rather than control by
+ * control (the owner, 12 November 2026: "the arrow for the drop down is also too close to the right";
+ * round 2 the same day: "I still see an arrow hugging the edge"). A list box (multiple, or a size over 1)
+ * is not a dropdown: it keeps the browser's rendering and no chevron. */
+select { appearance: none; -webkit-appearance: none; padding-inline-end: 2.6em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1.8 1.8 7 7l5.2-5.2' fill='none' stroke='%232a374b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 14px 9px; }
+select[multiple], select[size]:not([size="1"]) { appearance: auto; -webkit-appearance: auto; padding-inline-end: 0.8em; background-image: none; }
+/* Text boxes fit what is in them (where the browser can), so an empty box is never a tall blank. */
+textarea { line-height: 1.55; resize: vertical; field-sizing: content; min-height: calc(4lh + 1.2em); max-height: 75vh; }
+body.focus-outline-on input:focus-visible, body.focus-outline-on select:focus-visible, body.focus-outline-on textarea:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+/* Placeholder text is text (WCAG 2.1 AA 1.4.3, the WCAG pass of 28 November 2026): the browser default
+ * (#757575) measures 4.44:1 on the panel colour, under the 4.5:1 floor, so placeholders take the muted
+ * token the theme contrast gate already holds at 4.5:1 or better on surface and background. */
+::placeholder { color: var(--c-muted); opacity: 1; }
+[aria-invalid="true"] { border-color: var(--c-danger) !important; box-shadow: 0 0 0 2px var(--c-danger) inset; }
+.field-error { color: var(--c-danger); font-weight: 700; font-size: 0.92rem; margin-top: var(--s1); }
+/* a required field: a red asterisk after its label */
+.req { color: var(--c-danger); font-weight: 700; font-family: var(--f-body); text-decoration: none; }
+.req-note { font-size: 0.92rem; color: var(--c-muted); margin: 0 0 var(--s3); }
+.check { display: flex; gap: 0.6em; align-items: flex-start; min-height: 44px; }
+/* Tap targets (23 November 2026 sweep): every fold's head is at least 44px tall, so a summary is as
+ * easy to tap as a button. Rules that set their own taller minimum (fold cards, coverage days) win. */
+summary { min-height: 44px; }
+.check input { width: 22px; height: 22px; margin-top: 0.15em; accent-color: var(--c-ink); flex: none; }
+fieldset { border: 0; padding: 0; margin: 0 0 calc(var(--sp) * 2); }
+legend { font-weight: 700; margin-bottom: calc(var(--sp) * 0.75); padding: 0; }
+
+/* ---- surfaces ---- */
+.card { background: var(--c-surface); border: var(--b-width) solid var(--c-outline); border-radius: var(--r-card); padding: var(--s5); margin-bottom: var(--s5); }
+.card > :first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+.card-quiet { background: var(--c-panel); border-width: 2px; }
+.alert { border-radius: 14px; padding: var(--s3) var(--s4); border: 2px solid var(--c-outline); margin-bottom: var(--s4); background: var(--c-surface); }
+.alert-error { border-color: var(--c-danger); color: var(--c-danger); font-weight: 700; }
+.alert-success { border-color: var(--c-success); color: var(--c-success); font-weight: 700; }
+.alert-info { background: var(--c-panel); }
+.alert-warn { background: var(--c-warn-bg); }
+.alert-crisis { background: var(--c-crisis-bg); border-color: var(--c-outline); }
+.alert > :last-child { margin-bottom: 0; }
+/* A notice that dismisses itself (ui.js › notice, dismissAfter) fades rather than vanishing mid-read. */
+.alert.is-leaving { opacity: 0; transition: opacity 0.2s ease; }
+/* A sticker: a note drawn like the rest of SPILL, in ink all round with a tint of its tone, and a round badge
+ * carrying its icon so the colour is never the only sign (stickerIcon() in portal/ui.js makes the badge). Pink
+ * by default; .sticker-help is blue, .sticker-stop is something to fix. No ink ledge: that is for what you press. */
+.sticker { --tone: var(--c-accent); position: relative; padding: var(--s3) var(--s4) var(--s3) calc(var(--s4) + 42px);
+  border: 2px solid var(--c-outline); border-radius: 16px; background: color-mix(in oklch, var(--tone) 18%, var(--c-surface)); color: var(--c-ink); }
+.sticker > .sticker-i { position: absolute; left: var(--s3); top: calc(var(--s3) - 5px); display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 50%; border: 2px solid var(--c-outline); background: var(--tone); line-height: 0; }
+.sticker > :last-child { margin-bottom: 0; }
+.sticker-help { --tone: var(--c-primary); }
+.sticker-stop { border-color: var(--c-danger); background: color-mix(in oklch, var(--c-danger) 7%, var(--c-surface)); }
+.sticker-stop > .sticker-i { border-color: var(--c-danger); background: var(--c-surface); color: var(--c-danger); }
+.badge { display: inline-block; padding: 0.15em 0.65em; border-radius: 999px; border: 2px solid var(--c-outline); font-size: 0.82rem; font-weight: 700; background: var(--c-surface); white-space: nowrap; }
+/* The primary badge is a tint, not the full fill (the owner, 17 November 2026: the ink words on the full
+ * primary blue were hard to read — measured 4.81:1 at the badge's 0.82rem bold). The tint is the badge
+ * family's own pattern for a coloured badge (badge-warn, badge-ok below) at the same 22% mix the template
+ * list uses for its current row; ink on it measures 10.03:1. */
+.badge-primary { background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); color: var(--c-ink); }
+.badge-accent { background: var(--c-accent); }
+/* State colours (the owner, 12 November 2026): green says a thing is on or online, orange says it is paused,
+ * off or waiting. The word on the badge always says which; the colour is never the only sign. */
+.badge-warn { background: color-mix(in oklch, var(--c-partial) 17%, var(--c-surface)); border-color: var(--c-partial); }
+.badge-danger { color: var(--c-danger); border-color: var(--c-danger); }
+.badge-ok { color: var(--c-success); border-color: var(--c-success); background: color-mix(in oklch, var(--c-success) 13%, var(--c-surface)); }
+.muted { color: var(--c-muted); }
+.small { font-size: 0.88rem; }
+.stack > * + * { margin-top: var(--s3); }
+.cluster { display: flex; flex-wrap: wrap; gap: calc(var(--sp)); align-items: center; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: calc(var(--sp) * 2); }
+.prewrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---- tables ---- */
+.table-wrap { position: relative; overflow-x: auto; border: 2px solid var(--c-outline); border-radius: 14px; background: var(--c-surface); margin-bottom: calc(var(--sp) * 2); }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.6em 0.8em; border-bottom: 1px solid var(--c-rule); vertical-align: top; }
+th { background: var(--c-panel); font-weight: 700; }
+/* A sortable column's heading is a button in the heading's own dress (table() in ui.js). The
+ * arrow stands after the words only while that column is the sort: aria-sort is on the th. */
+.th-sort { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: left; }
+.th-sort:hover { text-decoration: underline; }
+th[aria-sort] .th-sort::after { content: ""; display: inline-block; margin-left: 0.4em; vertical-align: middle; border-left: 0.32em solid transparent; border-right: 0.32em solid transparent; }
+th[aria-sort="ascending"] .th-sort::after { border-bottom: 0.42em solid currentColor; }
+th[aria-sort="descending"] .th-sort::after { border-top: 0.42em solid currentColor; }
+tr:last-child td { border-bottom: 0; }
+
+/* ---- dialogs (homepage panels and portal confirmations) ---- */
+dialog { border: var(--b-width) solid var(--c-outline); border-radius: 24px; padding: 0; max-width: min(640px, calc(100vw - 24px)); width: 100%;
+  background: var(--c-panel); color: var(--c-ink); box-shadow: var(--shadow-overlay); }
+dialog::backdrop { background: color-mix(in oklch, var(--c-ink) 72%, transparent); }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: var(--s4) var(--s5) 0; }
+.dialog-head h2 { margin: 0; font-size: 1.35rem; }
+.dialog-body { padding: var(--s3) var(--s5) var(--s5); max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px); overflow: auto; }
+.dialog-body > :last-child { margin-bottom: 0; }
+dialog.error-dialog { max-width: min(520px, calc(100vw - 24px)); }
+.error-dialog .btn-row { justify-content: flex-end; }
+/* ---- entrance/exit motion: popovers, dialogs, success notices (Q-1260, 12 December 2026) ----
+ * House values (Nicholas, 10 December 2026): popovers and dialogs enter from scale(.95) with a
+ * fade, ease-out; exits run about 20% shorter. The fade completes in the entrance's first 40%
+ * (set-21 gate fix): the words are at full contrast for most of the entrance while the scale
+ * carries the rest, so a contrast check — a person's or a tool's — never reads a dialog
+ * through its own fade. popover.js sets each popover's transform-origin
+ * at its trigger and drives its exit class; lib/dom.js drives the dialog exit. The success
+ * pulse is the peak-end ending on notice() (portal/ui.js): 280ms, with the page's badges and
+ * count pills trailing it 50ms apart (portal/ui.js sets each delay). Frequent surfaces stay
+ * short: nothing here exceeds 200ms in or 160ms out. Reduced motion: this file's global
+ * reduced-motion blocks still every animation below, unchanged. */
+@keyframes pop-in { from { opacity: 0; transform: scale(.95); } 40% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
+@keyframes pop-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.95); } }
+.is-pop { animation: pop-in 180ms ease-out; }
+.is-pop.is-pop-leaving { animation: pop-out 145ms ease-in forwards; }
+dialog[open] { animation: pop-in 200ms ease-out; }
+dialog.is-dialog-leaving { animation: pop-out 160ms ease-in forwards; }
+@keyframes success-pulse { 0% { transform: scale(1); } 35% { transform: scale(1.02); } 100% { transform: scale(1); } }
+.alert-success.notice-pulse { animation: success-pulse 280ms ease-out; }
+@keyframes badge-trail { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.badge-trail { animation: badge-trail 280ms ease-out; }
+/* A theme switch is instant (Nicholas, 10 December 2026): while lib/a11y.js carries this class
+ * — for the switch itself only — transitions are suppressed page-wide; the class is then
+ * removed, so focus, hover and every other transition keep working. */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+.error-popup-body > :first-child { margin-top: 0; }
+.error-popup-body > :last-child { margin-bottom: 0; }
+.error-popup-body .error-fix { margin-top: 14px; }
+.error-popup-body .error-fix p { margin: 2px 0; }
+.error-popup-body .error-fix .btn-row { justify-content: flex-start; margin-top: 6px; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid var(--c-outline); background: var(--c-surface); color: var(--c-ink); cursor: pointer; flex: none;
+  transition: transform 0.12s ease; }
+.icon-btn:active { transform: translateY(1px); }
+
+/* ---- the portal sign-in pop-up (home page; the owner, preview v6, 14 November 2026) ----
+ * The sign-in is a pop-up over the home page: the dialog itself is invisible — the shell inside it is the
+ * one object, carrying the border, the radius and the press shadow — and the home page shows behind it
+ * under the usual dialog scrim. The card is 540px; "Learn more" grows the shell as the invitation panel
+ * slides in at its right, so the whole composition moves left as the panel comes in. On a narrow screen
+ * the panel instead opens under the card. The card's insides are the settled v6 composition, moved here
+ * from portal.css when the sign-in became this pop-up (the portal's own master sign-in keeps its rules
+ * there). Dismissal is the × and Esc; there is no backdrop click. */
+dialog.signin-pop { background: transparent; border: 0; box-shadow: none; padding: 0; overflow: visible;
+  width: max-content; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+.signin-pop-shell { position: relative; display: flex; align-items: stretch; width: max-content; max-width: calc(100vw - 48px);
+  background: var(--c-surface); border: var(--b-width) solid var(--c-outline); border-radius: 26px; overflow: hidden;
+  box-shadow: 0 6px 0 var(--c-outline), var(--shadow-overlay); }
+.signin-pop-card { flex: none; width: min(540px, calc(100vw - 48px)); }
+.card.signin-solo, .signin-solo { --signin-band: color-mix(in oklch, var(--c-primary) 55%, var(--c-surface));
+  position: relative; padding: 0 !important; overflow: hidden; text-align: center;
+  border: 0; border-radius: 0; margin: 0; box-shadow: none; }
+.signin-band { display: grid; place-items: center; padding: var(--s5) var(--s4) var(--s3);
+  background:
+    radial-gradient(circle at 12% 30% in oklch, color-mix(in oklch, var(--c-accent) 70%, transparent) 0 10px, transparent 11px),
+    radial-gradient(circle at 88% 22% in oklch, color-mix(in oklch, var(--c-accent) 55%, transparent) 0 7px, transparent 8px),
+    radial-gradient(circle at 80% 78% in oklch, color-mix(in oklch, var(--c-surface) 70%, transparent) 0 12px, transparent 13px),
+    radial-gradient(circle at 20% 82% in oklch, color-mix(in oklch, var(--c-surface) 55%, transparent) 0 6px, transparent 7px),
+    var(--signin-band); }
+.signin-wave { --wave-band: var(--signin-band); --wave-under: var(--c-surface); --wave-h: 28px; margin-top: -1px; }
+.signin-solo .signin-logo { width: 220px; max-width: 70%; filter: drop-shadow(0 3px 0 color-mix(in oklch, var(--c-ink) 25%, transparent)); }
+.signin-body { display: flex; flex-direction: column; align-items: center; gap: var(--s3); padding: var(--s5) var(--s5) var(--s4); }
+.signin-solo .signin-heading { margin: 0; font-size: 2.2rem; }
+/* The pop-up's heading is an h2 (the page under it holds the one h1); the dialog rule near the top of
+ * this file would give an h2 inside a dialog the body font, so the heading keeps the title treatment here. */
+.signin-pop .signin-heading { font-family: var(--f-title); font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.12; }
+/* The heading takes focus only so the pop-up is announced as it opens; it is not a control.
+ * Its outline is not suppressed (accessibility audit F-11, Q-1206): the browser's own outline
+ * shows when the designed one is off, and portal.css's focus-outline-on rule draws the site's
+ * 3px indicator when it is on. */
+.signin-pop .signin-body .alert { width: 100%; margin: 0; text-align: left; }
+/* The body's gap is the only space between its parts: a part adds no margin of its own, or that gap doubles. */
+/* Who it is for: a bordered notice inside the card, the milk jug at its left (preview v6). */
+.signin-notice { display: flex; align-items: center; gap: var(--s3); width: 100%; text-align: left;
+  border: 2px solid var(--c-outline); border-radius: 14px; padding: var(--s3) var(--s4); background: var(--c-surface); }
+.signin-notice-icon { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%;
+  border: 2px solid var(--c-outline); background: color-mix(in oklch, var(--c-accent) 30%, var(--c-surface)); color: var(--c-ink); }
+.signin-notice p { margin: 0; font-weight: 600; line-height: 1.45; text-wrap: pretty; }
+.signin-solo .signin-actions { width: 100%; margin: 0; }
+/* The local account form in the sign-in pop-up (standalone identity, Phase 2 W2): built by home.js
+   only on a campus that allows local accounts, so nothing here renders on a Connect instance. */
+.signin-local { width: 100%; display: flex; flex-direction: column; gap: var(--s3); text-align: left;
+  border-top: 2px solid color-mix(in oklch, var(--c-outline) 18%, transparent); padding-top: var(--s4); }
+.signin-local-heading { margin: 0; font-size: 1.15rem; text-align: center; }
+.signin-local .field { display: flex; flex-direction: column; gap: var(--s1); }
+.signin-local .signin-actions { width: 100%; margin: 0; }
+.signin-local .signin-actions .signin-connect { width: 100%; }
+/* The Connect link's label can wrap: it lays out as centred text with its icon inline, so the icon leads the first line
+   instead of standing apart at the edge, and one line still sits in the middle of the button's height. */
+.signin-solo .signin-actions a.signin-connect { display: block; align-content: center; text-align: center; text-wrap: balance; }
+.signin-solo .signin-actions a.signin-connect .signin-connect-icon { vertical-align: -0.22em; margin-right: 0.45em; }
+/* The logo as a button: the logo's own size and place, at least 44px each way, none of a button's fill.
+   On this screen it is the hidden admin door (five taps, home.js › setupSigninPop). */
+.signin-logo-btn { display: grid; place-items: center; min-width: 44px; min-height: 44px; width: auto; max-width: 70%; margin: 0; padding: 0;
+  border: 0; border-radius: 16px; background: transparent; box-shadow: none; cursor: pointer; color: inherit; }
+.signin-logo-btn .signin-logo { max-width: 100%; }
+/* No focus box on the sign-in logo (the owner, 14 November 2026): the box showed the moment this screen
+ * opened. The cue is the artwork itself — logo-motion's glug on focus, and a deeper shadow under the
+ * artwork while it holds focus. */
+.signin-logo-btn:focus-visible { outline: none; }
+.signin-logo-btn:focus-visible .signin-logo { filter: drop-shadow(0 5px 0 color-mix(in oklch, var(--c-ink) 45%, transparent)); }
+/* The invitation row: the line and Learn more on one row under the body. Both are the same toggle
+ * (the owner, 16 November 2026) and both sit in the site's blue, var(--c-link) #1F5A80 — the blue
+ * preview v6 approved. (The #1D4E9E the first build used appears nowhere else in the palette.) */
+.signin-invite { display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  padding: var(--s3) var(--s5) var(--s4); text-align: left; }
+.signin-invite-q { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; font: inherit; display: inline-flex; align-items: center; min-height: 44px;
+  font-weight: 700; color: inherit; text-align: left; cursor: pointer; }
+.signin-learn { display: inline-flex; align-items: center; gap: 6px; flex: none; margin: 0; padding: 6px 2px; min-height: 44px;
+  border: 0; background: none; box-shadow: none; color: var(--c-link); font: inherit; font-weight: 700; cursor: pointer; }
+.signin-learn-arrow { display: inline-grid; place-items: center; transition: transform 0.2s ease; }
+.signin-learn.is-open .signin-learn-arrow { transform: rotate(180deg); }
+/* The invitation panel (preview v6, restored 16 November 2026): the site's blue, var(--c-link)
+ * #1F5A80, carrying SPILL's dot pattern at 6% cream over the base paper grain recoloured to cream;
+ * the milk jug in a white medallion, the heading, four steps with outline icon circles and no
+ * numbers — a line of text beside the first two steps only — and the Apply button held at the
+ * panel's foot. It slides in from the right inside the shell. */
+.signin-pop-panelwrap { flex: none; width: 0; overflow: hidden; visibility: hidden;
+  transition: width 0.2s cubic-bezier(0.32, 0.72, 0.24, 1), visibility 0s linear 0.2s; }
+.signin-pop-shell.is-open .signin-pop-panelwrap { width: 380px; max-width: 86vw; visibility: visible;
+  transition: width 0.25s cubic-bezier(0.32, 0.72, 0.24, 1); }
+/* No seam line at the panel's left: a solid bar down one side is the shape the site's no-side-bars
+ * rule bans (test/no-side-bars.test.mjs), so the join is the colour change itself, as the pop-up
+ * first shipped. Preview v6 draws the seam; the rule wins — flagged in the restore handoff. */
+.signin-pop-panel { width: 380px; max-width: 86vw; height: 100%; background-color: var(--c-link); color: var(--c-panel); text-align: left;
+  padding: var(--s6); display: flex; flex-direction: column; gap: var(--s3);
+  background-image:
+    radial-gradient(in oklch,color-mix(in oklch, var(--c-panel) 6%, transparent) 1.5px, transparent 2px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.98 0 0 0 0 0.95 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 22px 22px, 220px 220px;
+  opacity: 0; transform: translateX(48px);
+  transition: opacity 0.45s ease 0.12s, transform 0.55s cubic-bezier(0.32, 0.72, 0.24, 1) 0.05s; }
+.signin-pop-shell.is-open .signin-pop-panel { opacity: 1; transform: none; }
+.signin-pop-jugmark { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--c-panel); color: var(--c-link); border: 3px solid var(--c-outline); box-shadow: 0 3px 0 var(--c-outline); }
+.signin-pop-panel-title { margin: 0; font-size: 1.55rem; line-height: 1.15; }
+.signin-steps { list-style: none; margin: var(--s2) 0; padding: 0; display: grid; gap: var(--s3); }
+.signin-step { display: flex; align-items: center; gap: var(--s3); font-size: 0.95rem; line-height: 1.35; }
+.signin-step-i { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%;
+  border: 2px solid var(--c-panel); color: var(--c-panel); }
+.signin-apply-go { display: block; align-content: center; width: 100%; margin-top: auto; text-align: center; text-wrap: balance; }
+.signin-pop-close { position: absolute; top: 10px; right: 10px; z-index: 3; display: inline-grid; place-items: center;
+  width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 50%; cursor: pointer; color: var(--c-ink);
+  border: 2px solid color-mix(in oklch, var(--c-outline) 35%, transparent); background: var(--c-surface); box-shadow: none; }
+.signin-pop-close:hover { border-color: var(--c-outline); }
+/* Development only: the fictional-accounts row under the shell, and its own pop-up (portal.css carries
+ * the same two rules for the master sign-in's list). */
+.signin-pop .dev-signin { margin: var(--s3) 0 0; text-align: center; }
+.signin-pop .dev-signin .btn { background: var(--c-surface); }
+dialog.dev-signin-dialog .dev-people { margin: 0; }
+.dev-people { columns: 2 260px; }
+@media (prefers-reduced-motion: reduce) { .signin-learn-arrow { transition: none; } }
+@media (max-width: 1020px) {
+  /* The panel opens under the card instead: the shell stacks, and the wrap animates its height. */
+  .signin-pop-shell { flex-direction: column; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto; }
+  .signin-pop-panelwrap { width: auto; height: 0; transition: height 0.2s cubic-bezier(0.32, 0.72, 0.24, 1), visibility 0s linear 0.2s; }
+  .signin-pop-shell.is-open .signin-pop-panelwrap { width: auto; max-width: none; height: min(600px, calc(100vh - 200px)); height: min(600px, calc(100dvh - 200px)); transition: height 0.25s cubic-bezier(0.32, 0.72, 0.24, 1); }
+  .signin-pop-panel { width: auto; max-width: none; height: auto; transform: translateY(24px);
+    border-top: var(--b-width) solid var(--c-outline); }
+  .signin-pop-shell.is-open .signin-pop-panel { transform: none; }
+}
+@media (max-width: 640px) {
+  .signin-pop-shell { max-width: calc(100vw - 24px); }
+  .signin-pop-card { width: calc(100vw - 24px); }
+  .signin-pop-close { top: 8px; right: 8px; }
+}
+@media (max-width: 600px) {
+  .signin-body { padding: var(--s4) var(--s3) var(--s3); }
+  .signin-solo .signin-heading { font-size: 1.8rem; }
+  .signin-invite { padding-inline: var(--s3); }
+  .signin-pop-panel { padding-inline: var(--s3); }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* ---- optional text that an editor emptied: the element disappears, leaving no gap ---- */
+p:empty, li:empty, dd:empty, dt:empty, h1:empty, h2:empty, h3:empty, h4:empty, label:empty, small:empty,
+span.help:empty, .alert:empty, div:empty:not([aria-live]):not([role]):not([id]):not([class*="frame"]):not([data-keep]) { display: none; }
+/* Cloudflare's check draws inside a div whose contents sit in a shadow root, so the div looks :empty. Hiding it
+ * left the check invisible and unsolvable (issued, never solved; found 10 October 2026). Nothing inside a
+ * CAPTCHA box is ever hidden by the rule above. */
+:is(.captcha-box, #captcha, .captcha-host) div:empty { display: block; }
+
+/* ---- edit text on the page (assets/js/lib/edit-layer.js) ---- */
+body.edit-on { padding-bottom: calc(300px + env(safe-area-inset-bottom, 0px)); }
+body.edit-on [data-edit-key] { outline: 2px dashed var(--c-link); outline-offset: 2px; cursor: text; border-radius: 4px; }
+body.edit-on [data-edit-key]:hover { background: color-mix(in oklch, var(--c-accent) 30%, transparent); }
+body.edit-on [data-edit-list] { outline: 2px dashed var(--c-link); outline-offset: 6px; cursor: pointer; border-radius: 6px; }
+body.edit-on [data-edit-list]:hover { background: color-mix(in oklch, var(--c-accent) 18%, transparent); }
+/* An announcement's words: a click opens its form (they are Settings, not the website's text). */
+body.edit-on [data-edit-announcement] { outline: 2px dashed var(--c-link); outline-offset: 3px; cursor: pointer; border-radius: 6px; }
+body.edit-on [data-edit-announcement]:hover { background: color-mix(in oklch, var(--c-accent) 22%, transparent); }
+body.edit-on.edit-use [data-edit-announcement] { outline-color: color-mix(in oklch, var(--c-link) 35%, transparent); cursor: auto; }
+body.edit-on.edit-use [data-edit-list] { outline-color: color-mix(in oklch, var(--c-link) 35%, transparent); cursor: auto; }
+body.edit-on.edit-use [data-edit-key] { outline-color: color-mix(in oklch, var(--c-link) 35%, transparent); cursor: auto; }
+body.edit-on.edit-use [data-edit-key]:hover { background: none; }
+.edit-flash { animation: edit-flash 1.6s ease-out; }
+@keyframes edit-flash { 0%, 40% { background: var(--c-accent); } 100% { background: transparent; } }
+.edit-bar { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 900; width: min(340px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: auto; background: var(--c-panel); color: var(--c-ink); border: var(--b-width) solid var(--c-outline); border-radius: 20px;
+  padding: 10px 12px 12px; box-shadow: var(--shadow-overlay); font-size: 0.95rem; }
+.edit-bar > p { margin: 4px 4px 10px; }
+.edit-bar-head { display: flex; align-items: center; gap: 8px; }
+.edit-bar-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c-accent); border: 2px solid var(--c-outline); flex: none; }
+.edit-bar-title { margin: 0 auto 0 0; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.edit-bar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.edit-bar-size { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid transparent; background: none; color: var(--c-ink); cursor: pointer; }
+.edit-bar-size:hover { border-color: color-mix(in oklch, var(--c-outline) 35%, transparent); }
+.edit-bar-exit { padding-inline: 0.7em 0.9em; white-space: nowrap; }
+.edit-bar-status { margin: 0; padding: 4px 12px; border-radius: 999px; width: fit-content; font-size: 0.86rem; font-weight: 700; background: var(--c-surface);
+  border: 1.5px solid color-mix(in oklch, var(--c-outline) 30%, transparent); }
+.edit-bar-status.has-changes { background: var(--c-warn-bg); border-color: var(--c-outline); }
+.edit-bar-body { margin-top: 10px; display: grid; gap: 10px; }
+.edit-bar.is-min .edit-bar-body { display: none; }
+/* The middle fold (the chevron's first step): the body keeps only the Edit / Preview / Notes
+ * control; the page's other states, the actions under it (every text, the notes line, Review and
+ * publish) and the help fold away, so the panel stands at head, draft state, Stop editing and the
+ * mode control. The second step is is-min above, which takes the whole body. */
+.edit-bar.is-mid .edit-bar-state,
+.edit-bar.is-mid .edit-bar-actions,
+.edit-bar.is-mid .edit-bar-help { display: none; }
+/* On a wide screen the open panel has its own column: the page's content moves over instead of sitting
+ * under it, and the header keeps its full width (folding the panel gives the room back). The room comes
+ * out of the column's right margin, and a centred column's right margin is never allowed to pass its
+ * centred value: a centred column (margin: 0 auto) keeps its left margin auto, so a fixed right margin
+ * larger than the centred one hands ALL the slack to the left margin and drags the column right, up
+ * against the panel, the wider the screen the further (found 8 December 2026, on the Website & Email
+ * Content editor at 2300px wide). So the right margin is the larger of the panel's room and the margin
+ * the centred column already has, (100vw - its max-width) / 2: where the panel needs room the column
+ * moves over exactly as before, and where it does not, the column stays centred. --edit-col-w is each
+ * column's own max-width, declared beside it (portal.css, home.css, forms.css, response.css, rights.css,
+ * status.css); a column with no max-width of its own (the info pages' main, the public footer) has none
+ * and takes the panel's room alone, as before. */
+@media (min-width: 1000px) {
+  body.edit-on:has(.edit-bar:not(.is-min)) :is(main, body > footer) {
+    margin-right: max(calc(min(340px, 100vw - 32px) + 32px), calc((100vw - var(--edit-col-w, 100vw)) / 2));
+  }
+}
+.edit-bar-modes { display: grid; grid-template-columns: 1fr 1fr; margin: 0; width: 100%; }
+.edit-bar-modes .segmented-btn { justify-content: center; padding-inline: 8px; }
+.edit-bar-state { display: grid; gap: 2px; }
+.edit-bar-state label { font-weight: 700; font-size: 0.88rem; }
+.edit-bar-state select { min-height: 44px; padding: 4px 2.6em 4px 10px; }
+.edit-bar-actions { display: grid; gap: 8px; }
+.edit-bar-wide { width: 100%; }
+.edit-bar-help summary { cursor: pointer; color: var(--c-link); font-size: 0.9rem; min-height: 44px; display: inline-flex; align-items: center; }
+.edit-bar-help p { margin: 4px 0 0; color: var(--c-muted); }
+/* the filter buttons inside the panel (the portal's .segmented, defined here too for the public pages) */
+.edit-bar .segmented { display: grid; gap: 4px; padding: 4px; background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: 999px; }
+.edit-bar .segmented-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; border-radius: 999px; border: 0; background: none; font: inherit; font-weight: 700; color: var(--c-ink); cursor: pointer; }
+.edit-bar .segmented-btn[aria-pressed="true"] { background: var(--c-primary); color: var(--c-button-text); box-shadow: inset 0 0 0 2px var(--c-outline); }
+.edit-dialog { z-index: 1000; }
+.edit-dialog .edit-vars p { margin: 6px 0 4px; }
+.edit-dialog .edit-original { margin: 10px 0; }
+.edit-rows { list-style: none; padding: 0; }
+.edit-rows li { display: grid; gap: 2px; padding: 8px 0; border-bottom: 1px solid color-mix(in oklch, var(--c-outline) 18%, transparent); }
+.edit-row-text { overflow-wrap: anywhere; }
+.edit-group summary { font-weight: 700; cursor: pointer; padding: 6px 0; min-height: 44px; display: flex; align-items: center; }
+.edit-choices { list-style: none; padding: 0; }
+.edit-choices li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 6px 0; }
+/* Notes mode (lib/edit-layer.js): the third segment under Edit/Preview, its controls in the panel, and
+ * the numbered pins on the page. A pin is a disc in the primary colour, seated on the words it belongs
+ * to; the layer that holds them takes no clicks itself. Tooling only — none of this exists for a
+ * visitor, or for an editor who has not opened the on-page editor and turned Notes on. */
+/* The modes control has carried two rows since the Notes segment joined it. The stadium radius the
+ * one-row control used (999px, halved by the box's height) now curves much wider than the segments
+ * inside it, so a pressed segment's corners crossed the control's outline. The radius here is the
+ * segment's own (19px, half its height) plus the 4px padding and the 2px border between the two
+ * outlines, so the corners nest instead of crossing. */
+.edit-bar .segmented.edit-bar-modes { border-radius: 25px; }
+/* Treatment 1 (ruled 4 December 2026): the modes control stands as one pill on a single row —
+ * 3px of padding, its buttons 40px high filling the row evenly, the pressed mode filled with
+ * the deeper blue (the primary mixed toward the link colour) under the inset ink ring and ink
+ * words, the unpressed words in the muted tone. The 25px radius above belonged to the two-row
+ * grid this replaces. */
+.edit-bar .segmented.edit-bar-modes.segmented-v1 { display: flex; gap: 4px; padding: 3px; border-radius: 999px; }
+.edit-bar .segmented.edit-bar-modes.segmented-v1 .segmented-btn { flex: 1; min-width: 0; justify-content: center; min-height: 40px; padding: 4px 8px; color: var(--c-muted); }
+.edit-bar .segmented.edit-bar-modes.segmented-v1 .segmented-btn[aria-pressed="true"] { background: color-mix(in oklch, var(--c-primary) 95%, var(--c-link)); color: var(--c-ink); }
+
+.edit-bar-modes .edit-notes-segment { grid-column: 1 / -1; justify-content: center; }
+.edit-notes-box { display: grid; gap: 8px; }
+.edit-notes-box[hidden] { display: none; }
+.edit-notes-cleared { justify-self: start; padding: 2px 6px; border: 0; background: none; font: inherit; font-size: 0.86rem; font-weight: 700; color: var(--c-link); cursor: pointer; }
+.edit-notes-cleared[hidden] { display: none; }
+/* Notes and Copy notes share one line in both places they appear: in the bar the Notes (n)
+ * button and the copy button sit in one row, and in the list the copy button stands in the
+ * dialog head beside the Notes title. The copy button is the glyph alone (the site's "copy"
+ * icon, two sheets); its label lives on as the accessible name and the hover title. */
+.edit-notes-row { display: flex; gap: 8px; }
+.edit-notes-row > .edit-bar-wide { flex: 1; }
+/* The copy confirmation's line (17 November 2026): under the notes controls, in the bar
+ * status's weight; empty — and so taking no room — until a copy answers. */
+.edit-notes-status { margin: 0; font-size: 0.86rem; font-weight: 700; }
+.edit-notes-status:empty { display: none; }
+.edit-notes-copy { flex: none; width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.note-dialog .dialog-head { justify-content: flex-start; }
+.note-dialog .dialog-head > :last-child { margin-left: auto; }
+.notes-layer { position: fixed; inset: 0; z-index: 850; pointer-events: none; }
+.note-pin { position: fixed; transform: translate(-50%, -50%); width: 26px; height: 26px; padding: 0; border-radius: 50%;
+  background: var(--c-primary); color: var(--c-button-text); border: 2px solid var(--c-outline); box-shadow: var(--shadow-press);
+  font: inherit; font-size: 0.8rem; font-weight: 700; line-height: 1; display: grid; place-items: center; cursor: pointer; pointer-events: auto; }
+.note-pin.is-draft { border-style: dashed; opacity: 0.7; }
+.note-dialog .field textarea { width: 100%; }
+.note-copy-fallback { position: fixed; left: -9999px; top: 0; }
+/* A note another editor wrote, not yet copied by this one: the badge in its list row (the badge
+ * family's primary tint). The word says it, so the colour is never the only sign. */
+.note-new-badge { justify-self: start; }
+@media (max-width: 760px) {
+  .edit-bar { left: 68px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: 60vh; }
+  body.signed-in .edit-bar { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  body.edit-on { padding-bottom: calc(330px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---- testing mode (lib/testing.js): a striped notice on every page while it is on ---- */
+.testing-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s2) var(--s3); padding: var(--s2) 16px;
+  background: repeating-linear-gradient(-45deg in oklch, color-mix(in oklch, var(--c-accent) 55%, var(--c-surface)) 0 14px, color-mix(in oklch, var(--c-accent) 35%, var(--c-surface)) 14px 28px);
+  border-bottom: 2px solid var(--c-outline); color: var(--c-ink); font-weight: 700; text-align: center; }
+.testing-bar-text { min-width: 0; max-width: 60em; }
+.testing-bar-actions { display: inline-flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.testing-bar .btn { background: var(--c-surface); }
+.testing-note-done { font-weight: 400; }
+dialog.testing-note { width: min(36rem, calc(100vw - 32px)); }
+dialog.bug-dialog { width: min(36rem, calc(100vw - 24px)); }
+.bug-dialog textarea { width: 100%; }
+/* The ASM pop-up from the funding line (lib/funding.js): the logo, big enough to read, centred. */
+dialog.asm-dialog { width: min(26rem, calc(100vw - 24px)); }
+.asm-body { text-align: center; }
+.asm-logo-link { display: inline-block; }
+.asm-logo { display: block; width: min(300px, 70vw); height: auto; }
+
+
+/* ---- small shared pieces: an inline icon, a quiet button ---- */
+.i { display: inline-flex; flex: none; line-height: 0; }
+.btn-quiet { background: transparent; border-color: transparent; color: var(--c-ink); }
+.btn-quiet:hover { border-color: color-mix(in oklch, var(--c-outline) 35%, transparent); }
+
+/* ---- the editing pencil (lib/edit-fab.js): bottom right, stacked directly above the Safety Exit
+ * pill and right-aligned with it, for people who can edit the website's words (the 62px seats it
+ * over the pill: the pill's 20px offset + its 32px height + a 10px gap; owner, 12 November 2026) ---- */
+.edit-fab-wrap { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(62px + env(safe-area-inset-bottom, 0px)); z-index: 800; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s; }
+.edit-fab { display: inline-grid; place-items: center; width: 58px; height: 58px; padding: 0; border-radius: 50%; border: var(--b-width) solid var(--c-outline);
+  background: var(--c-accent); color: var(--c-ink); cursor: pointer; box-shadow: var(--shadow-press), var(--shadow-float); transition: transform 0.1s ease; }
+.edit-fab:hover { transform: translateY(-2px) rotate(-6deg); }
+.edit-fab[aria-expanded="true"] { background: var(--c-primary); }
+.edit-fab-menu { width: min(310px, calc(100vw - 32px)); max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); overflow: auto; padding: var(--s2); background: var(--c-panel); color: var(--c-ink);
+  border: 2px solid var(--c-outline); border-radius: var(--r-card); box-shadow: var(--shadow-overlay); }
+.edit-fab-head { margin: 4px 8px 8px; font-weight: 700; }
+.edit-fab-sub { margin: 12px 8px 4px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
+.edit-fab-menu ul { list-style: none; margin: 0; padding: 0; }
+.edit-fab-menu li { margin: 0; }
+.edit-fab-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: var(--r-nested-s2); border: 2px solid transparent;
+  background: none; font: inherit; color: var(--c-ink); text-decoration: none; text-align: left; cursor: pointer; }
+.edit-fab-item:hover, .edit-fab-item:focus-visible { background: color-mix(in oklch, var(--c-primary) 28%, var(--c-surface)); }
+.edit-fab-item.is-primary { background: var(--c-primary); color: var(--c-button-text); border-color: var(--c-outline); font-weight: 700; }
+body.has-fab footer { padding-bottom: 132px; }
+body.edit-on .edit-fab-wrap { display: none; }
+@media (hover: hover) {
+  .edit-fab::after { content: attr(data-tip); position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); padding: 4px 10px; border-radius: 8px;
+    background: var(--c-ink); color: var(--c-surface); font: 700 0.8rem/1.3 var(--f-body); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
+  .edit-fab:hover::after, .edit-fab:focus-visible::after { opacity: 1; transition-delay: 0.35s; }
+  .edit-fab[aria-expanded="true"]::after { display: none; }
+  .edit-fab { position: relative; }
+}
+@media (max-width: 760px) {
+  body.signed-in .edit-fab-wrap { bottom: calc(128px + env(safe-area-inset-bottom, 0px)); right: 12px; }
+  .edit-fab { width: 52px; height: 52px; }
+}
+/* A pop-up holding the pencil or the editing panel (lib/on-top.js) stands clear of them on a narrow screen,
+ * so they never cover its buttons: the band below it is the pencil's (or the folded panel's) height and
+ * offset. The walkthrough's card centres itself above the band; when it points, coach.js places it. */
+@media (max-width: 960px) {
+  dialog:modal:has(> .edit-fab-wrap) { --tools-below: calc(128px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 760px) {
+  dialog:modal:has(> .edit-fab-wrap) { --tools-below: calc(122px + env(safe-area-inset-bottom, 0px)); }
+  body.signed-in dialog:modal:has(> .edit-fab-wrap) { --tools-below: calc(188px + env(safe-area-inset-bottom, 0px)); }
+  body.edit-on dialog:modal:has(> .edit-bar) { --tools-below: calc(166px + env(safe-area-inset-bottom, 0px)); }
+  body.edit-on.signed-in dialog:modal:has(> .edit-bar) { --tools-below: calc(238px + env(safe-area-inset-bottom, 0px)); }
+}
+dialog:modal:not(.coach):has(> [data-on-top]) { inset-block-end: var(--tools-below, 0px); max-height: calc(100% - var(--tools-below, 0px) - 2em - 6px); }
+dialog.coach.is-centred:has(> [data-on-top]) .coach-card { top: calc(50% - var(--tools-below, 0px) / 2); max-height: calc(100vh - var(--tools-below, 0px) - 24px); max-height: calc(100dvh - var(--tools-below, 0px) - 24px); }
+/* While a field has the keyboard (phones, tablets), the pencil steps out of the way. */
+@media (max-width: 760px), (pointer: coarse) {
+  body.is-typing .edit-fab-wrap { opacity: 0; visibility: hidden; transform: translateY(16px); pointer-events: none; }
+}
+
+/* The AI policy: the quiet link that opens it (homepage, private response page) and its pop-up. */
+.ai-link { display: inline; padding: 0; border: 0; background: none; font: inherit; color: var(--c-link); text-decoration: underline;
+  text-underline-offset: 0.18em; cursor: pointer; }
+.ai-link:hover { text-decoration-thickness: 2px; }
+.ai-foot { margin: var(--s5) 0 0; text-align: center; font-size: 0.9rem; color: var(--c-muted); }
+.ai-points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+.ai-point { display: flex; gap: var(--s3); align-items: flex-start; margin: 0; }
+.ai-point-icon { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--c-outline);
+  background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); }
+.ai-point-words { min-width: 0; }
+.ai-point-words h3 { margin: 0 0 var(--s1); font-size: 1.05rem; }
+.ai-point-words p { margin: 0; }
+
+/* The pill choice: one definition for every page's tick-one choices (the application and portal
+ * forms, the response page's rating). It lives here, not in forms.css, because the response page
+ * loads base.css only. */
+.pill-choice { display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; padding: var(--s1) var(--s3); border: 2px solid color-mix(in oklch, var(--c-outline) 30%, transparent);
+  border-radius: 999px; cursor: pointer; background: var(--c-panel); font-size: 0.95rem; }
+.pill-choice input { accent-color: var(--c-ink); margin: 0; }
+.pill-choice:has(input:checked) { border-color: var(--c-outline); background: color-mix(in oklch, var(--c-primary) 30%, var(--c-surface)); font-weight: 700; }
+body.focus-outline-on .pill-choice:has(input:focus-visible) { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+/* The pill-shaped way back to the homepage (the portal's sign-in, the application). */
+.back-link { display: inline-flex; align-items: center; gap: var(--s2); width: fit-content; margin-bottom: var(--s3);
+  padding: 4px 14px 4px 4px; min-height: 44px; border-radius: 999px; color: var(--c-ink); text-decoration: none; font-size: 0.95rem; font-weight: 700;
+  background: var(--c-surface); border: 1.5px solid color-mix(in oklch, var(--c-outline) 22%, transparent); transition: border-color 0.12s ease, background 0.12s ease; }
+.back-link:hover { border-color: var(--c-outline); background: var(--c-surface); }
+.back-link-icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--c-surface); border: 1.5px solid color-mix(in oklch, var(--c-outline) 30%, transparent); transition: transform 0.12s ease; }
+.back-link:hover .back-link-icon { transform: translateX(-2px); }
+@media (prefers-reduced-motion: reduce) { .back-link, .back-link-icon { transition: none; } .back-link:hover .back-link-icon { transform: none; } }
+
+/* ---- the Badger SPILL logo in parts (assets/js/lib/logo-motion.js) ----
+ * The picture twice, cut along the edge of the milk: the bottle with the cow tips about its mouth (the first layer's
+ * transform-origin) and the milk stretches from where it leaves the mouth (the second's). The cut line was traced from
+ * logo-wide-720.webp; every logo-wide size has the same shape. The page's own class for the picture moves to the stage,
+ * so the logo keeps its size and place. */
+.logo-stage { position: relative; display: inline-block; aspect-ratio: 240 / 164; line-height: 0; user-select: none; -webkit-user-select: none; }
+.logo-stage > .logo-layer { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; padding: 0; border: 0; pointer-events: none;
+  will-change: transform; -webkit-user-drag: none; }
+.logo-bottle { transform-origin: 81.25% 70.12%;
+  clip-path: polygon(0 0, 100% 0, 100% 69.51%, 83.89% 69.51%, 83.47% 69.21%, 83.33% 69.11%, 82.64% 68.9%, 81.94% 68.7%, 81.25% 68.29%, 80.56% 67.68%, 79.86% 66.67%,
+    79.17% 66.46%, 78.47% 66.87%, 77.92% 67.68%, 77.64% 68.7%, 77.78% 69.51%, 78.06% 70.73%, 78.19% 71.95%, 78.61% 73.17%, 78.89% 74.39%, 79.31% 75.61%, 79.86% 76.83%,
+    80.42% 78.05%, 80.83% 79.27%, 81.39% 80.49%, 81.67% 81.71%, 81.94% 82.93%, 82.08% 84.15%, 82.08% 85.37%, 81.94% 86.59%, 81.53% 87.8%, 81.11% 89.02%, 80.69% 90.24%,
+    80.42% 91.46%, 80.42% 92.68%, 80.83% 93.9%, 81.53% 95.12%, 82.92% 96.34%, 83.33% 97.56%, 83.89% 100%, 0 100%); }
+.logo-milk { transform-origin: 78.47% 67.07%;
+  clip-path: polygon(100% 69.51%, 83.89% 69.51%, 83.47% 69.21%, 83.33% 69.11%, 82.64% 68.9%, 81.94% 68.7%, 81.25% 68.29%, 80.56% 67.68%, 79.86% 66.67%, 79.17% 66.46%,
+    78.47% 66.87%, 77.92% 67.68%, 77.64% 68.7%, 77.78% 69.51%, 78.06% 70.73%, 78.19% 71.95%, 78.61% 73.17%, 78.89% 74.39%, 79.31% 75.61%, 79.86% 76.83%, 80.42% 78.05%,
+    80.83% 79.27%, 81.39% 80.49%, 81.67% 81.71%, 81.94% 82.93%, 82.08% 84.15%, 82.08% 85.37%, 81.94% 86.59%, 81.53% 87.8%, 81.11% 89.02%, 80.69% 90.24%, 80.42% 91.46%,
+    80.42% 92.68%, 80.83% 93.9%, 81.53% 95.12%, 82.92% 96.34%, 83.33% 97.56%, 83.89% 100%, 100% 100%); }
+.logo-stage.is-playful { cursor: pointer; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* the puddle's ripple and drops; the milk's own colour, since they are part of the picture */
+.logo-ripple { position: absolute; left: 79.28%; top: 86.43%; width: 22%; aspect-ratio: 4 / 1; border: 2px solid rgb(255 255 255 / 0.9); border-radius: 50%; pointer-events: none; }
+.logo-drop { position: absolute; top: 83%; width: 3.4%; aspect-ratio: 3 / 4; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #71b0cf; pointer-events: none; }
+
+/* ---- cow rain (assets/js/lib/cow-rain.js): three quick taps on the header brand and the cow picture
+ * rains down the page. A fixed layer that takes no clicks and is removed when the last cow lands; the
+ * script sets its top to the header's lower edge, so the rain runs from under the header to the bottom
+ * of the screen and never crosses the header. Under the edit dialog, over the page it falls across,
+ * since it is only ever seen, never used. ---- */
+.cow-rain { position: fixed; inset: 0; z-index: 990; overflow: hidden; pointer-events: none; }
+.cow-rain-cow { position: absolute; top: 0; height: auto; pointer-events: none; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; will-change: transform; }
+
+/* ---- waves (lib/waves.js): the lower edge of a pastel band, the band's colour over a lighter one. Set --wave-band (the
+ * band) and --wave-under (what lies below it) on the band. ---- */
+.wave { display: block; width: 100%; height: var(--wave-h, 34px); }
+.wave-fill { fill: var(--wave-band, var(--c-primary)); }
+.wave-back { fill: color-mix(in oklch, var(--wave-band, var(--c-primary)) 45%, var(--wave-under, var(--c-panel))); }
+
+/* ---- a page's band (lib/waves.js › pageBand): the response, onboarding and status pages open on a pastel band, as the
+ * information pages and the portal do, behind the logo and the words marked .band-end, with the waves along its lower
+ * edge. Behind everything (z-index -1 under the page's own boxes); the page's boxes start under the wave, so no words
+ * ever sit on it. Ink on the tint at 32%, as the information pages' band. Each page has its own --band-tone. ---- */
+body.has-band { --band-tone: var(--c-primary); --band-ring: var(--c-accent); --band-pad: 18px; --band-wave: clamp(22px, 2.6vw, 42px); }
+.page-band { --wave-band: color-mix(in oklch, var(--band-tone) 32%, var(--c-bg)); --wave-under: var(--c-bg);
+  position: absolute; top: 0; left: 0; right: 0; z-index: -1; height: var(--band-h, 0); pointer-events: none;
+  background-color: var(--wave-band);
+  background-image: radial-gradient(circle at 5% 22% in oklch, color-mix(in oklch, var(--band-ring) 24%, transparent) 0 44px, transparent 45px),
+    radial-gradient(circle at 95% 34% in oklch, color-mix(in oklch, var(--band-ring) 20%, transparent) 0 64px, transparent 65px),
+    radial-gradient(circle at 86% 70% in oklch, color-mix(in oklch, var(--c-surface) 45%, transparent) 0 16px, transparent 17px); }
+.page-wave { --wave-h: var(--band-wave); position: absolute; top: 100%; left: 0; margin-top: -1px; }
+body.has-band .band-end { margin-bottom: calc(var(--band-pad) + var(--band-wave) + var(--s4)); }
+
+/* ---- moving between pages (the owner, 16 October 2026: "I want the transitions when you are flipping in between pages
+ * to be more fluid and less jarring"; later that day: "the entire site goes blank for a sec, and then the animation
+ * plays it, that is really jarring and unecessary"): the browser's own quick cross-fade from the last page to the next,
+ * the website's top bar staying put. The next page is first painted with its words (lib/page-ready.js), so the fade
+ * lands on the page itself, and nothing moves after it. Only a page whose words come after it was painted (the first
+ * in a tab, or a browser that paints before the script runs) waits unseen (body.await-ready) and then fades in once
+ * (.is-late); it shows anyway after a second and a half. Each page's <head> repeats the opt-in inline: from this file
+ * alone Chrome skips the transition while the page's script loads. ---- */
+@view-transition { navigation: auto; }
+.site-nav { view-transition-name: site-nav; }
+::view-transition-group(root) { animation-duration: 0.2s; }
+@keyframes page-in { from { opacity: 0; } }
+@keyframes page-reveal { to { opacity: 1; } }
+body.await-ready main { opacity: 1; }
+body.is-late main { animation: page-in 0.25s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  body.await-ready main { opacity: 1; }
+  body.is-late main { animation: none; }
+}
+
+/* ---- Privacy, Terms of use, Accessibility: easy-to-read text, in a pop-up on every page (lib/policy-popup.js) and on
+ * one card on the page where their words are edited ---- */
+.info-prose { max-width: 46em; margin: 0 auto; padding: var(--s5) var(--s6); background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: var(--r-card); line-height: 1.7; }
+.info-prose p { margin-bottom: var(--s4); }
+.info-prose > :last-child { margin-bottom: 0; }
+.info-prose li + li { margin-top: var(--s2); }
+/* the three policies: the effective date, About This Website, then the page's own numbered sections */
+.policy-effective { color: var(--c-muted); }
+.policy-effective > :last-child { margin-bottom: 0; }
+.info-prose.policy h2 { font-size: 1.3rem; margin: var(--s7) 0 var(--s3); }
+.info-prose.policy h3 { font-size: 1.05rem; margin: var(--s6) 0 var(--s2); }
+.info-prose.policy > h2:first-child, .info-prose.policy .policy-effective + h2 { margin-top: var(--s4); }
+/* The pop-up: the page's icon and title on a pastel band whose lower edge is the waves, then the words, which scroll. */
+dialog.policy-dialog { max-width: min(780px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: hidden; background: var(--c-panel); }
+dialog.policy-dialog[open] { display: flex; flex-direction: column; }
+.policy-top { flex: none; --wave-band: color-mix(in oklch, var(--c-primary) 36%, var(--c-panel)); --wave-under: var(--c-panel); }
+.policy-terms .policy-top { --wave-band: color-mix(in oklch, var(--c-accent) 36%, var(--c-panel)); }
+.policy-accessibility .policy-top { --wave-band: color-mix(in oklch, color-mix(in oklch, var(--c-success) 70%, var(--c-primary)) 36%, var(--c-panel)); }
+.policy-hero { display: flex; align-items: center; gap: var(--s3); padding: var(--s4) var(--s4) 0 var(--s5); background: var(--wave-band); }
+.policy-hero h2 { flex: 1; min-width: 0; margin: 0; font-size: clamp(1.3rem, 4vw, 1.8rem); line-height: 1.15; }
+.policy-icon { display: inline-grid; place-items: center; width: 50px; height: 50px; flex: none; border-radius: 50%; background: var(--c-surface);
+  border: 2px solid color-mix(in oklch, var(--c-outline) 35%, transparent); color: var(--c-ink); }
+.policy-close.icon-btn { align-self: flex-start; border-color: color-mix(in oklch, var(--c-outline) 35%, transparent); }
+.policy-wave { --wave-h: 28px; margin-top: -1px; }
+.policy-inner { overflow: auto; padding: var(--s1) var(--s5) var(--s5); overscroll-behavior: contain; }
+.policy-inner .info-prose { max-width: none; padding: 0; background: none; border: 0; border-radius: 0; }
+@media (max-width: 480px) {
+  .policy-hero { padding: var(--s3) var(--s3) 0 var(--s4); }
+  .policy-icon { width: 42px; height: 42px; }
+  .policy-inner { padding: var(--s1) var(--s4) var(--s4); }
+}
+
+/* Announcements (lib/announcements.js; set in Tools › Announcements). A banner is a full-width strip
+ * at the very top; a pop-up has a coloured head with its title, then the words and its button. "How Badger SPILL
+ * works" draws the How It Works steps as a path of numbered stops; nothing moves for anyone who asks for less motion. */
+.ann-banners { display: grid; }
+/* Pastel, like the pop-ups: the brand colours mixed well into the page's own (the owner, 16 October 2026: "the contrast
+ * for this is a little bad, try and have it be more pastel and subtle"). */
+.ann-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s2) var(--s3); padding: var(--s2) 64px var(--s2) 16px;
+  position: relative; background: color-mix(in oklch, var(--c-primary) 38%, var(--c-panel)); color: var(--c-ink);
+  border-bottom: 2px solid color-mix(in oklch, var(--c-outline) 30%, transparent); }
+.ann-banner-break { background: color-mix(in oklch, var(--c-accent) 38%, var(--c-panel)); }
+.ann-banner-text { margin: 0; min-width: 0; max-width: 60em; }
+.ann-banner-link.btn { background: var(--c-surface); }
+.ann-banner-close.icon-btn { width: 44px; height: 44px; position: absolute; top: 50%; right: 12px; transform: translateY(-50%); }
+dialog.ann-dialog { max-width: min(560px, calc(100vw - 24px)); overflow: hidden auto; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); background: var(--c-panel);
+  --ann-band: color-mix(in oklch, var(--c-primary) 38%, var(--c-panel)); }
+.ann-dialog .ann-close { position: absolute; top: 10px; right: 10px; z-index: 2; background: var(--c-surface); border: 2px solid color-mix(in oklch, var(--c-outline) 35%, transparent); }
+/* The band: the logo beside the title on the announcement's colour, its lower edge two soft waves (lib/announcements.js). */
+.ann-top { position: relative; }
+.ann-hero { display: flex; align-items: center; gap: var(--s4); padding: var(--s4) calc(var(--s5) + 40px) 0 var(--s5); background-color: var(--ann-band);
+  background-image: radial-gradient(circle at 8% -12% in oklch, color-mix(in oklch, var(--c-surface) 55%, transparent) 0 26%, transparent 27%),
+    radial-gradient(circle at 96% 14% in oklch, color-mix(in oklch, var(--c-surface) 40%, transparent) 0 14%, transparent 15%),
+    radial-gradient(circle at 84% 70% in oklch, color-mix(in oklch, var(--c-surface) 35%, transparent) 0 5%, transparent 6%); }
+.ann-logo { display: block; flex: none; width: 150px; max-width: 40%; height: auto; filter: drop-shadow(0 3px 0 color-mix(in oklch, var(--c-ink) 12%, transparent)); }
+.ann-dialog .ann-top { --wave-band: var(--ann-band); --wave-under: var(--c-panel); }
+.ann-wave { margin-top: -1px; }
+.ann-hero h2 { margin: 0; min-width: 0; font-size: clamp(1.35rem, 4.4vw, 1.9rem); line-height: 1.15; }
+.ann-inner { display: grid; gap: var(--s4); padding: var(--s2) var(--s5) var(--s5); }
+.ann-text p { margin: 0 0 var(--s2); }
+.ann-text > :last-child { margin-bottom: 0; }
+.ann-actions { justify-content: flex-end; }
+dialog.ann-look-how { --ann-band: color-mix(in oklch, var(--c-primary) 34%, var(--c-panel)); }
+.ann-look-how .ann-hero { background-image: radial-gradient(circle at 8% -12% in oklch, color-mix(in oklch, var(--c-accent) 30%, transparent) 0 26%, transparent 27%),
+    radial-gradient(circle at 96% 14% in oklch, color-mix(in oklch, var(--c-accent) 22%, transparent) 0 14%, transparent 15%),
+    radial-gradient(circle at 84% 70% in oklch, color-mix(in oklch, var(--c-surface) 45%, transparent) 0 5%, transparent 6%); }
+.ann-look-how .ann-text { font-size: 1.1rem; font-weight: 700; }
+dialog.ann-look-break { --ann-band: color-mix(in oklch, var(--c-accent) 38%, var(--c-panel)); }
+.ann-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); position: relative; }
+.ann-steps::before { content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px; border-left: 3px dashed color-mix(in oklch, var(--c-outline) 22%, transparent); }
+.ann-step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--s3); align-items: center; position: relative;
+  animation: ann-in 0.25s ease-out both; animation-delay: calc(var(--i, 0) * 30ms + 120ms); }
+.ann-step-n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 2px solid color-mix(in oklch, var(--c-outline) 35%, transparent);
+  box-shadow: 0 3px 0 color-mix(in oklch, var(--c-outline) 12%, transparent); font-family: var(--f-title); font-size: 1.25rem;
+  background: color-mix(in oklch, var(--c-accent) 45%, var(--c-surface)); }
+.ann-step:nth-child(even) .ann-step-n { background: color-mix(in oklch, var(--c-primary) 45%, var(--c-surface)); }
+.ann-step-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--s3); align-items: center; min-width: 0;
+  padding: var(--s2) var(--s3); background: var(--c-surface); border: 2px solid color-mix(in oklch, var(--c-outline) 22%, transparent); border-radius: var(--r-card); }
+.ann-step-card .i { grid-row: span 2; color: var(--c-link); }
+.ann-step-text { color: var(--c-muted); font-size: 0.95rem; }
+/* Narrow-column hyphenation (Q-1266, 12 December 2026): see portal.css › .receipt-meta. */
+.ann-step-text { hyphens: auto; }
+@keyframes ann-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ann-step { animation: none; } }
+@media (max-width: 480px) {
+  .ann-hero { gap: var(--s3); padding: var(--s3) calc(var(--s4) + 44px) 0 var(--s4); }
+  .ann-logo { width: 104px; }
+  .ann-banner { justify-content: flex-start; }
+  .ann-banner > .i { display: none; }
+  .ann-banner-close.icon-btn { top: var(--s2); transform: none; }
+  .ann-inner { padding: var(--s3) var(--s4) var(--s4); }
+}
+/* The welcome pop-up (portal/welcome.js): the announcement dialog with the bigger mascot the owner
+ * chose (24 November 2026) — the band holds the logo and the one headline, the headline on its own
+ * line under the logo. The greeting leads the body; one tappable row per place the person's role can
+ * go; more than six rows and the pop-up widens, the rows running in two columns. */
+dialog.welcome-dialog { max-width: min(600px, calc(100vw - 24px)); }
+dialog.welcome-dialog.welcome-wide { max-width: min(760px, calc(100vw - 24px)); }
+.welcome-dialog .ann-logo { width: 200px; max-width: 52%; }
+.welcome-dialog .ann-hero { flex-wrap: wrap; }
+.welcome-dialog .ann-hero h2 { flex: 1 1 100%; }
+.welcome-dialog .ann-inner { gap: var(--s3); }
+.welcome-hi { margin: 0; font-family: var(--f-title); font-size: 1.4rem; text-transform: uppercase; letter-spacing: .01em; }
+.welcome-role, .welcome-leadin { margin: 0; }
+.welcome-list { display: grid; gap: var(--s2); }
+.welcome-wide .welcome-list { grid-template-columns: 1fr 1fr; }
+.welcome-row { display: flex; align-items: center; gap: var(--s3); padding: 8px 16px 8px 8px; background: var(--c-surface);
+  border: 2px solid color-mix(in oklch, var(--c-outline) 22%, transparent); border-radius: 999px; color: var(--c-ink); text-decoration: none; font-weight: 600; }
+.welcome-ic { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--c-ink);
+  border: 2px solid color-mix(in oklch, var(--c-outline) 30%, transparent); background: color-mix(in oklch, var(--c-accent) 45%, var(--c-surface)); }
+.welcome-ic.tone-1 { background: color-mix(in oklch, var(--c-primary) 45%, var(--c-surface)); }
+.welcome-ic.tone-3 { background: color-mix(in oklch, var(--c-primary) 45%, var(--c-surface)); }
+.welcome-wide .welcome-ic { width: 38px; height: 38px; }
+.welcome-label { flex: 1; min-width: 0; }
+.welcome-chev { flex: none; color: var(--c-muted); display: grid; place-items: center; }
+.welcome-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
+.welcome-noshow { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 600; cursor: pointer; }
+.welcome-noshow input { width: 20px; height: 20px; accent-color: var(--c-primary); }
+@media (max-width: 560px) { .welcome-wide .welcome-list { grid-template-columns: 1fr; } }
+
+/* The funding acknowledgment: its own centred line under the footer row, on every page. */
+.footer-funding { text-align: center; }
+
+/* Loading keeps readable status text, a stable footprint and a finite settling effect. */
+.loading-state { display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 0; margin: 0; padding: 18px; border: 2px solid color-mix(in oklch, var(--c-primary) 50%, var(--c-outline)); border-radius: var(--r-card); background: var(--c-surface); color: var(--c-ink); font-size: .95rem; }
+.loading-shape { display: block; width: min(26em, 100%); height: 38px; border-radius: 6px; background: repeating-linear-gradient(to bottom in oklch, color-mix(in oklch, var(--c-primary) 32%, var(--c-surface)) 0 8px, transparent 8px 15px); animation: loading-settle .7s ease-out 1; }
+/* Skeleton blocks inside a page's loading card (the application, onboarding and response pages, the
+ * information pages, the status page): bars at the size of the words, fields and buttons they stand
+ * in for, inside the same sheet the loaded page takes, so the page grows into them instead of jumping.
+ * Decorative only: the status line above them carries the words, and they are aria-hidden. */
+.ld { display: block; border-radius: 6px; background: color-mix(in oklch, var(--c-primary) 25%, var(--c-surface)); animation: loading-settle .7s ease-out 1; }
+.ld-title { height: 34px; width: 55%; margin-top: 18px; }
+.ld-line { height: 14px; width: 100%; margin-top: 10px; }
+.ld-line.short { width: 68%; }
+.ld-field { height: 46px; margin-top: 14px; border-radius: var(--r-card); }
+.ld-btn { height: 48px; width: 190px; margin-top: 18px; border-radius: 999px; }
+.ld-card { height: 120px; margin-top: 16px; border-radius: var(--r-card); }
+.ld-dots { display: flex; gap: 26px; margin-top: 18px; }
+.ld-dots .ld { width: 34px; height: 34px; border-radius: 50%; }
+button[aria-busy="true"]::after { content: ""; display: inline-block; flex: none; width: 14px; height: 14px; margin-left: 8px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: loading-turn .7s ease-out 1; }
+@keyframes loading-settle { from { opacity: .45; } to { opacity: 1; } }
+@keyframes loading-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .loading-shape, .ld, button[aria-busy="true"]::after { animation: none; } }
+
+/* ---- Accessibility settings (the owner, 30 November 2026; lib/a11y.js, shared/a11y-prefs.mjs) ----
+ * Every effect stands behind a class the head script and the panel put on <html>, resolved from
+ * the visitor's saved choices and their system preferences. No class, no change: the site as it
+ * already is stays the default. */
+
+/* Text size: the page is rem-based, so the root size scales the text (100% is --s-base itself). */
+html.a11y-text-125 { font-size: 22.5px; }
+html.a11y-text-150 { font-size: 27px; }
+
+/* Colour theme, dark: a tested set of variables, not a filter. Redesigned 6 December 2026
+ * (the owner: the December set still read as an ugly high-contrast mode, a site that looked
+ * inverted rather than designed for the dark). Three changes carry the redesign. First, the
+ * grounds are the site's own ink navy taken down, not indigo: page, cards and panels step
+ * up in even lifts of lightness, so depth comes from the surfaces themselves. Second, the
+ * brand colours are re-drawn for the dark, as Material and Apple's dark-mode guidance both
+ * direct: the primary blue is lightened and desaturated, the pink deepens to a softer plum,
+ * and text is a soft blue-white, never pure white. Third — the change that did most of the
+ * damage — outlines no longer borrow the text colour: in the light the site's frames are
+ * the ink because the ink is dark, so the token swap lit every 3px frame and press ledge
+ * at full text contrast (nearly 13:1). Frames now read --c-outline, a slate that holds
+ * about 3:1 against the page ground — enough for a boundary to be identified, per WCAG
+ * 1.4.11 — while text keeps its own much higher contrast. Every text pairing still holds
+ * WCAG 2.1 AA, measured the same way as the set it replaces: --c-ink, --c-muted and
+ * --c-link on every ground, --c-button-text on --c-primary, --c-danger and --c-success on
+ * theirs, --c-rule at 3:1 on all three grounds, and the soft shadows drawn in black (a
+ * shadow mixed from the ink colour renders as a pale halo at night). The Higher contrast
+ * set below is untouched in spirit: it pins its own strong outline, because there the
+ * strength is the point. */
+html.a11y-theme-dark {
+  --c-bg: #1d2536; --c-surface: #283144; --c-panel: #333e55; --c-ink: #e9edf5; --c-primary: #87b2cf;
+  --c-accent: #905386; --c-muted: #abb6c8; --c-link: #a5c9ea; --c-button-text: #10151c; --c-focus: #ffd166;
+  --c-danger: #efa198; --c-success: #93cfa9; --c-on-success: #12291c; --c-partial: #eab54f;
+  --c-rule: #7e8cab; --c-warn-bg: #453a1e; --c-crisis-bg: #3d2733;
+  --c-diff-from: #3d2733; --c-diff-to: #1f3129; --c-wave: color-mix(in oklch, var(--c-ink) 40%, transparent);
+  --c-outline: #6b7a94;
+  --shadow-float: 0 1px 2px color-mix(in oklch, #000000 35%, transparent), 0 16px 36px -16px color-mix(in oklch, #000000 60%, transparent);
+  --shadow-overlay: 0 2px 6px color-mix(in oklch, #000000 35%, transparent), 0 32px 70px -24px color-mix(in oklch, #000000 65%, transparent);
+  --shadow-bubble: 0 1px 2px color-mix(in oklch, #000000 40%, transparent);
+}
+html.a11y-theme-dark body { background-image: none; }
+
+/* Dark, continued: the scrims and the remaining ink-mixed soft shadows are drawn in black
+ * too — an ink scrim lightens the page behind a dialog instead of dimming it, leaving the
+ * dialog darker than what surrounds it. Filled pills and marks carry the text colour that
+ * stays readable on their fill at night: the near-black button text on the primary blue and
+ * on the link blue, the soft ink on the plum and on the deepened people tone. The People
+ * section's tone is deepened in the dark set only, so its current-page pill can carry the
+ * ink; the phone tab bar's current tint is deepened the same way. Inside the view tabs the
+ * current link keeps the ink: there it sits on no fill, only its underline bar. */
+html.a11y-theme-dark dialog::backdrop { background: color-mix(in oklch, #000000 62%, transparent); }
+html.a11y-theme-dark .a11y-dialog::backdrop { background: color-mix(in oklch, #000000 55%, transparent); }
+html.a11y-theme-dark dialog.coach.is-centred { background: color-mix(in oklch, #000000 62%, transparent); }
+html.a11y-theme-dark .coach-ring { box-shadow: 0 0 0 4px var(--c-accent), 0 0 0 200vmax color-mix(in oklch, #000000 62%, transparent); }
+html.a11y-theme-dark :is(.editor-toolbar, .tpl-bar, .site-index, .find-save) { box-shadow: 0 6px 16px -10px color-mix(in oklch, #000000 55%, transparent); }
+html.a11y-theme-dark .state-mark { box-shadow: var(--shadow-press), 0 16px 20px -10px color-mix(in oklch, #000000 55%, transparent); }
+html.a11y-theme-dark .btn-file-check { color: var(--c-button-text); }
+html.a11y-theme-dark .sticker-help > .sticker-i { color: var(--c-button-text); }
+html.a11y-theme-dark .tabbar a[aria-current="page"] { color: var(--c-button-text); }
+html.a11y-theme-dark .view-tabs :is(.tab-bar, .tabbar) a[aria-current="page"] { color: var(--c-ink); }
+html.a11y-theme-dark body[data-surface="portal"][data-section="people"] { --sec-tone: color-mix(in oklch, var(--c-success) 30%, var(--c-surface)); }
+html.a11y-theme-dark body[data-surface="portal"]:is([data-section="spills"], [data-section="people"]) :is(.portal-primary, .portal-subnav) a[aria-current="page"] { color: var(--c-ink); }
+@media (max-width: 760px) {
+  html.a11y-theme-dark .portal-tabbar a[aria-current="page"], html.a11y-theme-dark .tab-more.is-here, html.a11y-theme-dark .tab-more[aria-expanded="true"] { background: color-mix(in oklch, var(--sec-tone, var(--c-primary)) 40%, var(--c-surface)); }
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) and (background: color-mix(in oklch, red 50%, blue)) {
+  html.a11y-theme-dark .portal-header { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 14px 34px -18px color-mix(in oklch, #000000 55%, transparent); }
+}
+
+/* Higher contrast, on either theme: stronger text, link and rule colours as one tested set. */
+html.a11y-contrast {
+  --c-ink: #10151c; --c-muted: #2f3a47; --c-link: #0b3d5c; --c-focus: #0b3d5c;
+  --c-bg: #ffffff; --c-panel: #ffffff; --c-rule: #6b7684;
+}
+html.a11y-contrast.a11y-theme-dark {
+  --c-bg: #0a0f16; --c-surface: #16202c; --c-panel: #16202c; --c-ink: #ffffff;
+  --c-muted: #e2e9f0; --c-link: #bde6ff; --c-focus: #ffe08a; --c-rule: #8fa1b5; --c-outline: #8fa1b5;
+}
+
+/* Reduce motion (the panel's choice, or the system's): movement stops, state changes are instant. */
+html.a11y-reduce-motion { scroll-behavior: auto; }
+html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-motion *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+
+/* Comfortable spacing: the WCAG 1.4.12 values themselves (shared/a11y-prefs.mjs › A11Y_SPACING),
+ * so the preset is one the page is required to survive anyway. */
+html.a11y-spacing body { line-height: 1.5; letter-spacing: 0.12em; word-spacing: 0.16em; }
+html.a11y-spacing :is(p, li, dd, td, .help, label) { line-height: 1.5; }
+
+/* Underline all links: colour is never the only sign a link is a link. The Safety Exit keeps
+ * its own pinned look; it underlines on hover already. */
+html.a11y-underline a:not(.safety-exit) { text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* The focus outline's pre-paint bridge: the head script can only reach <html>, so the generic
+ * drawn box also stands behind html.a11y-focus; lib/a11y.js mirrors the choice onto
+ * body.focus-outline-on, behind which every per-element box rule in the stylesheets stands. */
+html.a11y-focus :focus-visible { outline: 3px solid var(--c-focus); outline-offset: 3px; border-radius: 6px; }
+
+/* Forced colours (Windows High Contrast, Q-1298): when the system forces its own palette the
+ * theme tokens no longer decide what anything looks like, so interactive surfaces name the
+ * system colours directly — canvas for surfaces, ButtonFace/ButtonText for controls,
+ * LinkText for links, Highlight for the selected or current thing, GrayText for what is
+ * disabled. Nothing outside this block changes: with forced colours off, none of these
+ * rules exist and the rendering is exactly the theme's. */
+@media (forced-colors: active) {
+  body, dialog, .popover, .a11y-dialog { background-color: Canvas; color: CanvasText; }
+  .btn, button, .safety-exit, .a11y-fab, .segmented-btn, .pill-choice, .a11y-choice {
+    forced-color-adjust: auto; background-color: ButtonFace; color: ButtonText; border-color: ButtonText; box-shadow: none; }
+  .btn-primary, .btn-accent, .btn-file-check { background-color: ButtonFace; color: ButtonText; }
+  a { color: LinkText; }
+  input, select, textarea { forced-color-adjust: auto; background-color: Canvas; color: CanvasText; border-color: CanvasText; }
+  input[type="checkbox"], input[type="radio"] { accent-color: Highlight; }
+  :is(.btn, button, .segmented-btn, .pill-choice):is(:disabled, [aria-disabled="true"]), input:disabled, select:disabled, textarea:disabled {
+    color: GrayText; border-color: GrayText; }
+  :is(a, .btn, .segmented-btn, .pill-choice)[aria-current="page"], .segmented-btn[aria-pressed="true"],
+  .pill-choice:has(input:checked) { background-color: Highlight; color: HighlightText; border-color: Highlight; }
+  :focus-visible { outline-color: Highlight; }
+  ::selection { background-color: Highlight; color: HighlightText; }
+}
+
+/* The floating accessibility button: far bottom LEFT, the corner the Safety Exit does not use
+ * (it owns the bottom right, base.css above). While the editing bar is open the Safety Exit
+ * waits in the bottom left instead, so the button rides above it then; on the portal at phone
+ * width the tab bar owns the bottom edge, so the button rides above it, exactly as the Safety
+ * Exit does. The button is never kept on top of a pop-up (lib/on-top.js): a modal dialog makes
+ * it inert like everything else outside the dialog, and the Safety Exit alone moves inside. */
+.a11y-fab { position: fixed; bottom: max(20px, env(safe-area-inset-bottom, 0px)); left: max(12px, env(safe-area-inset-left, 0px)); z-index: 940;
+  display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0;
+  border-radius: 50%; border: var(--b-width) solid var(--c-outline); background: var(--c-surface); color: var(--c-link);
+  cursor: pointer; box-shadow: var(--shadow-float); }
+.a11y-fab:hover { background: var(--c-panel); }
+.a11y-fab:active { transform: translateY(1px); }
+body.edit-on .a11y-fab { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 760px) {
+  body.signed-in[data-surface="portal"] .a11y-fab { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  /* In edit mode the Safety Exit waits in this corner at that same 86px line (base.css above),
+   * so the button rides above it instead of under it (accessibility audit F-7, Q-1206). */
+  body.edit-on.signed-in[data-surface="portal"] .a11y-fab { bottom: calc(126px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* The panel: a modal dialog on the native element (lib/dom.js › openDialog carries the focus
+ * behaviour), sized to stay usable at 200% zoom and on a phone. */
+.a11y-dialog { width: min(30rem, calc(100vw - 32px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow: auto;
+  border: var(--b-width) solid var(--c-outline); border-radius: var(--r-card); background: var(--c-surface); color: var(--c-ink);
+  padding: var(--s4); box-shadow: var(--shadow-overlay); }
+.a11y-dialog::backdrop { background: color-mix(in oklch, var(--c-ink) 45%, transparent); }
+.a11y-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s3); }
+.a11y-head h2 { margin: 0; }
+.a11y-close { font-size: 1.4rem; line-height: 1; min-width: 44px; min-height: 44px; }
+.a11y-group { border: 0; margin: 0 0 var(--s4); padding: 0; display: grid; gap: var(--s2); }
+.a11y-group legend { font-weight: 700; margin-bottom: var(--s2); padding: 0; }
+.a11y-choice { display: flex; align-items: center; gap: var(--s2); min-height: 44px; padding: var(--s1) var(--s2);
+  border: 1px solid var(--c-rule); border-radius: 12px; cursor: pointer; }
+.a11y-choice input { width: 20px; height: 20px; flex: none; accent-color: var(--c-link); }
+.a11y-reset { margin-top: var(--s2); }
+.a11y-status { margin: var(--s3) 0 0; color: var(--c-muted); }
+.a11y-links { margin: var(--s3) 0 0; }

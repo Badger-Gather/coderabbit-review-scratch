@@ -1,0 +1,1779 @@
+/* Portal shell and shared portal patterns. */
+
+/* ---- colour (the owner, 16 October 2026: "some of the waves and more color of pop to appear in the portal as well …
+ * without disturbing functiaonlity or readaiblity"; then "The color band relative to the heading … doesn't seem to be
+ * intentional enough … Also think about the contrast between the color of the band and the color of the text").
+ * Each section has its own colour from the theme (shell.js › markChrome sets body[data-section]). Every page opens on a
+ * band of it, like the information pages' heading: the section's mark (its icon in a white circle) and the page's
+ * title on the band, a set space under them, then the pop-ups' wave, and the page itself starts below the wave, so no
+ * words ever sit on the wave. Everything on the band is ink, or the muted ink at least, on a tint at 40%: 8:1 and
+ * more for ink, 5:1 for muted, in all four colours. The header has a faint wash of it; the current place in the
+ * navigation is filled with it. Signed out (the sign-in card has its own band) there is none. ---- */
+body[data-surface="portal"] { --sec-tone: var(--c-primary); --sec-ring: var(--c-accent); --band-pad: 18px; --band-wave: clamp(22px, 2.4vw, 34px); }
+body[data-surface="portal"][data-section="spills"] { --sec-tone: var(--c-accent); --sec-ring: var(--c-primary); }
+body[data-surface="portal"][data-section="people"] { --sec-tone: color-mix(in oklch, var(--c-success) 45%, var(--c-surface)); --sec-ring: var(--c-accent); }
+body[data-surface="portal"][data-section="more"] { --sec-tone: color-mix(in oklch, var(--c-accent) 50%, var(--c-primary)); --sec-ring: var(--c-primary); }
+/* Behind everything (z-index -1 under the page's own boxes), from under the header to --band-pad below the heading
+ * (ui.js › fitBand); two soft circles of the other colour rise from under the header at either end. */
+.portal-band { --wave-band: color-mix(in oklch, var(--sec-tone) 40%, var(--c-surface)); --wave-under: var(--c-bg);
+  position: absolute; left: 0; right: 0; z-index: -1; height: var(--band-h, 96px); pointer-events: none;
+  background-color: var(--wave-band);
+  background-image: radial-gradient(circle at 2.5% 0 in oklch, color-mix(in oklch, var(--sec-ring) 26%, transparent) 0 40px, transparent 41px),
+    radial-gradient(circle at 97% 0 in oklch, color-mix(in oklch, var(--sec-ring) 22%, transparent) 0 58px, transparent 59px);
+  transition: background-color 0.3s ease; }
+body:not(.signed-in) .portal-band { display: none; }
+.portal-wave { --wave-h: var(--band-wave); position: absolute; top: 100%; left: 0; margin-top: -1px; }
+/* The heading on the band: the mark, then the title; the page starts under the wave. */
+body.signed-in .portal-main > :is(h1, .title-row) { margin-bottom: calc(var(--band-pad) + var(--band-wave) + var(--s3)); }
+body.signed-in .portal-main > .title-row { align-items: center; }
+body.signed-in .portal-main > .title-row > h1 { margin-bottom: 0; }
+/* The page's views on the band, straight under the title (menus.js › tabsMore): the title keeps a little room, the
+ * views take the room above the wave. Words with an ink bar under the one you're on, a faint line under them all; the
+ * section's places above are the filled pills, so the three levels read as three different things. */
+body.signed-in .portal-main > :is(h1, .title-row):has(+ .view-tabs) { margin-bottom: var(--s3); }
+body.signed-in .portal-main > .view-tabs { margin-bottom: calc(var(--band-pad) + var(--band-wave) + var(--s3)); }
+.view-tabs { align-items: flex-end; gap: var(--s2) var(--s1); border-bottom: 2px solid color-mix(in oklch, var(--c-outline) 16%, transparent); }
+.view-tabs.tabs-row > :is(.tab-bar, .tabbar) { margin: 0 0 -2px; overflow-x: auto; scrollbar-width: thin; }
+.view-tabs :is(.tab-bar, .tabbar) ul { flex-wrap: nowrap; gap: 2px; }
+.view-tabs :is(.tab-bar, .tabbar) a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px 10px; border: 0; border-radius: 10px 10px 0 0;
+  background: none; color: var(--c-ink); font-weight: 700; font-size: 1.02rem; }
+.view-tabs :is(.tab-bar, .tabbar) a::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: transparent; }
+.view-tabs :is(.tab-bar, .tabbar) a:hover { background: color-mix(in oklch, var(--c-surface) 45%, transparent); }
+.view-tabs :is(.tab-bar, .tabbar) a:hover::after { background: color-mix(in oklch, var(--c-ink) 28%, transparent); }
+.view-tabs :is(.tab-bar, .tabbar) a[aria-current="page"] { background: none; }
+.view-tabs :is(.tab-bar, .tabbar) a[aria-current="page"]::after { background: var(--c-ink); }
+.view-tabs > .page-menu-wrap { align-self: center; margin-bottom: 2px; }
+.view-tabs > .page-menu-wrap .tool-btn.menu-btn { border-color: transparent; background: none; }
+.view-tabs > .page-menu-wrap .tool-btn.menu-btn:hover { border-color: color-mix(in oklch, var(--c-outline) 40%, transparent); }
+.view-tabs-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s2); margin-left: auto; padding-bottom: 6px; min-width: 0; }
+/* Send Reminders at the strip's right edge, the button alone (reminders.js › reminderBulk). */
+.view-tabs-tools > .reminder-bulk { margin: 0; }
+.view-tabs-tools .reminder-bulk-btn, .view-tabs-tools .mail-templates-link { min-height: 44px; padding: 6px 18px; }
+/* On a phone the tabs take the first line; the ⋯ follows the tools on the right of the second, not alone on the left. */
+@media (max-width: 600px) { .view-tabs > .page-menu-wrap:has(+ .view-tabs-tools) { order: 3; } }
+/* A button at the far end of the heading (people.js: Send Reminders): on a phone it takes its own line under it. */
+.title-tools > .reminder-bulk { display: flex; align-items: center; }
+@media (max-width: 600px) { body.signed-in .portal-main > .title-row:has(.reminder-bulk) { flex-wrap: wrap; } }
+/* The same for a person's name with the Training Override button beside it (applicants.js, membership.js):
+ * on a phone the button and the gear take their own line under the name, instead of leaving the name a
+ * sliver of the row to break mid-word in. */
+@media (max-width: 600px) { body.signed-in .portal-main > .title-row:has(.training-override-btn) { flex-wrap: wrap; } }
+.portal-main h1#page-title { display: flex; align-items: center; gap: var(--s3); }
+/* Raised a little: Lazy Dog's capitals sit high in their line, and the circle's shadow weighs it down. */
+.page-mark { position: relative; top: -3px; display: inline-grid; place-items: center; width: 50px; height: 50px; flex: none; border-radius: 50%; color: var(--c-ink);
+  background: var(--c-surface); border: 2px solid var(--c-outline); box-shadow: var(--shadow-press); }
+@media (max-width: 760px) { .page-mark { width: 42px; height: 42px; } .page-mark svg { width: 22px; height: 22px; } }
+.wave .wave-fill, .wave .wave-back { transition: fill 0.3s ease; }
+
+/* ---- the frame (shell.js): brand, three places to go, tools (search, updates, More, account) ---- */
+.portal-header { background: color-mix(in oklch, var(--sec-tone, var(--c-primary)) 9%, var(--c-surface)); border-bottom: var(--b-width) solid var(--c-outline); position: sticky; top: 0; z-index: 30; }
+/* Whatever takes focus or is scrolled to stops clear of the sticky header (and, on a phone, of the tab bar), so it is
+ * never hidden under them (WCAG 2.2, 2.4.11 Focus Not Obscured). */
+html:has(> body.signed-in[data-surface="portal"]) { scroll-padding-top: 92px; }
+.portal-header-inner { position: relative; max-width: 1180px; margin: 0 auto; padding: 8px 18px; display: flex; align-items: center; gap: var(--s2) var(--s4); }
+.portal-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--c-ink); font-size: 1.7rem; flex: none; min-height: 44px; }
+.portal-brand > :is(img, .logo-stage) { display: block; width: 84px; height: auto; }
+/* The three places keep their full width; the search is what gives way (narrower, then an icon). */
+.portal-primary { flex: none; }
+.portal-primary ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
+.portal-primary li { margin: 0; }
+.portal-primary a { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px 6px 12px; border-radius: 999px;
+  text-decoration: none; color: var(--c-ink); font-weight: 700; border: 2px solid transparent; white-space: nowrap; }
+.portal-primary a:hover { border-color: color-mix(in oklch, var(--c-outline) 40%, transparent); }
+.portal-primary a[aria-current="page"] { background: var(--sec-tone, var(--c-primary)); border-color: var(--c-outline); color: var(--c-button-text); }
+/* Counts of work to do ride in the urgent red with a white number — the same pairing the urgent variant always carried: the pink fill read poorly at this size and an ink badge did not read as urgent (the owner, 4 December 2026). The number clears 7.4:1 on the red in the light theme and 5.6:1 in the dark theme, where the red lightens and the number rides in the surface tone, as the urgent variant measured it. The bell keeps its own pink count (.bell-count). */
+.nav-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--c-danger); color: var(--c-surface);
+  border: 1.5px solid var(--c-outline); font-size: 0.76rem; font-weight: 700; line-height: 1; }
+.nav-count.is-urgent { background: var(--c-danger); color: var(--c-surface); }
+.portal-tools { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex: 1 1 auto; min-width: 0; margin-left: auto; }
+.portal-user { display: flex; align-items: center; gap: 12px; flex: none; }
+.portal-user:empty { display: none; }
+.tool { position: relative; }
+.tool-btn { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid transparent;
+  background: none; color: var(--c-ink); cursor: pointer; flex: none; }
+.tool-btn:hover { border-color: color-mix(in oklch, var(--c-outline) 40%, transparent); }
+.tool-btn[aria-expanded="true"] { background: color-mix(in oklch, var(--sec-tone, var(--c-primary)) 40%, var(--c-surface)); border-color: var(--c-outline); }
+.tool-btn-small { width: 44px; height: 44px; }
+.bell-count { position: absolute; top: -2px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--c-accent); color: var(--c-ink);
+  border: 2px solid var(--c-outline); font-size: 0.72rem; font-weight: 700; line-height: 16px; text-align: center; }
+.account-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 3px 3px 3px 3px; border-radius: 999px; border: 2px solid transparent;
+  background: none; color: var(--c-ink); font: inherit; cursor: pointer; }
+.account-btn:hover { border-color: color-mix(in oklch, var(--c-outline) 40%, transparent); }
+.account-btn[aria-expanded="true"] { border-color: var(--c-outline); background: var(--c-panel); }
+.account-btn .chip { margin-right: 6px; }
+.account-chip { max-width: 12em; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+.avatar { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c-accent); border: 2px solid var(--c-outline);
+  font-weight: 700; font-size: 0.86rem; letter-spacing: 0.02em; flex: none; }
+.avatar-lg { width: 48px; height: 48px; font-size: 1.05rem; }
+.avatar-sm { width: 30px; height: 30px; font-size: 0.74rem; border-width: 1.5px; }
+.avatar-xl { width: 76px; height: 76px; font-size: 1.5rem; box-shadow: var(--shadow-press); }
+/* A Connect profile photo covers the initials once it arrives (portal/photos.js); the initials stay under it. */
+.avatar { position: relative; overflow: hidden; }
+.avatar > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+/* Your Account's header card (app.js › renderAccount; photo-upload.js): your photo in a tight head
+ * band with Change Photo as a pencil button over its corner, who you are beside it, and below it the
+ * status row set in a panel of its own — availability on the left, readiness progress and the away
+ * summary on the right. Stacked on a phone. (The owner's chosen design, 22 November 2026.) */
+.acct-head { display: flex; align-items: flex-start; gap: var(--s4); flex-wrap: wrap; }
+.photo-own-face { position: relative; flex: none; }
+.acct-head .avatar-xl { width: 96px; height: 96px; font-size: 1.9rem; }
+.photo-edit { position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border-radius: 50%; border: 2px solid var(--c-outline); background: var(--c-surface); color: var(--c-ink); cursor: pointer; box-shadow: var(--shadow-press); }
+.photo-edit:hover { background: var(--c-panel); }
+.acct-info { flex: 1 1 260px; min-width: 0; }
+.acct-name { font-size: 1.4rem; margin: 0 0 var(--s2); }
+.photo-own-tools .btn-row:empty { display: none; }
+.photo-own-tools > .help { margin: var(--s2) 0 0; }
+.acct-status { display: flex; gap: var(--s5); margin-top: var(--s4); padding: var(--s4);
+  background: var(--c-panel); border: 2px solid color-mix(in oklch, var(--c-outline) 14%, transparent); border-radius: 14px; }
+.acct-cell { flex: 1 1 0; min-width: 0; }
+.acct-away { margin-top: var(--s3); }
+.acct-away:empty { display: none; }
+.acct-away-label { margin: 0 0 var(--s1); }
+.acct-away-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: 0 0 var(--s1); }
+@media (max-width: 720px) { .acct-status { flex-direction: column; gap: var(--s4); } }
+@media (max-width: 480px) { .acct-head .avatar-xl { width: 88px; height: 88px; font-size: 1.7rem; } }
+/* Leadership Opportunities (advancement.js): the two position cards side by side, each a
+ * card of its own, stacking on a narrow screen. A card for a position the viewer cannot
+ * take — the Associate Director card for someone who is not a Coordinator —
+ * stands greyed out (the is-ineligible class, set by the card itself).
+ * The card follows the Today task cards' shape (.task-card / .task-meta): the text in a
+ * main column (.adv-main), every fact in one status line (.adv-status), and the actions
+ * in their own column beside the text (.adv-actions), centred the way a task card
+ * centres its actions, instead of a button row of their own underneath — the compact
+ * form the owner asked for on 6 December 2026 ("Too many lines of text, compact it").
+ * On a narrow screen the cards stack and the actions drop under the text in a row,
+ * again as the task cards do. */
+.adv-positions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); align-items: start; }
+.adv-position { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s2) var(--s4);
+  background: var(--c-surface); border: var(--b-width) solid var(--c-outline); border-radius: var(--r-card); padding: var(--s4); }
+.adv-main { min-width: 0; }
+.adv-main > :first-child { margin-top: 0; }
+.adv-main > :last-child { margin-bottom: 0; }
+.adv-main h3 { margin: 0 0 var(--s2); }
+.adv-desc { margin-bottom: var(--s2); }
+.adv-desc p { margin: 0 0 var(--s2); }
+.adv-desc p:last-child { margin-bottom: 0; }
+.adv-status { margin: 0; font-size: 0.9rem; color: var(--c-muted); }
+.adv-standing { color: var(--c-ink); font-weight: 600; }
+.adv-onboard-head { margin: var(--s3) 0 var(--s1); }
+.adv-actions { display: flex; flex-direction: column; gap: var(--s2); }
+.adv-actions:empty { display: none; }
+.adv-position.is-ineligible { opacity: .55; filter: grayscale(.45); }
+/* The interest button is the primary pill; while interest stands it stands pressed —
+ * the inset ink ring the portal's other pressed buttons use (base.css's segmented
+ * buttons), so the pill itself shows the state the checkbox used to carry. */
+.adv-interest[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--c-outline); }
+@media (max-width: 720px) {
+  .adv-positions { grid-template-columns: 1fr; }
+  .adv-position { grid-template-columns: minmax(0, 1fr); }
+  .adv-actions { flex-direction: row; flex-wrap: wrap; }
+}
+/* The leadership application's own column (advancement.js > applyColumn): the public
+ * application's measure, so the application reads as one centred panel. */
+.adv-apply { max-width: var(--w-max); margin-inline: auto; }
+.adv-group-head { font-family: var(--f-body); text-transform: none; letter-spacing: normal; font-weight: 700; font-size: 1.02rem; margin: var(--s4) 0 var(--s1); }
+.adv-date { white-space: nowrap; }
+/* The review list's card (advancement.js › .adv-review): inside the panel the filters
+ * row holds one line — the two filters and Compare never wrap to a second row (the
+ * one-line row rule) — and the grouped tables give up their page-level bottom margin,
+ * the card's own padding doing that work; a group's heading carries the separation
+ * between groups instead. */
+.adv-review .btn-row { flex-wrap: nowrap; }
+.adv-review .btn-row select { min-width: 0; }
+.adv-review .table-wrap { margin-bottom: 0; }
+.adv-review .adv-group-head { margin-top: var(--s3); }
+/* The cropper (photo-upload.js): the picture behind a fixed square window, dragged to reposition, the slider to zoom
+ * — the cropper Connect has, in SPILL dress. The frame is the edge of the window: what is inside it is the photo. */
+.crop-stage { position: relative; margin: 0 auto var(--s3); background: var(--c-bg); border-radius: 14px; overflow: hidden; max-width: 100%; }
+.crop-stage canvas { display: block; cursor: grab; touch-action: none; max-width: 100%; height: auto; }
+.crop-stage canvas:active { cursor: grabbing; }
+.crop-frame { position: absolute; inset: 0; border: 2px solid rgba(255, 255, 255, 0.9); border-radius: 14px; pointer-events: none;
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--c-outline) 25%, transparent) inset; }
+.crop-zoom { display: block; font-weight: 700; margin-bottom: 4px; }
+.crop-zoom-input { width: 100%; margin-bottom: var(--s3); accent-color: var(--c-link); min-height: 24px; }
+.person-cell { display: inline-flex; align-items: center; gap: var(--s2); min-width: 0; }
+
+/* the page is on its way: a word if it takes a while (the moving line under the header was dropped 14 November 2026 — Nicholas, curved-bars ruling B2) */
+.load-status { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); margin: 0; padding: 4px 14px; border-radius: 999px;
+  background: var(--c-ink); color: var(--c-surface); font-size: 0.88rem; font-weight: 700; max-width: calc(100vw - 32px); white-space: normal; text-align: center; }
+/* the page being left fades a little if the next takes a moment; a move within the same page (ui.js › arrive, quiet)
+   doesn't fade at all */
+body.is-loading #main[aria-busy="true"]:not([data-quiet]) { opacity: 0.78; cursor: progress; transition: opacity 0.2s ease 0.3s; }
+body.is-loading #main[data-quiet] { cursor: progress; }
+.page-skeleton .sk { display: block; border-radius: 14px; margin-bottom: var(--s3);
+  background: linear-gradient(90deg in oklch, color-mix(in oklch, var(--c-ink) 7%, transparent) 0%, color-mix(in oklch, var(--c-ink) 13%, transparent) 50%, color-mix(in oklch, var(--c-ink) 7%, transparent) 100%);
+  background-size: 200% 100%; animation: sk-shimmer 1.4s ease-in-out infinite; }
+/* A page skeleton mirrors the shape the portal's pages actually take: the heading, a lead line, then
+ * task cards — the unit Today, the case queue, Supporters and My Forms are built from (work-ui.js >
+ * taskCard: a 42px round mark, a title line over a meta line, an action at the right, in a bordered
+ * card) — at that card's own size, so the page that arrives takes the skeleton's place without moving. */
+.sk-title { height: 44px; width: 38%; }
+.sk-line { height: 18px; width: 46%; }
+.sk-task { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); margin-bottom: var(--s3);
+  background: var(--c-surface); border: 2px solid color-mix(in oklch, var(--c-outline) 16%, transparent); border-radius: 16px; }
+.sk-task .sk { margin-bottom: 0; }
+.page-skeleton .sk-dot { width: 42px; height: 42px; border-radius: 50%; flex: none; }
+.sk-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 6px; }
+.sk-t { height: 18px; width: 42%; }
+.sk-m { height: 14px; width: 64%; }
+.page-skeleton .sk-btn { width: 104px; height: 40px; border-radius: 999px; flex: none; }
+/* The sign-in page is a narrow centred column, so its skeleton is one too: a back pill, the card
+ * (picture band, heading, two lines, the button) and the panel under it, at their own sizes. */
+.page-skeleton.is-signin { max-width: 440px; margin: 0 auto; }
+.page-skeleton .sk-pill-c { width: 190px; height: 42px; border-radius: 999px; margin-left: auto; margin-right: auto; }
+.sk-panel { padding: var(--s4); margin-bottom: var(--s3); background: var(--c-surface);
+  border: 2px solid color-mix(in oklch, var(--c-outline) 16%, transparent); border-radius: 16px; }
+.sk-hero { height: 180px; }
+.sk-head { height: 30px; width: 52%; margin-left: auto; margin-right: auto; }
+.sk-txt { height: 16px; width: 82%; margin-left: auto; margin-right: auto; }
+.sk-txt2 { height: 16px; width: 64%; margin-left: auto; margin-right: auto; }
+.page-skeleton .sk-bigbtn { height: 64px; border-radius: 999px; }
+.sk-head-l { height: 24px; width: 58%; }
+.sk-txt-l { height: 16px; width: 88%; }
+.page-skeleton .sk-btn-l { height: 48px; border-radius: 999px; }
+/* a skeleton is the new page on its way, so it isn't dimmed like a page being left */
+body.is-loading #main[aria-busy="true"]:has(> .page-skeleton) { opacity: 1; }
+/* the new page comes up from faint, never from blank, and doesn't move */
+#main.page-enter { animation: page-enter 0.18s ease-out; }
+@keyframes page-enter { from { opacity: 0.55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #main.page-enter { animation: none; } .page-skeleton .sk { animation: none; } }
+@keyframes sk-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* the pages within a section (SPILLs: Queue, Replies, Leadership…), under the header */
+.portal-subnav { max-width: 1180px; margin: var(--s4) auto 0; padding: 0 18px; }
+.portal-subnav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 3px; width: fit-content; max-width: 100%; overflow-x: auto;
+  background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: 999px; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent); }
+.portal-subnav li { margin: 0; }
+.portal-subnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 16px; border-radius: 999px; font-weight: 700; color: var(--c-muted); text-decoration: none; white-space: nowrap; }
+.portal-subnav a:hover { background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); color: var(--c-ink); }
+/* Treatment 1 geometry (ruled 4 December 2026), but the current place keeps the section
+ * tone it had before the rollout — Nicholas ruled the green stays on this pill, so the fill
+ * and its words are the pre-rollout pair, under the same inset ink ring. */
+.portal-subnav a[aria-current="page"] { background: var(--sec-tone, var(--c-primary)); color: var(--c-button-text); box-shadow: inset 0 0 0 2px var(--c-outline); }
+/* The places tucked behind ⋯ (shell.js › markChrome): the button just after the pill, its list under it. */
+.portal-subnav:not([hidden]) { display: flex; align-items: center; gap: 6px; }
+.portal-subnav ul { min-width: 0; position: relative; }   /* holds a count's screen-reader words inside the scrolling pill */
+.portal-subnav .page-menu-wrap { flex: none; }
+/* The ⋯ panel's list is not the bar: the bar's shared pill outline comes off the list, and each tucked
+ * place stands as its own pill — the look the lone Overview pill had — stacked with a clear gap
+ * between them, so two places never read as one big pill holding both names. Each name keeps its full width. */
+.portal-subnav .menu-panel ul { flex-direction: column; flex-wrap: nowrap; gap: 8px; width: auto; padding: 0;
+  overflow-x: visible; background: none; border: 0; border-radius: 0; }
+.portal-subnav .menu-panel a { background: var(--c-surface); border: 2px solid var(--c-outline); }
+.portal-subnav .menu-panel a:hover { background: color-mix(in oklch, var(--sec-tone, var(--c-primary)) 22%, var(--c-surface)); }
+.portal-subnav .menu-panel a[aria-current="page"] { background: var(--sec-tone, var(--c-primary)); }
+/* On a phone the pill row wraps instead of scrolling sideways, so every place in the section is visible
+ * at once (placement audit Finding 2, ruled 16 November 2026): at 390px the SPILLs row measured 624px
+ * wide in a 350px strip, and "Match Topics to Resources" began off-screen. The radius drops to 24px,
+ * the same rendered radius as the one-row pill (its 48px height caps 999px at 24px), so a wrapped
+ * two-row row reads as a rounded panel rather than a stretched pill. Wider windows are untouched. */
+@media (max-width: 760px) {
+  .portal-subnav ul { flex-wrap: wrap; overflow-x: visible; border-radius: 24px; }
+  .portal-subnav li { flex: none; }
+}
+/* A count beside a place or a view (shell.js › countBadge): trainees waiting for a practice SPILL, responses to review. */
+:is(.portal-subnav, .view-tabs, .empty-note) .nav-count { margin-left: 8px; }
+
+/* a task opened from Today: back to the list, where it sits in it, and the next one */
+.task-strip { max-width: 1180px; margin: var(--s3) auto 0; padding: 0 18px; }
+.task-strip:empty { display: none; }
+.task-trail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: 6px 6px 6px 8px; background: var(--c-panel);
+  border: 2px solid var(--c-outline); border-radius: 999px; }
+.trail-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px; border-radius: 999px; font-weight: 700; color: var(--c-ink); text-decoration: none; }
+.trail-back:hover { background: var(--c-surface); }
+.trail-title { flex: 1 1 14em; min-width: 0; display: flex; align-items: center; gap: var(--s2); }
+.trail-name { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trail-pos { color: var(--c-muted); font-size: 0.88rem; white-space: nowrap; }
+.trail-done { display: inline-flex; align-items: center; gap: 4px; color: var(--c-success); font-weight: 700; white-space: nowrap; }
+
+/* pop-up panels from the header: updates, More, the account */
+.popover { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px); overflow: auto;
+  background: var(--c-panel); color: var(--c-ink); border: 2px solid var(--c-outline); border-radius: var(--r-card); padding: var(--s3); box-shadow: var(--shadow-overlay); text-align: left; }
+body.focus-outline-on .popover:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.popover-head { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s2); }
+.popover-head h2 { margin: 0 auto 0 4px; font-size: 1.15rem; }
+.popover-foot { margin: var(--s2) 0 0; padding-top: var(--s2); border-top: 1px solid color-mix(in oklch, var(--c-outline) 18%, transparent); }
+/* The assignments table's time popovers (coordinator.js › timeLine): the shared panel, placed by
+ * the press that opens it — fixed, at the line's own place on screen, its width its content's —
+ * so the table's sideways-scroll box never clips it, not even on the table's last row. A moment's
+ * name over its exact time. */
+.popover.time-pop { position: fixed; right: auto; z-index: 80; width: max-content; max-width: min(380px, calc(100vw - 24px)); }
+.time-pop-name { margin: 0 0 var(--s1); font-weight: 700; }
+.time-pop-when { margin: 0; }
+/* The pop-up an email link opens (portal/mail-copy.js): the portal panel's skin — cream paper, ink rule, the
+ * soft shadow base.css keeps for what floats — with the link blue on the action that opens a mail program. */
+.mail-copy-pop { position: fixed; z-index: 80; width: min(300px, calc(100vw - 24px)); background: var(--c-panel); color: var(--c-ink);
+  border: var(--b-width) solid var(--c-outline); border-radius: var(--r-card); box-shadow: var(--shadow-float); padding: var(--s3); text-align: left; }
+.mail-copy-pop:focus { outline: none; }
+body.focus-outline-on .mail-copy-pop:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.mail-copy-note { display: flex; align-items: center; gap: var(--s2); margin: 0 var(--s5) var(--s1) 0; font-weight: 700; }
+.mail-copy-icon { display: inline-flex; flex: none; color: var(--c-success); }
+.mail-copy-pop.is-manual .mail-copy-icon { color: var(--c-link); }
+.mail-copy-addr { margin: 0 0 var(--s3); overflow-wrap: anywhere; }
+.mail-copy-addr-input { width: 100%; margin: 0 0 var(--s3); padding: 6px 10px; font: inherit; color: var(--c-ink); background: var(--c-surface);
+  border: 2px solid color-mix(in oklch, var(--c-outline) 40%, transparent); border-radius: 10px; }
+.mail-copy-row { display: flex; gap: var(--s2); }
+.mail-copy-row .btn { flex: none; width: 44px; height: 44px; padding: 0; }
+.mail-copy-open { background: var(--c-link); color: var(--c-on-success); }
+.mail-copy-copy { background: transparent; color: var(--c-ink); }
+.mail-copy-x { position: absolute; top: 8px; right: 8px; }
+.menu-panel { width: min(300px, calc(100vw - 24px)); padding: var(--s2); }
+.menu-panel ul { list-style: none; margin: 0; padding: 0; }
+.menu-panel li { margin: 0; }
+.menu-head { margin: var(--s2) 10px 2px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
+.menu-head:first-child { margin-top: 4px; }
+/* The More menu's search row (shell.js): a phone only — at that width the menu is the phone's menu and the
+ * header's search field has stepped back to an icon; wider, the row would duplicate the header's search. */
+.menu-search { display: none; }
+.menu-search + .menu-head { margin-top: 4px; }   /* the head keeps its first-row spacing behind the hidden row */
+/* Menu items sit in the menu-panel variant of the popover above, whose padding is --s2, so their
+ * radius is the concentric derivation (base.css › --r-nested-s2): the popover's card radius minus
+ * that padding — 10px at the default theme, not a fixed step of their own. */
+.menu-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: var(--r-nested-s2); border: 0; background: none;
+  font: inherit; color: var(--c-ink); text-decoration: none; text-align: left; cursor: pointer; transition: transform 0.12s ease; }
+.menu-item:active { transform: translateY(1px); }
+.menu-item:hover, .menu-item:focus-visible { background: color-mix(in oklch, var(--c-primary) 28%, var(--c-surface)); }
+.account-who { display: flex; align-items: center; gap: var(--s3); padding: var(--s2) 10px var(--s3); margin-bottom: var(--s1); border-bottom: 1px solid color-mix(in oklch, var(--c-outline) 18%, transparent); }
+.account-name { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+/* The fit measurement (shell.js, fitName): held on one line so its true width can be read. */
+.account-name-fit { white-space: nowrap; overflow-wrap: normal; }
+/* A too-long address, split at its @ (shell.js, fitName): one line each side of where the @ stood. */
+.account-name-line { display: block; overflow-wrap: anywhere; }
+.account-who > div { min-width: 0; flex: 1 1 auto; }
+.account-roles { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 0; }
+/* A long role ("Associate Director of Badger SPILL Recruitment…") wraps inside its chip instead of being cut off. */
+.account-roles .chip { white-space: normal; max-width: 100%; overflow-wrap: anywhere; line-height: 1.3; padding-block: 2px; }
+.updates-panel { width: min(420px, calc(100vw - 24px)); }
+.updates-body { min-height: 60px; }
+.updates-summary { margin: 0 4px var(--s2); font-size: 0.9rem; }
+.sum-unread { font-weight: 700; }
+.updates-list { list-style: none; margin: 0; padding: 0; }
+.update { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: var(--s2); align-items: start; margin: 0; padding: 10px 4px;
+  border-top: 1px solid color-mix(in oklch, var(--c-outline) 14%, transparent); }
+.update-dot { width: 10px; height: 10px; margin-top: 8px; border-radius: 50%; }
+.update.is-unread .update-dot { background: var(--c-accent); box-shadow: 0 0 0 2px var(--c-outline); }
+.update-open { font-weight: 700; color: var(--c-link); overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
+.update:not(.is-unread) .update-open { font-weight: 400; }
+.update.is-resolved .update-open { color: var(--c-muted); }
+.update-meta { display: flex; flex-wrap: wrap; gap: 0 10px; margin: 2px 0 0; font-size: 0.84rem; color: var(--c-muted); }
+/* The panel's foot is one row (shell.js): the list's two show lines on the left — the rest of the open
+ * updates first, then the finished items — and the way back to Today on the right. The row's buttons
+ * sit a step smaller and tighter than the panel's own, so the whole row holds on one line at the
+ * panel's width; a narrow screen wraps the row rather than overflowing it. */
+.updates-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s2) var(--s1); }
+.updates-foot-shows { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s1) var(--s2); }
+.updates-foot .btn-small { padding-inline: .6em; font-size: .85rem; }
+.updates-foot-note { margin-left: auto; }
+.reason { font-weight: 700; color: var(--c-ink); }
+.reason-done, .reason-taken { color: var(--c-success); }
+.reason-overdue { color: var(--c-danger); }
+
+/* the search: a field in the header (an icon that opens it, on a phone) and results grouped below */
+.search-tool { flex: 0 1 340px; min-width: 170px; }
+.search { position: relative; width: 100%; }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: inline-flex; color: var(--c-muted); pointer-events: none; }
+.search-input[type="search"] { min-height: 42px; padding: 0.35em 1em 0.35em 40px; border-radius: 999px; background: var(--c-panel); border: 2px solid color-mix(in oklch, var(--c-outline) 24%, transparent); }
+.search-input[type="search"]:focus { border-color: var(--c-outline); background: var(--c-surface); }
+.search-open, .search-close { display: none; }
+.search-clear { display: none; }
+.search-tool.has-text .search-clear { display: inline-grid; position: absolute; right: -1px; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border: none; background: none; color: var(--c-muted); }
+.search-tool.has-text .search-clear:hover { border: none; color: var(--c-ink); }
+.search-tool.has-text .search-input[type="search"] { padding-right: 42px; }
+.search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.search-results { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: min(440px, calc(100vw - 24px)); max-height: min(70vh, 560px); overflow: auto;
+  background: var(--c-panel); border: 2px solid var(--c-outline); border-radius: var(--r-card); padding: var(--s2); box-shadow: var(--shadow-overlay); }
+.search-group h3 { font-family: var(--f-body); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.76rem; color: var(--c-muted); margin: var(--s2) 10px 2px; }
+.search-group ul { list-style: none; margin: 0; padding: 0; }
+.search-group li { margin: 0; }
+/* Result rows are inset by this panel's --s2 padding, so their radius is the same concentric
+ * derivation as the menu items above (base.css › --r-nested-s2): card radius minus --s2. */
+.search-group a { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); min-height: 44px; padding: 6px 10px; border-radius: var(--r-nested-s2); color: var(--c-ink); text-decoration: none; }
+.search-group a:hover, .search-group a:focus-visible { background: color-mix(in oklch, var(--c-primary) 28%, var(--c-surface)); }
+.search-label { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.search-extra { font-size: 0.84rem; color: var(--c-muted); text-align: right; }
+.search-note { margin: var(--s2) 10px; }
+.search-note .btn { margin-top: var(--s2); }
+/* The loading card in this panel is a note like the panel's other notes, so its width is the
+ * space between the note's margins: the shared .loading-state rule's width: 100% counted those
+ * margins a second time, and the card sat 10px right of centre with its right border on the
+ * panel's own border. */
+.search-results .loading-state { width: auto; }
+
+/* tooltips for the icon buttons: on a mouse, after a moment; the name is also the button's label */
+@media (hover: hover) {
+  .portal-header [data-tip] { position: relative; }
+  .portal-header [data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 70;
+    padding: 4px 10px; border-radius: 8px; background: var(--c-ink); color: var(--c-surface); font: 700 0.8rem/1.3 var(--f-body); white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
+  .portal-header [data-tip]:hover::after, .portal-header [data-tip]:focus-visible::after { opacity: 1; transition-delay: 0.35s; }
+  /* Skip-delay (Q-1261, 12 December 2026): the first tooltip on the tool row waits its 0.35s;
+   * while the row is warm (shell.js carries html.tip-warm for a moment after any header tooltip
+   * is used) the next ones along the row arrive at once, the way a native tool row behaves. */
+  html.tip-warm .portal-header [data-tip]:hover::after, html.tip-warm .portal-header [data-tip]:focus-visible::after { transition-delay: 0s; }
+  .portal-header [data-tip][aria-expanded="true"]::after { display: none; }
+  .portal-header .account-btn[data-tip]::after, .portal-header .search-close[data-tip]::after,
+  .portal-header .tool-site[data-tip]::after, .portal-header #go-btn[data-tip]::after { left: auto; right: 0; transform: none; }   /* the globe's long name, centred, widened narrow windows */
+}
+
+/* a narrower window: the search becomes an icon that opens it across the header, and the "Master admin"
+ * chip (also in the account menu) steps aside, so the three places never sit under anything */
+@media (max-width: 1000px) {
+  .search-tool { flex: none; min-width: 0; position: static; }
+  .search-open { display: inline-grid; }
+  .search { display: none; }
+  .search-tool.is-open .search { display: flex; align-items: center; gap: var(--s2); position: absolute; inset: 0; z-index: 65; width: auto; padding: 6px 12px; background: var(--c-surface); }
+  .search-tool.is-open .search-icon { left: 26px; }
+  .search-tool.is-open .search-close { display: inline-grid; }
+  .search-tool.is-open .search-clear { display: none; }   /* the open bar's own close button already empties the field */
+  .search-results { left: 12px; right: 12px; width: auto; top: calc(100% + 8px); max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); }
+}
+/* Help & Tutorials and Connect sit in the header on a wide window; narrower, they are in More and the account menu */
+@media (max-width: 1180px) { .portal-tools .tool-connect { display: none; } }
+@media (max-width: 1000px) { .portal-tools .tool-help { display: none; } }
+@media (max-width: 900px) {
+  .portal-header-inner { gap: var(--s2) var(--s3); }
+  .account-btn .account-chip { display: none; }
+  .portal-primary a { padding: 6px 12px 6px 10px; gap: 6px; }
+}
+
+/* a phone: the three places move to a bar along the bottom; search and More become icons */
+.portal-tabbar { display: none; }
+@media (max-width: 760px) {
+  .portal-header-inner { padding: 6px 12px; gap: var(--s2); }
+  .portal-brand > :is(img, .logo-stage) { width: 64px; }
+  .portal-primary, #more-btn { display: none; }
+  .portal-tools .tool { position: static; }   /* the header's panels span the header; a page's ⋯ menu keeps its own anchor (menus.js › fit) */
+  .popover { position: absolute; left: 12px; right: 12px; width: auto; top: calc(100% + 8px); max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); }
+  .page-menu-wrap > .popover { width: min(300px, calc(100vw - 24px)); }
+  .more-panel { position: fixed; top: auto; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  .menu-search { display: block; }
+  html:has(> body.signed-in[data-surface="portal"]) { scroll-padding-bottom: 80px; }
+  html:has(> body.signed-in.has-help-fab[data-surface="portal"]) { scroll-padding-bottom: calc(188px + env(safe-area-inset-bottom, 0px)); }   /* the keyboard's stop lands above the ? */
+  html:has(> body.signed-in.has-fab.has-help-fab[data-surface="portal"]) { scroll-padding-bottom: calc(250px + env(safe-area-inset-bottom, 0px)); }   /* with the pencil too, the stop lands above the whole stack */
+  body.signed-in .portal-tabbar:not(:empty) { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--c-surface);
+    border-top: var(--b-width) solid var(--c-outline); padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px)); }
+  .portal-tabbar ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .portal-tabbar li { margin: 0; }
+  .portal-tabbar a, .tab-more { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; min-height: 54px;
+    padding: 4px 2px; border-radius: 14px; border: 0; background: none; font: inherit; font-size: 0.78rem; font-weight: 700; color: var(--c-ink); text-decoration: none; cursor: pointer; }
+  .portal-tabbar a[aria-current="page"], .tab-more.is-here, .tab-more[aria-expanded="true"] { background: color-mix(in oklch, var(--sec-tone, var(--c-primary)) 50%, var(--c-surface)); }
+  .portal-tabbar .nav-count { position: absolute; top: 0; left: calc(50% + 9px); min-width: 20px; height: 20px; font-size: 0.7rem; }
+  body.signed-in .portal-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}
+#banners:empty { display: none; }
+#banners { padding: 0 18px; }
+.portal-banner { max-width: 1180px; margin: 10px auto 0; padding: 8px 16px; border: 2px solid var(--c-outline); border-radius: 12px; background: var(--c-warn-bg); font-weight: 700; }
+.portal-banner-dev { background: var(--c-accent); }
+.portal-main { max-width: 1180px; --edit-col-w: 1180px; margin: 0 auto; padding: var(--s5) 18px var(--s7); }
+body.focus-outline-on .portal-main:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+/* At most 8% of the window: a phone fits a long one-word title (ANNOUNCEMENTS) beside its mark; 440px and wider, unchanged. */
+.portal-main > h1 { font-family: var(--f-title); font-weight: 400; font-size: min(2.2rem, 8vw); margin-bottom: var(--s4); }
+body.focus-outline-on .portal-main > h1:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+/* sign-in: laid out like Badger Supports Connect's. One card in the middle of the page: the sign-in on
+ * the right, the logo and the security reassurance on a cream pane on the left (stacked on a phone,
+ * sign-in first). A quiet "back" pill sits above it. */
+body.is-signin .portal-main { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100vh - 200px); min-height: calc(100dvh - 200px); }
+.signin-wrap { width: 100%; max-width: 880px; }
+/* The member sign-in card itself — its band, notice, invitation row and steps panel — is styled in
+ * base.css (the sign-in pop-up on the home page), where the pop-up lives. What remains here is the
+ * master sign-in below and the portal shell around the sign-in route, which now sends the visitor to
+ * the home page with the pop-up open (app.js › renderSignin). */
+.signin-card { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-areas: "pane form"; padding: 0; overflow: hidden; text-align: left; }
+.signin-card.signin-card-one { grid-template-columns: minmax(0, 1fr); grid-template-areas: "form"; }
+.signin-formcol { grid-area: form; padding: var(--s6) var(--s6) var(--s5); min-width: 0; }
+.signin-pane { grid-area: pane; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s6) var(--s5); text-align: center;
+  background: var(--c-panel); border-right: 2px dashed color-mix(in oklch, var(--c-outline) 28%, transparent); min-width: 0; }
+.signin-logo { width: 240px; max-width: 100%; height: auto; }
+.signin-heading { font-size: 1.8rem; margin-bottom: var(--s3); }
+body.focus-outline-on .signin-heading:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.signin-lede > :last-child { margin-bottom: 0; }
+.signin-actions { margin: var(--s4) 0 var(--s2); }
+.signin-connect { display: flex; align-items: center; justify-content: center; gap: var(--s2); text-wrap: balance; width: 100%; min-height: 54px; font-size: 1.05rem; }
+.signin-connect-icon { display: inline-flex; }
+.signin-secure { display: flex; align-items: flex-start; gap: var(--s2); margin: 0; text-align: left; font-weight: 700; font-size: 0.95rem; line-height: 1.45; width: 100%; max-width: 22em;
+  padding: var(--s3) var(--s3); border-radius: 12px; background: color-mix(in oklch, var(--c-success) 10%, var(--c-surface));
+  border: 2px solid color-mix(in oklch, var(--c-success) 55%, transparent); box-shadow: 0 2px 0 color-mix(in oklch, var(--c-outline) 12%, transparent); }
+.signin-tick { display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; color: var(--c-surface); background: var(--c-success); margin-top: -2px; }
+.signin-tick svg { width: 20px; height: 20px; }
+.signin-note { text-align: center; color: var(--c-muted); font-size: 0.9rem; margin: var(--s3) 0 0; }
+.dev-signin { margin: var(--s3) 0 0; text-align: center; }
+.dev-signin-dialog .dev-people { margin: 0; }
+.master-form { margin-top: var(--s3); }
+.signin-alt { margin: var(--s2) 0 0; font-size: 0.93rem; }
+@media (max-width: 760px) {
+  .signin-card { grid-template-columns: 1fr; grid-template-areas: "form" "pane"; }
+  .signin-formcol { padding: var(--s5) var(--s4) var(--s4); }
+  .signin-pane { border-right: 0; border-top: 2px dashed color-mix(in oklch, var(--c-outline) 28%, transparent); padding: var(--s4); }
+  .signin-logo { width: 180px; }
+  .signin-heading { font-size: 1.5rem; }
+}
+.portal-banner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.portal-banner-text { flex: 1 1 22em; min-width: 0; }
+.portal-banner-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.portal-banner-testing { background: repeating-linear-gradient(-45deg in oklch, color-mix(in oklch, var(--c-accent) 55%, var(--c-surface)) 0 14px, color-mix(in oklch, var(--c-accent) 35%, var(--c-surface)) 14px 28px); }
+.portal-banner-viewas { background: repeating-linear-gradient(-45deg in oklch, color-mix(in oklch, var(--c-warn-bg) 80%, var(--c-ink)) 0 14px, var(--c-warn-bg) 14px 28px); border-width: 3px; }
+.portal-banner-testing .btn { background: var(--c-surface); }
+/* Something that stops SPILLs or email (alerts): red, first in the stack. */
+.portal-banner-alert { background: color-mix(in oklch, var(--c-danger) 12%, var(--c-surface)); border-color: var(--c-danger); color: var(--c-danger); }
+.portal-banner-alert .btn { background: var(--c-surface); }
+.portal-banner-update { background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); }
+.portal-banner-master { background: color-mix(in oklch, var(--c-primary) 30%, var(--c-surface)); }
+.portal-footer { max-width: 1180px; --edit-col-w: 1180px; margin: 0 auto; padding: 0 18px var(--s6); font-size: 0.9rem; }
+/* The footer stays at the foot of the window, however short the page (the owner, 17 October 2026: "Should be placed at
+ * the bottom and not floating in the middle"): the page is a column and the main part takes the room that is left. */
+body[data-surface="portal"] { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body[data-surface="portal"] > * { flex: none; }
+body[data-surface="portal"] > :is(#banners, .portal-subnav, .task-strip, .portal-main, .portal-footer) { width: 100%; }
+body[data-surface="portal"] > .portal-main { flex: 1 0 auto; }
+body.is-signin .portal-main { min-height: 0; }
+.footer-links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s4); list-style: none; margin: 0; padding: 0; }
+.footer-links li { margin: 0; }
+.footer-links a { display: inline-block; min-height: 44px; line-height: 44px; }
+.dev-people { columns: 2 260px; }
+.profile-list { display: grid; grid-template-columns: fit-content(50%) minmax(0, 1fr); gap: 6px 16px; margin: 0 0 var(--s4); }   /* long labels wrap on a phone */
+.profile-list dt { font-weight: 700; }
+.profile-list dd { margin: 0; overflow-wrap: anywhere; }
+/* Supporters › Coverage: a card per week — a calendar disc in the task cards' tint beside the week's heading, the
+ * available count at the week heading's own size in the title font inside a tinted chip, and a "Show who is away"
+ * fold ruled off under it, its marker at the line's end. In the fold, one row per person away: their avatar disc,
+ * their name, and their dates muted after it, on the panel tint the waiting task cards wear. */
+/* Higher than `.portal-main .card` (portal-coord.css), which pads every card on a phone: the rules here run edge to edge. */
+.portal-main .card.coverage-week { padding: 0; overflow: hidden; }
+.coverage-head { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s3) var(--s4) var(--s3); }
+.coverage-icon { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; flex: none;
+  background: color-mix(in oklch, var(--c-primary) 30%, var(--c-surface)); border: 2px solid color-mix(in oklch, var(--c-outline) 30%, transparent); }
+.coverage-head-text { min-width: 0; }
+.coverage-head-text > h2 { margin: 0; }
+.coverage-range { font-family: inherit; font-size: 0.95rem; font-weight: 400; text-transform: none; color: var(--c-muted); white-space: nowrap; }
+.coverage-available { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--s2); margin: 2px 0 0; padding: 0; }
+.coverage-available-count { font-family: var(--f-title); font-weight: 400; letter-spacing: 0.04em; font-size: calc(var(--s-heading) * 0.82); line-height: 1.1;
+  background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); border: 2px solid var(--c-outline); border-radius: 12px; padding: 0 10px; }
+.coverage-away-toggle { border-top: 1px solid color-mix(in oklch, currentColor 18%, transparent); }
+.coverage-away-toggle > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--s2); padding: 12px var(--s4); min-height: 48px; font-weight: 700; cursor: pointer; list-style: none; }
+.coverage-away-toggle > summary::-webkit-details-marker { display: none; }
+.coverage-away-toggle > summary::after { content: ""; align-self: center; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.15s ease; }
+.coverage-away-toggle[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.coverage-away-toggle > p { margin: 0; padding: 0 var(--s4) 12px; }
+.coverage-nobody { display: flex; align-items: center; gap: var(--s2); }
+.coverage-nobody .i { color: var(--c-success); }
+/* The away list sits in a wrapper since the one-line-per-person change, so the rule above no
+ * longer reaches it: the wrapper takes the same box (the summary's inset, 12px below), the
+ * label keeps its own 12px below itself, and the list gives up its bottom margin to the
+ * wrapper's padding — the fold's gaps read 12px throughout instead of uneven. */
+.coverage-away-toggle > div { padding: 0 var(--s4) 12px; }
+.coverage-away-toggle > div > ul { margin-bottom: 0; }
+.coverage-away-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.coverage-away-row { display: flex; align-items: center; gap: var(--s2); margin: 0; padding: 6px 10px;
+  background: var(--c-panel); border: 2px solid color-mix(in oklch, var(--c-outline) 30%, transparent); border-radius: 12px; }
+.coverage-away-who { min-width: 0; overflow-wrap: anywhere; }
+.coverage-away-when { color: var(--c-muted); }
+@media (prefers-reduced-motion: reduce) { .coverage-away-toggle > summary::after { transition: none; } }
+/* Membership > Alumni: a year's fold head leads with the people icon and carries its count in a
+ * tinted chip (the badge recipe) — the Coverage treatment (the owner, 3 December 2026). */
+.alumni-year-head { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Membership › Program Year: who will move to Alumni — the Coverage away-list treatment. One row per person:
+ * their avatar initials leading, their name, and the On the Page badge at the row's end, each row outlined
+ * on the panel tint the Coverage away rows wear. */
+.year-leaving-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.year-leaving-row { display: flex; align-items: center; gap: var(--s2); margin: 0; padding: 6px 10px;
+  background: var(--c-panel); border: 2px solid color-mix(in oklch, var(--c-ink) 30%, transparent); border-radius: 12px; }
+.year-leaving-who { min-width: 0; overflow-wrap: anywhere; flex: 1; }
+
+/* An applicant's Connect step when their address isn't proved: on a phone the call-out sits in the Next box's narrow
+ * column, so it keeps less padding there. */
+@media (max-width: 600px) { .unproved-callout { padding: var(--s2) var(--s3); } }
+
+/* Your Account › Away Dates: each range on its line; the two days and Add on one row, wrapping on a phone. */
+.away-list { list-style: none; padding: 0; margin: var(--s3) 0; }
+.away-list li { padding: var(--s1) 0; }
+.away-add { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: flex-end; }
+.away-add .field { flex: 1 1 12rem; margin-bottom: 0; }
+@media (max-width: 480px) { .profile-list { grid-template-columns: minmax(0, 1fr); gap: 2px; } .profile-list dd + dt { margin-top: var(--s2); } }
+/* Role chips above the details sit a step clear of them, as a button row does from what it acts on. */
+.cluster + .profile-list { margin-top: var(--s3); }
+.ready-progress { margin: 0 0 var(--s4); }
+.ready-progress-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+.ready-bar { height: 12px; border: 2px solid var(--c-outline); border-radius: 999px; background: var(--c-surface); overflow: hidden; }
+.ready-bar > span { display: block; height: 100%; width: 100%; background: var(--c-success); border-radius: 999px;
+  transform: scaleX(0); transform-origin: left center; transition: transform .3s ease; }
+.readiness-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; }
+.readiness-list li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 2px solid var(--c-line, var(--c-outline)); border-radius: 12px; background: var(--c-surface); margin: 0; min-width: 0; }
+.ready-mark { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid currentColor; font-weight: 800; font-size: 0.9rem; line-height: 1; }
+.ready-mark svg { display: block; }
+.ready-text { display: flex; flex-direction: column; min-width: 0; }
+.ready-label { font-weight: 700; }
+.ready-state { font-size: 0.85rem; color: var(--c-muted); }
+.readiness-list .ready-done { border-color: var(--c-success); }
+.readiness-list .ready-done .ready-mark { background: var(--c-success); border-color: var(--c-success); color: var(--c-on-success); }
+.readiness-list .ready-done .ready-state { color: var(--c-success); font-weight: 700; }
+.readiness-list .ready-todo .ready-mark { color: var(--c-ink); border-style: dashed; }
+.readiness-list .ready-na { opacity: 0.6; border-style: dashed; }
+.readiness-list .ready-na .ready-mark { color: var(--c-muted); }
+.message-box { background: var(--c-panel); border: 2px solid var(--c-outline); border-radius: 18px; padding: var(--s4) var(--s4); white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: var(--s3); }
+.deadline { font-weight: 700; }
+.split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.split > * { min-width: 0; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } .portal-brand { font-size: 1.4rem; } }
+.resource-pick { list-style: none; padding: 0; margin: 0; }
+.resource-pick li { border: 2px solid var(--c-outline); border-radius: 14px; padding: 10px 12px; background: var(--c-surface); margin-bottom: 8px; }
+.resource-pick .name { font-weight: 700; }
+.versions { list-style: none; padding: 0; }
+/* Versions of a reply, and questions: written messages, so each is a speech bubble, its tail corner bottom left. */
+.versions > li { padding: var(--s2) var(--s3); margin: 0 var(--s5) var(--s3) 0; background: var(--c-surface); border: 2px solid color-mix(in oklch, var(--c-outline) 30%, transparent);
+  border-radius: 20px 20px 20px 6px; }
+/* An older response version, folded behind its version line (workflow fixes, 3 December 2026). */
+.version-fold > summary { cursor: pointer; }
+.version-fold > summary .cluster { margin: 0; }
+.version-fold .prewrap, .version-fold .response-body { margin-top: var(--s2); }
+/* A queue row that opens its SPILL on any click (workflow fixes, 3 December 2026). */
+tr.row-open { cursor: pointer; }
+tr.row-open:hover { background: color-mix(in oklch, var(--c-accent) 10%, transparent); }
+/* A supporter's question and its answer (supporter.js and coordinator.js › questionsSection): the answer is the reply
+ * bubble inside the question, from the other side. */
+.questions .question > * + * { margin-top: var(--s2); }
+.question-answer { margin-left: var(--s5); padding: var(--s2) var(--s3); border: 2px solid var(--c-outline);
+  border-radius: 20px 20px 6px 20px; background: color-mix(in oklch, var(--c-accent) 26%, var(--c-surface)); }
+.question-answer > :last-child { margin-bottom: 0; }
+.question-form { margin-top: var(--s3); }
+/* The case page's heading takes focus from an email's link (?questions=1) and after an answer, like a page title. */
+body.focus-outline-on .questions h2:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.counter { font-size: 0.88rem; color: var(--c-muted); text-align: right; }
+
+/* ---- step by step (ui.js stepper): a progress tracker, one column per step, joined by a line ---- */
+.stepper-bar { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s4); align-items: center; margin-bottom: var(--s4); }
+.stepper-nav { flex: 1 1 560px; min-width: 0; }
+.stepper-list { list-style: none; padding: 0; margin: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.stepper-list li { position: relative; margin: 0; }
+.stepper-list li + li::before { content: ""; position: absolute; top: 25px; left: calc(-50% + 22px); right: calc(50% + 22px); height: 2px;
+  background: color-mix(in oklch, var(--c-ink) 22%, transparent); }
+.stepper-list li.step-done + li::before { background: var(--c-success); }
+/* The line into a record step (the case page's Messages and History) never turns green: the record
+ * is not part of the process, so the step before it finishing completes no path into it. */
+.stepper-list li.step-done + li.step-record::before { background: color-mix(in oklch, var(--c-ink) 22%, transparent); }
+.stepper-item { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; min-height: 44px; padding: var(--s1) var(--s1) var(--s2);
+  font: inherit; color: var(--c-ink); background: none; border: 2px solid transparent; border-radius: 14px; cursor: pointer; text-align: center; }
+.stepper-item:hover .step-num { border-color: var(--c-outline); }
+.stepper-item[aria-current="step"] { background: var(--c-surface); border-color: var(--c-outline); }
+.stepper-item[aria-current="step"] .step-label { font-weight: 700; }
+.step-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-weight: 700; flex: none; margin-bottom: 2px;
+  background: var(--c-surface); border: 2px solid color-mix(in oklch, var(--c-outline) 35%, transparent); }
+.step-done .step-num { background: var(--c-success); border-color: var(--c-success); color: var(--c-surface); }
+.step-now .step-num { background: var(--c-accent); border-color: var(--c-outline); color: var(--c-ink); }
+.step-locked .step-num { border-style: dashed; }
+/* An icon disc instead of a number, for a step that is a record to read rather than a step in the
+ * process (the case page's Messages and History): muted fill, border and icon, clearly apart from
+ * the numbered discs. When it is the step in view, only its outline strengthens; the colours stay
+ * muted, so it never reads as a process step. */
+.step-icon { background: color-mix(in oklch, var(--c-muted) 12%, var(--c-surface)); border-color: color-mix(in oklch, var(--c-muted) 55%, transparent); color: var(--c-muted); }
+.stepper-item[aria-current="step"] .step-icon { border-color: var(--c-outline); }
+.step-label { font-size: 0.92rem; line-height: 1.25; }
+.step-mark { font-size: 0.78rem; color: var(--c-muted); font-weight: 400; }
+.step-mark-done { color: var(--c-success); }
+/* "Not yet" is said by the dashed circle; screen readers still hear the words */
+.step-locked .step-mark { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.step-mark-now { color: var(--c-ink); background: var(--c-accent); border-radius: 999px; padding: 0 8px; font-weight: 700; }
+.stepper-toggle { flex: none; }
+.stepper-toggle[aria-pressed="true"] { background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); }
+.step-panel { scroll-margin-top: var(--s4); }
+.step-heading { font-size: 1.35rem; margin-bottom: var(--s3); }
+.step-count { display: block; font-family: var(--f-body); text-transform: none; letter-spacing: 0; font-size: 0.85rem; font-weight: 700; color: var(--c-muted); margin-bottom: var(--s1); }
+.step-hint { font-size: 1rem; margin-bottom: var(--s4); }
+.step-panel > section.card, .step-panel > .card-quiet { border: 0; padding: 0; margin: 0 0 var(--s5); background: none; box-shadow: none; }
+.step-panel > section.card > h3 { font-size: 1.05rem; color: color-mix(in oklch, var(--c-ink) 80%, var(--c-primary)); }
+.step-foot { margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid color-mix(in oklch, var(--c-outline) 18%, transparent); }
+.step-hold { flex-basis: 100%; margin: 0; }
+.stepper.is-full .step-foot { display: none; }
+.step-foot.has-foot-action .foot-action { margin-left: auto; }
+/* Without a foot action the way forward still sits at the foot's right end: Back stays at the
+ * left, and Next (or the way back to the step to do now) is pushed right, so a lone Next on a
+ * first step does not sit at the left. */
+.step-foot:not(.has-foot-action) .step-next, .step-foot:not(.has-foot-action) .step-tonow { margin-left: auto; }
+.step-foot:not(.has-foot-action) .step-next + .step-tonow { margin-left: 0; }
+.stepper.is-full .step-foot.has-foot-action { display: flex; }
+.stepper.is-full .step-foot.has-foot-action .step-back,
+.stepper.is-full .step-foot.has-foot-action .step-next,
+.stepper.is-full .step-foot.has-foot-action .step-tonow { display: none; }
+.task-summary { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: center; margin-bottom: var(--s3); }
+.response-preview { background: var(--c-panel); border: 2px dashed color-mix(in oklch, var(--c-outline) 30%, transparent); border-radius: 12px; padding: var(--s3) var(--s4); }
+/* Long writing (a response, a screened SPILL) starts with room for a paragraph, then grows. */
+textarea.long-text { min-height: calc(6lh + 1.2em); }
+@media (max-width: 760px) {
+  .stepper-nav { flex-basis: 100%; }
+  /* Wrap to two rows instead of a sideways scroll strip, so every step is
+     visible at phone widths: four steps on the first row, the rest below. */
+  .stepper-list { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--s3); overflow-x: visible; }
+  .stepper-item { height: 100%; }
+  /* The fifth step starts the second row; it has no step to its left to join to. */
+  .stepper-list li:nth-child(5)::before { display: none; }
+}
+
+/* ---- a SPILL, step by step (coordinator.js): numbered parts, problems said under each field, and
+   preview → approve → send as a ticked list ---- */
+.sub-step { margin: 0 0 var(--s5); }
+.sub-step-h { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; margin-bottom: var(--s3); }
+.sub-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: none; background: var(--c-primary); color: var(--c-button-text);
+  border: 2px solid var(--c-outline); font-family: var(--f-body); font-weight: 700; font-size: 0.95rem; letter-spacing: 0; }
+.private-note { margin-bottom: var(--s2); }
+.field-note { margin: var(--s2) 0 0; font-weight: 700; font-size: 0.95rem; }
+.check + .field-error { margin-left: calc(22px + 0.6em); }
+.recruit-contact-config input[type="checkbox"], .wizard .check input[type="checkbox"] { width: 24px; height: 24px; flex: 0 0 24px; }
+.error-summary ul { margin: var(--s1) 0 0; padding-left: 1.2em; }
+.error-summary li { margin-bottom: 2px; }
+.error-summary .btn-link { color: inherit; padding: 0; text-align: left; font-weight: 400; }
+.stepper-tools { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.stepper-help .i { display: inline-flex; }
+.th-action { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+.offer-divider td { background: color-mix(in oklch, var(--c-ink) 7%, transparent); font-weight: 700; font-size: 0.9rem; }
+/* Held Mail grouped by kind: a heading row per kind across the table — the permissions
+ * table's group row (.perm-group) carried over. */
+.held-group th { background: var(--c-panel); text-align: left; font-weight: 700; }
+tr.offer-below td { background: color-mix(in oklch, var(--c-ink) 3%, transparent); color: var(--c-muted); }
+tr.offer-below .why-box { color: var(--c-ink); }
+.offer-more-row { margin-top: var(--s3); text-align: center; }
+.track-summary { font-weight: 700; }
+/* The assignments table's pressable time lines and the glyph inside its status pills (Nicholas,
+ * 25 November 2026): the line is a button wearing the cell's own words — no fill or border of its
+ * own, a tint while it is hovered, focused or open. */
+.time-line { margin: 0; padding: 3px 6px 3px 3px; border: 0; border-radius: 8px; background: none; box-shadow: none;
+  font: inherit; color: inherit; text-align: left; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.time-line:hover, .time-line:focus-visible, .time-line[aria-expanded="true"] { background: color-mix(in oklch, var(--c-primary) 18%, transparent); }
+.badge > .i { margin-right: 4px; vertical-align: -2px; }
+.step-flash:empty { display: none; }
+.step-flash { margin-bottom: var(--s3); }
+.do-list { list-style: none; padding: 0; margin: 0 0 var(--s4); display: grid; gap: var(--s3); }
+.do-item { display: flex; gap: var(--s3); align-items: flex-start; }
+.do-num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; flex: none; font-weight: 700;
+  background: var(--c-surface); border: 2px solid color-mix(in oklch, var(--c-outline) 35%, transparent); }
+.do-done .do-num { background: var(--c-success); border-color: var(--c-success); color: var(--c-surface); }
+.do-now .do-num { background: var(--c-accent); border-color: var(--c-outline); }
+.do-main { flex: 1; min-width: 0; padding-top: 4px; }
+.do-label { font-weight: 700; margin: 0 0 var(--s2); }
+.do-todo .do-label { color: var(--c-muted); }
+.do-main .btn-row:empty { display: none; }
+.do-main .btn-row > p { margin: 0; }
+
+/* ---- the SPILL walkthrough (coach.js): a card that points at the page, everything else dimmed ---- */
+dialog.coach { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none; overflow: hidden; }
+dialog.coach::backdrop { background: transparent; }
+dialog.coach.is-centred { background: color-mix(in oklch, var(--c-ink) 72%, transparent); }
+.coach-ring { position: fixed; left: 0; top: 0; border-radius: 16px; pointer-events: none;
+  box-shadow: 0 0 0 4px var(--c-accent), 0 0 0 200vmax color-mix(in oklch, var(--c-outline) 72%, transparent);
+  transition: transform 0.25s ease; }
+@media (prefers-reduced-motion: reduce) { .coach-ring { transition: none; } }
+.coach.is-centred .coach-ring { display: none; }
+.coach-card { position: fixed; width: min(400px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; background: var(--c-surface); color: var(--c-ink);
+  border: var(--b-width) solid var(--c-outline); border-radius: 20px; padding: var(--s4); box-shadow: var(--shadow-overlay); }
+.coach.is-centred .coach-card { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.coach-top { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
+.coach-pos { margin: 0; font-size: 0.85rem; font-weight: 700; color: var(--c-muted); }
+.coach-x { margin: -8px -8px 0 0; }
+.coach-x:hover { background: color-mix(in oklch, var(--c-primary) 25%, transparent); }
+.coach-dots { list-style: none; display: flex; gap: 6px; padding: 0; margin: var(--s2) 0 0; }
+.coach-dots li { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 0.75rem; font-weight: 700; margin: 0;
+  border: 2px solid color-mix(in oklch, var(--c-outline) 30%, transparent); color: var(--c-muted); }
+.coach-dots li.is-on { background: var(--c-accent); border-color: var(--c-outline); color: var(--c-ink); }
+.coach-card h2 { font-size: 1.2rem; margin: var(--s2) 0; }
+body.focus-outline-on .coach-card h2:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.coach-body > :last-child { margin-bottom: 0; }
+.coach-buttons { margin-top: var(--s4); }
+/* a tutorial's card (tutorial.js): the practice-copy line, and the spinner while it sets up or moves screens */
+.coach-sandbox { display: flex; align-items: center; gap: 6px; margin: var(--s2) 0 0; padding: 6px 10px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; line-height: 1.35;
+  background: repeating-linear-gradient(-45deg in oklch, color-mix(in oklch, var(--c-accent) 45%, var(--c-surface)) 0 12px, color-mix(in oklch, var(--c-accent) 28%, var(--c-surface)) 12px 24px); }
+.coach-sandbox .i { flex: none; display: inline-flex; }
+.coach-sandbox span:last-child:empty { display: none; }
+.coach-moving { display: flex; align-items: center; gap: 10px; margin: var(--s3) 0 0; font-weight: 700; color: var(--c-muted); }
+.coach-moving[hidden] { display: none; }
+.coach-spinner { width: 20px; height: 20px; border-radius: 50%; border: 3px solid color-mix(in oklch, var(--c-outline) 22%, transparent); border-top-color: var(--c-outline); animation: spin 0.8s linear infinite; flex: none; }
+@media (prefers-reduced-motion: reduce) { .coach-spinner { animation-duration: 2.4s; } }
+.coach.is-moving .coach-card :is(#coach-title, .coach-body) { opacity: 0.45; }
+.coach.is-moving .coach-card #coach-title:empty { display: none; }
+.portal-banner-tutorial { background: repeating-linear-gradient(-45deg in oklch, color-mix(in oklch, var(--c-accent) 55%, var(--c-surface)) 0 14px, color-mix(in oklch, var(--c-accent) 35%, var(--c-surface)) 14px 28px); }
+.portal-banner-tutorial > .i { display: inline-flex; flex: none; }
+.portal-banner-tutorial .btn { background: var(--c-surface); }
+
+/* ---- the scenario guide (scenario-guide.js): the step-through card of Option C, on the
+ * coach pattern but never modal — the tester works the page while it stands. Bottom left,
+ * above the floating accessibility button (48px at bottom 20px, base.css), and higher still
+ * while the content editor's bar is open (the Safety Exit waits in the bottom left then);
+ * at phone width it rides above the tab bar stack (both corner buttons sit at bottom 86px
+ * there), so it never covers the accessibility button or the Safety Exit at any width. ---- */
+.sg-card { position: fixed; left: 12px; bottom: 84px; width: min(452px, calc(100vw - 24px)); z-index: 700;
+  max-height: calc(100dvh - 190px); overflow: hidden; padding: 16px 18px 14px; display: flex; flex-direction: column;
+  background: var(--c-bg); color: var(--c-ink); border: var(--b-width) solid var(--c-outline);
+  border-radius: var(--r-card); box-shadow: var(--shadow-overlay); }
+body.edit-on .sg-card { bottom: 140px; }
+@media (max-width: 760px) {
+  .sg-card { left: 12px; right: 12px; width: auto; bottom: 204px; max-height: calc(100dvh - 316px); }
+  .sg-card.is-min { right: auto; max-height: none; }
+}
+.sg-head { position: relative; }
+.sg-kicker { font-size: .76rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--c-muted); margin: 0 0 6px; padding-right: 96px; }
+.sg-step-kicker { color: var(--c-link); }
+.sg-title { font-family: var(--f-body); font-weight: 700; text-transform: none; letter-spacing: 0; line-height: 1.25; font-size: 1.28rem; margin: 0 0 6px; }
+body.focus-outline-on .sg-title:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.sg-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; }
+.sg-head-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.sg-progress-line { display: flex; align-items: center; gap: 10px; margin: 0; font-size: .92rem; font-weight: 700; }
+.sg-close { position: absolute; top: -4px; right: -6px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--c-outline); background: var(--c-surface); font-size: 1.15rem; line-height: 1; cursor: pointer; display: grid; place-items: center; color: var(--c-ink); }
+.sg-min { position: absolute; top: -4px; right: 42px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--c-outline); background: var(--c-surface); font-size: 1.15rem; line-height: 1; cursor: pointer; display: grid; place-items: center; color: var(--c-ink); }
+/* Minimized: the card folds to a slim tab on the same edge. The tab takes the
+ * accent pink (--c-accent) as its fill (Nicholas, 9 Dec 2026), a solid colour
+ * like the card surface it replaces, with the border and shadow kept, so the
+ * tab is as opaque as the card; its label rides in --c-ink, the pairing the
+ * site already uses on pink. */
+.sg-card.is-min { width: auto; max-height: none; padding: 0; background: var(--c-accent); }
+.sg-tab { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; background: none; border: 0; font: inherit; font-weight: 800; color: var(--c-ink); cursor: pointer; }
+.sg-tab-id { letter-spacing: .02em; }
+.sg-meta { font-size: .9rem; color: var(--c-muted); margin: 0 0 10px; }
+.sg-meta code, .sg-text code, .sg-action code, .sg-expected code { font-size: .86em; background: color-mix(in oklch, var(--c-primary) 14%, var(--c-surface)); border: 1px solid color-mix(in oklch, var(--c-outline) 35%, transparent); border-radius: 6px; padding: 0 5px; }
+.sg-sec-h { font-size: .8rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--c-muted); margin: var(--s4) 0 var(--s2); }
+.sg-sec-h:first-child { margin-top: 0; }
+.sg-text { margin: 0 0 var(--s2); }
+.sg-jumps { display: flex; flex-wrap: wrap; gap: 8px; }
+.sg-path { display: inline-flex; align-items: center; min-height: 44px; padding: 0.4em 0.9em; border: 1.5px dashed color-mix(in oklch, var(--c-outline) 45%, transparent); border-radius: var(--r-button); font-size: .92rem; font-weight: 700; color: var(--c-muted); }
+.sg-warn { background: var(--c-warn-bg); border: 2px solid var(--c-partial); border-radius: 12px; padding: 10px 12px; margin: 0 0 var(--s2); }
+.sg-map { display: flex; align-items: flex-start; margin: 12px 0 4px; }
+.sg-node { flex: none; display: grid; justify-items: center; gap: 3px; width: 52px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--c-muted); font: inherit; }
+.sg-node .sg-dot { width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid var(--c-outline); background: var(--c-surface); display: grid; place-items: center; font-size: .82rem; font-weight: 800; color: var(--c-ink); }
+.sg-node .sg-node-label { font-size: .68rem; font-weight: 700; letter-spacing: .02em; text-align: center; line-height: 1.15; }
+.sg-node.is-done .sg-dot { background: var(--c-success); border-color: var(--c-success); color: #fff; }
+.sg-node.is-current .sg-dot { background: var(--c-primary); box-shadow: 0 0 0 3px color-mix(in oklch, var(--c-primary) 45%, transparent); }
+.sg-node.is-current { color: var(--c-ink); }
+.sg-link { flex: 1; height: 2.5px; background: color-mix(in oklch, var(--c-outline) 35%, transparent); margin-top: 14px; border-radius: 2px; min-width: 4px; }
+.sg-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.sg-step { display: flex; gap: 12px; align-items: flex-start; }
+.sg-tick { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--c-outline); background: var(--c-surface); color: var(--c-ink); font-weight: 800; font-size: .95rem; display: inline-grid; place-items: center; cursor: pointer; padding: 0; margin-top: 1px; }
+.sg-tick[aria-pressed="true"] { background: var(--c-success); border-color: var(--c-success); color: #fff; }
+.sg-step-body { flex: 1; min-width: 0; }
+.sg-action { margin: 0; }
+.sg-card .sg-action { font-size: 1.04rem; }
+.sg-step.is-done .sg-action { color: var(--c-muted); }
+.sg-goto { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--c-outline); background: var(--c-surface); color: var(--c-ink); font-weight: 800; cursor: pointer; display: grid; place-items: center; margin-top: 1px; }
+.sg-expected { background: var(--c-panel); border: 1.5px solid color-mix(in oklch, var(--c-outline) 30%, transparent); border-left: 4px solid var(--c-success); border-radius: 0 10px 10px 0; padding: 6px 10px; font-size: .92rem; color: var(--c-muted); margin: 6px 0 0; }
+.sg-expected strong { color: var(--c-success); font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; margin-right: 6px; }
+.sg-body { overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+.sg-card-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: none; margin-top: 10px;
+  padding-block: 10px 2px; background: var(--c-bg);
+  border-top: 1px solid color-mix(in oklch, var(--c-outline) 25%, transparent); }
+.sg-card-foot .sg-spacer { flex: 1; }
+.sg-xref { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--c-link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+/* The scenario ID pill: the guide's only launch point. The glow marks it as the thing to
+ * press; the pill stays a real button with a label and title, so the glow is never the
+ * only signal. */
+.scenario-id-pill { cursor: pointer; font: inherit;
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--c-accent) 60%, transparent), 0 0 12px 3px color-mix(in oklch, var(--c-accent) 50%, transparent); }
+.scenario-id-pill:hover { box-shadow: 0 0 0 2px var(--c-accent), 0 0 16px 5px color-mix(in oklch, var(--c-accent) 60%, transparent); }
+/* In the case-page title the pill sits inside the display-font heading; it keeps
+   the badge's own reading size and body font (the treatment the old combined
+   pill carried through .case-scenario). On the case page the pill carries the
+   scenario's ID and name together, so the name needs no styling of its own. */
+#page-title .scenario-id-pill { font-size: 1rem; white-space: normal; font-family: var(--f-body); text-transform: none; letter-spacing: normal; }
+
+/* ---- "More help": secondary help folded away ---- */
+.help-tip { margin: 0 0 var(--s3); }
+.help-tip summary { cursor: pointer; color: var(--c-link); font-size: 0.92rem; width: fit-content; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.help-tip summary::marker { color: var(--c-link); }
+.help-tip-body { font-size: 0.95rem; color: var(--c-muted); padding: 6px 0 2px; }
+.help-tip-body > :last-child { margin-bottom: 0; }
+
+/* ---- the cow ---- */
+.spill-mark { display: block; height: auto; pointer-events: none; user-select: none; }
+.spill-mark-small { width: 110px; margin: 4px auto 6px; opacity: 0.92; }
+.spill-mark-large { width: 220px; margin: 0 auto 10px; }
+.empty-state { text-align: center; padding: 10px 0 4px; }
+.read-state-failed p { margin: 0 0 var(--s3); }
+.read-state-failed .btn-row { margin: 0; }
+/* ui.js › emptyNote: nothing here, impossible to miss. */
+.empty-note { display: flex; align-items: center; gap: var(--s3); margin-block: var(--s3); padding: var(--s4) var(--s4);
+  border: 2.5px dashed color-mix(in oklch, var(--c-outline) 55%, transparent); border-radius: 18px;
+  background: color-mix(in oklch, var(--sec-tone, var(--c-primary)) 16%, var(--c-surface)); }
+.empty-note-mark { display: inline-grid; place-items: center; width: 54px; height: 54px; flex: none; border-radius: 50%; color: var(--c-ink);
+  background: var(--c-surface); border: 2px solid var(--c-outline); box-shadow: var(--shadow-press); }
+.empty-note-body { min-width: 0; display: grid; gap: var(--s2); justify-items: start; }
+.empty-note-body > p { margin: 0; font-weight: 700; font-size: 1.15rem; line-height: 1.35; color: var(--c-ink); }
+/* ui.js > statePage: a page that cannot be shown (access denied, page not found) — the heading in
+ * the band in the plain head, then one centred group on the cream at a 520px measure, centred in
+ * the region between the band and the footer: the site's wave dividers bracketing the empty-state
+ * medallion at 72px, resting on a soft ground shadow under its press shadow, then the words and
+ * the ways back. No panel, no letterhead. */
+.portal-main > h1.plain-head { font-family: var(--f-body); font-weight: 700; text-transform: none; letter-spacing: 0; font-size: var(--s-heading); line-height: 1.25; }
+.portal-main:has(> .state-block) { display: flex; flex-direction: column; }
+.state-block { max-width: 520px; width: 100%; margin: auto; display: grid; gap: var(--s6); justify-items: center; text-align: center; }
+.state-block hr { width: 100%; margin: 0; }
+.state-card { display: grid; gap: var(--s6); justify-items: center; text-align: center; width: 100%; margin-bottom: 0; }
+.state-mark { width: 72px; height: 72px; box-shadow: var(--shadow-press), 0 16px 20px -10px color-mix(in oklch, var(--c-outline) 38%, transparent); }
+.state-words { display: grid; gap: var(--s3); }
+.state-words p { margin: 0; text-wrap: balance; }
+.state-actions { justify-content: center; margin: 0; }
+/* ui.js › listBar: a list's search, filters and count on one line. */
+.list-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin: 0 0 var(--s3); }
+.search-box { position: relative; display: block; flex: 1 1 240px; min-width: 0; max-width: 420px; }
+.search-box > .i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); display: inline-flex; color: var(--c-muted); pointer-events: none; }
+.search-box > input { padding-left: 44px; border-radius: 999px; }
+.list-bar > select { width: auto; flex: 0 1 auto; max-width: min(100%, 300px); border-radius: 999px; padding-inline: 16px 44px; }
+/* Placement audit Finding 7: a select that stays a select (too many options for radios) sizes to its
+ * own contents instead of stretching the full column the base form rule gives it. */
+select.select-fit { width: auto; max-width: 100%; }
+.list-bar-end { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-left: auto; }
+.list-bar-end:empty { display: none; }
+.list-count { color: var(--c-muted); font-size: 0.92rem; white-space: nowrap; }
+/* The mail queue's bar (ops.js › renderQueue; the owner, 21 November 2026: "show IDs to be in a pill, all of the
+ * button chips be of the same size and also in the same line"): the bar stays on one line — the search gives
+ * way — and Show IDs is a pill the same size as the small buttons beside it, drawn as the forms' pill choices
+ * are (base.css › .pill-choice) and filled while it is on. */
+.queue-bar { flex-wrap: nowrap; }
+.queue-bar .list-bar-end { flex-wrap: nowrap; }
+.queue-bar .btn { white-space: nowrap; }
+.pill-toggle { display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; padding: 0.3em 0.9em;
+  border: var(--b-width) solid color-mix(in oklch, var(--c-outline) 30%, transparent); border-radius: 999px; background: var(--c-panel);
+  font-size: 0.9rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.pill-toggle input { accent-color: var(--c-ink); margin: 0; }
+.pill-toggle:has(input:checked) { border-color: var(--c-outline); background: color-mix(in oklch, var(--c-primary) 30%, var(--c-surface)); }
+body.focus-outline-on .pill-toggle:has(input:focus-visible) { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+
+/* Email receipts (portal/receipts.js): one line per email, its ID, and whether it went. */
+.receipts { display: grid; gap: var(--s2); }
+.receipt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s3); }
+.receipt-tools { display: inline-flex; align-items: center; gap: var(--s2); }
+.receipt-summary { margin: 0; font-weight: 700; }
+.receipt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.receipt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s2); align-items: start; padding: var(--s2) var(--s3);
+  border: 2px solid var(--c-outline); border-radius: 12px; background: var(--c-surface); }
+.receipt-icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--c-outline); font-weight: 700; background: var(--c-panel); }
+.receipt-ok .receipt-icon { background: var(--c-success); border-color: var(--c-success); color: var(--c-surface); }
+.receipt-danger { border-color: var(--c-danger); }
+.receipt-danger .receipt-icon { color: var(--c-danger); border-color: var(--c-danger); }
+.receipt-warn .receipt-icon { background: var(--c-warn-bg); }
+.receipt-primary .receipt-icon { background: var(--c-primary); }
+.receipt-new { box-shadow: 0 0 0 3px var(--c-accent); }
+.receipt-main { min-width: 0; }
+.receipt-main p { margin: 0; }
+.receipt-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--s2); }
+.receipt-state { margin-top: 2px !important; }
+.receipt-ok .receipt-state { color: var(--c-success); }
+.receipt-danger .receipt-state, .receipt-bounce { color: var(--c-danger); font-weight: 700; }
+.receipt-meta { margin-top: 2px !important; overflow-wrap: anywhere; hyphens: auto; }
+/* Hyphenation in narrow columns (Q-1266, 12 December 2026): the narrow prose columns below
+ * hyphenate long words at syllable breaks instead of only breaking them anywhere; lang="en"
+ * is set on both shells, so the dictionary is the page's own. overflow-wrap stays as the
+ * fallback for words even hyphenation cannot fit (addresses, SSIDs). */
+.account-name { hyphens: auto; }
+/* A screen's own actions on an email (the case page's delivery actions): a row of the same
+ * small buttons the Mail Queue uses, under the email's lines. */
+.receipt-actions { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); margin-top: var(--s2); }
+.receipt-id { font-size: 0.95em; font-weight: 700; color: var(--c-ink); }
+.receipt-copy { min-height: 44px; padding: 0 4px; }
+/* A row that opens its email (the case's Messages and History): the View button at the title's
+ * end, and the row itself answering a press. */
+.receipt-view { margin-left: auto; min-height: 44px; padding: 0 4px; }
+.receipt-viewable { cursor: pointer; }
+.receipt-viewable:hover { border-color: var(--c-primary); }
+.receipt-compact.receipt-viewable:hover { background: color-mix(in oklch, var(--c-primary) 7%, transparent); }
+/* A round of one kind on one card: its heading, the lines every row shares (said once), then
+ * the rows as hairline-separated lines without their own card borders. */
+.receipt-group { display: block; padding: var(--s2) var(--s3); border: 2px solid var(--c-outline); border-radius: 12px; background: var(--c-surface); }
+.receipt-group-h { display: flex; align-items: center; gap: var(--s2); font-size: 1rem; margin: 0; }
+.receipt-group-state { margin-top: 2px !important; }
+.receipt-sublist { list-style: none; margin: var(--s1) 0 0; padding: 0; }
+.receipt-compact { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s2); align-items: start;
+  padding: var(--s1) 0; border-top: 1px solid color-mix(in oklch, var(--c-outline) 22%, transparent); }
+.receipt-compact:first-child { border-top: 0; padding-top: 0; }
+.receipt-compact:last-child { padding-bottom: 0; }
+
+/* A one-off email to a whole group, hard to miss (the transition emails; the owner, 24 October 2026: "the transition
+ * email button to be more obvious"): the public site's apply-callout, in the portal. On a phone the button goes under. */
+.send-callout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); background: color-mix(in oklch, var(--c-accent) 22%, var(--c-surface));
+  border: 2px solid var(--c-outline); border-radius: var(--r-card); padding: var(--s3) var(--s4); margin-bottom: var(--s4); }
+.send-callout > div { flex: 1 1 18em; min-width: 0; }
+.send-callout h2 { margin: 0 0 var(--s1); font-size: 1.1rem; }
+.send-callout p { margin: 0; }
+
+/* See the email before it goes (mail-preview.js) */
+/* An email's ID in a table (the mail queue, Held Mail): one line, and a link to see the email where there is one. */
+.mail-id { white-space: nowrap; }
+/* The mail-id button carries the standard small-button height (.btn-small, 44px since the
+ * 23 November 2026 tap-target sweep): as a plain link it measured 15px tall, under the target floor. */
+button.mail-id { padding: 0 0.45em; text-align: left; min-height: 44px; display: inline-flex; align-items: center; }
+/* The See Email icon's badge (ui.js › seeEmailIcon; the owner, 21 November 2026): a pink disc riding the
+ * envelope's top-right corner, the up-right arrow inside it — the mark that the icon goes somewhere.
+ * Sized and placed from the approved mock-up: a 13px disc centred just past the envelope's corner. */
+.mail-see { position: relative; display: inline-flex; }
+.mail-see-badge { position: absolute; top: -7px; right: -9px; display: grid; place-items: center; width: 13px; height: 13px;
+  border-radius: 50%; background: var(--c-accent); color: var(--c-ink); pointer-events: none; }
+.mail-see-badge svg { display: block; }
+/* Membership: the person's name is the row's one target, with the row's full height as its hit area —
+ * the name stays in flow (same column, same look) and its overlay fills the cell, so a click anywhere
+ * in the cell follows the name. The match is a descendant one: the name stands inside a cluster span,
+ * and as a child match the cell never took position, so the overlay escaped its cell and covered the
+ * table — a click on a row's own controls followed a later row's name instead (found 5 December 2026,
+ * when the Record fraction became a button the overlay stood in front of). */
+td:has(a.row-name) { position: relative; }
+td a.row-name::after { content: ""; position: absolute; inset: 0; }
+/* Any other link in a table cell (the sign-in log's person and address links, the Reminders names)
+ * stands at least 44px tall in its cell (tap-target sweep, 23 November 2026). */
+.table-wrap td a:not(.btn, .row-name) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+/* The Record column's fraction (people.js › recordCell, a link or a .btn-link button according
+ * to the row) reads at the table's own size with the same 44px target (the owner, 6 December
+ * 2026: "the 6/7 on record is too small"). As a button it took the browser's 13px button font —
+ * .btn-link sets no size of its own — and stood 24px wide; the fraction now inherits the
+ * table's size and centres in a target as wide as it is tall. Guarded by ops/check-clipped.mjs. */
+.table-wrap td .record-frac { font-size: inherit; min-width: 44px; justify-content: center; }
+/* A row's own buttons side by side; the table scrolls sideways on a narrow screen instead of stacking them. */
+.row-actions { flex-wrap: nowrap; }
+.row-actions .btn { white-space: nowrap; }
+dialog.mail-preview { max-width: min(760px, calc(100vw - 24px)); }
+.mail-preview-meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s1) var(--s3); margin: 0 0 var(--s3); }
+.mail-preview-meta dt { font-weight: 700; }
+.mail-preview-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.mail-preview-view iframe { display: block; max-width: 100%; }
+.mail-preview .field select { max-width: 100%; }
+/* The One-Off composer's Stored picker and its Delete button share one line: the field
+ * flexes and Delete sits at its foot (the Add Topic row's shape, portal-coord.css). */
+.mail-preview .oneoff-stored-row { align-items: flex-end; }
+.mail-preview .oneoff-stored-row .field { flex: 1 1 220px; margin-bottom: 0; }
+/* The change options as icons (mail-preview.js): round icon buttons, the pointed-at one
+ * filled, and the caption under the row naming it in words. */
+.mail-change-opt[aria-pressed="true"] { background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); }
+.mail-change > .mail-change-caption { margin-top: var(--s1); }
+/* The template view's bottom row: change options at the left, send actions at the right. */
+.mail-send-footer { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--s3) var(--s4); }
+.mail-send-footer .mail-change { min-width: 0; }
+.mail-send-footer .mail-send-actions { justify-content: flex-end; margin-left: auto; }
+/* Send and Cancel stay in view below a long email. */
+.mail-preview .dialog-body > .btn-row:last-child,
+.mail-preview .dialog-body > .mail-send-footer:last-child { position: sticky; bottom: calc(-1 * var(--s5)); margin-bottom: calc(-1 * var(--s5)); padding-block: var(--s3) var(--s5);
+  background: var(--c-panel); border-top: 1px solid color-mix(in oklch, var(--c-outline) 20%, transparent); }
+
+/* ---- Today (today.js) and the work cards everywhere (work-ui.js) ---- */
+.today-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); margin-bottom: var(--s3); }
+.today-hello { margin: 0; font-size: 1.1rem; }
+.today-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+/* today.js > the sort choice: a button drawn as one of the bar's pills, like Show IDs beside it —
+ * the tools row's lighter border and panel ground, not the form fields' heavy outline. It names
+ * the order in use, so the wide end padding the dropdown's arrow needed is gone. Pressed —
+ * By Category in use — it takes the segmented buttons' pressed colours below, so the press
+ * changes its colour and the colour stays (the owner, 28 November 2026). */
+.today-sort { width: auto; max-width: 100%; min-height: 44px; padding: 0.3em 0.9em;
+  border: var(--b-width) solid color-mix(in oklch, var(--c-outline) 30%, transparent); border-radius: 999px; background: var(--c-panel);
+  font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--c-ink); cursor: pointer; }
+.today-sort:disabled { opacity: 0.55; cursor: not-allowed; }
+.today-sort[aria-pressed="true"] { background: var(--c-primary); color: var(--c-button-text); box-shadow: inset 0 0 0 2px var(--c-outline); }
+/* One bar under the greeting holds everything that controls the list: the filters on the left, the
+ * tools on the right. The Updated stamp and its Refresh button sit in one pill, so the pair reads
+ * as one thing and can never split across lines. */
+.today-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-bottom: var(--s4); }
+.today-bar .segmented { margin-bottom: 0; }
+.today-bar .today-tools { margin-left: auto; }
+.today-fresh { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 4px 0 14px;
+  border: var(--b-width) solid color-mix(in oklch, var(--c-outline) 30%, transparent); border-radius: 999px; background: var(--c-panel); white-space: nowrap; }
+.today-mailbox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); }
+.today-mailbox-lines { display: grid; gap: var(--s1); }
+.today-mailbox-line { display: flex; align-items: center; gap: var(--s2); margin: 0; font-weight: 700; }
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: var(--s4); background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: 999px; }
+.segmented-btn { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 4px 8px 4px 16px; border-radius: 999px; border: 0; background: none;
+  font: inherit; font-weight: 700; color: var(--c-ink); cursor: pointer; transition: transform 0.12s ease; }
+.segmented-btn:active { transform: translateY(1px); }
+.segmented-btn:hover { background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); }
+.segmented-btn[aria-pressed="true"], a.segmented-btn[aria-current="page"] { background: var(--c-primary); color: var(--c-button-text); box-shadow: inset 0 0 0 2px var(--c-outline); }
+.count-pill { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--c-panel);
+  border: 1.5px solid color-mix(in oklch, var(--c-outline) 35%, transparent); font-family: var(--f-body); font-size: 0.8rem; font-weight: 700; letter-spacing: 0; color: var(--c-ink); }
+.segmented-btn[aria-pressed="true"] .count-pill { background: var(--c-surface); border-color: var(--c-outline); }
+.count-pill.is-todo { background: var(--c-accent); border-color: var(--c-outline); color: var(--c-ink); }
+.today-status:empty { display: none; }
+@media (max-width: 600px) {
+  .segmented { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; border-radius: 18px; }
+  .segmented-btn { flex-wrap: wrap; justify-content: center; gap: 2px 6px; padding: 6px 4px; border-radius: 14px; font-size: 0.88rem; line-height: 1.2; text-align: center; }
+  .today-filters .segmented-btn { flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+  .today-head { margin-bottom: var(--s2); }
+}
+/* Treatment 1 as a shared variant (the Directory Cards/List switch, ruled 4 December 2026,
+ * rolled to the other view switches the same day): the pill sits on 3px of padding, its buttons
+ * stand 40px high with even 16px side padding, the pressed side fills with the deeper blue
+ * (the primary mixed toward the link colour — 95/5, no deeper: at 72/28 the ink words on the
+ * fill measured 3.65:1, under the 4.5:1 the words must reach) under the inset ink ring and
+ * ink words, and the
+ * unpressed words take the muted tone. A button carrying a count pill keeps the tighter right
+ * padding the pill needs. On a phone the wider controls keep the grid they already had (the
+ * colours still apply); the two-button preview switch keeps its pill, as the Directory switch does. */
+.segmented-v1 { padding: 3px; }
+.segmented-v1 .segmented-btn { min-height: 40px; padding: 4px 16px; color: var(--c-muted); }
+.segmented-v1 .segmented-btn:has(.count-pill) { padding-right: 8px; }
+.segmented-v1 .segmented-btn[aria-pressed="true"], .segmented-v1 a.segmented-btn[aria-current="page"] { background: color-mix(in oklch, var(--c-primary) 95%, var(--c-link)); color: var(--c-ink); }
+@media (max-width: 600px) {
+  .segmented-v1 .segmented-btn { padding: 6px 8px; }
+  .segmented-v1 .segmented-btn:has(.count-pill) { padding-right: 8px; }
+  .segmented-v1.preview-mode { display: inline-flex; width: auto; border-radius: 999px; }
+  .segmented-v1.preview-mode .segmented-btn { flex-wrap: nowrap; padding: 4px 16px; border-radius: 999px; font-size: 1rem; line-height: normal; }
+}
+.today-urgent { margin-bottom: var(--s5); padding: var(--s3) var(--s3) var(--s1); border: var(--b-width) solid var(--c-danger); border-radius: var(--r-card);
+  background: color-mix(in oklch, var(--c-danger) 5%, var(--c-surface)); }
+.today-urgent > h2 { display: flex; align-items: center; gap: var(--s2); color: var(--c-danger); font-size: 1.15rem; margin: 4px 4px var(--s3); }
+.today-group { margin-bottom: var(--s5); }
+.today-group-h { display: flex; align-items: center; gap: var(--s2); font-size: 1.15rem; }
+/* The stages inside the SPILLs list (today.js): the heading row is the stage's fold handle. Its
+ * fold chevron sits beside the name and count pill (Treatment A, the owner, 25 November 2026):
+ * pointing down while the stage stands open, right once it is folded away. */
+.today-stage { margin-bottom: var(--s4); }
+.today-stage:last-child { margin-bottom: 0; }
+.today-stage > summary { list-style: none; cursor: pointer; }
+.today-stage > summary::-webkit-details-marker { display: none; }
+.today-stage-h { display: flex; align-items: center; gap: var(--s2); font-size: 1rem; margin: 0 4px var(--s2); min-height: 44px; }
+/* The stage's name carries the site's own wavy line under its words (the owner, 25 November 2026):
+ * the divider's wave (base.css > --wave-line, in --c-wave), drawn under the name alone — the count
+ * pill and the chevron keep no line. The same heading shows folded and open, so one rule serves both. */
+.today-stage-name { position: relative; }
+.today-stage-name::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; background: var(--c-wave); -webkit-mask: var(--wave-line) repeat-x left center; mask: var(--wave-line) repeat-x left center; }
+.today-stage-ind { display: block; flex: none; width: 11px; height: 11px; margin-left: 3px; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.15s ease; }
+.today-stage:not([open]) .today-stage-ind { transform: rotate(-45deg) translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .today-stage-ind { transition: none; } }
+.today-empty { padding: var(--s5) 0 var(--s4); }
+.today-empty h2 { font-size: 1.35rem; margin-top: var(--s2); }
+.today-empty .muted { max-width: 32em; margin: 0 auto; }
+.empty-title { font-family: var(--f-title); text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.12; font-size: 1.35rem; margin: var(--s2) 0 0; text-wrap: balance; }
+.today-done p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.today-done .today-next { margin-top: var(--s2); color: var(--c-ink); font-weight: 400; }
+.task-list { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: var(--s2); }
+.task-list > li { margin: 0; }
+.task-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s2) var(--s3); padding: var(--s3) var(--s4);
+  background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: 16px; }
+.task-icon { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; flex: none;
+  background: color-mix(in oklch, var(--c-primary) 30%, var(--c-surface)); border: 2px solid color-mix(in oklch, var(--c-outline) 30%, transparent); }
+.task-main { min-width: 0; }
+.task-title { font-family: var(--f-body); text-transform: none; letter-spacing: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.3; margin: 0 0 2px; }
+.task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--s3); margin: 0; font-size: 0.9rem; color: var(--c-muted); }
+.task-ref { font-weight: 700; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+.task-owner.is-free { color: var(--c-ink); background: color-mix(in oklch, var(--c-accent) 38%, var(--c-surface)); border-radius: 999px; padding: 0 8px; }
+.task-due { display: inline-flex; align-items: center; gap: 4px; }
+.task-due.is-late { color: var(--c-danger); font-weight: 700; padding: 0 var(--s2); border: 2px solid var(--c-danger); border-radius: 999px; background: color-mix(in oklch, var(--c-danger) 7%, var(--c-surface)); }
+/* Today's two orders, named on the card itself (the owner, 30 November 2026): the received
+ * time under First Received, and under By Category the category as a pill in the ink outline
+ * the pressed sort button wears, so the order in use can be seen on every card. */
+.task-blocker { display: flex; align-items: center; gap: 6px; width: fit-content; margin: 6px 0 0; padding: 2px 10px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; background: var(--c-warn-bg); }
+.task-wait { margin: 4px 0 0; font-size: 0.9rem; color: var(--c-muted); }
+.task-since { margin: 4px 0 0; }
+.task-note .alert { margin: 8px 0 0; padding: 6px 12px; font-size: 0.9rem; }
+.task-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s2) var(--s3); }
+.task-actions:empty { display: none; }
+.task-card.is-urgent { border-color: var(--c-danger); }
+.task-card.is-urgent .task-icon { background: color-mix(in oklch, var(--c-danger) 12%, var(--c-surface)); border-color: var(--c-danger); color: var(--c-danger); }
+.task-waiting { background: var(--c-panel); }
+.task-waiting .task-icon { background: var(--c-surface); }
+.task-done { background: var(--c-panel); border-style: dashed; border-color: color-mix(in oklch, var(--c-outline) 45%, transparent); }
+.task-done .task-icon { background: var(--c-surface); color: var(--c-success); border-color: var(--c-success); }
+@media (max-width: 600px) {
+  .task-card { grid-template-columns: auto minmax(0, 1fr); padding: var(--s3); }
+  .task-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  .task-icon { width: 36px; height: 36px; }
+}
+
+/* ---- onboarding as one journey (ui.js journey) ---- */
+.journey-steps { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.j-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0; padding: 0 2px; text-align: center; }
+.j-step + .j-step::before { content: ""; position: absolute; top: 17px; left: calc(-50% + 22px); right: calc(50% + 22px); height: 2px; background: color-mix(in oklch, var(--c-ink) 22%, transparent); }
+.j-done + .j-step::before { background: var(--c-success); }
+.j-dot { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-weight: 700; background: var(--c-surface);
+  border: 2px solid color-mix(in oklch, var(--c-outline) 35%, transparent); }
+.j-done .j-dot { background: var(--c-success); border-color: var(--c-success); color: var(--c-surface); }
+.j-now .j-dot { background: var(--c-accent); border-color: var(--c-outline); }
+.j-blocked .j-dot { background: color-mix(in oklch, var(--c-danger) 12%, var(--c-surface)); border-color: var(--c-danger); color: var(--c-danger); }
+.j-label { font-size: 0.9rem; font-weight: 700; line-height: 1.2; }
+.j-state { font-size: 0.78rem; color: var(--c-muted); }
+.j-done .j-state { color: var(--c-success); }
+.j-now .j-state { color: var(--c-ink); background: var(--c-accent); border-radius: 999px; padding: 0 8px; font-weight: 700; }
+.j-blocked .j-state { color: var(--c-danger); font-weight: 700; }
+.journey-next { margin: 0; }
+.journey-next p { margin: 0 0 4px; }
+.journey-next p:last-child { margin-bottom: 0; }
+.journey-next .btn { margin-top: 4px; }
+/* a phone: the steps run down the page, one per line, so nothing scrolls sideways */
+@media (max-width: 760px) {
+  .journey-steps { grid-auto-flow: row; grid-auto-columns: auto; }
+  .j-step { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px var(--s2); padding: 6px 0; text-align: left; }
+  .j-step + .j-step::before { top: -6px; left: 17px; right: auto; width: 2px; height: 12px; }
+}
+
+/* ---- People (people.js): everyone on the way, step by step ---- */
+.funnel-steps { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s2); }
+.funnel-step { margin: 0; }
+.funnel-step-link { display: grid; justify-items: start; align-content: start; gap: 2px; height: 100%; padding: var(--s3); background: var(--c-surface);
+  border: 2px solid var(--c-outline); border-radius: 16px; color: var(--c-ink); text-decoration: none; transition: transform 0.1s ease, box-shadow 0.1s ease; }
+a.funnel-step-link:hover { transform: translateY(-1px); box-shadow: var(--shadow-press); }
+.funnel-step.has-people .funnel-step-link { background: color-mix(in oklch, var(--c-primary) 20%, var(--c-surface)); }
+.funnel-icon { display: inline-flex; margin-bottom: 4px; }
+.funnel-step-label { font-weight: 700; }
+.funnel-step-count { font-size: 1.9rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.funnel-active { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+
+/* ---- the short tour ---- */
+.tour-prompt { display: flex; align-items: flex-start; gap: var(--s3); background: var(--c-panel); border-width: 2px; padding: var(--s4); }
+.tour-prompt h2 { font-size: 1.1rem; margin-bottom: 4px; }
+.tour-prompt p { margin-bottom: var(--s2); }
+/* The case page's tutorial offer is one line (the owner, 28 November 2026): icon, heading and
+   actions in a single row, the actions at the row's end — the descriptive line that sat between
+   the heading and the actions was removed later the same day, at the owner's direction. The row
+   wraps only where it cannot fit — a phone's width — where the actions drop under the heading
+   rather than squeezing it. */
+.coach-prompt { align-items: center; flex-wrap: wrap; }
+.coach-prompt h2 { margin-bottom: 0; flex: none; }
+.coach-prompt .btn-row { margin-left: auto; flex: none; }
+.tour-i { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--c-accent); border: 2px solid var(--c-outline); flex: none; }
+
+/* ---- master admin sign-in: the same rounded entry as the homepage's email ---- */
+input.entry { min-height: 50px; padding: 0.5em 1.1em; border-radius: 999px; background: var(--c-panel); border: 2px solid color-mix(in oklch, var(--c-outline) 28%, transparent); }
+input.entry:focus { border-color: var(--c-outline); background: var(--c-surface); }
+input.entry:read-only { opacity: 0.75; }
+.entry-wrap { position: relative; }
+.entry-wrap input.entry { padding-right: 56px; }
+.entry-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: none; color: var(--c-ink); cursor: pointer; }
+.entry-eye:hover { background: color-mix(in oklch, var(--c-primary) 25%, transparent); }
+.btn-spinner { display: none; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: spin 0.8s linear infinite; flex: none; }
+[aria-busy="true"] > .btn-spinner { display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.master-form .field { margin-bottom: var(--s3); }
+
+/* Your own training session, or the ones you can register for (ui.js › trainingBox). */
+.training-box { margin-top: var(--s4); }
+.training-head { margin: 0 0 6px; }
+.training-list { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+.training-card { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 12px; border: 2px solid var(--c-outline); border-radius: 12px; background: var(--c-surface); margin: 0; }
+.training-card > .i { flex: none; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--c-panel); }
+.training-text { display: flex; flex-direction: column; flex: 1 1 200px; min-width: 0; }
+
+/* SPILLs: the queue's tabs, then ⋯, then the test SPILL flask, in one row (coordinator.js › renderQueue). */
+.test-case-btn { border-color: color-mix(in oklch, var(--c-outline) 30%, transparent); }
+
+/* The Badger SPILL AI Policy (portal/ai-policy.js). */
+.policy-doc { display: grid; gap: var(--s4); margin-block: var(--s4); }
+.policy-section { border: 2px solid var(--c-outline); border-radius: 14px; padding: var(--s4) var(--s5); background: var(--c-surface); }
+.policy-section.policy-rules { background: color-mix(in oklch, var(--c-accent) 18%, var(--c-surface)); }
+.policy-section h3 { margin-top: 0; }
+/* A SPILL or review someone hasn't claimed: readable, every control off (claims.mjs). */
+fieldset.claim-lock { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset.claim-lock :is(button, input, select, textarea, .btn):disabled { opacity: 0.55; cursor: not-allowed; }
+/* The Student of Concern step's status row (leadership.js): the status at the left, the guidance
+ * link at the row's right end. It carries the bottom margin the status line's paragraph had. */
+.soc-status-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); margin-bottom: var(--s3); }
+/* A locked control takes no press of its own (it is disabled), so its pointer events go: a press on
+ * it lands underneath it, and coordinator.js matches the press by place and answers with why the
+ * SPILL is locked. Links and folds inside the step are not controls and keep their presses. */
+fieldset.claim-lock :is(button, input, select, textarea) { pointer-events: none; }
+/* The Overview's claim-locked buttons (Back to Screening, Junk) sit in this wrap instead: the wrap
+ * takes a press meant for the greyed button and coordinator.js answers it the same way. */
+.claim-hint { display: inline-flex; }
+.claim-hint > button { pointer-events: none; }
+/* The floating notes that answer a press on a claim-locked control (coordinator.js › claimHint):
+ * the portal panel's skin — the mail-copy pop-up's paper, ink rule and float shadow — in a stack
+ * fixed in the bottom left corner. The bottom right is taken: the Safety Exit waits there with the
+ * help and editing buttons stacked above it, and while the editing bar is open the Safety Exit
+ * waits in this corner instead, so the stack rides above it then. On a phone the portal's tab bar
+ * owns the bottom edge, so the stack rides above it, as the Safety Exit does. Every note is
+ * anchored to the stack's bottom edge; the older notes fan out behind the front one — each
+ * peeking above it, shifted a little right and tipped a little, like a deck of cards — by their
+ * --depth (0 is the front, set by coordinator.js › layoutClaimStack). A new note rises in from
+ * below, fading in and growing slightly, while the notes behind it glide back into the fan; the
+ * transform transition is what carries both, so nothing jumps. Only the front note takes presses.
+ * Each note fades the way the self-clearing notices do (base.css › .alert.is-leaving), and under
+ * reduced-motion settings the site's global rule (base.css) stills the glides, so a note simply
+ * appears and goes. */
+.claim-stack { position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 90;
+  width: min(340px, calc(100vw - 24px)); }
+/* Anchored (coordinator.js › placeClaimStack): a note answering a press on a control greyed
+ * for a reason of its own stands against that control — above or below it, never over it —
+ * instead of in this corner, where on a short page it covered the control it explained and
+ * ran over the accessibility button in the same corner. Its left and bottom are set inline
+ * when the note opens, which is what takes it out of the corner rules below. */
+.claim-toast { position: absolute; left: 0; bottom: 0; width: 100%; background: var(--c-panel); color: var(--c-ink);
+  border: var(--b-width) solid var(--c-outline); border-radius: var(--r-card); box-shadow: var(--shadow-float); padding: var(--s3); text-align: left;
+  transform: translate(calc(var(--depth, 0) * 7px), calc(var(--depth, 0) * -14px)) rotate(calc(var(--depth, 0) * -1.6deg)); transform-origin: bottom left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease; }
+.claim-toast:not(.is-front) { pointer-events: none; }
+.claim-toast.is-entering { opacity: 0; transform: translateY(30px) scale(0.96); }
+.claim-toast.is-leaving { opacity: 0; transition: opacity 0.2s ease; }
+.claim-toast-title { margin: 0 var(--s5) var(--s1) 0; font-weight: 700; }
+.claim-toast-body { margin: 0; }
+.claim-toast-x { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; }
+body.edit-on .claim-stack { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 760px) {
+  body.signed-in[data-surface="portal"] .claim-stack { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
+.claim-note { margin: var(--s2) 0; font-weight: 700; }
+
+/* Reminders (portal/reminders.js; the owner, 16 October 2026). A reminder that is due glows with the site's own
+ * .btn-glow (base.css). */
+.reminder-btn, .reminder-bulk-btn { display: inline-flex; align-items: center; gap: var(--s1); }
+/* Reminded in the last day: greyed, still a button that works. */
+.reminder-btn.is-recent { background: color-mix(in oklch, var(--c-ink) 8%, var(--c-surface)); color: var(--c-muted);
+  border-color: color-mix(in oklch, var(--c-outline) 45%, transparent); box-shadow: none; }
+.reminder-btn.is-recent:hover { color: var(--c-ink); border-color: var(--c-outline); }
+.reminder-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-block: var(--s2) var(--s3); }
+/* Who gets a reminder (reminders.js › pickReminders): by the reason, each person ticked, what they're waiting on under the name. */
+.pick-dialog { width: min(620px, calc(100vw - 32px)); }
+.pick-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pick-group > legend { padding: 0; margin-bottom: var(--s2); font-weight: 700; font-size: 1.05rem; }
+.pick-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.pick-row { margin: 0; }
+.pick-row > .check { margin: 0; cursor: pointer; }
+.pick-who { display: grid; gap: 2px; min-width: 0; }
+.pick-who > .badge { justify-self: start; }
+.reminder-process-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); }
+.reminder-process-head h2 { margin: 0; }
+.reminder-process-head { margin-bottom: var(--s3); }
+.reminder-process + .reminder-process { margin-top: var(--s5); }
+.reminder-process { scroll-margin-top: 90px; }
+body.focus-outline-on .reminder-process:focus { outline: 3px solid var(--c-focus); outline-offset: 3px; }
+.reminder-group + .reminder-group { margin-top: var(--s4); }
+.reminder-hold { display: block; max-width: 32ch; }
+.reminder-ticked { margin-top: var(--s4); }
+/* A reminder tick's hit area (reminders.js › renderReminders): the box stands in a padded label, so the
+ * target is the label — at least 24px across (WCAG 2.5.8) — not the bare box alone. The box itself is
+ * the portal's standard .check size; the padding around it, not a larger box, makes the target. */
+.reminder-tick { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 5px; cursor: pointer; }
+.reminder-tick input { width: 22px; height: 22px; margin: 0; accent-color: var(--c-ink); flex: none; cursor: pointer; }
+.reminder-tick:has(input:disabled) { cursor: default; }
+.reminder-tick:has(input:disabled) input { cursor: default; }
+.journey-actions { display: grid; gap: var(--s2); margin-top: var(--s2); }
+.journey-actions > p { margin: 0; }
+.journey-next .journey-actions .btn { margin-top: 0; }
+.reminder-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-block: var(--s2) var(--s3); }
+/* A Leadership Applications review row (advancement.js): the compare tick, the applicant,
+ * their stage, the roles they asked for, and the two dates, on one wrapping line. */
+.journey-actions .reminder-row { margin-block: 0; }
+.journey-actions .reminder-row { padding-top: var(--s2); border-top: 1px dashed color-mix(in oklch, var(--c-outline) 25%, transparent); }
+/* The reminder's line inside the journey's actions: its own line, set off by the dashed rule the fused
+ * row carried, with the step's action row under it (ui.js › journey). */
+.journey-actions .journey-reminder-line { margin: 0; padding-top: var(--s2); border-top: 1px dashed color-mix(in oklch, var(--c-outline) 25%, transparent); }
+.journey-next .journey-actions-row { margin-top: var(--s2); }
+.journey-next .journey-actions-row .btn { margin-top: 0; }
+/* A right-aligned reminder row (the applicant page's, applicants.js): the status line steps ahead of the
+ * button, so the button itself lands at the row's right edge and the line reads as its status. */
+.reminder-row.btn-row-end > span { order: -1; }
+
+/* A folded card (ui.js › foldCard): one line, the whole line opens it; open, its title reads as the card's heading.
+ * Folded cards stand together, closer than open ones (.fold-stack). */
+details.fold-card { padding-block: 0; }
+/* Smooth folds (Q-1262, 12 December 2026): a fold's content grows to its natural height
+ * instead of snapping — interpolate-size lets height animate to and from auto, and
+ * ::details-content carries the transition (250ms, the house band). Browsers without
+ * ::details-content keep the instant fold they have today; the chevron above already
+ * rotates either way. Reduced motion stills the transition with every other fold
+ * transition under this file's reduced-motion rules and base.css's global block.
+ * Set-21 fix (13 December 2026): content-visibility is transitioned only on the closed
+ * side. A transition is governed by the after-change style, so with the discrete
+ * content-visibility step in the shared list, Chromium held the content at
+ * content-visibility: hidden through the first frame after opening — freshly opened
+ * fold content read as hidden to any immediate check (the set-21 gate's assignments
+ * and settings browser tests). Opening's after-change style omits the step, so the
+ * content stands visible from the first frame while the height grows; closing's
+ * keeps it, so the content stays until the shrink ends, then steps away. */
+details.fold-card { interpolate-size: allow-keywords; }
+details.fold-card::details-content { transition: height 0.25s ease-out, opacity 0.25s ease-out; height: 0; opacity: 0; overflow: hidden; }
+details.fold-card:not([open])::details-content { transition: height 0.25s ease-out, opacity 0.25s ease-out, content-visibility 0.25s allow-discrete; }
+details.fold-card[open]::details-content { height: auto; opacity: 1; }
+details.fold-card > summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; gap: 12px; padding-block: 12px; list-style: none; }
+details.fold-card > summary::-webkit-details-marker { display: none; }
+details.fold-card > summary::before { content: ""; flex: none; width: 0.5em; height: 0.5em; margin-inline: 2px 4px; border-right: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s ease; }
+details.fold-card[open] > summary::before { transform: rotate(45deg); }
+details.fold-card[open] { padding-bottom: var(--s3); }
+details.fold-card[open] > summary { margin-bottom: var(--s1); }
+details.fold-card > summary strong { font-size: 1.05rem; }
+.fold-stack { display: grid; gap: 10px; }
+.fold-stack > * { margin: 0; }
+.fold-stack:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { details.fold-card > summary::before { transition: none; } }
+
+/* Who the step is waiting on (ui.js › journey): plain, with "Your Turn" when it is whoever is looking. */
+.journey-waiting { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 4px 0 var(--s2); }
+.journey-waiting .i { display: inline-flex; color: var(--c-muted); }
+.journey-waiting.is-yours .i { color: var(--c-ink); }
+.journey-activate > .btn-row { margin-top: var(--s1); }
+
+/* People › Directory (people.js): a gallery — one card a person, grouped under a heading per role, the
+ * photo big enough to know a face by (the owner, 4 December 2026: back to the card grid the page opened
+ * with, from the rows of 23 November 2026, with a larger photo; the text keeps the sizes the rows used).
+ * The page's second look, from later the same day: the same people as rows in a list, under the same
+ * headings. The card was then composed properly (later on 4 December
+ * 2026): the photo over a band in the section's tone, the name, pronouns and role in that order, and
+ * a ruled foot with the actions as icons — the envelope for the address, the eye beside it — pinned
+ * to the same height on every card; and the Cards / List switch moved up into the search line. */
+.people-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.dir-group-head { grid-column: 1 / -1; list-style: none; display: flex; align-items: baseline; gap: var(--s2);
+  margin: var(--s4) 0 var(--s1); font-weight: 700; font-size: 1.02rem; }
+.dir-group-head:first-child { margin-top: 0; }
+.dir-group-head .n { color: var(--c-muted); font-weight: 400; font-size: 0.88rem; }
+.person-card { --dir-band: 88px; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; padding: var(--s4) var(--s3) var(--s3); text-align: center; min-width: 0;
+  background: linear-gradient(to bottom in oklch, color-mix(in oklch, var(--sec-tone, var(--c-primary)) 32%, var(--c-surface)) 0, color-mix(in oklch, var(--sec-tone, var(--c-primary)) 32%, var(--c-surface)) var(--dir-band), var(--c-surface) var(--dir-band), var(--c-surface) 100%);
+  border: 2px solid var(--c-outline); border-radius: 18px; }
+.person-card > .avatar-xl { width: 128px; height: 128px; font-size: 2.4rem; }
+.person-card-name { font-weight: 700; font-size: 1.12rem; overflow-wrap: anywhere; }
+.person-card-pronouns { margin-top: -4px; }
+/* The role in the portal's kicker treatment (the menu heads, the search groups): small, spaced,
+ * muted capitals under the pronouns. */
+.person-card-role { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); overflow-wrap: anywhere; }
+.person-card-email { max-width: 100%; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
+/* Two cards a row on a phone leave a long role or address too little room: they wrap inside the card. */
+.person-card .badge { max-width: 100%; white-space: normal; }
+/* The card's foot: a ruled line across the card with the action icons centred on it — the
+ * envelope and, for an Admin, the eye. margin-top: auto pins the foot to the card's bottom,
+ * so the icons sit at the same height on every card in a row. */
+.person-card > .person-card-actions { display: flex; justify-content: center; gap: var(--s2); align-self: stretch; margin-top: auto; padding-top: var(--s3);
+  border-top: 2px solid color-mix(in oklch, var(--c-outline) 12%, transparent); }
+/* The Cards / List switch in the search line (people.js › listBar's end): the portal's
+ * segmented pill, refined — the switch sits a little lower than the standard control,
+ * the pressed side filled with a deeper blue than the primary (the primary mixed
+ * toward the link colour), the unpressed word in the muted tone. On a small screen
+ * the switch keeps its pill shape instead of taking the segmented grid. */
+.dir-layout-v1 { padding: 3px; margin-bottom: 0; }
+.dir-layout-v1 .segmented-btn { min-height: 40px; padding: 4px 16px; color: var(--c-muted); }
+.dir-layout-v1 .segmented-btn[aria-pressed="true"] { background: color-mix(in oklch, var(--c-primary) 95%, var(--c-link)); color: var(--c-button-text); }
+@media (max-width: 600px) {
+  .segmented.dir-layout-v1 { display: inline-flex; width: auto; border-radius: 999px; }
+  .segmented.dir-layout-v1 .segmented-btn { border-radius: 999px; }
+}
+/* The List look: the same people as rows, the same headings over them. */
+.people-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); }
+.person-row { display: flex; align-items: center; gap: var(--s3); margin: 0; padding: var(--s2) var(--s3); min-width: 0;
+  background: var(--c-surface); border: 2px solid var(--c-outline); border-radius: 18px; }
+.person-row > .avatar { flex: none; }
+.person-row .person-card-actions { margin-left: auto; flex: none; }
+/* The List look as one slim line a person (the owner, 4 December 2026). The row keeps its curved
+ * edges and a translucent surface — the surface colour at 60%, so the page background shows
+ * through. The group's colour sits where the card family first put colour: a tinted zone at the
+ * left of the row, the segment holding the photo — colour-coded by role and laid on with
+ * transparency (the owner's rule: colour with transparency, never a solid block): the role
+ * colour at 25% over the translucent surface, following the row's rounded left edge. The zone
+ * covers ONLY the photo (the owner's ruling: "Color should not cross into the name"): the left
+ * padding (12px) and the photo (36px) end at 48px, the tint stops hard at 52px, and the name
+ * begins at 60px after the row's gap — a strip of plain surface sits between the tint's edge and
+ * the name. No wash across the row and no stripe; the rest of the row stays plain. The group's
+ * colour also reaches its heading's dot and rule. */
+.people-list .person-row { min-height: 50px; padding-top: 5px; padding-bottom: 5px;
+  background:
+    linear-gradient(to right in oklch,
+      color-mix(in oklch, var(--role-tone, var(--c-primary)) 25%, transparent) 0,
+      color-mix(in oklch, var(--role-tone, var(--c-primary)) 25%, transparent) 52px,
+      transparent 52px),
+    color-mix(in oklch, var(--c-surface) 60%, transparent); }
+.people-list .person-row .person-card-pronouns { margin-top: 0; }
+.people-list .person-row-sep { color: var(--c-muted); }
+.people-list .person-row-email { min-height: 0; }
+.people-list .person-row .person-card-actions { display: flex; align-items: center; gap: var(--s1); }
+.people-list .person-row .icon-btn { width: 34px; height: 34px; }
+.dir-group-head-toned { align-items: center; padding-bottom: var(--s1);
+  border-bottom: 2px solid color-mix(in oklch, var(--role-tone, var(--c-primary)) 45%, var(--c-surface)); }
+.dir-group-dot { width: 11px; height: 11px; border-radius: 50%; flex: none;
+  background: var(--role-tone, var(--c-primary)); border: 1.5px solid var(--c-outline); }
+@media (max-width: 480px) { .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); } .person-card { padding: var(--s3) var(--s2); --dir-band: 68px; } .person-card > .avatar-xl { width: 96px; height: 96px; font-size: 1.9rem; } .avatar-xl { width: 60px; height: 60px; } .person-row { flex-wrap: wrap; } }
+
+/* ---- More › Settings: the rare tools, folded (shell.js) ---- */
+.menu-fold > summary { list-style: none; }
+.menu-fold > summary::-webkit-details-marker { display: none; }
+.menu-fold > summary::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.15s ease; }
+.menu-fold[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.menu-fold > ul { padding-left: var(--s3); }
+.menu-fold-summary { color: var(--c-muted); }
+@media (prefers-reduced-motion: reduce) { .menu-fold > summary::after { transition: none; } }
+
+/* ---- Help & Tutorials (help.js): a card for each tutorial, grouped by role ---- */
+.help-intro { max-width: 46rem; }
+.help-group h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.help-yours { font-family: var(--f-body); text-transform: none; letter-spacing: 0; background: var(--c-accent); }
+.help-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--s3); }
+.help-card { display: flex; gap: var(--s3); align-items: flex-start; margin: 0; padding: var(--s4); border-width: 2px; background: var(--c-panel); }
+.help-card-i { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--c-outline);
+  background: color-mix(in oklch, var(--grp, var(--c-primary)) 45%, var(--c-surface)); }
+.help-card-body { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; height: 100%; }
+.help-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.help-card-summary { margin: 0 0 var(--s3); }
+.help-card[hidden], .help-group[hidden] { display: none; }
+.help-card-in { margin: 0 0 var(--s3); }
+.help-card mark { background: color-mix(in oklch, var(--c-primary) 55%, var(--c-surface)); color: var(--c-ink); border-radius: 3px; padding: 0 2px; }
+.help-card-foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); }
+.help-card[data-group="response"] { --grp: var(--c-primary); }
+.help-card[data-group="membership"] { --grp: var(--c-accent); }
+.help-card[data-group="leadership"] { --grp: var(--c-danger); }
+.help-card[data-group="operations"] { --grp: var(--c-link); }
+.help-card[data-group="supporter"] { --grp: var(--c-success); }
+.help-card[data-group="everyone"] { --grp: var(--c-accent); }
+
+/* ---- the floating ? (help-fab.js): bottom right, in the Safety Exit's corner stack and
+ * right-aligned with the pill (owner, 12 November 2026, later: "Move the question mark to also be
+ * on top of the safety exit"). Alone it sits directly above the pill — the 62px is the pill's 20px
+ * offset + its 32px height + a 10px gap — and when the editing pencil is present it sits above the
+ * pencil instead (130px: the pencil's 62px seat + its 58px + the same 10px gap) ---- */
+.help-fab-wrap { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(62px + env(safe-area-inset-bottom, 0px)); z-index: 790; display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s; }
+body.has-fab .help-fab-wrap { bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
+.help-fab { position: relative; display: inline-grid; place-items: center; width: 52px; height: 52px; padding: 0; border-radius: 50%; border: var(--b-width) solid var(--c-outline);
+  background: var(--c-primary); color: var(--c-button-text); cursor: pointer; box-shadow: var(--shadow-press), var(--shadow-float); transition: transform 0.1s ease; }
+.help-fab:hover { transform: translateY(-2px); }
+.help-fab:active { transform: translateY(1px); }
+.help-fab[aria-expanded="true"] { background: var(--c-accent); color: var(--c-ink); }
+.help-fab-menu { width: min(300px, calc(100vw - 24px)); max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); overflow: auto; padding: var(--s2); background: var(--c-panel); color: var(--c-ink);
+  border: 2px solid var(--c-outline); border-radius: 18px; box-shadow: var(--shadow-overlay); }
+/* Above the pencil the ? rides higher, so its list gives back the stack's height to stay on screen. */
+body.has-fab .help-fab-menu { max-height: calc(100vh - 208px); max-height: calc(100dvh - 208px); }
+.help-fab-head { margin: 4px 8px 8px; font-weight: 700; }
+.help-fab-none { margin: 0 8px 8px; }
+.help-fab-menu ul { list-style: none; margin: 0; padding: 0; }
+.help-fab-menu li { margin: 0; }
+.help-fab-menu .help-fab-more { margin-top: 6px; padding-top: 6px; border-top: 2px solid color-mix(in oklch, var(--c-outline) 14%, transparent); }
+.help-fab-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 2px solid transparent;
+  background: none; font: inherit; color: var(--c-ink); text-decoration: none; text-align: left; cursor: pointer; }
+.help-fab-item:hover, .help-fab-item:focus-visible { background: color-mix(in oklch, var(--c-primary) 28%, var(--c-surface)); }
+body.has-help-fab .portal-footer { padding-bottom: 126px; }
+body.has-fab.has-help-fab .portal-footer { padding-bottom: 194px; }
+body.edit-on .help-fab-wrap { display: none; }
+@media (hover: hover) {
+  .help-fab::after { content: attr(data-tip); position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); padding: 4px 10px; border-radius: 8px;
+    background: var(--c-ink); color: var(--c-surface); font: 700 0.8rem/1.3 var(--f-body); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
+  .help-fab:hover::after, .help-fab:focus-visible::after { opacity: 1; transition-delay: 0.35s; }
+  .help-fab[aria-expanded="true"]::after { display: none; }
+}
+@media (max-width: 760px) {
+  /* The stack, above the tab bar: the pill rides at 86px, so the ? seats at 128px alone
+   * (86 + the pill's 32 + 10) and at 190px above the pencil (128 + its 52 + 10). */
+  body.signed-in .help-fab-wrap { bottom: calc(128px + env(safe-area-inset-bottom, 0px)); right: 12px; }
+  body.signed-in.has-fab .help-fab-wrap { bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
+  .help-fab { width: 48px; height: 48px; }
+  body.signed-in .help-fab-menu { max-height: calc(100vh - 202px); max-height: calc(100dvh - 202px); }
+  body.signed-in.has-fab .help-fab-menu { max-height: calc(100vh - 264px); max-height: calc(100dvh - 264px); }
+  body.signed-in.has-help-fab .portal-footer { padding-bottom: calc(188px + env(safe-area-inset-bottom, 0px)); }
+  body.signed-in.has-fab.has-help-fab .portal-footer { padding-bottom: calc(250px + env(safe-area-inset-bottom, 0px)); }
+}
+/* While a field has the keyboard (phones, tablets), the ? steps out of the way. */
+@media (max-width: 760px), (pointer: coarse) {
+  body.help-fab-typing .help-fab-wrap { opacity: 0; visibility: hidden; transform: translateY(16px); pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .help-fab, .help-fab-wrap { transition: none; } .help-fab:hover { transform: none; } }
+
+/* Days since last action, as a line under a cell's own words (ui.js › sinceAction). */
+.since-action { display: block; margin-top: 2px; font-weight: 400; white-space: nowrap; }
+
+/* ---- highlighting identifying details in an editor (lib/highlight-editor.js) ----
+ * A copy of the editor's text sits behind the editor itself — made transparent so the shading
+ * shows through — in the two tiers site/shared/highlight.mjs reports. Tier 1 (a matched
+ * identifier) takes the portal's warning tint deepened with the amber, with an amber ring
+ * (deepened 25 November 2026: the first tint was too pale to pick out on the panel); tier 2
+ * (might be identifying) takes a tint of the primary blue with a dotted underline, so the
+ * tiers read differently by pattern as well as by colour. The
+ * backdrop's inner copy carries the editor's own type and padding (set from the editor at
+ * runtime) so its words land exactly under the editor's; it never takes a press, and screen
+ * readers read the editor, not the copy. A shaded span's words are transparent: only the
+ * tint shows, behind the editor's own ink. */
+.hl-editor { position: relative; }
+.hl-editor > textarea { position: relative; background: transparent; }
+.hl-shade { position: absolute; top: 0; left: 0; right: 0; overflow: hidden; border-radius: 14px; background: var(--c-surface); pointer-events: none; }
+.hl-shade-in { white-space: pre-wrap; overflow-wrap: break-word; color: transparent; }
+.hl-shade mark { color: transparent; border-radius: 3px; }
+.hl-shade mark.hl-1 { background: color-mix(in oklch, var(--c-partial) 38%, var(--c-warn-bg)); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--c-partial) 85%, transparent); }
+.hl-shade mark.hl-2 { background: color-mix(in oklch, var(--c-primary) 42%, var(--c-surface)); background-image: linear-gradient(to right in oklch, var(--c-link) 62%, transparent 38%); background-repeat: repeat-x; background-position: 0 100%; background-size: 9px 3px; }
+.hl-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; }
+.hl-key { display: inline-flex; align-items: center; gap: 6px; }
+.hl-swatch { display: inline-block; width: 26px; height: 14px; border-radius: 3px; flex: none; }
+.hl-swatch.hl-1 { background: color-mix(in oklch, var(--c-partial) 38%, var(--c-warn-bg)); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--c-partial) 85%, transparent); }
+.hl-swatch.hl-2 { background: color-mix(in oklch, var(--c-primary) 42%, var(--c-surface)); background-image: linear-gradient(to right in oklch, var(--c-link) 62%, transparent 38%); background-repeat: repeat-x; background-position: 0 100%; background-size: 9px 3px; }
+
+/* Auto-fill (lib/autofill-editor.js): a third mark style for text the fill replaced — a
+ * success tint with a ring, distinct from both tiers — plus the kept outline (a dashed
+ * outline over the tier shading, so a kept detail still shows its tier) and the ring that
+ * marks the detail currently picked from the counts. The bar, its result line and the
+ * per-detail panel sit under the editor. */
+.hl-shade mark.hl-changed { background: color-mix(in oklch, var(--c-success) 18%, var(--c-surface)); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--c-success) 55%, transparent); }
+.hl-shade mark.hl-kept { outline: 2px dashed var(--c-outline); outline-offset: -2px; }
+.hl-shade mark.hl-ring { outline: 2px solid var(--c-focus); outline-offset: 0; }
+.hl-swatch.hl-changed { background: color-mix(in oklch, var(--c-success) 18%, var(--c-surface)); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--c-success) 55%, transparent); }
+.hl-swatch.hl-kept { background: var(--c-surface); outline: 2px dashed var(--c-outline); outline-offset: -2px; }
+
+/* Screening changes (shared/diff.mjs, drawn by portal/coordinator.js): a screened text read
+ * against its original. Added words take the history colours' "to" tint, removed words the
+ * "from" tint struck through — in the read-only passage (both marks, over the words
+ * themselves) and in the screening editor's backdrop (the added tint only, behind the editor's
+ * own ink). The backdrop rule sets the colour alone and stands after the tier rules, so a word
+ * that is both added and an identifying detail takes the change tint under its tier's ring
+ * (tier 1) or dashed underline (tier 2), which the tier rules paint with properties this rule
+ * doesn't touch. */
+.message-box mark.diff-add { background: var(--c-diff-to); border-radius: 3px; }
+.message-box mark.diff-del { background: var(--c-diff-from); border-radius: 3px; text-decoration: line-through; }
+.hl-shade mark.diff-add { background-color: var(--c-diff-to); }
+.autofill-bar { margin-top: 10px; }
+.autofill-line { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-top: 8px; }
+.autofill-panel { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--c-rule); border-radius: 10px; background: var(--c-panel); }
+.autofill-panel[hidden] { display: none; }
+
+/* The Screen step's control cluster (25 November 2026): the shading legend, the auto-fill
+ * bar and the review button sit together in one card under the screened-text editor. The
+ * card takes the page's own background colour (--c-bg), quieter than the Original
+ * Message's cream panel (--c-panel), so the message stays the focus. The review button
+ * is a toggle; pressed, it takes the portal's selected tint. */
+.scr-cluster { background: var(--c-bg); padding: var(--s4); margin: var(--s3) 0 var(--s4); }
+.scr-cluster .hl-legend { margin-top: 0; }
+.scr-cluster .autofill-bar { margin-top: var(--s3); }
+.scr-foot { display: flex; justify-content: flex-end; margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid color-mix(in oklch, var(--c-outline) 18%, transparent); }
+.scr-review-btn[aria-pressed="true"] { background: color-mix(in oklch, var(--c-primary) 22%, var(--c-surface)); }
+
+/* The combined read-and-decide step (supporter.js › structuredMessagePanel and taskSteps): a step
+ * panel flattens the cards nested in it (.step-panel > section.card, above in this file), so the
+ * step's two blocks take their card shape back here. The message panel carries the dark blue
+ * outline — 5px of the site's blue with its soft ring — around the whole part (heading, screened
+ * note and message), so the SPILL reads as one block; the decision stands in its own plain card
+ * under it. */
+.step-panel > section.card.message-panel { border: 5px solid var(--c-link); box-shadow: 0 0 0 5px color-mix(in oklch, var(--c-link) 18%, transparent); background: var(--c-surface); border-radius: var(--r-card); padding: var(--s5); }
+.step-panel > section.card.decision-block { border: var(--b-width) solid var(--c-outline); background: var(--c-surface); border-radius: var(--r-card); padding: var(--s5); }
+
+/* The read steps set the SPILLer's own words a clear step larger than the page around them
+ * (the owner, 4 December 2026 - the design-distinctiveness redesign, candidate 3, third
+ * attempt: the first, a floated cream letter block, was not kept; the second set the words
+ * larger on the plain surface, and the owner kept that but asked for the message box's own
+ * cream back so the words are more called out). The step's panel structure and the box's
+ * own card shape stay exactly as they are; the words carry the step instead - a larger
+ * size, reading line spacing and room to breathe on the cream, with one quiet rule down
+ * the left edge in the blue of the message panel's outline. The one class serves all three
+ * read steps: the offered assignment's combined step (structuredMessagePanel), the accepted
+ * assignment's read step, and Practice's matching step (the two readBody boxes in
+ * supporter.js). The record views and the coordinator-side boxes keep the standard
+ * message box. */
+.message-box.spill-read { background: var(--c-panel); font-size: 1.3rem; line-height: 1.7; padding: var(--s5); border-left: 6px solid var(--c-link); }
+
+/* ---- Liquid glass: the sticky top bar and the small menus that come out of it (the owner,
+ * 23 November 2026) ----
+ * Glass belongs to the layer that floats over the page — navigation chrome and small transient
+ * menus — never to content (Apple's Materials rule; the audit at
+ * ~/workspace/LIQUID-GLASS-AUDIT-2026-11-23.md). In SPILL there is a second, harder rule: no
+ * glass anywhere its backdrop could be a spiller's words, because blur is not redaction. So the
+ * glass surfaces are exactly these, and no others:
+ *   - .portal-header — the sticky bar itself. Its tint is the bar's own colour (the section
+ *     tone washed into the surface colour) at 94% over a 40px blur: at that blur what
+ *     scrolls under the bar reads as colour, never as words, and the bar's ink text keeps its
+ *     contrast on any backdrop (measured against the busiest page in the portal — see the
+ *     handoff).
+ *   - .portal-header .popover and .portal-header .search-results — the small menus out of the
+ *     bar: the account menu, the More menu (with its Help fold), the Go menu, the updates
+ *     panel, and the search results. Each is anchored to the bar, over the bar and the top of
+ *     the page, and none of them ever carries case content. Their tint is the panel colour at
+ *     94%, the bar's figure. Both tints were first built at 88% — Connect's measured
+ *     pop-up figure — raised to 96% the same day (23 November 2026) at the owner's
+ *     direction, then deepened to 68% that evening, after the owner reported he could
+ *     not see the glass on the live site at 96%. The blur rose with the drop (14px to
+ *     24px). On 24 November 2026 the owner reported words still reading through the
+ *     menus — a button's label through the account menu, page content through the
+ *     updates panel — so the tint rose to 94% and the blur to 40px: at that pairing
+ *     what sits behind either surface reads as colour, never as words.
+ *     A white inset line along the top edge of each glass surface, and a soft shadow
+ *     under the bar, give the layer its edge.
+ *   - .help-fab-menu — the floating Help & Tutorials menu; it holds help links only.
+ * Everything else stays solid, on purpose:
+ *   - A page's ⋯ menus (.page-menu) use this same .popover class but anchor inside the page,
+ *     over the page's own content — on a case screen that content is case text. The glass
+ *     selector above is scoped to the header, so they keep the solid panel.
+ *   - Every <dialog> stays solid: the shared confirmation (ui.js › confirmDialog) among them
+ *     opens over any screen, case screens included, and its body can name a person or a SPILL.
+ *   - The mail-copy pop-up opens at an address anywhere on a page, case screens included.
+ *   - The case screens, the queue, the response editor, forms and task cards are the content
+ *     layer itself, and the tab bar along the bottom of a phone is a bar of controls at rest,
+ *     not a panel floating over content.
+ * The solid rules earlier in this file stay the only rules a browser without backdrop-filter —
+ * or without color-mix, which both tints are built with — ever sees: glass arrives only inside
+ * the @supports block below, which tests both, the way Connect's glass layer does. Under
+ * prefers-reduced-transparency or prefers-contrast: more, every glass surface is solid again;
+ * those two blocks sit outside @supports and restate the solid colours, so they win on their
+ * own. The blur and saturation figures began as Connect's proven pair (blur 14px, saturate 1.3)
+ * and were deepened with the tint on 23 November 2026 (blur 24px, saturate 1.5),
+ * then strengthened with it on 24 November 2026 (blur 40px, saturate 1.4). */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) and (background: color-mix(in oklch, red 50%, blue)) {
+  .portal-header { background: color-mix(in oklch, color-mix(in oklch, var(--sec-tone, var(--c-primary)) 9%, var(--c-surface)) 94%, transparent);
+    -webkit-backdrop-filter: blur(40px) saturate(1.4); backdrop-filter: blur(40px) saturate(1.4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 14px 34px -18px color-mix(in oklch, var(--c-outline) 45%, transparent); }
+  .portal-header .popover, .portal-header .search-results, .help-fab-menu { background: color-mix(in oklch, var(--c-panel) 94%, transparent);
+    -webkit-backdrop-filter: blur(40px) saturate(1.4); backdrop-filter: blur(40px) saturate(1.4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), var(--shadow-overlay); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .portal-header { background: color-mix(in oklch, var(--sec-tone, var(--c-primary)) 9%, var(--c-surface)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .portal-header .popover, .portal-header .search-results, .help-fab-menu { background: var(--c-panel); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .portal-header { background: color-mix(in oklch, var(--sec-tone, var(--c-primary)) 9%, var(--c-surface)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .portal-header .popover, .portal-header .search-results, .help-fab-menu { background: var(--c-panel); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ==== Leadership Review and the Confidential Concerns inbox — the enclosed treatment
+ * (design-distinctiveness audit, candidate 4; approved by the owner 4 December 2026) ====
+ * The gravest material in the portal sat in its plainest surfaces: the review list and the
+ * escalation log stood on the bare page background, and the concerns inbox was a bare line
+ * of text — while the form that sends a concern now arrives sealed. The section's lists
+ * now sit in one enclosed panel on the warm panel cream: the sealed family the Confidential
+ * Concern form carries (the .concern-b block below), at a quieter weight — the bubble
+ * shadow, not the float. Inside the inbox, each concern is a sealed row of its own: the
+ * soft border firmed to the family's 45% ink, an even radius (no speech-bubble tail — a
+ * concern is a sealed letter, not a reply), and a lock medallion straddling the row's top
+ * edge like the seal on the form's panel. Design only — no words change in the section. */
+.lead-panel { background: var(--c-panel); border: 2px solid var(--c-outline); border-radius: 26px;
+  padding: var(--s5); box-shadow: var(--shadow-bubble); margin-bottom: var(--s5); }
+.lead-panel .table-wrap { margin-bottom: 0; }
+.lead-panel > p { margin-bottom: 0; }
+.lead-panel .empty-state { padding: var(--s4) 0 var(--s3); }
+.lead-panel .versions { margin: 0; }
+.lead-panel .versions > li { margin-right: 0; }
+.lead-panel .versions > li.concern-row { position: relative; margin-top: var(--s4); padding-top: var(--s4);
+  border: 2px solid color-mix(in oklch, var(--c-outline) 45%, transparent); border-radius: 14px; }
+.concern-seal { position: absolute; top: -15px; left: var(--s3); display: inline-grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 50%; background: var(--c-panel); border: 2px solid var(--c-outline); color: var(--c-ink); line-height: 0; }
+@media (max-width: 600px) {
+  .lead-panel { padding: var(--s4) var(--s3); }
+}
+/* ==== Confidential concern form — the sealed panel (design B, chosen by the owner
+ * 4 December 2026) ====
+ * The form leaves the full width of the page and sits in a narrow, centred panel on the
+ * warm panel cream, lifted by the soft float shadow; a lock medallion straddles the
+ * panel's top edge like the seal on an envelope. Inside, the spacing is generous, the
+ * follow-up choices are soft-bordered rows that firm to a full ink border when chosen,
+ * and Send sits centred. Design only — no words change. */
+.concern-b { position: relative; max-width: 580px; margin: var(--s6) auto var(--s5); background: var(--c-panel);
+  border-width: 2px; border-radius: 26px; padding: var(--s6) var(--s6) var(--s5); box-shadow: var(--shadow-float); }
+.concern-lock { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); display: inline-grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%; background: var(--c-panel); border: 2px solid var(--c-outline); color: var(--c-ink); line-height: 0; }
+.concern-b .field { margin-bottom: var(--s5); }
+.concern-b .check { border: 2px solid color-mix(in oklch, var(--c-outline) 45%, transparent); border-radius: 14px;
+  padding: var(--s2) var(--s3); margin-bottom: var(--s2); background: var(--c-surface); cursor: pointer; }
+.concern-b .check:has(input:checked) { border-color: var(--c-outline); background: color-mix(in oklch, var(--c-primary) 18%, var(--c-surface)); }
+.concern-b .btn-row { justify-content: center; margin-bottom: 0; }
+.concern-b .btn-row .btn { min-width: 200px; }
+@media (max-width: 600px) {
+  .concern-b { padding: var(--s5) var(--s4) var(--s4); }
+}
+/* ==== The agreement pages — the sealed document (the owner, 4 December 2026) ====
+ * The AI Policy leaves the full width of the page and sits in
+ * a narrow, centred panel on the warm panel cream, lifted by the soft float shadow; a shield
+ * medallion straddles the panel's top edge like a seal — the same family as the concern form's
+ * sealed panel, so the portal's trust instruments read alike. Inside, the document's sections
+ * run on as one continuous document divided by hairline rules instead of a stack of separate
+ * cards, the parts below the document (the understanding check, the agreement itself) are
+ * ruled parts of the same panel, and a held agreement closes the document as its own seal
+ * block. Design only — no words change. The markup helpers are ui.js › sealedDoc, sealPart
+ * and sealRecord. */
+.doc-seal { position: relative; max-width: 720px; margin: var(--s6) auto var(--s5); background: var(--c-panel);
+  border-width: 2px; border-radius: 26px; padding: var(--s6) var(--s6) var(--s5); box-shadow: var(--shadow-float); }
+.doc-seal-mark { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); display: inline-grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%; background: var(--c-panel); border: 2px solid var(--c-outline); color: var(--c-ink); line-height: 0; }
+.doc-seal .policy-doc { display: block; margin: 0; }
+.doc-seal .policy-section { border: 0; border-top: 1px solid color-mix(in oklch, var(--c-outline) 22%, transparent); border-radius: 0;
+  background: transparent; padding: var(--s5) 0 var(--s2); }
+.doc-seal-foot { border-top: 1px solid color-mix(in oklch, var(--c-outline) 22%, transparent); margin-top: var(--s5); padding-top: var(--s5); }
+.doc-seal-foot h2 { margin-top: 0; }
+.doc-seal-agree .btn-row { justify-content: center; margin-bottom: 0; }
+.doc-seal-agree .btn-row .btn { min-width: 200px; }
+.doc-seal-record { border: 2px solid var(--c-outline); border-radius: 14px; background: var(--c-surface); text-align: center;
+  margin-top: var(--s5); padding: var(--s5); }
+.doc-seal-record-mark { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--c-panel); border: 2px solid var(--c-outline); color: var(--c-ink); line-height: 0; margin-bottom: var(--s2); }
+.doc-seal-record h2 { margin-top: 0; }
+.doc-seal-record p:last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .doc-seal { padding: var(--s5) var(--s4) var(--s4); }
+}

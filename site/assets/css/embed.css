@@ -1,0 +1,19 @@
+/* The embed page (/embed): the SPILL form on another site's page. The page itself has no
+ * background — the host page's own background shows around the form card, which keeps its
+ * surface, border and shadow from home.css. The space above the card is the cow's (it sits
+ * on the card's top edge, as on the homepage); below the card, a little air and nothing else. */
+
+html, body { background: transparent; }
+body { background-image: none; }
+
+.embed-main { padding-top: 88px; padding-bottom: var(--s4); }
+.embed-zone { margin-top: 0; }
+
+/* The line the confirmation adds on this page only (home.js › showSuccess): the invitation
+ * to visit SPILL's own site, under the same rule as the response-time line above it. */
+.success-embed { margin-top: var(--s2); }
+.success-embed > :last-child { margin-bottom: 0; }
+
+@media (max-width: 600px) {
+  .embed-main { padding-top: 64px; }
+}
