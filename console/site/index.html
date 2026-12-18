@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Centre Console — SPILL</title>
+<link rel="stylesheet" href="/console.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" id="brand">SPILL <span data-t="brand.suffix">Centre Console</span></div>
+  <div class="who" id="who" hidden>
+    <span id="who-name"></span>
+    <button type="button" id="signout" class="quiet" data-t="brand.signOut">Sign Out</button>
+  </div>
+</header>
+
+<main id="signin-view" class="card-wrap" hidden>
+  <form id="signin-form" class="card">
+    <h1 data-t="signin.heading">Sign In</h1>
+    <label><span data-t="signin.email">Email</span> <input type="email" id="signin-email" autocomplete="username" required></label>
+    <label><span data-t="signin.password">Password</span> <input type="password" id="signin-password" autocomplete="current-password" required></label>
+    <p class="error" id="signin-error" role="alert" hidden></p>
+    <button type="submit" class="primary" data-t="signin.submit">Sign In</button>
+    <button type="button" id="signin-passkey" class="quiet" data-t="signin.passkey">Sign In with a Passkey</button>
+  </form>
+</main>
+
+<main id="password-view" class="card-wrap" hidden>
+  <form id="password-form" class="card">
+    <h1 data-t="password.heading">Change Your Password</h1>
+    <p class="note" data-t="password.note">Your starting password works once. Set your own — at least 15 characters — to continue.</p>
+    <label><span data-t="password.current">Current Password</span> <input type="password" id="pw-current" autocomplete="current-password" required></label>
+    <label><span data-t="password.next">New Password</span> <input type="password" id="pw-next" autocomplete="new-password" required></label>
+    <p class="error" id="pw-error" role="alert" hidden></p>
+    <button type="submit" class="primary" data-t="password.submit">Set Password</button>
+  </form>
+</main>
+
+<div id="shell" hidden>
+  <nav class="sidenav" id="sidenav" aria-label="Console sections"></nav>
+  <main class="content" id="content"></main>
+</div>
+
+<script src="/texts.js"></script>
+<script src="/console.js"></script>
+</body>
+</html>

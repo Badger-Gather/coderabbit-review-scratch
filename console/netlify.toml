@@ -1,0 +1,31 @@
+# The centre console's own Netlify site (multi-campus Phase 5, W1). Separate
+# from every campus instance: its own site, its own database
+# (CONSOLE_DATABASE_URL), published by the owner's command only.
+[build]
+  publish = "site"
+  functions = "functions"
+
+[[redirects]]
+  from = "/api"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true
+
+# The page's text lines are served by the app itself, as their own script
+# (/texts.js — the CSP refuses inline script). Without this rule the path
+# falls to static serving, where no such file exists, and the deployed page
+# renders its raw text keys (found live 21 November 2026; the loopback
+# server passes every path to the app, so the proofs never saw it).
+[[redirects]]
+  from = "/texts.js"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
