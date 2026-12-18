@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #2a374b; margin: 0; padding: 12px 16px; }
+  h2 { font-size: 16px; margin: 14px 0 6px; }
+  p.note { color: #4a5568; margin: 4px 0 10px; }
+  fieldset { border: 1px solid #c9d6e0; border-radius: 8px; margin: 0 0 10px; padding: 8px 12px; }
+  legend { font-weight: bold; padding: 0 4px; }
+  label { display: block; margin: 4px 0; }
+  select { min-width: 280px; padding: 4px; }
+  .actions { display: flex; gap: 8px; margin: 12px 0; }
+  button { padding: 8px 14px; border-radius: 999px; border: 2px solid #2a374b; background: #7aaac6; color: #2a374b; font-weight: bold; cursor: pointer; }
+  button.secondary { background: #fff; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  #status { margin: 8px 0; min-height: 1.2em; }
+  #status.error { color: #a1262b; }
+  #status.ok { color: #256a46; }
+  iframe { width: 100%; height: 300px; border: 1px solid #c9d6e0; border-radius: 8px; }
+  ul { margin: 4px 0 8px 18px; padding: 0; }
+  .ref { font-family: monospace; color: #4a5568; font-size: 12px; }
+</style>
+</head>
+<body>
+  <p class="note">Choose ready trainees, the scenario, the reviewing coordinator and the deadline policy. Preview exactly what each trainee will receive, then send. Each trainee gets their own Practice ID. The decision window starts when the email is actually sent; the response window starts when the trainee accepts.</p>
+  <p class="ref">Request <span id="commandId" data-command-id="<?= commandId ?>"><?= commandId ?></span></p>
+
+  <fieldset><legend>Ready trainees</legend><div id="trainees">Loading…</div></fieldset>
+  <fieldset><legend>Details</legend>
+    <label>Scenario <select id="scenario"></select></label>
+    <label>Reviewing coordinator <select id="reviewer"></select></label>
+    <label>Deadline policy <select id="policy"></select></label>
+  </fieldset>
+
+  <div class="actions">
+    <button id="previewBtn" class="secondary" type="button">Preview</button>
+    <button id="sendBtn" type="button" disabled>Send practice SPILL</button>
+    <button id="closeBtn" class="secondary" type="button">Close</button>
+  </div>
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <div id="previewArea" hidden>
+    <h2>Recipients</h2>
+    <ul id="recipients"></ul>
+    <h2>Email: <span id="subject"></span></h2>
+    <iframe id="emailFrame" title="Email preview" sandbox=""></iframe>
+  </div>
+
+<script>
+  var commandId = document.getElementById('commandId').getAttribute('data-command-id');
+  var previewedKey = '';
+
+  function el(id) { return document.getElementById(id); }
+  function setStatus(text, kind) { var s = el('status'); s.textContent = text; s.className = kind || ''; }
+  function option(select, value, label) { var o = document.createElement('option'); o.value = value; o.textContent = label; select.appendChild(o); }
+
+  function selection() {
+    var refs = Array.prototype.slice.call(document.querySelectorAll('input[name=trainee]:checked')).map(function (i) { return i.value; });
+    return { commandId: commandId, personRefs: refs, scenarioVersionId: el('scenario').value, reviewerRef: el('reviewer').value, policyVersionId: el('policy').value };
+  }
+  function selectionKey() { var s = selection(); return JSON.stringify([s.personRefs.slice().sort(), s.scenarioVersionId, s.reviewerRef, s.policyVersionId]); }
+  function invalidatePreview() { el('sendBtn').disabled = true; if (previewedKey) setStatus('The selection changed. Preview again before sending.'); previewedKey = ''; }
+
+  function fail(err) { setStatus((err && err.message) ? err.message : String(err), 'error'); el('previewBtn').disabled = false; }
+
+  google.script.run.withSuccessHandler(function (res) {
+    if (!res || !res.ok) { fail({ message: 'Could not load options: ' + ((res && res.code) || 'unknown') }); return; }
+    var box = el('trainees');
+    box.textContent = '';
+    if (!res.readyTrainees.length) box.textContent = 'Nobody is Ready for Practice right now.';
+    res.readyTrainees.forEach(function (t) {
+      var label = document.createElement('label');
+      var input = document.createElement('input');
+      input.type = 'checkbox'; input.name = 'trainee'; input.value = t.personRef;
+      input.addEventListener('change', invalidatePreview);
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(' ' + t.name + ' — ' + t.email));
+      box.appendChild(label);
+    });
+    res.scenarios.forEach(function (s) { option(el('scenario'), s.versionId, s.title + ' (version ' + s.version + ')'); });
+    res.reviewers.forEach(function (r) { option(el('reviewer'), r.personRef, r.name); });
+    res.policies.forEach(function (p) { option(el('policy'), p.versionId, p.label + ' — decide ' + p.decisionHours + 'h; respond ' + p.standardHours + 'h / ' + p.overnightHours + 'h overnight / ' + p.finalsHours + 'h Finals'); });
+    if (res.currentPolicyVersionId) el('policy').value = res.currentPolicyVersionId;
+    ['scenario', 'reviewer', 'policy'].forEach(function (id) { el(id).addEventListener('change', invalidatePreview); });
+  }).withFailureHandler(fail).practiceOptions();
+
+  el('previewBtn').addEventListener('click', function () {
+    el('previewBtn').disabled = true;
+    setStatus('Rendering the preview…');
+    var key = selectionKey();
+    google.script.run.withSuccessHandler(function (res) {
+      el('previewBtn').disabled = false;
+      if (!res || !res.ok) { fail({ message: 'Preview refused: ' + ((res && res.code) || 'unknown') }); return; }
+      var list = el('recipients'); list.textContent = '';
+      res.recipients.forEach(function (r) { var li = document.createElement('li'); li.textContent = r.name + ' — ' + r.email; list.appendChild(li); });
+      el('subject').textContent = res.email.subject;
+      el('emailFrame').setAttribute('srcdoc', res.email.html);
+      el('previewArea').hidden = false;
+      previewedKey = key;
+      el('sendBtn').disabled = false;
+      setStatus('Check the recipients and the email, then send.', 'ok');
+    }).withFailureHandler(fail).practicePreview(selection());
+  });
+
+  el('sendBtn').addEventListener('click', function () {
+    if (selectionKey() !== previewedKey) { invalidatePreview(); return; }
+    el('sendBtn').disabled = true;
+    setStatus('Sending to the SPILL queue…');
+    google.script.run.withSuccessHandler(function (res) {
+      if (!res || !res.ok) { el('sendBtn').disabled = false; fail({ message: 'Not sent: ' + ((res && (res.message || res.code)) || 'unknown') }); return; }
+      var s = el('status'); s.textContent = ''; s.className = 'ok';
+      if (res.status === 'needs_portal_confirmation') {
+        s.className = '';
+        s.appendChild(document.createTextNode('Your identity could not be confirmed from the workbook. '));
+        var a = document.createElement('a'); a.href = res.confirmUrl; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'Confirm this send in the SPILL portal';
+        s.appendChild(a);
+        s.appendChild(document.createTextNode(' (sign in with your intranet account).'));
+        return;
+      }
+      var ids = (res.attempts || []).map(function (x) { return x.practiceId; }).join(', ');
+      s.textContent = (res.status === 'duplicate' ? 'Already sent by this same request — nothing new was queued. ' : 'Queued for sending. ') + 'Practice ID(s): ' + ids + '.';
+    }).withFailureHandler(function (err) { el('sendBtn').disabled = false; fail(err); }).practiceSend(selection());
+  });
+
+  el('closeBtn').addEventListener('click', function () { google.script.host.close(); });
+</script>
+</body>
+</html>
