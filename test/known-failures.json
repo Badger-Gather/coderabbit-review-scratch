@@ -1,0 +1,68 @@
+{
+ "about": "The standing failures of the full gate (ops/test.mjs), named at test level. Each entry rests on a recorded publish set's proof that the failure is identical on a pristine tree — never on a memory, and never on a failure seen only on an assembled set. Publish triage (ops/known-failure-triage.mjs) reads a gate log against this register: a failure named here is KNOWN and needs no pristine re-run; a failure NOT named here is NEW — it alone gets the pristine check, and a set-introduced fault still stops the set, because by construction it cannot be in this register. The register is report-only: it changes no exit code and blocks nothing (Nicholas's ruling, 28 November 2026). Adding or removing an entry is an edit in its own commit, outside a publish — nobody adds an entry to make a run green.",
+ "entries": [
+  {
+   "entered": "2026-12-07",
+   "file": "test/menus-browser.test.mjs",
+   "firstPristine": "58b5ad00",
+   "firstSet": "set 9",
+   "reason": "Fails identically on pristine 58b5ad00 solo (timeout shape); the set 9 first-attempt gate read both engines, pristine solo reproduced the chromium failure.",
+   "record": "SPILL-PUBLISH-SET9-HANDOFF-2026-12-07.md (first attempt: full-gate triage, then solo pristine comparison on 58b5ad00)",
+   "reviewBy": "2027-01-06",
+   "status": "standing",
+   "test": "every ⋯ menu opens on screen and gives the focus back (chromium)"
+  },
+  {
+   "entered": "2026-12-07",
+   "file": "test/menus-browser.test.mjs",
+   "firstPristine": "58b5ad00",
+   "firstSet": "set 9",
+   "reason": "Fails identically on pristine 58b5ad00; the set 9 first-attempt gate read both engines and the file fails on pristine solo with the same timeout family.",
+   "record": "SPILL-PUBLISH-SET9-HANDOFF-2026-12-07.md (first attempt: full-gate triage, then solo pristine comparison on 58b5ad00)",
+   "reviewBy": "2027-01-06",
+   "status": "standing",
+   "test": "every ⋯ menu opens on screen and gives the focus back (webkit)"
+  },
+  {
+   "entered": "2026-12-07",
+   "file": "test/no-side-bars.test.mjs",
+   "firstPristine": "58b5ad00",
+   "firstSet": "set 9",
+   "reason": "Fails identically on pristine 58b5ad00 solo — same test, same assertion, diff-identical failure detail (set 9 first attempt pristine comparison).",
+   "record": "SPILL-PUBLISH-SET9-HANDOFF-2026-12-07.md (first attempt: full-gate triage, then solo pristine comparison on 58b5ad00)",
+   "reviewBy": "2027-01-06",
+   "status": "standing",
+   "test": "no box has a bar down one side"
+  },
+  {
+   "entered": "2026-12-07",
+   "file": "test/review-gate-browser.test.mjs",
+   "firstPristine": "58b5ad00",
+   "firstSet": "set 9",
+   "reason": "Fails identically on pristine 58b5ad00 solo (~31–32s timeout family), verified in the set 9 first attempt pristine comparison.",
+   "record": "SPILL-PUBLISH-SET9-HANDOFF-2026-12-07.md (first attempt: full-gate triage, then solo pristine comparison on 58b5ad00)",
+   "reviewBy": "2027-01-06",
+   "status": "standing",
+   "test": "an undecided response holds Build Response, on the button and on the step list (chromium)"
+  },
+  {
+   "entered": "2026-12-07",
+   "file": "test/review-gate-browser.test.mjs",
+   "firstPristine": "58b5ad00",
+   "firstSet": "set 9",
+   "reason": "The file fails to complete in the full gate under load and fails on pristine 58b5ad00 solo with the same family (set 9 first attempt pristine comparison).",
+   "record": "SPILL-PUBLISH-SET9-HANDOFF-2026-12-07.md (first attempt: full-gate triage, then solo pristine comparison on 58b5ad00)",
+   "reviewBy": "2027-01-06",
+   "status": "standing",
+   "test": "the whole file"
+  }
+ ],
+ "notThisRegister": "Flakes — the same code passing and failing across runs — live in test/quarantine.json, not here; a standing failure never enters quarantine and a flake never enters this register. Failures of the check run (ops/check.mjs) and the CI gate live in .github/known-failures.json, not here. The hang-class files of set 5+6 (leadership-foundation, central-disable, rights-automation, rights-requests) are NOT entered: their recorded proof is a hang to the runner's cap on both trees, which names no stable failing test, so they keep getting the pristine check until a name-stable proof or a quarantine decision exists.",
+ "rules": {
+  "enter": "A failure enters the day a publish set's triage has proved it identical on a pristine tree, at test-name level, with the set's handoff named in its record. A failure seen only on an assembled set never enters.",
+  "exit": "An entry leaves when its test passes in a full gate and the pass is verified as the fix (a build that retired it), or when its review date passes without re-proof and a publisher removes it — always an edit to this file in its own commit, never a side effect of a run, and never during a publish.",
+  "review": "Every entry carries a review-by date. The nightly full run keeps the register honest: the triage report names entries whose file no longer fails (NOT SEEN) and entries past their review date (REVIEW DUE), so staleness is printed, not silent.",
+  "triage": "After the full gate on an assembled set, run: node ops/known-failure-triage.mjs <gate-log>. KNOWN failures need no pristine re-run. NEW failures get the pristine check; a new failure the pristine tree does not reproduce is set-introduced and stops the set, as before."
+ },
+ "version": 1
+}
