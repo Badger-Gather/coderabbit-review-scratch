@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Accessibility settings (the owner, 30 November 2026): the visitor's saved display choices
+       (localStorage spill-a11y-v1, validated here against the same allowed values as
+       site/shared/a11y-prefs.mjs) are applied to <html> before the page paints, so it never
+       flashes in the wrong text size or theme. The panel itself is lib/a11y.js. -->
+  <script>(function(){try{var raw=localStorage.getItem("spill-a11y-v1");var p=null;if(raw){p=JSON.parse(raw);if(!p||typeof p!=="object"||p.v!==1)p=null;}var d=document.documentElement;function mq(q){return !!(window.matchMedia&&matchMedia(q).matches);}var text=p&&[100,125,150].indexOf(p.textSize)>=0?p.textSize:100;if(text!==100)d.classList.add("a11y-text-"+text);var theme=p&&["system","light","dark"].indexOf(p.theme)>=0?p.theme:"light";var dark=theme==="dark"||(theme==="system"&&mq("(prefers-color-scheme: dark)"));d.classList.add(dark?"a11y-theme-dark":"a11y-theme-light");d.dataset.a11yTheme=theme;var motion=p&&["system","reduce"].indexOf(p.motion)>=0?p.motion:"system";if(motion==="reduce"||(motion==="system"&&mq("(prefers-reduced-motion: reduce)")))d.classList.add("a11y-reduce-motion");var contrast=p&&typeof p.contrast==="boolean"?p.contrast:mq("(prefers-contrast: more)");if(contrast)d.classList.add("a11y-contrast");if(p&&p.spacing===true)d.classList.add("a11y-spacing");if(p&&p.underlineLinks===true)d.classList.add("a11y-underline");if(p&&p.focusOutline===true)d.classList.add("a11y-focus");window.__spillA11yStored=p;}catch(e){}})();</script>
+  <title>Badger SPILL</title>
+  <meta name="description" content="Confidential written peer support from trained UW–Madison Student Supporters.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="/assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/lazydog.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The body face as well (base.css @font-face): asked for with the document, it is there at the
+       first paint instead of swapping in a moment later and nudging every line it touches. -->
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Moving between pages (base.css has the rest). The opt-in is here as well because, read from base.css alone,
+       Chrome drops the transition whenever the page is still loading its script. -->
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <link rel="stylesheet" href="/assets/css/info.css">
+  <link rel="stylesheet" href="/assets/css/process.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#f2ebe1">
+  <!-- The page's words wait for this one answer (lib/api.js > loadBundle); asking for it with the
+       document lets it travel while the page's scripts load, instead of after them. -->
+  <link rel="preload" href="/api/public/bundle" as="fetch" crossorigin="anonymous">
+  <!-- In the head and render-blocking, so the page is first painted with its words, drawn from the ones this tab last
+       loaded (lib/page-ready.js); a module still runs after the page is read. -->
+  <script type="module" src="/assets/js/info.js" blocking="render"></script>
+</head>
+<!-- One template for every information page (site/shared/pages.mjs lists them); info.js reads the
+     address and draws that page from the editable text. -->
+<body data-surface="home" class="info-page await-ready">
+  <a class="skip-link" href="#main" data-copy="panel.page.skip">Skip to Main Content</a>
+  <a class="safety-exit" href="https://www.google.com/" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6"/><path d="M11 12h10"/><path d="M17 6l4 6-4 6"/></svg><span data-copy="panel.safetyExit">Safety Exit</span></a>
+
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="/">
+        <img class="site-brand-logo" data-img="home.brandImage" src="/assets/img/logo-wide-240.webp" srcset="/assets/img/logo-wide-240.webp 240w, /assets/img/logo-wide-288.webp 288w, /assets/img/logo-wide-480.webp 480w" sizes="96px" alt="" width="96" height="66">
+        <span class="title-font site-brand-name visually-hidden" data-copy="home.brand">Badger SPILL</span>
+      </a>
+      <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-links"><span data-copy="home.nav.menu">Menu</span></button>
+      <nav class="site-links" aria-label="More About Badger SPILL" data-aria-label="home.nav.label">
+        <ul id="nav-links">
+          <li data-nav="how"><a href="/how-it-works/" data-page="how" data-copy="home.nav.how.label">How It Works</a></li>
+          <li><a href="/confidentiality/" data-page="confidential" data-copy="home.nav.confidential.label">Confidentiality</a></li>
+          <li><a href="/testimonials/" data-page="testimonials" data-copy="home.nav.testimonials.label">Testimonials</a></li>
+          <li><a href="/resources/" data-page="resources" data-copy="home.nav.resources.label">Resources</a></li>
+          <li><a href="/explore/" data-page="explore" data-copy="home.nav.explore.label">Explore</a></li>
+          <li><a href="/get-involved/" data-page="involved" data-copy="home.nav.involved.label">Get Involved</a></li>
+          <li><a href="/about/" data-page="about" data-copy="home.nav.about.label">About</a></li>
+        </ul>
+      </nav>
+      <a class="nav-spill" href="/#write" data-copy="home.nav.spill">SPILL!</a>
+      <a class="login-icon size-36" href="/portal/" aria-label="Team Sign In" data-aria-label="home.login.label" title="Team Sign In" data-title="home.login.label"><span class="login-glyph" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main id="main" class="info-main" tabindex="-1">
+    <section class="info-hero" aria-labelledby="info-title">
+      <div class="info-hero-inner">
+        <div class="info-heading">
+          <span class="info-hero-icon" id="info-icon" aria-hidden="true"></span>
+          <h1 id="info-title" class="info-title"></h1>
+        </div>
+        <img class="info-hero-img" id="info-img" alt="" width="240" height="164" hidden>
+        <div class="info-lede" id="info-lede"></div>
+      </div>
+    </section>
+
+    <div class="info-wrap">
+      <div class="info-body" id="info-body"><p class="loading-state" role="status"><span data-copy="panel.loading">Loading…</span><span class="loading-shape" aria-hidden="true"></span><span class="ld ld-title" aria-hidden="true"></span><span class="ld ld-line" aria-hidden="true"></span><span class="ld ld-line" aria-hidden="true"></span><span class="ld ld-line short" aria-hidden="true"></span><span class="ld ld-card" aria-hidden="true"></span><span class="ld ld-line" aria-hidden="true"></span><span class="ld ld-line short" aria-hidden="true"></span></p></div>
+
+      <section class="info-cta" id="info-cta" aria-labelledby="info-cta-heading" hidden>
+        <img class="info-cta-cow" data-img="home.cow" src="/assets/img/cow-480.webp" srcset="/assets/img/cow-336.webp 336w, /assets/img/cow-480.webp 480w, /assets/img/cow-960.webp 960w" sizes="(max-width: 600px) 120px, 168px" alt="" width="168" height="118">
+        <h2 id="info-cta-heading" data-copy="panel.page.cta.heading">Need to vent?</h2>
+        <a class="btn-spill info-cta-btn" href="/#spill-form"><span data-copy="panel.page.cta.button">SPILL!</span><span class="send-icon" aria-hidden="true"></span></a>
+      </section>
+
+      <section class="crisis" id="info-crisis" aria-labelledby="crisis-heading">
+        <h2 id="crisis-heading" data-copy="home.crisis.heading">Looking for Immediate Support?</h2>
+        <div class="crisis-body" data-md="home.crisis.body"><p>Badger SPILL isn’t a crisis service. If you’re in crisis, call 911, call or text 988, or call UHS 24/7 at 608-265-5600, option 9.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <img class="footer-art" data-img="home.footerImage" src="/assets/img/logo-wide-240.webp" srcset="/assets/img/logo-wide-240.webp 240w, /assets/img/logo-wide-288.webp 288w, /assets/img/logo-wide-480.webp 480w" sizes="140px" alt="" width="140" height="96">
+    <div class="footer-row">
+      <p class="footer-copy" data-copy="home.footer.text">© Badger Gather</p>
+      <nav class="footer-links" aria-label="Policies" data-aria-label="home.footer.links">
+        <ul>
+          <li><a href="/privacy/" data-page="privacy" data-copy="home.footer.privacy">Privacy Policy</a></li>
+          <li><a href="/terms/" data-page="terms" data-copy="home.footer.terms">Terms of Use</a></li>
+          <li><a href="/accessibility/" data-page="accessibility" data-copy="home.footer.accessibility">Accessibility</a></li>
+          <li><a href="#report-bug" data-report-bug aria-haspopup="dialog" data-copy="home.footer.bug">Report a Bug</a></li>
+          <li><a href="/status/" data-copy="home.footer.status">Status</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-copy footer-funding" data-copy="home.footer.funding">Badger Supports is funded in part by the Associated Students of Madison</p>
+  </footer>
+
+  <noscript><p class="noscript">This page needs JavaScript. If you’re in danger, call 911, or call or text 988.</p></noscript>
+  <script type="module" src="/assets/js/lib/safety-exit.js"></script>
+  <script type="module" src="/assets/js/lib/a11y.js"></script>
+</body>
+</html>

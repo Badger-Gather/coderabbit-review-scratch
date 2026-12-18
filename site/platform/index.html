@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Accessibility settings (the owner, 30 November 2026): the visitor's saved display choices
+       (localStorage spill-a11y-v1, validated here against the same allowed values as
+       site/shared/a11y-prefs.mjs) are applied to <html> before the page paints, so it never
+       flashes in the wrong text size or theme. The panel itself is lib/a11y.js. -->
+  <script>(function(){try{var raw=localStorage.getItem("spill-a11y-v1");var p=null;if(raw){p=JSON.parse(raw);if(!p||typeof p!=="object"||p.v!==1)p=null;}var d=document.documentElement;function mq(q){return !!(window.matchMedia&&matchMedia(q).matches);}var text=p&&[100,125,150].indexOf(p.textSize)>=0?p.textSize:100;if(text!==100)d.classList.add("a11y-text-"+text);var theme=p&&["system","light","dark"].indexOf(p.theme)>=0?p.theme:"light";var dark=theme==="dark"||(theme==="system"&&mq("(prefers-color-scheme: dark)"));d.classList.add(dark?"a11y-theme-dark":"a11y-theme-light");d.dataset.a11yTheme=theme;var motion=p&&["system","reduce"].indexOf(p.motion)>=0?p.motion:"system";if(motion==="reduce"||(motion==="system"&&mq("(prefers-reduced-motion: reduce)")))d.classList.add("a11y-reduce-motion");var contrast=p&&typeof p.contrast==="boolean"?p.contrast:mq("(prefers-contrast: more)");if(contrast)d.classList.add("a11y-contrast");if(p&&p.spacing===true)d.classList.add("a11y-spacing");if(p&&p.underlineLinks===true)d.classList.add("a11y-underline");if(p&&p.focusOutline===true)d.classList.add("a11y-focus");window.__spillA11yStored=p;}catch(e){}})();</script>
+  <title>SPILL Platform Admin</title>
+  <meta name="description" content="Sign-in for the centre's named platform admins.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="/assets/img/favicon-64.png">
+  <link rel="preload" href="/assets/fonts/lazydog.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <link rel="stylesheet" href="/assets/css/status.css">
+  <!-- The page's words wait for this one answer (lib/api.js > loadBundle); asking for it with the
+       document lets it travel while the page's scripts load, instead of after them. -->
+  <link rel="preload" href="/api/public/bundle" as="fetch" crossorigin="anonymous">
+</head>
+<!-- The platform admin sign-in page (assets/js/platform.js; multi-campus Phase 2, W8): a named
+     Support Badgers platform admin asks for a one-time emailed link, and the link lands here.
+     The page itself shows nothing of the campus's SPILL — access runs through the API under the
+     platform session, read-only, with every case view audited under the admin's name. -->
+<body data-surface="home" class="status-page">
+  <a class="skip-link" href="#main" data-copy="uptime.skip">Skip to Main Content</a>
+  <a class="safety-exit" href="https://www.google.com/" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6"/><path d="M11 12h10"/><path d="M17 6l4 6-4 6"/></svg><span data-copy="panel.safetyExit">Safety Exit</span></a>
+  <header class="status-head">
+    <a class="status-brand" href="/"><img data-img="uptime.brandImage" src="/assets/img/logo-wide-240.webp" srcset="/assets/img/logo-wide-240.webp 240w, /assets/img/logo-wide-288.webp 288w, /assets/img/logo-wide-480.webp 480w" sizes="112px" alt="" width="112" height="77"><span class="visually-hidden" data-copy="home.brand">Badger SPILL</span></a>
+    <h1 class="status-title" data-copy="platform.heading">Platform Admin Sign-In</h1>
+  </header>
+  <main id="main" class="status-main" tabindex="-1">
+    <p data-copy="platform.intro">For named Support Badgers platform admins. Sign-in is by a one-time link sent to your email address.</p>
+
+    <section id="platform-out" aria-labelledby="platform-out-h">
+      <h2 id="platform-out-h" class="visually-hidden" data-copy="platform.heading">Platform Admin Sign-In</h2>
+      <form id="platform-form">
+        <label for="platform-email" data-copy="platform.email">Email address</label>
+        <input id="platform-email" name="email" type="email" autocomplete="email" required>
+        <button type="submit" class="btn btn-primary" id="platform-request" data-copy="platform.request">Email me a sign-in link</button>
+      </form>
+      <p id="platform-sent" role="status" hidden data-copy="platform.sent">If that address is on the platform admin list, a sign-in link is on its way. It works once, for 30 minutes.</p>
+      <p id="platform-bad" role="alert" hidden data-copy="platform.badLink">That sign-in link is not valid. Ask for a new one.</p>
+    </section>
+
+    <section id="platform-in" hidden aria-labelledby="platform-in-h">
+      <h2 id="platform-in-h" class="visually-hidden" data-copy="platform.heading">Platform Admin Sign-In</h2>
+      <p id="platform-who" role="status"></p>
+      <button type="button" class="btn btn-secondary" id="platform-signout" data-copy="platform.signout">Sign Out</button>
+    </section>
+
+    <p class="small" data-copy="platform.help">Platform admins can see everything on this campus’s SPILL and change nothing. Every sign-in and every view of a SPILL is recorded under the admin’s name.</p>
+  </main>
+  <noscript><p class="noscript">This page needs JavaScript. If you’re in danger, call 911, or call or text 988.</p></noscript>
+  <script type="module" src="/assets/js/platform.js"></script>
+  <script type="module" src="/assets/js/lib/safety-exit.js"></script>
+  <script type="module" src="/assets/js/lib/a11y.js"></script>
+</body>
+</html>

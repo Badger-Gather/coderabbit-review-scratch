@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Accessibility settings (the owner, 30 November 2026): the visitor's saved display choices
+       (localStorage spill-a11y-v1, validated here against the same allowed values as
+       site/shared/a11y-prefs.mjs) are applied to <html> before the page paints, so it never
+       flashes in the wrong text size or theme. The panel itself is lib/a11y.js. -->
+  <script>(function(){try{var raw=localStorage.getItem("spill-a11y-v1");var p=null;if(raw){p=JSON.parse(raw);if(!p||typeof p!=="object"||p.v!==1)p=null;}var d=document.documentElement;function mq(q){return !!(window.matchMedia&&matchMedia(q).matches);}var text=p&&[100,125,150].indexOf(p.textSize)>=0?p.textSize:100;if(text!==100)d.classList.add("a11y-text-"+text);var theme=p&&["system","light","dark"].indexOf(p.theme)>=0?p.theme:"light";var dark=theme==="dark"||(theme==="system"&&mq("(prefers-color-scheme: dark)"));d.classList.add(dark?"a11y-theme-dark":"a11y-theme-light");d.dataset.a11yTheme=theme;var motion=p&&["system","reduce"].indexOf(p.motion)>=0?p.motion:"system";if(motion==="reduce"||(motion==="system"&&mq("(prefers-reduced-motion: reduce)")))d.classList.add("a11y-reduce-motion");var contrast=p&&typeof p.contrast==="boolean"?p.contrast:mq("(prefers-contrast: more)");if(contrast)d.classList.add("a11y-contrast");if(p&&p.spacing===true)d.classList.add("a11y-spacing");if(p&&p.underlineLinks===true)d.classList.add("a11y-underline");if(p&&p.focusOutline===true)d.classList.add("a11y-focus");window.__spillA11yStored=p;}catch(e){}})();</script>
+  <title>Badger SPILL</title>
+  <meta name="description" content="Confidential written peer support from trained UW–Madison Student Supporters.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="/assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/lazydog.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The body face as well (base.css @font-face): asked for with the document, it is there at the
+       first paint instead of swapping in a moment later and nudging every line it touches. -->
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Moving between pages (base.css has the rest). The opt-in is here as well because, read from base.css alone,
+       Chrome drops the transition whenever the page is still loading its script. -->
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#f2ebe1">
+  <!-- The page's words wait for this one answer (lib/api.js > loadBundle); asking for it with the
+       document lets it travel while the page's scripts load, instead of after them. -->
+  <link rel="preload" href="/api/public/bundle" as="fetch" crossorigin="anonymous">
+  <!-- In the head and render-blocking, so the page is first painted with its words, drawn from the ones this tab last
+       loaded (lib/page-ready.js); a module still runs after the page is read. -->
+  <script type="module" src="/assets/js/home.js" blocking="render"></script>
+</head>
+<body data-surface="home" class="await-ready">
+  <a class="skip-link" href="#spill-form" data-copy="home.form.heading">Write Your SPILL</a>
+  <a class="safety-exit" href="https://www.google.com/" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6"/><path d="M11 12h10"/><path d="M17 6l4 6-4 6"/></svg><span data-copy="panel.safetyExit">Safety Exit</span></a>
+
+  <!-- The homepage's decoration (home.css › the decor layer): soft blobs down the whole page,
+       on the page's own ground. Pure decoration, behind everything the page says. -->
+  <div class="home-decor" aria-hidden="true">
+    <span class="home-blob home-blob-1"></span>
+    <span class="home-blob home-blob-2"></span>
+    <span class="home-blob home-blob-3"></span>
+    <span class="home-blob home-blob-4"></span>
+    <span class="home-blob home-blob-5"></span>
+    <span class="home-blob home-blob-6"></span>
+    <span class="home-blob home-blob-7"></span>
+    <span class="home-blob home-blob-8"></span>
+    <span class="home-blob home-blob-9"></span>
+    <span class="home-blob home-blob-10"></span>
+  </div>
+
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a class="site-brand" href="/">
+        <img class="site-brand-logo" data-img="home.brandImage" src="/assets/img/logo-wide-240.webp" srcset="/assets/img/logo-wide-240.webp 240w, /assets/img/logo-wide-288.webp 288w, /assets/img/logo-wide-480.webp 480w" sizes="96px" alt="" width="96" height="66">
+        <span class="title-font site-brand-name visually-hidden" data-copy="home.brand">Badger SPILL</span>
+      </a>
+      <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-links"><span data-copy="home.nav.menu">Menu</span></button>
+      <nav class="site-links" aria-label="More About Badger SPILL" data-aria-label="home.nav.label">
+        <ul id="nav-links">
+          <li data-nav="how"><a href="/how-it-works/" data-page="how" data-copy="home.nav.how.label">How It Works</a></li>
+          <li><a href="/confidentiality/" data-page="confidential" data-copy="home.nav.confidential.label">Confidentiality</a></li>
+          <li><a href="/testimonials/" data-page="testimonials" data-copy="home.nav.testimonials.label">Testimonials</a></li>
+          <li><a href="/resources/" data-page="resources" data-copy="home.nav.resources.label">Resources</a></li>
+          <li><a href="/explore/" data-page="explore" data-copy="home.nav.explore.label">Explore</a></li>
+          <li><a href="/get-involved/" data-page="involved" data-copy="home.nav.involved.label">Get Involved</a></li>
+          <li><a href="/about/" data-page="about" data-copy="home.nav.about.label">About</a></li>
+        </ul>
+      </nav>
+      <a class="nav-spill" href="/#write" data-copy="home.nav.spill">SPILL!</a>
+      <a class="login-icon size-36" href="/portal/" aria-label="Team Sign In" data-aria-label="home.login.label" title="Team Sign In" data-title="home.login.label"><span class="login-glyph" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main id="main" class="home-main">
+    <section class="hero" data-section="intro">
+      <h1 class="hero-title"><span data-copy="home.title">Need to vent?</span></h1>
+      <p class="hero-kicker" data-copy="home.subtitle">Spill it to a fellow Badger</p>
+      <div class="hero-intro" data-md="home.intro"></div>
+    </section>
+
+    <section class="spill-zone" data-section="form" aria-labelledby="form-heading">
+      <div class="chat" id="bubble">
+        <span class="card-cow"><img class="card-cow-img" data-img="home.cow" src="/assets/img/cow-480.webp" srcset="/assets/img/cow-336.webp 336w, /assets/img/cow-480.webp 480w, /assets/img/cow-960.webp 960w" sizes="(max-width: 600px) 120px, 168px" alt="" width="168" height="118" draggable="false"></span>
+        <h2 id="form-heading" class="visually-hidden" data-copy="home.form.heading">Write Your SPILL</h2>
+        <div id="form-area">
+          <form id="spill-form" novalidate>
+            <div class="chat-to" id="email-field">
+              <label for="spill-email"><span data-copy="home.form.email.label">@wisc.edu Email</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="spill-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="spill-email-help spill-email-error" maxlength="254" placeholder="netid@wisc.edu" data-placeholder="home.form.email.placeholder">
+              <span class="help" id="spill-email-help" data-copy="home.form.email.help"></span>
+              <p class="field-error" id="spill-email-error" hidden></p>
+            </div>
+            <div class="chat-thread">
+              <div class="bubble bubble-in break-note" id="break-note" hidden></div>
+              <label class="bubble bubble-in" id="spill-message-prompt" for="spill-message"><span id="spill-message-label" data-copy="home.form.message.label">What's on your mind?</span> <span class="req" aria-hidden="true">*</span></label>
+              <p class="bubble bubble-in typing-note" id="spill-typing-note" data-copy="home.form.message.typing" hidden>Please write at least 20 characters so our student supporters can respond!</p>
+            </div>
+            <div class="composer">
+              <textarea id="spill-message" name="message" rows="4" required aria-describedby="spill-message-counter spill-message-error" placeholder="Start Typing…" data-placeholder="home.form.message.placeholder"></textarea>
+              <div class="composer-bar">
+                <div class="composer-check" id="captcha-field">
+                  <span class="visually-hidden" id="captcha-label" data-copy="home.form.captcha.label">Quick Check That You’re a Person</span>
+                  <div id="captcha" aria-labelledby="captcha-label"></div>
+                </div>
+                <p class="counter" id="spill-message-counter" aria-live="off"></p>
+                <button type="submit" class="btn-spill" id="spill-submit" aria-describedby="spill-agree"><span data-copy="home.form.submit">SPILL</span><span class="send-icon" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <div class="chat-notes">
+              <p class="immediate-support"><a href="#crisis-heading" data-copy="home.form.immediateSupport">Looking for Immediate Support?</a></p>
+              <p class="field-error" id="spill-message-error" hidden></p>
+              <p class="field-error" id="captcha-error" hidden></p>
+              <div class="alert alert-error" id="form-error" role="alert" hidden></div>
+              <p class="send-notes"><span class="agree-line" id="spill-agree" data-md-inline="home.form.agree"></span> <span class="ai-note" id="spill-ai"></span> <span class="privacy-line" id="spill-privacy" data-md-inline="home.form.privacy"></span></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="crisis" data-section="crisis" aria-labelledby="crisis-heading">
+      <h2 id="crisis-heading" data-copy="home.crisis.heading">Looking for Immediate Support?</h2>
+      <div class="crisis-body" data-md="home.crisis.body"><p>Badger SPILL isn’t a crisis service. If you’re in crisis, call 911, call or text 988, or call UHS 24/7 at 608-265-5600, option 9.</p></div>
+    </section>
+
+    <!-- Always last on the page (not part of the editable section order). Closed until clicked; each card goes to its page. -->
+    <section class="learn" id="learn" aria-labelledby="learn-heading">
+      <h2 id="learn-heading" class="learn-heading"><button type="button" class="learn-toggle" id="learn-toggle" aria-expanded="false" aria-controls="learn-body"><span data-copy="home.learn.heading">Learn More About Badger SPILL</span><span class="learn-chevron" aria-hidden="true"></span></button></h2>
+      <div class="learn-body" id="learn-body" hidden>
+      <p class="learn-intro" data-copy="home.learn.lede"></p>
+      <ul class="learn-grid">
+        <li data-learn="how"><a class="learn-card" href="/how-it-works/"><span class="learn-icon" data-page-icon="how"></span><span class="learn-title" data-copy="home.learn.how.title">How It Works</span><span class="learn-text" data-copy="home.learn.how.text">What happens after you press SPILL, step by step.</span><span class="learn-more" aria-hidden="true"><span data-copy="home.learn.more">Read More</span><span class="learn-arrow"></span></span></a></li>
+        <li><a class="learn-card" href="/confidentiality/"><span class="learn-icon" data-page-icon="confidential"></span><span class="learn-title" data-copy="home.learn.confidential.title">Is It Confidential?</span><span class="learn-text" data-copy="home.learn.confidential.text">Who reads your message, and what we keep.</span><span class="learn-more" aria-hidden="true"><span data-copy="home.learn.more">Read More</span><span class="learn-arrow"></span></span></a></li>
+        <li><a class="learn-card" href="/testimonials/"><span class="learn-icon" data-page-icon="testimonials"></span><span class="learn-title" data-copy="home.learn.testimonials.title">What Students Say</span><span class="learn-text" data-copy="home.learn.testimonials.text">Words from Badgers who have spilled before.</span><span class="learn-more" aria-hidden="true"><span data-copy="home.learn.more">Read More</span><span class="learn-arrow"></span></span></a></li>
+        <li><a class="learn-card" href="/resources/"><span class="learn-icon" data-page-icon="resources"></span><span class="learn-title" data-copy="home.learn.resources.title">Support Right Now</span><span class="learn-text" data-copy="home.learn.resources.text">Campus and 24/7 support, if you need more than a written reply.</span><span class="learn-more" aria-hidden="true"><span data-copy="home.learn.more">Read More</span><span class="learn-arrow"></span></span></a></li>
+        <li><a class="learn-card" href="/get-involved/"><span class="learn-icon" data-page-icon="involved"></span><span class="learn-title" data-copy="home.learn.involved.title">Become a Student Supporter</span><span class="learn-text" data-copy="home.learn.involved.text">Sign up for a training session and help fellow Badgers.</span><span class="learn-more" aria-hidden="true"><span data-copy="home.learn.more">Read More</span><span class="learn-arrow"></span></span></a></li>
+        <li><a class="learn-card" href="/about/"><span class="learn-icon" data-page-icon="about"></span><span class="learn-title" data-copy="home.learn.about.title">About Us</span><span class="learn-text" data-copy="home.learn.about.text">Who runs Badger SPILL, and why.</span><span class="learn-more" aria-hidden="true"><span data-copy="home.learn.more">Read More</span><span class="learn-arrow"></span></span></a></li>
+        <li><a class="learn-card" href="/alumni/"><span class="learn-icon" data-page-icon="alumni"></span><span class="learn-title" data-copy="home.learn.alumni.title">Alumni</span><span class="learn-text" data-copy="home.learn.alumni.text">Student Supporters from every year, and a way to stay in touch.</span><span class="learn-more" aria-hidden="true"><span data-copy="home.learn.more">Read More</span><span class="learn-arrow"></span></span></a></li>
+      </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img class="footer-art" data-img="home.footerImage" src="/assets/img/logo-wide-240.webp" srcset="/assets/img/logo-wide-240.webp 240w, /assets/img/logo-wide-288.webp 288w, /assets/img/logo-wide-480.webp 480w" sizes="140px" alt="" width="140" height="96">
+    <div class="footer-row">
+      <p class="footer-copy" data-copy="home.footer.text">© Badger Gather</p>
+      <nav class="footer-links" aria-label="Policies" data-aria-label="home.footer.links">
+        <ul>
+          <li><a href="/privacy/" data-page="privacy" data-copy="home.footer.privacy">Privacy Policy</a></li>
+          <li><a href="/terms/" data-page="terms" data-copy="home.footer.terms">Terms of Use</a></li>
+          <li><a href="/accessibility/" data-page="accessibility" data-copy="home.footer.accessibility">Accessibility</a></li>
+          <li><a href="#report-bug" data-report-bug aria-haspopup="dialog" data-copy="home.footer.bug">Report a Bug</a></li>
+          <li><a href="/status/" data-copy="home.footer.status">Status</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-copy footer-funding" data-copy="home.footer.funding">Badger Supports is funded in part by the Associated Students of Madison</p>
+  </footer>
+
+  <!-- Support while Badger SPILL is on a break: the homepage's one pop-up. -->
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="dialog-head">
+      <h2 id="panel-title"></h2>
+      <button type="button" class="icon-btn" id="panel-close" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body" id="panel-body"></div>
+  </dialog>
+
+  <!-- The portal sign-in (the owner, preview v6, 14 November 2026): a pop-up over this page, opened by the
+       Team Sign In jug in the header; the portal's sign-in route sends the visitor here with ?signin=1 and
+       the pop-up already open. "Learn more" slides the invitation panel in as part of the same pop-up — the
+       composition moves left as the panel comes in. Filled and wired in home.js (setupSigninPop). -->
+  <dialog id="signin-pop" class="signin-pop" aria-labelledby="signin-pop-heading">
+    <div class="signin-pop-shell" id="signin-pop-shell">
+      <div class="card signin-solo signin-card signin-pop-card">
+        <div class="signin-band">
+          <button type="button" class="signin-logo-btn" id="signin-pop-logo" tabindex="-1" aria-label="Badger SPILL" data-aria-label="portal.brand">
+            <img class="signin-logo" data-img="portal.brandImage" src="/assets/img/logo-wide-240.webp" srcset="/assets/img/logo-wide-240.webp 240w, /assets/img/logo-wide-288.webp 288w, /assets/img/logo-wide-480.webp 480w" sizes="220px" alt="" width="600" height="409">
+          </button>
+        </div>
+        <div id="signin-pop-wave"></div>
+        <div class="signin-body">
+          <h2 class="signin-heading" id="signin-pop-heading" tabindex="-1" autofocus data-copy="portal.signin.heading">Sign In</h2>
+          <div class="signin-notice">
+            <span class="signin-notice-icon" id="signin-pop-notice-icon" aria-hidden="true"></span>
+            <p data-copy="portal.signin.note">The SPILL portal is for Student Supporters and SPILL staff only.</p>
+          </div>
+          <p class="signin-actions">
+            <a class="btn btn-primary signin-connect" id="signin-pop-auth" href="/api/auth/login"><span class="signin-connect-icon" id="signin-pop-auth-icon" aria-hidden="true"></span><span data-copy="portal.signin.button">Authenticate</span></a>
+          </p>
+        </div>
+        <div class="signin-invite">
+          <button type="button" class="signin-invite-q" id="signin-pop-invite" aria-expanded="false" aria-controls="signin-pop-panelwrap" data-copy="portal.signin.apply.heading">Want to Be a Student Supporter?</button>
+          <button type="button" class="signin-learn" id="signin-pop-learn" aria-expanded="false" aria-controls="signin-pop-panelwrap"><span id="signin-pop-learn-label">Learn more</span><span class="signin-learn-arrow" id="signin-pop-learn-arrow" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="signin-pop-panelwrap" id="signin-pop-panelwrap" inert>
+        <section class="signin-pop-panel" aria-labelledby="signin-pop-panel-h">
+          <span class="signin-pop-jugmark" id="signin-pop-jugmark" aria-hidden="true"></span>
+          <h2 class="signin-pop-panel-title" id="signin-pop-panel-h" data-copy="portal.signin.apply.heading">Want to Be a Student Supporter?</h2>
+          <ol class="signin-steps" id="signin-pop-steps"></ol>
+          <a class="btn btn-accent signin-apply-go" id="signin-pop-apply" href="/apply/">Apply</a>
+        </section>
+      </div>
+    </div>
+    <div id="signin-pop-dev"></div>
+    <button type="button" class="signin-pop-close" id="signin-pop-close"></button>
+  </dialog>
+
+  <noscript><p class="noscript">Badger SPILL needs JavaScript to send a message securely. If you’re in danger, call 911, or call or text 988.</p></noscript>
+  <script type="module" src="/assets/js/lib/safety-exit.js"></script>
+  <script type="module" src="/assets/js/lib/a11y.js"></script>
+</body>
+</html>

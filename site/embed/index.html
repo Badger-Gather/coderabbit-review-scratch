@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submit a SPILL — Badger SPILL</title>
+  <meta name="description" content="Confidential written peer support from trained UW–Madison Student Supporters.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="/assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/lazydog.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Moving between pages (base.css has the rest). The opt-in is here as well because, read from base.css alone,
+       Chrome drops the transition whenever the page is still loading its script. -->
+  <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/home.css">
+  <link rel="stylesheet" href="/assets/css/embed.css">
+  <!-- The page's words wait for this one answer (lib/api.js > loadBundle); asking for it with the
+       document lets it travel while the page's scripts load, instead of after them. -->
+  <link rel="preload" href="/api/public/bundle" as="fetch" crossorigin="anonymous">
+  <!-- In the head and render-blocking, so the page is first painted with its words, drawn from the ones this tab last
+       loaded (lib/page-ready.js); a module still runs after the page is read. -->
+  <script type="module" src="/assets/js/home.js" blocking="render"></script>
+  <script type="module" src="/assets/js/embed.js"></script>
+</head>
+<body data-surface="embed" class="await-ready">
+  <a class="skip-link" href="#spill-form" data-copy="home.form.heading">Write Your SPILL</a>
+
+  <main id="main" class="home-main embed-main">
+    <section class="spill-zone embed-zone" data-section="form" aria-labelledby="form-heading">
+      <div class="chat" id="bubble">
+        <span class="card-cow"><img class="card-cow-img" data-img="home.cow" src="/assets/img/cow-480.webp" srcset="/assets/img/cow-336.webp 336w, /assets/img/cow-480.webp 480w, /assets/img/cow-960.webp 960w" sizes="(max-width: 600px) 120px, 168px" alt="" width="168" height="118" draggable="false"></span>
+        <h2 id="form-heading" class="visually-hidden" data-copy="home.form.heading">Write Your SPILL</h2>
+        <div id="form-area">
+          <form id="spill-form" novalidate>
+            <div class="chat-to" id="email-field">
+              <label for="spill-email"><span data-copy="home.form.email.label">@wisc.edu Email</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="spill-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="spill-email-help spill-email-error" maxlength="254" placeholder="netid@wisc.edu" data-placeholder="home.form.email.placeholder">
+              <span class="help" id="spill-email-help" data-copy="home.form.email.help"></span>
+              <p class="field-error" id="spill-email-error" hidden></p>
+            </div>
+            <div class="chat-thread">
+              <div class="bubble bubble-in break-note" id="break-note" hidden></div>
+              <label class="bubble bubble-in" id="spill-message-prompt" for="spill-message"><span id="spill-message-label" data-copy="home.form.message.label">What's on your mind?</span> <span class="req" aria-hidden="true">*</span></label>
+            </div>
+            <div class="composer">
+              <textarea id="spill-message" name="message" rows="4" required aria-describedby="spill-message-counter spill-message-error" placeholder="Start Typing…" data-placeholder="home.form.message.placeholder"></textarea>
+              <div class="composer-bar">
+                <div class="composer-check" id="captcha-field">
+                  <span class="visually-hidden" id="captcha-label" data-copy="home.form.captcha.label">Quick Check That You’re a Person</span>
+                  <div id="captcha" aria-labelledby="captcha-label"></div>
+                </div>
+                <p class="counter" id="spill-message-counter" aria-live="off"></p>
+                <button type="submit" class="btn-spill" id="spill-submit" aria-describedby="spill-agree"><span data-copy="home.form.submit">SPILL</span><span class="send-icon" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <div class="chat-notes">
+              <p class="immediate-support"><a href="/resources/" target="_top" data-copy="home.form.immediateSupport">Looking for Immediate Support?</a></p>
+              
+              <p class="field-error" id="spill-message-error" hidden></p>
+              <p class="field-error" id="captcha-error" hidden></p>
+              <div class="alert alert-error" id="form-error" role="alert" hidden></div>
+              <p class="send-notes"><span class="agree-line" id="spill-agree" data-md-inline="home.form.agree"></span> <span class="ai-note" id="spill-ai"></span> <span class="privacy-line" id="spill-privacy" data-md-inline="home.form.privacy"></span></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Support while Badger SPILL is on a break: the form's one pop-up, as on the homepage. -->
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="dialog-head">
+      <h2 id="panel-title"></h2>
+      <button type="button" class="icon-btn" id="panel-close" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body" id="panel-body"></div>
+  </dialog>
+
+  <noscript><p class="noscript">Badger SPILL needs JavaScript to send a message securely. If you’re in danger, call 911, or call or text 988.</p></noscript>
+</body>
+</html>
