@@ -1,0 +1,8000 @@
+{
+ "kind": "production-shape",
+ "site": "badger-spill",
+ "generated": "2026-11-28",
+ "source": "SPILL-PROD-VALUES-INVENTORY-2026-11-28.md (production content heads read 2026-11-28). This fixture carries the SHAPE of production's stored state only: which keys and fields exist in the store and which differ from the code defaults. No stored or default value appears in it. Regenerate with ops/export-production-shape.mjs against an authorised production read when the stored state changes materially.",
+ "scopes": {
+  "site": {
+   "storedKeyCount": 1892,
+   "identicalKeyCount": 5,
+   "differingKeyCount": 1885,
+   "differing": {
+    "applicants.application.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.application.none": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.application.readFirst": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.checkin.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.checkin.help": {
+     "type": "para",
+     "differs": true
+    },
+    "applicants.checkin.markCame": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.checkin.markMissed": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.checkin.membersHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.checkin.none": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.checkin.pastBadge": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.checkin.pick": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.checkin.selectAll": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.checkin.upcoming": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.checkin.waiting": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.col.applied": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.col.noShow": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.col.rsvp": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.col.session": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.col.submitted": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.connect.asked": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.connect.failed": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.connect.inactive": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.connect.make": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.connect.none": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.connect.queued": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.connect.retry": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.copyEmails": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.copyFailed": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.decide.reconsider": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.edit.emailLinked": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.edit.help": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.edit.nothing": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.edit.reqsLegend": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.edit.sessionHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.address_confirmed": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.attendance_attended": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.attendance_attended_workbook": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.attendance_no_show": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.attendance_no_show_auto": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.attendance_rsvp": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.attendance_rsvp_workbook": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.auto_invited": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.connect_created": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.connect_existing": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.connect_failed": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.connect_inactive": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.connect_requested": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.connect_setup_link": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.form_submitted": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.reminder_sent": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.roster_advanced": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.session_from_rsvp": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.session_rebooked": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.event.transition_sent": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.field.connect": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.field.opened": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.field.phone": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.filter.all": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.filter.allSessions": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.filter.stage": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.funnel.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.funnel.needsYou": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.history.allSources": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.history.col.at": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.history.linkLabel": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.history.none": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.history.trainingHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.history.trainingHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.history.undone": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.history.unmatchedHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.history.via.portal": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.calloutHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.columns": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.fileHelp": {
+     "type": "para",
+     "differs": true
+    },
+    "applicants.import.held": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.heldOne": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.help": {
+     "type": "para",
+     "differs": true
+    },
+    "applicants.import.intro": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.invited": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.legend": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.noMail": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.nothing": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.problem.duplicate_row": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.problem.email_invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.problem.email_missing": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.problem.name_missing": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.reminderIntro": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.sessions": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.stale": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.transitionIntro": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.import.typeHelp": {
+     "type": "para",
+     "differs": true
+    },
+    "applicants.import.typeWrong": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.link.doneCame": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.link.help": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.link.none": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.listTools": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.missed.soon": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.nav.nextNeeds": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.preview.attended": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.preview.bulk.attended": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.preview.bulk.no_show": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.preview.no_show": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.preview.resend": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.preview.session": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.resend": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.resend.done": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.responses.correctHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.responses.count": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.responses.firstSent": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.responses.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.responses.none": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.sessions.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.state.manual": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.state.open": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.training.choose": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.training.none": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.training.notify": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.training.save": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.unproved.body": {
+     "type": "para",
+     "differs": true
+    },
+    "applicants.unproved.confirm": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.unproved.confirmGo": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.unproved.confirmTitle": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.unproved.done": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.unproved.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.unproved.understand": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.unproved.warning": {
+     "type": "para",
+     "differs": true
+    },
+    "applicants.withdraw.confirm": {
+     "type": "text",
+     "differs": true
+    },
+    "applicants.withdraw.done": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.assign.cancelBody": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.assign.cancelNotify": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.assign.col.id": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.assign.col.status": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.assign.col.supporter": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.assign.col.type": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.assign.deadlineMissing": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.assign.deadlinePast": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.assign.newDueHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.assign.reminded": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.assign.whichDecision": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.case.changed": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.claim.done": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.claim.locked": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.claim.other": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.claim.takeBody": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.claim.takeConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.claimReminder.tasks": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.close": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.decide.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.coach.decide.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.end.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.coach.end.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.flag.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.glow.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.intro.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.offer.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.coach.package.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.coach.package.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.promptBody": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.promptHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.read.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.coach.read.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.redact.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.coach.redact.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.review.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.coach.send.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.coach.start": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.steps.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.coach.steps.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.title": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coach.track.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.coach.whereLater": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.col.coordinator": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.col.stage": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.coverage.help": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.event.coordinator_access_ended": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.event.coordinator_claimed": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.event.coordinator_released": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.event.leadership_reviewer_access_ended": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.event.offer_send_failed": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.event.package_approved": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.event.package_composed": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.event.package_invalidated": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.event.question_asked": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.event.reminder_sent": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.event.supporter_access_ended": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.event.unjunked": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.inbound.class.ambiguous": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.inbound.class.refused": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.junk.does.back": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.junk.does.mail": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.junk.note": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.junk.restore": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.junk.restored": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.kind.application_account_exists": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.kind.assignment_cancelled": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.kind.connect_setup": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.kind.forms_open": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.kind.held_mail_reminder": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.kind.question_asked": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.allSent": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.approveConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.approved": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.none": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.noneProposedTicked": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.noneTicked": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.noOpenSlots": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.openSlots": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.proposed": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.proposedHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.reason": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.refresh": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.showFewer": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.match.supporter": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.offer.sub.choose": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.override.mailIntro": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.override.offers": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.override.packages": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.override.responses": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.override.warn": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.override.writing": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.abandon": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.already": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.approve": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.approveConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.approvedMsg": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.current": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.deliveryProblem": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.fromSupporters": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.invalidated": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.noApproved": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.noResources": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.noResults": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.preview": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.saved": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.saveDraft": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.searchLabel": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.package.suggested": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.approveConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.approvedMsg": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.col.due": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.confirm.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.practice.confirm.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.decisionDue": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.feedbackHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.feedbackHistory": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.feedbackRequired": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.feedbackStatus.approved_sent": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.noResponse": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.reassignConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.reviewHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.reviewHelp": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.practice.revisionSent": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.scenario": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.send.choose": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.send.done": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.send.duplicate": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.send.incomplete": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.send.noneReady": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.send.policyHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.practice.send.recipients": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.question.flagged": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.question.help": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.question.previewIntro": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.queue.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.queue.tabs": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.reopen.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.reopen.button": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.reopen.done": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.review.editBody": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.review.editEmpty": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.review.notUsable": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.review.notUsableTitle": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.review.recommended": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.review.reviseBody": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.review.revisionSent": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.screen.flagInstead": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.screen.flagReason": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.screen.need.non_urgent": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.screen.need.primary": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.screen.need.screened": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.screen.need.urgency": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.screen.needHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.screen.screened": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.screen.sub.finish": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.send.cancel.body": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.send.previewFirst": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.send.sub.approve": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.step.locked": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.step.noOffers": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.step.noResponses": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.step.offerClosed": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.step.offerHint": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.step.packageClosed": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.step.packageHint": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.step.reviewHint": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.step.screenHint": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.step.sendHint": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.step.trackHint": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.testcase.open": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.topic.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.topicMap.help": {
+     "type": "para",
+     "differs": true
+    },
+    "coord.triage.attachBody": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.triage.attachConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.triage.noAssignment": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.triage.reason": {
+     "type": "text",
+     "differs": true
+    },
+    "coord.triage.resolution": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.changed": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.conflict": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.conflict.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.decorative": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.approval": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.audience.applicant": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.audience.submitter": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.block.message": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.block.resources": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.block.responses": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.blocks": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.browse.approval": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.browse.findHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.browse.none": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.browse.order.flow": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.browse.order.who": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.browse.show.all": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.browse.show.approval": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.browse.show.edited": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.checksHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.dataNote": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.field.responseLabel": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.fieldsHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.insertInto": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.lockedRequired": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.look.flourish.none": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.look.helpOne": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.look.kickerHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.look.letter.for": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.look.opt.kicker": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.look.place.body": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.look.reset": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.look.usual": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.noneRequired": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.ok": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.previewHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.required": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.resetTemplate": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.scenario.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.scenario.help": {
+     "type": "para",
+     "differs": true
+    },
+    "editor.email.scenario.none": {
+     "type": "para",
+     "differs": true
+    },
+    "editor.email.scenario.sectionNote": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.shared.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.shared.help": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.shared.idLabel": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.shared.idLabelHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.shared.logoAlt": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.testDone": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.testKeyHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.testSend": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.testTo": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.text": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.textAuto": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.email.variables": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.feedback.add.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.feedback.add.list": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.feedback.declined": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.feedback.enabled.off": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.feedback.enabled.on": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.feedback.pending.edit": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.feedback.pending.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.feedback.pending.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.feedback.pending.help": {
+     "type": "para",
+     "differs": true
+    },
+    "editor.feedback.ratings.none": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.find.conflicts": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.find.count": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.find.help": {
+     "type": "para",
+     "differs": true
+    },
+    "editor.find.matchCase": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.find.none": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.find.open": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.find.part.idLabel": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.find.replace.approvals": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.find.replace.done": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.find.replace.help": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.find.replace.skipped": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.find.saved": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.accept": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.accept.image": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.accept.image_or_pdf": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.done": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.format": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.help": {
+     "type": "para",
+     "differs": true
+    },
+    "editor.forms.length": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.link": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.locked": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.max": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.opens": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.opens.invited": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.opens.training": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.options": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.previewNote": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.problems": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.profileHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.questionHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.questionType": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.reset": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.resetConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.rows": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.rowsHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.settings": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.type.confirm": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.type.matrix": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.versionNote": {
+     "type": "para",
+     "differs": true
+    },
+    "editor.forms.where": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.where.link": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.forms.where.spill": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.history.compare": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.history.compareDraft": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.history.permanent.help": {
+     "type": "para",
+     "differs": true
+    },
+    "editor.history.rollback": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.history.rollbackConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.image.uploaded": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.keepMine": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.keepTheirs": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.list.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.msg.checkOk": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.msg.discarded": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.msg.draftSaved": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.msg.publishBody": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.msg.published": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.msg.rolledBack": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.allForms": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.applyState.done": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.applyState.form": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.choose": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.conflict": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.dialogTitle": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.group.errors": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.group.hidden": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.group.labels": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.group.showing": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.group.status": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.help": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.helpLive": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.homeState.break": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.homeState.closed": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.homeState.errors": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.homeState.form": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.homeState.sent": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.homeState.stopped": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.howItWorks": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.insert": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.joinState.attended": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.joinState.closed": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.joinState.connect": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.joinState.form": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.joinState.invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.keep": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.larger": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.locate": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.modeLabel": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.noChanges": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.notAllowed": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.openForm": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.optional": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.otherType": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.removed": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.removedLive": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.required": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.saved": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.savedLive": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.smaller": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.started": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.state": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.stopped": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.uptimeState.degraded": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.uptimeState.now": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.uptimeState.outage": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.onpage.uptimeState.unknown": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.practice.keepNote": {
+     "type": "para",
+     "differs": true
+    },
+    "editor.practice.newVersion": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.practice.placeholders": {
+     "type": "para",
+     "differs": true
+    },
+    "editor.practice.publishConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.refresh.done": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.refresh.help": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.refresh.notPurged": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.site.changedCount": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.site.draftValue": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.site.formatHint": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.site.liveNote": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.site.placeholders": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.site.resetPending": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.site.unsaved": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.theme.surfaceHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "editor.validate": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.admin.limit": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.alumni.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.alumni.not_found": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.alumni.preview_stale": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.alumni.too_many": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.applicant.checkin_linked": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.applicant.checkin_year": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.applicant.confirm_unticked": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.applicant.email_linked": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.applicant.email_taken": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.applicant.not_invited": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.applicant.session_expired": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.applicant.session_locked": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.applicant.unconfirmed": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.assignment.already_assigned": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.assignment.not_found": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.assignment.not_yours": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.assignment.reminded_recently": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.assignment.shortage": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.assignment.supporter_inactive": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.assignment.supporter_ineligible": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.assignment.wrong_state": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.auth.banned": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.auth.expired": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.auth.inactive": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.auth.intranet_unavailable": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.auth.link_session": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.auth.link_signin": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.auth.link_taken": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.auth.master_failed": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.auth.no_spill_access": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.auth.revalidate_failed": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.auth.state_mismatch": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.auth.suspended": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.away.invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.away.not_found": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.away.order": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.away.past": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.away.too_long": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.away.too_many": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ban.exists": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ban.invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ban.own_address": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ban.too_wide": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.case.flagged": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.case.not_found": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.case.override_required": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.case.screening_incomplete": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.case.wrong_state": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.claim.required": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.claim.review_required": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.config.missing": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.connect.not_ready": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.content.alt_required": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.content.conflict": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.content.contrast": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.content.image_invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.content.invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.content.missing_variable": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.content.required": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.content.unsafe_link": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.identity.unavailable": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.import.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.import.preview_stale": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.import.too_many": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ineligible.activation": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ineligible.away": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ineligible.next.approve": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ineligible.next.propose": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ineligible.role": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ineligible.some": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ineligible.someone": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ineligible.unavailable": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.ineligible.year": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.link.expired": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.link.invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.link.revoked": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.mail.case_content": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.mail.no_test_recipients": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.mail.not_queued": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.mail.preview_changed": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.mail.unviewable": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.master.current_wrong": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.master.password_same": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.master.password_short": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.member.suspend_self": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.membership.already_active": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.network": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.not_found": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.package.already_sent": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.package.duplicate_assignment": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.package.identity_purged": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.package.resource_withdrawn": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.package.response_not_approved": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.perm.denied": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.permissions.refused": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.photo.no_connect": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.photo.not_picture": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.photo.too_big": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.policy.ai_changed": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.practice.already_active": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.practice.not_permitted": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.practice.not_ready": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.practice.not_yours": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.practice.wrong_state": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.purge.preview_stale": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.question.no_answer": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.question.no_question": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.question.not_found": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.question.not_open": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.question.off": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.question.too_long": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.question.too_many": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.rate.limited": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.recipient.session_expired": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.request.cross_site": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.request.invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.request.too_large": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.resources.not_found": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.resources.stale": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.resources.unavailable": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.response.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.response.too_long": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.response.wrong_state": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.roster.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.roster.preview_stale": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.roster.too_many": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.server.error": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.test_account.address_taken": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.test_account.no_password": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.testing.not_fictional": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.testing.not_resettable": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.testing.off": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.tutorial.readonly": {
+     "type": "text",
+     "differs": true
+    },
+    "errors.version.conflict": {
+     "type": "text",
+     "differs": true
+    },
+    "help.editHint": {
+     "type": "text",
+     "differs": true
+    },
+    "help.fab.none": {
+     "type": "text",
+     "differs": true
+    },
+    "help.none": {
+     "type": "text",
+     "differs": true
+    },
+    "help.sandbox.banner": {
+     "type": "text",
+     "differs": true
+    },
+    "help.sandbox.chip": {
+     "type": "text",
+     "differs": true
+    },
+    "help.sandbox.failed": {
+     "type": "text",
+     "differs": true
+    },
+    "help.sandbox.left": {
+     "type": "text",
+     "differs": true
+    },
+    "help.sandbox.opening": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tour.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.activate.activate.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.activate.journey.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.activate.journey.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.activate.list.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.activate.list.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.activate.record.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.activate.record.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.activate.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.activate.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.applicants.application.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.applicants.application.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.applicants.decide.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.applicants.funnel.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.applicants.funnel.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.applicants.journey.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.applicants.journey.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.applicants.remind.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.applicants.remind.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.applicants.sessions.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.applicants.sessions.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.applicants.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.applicants.unproved.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.applicants.unproved.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.assignment.list.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.assignment.list.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.assignment.read.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.assignment.read.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.assignment.resources.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.assignment.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.assignment.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.assignment.write.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.away.add.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.away.add.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.away.list.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.away.list.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.away.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.away.where.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.away.where.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.confirm.confirm.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.confirm.confirm.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.confirm.find.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.confirm.find.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.confirm.matrix.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.confirm.matrix.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.confirm.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.confirm.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.coverage.away.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.coverage.away.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.coverage.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.coverage.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.coverage.week.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.coverage.week.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.coverage.where.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.coverage.where.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.emails.browse.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.emails.browse.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.emails.preview.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.emails.sections.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.emails.sections.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.emails.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.emails.test.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.flag.button.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.flag.junk.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.flag.junk.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.flag.list.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.flag.list.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.flag.review.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.flag.review.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.flag.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.flag.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.flag.urgency.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.flag.urgency.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.health.parts.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.health.parts.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.health.queue.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.health.queue.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.health.sending.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.health.sending.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.health.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.health.sync.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.health.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.held.intro.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.held.intro.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.held.release.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.held.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.held.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.leadership.close.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.leadership.close.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.leadership.consult.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.leadership.list.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.leadership.list.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.leadership.reviewer.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.leadership.reviewer.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.leadership.soc.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.leadership.soc.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.leadership.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.leadership.why.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.leadership.why.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.mailQueue.list.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.mailQueue.list.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.mailQueue.send.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.mailQueue.send.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.mailQueue.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.mailQueue.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.practice.read.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.practice.steps.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.practice.steps.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.practice.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.practice.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.practiceReview.list.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.practiceReview.list.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.practiceReview.responses.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.practiceReview.responses.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.practiceReview.review.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.practiceReview.review.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.practiceReview.scenario.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.practiceReview.scenario.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.practiceReview.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.practiceSend.form.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.practiceSend.form.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.practiceSend.send.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.practiceSend.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.practiceSend.today.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.practiceSend.today.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.practiceSend.trainee.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.practiceSend.trainee.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.purge.choose.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.purge.preview.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.purge.preview.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.purge.records.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.purge.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.queue.claim.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.queue.claim.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.queue.list.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.queue.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.queue.tabs.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.queue.tabs.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.queue.test.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.queue.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.queue.today.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.reminders.intro.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.reminders.intro.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.reminders.send.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.reminders.send.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.reminders.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.roster.list.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.roster.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.roster.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.roster.upload.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.roster.upload.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.roster.year.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.roster.year.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.settings.all.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.settings.groups.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.settings.groups.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.settings.guided.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.settings.guided.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.settings.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.settings.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.signins.bans.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.signins.bans.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.signins.last.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.signins.log.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.signins.log.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.signins.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.signins.title": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.siteText.fields.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.siteText.fields.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.siteText.pencil.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.siteText.pencil.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.siteText.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.spill.end.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.spill.preview.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.spill.preview.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.suspend.record.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.suspend.record.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.suspend.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.suspend.suspend.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.triage.errors.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.triage.errors.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.triage.intro.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.triage.intro.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.triage.replies.body": {
+     "type": "para",
+     "differs": true
+    },
+    "help.tut.triage.replies.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.triage.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "help.tut.triage.title": {
+     "type": "text",
+     "differs": true
+    },
+    "home.break.notSent": {
+     "type": "text",
+     "differs": true
+    },
+    "home.bug.sent": {
+     "type": "text",
+     "differs": true
+    },
+    "home.form.captcha.dev": {
+     "type": "text",
+     "differs": true
+    },
+    "home.form.captcha.label": {
+     "type": "text",
+     "differs": true
+    },
+    "home.form.captcha.trouble": {
+     "type": "text",
+     "differs": true
+    },
+    "home.form.closedKept": {
+     "type": "text",
+     "differs": true
+    },
+    "home.form.sending": {
+     "type": "text",
+     "differs": true
+    },
+    "home.form.success.body": {
+     "type": "para",
+     "differs": true
+    },
+    "home.form.success.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "home.learn.about.text": {
+     "type": "text",
+     "differs": true
+    },
+    "home.learn.alumni.text": {
+     "type": "text",
+     "differs": true
+    },
+    "home.learn.confidential.text": {
+     "type": "text",
+     "differs": true
+    },
+    "home.learn.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "home.learn.how.text": {
+     "type": "text",
+     "differs": true
+    },
+    "home.learn.testimonials.text": {
+     "type": "text",
+     "differs": true
+    },
+    "home.meta.description": {
+     "type": "text",
+     "differs": true
+    },
+    "home.updated.offline": {
+     "type": "text",
+     "differs": true
+    },
+    "join.closed": {
+     "type": "text",
+     "differs": true
+    },
+    "join.connect.body": {
+     "type": "para",
+     "differs": true
+    },
+    "join.connect.created": {
+     "type": "text",
+     "differs": true
+    },
+    "join.connect.existing": {
+     "type": "text",
+     "differs": true
+    },
+    "join.connect.linked": {
+     "type": "text",
+     "differs": true
+    },
+    "join.connect.queued": {
+     "type": "text",
+     "differs": true
+    },
+    "join.connect.signin": {
+     "type": "text",
+     "differs": true
+    },
+    "join.connect.test": {
+     "type": "text",
+     "differs": true
+    },
+    "join.connect.waiting": {
+     "type": "text",
+     "differs": true
+    },
+    "join.expired.body": {
+     "type": "para",
+     "differs": true
+    },
+    "join.forms.allDone": {
+     "type": "text",
+     "differs": true
+    },
+    "join.forms.done": {
+     "type": "text",
+     "differs": true
+    },
+    "join.forms.start": {
+     "type": "text",
+     "differs": true
+    },
+    "join.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "join.intro": {
+     "type": "para",
+     "differs": true
+    },
+    "join.invalid.body": {
+     "type": "para",
+     "differs": true
+    },
+    "join.invalid.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "join.loading": {
+     "type": "text",
+     "differs": true
+    },
+    "join.lost.body": {
+     "type": "para",
+     "differs": true
+    },
+    "join.lost.email": {
+     "type": "text",
+     "differs": true
+    },
+    "join.meta.form": {
+     "type": "text",
+     "differs": true
+    },
+    "join.path.connect": {
+     "type": "text",
+     "differs": true
+    },
+    "join.path.forms": {
+     "type": "text",
+     "differs": true
+    },
+    "join.path.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "join.path.training": {
+     "type": "text",
+     "differs": true
+    },
+    "join.status.applied": {
+     "type": "text",
+     "differs": true
+    },
+    "join.status.invited": {
+     "type": "text",
+     "differs": true
+    },
+    "join.training.attended": {
+     "type": "text",
+     "differs": true
+    },
+    "join.training.none": {
+     "type": "text",
+     "differs": true
+    },
+    "join.training.noShow": {
+     "type": "para",
+     "differs": true
+    },
+    "join.training.review": {
+     "type": "text",
+     "differs": true
+    },
+    "join.training.save": {
+     "type": "text",
+     "differs": true
+    },
+    "join.training.saved": {
+     "type": "text",
+     "differs": true
+    },
+    "join.training.savedQuiet": {
+     "type": "text",
+     "differs": true
+    },
+    "join.withdraw.confirm": {
+     "type": "para",
+     "differs": true
+    },
+    "join.withdraw.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "join.withdraw.yes": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.case.assignOther": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.case.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.claim.first": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.claim.locked": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.claim.other": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.claim.takeBody": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.claim.takeConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.col.reviewer": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.consult.at": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.consult.current": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.consult.none": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.disposition.close": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.disposition.final": {
+     "type": "para",
+     "differs": true
+    },
+    "lead.disposition.label": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.disposition.open": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.list.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.reveal.help": {
+     "type": "para",
+     "differs": true
+    },
+    "lead.reveal.recorded": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.soc.current": {
+     "type": "text",
+     "differs": true
+    },
+    "lead.step.disposition": {
+     "type": "text",
+     "differs": true
+    },
+    "member.activate.done": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.col.action": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.col.source": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.col.years": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.file.columns": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.file.help": {
+     "type": "para",
+     "differs": true
+    },
+    "member.alumni.help": {
+     "type": "para",
+     "differs": true
+    },
+    "member.alumni.list": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.live": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.preview.nothing": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.problem.duplicate_row": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.problem.name_long": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.problem.name_missing": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.problem.year_future": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.problem.year_invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.shownFrom": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.signups": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.signups.download": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.signups.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.signups.help": {
+     "type": "para",
+     "differs": true
+    },
+    "member.alumni.stale": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.testing": {
+     "type": "text",
+     "differs": true
+    },
+    "member.alumni.yearNotYet": {
+     "type": "text",
+     "differs": true
+    },
+    "member.confirm.body": {
+     "type": "para",
+     "differs": true
+    },
+    "member.confirm.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "member.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "member.emptyActive": {
+     "type": "text",
+     "differs": true
+    },
+    "member.emptySuspended": {
+     "type": "text",
+     "differs": true
+    },
+    "member.fold.connect": {
+     "type": "text",
+     "differs": true
+    },
+    "member.intranet.failed": {
+     "type": "text",
+     "differs": true
+    },
+    "member.intranet.making": {
+     "type": "text",
+     "differs": true
+    },
+    "member.intranet.naWhy": {
+     "type": "text",
+     "differs": true
+    },
+    "member.intranet.noAccount": {
+     "type": "text",
+     "differs": true
+    },
+    "member.next.attendedDone": {
+     "type": "text",
+     "differs": true
+    },
+    "member.next.connect": {
+     "type": "text",
+     "differs": true
+    },
+    "member.next.connectAgain": {
+     "type": "text",
+     "differs": true
+    },
+    "member.next.unproved": {
+     "type": "text",
+     "differs": true
+    },
+    "member.noSsid": {
+     "type": "text",
+     "differs": true
+    },
+    "member.person.participation": {
+     "type": "text",
+     "differs": true
+    },
+    "member.restore.confirm": {
+     "type": "text",
+     "differs": true
+    },
+    "member.restore.connectOff": {
+     "type": "text",
+     "differs": true
+    },
+    "member.restore.lifting": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.col.action": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.col.needEmail": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.col.needName": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.col.twice": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.columns.found": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.columns.foundOne": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.columns.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.columns.noHeader": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.columns.titles": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.confirm.add": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.confirm.addOne": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.confirm.check": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.confirm.checkPlain": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.confirm.grandfathered": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.confirm.grandfatheredOne": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.confirm.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.confirm.noEmail": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.confirm.ssids": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.confirm.ssidsOne": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.confirm.update": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.confirm.updateOne": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.count.add": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.count.same": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.done": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.done.applications": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.field.participation": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.field.ssid": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.field.status": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.fieldHelp.availability": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.fieldHelp.email": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.fieldHelp.participation": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.fieldHelp.ssid": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.fieldHelp.stage": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.fieldHelp.startDate": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.fieldHelp.status": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.file.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.file.help": {
+     "type": "para",
+     "differs": true
+    },
+    "member.roster.file.label": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.file.noRows": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.file.paste": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.file.tooBig": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.file.tooMany": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.file.unreadable": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.intro": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.live": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.application_invite": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.application_trained": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.from_stage": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.grandfathered": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.grandfathered_rest": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.name_differs": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.new_fictional": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.new_person": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.old_status": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.ssid_given": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.ssid_kept": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.ssid_new": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.unavailable": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.waiting": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.note.year_kept": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.oldTracker": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.preview.applications": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.preview.applicationsOne": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.preview.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.preview.nothing": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.preview.onlyProblems": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.preview.skipped": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.preview.skippedOne": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.availability_invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.date_invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.duplicate_email": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.duplicate_person": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.email_domain": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.fictional_off": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.master_account": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.name_missing": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.participation_invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.removed": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.ssid_duplicate": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.ssid_invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.ssid_other": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.ssid_taken": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.status_invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.problem.status_missing": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.sample": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.stale": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.template": {
+     "type": "text",
+     "differs": true
+    },
+    "member.roster.templateHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "member.suspend.connectOff": {
+     "type": "text",
+     "differs": true
+    },
+    "member.suspend.connectWaiting": {
+     "type": "text",
+     "differs": true
+    },
+    "member.suspend.done": {
+     "type": "text",
+     "differs": true
+    },
+    "member.suspend.help": {
+     "type": "para",
+     "differs": true
+    },
+    "member.suspend.notHere": {
+     "type": "text",
+     "differs": true
+    },
+    "member.transition.typeHelp": {
+     "type": "para",
+     "differs": true
+    },
+    "member.year.confirm": {
+     "type": "text",
+     "differs": true
+    },
+    "myforms.done": {
+     "type": "text",
+     "differs": true
+    },
+    "myforms.help": {
+     "type": "para",
+     "differs": true
+    },
+    "myforms.sentOn": {
+     "type": "text",
+     "differs": true
+    },
+    "myforms.start": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.f.bodyHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.f.label": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.f.look": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.f.style": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.f.who": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.help": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.invalid": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.restoreConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.restored": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.savesNow": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.settingsLink": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.when.break": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.ann.when.not_break": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.applications.connect.auto": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.applications.connect.manual": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.applications.domainsHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.applications.review.manual": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.audit.help": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.bans.added": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.bans.confirmPrompt": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.bans.help": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.bans.patternHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.bugs.copyHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.bugs.kept": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.bugs.none.all": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.bugs.none.dismissed": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.bugs.none.fixed": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.cap.workbookIdentity": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.completion.manual": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.drive.help": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.drive.retried": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.drive.retry": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.drive.status": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.drive.stuck": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.because": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.cando.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.cando.none": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.cannot.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.cap.all": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.cap.label": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.confirmed": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.addTo": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.ask": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.askAdd": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.askMaster": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.askMembership": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.declined": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.intranet": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.label": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.labelConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.membership": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.noRole": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.putBack": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.self": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.fix.wizardIntro": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.inTheWay": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.label.confirmer": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.label.declinedBy": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.label.inactive": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.label.state.generic": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.labels.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.labels.help": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.labels.none": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.live.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.live.noRecord": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.live.off": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.noMatch": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.person.none": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.person.results": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.problems.holds": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.problems.noLabels": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.problems.none": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.refused.col.now": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.refused.col.what": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.refused.fixed": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.refused.help": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.find.refused.hideFixed": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.refused.none": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.refused.sort.what": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.refused.still": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.saved": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.via.live": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.via.master": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.via.onboarding": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.via.practice": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.view.person": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.view.stillRefused": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.view.who": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.views": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.who.can": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.who.canNone": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.who.col.inTheWay": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.who.col.through": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.who.master": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.who.masterOnly": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.who.nearly": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.who.nearlyHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.who.roles": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.who.rolesNone": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.whoElse": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.why.declined": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.why.inactive": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.why.label": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.why.master_only": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.why.no_role": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.why.not_activated": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.why.removed": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.why.taken": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.why.waiting": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.find.why.year": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.form.contact": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.form.reminderGap": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.health.backlog": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.health.noComponents": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.health.noSync": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.health.pendingCommands": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.health.resources.fresh": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.mail.envOff": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.mail.markSent": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.mail.markUnsent": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.mail.mode": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.mail.mode.captured": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.opens.allTemplates": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.opens.estimate": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.opens.floor": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.opens.help": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.opens.kept": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.opens.noKey": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.opens.none": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.opens.total": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.applicants.read": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.case.identity": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.case.package": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.case.queue": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.case.read": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.case.review": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.directory.read": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.forms.own": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.inbound.resolve": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.leadership.act": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.leadership.reveal": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.mail.opens": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.membership.activate": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.membership.read": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.ops.bugs": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.ops.health": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.ops.queue": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.ops.signins": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.ops.sync": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.practice.own": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.resources.browse": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.roles.permissions": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.roles.view": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.settings.deadlines": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.settings.intake": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.settings.leadership": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.settings.mail": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.settings.membership": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.settings.program": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.settings.workflow": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.testing.accounts": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cap.testing.manage": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.caps.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.caps.help": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.caps.reset": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.cell.removed": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.change": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.changes": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.check.adds": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.check.affects": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.check.confidential": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.check.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.check.none": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.check.removes": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.col.what": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.filter.allRoles": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.filter.changed": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.help": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.perm.history.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.history.none": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.holders": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.legend": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.lock.absent": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.lock.already": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.lock.both": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.lock.confirm": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.lock.everyone": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.lock.live": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.lock.own": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.lock.own_work": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.lock.shape": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.lock.supporter": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.lock.unknown": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.readOnly": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.role.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.saved": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.step.caps": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.step.check": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.perm.wizard.title": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.photos.copyAll": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.photos.copying": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.policy.makeCurrent": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.policy.new": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.program.finals": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.bucketEmpty.cancelled": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.bucketEmpty.queued": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.bucketEmpty.sent": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.bucketLatest": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.cancelAllConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.cancelAllSkipped": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.col.kind": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.doneOne": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.findHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.notFound": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.reconcileHelp": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.queue.releaseConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.retryConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.sendAllConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.sendAllDone.captured": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.sendAllDone.live": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.sendAllDone.paused": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.sendAllDone.test": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.sendAllHeld": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.sendNowConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.sendNowDone.captured": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.sendNowDone.live": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.sendNowDone.paused": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.sendNowDone.test": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.queue.showIds": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.roles.confirmPrompt": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.roles.help": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.run.did.applications": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.did.connect": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.did.expireLeases": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.did.held": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.did.housekeeping": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.did.photoUploads": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.accountErrors": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.deactivated": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.more": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.photosAdded": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.photosAsked": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.photosLinked": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.photosNone": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.photosQueued": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.photosRefused": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.photosSilent": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.photosSome": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.photosTooBig": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.uploadsRefused": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.extra.uploadsWaiting": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.failed": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.lead": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.leadFailed": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.leadQuiet": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.name.readiness": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.schedulerOff": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.run.skip.unconfigured": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.settings.area.workflow": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.settings.jsonInvalid": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.settings.policyHelp": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.settings.readOnly": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.settings.saved": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.signins.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.signins.filtered.banned": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.signins.filtered.ip": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.signins.filtered.ok": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.signins.filtered.person": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.signins.filtered.refused": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.signins.help": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.signins.log.help": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.signins.showAll": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.signins.yourIp": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.sync.one": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.test.help": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.test.isOff": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.test.isOn": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.test.noPassword": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.test.offConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.test.offConfirmOpen": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.test.open": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.test.passwordHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.test.switchOff": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.test.switchOn": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.allHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.applications.anyAddress": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.applications.ask1": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.applications.ask2": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.applications.domains": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.applications.domainsBad": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.applications.isClosed": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.applications.isOpen": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.applications.step1": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.applications.step2": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.checkHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.completion.ask": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.completion.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.completion.title": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.deadlines.ask": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.deadlines.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.deadlines.explain": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.wiz.feedback.askHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.feedback.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.feedback.explain": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.wiz.feedback.question": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.finals.ask": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.finals.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.finals.explain": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.wiz.group.joining": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.group.other": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.intake.ask": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.intake.break": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.intake.breakHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.intake.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.intake.envOff": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.intake.explain": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.wiz.intake.nowBreak": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.intake.nowBreakUntil": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.intake.state": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.intake.title": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.intake.until": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.intake.untilBad": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.intake.untilHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.leadership.advisorBad": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.leadership.ask1": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.leadership.ask2": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.leadership.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.length.ask": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.length.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.length.max": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.length.min": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.links.ask": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.links.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.links.days": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.links.explain": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.wiz.links.minutes": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.links.now": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.links.requests": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.links.title": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.mail.ask": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.mail.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.mail.explain": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.wiz.mail.liveConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.mail.noTest": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.nothing": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.offers.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.offers.explain": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.wiz.offers.include": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.offers.initial": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.offers.max": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.offers.now": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.offers.score": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.offers.score0": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.offers.title": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.onboarding.ask": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.onboarding.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.onboarding.digest": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.onboarding.explain": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.wiz.onboarding.link_days": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.onboarding.missed_after_days": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.onboarding.now": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.onboarding.nudge_days": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.onboarding.nudge_max": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.permissions.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.permissions.title": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.questions.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.questions.explain": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.wiz.questions.offHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.questions.question": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.questions.title": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.reminders.ask": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.reminders.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.reminders.explain": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.wiz.reminders.now": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.requirements.card": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.requirements.explain": {
+     "type": "para",
+     "differs": true
+    },
+    "ops.wiz.requirements.newAsk": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.requirements.newStep": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.requirements.now": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.requirements.returningAsk": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.requirements.returningStep": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.requirements.title": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.saved": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.start": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.step.check": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.step.choose": {
+     "type": "text",
+     "differs": true
+    },
+    "ops.wiz.step.what": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.about.points": {
+     "type": "list",
+     "differs": true
+    },
+    "panel.accessibility.statement": {
+     "type": "para",
+     "differs": true
+    },
+    "panel.alumni.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.alumni.error": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.alumni.fictional": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.alumni.form.emailHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.alumni.form.privacy": {
+     "type": "para",
+     "differs": true
+    },
+    "panel.alumni.loading": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.explore.next.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.history.timeline": {
+     "type": "list",
+     "differs": true
+    },
+    "panel.involved.body": {
+     "type": "para",
+     "differs": true
+    },
+    "panel.involved.training.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.involved.training.error": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.involved.training.fictional": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.involved.training.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.involved.training.loading": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.privacy.sections": {
+     "type": "list",
+     "differs": true
+    },
+    "panel.recruit.mode.summary": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.recruit.moreDatesOpen": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.resources.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.resources.error": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.resources.loading": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.resources.noMatch": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.resources.report": {
+     "type": "para",
+     "differs": true
+    },
+    "panel.resources.search.placeholder": {
+     "type": "text",
+     "differs": true
+    },
+    "panel.testimonials.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.database.behind.title": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.intake.failing": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.intake.failing.detail": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.intake.failing.title": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.intake.quiet.detail": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.intake.quiet.title": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.mail.paused.detail": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.mail.paused.title": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.mail.stalled": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.mail.stalled.detail": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.mail.stalled.title": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.mail.transport": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.mail.transport.detail": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.mail.transport.title": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.scheduler.silent": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.scheduler.silent.detail": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.scheduler.silent.never": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.alert.scheduler.silent.title": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.announcements.noneNow": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.announcements.nonePast": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.announcements.now": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.announcements.shown": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.announcements.since": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.connect.go": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.directory.allRoles": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.directory.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.directory.noMatch": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.failed.body": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.failed.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.go.button": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.col.at": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.col.goes": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.col.kind": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.discardAll": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.discardConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.discarded": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.discardedOne": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.discardOneConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.goesNow": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.none": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.pick": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.releaseAll": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.releaseConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.released.go": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.released.paused": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.releasedOne.go": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.releasedOne.paused": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.releaseOneConfirm": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.tickAll": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.tickOne": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.held.viewLinks": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.help.tour": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.availability.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.availability.toggle": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.away.body": {
+     "type": "para",
+     "differs": true
+    },
+    "portal.home.away.remove": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.coord.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.lead.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.member.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.profile.email": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.profile.ssid": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.readiness.activation": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.readiness.forms": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.readiness.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.readiness.practice": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.readiness.progress": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.tasks.offers": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.home.tasks.revisions": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.complete": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.go.connect": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.go.forms": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.go.training": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.nextLabel": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.note.noShow": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.note.practiceDeclined": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.now.application": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.now.connect": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.now.forms": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.now.practice": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.state.blocked": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.state.now": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.waiting.applicant": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.waiting.reviewer": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.who.applicant": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.who.coordinator": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.who.reviewer": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.whoSelf.coordinator": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.whoSelf.membership": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.whoSelf.reviewer": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.journey.yourTurn": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.live.updated": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.loadingSlow": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.heldDone": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.holdHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.kind": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.later": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.links": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.many": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.more": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.nextSend": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.none": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.now": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.one": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.pick": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.sentAt": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.title": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.viewOneLabel": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.when": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.mailPreview.whenReleased": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.master.connect.done": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.master.connect.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.master.connect.linked": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.master.connect.linkedNoLabel": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.master.connect.needPassword": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.master.connect.none": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.master.connect.removed": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.master.password.confirm": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.master.password.done": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.master.password.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.master.password.mismatch": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.master.password.next": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.masterBanner": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.nav.content": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.nav.label": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.nav.leadership": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.nav.openCount": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.nav.ops": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.nav.practiceAdmin": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.nav.practiceSend": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.nav.queue": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.people.yours": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.photo.check": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.photo.saved": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.photo.waiting": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.attempts": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.bounced": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.copied": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.count.held": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.count.problem": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.count.scheduled": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.count.sending": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.count.sent": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.created": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.delayed": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.none": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.nowSent": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.sending": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.receipt.sent": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reference": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.bulk.who": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.col.what": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.hold.recent": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.hold.scheduled": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.hold.waiting": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.never": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.none": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.nothing": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.pick.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.pick.later": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.previewAgain": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.previewMany": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.previewOne": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.previewProcess": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.processNone": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.sendTicked": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.sent": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.ticked": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.tickGroup": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.type.connect": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.type.practice_offer": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.type.requirements": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.type.spill_offer": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.reminders.type.training": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.role.pending": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.role.pendingAdmin": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.role.spill_admin": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.roles.label": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.search.count": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.search.error": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.search.none": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.search.tooShort": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.signin.devBody": {
+     "type": "para",
+     "differs": true
+    },
+    "portal.signin.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.signin.master.body": {
+     "type": "para",
+     "differs": true
+    },
+    "portal.signin.master.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.signin.master.missing": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.signin.master.needPassword": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.signin.master.needUser": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.signin.master.security": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.signin.master.user": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.signin.note": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.signin.signedOut": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.since.at": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.since.many": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.since.one": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.since.today": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.site.go": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.steps.fullShown": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.steps.locked": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.steps.navLabel": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.steps.nowLead": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.steps.state.locked": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.today.area.leadership": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.today.area.mine": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.today.empty.action.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.today.empty.done.body": {
+     "type": "para",
+     "differs": true
+    },
+    "portal.today.empty.done.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.today.filters": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.today.hello": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.tour.help.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.tour.helpFab.body": {
+     "type": "para",
+     "differs": true
+    },
+    "portal.tour.pencil.body": {
+     "type": "para",
+     "differs": true
+    },
+    "portal.tour.promptHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.tour.search.body": {
+     "type": "para",
+     "differs": true
+    },
+    "portal.tour.tutorials.body": {
+     "type": "para",
+     "differs": true
+    },
+    "portal.tour.whereLater": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.trail.doneAll": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.trail.doneNext": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.trail.next": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.training.askMembership": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.training.mineHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.training.none": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.training.optionsHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.updates.allRead": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.updates.dismissed": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.updates.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.updates.error": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.updates.reason.handoff": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.updates.reason.overdue": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.updates.reason.released": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.updates.reason.reopened": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.updates.reason.taken": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.wizard.col.after": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.wizard.col.now": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.wizard.noChange": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.wizard.reviewCaption": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.applicant.connect": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.applicant.connect.action": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.applicant.review": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.applicants.waiting.action": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.blocker.connect.failed": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.blocker.connect.inactive": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.blocker.decisionLate": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.blocker.delivery": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.blocker.responseLate": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.case.approve": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.case.decisions": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.case.delivery": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.case.package.action": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.case.question": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.case.question.action": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.case.screen": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.case.sending": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.content.testimonials.action": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.done.answered": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.done.mine": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.done.sent": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.inbound": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.inbound.action": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.lead.review.action": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.mail.held": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.mine.forms": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.mine.forms.action": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.mine.offer": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.mine.practiceOffer": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.mine.practiceRevise": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.mine.practiceRevise.action": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.mine.practiceSubmitted": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.mine.question": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.mine.revise": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.mine.submitted": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.mine.waitPractice": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.ops.drive": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.owner.other": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.practice.review.action": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.released": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.reply": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.reply.restricted": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.reply.restricted.action": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.training.attendance": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.waiting.owner": {
+     "type": "text",
+     "differs": true
+    },
+    "portal.work.waiting.system": {
+     "type": "text",
+     "differs": true
+    },
+    "practice.detail.note": {
+     "type": "para",
+     "differs": true
+    },
+    "practice.instructions": {
+     "type": "text",
+     "differs": true
+    },
+    "practice.list.empty": {
+     "type": "para",
+     "differs": true
+    },
+    "purge.blocker.escalated": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.blocker.mail": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.blocker.notClosed": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.blocker.open": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.col.blockers": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.col.links": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.confirm.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.done": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.filter.includeFlagged": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.filter.olderHelp": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.filter.olderThan": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.ledger.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.noPermission": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.note": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.preview.count": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.preview.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.preview.none": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.preview.purgeable": {
+     "type": "text",
+     "differs": true
+    },
+    "purge.preview.stores": {
+     "type": "text",
+     "differs": true
+    },
+    "reasons.a_response_arrived_before_the_offer_was_accepted": {
+     "type": "text",
+     "differs": true
+    },
+    "reasons.a_response_in_the_package_is_no_longer_approved": {
+     "type": "text",
+     "differs": true
+    },
+    "reasons.already_answered_or_withdrawn": {
+     "type": "text",
+     "differs": true
+    },
+    "reasons.assignment_returned": {
+     "type": "text",
+     "differs": true
+    },
+    "reasons.failed_after_retries": {
+     "type": "text",
+     "differs": true
+    },
+    "reasons.message_could_not_be_rendered": {
+     "type": "text",
+     "differs": true
+    },
+    "reasons.more_than_one_possible_record": {
+     "type": "text",
+     "differs": true
+    },
+    "reasons.outcome_not_observed": {
+     "type": "text",
+     "differs": true
+    },
+    "reasons.sealed_link_could_not_be_opened_with_the_current_keys": {
+     "type": "text",
+     "differs": true
+    },
+    "reasons.sender_did_not_match_the_address_on_file": {
+     "type": "text",
+     "differs": true
+    },
+    "reasons.sender_is_not_the_assigned_supporter": {
+     "type": "text",
+     "differs": true
+    },
+    "reasons.supporter_account_no_longer_active": {
+     "type": "text",
+     "differs": true
+    },
+    "response.closed": {
+     "type": "text",
+     "differs": true
+    },
+    "response.feedback.rating.choose": {
+     "type": "text",
+     "differs": true
+    },
+    "response.feedback.rating.thanks": {
+     "type": "text",
+     "differs": true
+    },
+    "response.feedback.testimonial.thanks": {
+     "type": "text",
+     "differs": true
+    },
+    "response.invalid.body": {
+     "type": "para",
+     "differs": true
+    },
+    "response.invalid.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "response.loading": {
+     "type": "text",
+     "differs": true
+    },
+    "response.lost.body": {
+     "type": "para",
+     "differs": true
+    },
+    "response.lost.done": {
+     "type": "text",
+     "differs": true
+    },
+    "status.applicant.connect": {
+     "type": "text",
+     "differs": true
+    },
+    "status.assignment.returned": {
+     "type": "text",
+     "differs": true
+    },
+    "status.attendance.rsvp": {
+     "type": "text",
+     "differs": true
+    },
+    "status.case.closed_flagged": {
+     "type": "text",
+     "differs": true
+    },
+    "status.case.delivery_problem": {
+     "type": "text",
+     "differs": true
+    },
+    "status.case.package_approved": {
+     "type": "text",
+     "differs": true
+    },
+    "status.inbound.exception": {
+     "type": "text",
+     "differs": true
+    },
+    "status.outbound.uncertain": {
+     "type": "text",
+     "differs": true
+    },
+    "status.stage.final_ready": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.accepted.due": {
+     "type": "para",
+     "differs": true
+    },
+    "supporter.aiPolicy.agreedHeading": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.aiPolicy.bannerBody": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.aiPolicy.onIntranet": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.aiPolicy.thanks": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.aiPolicy.toIntranet": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.decision.before": {
+     "type": "para",
+     "differs": true
+    },
+    "supporter.decision.confirmAccept": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.decision.confirmDecline": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.decision.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.detail.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.detail.message": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.feedback.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.list.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.question.help": {
+     "type": "para",
+     "differs": true
+    },
+    "supporter.question.helpOff": {
+     "type": "para",
+     "differs": true
+    },
+    "supporter.question.send": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.question.sent": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.question.state.open": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.resources.add": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.resources.category": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.resources.help": {
+     "type": "para",
+     "differs": true
+    },
+    "supporter.resources.none": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.resources.note": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.resources.preview": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.resources.remove": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.resources.search": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.resources.selected": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.resources.stale": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.response.byEmail": {
+     "type": "para",
+     "differs": true
+    },
+    "supporter.response.help": {
+     "type": "para",
+     "differs": true
+    },
+    "supporter.response.submitted": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.response.versions": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.return": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.step.decided": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.step.previewEmpty": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.step.readHint": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.step.resources": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.step.resourcesClosed": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.step.resourcesHint": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.step.submit": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.step.submitHint": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.step.submittedCopy": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.step.writeClosed": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.step.writeHint": {
+     "type": "text",
+     "differs": true
+    },
+    "supporter.step.writeLocked": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.banner.as": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.banner.public": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.copies.counts": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.copies.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.copies.help": {
+     "type": "para",
+     "differs": true
+    },
+    "testing.copies.none": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.copies.notReady": {
+     "type": "para",
+     "differs": true
+    },
+    "testing.copies.ready.mode": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.copies.ready.transport": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.copies.to": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.intro": {
+     "type": "para",
+     "differs": true
+    },
+    "testing.load.help": {
+     "type": "para",
+     "differs": true
+    },
+    "testing.mail.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.mail.kind": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.mail.open": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.mail.refresh": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.mail.when": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.notAllowed": {
+     "type": "para",
+     "differs": true
+    },
+    "testing.note.help": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.note.label": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.note.saved": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.notes.empty": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.notes.help": {
+     "type": "para",
+     "differs": true
+    },
+    "testing.notes.page": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.notes.reopen": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.onWarning": {
+     "type": "para",
+     "differs": true
+    },
+    "testing.people.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.people.reset": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.people.resetBody": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.people.resetDone": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.people.resetTitle": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.try.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.try.home": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.try.homeEdit": {
+     "type": "text",
+     "differs": true
+    },
+    "testing.try.mailbox": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.heading": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.overall.degraded": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.overall.maintenance": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.overall.outage": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.overall.unknown": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.overallHelp.degraded": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.overallHelp.maintenance": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.overallHelp.outage": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.overallHelp.unknown": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.part.portal.name": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.state.degraded": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.state.operational": {
+     "type": "text",
+     "differs": true
+    },
+    "uptime.state.outage": {
+     "type": "text",
+     "differs": true
+    }
+   }
+  },
+  "email": {
+   "storedTemplateCount": 40,
+   "templates": [
+    "ops_alert",
+    "forms_open",
+    "connect_setup",
+    "applicant_link",
+    "claim_reminder",
+    "final_response",
+    "forms_reminder",
+    "question_asked",
+    "training_missed",
+    "assignment_offer",
+    "connect_existing",
+    "connect_reminder",
+    "deadline_changed",
+    "leadership_alert",
+    "revision_request",
+    "training_changed",
+    "decision_reminder",
+    "practice_accepted",
+    "practice_approved",
+    "practice_feedback",
+    "question_answered",
+    "response_reminder",
+    "training_reminder",
+    "coordinator_notice",
+    "held_mail_reminder",
+    "application_invited",
+    "applications_digest",
+    "assignment_accepted",
+    "intake_confirmation",
+    "practice_assignment",
+    "application_received",
+    "application_reminder",
+    "assignment_cancelled",
+    "supporter_transition",
+    "requirements_reminder",
+    "application_transition",
+    "activation_confirmation",
+    "application_account_exists",
+    "practice_decision_reminder",
+    "practice_response_reminder"
+   ],
+   "productionOnlyTemplates": [
+    "custom_a_note_before_break"
+   ],
+   "differingFieldCount": 251,
+   "differingFields": {
+    "ops_alert": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.3.label",
+     "blocks.4.text"
+    ],
+    "forms_open": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label",
+     "blocks.3.text",
+     "blocks.4.text"
+    ],
+    "connect_setup": [
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label",
+     "blocks.3.text"
+    ],
+    "applicant_link": [
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label",
+     "blocks.3.text"
+    ],
+    "claim_reminder": [
+     "subject",
+     "preheader",
+     "blocks.0.type",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.type",
+     "blocks.2.href",
+     "blocks.2.label",
+     "blocks.3.type",
+     "blocks.3.text",
+     "textOverride"
+    ],
+    "final_response": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.3.type",
+     "blocks.3.heading",
+     "blocks.3.linkLabel",
+     "blocks.4.type",
+     "blocks.4.href",
+     "blocks.4.label",
+     "blocks.5.text",
+     "blocks.6.type",
+     "blocks.6.text",
+     "blocks.6.tone",
+     "blocks.7.type",
+     "blocks.7.text",
+     "textOverride"
+    ],
+    "forms_reminder": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label"
+    ],
+    "question_asked": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label",
+     "blocks.3.text"
+    ],
+    "training_missed": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label",
+     "textOverride"
+    ],
+    "assignment_offer": [
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.text",
+     "blocks.3.heading",
+     "blocks.4.label",
+     "blocks.5.text",
+     "textOverride"
+    ],
+    "connect_existing": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label"
+    ],
+    "connect_reminder": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label"
+    ],
+    "deadline_changed": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label",
+     "textOverride"
+    ],
+    "leadership_alert": [
+     "preheader",
+     "blocks.0.type",
+     "blocks.0.text",
+     "blocks.1.type",
+     "blocks.1.href",
+     "blocks.1.label",
+     "textOverride"
+    ],
+    "revision_request": [
+     "preheader",
+     "blocks.0.type",
+     "blocks.0.text",
+     "blocks.1.type",
+     "blocks.1.heading",
+     "blocks.2.type",
+     "blocks.2.href",
+     "blocks.2.label",
+     "textOverride"
+    ],
+    "training_changed": [
+     "subject",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.3.label",
+     "blocks.4.text"
+    ],
+    "decision_reminder": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label"
+    ],
+    "practice_accepted": [
+     "subject",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label"
+    ],
+    "practice_approved": [
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.text",
+     "blocks.3.label",
+     "textOverride"
+    ],
+    "practice_feedback": [
+     "preheader",
+     "blocks.0.type",
+     "blocks.0.text",
+     "blocks.1.type",
+     "blocks.1.heading",
+     "blocks.2.type",
+     "blocks.2.href",
+     "blocks.2.label",
+     "textOverride"
+    ],
+    "question_answered": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label",
+     "blocks.3.text"
+    ],
+    "response_reminder": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label"
+    ],
+    "training_reminder": [
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.3.text",
+     "blocks.4.label"
+    ],
+    "coordinator_notice": [
+     "preheader",
+     "blocks.0.type",
+     "blocks.0.text",
+     "blocks.1.type",
+     "blocks.1.href",
+     "blocks.1.label",
+     "textOverride"
+    ],
+    "held_mail_reminder": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.4.text"
+    ],
+    "application_invited": [
+     "blocks.1.text",
+     "blocks.3.text",
+     "blocks.4.label",
+     "blocks.5.text",
+     "blocks.6.text",
+     "textOverride"
+    ],
+    "applications_digest": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label"
+    ],
+    "assignment_accepted": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label",
+     "blocks.3.text"
+    ],
+    "intake_confirmation": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.text",
+     "blocks.3.text",
+     "blocks.4.type",
+     "blocks.4.text",
+     "blocks.4.tone",
+     "textOverride"
+    ],
+    "practice_assignment": [
+     "preheader",
+     "blocks.0.text",
+     "blocks.5.text",
+     "blocks.6.text",
+     "textOverride"
+    ],
+    "application_received": [
+     "preheader",
+     "blocks.1.text",
+     "blocks.3.text",
+     "blocks.4.label",
+     "blocks.5.text",
+     "textOverride"
+    ],
+    "application_reminder": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label",
+     "blocks.3.text"
+    ],
+    "assignment_cancelled": [
+     "preheader",
+     "blocks.0.type",
+     "blocks.0.text",
+     "textOverride"
+    ],
+    "supporter_transition": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.text",
+     "blocks.3.label"
+    ],
+    "requirements_reminder": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.3.label",
+     "blocks.4.text"
+    ],
+    "application_transition": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.text",
+     "blocks.3.label",
+     "blocks.4.text"
+    ],
+    "activation_confirmation": [
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.text",
+     "blocks.3.label",
+     "textOverride"
+    ],
+    "application_account_exists": [
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.text",
+     "blocks.3.label",
+     "blocks.4.text"
+    ],
+    "practice_decision_reminder": [
+     "preheader",
+     "blocks.0.text",
+     "blocks.2.label"
+    ],
+    "practice_response_reminder": [
+     "subject",
+     "preheader",
+     "blocks.0.text",
+     "blocks.1.text",
+     "blocks.2.label"
+    ]
+   }
+  },
+  "forms": {
+   "forms": [
+    "onboarding_form"
+   ],
+   "differingFieldCount": 24,
+   "differingFields": {
+    "onboarding_form": [
+     "intro",
+     "sections.0.questions.0.help",
+     "sections.0.questions.1.id",
+     "sections.0.questions.1.type",
+     "sections.0.questions.1.label",
+     "sections.0.questions.1.help",
+     "sections.0.questions.1.required",
+     "sections.0.questions.1.accept",
+     "sections.0.questions.1.satisfies",
+     "sections.0.questions.2.id",
+     "sections.0.questions.2.type",
+     "sections.0.questions.2.format",
+     "sections.0.questions.2.length",
+     "sections.0.questions.2.profile",
+     "sections.0.questions.2.label",
+     "sections.0.questions.2.help",
+     "sections.0.questions.2.required",
+     "sections.0.questions.2.max",
+     "sections.0.questions.3",
+     "sections.1.text",
+     "sections.1.questions.1.help",
+     "sections.1.questions.4.help",
+     "sections.1.questions.5.help",
+     "sections.1.questions.6.help"
+    ]
+   }
+  },
+  "theme": {
+   "storedDiffers": false
+  },
+  "leadership_apps": {
+   "publishedVersion": false
+  }
+ },
+ "settings": {
+  "rowCount": 60,
+  "announcements": {
+   "ids": [
+    "in-development",
+    "how-it-works",
+    "on-break"
+   ],
+   "differing": [
+    "in-development",
+    "on-break"
+   ]
+  },
+  "textBearingRows": [
+   "mail.sender",
+   "safety.exit_url",
+   "leadership.soc_form_url",
+   "leadership.soc_guidance_url",
+   "leadership.uhs_consult_url",
+   "leadership.urgent_help_url",
+   "leadership.uhs_advisors"
+  ]
+ }
+}
