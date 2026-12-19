@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} — {{name}}</title>
+<link rel="stylesheet" href="kit/tokens/tokens.css">
+<link rel="stylesheet" href="kit/tokens/base.css">
+{{themeLink}}{{componentCss}}</head>
+<body>
+<header class="k-header">
+  <div class="k-header__inner">
+    <a class="k-header__brand" href="index.html"><span data-edit-key="site-name">{{name}}</span></a>
+    <nav class="k-nav" aria-label="Primary"><ul class="k-nav__list">{{navItems}}</ul></nav>
+  </div>
+</header>
+<div class="k-mnav">
+  <button class="k-mnav__toggle" type="button" aria-expanded="false" aria-controls="k-mnav-panel" data-mnav-toggle><span aria-hidden="true">☰</span> Menu</button>
+  <nav class="k-mnav__panel" id="k-mnav-panel" aria-label="Mobile" data-open="false" hidden><ul>{{navItemsMobile}}</ul></nav>
+</div>
+<main>
+  <section class="k-hero">
+    <h1 data-edit-key="billing-title">Pay an invoice</h1>
+    <p class="k-hero__lede" data-edit-key="billing-lede">Enter your invoice number and billing email. We show the invoice; you confirm it is yours; payment happens on the payment provider's own page. Card numbers never pass through this website.</p>
+  </section>
+  <section class="k-section" aria-labelledby="billing-h">
+    <h2 data-edit-key="billing-find-your-invoice" id="billing-h">Find your invoice</h2>
+    <!-- States (each rendered by the live flow): 1 locate · 2 verify (invoice
+         shown, amount from the server, never typed by the payer) · 3 pay
+         handoff · already paid · not found · lookup failed. -->
+    <form class="k-form" method="post" action="#" novalidate>
+      <div class="k-field"><label for="f-inv">Invoice number</label><input id="f-inv" name="invoice" type="text" autocomplete="off"></div>
+      <div class="k-field"><label for="f-bemail">Billing email</label><input id="f-bemail" name="email" type="email" autocomplete="email"></div>
+      <button class="k-btn" type="submit">Find invoice</button>
+    </form>
+    <p data-edit-key="billing-note">Demonstration: this scaffold performs no lookup and takes no payment.</p>
+  </section>
+</main>
+<footer class="k-footer">
+  <div class="k-footer__inner">
+    <div><h2 data-edit-key="footer-brand">{{name}}</h2><p data-edit-key="footer-line">{{purpose}}</p></div>
+    <nav aria-label="Site"><h2 data-edit-key="billing-site">Site</h2><ul>{{footerNavItems}}</ul></nav>
+    <nav aria-label="Legal"><h2 data-edit-key="billing-legal">Legal</h2><ul>
+      <li><a href="legal-doc.html">Terms of Service</a></li>
+      <li><a href="legal-doc.html">Privacy Policy</a></li>
+      <li><a href="legal-centre.html">Legal centre</a></li>
+    </ul></nav>
+  </div>
+  <p class="k-footer__legal">© <span data-edit-key="footer-year">{{year}}</span> <span data-edit-key="footer-entity">{{legalEntity}}</span>. All rights reserved.</p>
+{{funderBlock}}
+</footer>
+{{componentJs}}</body>
+</html>

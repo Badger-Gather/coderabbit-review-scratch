@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} — {{name}}</title>
+<link rel="stylesheet" href="kit/tokens/tokens.css">
+<link rel="stylesheet" href="kit/tokens/base.css">
+{{themeLink}}{{componentCss}}</head>
+<body>
+<div class="k-announce k-announce--demo" role="region" aria-label="Demonstration notice">
+  <p><strong data-edit-key="admin-demonstration-fictional-data">Demonstration.</strong> This admin portal is a kit demonstration. The tools listed are the ones this site's spec names; no action on this page changes anything outside your browser.</p>
+</div>
+<header class="k-header">
+  <div class="k-header__inner">
+    <a class="k-header__brand" href="index.html"><span data-edit-key="site-name">{{name}}</span> Admin</a>
+    <nav class="k-nav" aria-label="Primary"><ul class="k-nav__list">{{navItems}}</ul></nav>
+  </div>
+</header>
+<div class="k-mnav">
+  <button class="k-mnav__toggle" type="button" aria-expanded="false" aria-controls="k-mnav-panel" data-mnav-toggle><span data-edit-key="admin-text" aria-hidden="true">☰</span> Menu</button>
+  <nav class="k-mnav__panel" id="k-mnav-panel" aria-label="Mobile" data-open="false" hidden><ul>{{navItemsMobile}}</ul></nav>
+</div>
+<main>
+  <section class="k-hero">
+    <h1 data-edit-key="admin-title">Admin home</h1>
+    <p class="k-hero__lede" data-edit-key="admin-lede">Everything an administrator can do, grouped and searchable. Settings show their current state.</p>
+  </section>
+{{adminBody}}
+</main>
+<footer class="k-footer">
+  <div class="k-footer__inner">
+    <div><h2 data-edit-key="footer-brand">{{name}}</h2><p data-edit-key="footer-line">{{purpose}}</p></div>
+    <nav aria-label="Site"><h2 data-edit-key="admin-site">Site</h2><ul>{{footerNavItems}}</ul></nav>
+    <nav aria-label="Legal"><h2 data-edit-key="admin-legal">Legal</h2><ul>
+      <li><a data-edit-key="admin-terms-of-service" href="legal-doc.html">Terms of Service</a></li>
+      <li><a data-edit-key="admin-privacy-policy" href="legal-doc.html">Privacy Policy</a></li>
+      <li><a data-edit-key="admin-legal-centre" href="legal-centre.html">Legal centre</a></li>
+    </ul></nav>
+  </div>
+  <p class="k-footer__legal">© <span data-edit-key="footer-year">{{year}}</span> <span data-edit-key="footer-entity">{{legalEntity}}</span>. All rights reserved.</p>
+{{funderBlock}}
+</footer>
+{{componentJs}}</body>
+</html>

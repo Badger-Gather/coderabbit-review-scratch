@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- Sign-in — the kit's auth pattern as a page (language/patterns/
+     auth.signin.md). Email and Continue; the demonstration error
+     carries the two-part reference, minted by the form runtime.
+     A generated site wires this to its real sign-in. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} — {{name}}</title>
+<link rel="stylesheet" href="kit/tokens/tokens.css">
+<link rel="stylesheet" href="kit/tokens/base.css">
+{{themeLink}}{{componentCss}}</head>
+<body>
+<header class="k-header">
+  <div class="k-header__inner">
+    <a class="k-header__brand" href="index.html"><span data-edit-key="site-name">{{name}}</span></a>
+    <nav class="k-nav" aria-label="Primary"><ul class="k-nav__list">{{navItems}}</ul></nav>
+  </div>
+</header>
+<div class="k-mnav">
+  <button class="k-mnav__toggle" type="button" aria-expanded="false" aria-controls="k-mnav-panel" data-mnav-toggle><span aria-hidden="true">☰</span> Menu</button>
+  <nav class="k-mnav__panel" id="k-mnav-panel" aria-label="Mobile" data-open="false" hidden><ul>{{navItemsMobile}}</ul></nav>
+</div>
+<main>
+  <section class="k-hero">
+    <h1 data-edit-key="signin-title">Sign in</h1>
+    <p class="k-hero__lede" data-edit-key="signin-lede">Sign in with the email address your account uses.</p>
+  </section>
+  <section class="k-section" aria-labelledby="signin-h">
+    <h2 id="signin-h" data-edit-key="signin-heading">Your email address</h2>
+    <form class="k-form" method="post" action="#" data-kit-signin novalidate>
+      <div class="k-error-box" data-signin-error role="alert" hidden></div>
+      <div class="k-field">
+        <label for="f-signin-email" data-edit-key="signin-email-label">Email address</label>
+        <input id="f-signin-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <button class="k-btn" type="submit" data-edit-key="signin-submit">Continue</button>
+    </form>
+    <p><a class="k-link" href="#" data-edit-key="signin-help">Trouble signing in?</a></p>
+  </section>
+</main>
+<footer class="k-footer">
+  <div class="k-footer__inner">
+    <div><h2 data-edit-key="footer-brand">{{name}}</h2><p data-edit-key="footer-line">{{purpose}}</p></div>
+    <nav aria-label="Site"><h2>Site</h2><ul>{{footerNavItems}}</ul></nav>
+    <nav aria-label="Legal"><h2>Legal</h2><ul>
+      <li><a href="legal-doc.html">Terms of Service</a></li>
+      <li><a href="legal-doc.html">Privacy Policy</a></li>
+      <li><a href="legal-centre.html">Legal centre</a></li>
+    </ul></nav>
+  </div>
+  <p class="k-footer__legal">© <span data-edit-key="footer-year">{{year}}</span> <span data-edit-key="footer-entity">{{legalEntity}}</span>. All rights reserved.</p>
+{{funderBlock}}
+</footer>
+{{componentJs}}</body>
+</html>

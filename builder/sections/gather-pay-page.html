@@ -1,0 +1,25 @@
+<!-- gather-pay-page: paying an invoice. Clarity and trust first: what
+     you need, where the amount comes from, where payment happens.
+     There are no card fields on this page and never will be — card
+     numbers never pass through this website. States follow the kit's
+     pay patterns (language/patterns/): locate, verify, hand off to
+     the provider's page; already-paid and not-found stop the flow
+     with a stated reason. -->
+<section class="k-section" aria-labelledby="gather-pay-page-h">
+  <h1 id="gather-pay-page-h" data-edit-key="gather-pay-page-title">Pay an invoice</h1>
+  <p data-edit-key="gather-pay-page-lede">Enter your invoice number and the billing email the invoice was sent to. We show you the invoice — the amount comes from the invoice itself — and payment then happens on the payment provider's secure page.</p>
+  <form class="k-form" method="get" action="#">
+    <div class="k-field">
+      <label for="p-invoice" data-edit-key="gather-pay-page-invoice-label">Invoice number</label>
+      <p class="k-field__hint" id="p-invoice-hint" data-edit-key="gather-pay-page-invoice-hint">On the invoice we sent you, in the form BG-2026-0001.</p>
+      <input id="p-invoice" name="invoice" type="text" autocomplete="off" aria-describedby="p-invoice-hint">
+    </div>
+    <div class="k-field">
+      <label for="p-email" data-edit-key="gather-pay-page-email-label">Billing email</label>
+      <input id="p-email" name="email" type="email" autocomplete="email">
+    </div>
+    <p><button class="k-btn" type="submit" data-edit-key="gather-pay-page-submit">Find invoice</button></p>
+  </form>
+  <p data-edit-key="gather-pay-page-demo">Demonstration: this page performs no lookup and takes no payment.</p>
+  <p data-edit-key="gather-pay-page-trust">Card numbers never pass through this website. If an invoice has already been paid, this page says so and stops — an invoice cannot be paid twice.</p>
+</section>
