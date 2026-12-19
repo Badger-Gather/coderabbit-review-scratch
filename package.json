@@ -1,0 +1,1 @@
+{"dependencies":{"smol-toml":"^1.9.1"},"description":"Kit tooling dependencies for the gates in gates/. Shipped sites vendor pinned kit files and build with this repo deleted; nothing a site serves depends on this file or on the node_modules it installs.","name":"badger-gather-kit","private":true,"type":"module","version":"1.2.0"}

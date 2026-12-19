@@ -1,0 +1,462 @@
+@import url("fonts.css");
+/* badger-gather-kit — design tokens (character v1.1)
+   Three layers, in order:
+     1. PRIMITIVES  — raw palettes and scales. Named by what they are.
+                      Components must NEVER reference these directly.
+     2. SEMANTICS   — what components consume (--color-text, --space-* …).
+     3. THEME       — light is the default. Dark is an explicit visitor
+                      choice: [data-theme="dark"] on <html>. A site's own
+                      branding lives in its theme file (tokens/themes/),
+                      which re-points the semantic layer (and, per
+                      CHARACTER.md R9, may also re-point the display/body
+                      faces, radius scale, edge width and ledge colour).
+   The values are the products' own — Connect, Public and SPILL, quoted
+   and sourced in CHARACTER.md at the repo root. Rule: a value that fits
+   no category below is a design discussion, not a new token. Enforced
+   (report-only) by check-token-discipline.mjs. */
+
+/* ============ LAYER 1 — PRIMITIVES ============ */
+:root {
+  /* The family palette — Badger red, cream paper, charcoal ink.
+     Connect tokens.css (30 Nov 2026): --red #B60000, --cream #FAF7F2,
+     --charcoal #393737. Public brand v1.0 agrees on red and ink. */
+  --palette-red-700: #b60000;
+  --palette-red-900: #8f0000;
+  --palette-red-100: #fadeda;
+  --palette-cream-50:  #faf7f2;  /* the page ground */
+  --palette-cream-100: #f2ebe1;  /* Public's ground; SPILL's --bg */
+  --palette-cream-200: #f0eae0;  /* sunken / muted surface */
+  --palette-cream-300: #e8e0d4;  /* soft line on cream */
+  --palette-khaki-500: #cdbba2;  /* rule-strong: the ledge under paper notes */
+  --palette-ink-900: #393737;    /* charcoal — text AND structural edge */
+  --palette-ink-700: #4a4644;
+  --palette-ink-500: #5c5755;
+  --palette-field:   #6e6763;    /* Public's field border */
+  --palette-white:   #ffffff;
+  --palette-black:   #000000;
+
+  /* SPILL's slate family (badger-spill base.css, via Public's tokens) */
+  --palette-slate-900: #2a374b;  /* SPILL ink */
+  --palette-slate-500: #778093;  /* SPILL input border */
+  --palette-milk-500:  #7aaac6;  /* SPILL primary */
+  --palette-milk-700:  #336a8c;  /* milk deepened until words pass AA */
+  --palette-milk-100:  #e4eef4;
+  --palette-pink-500:  #e6a0ca;  /* SPILL accent */
+  --palette-pink-50:   #fdf1f6;  /* SPILL crisis tint */
+
+  /* Programme pairs — deep shade + tint (Public's rainbow; Connect's
+     ownership colours agree). Colour is a programme, never decoration. */
+  --palette-peer-700:      #346b4f;  --palette-peer-100:      #ddeee1;
+  --palette-craft-700:     #4f4f7d;  --palette-craft-100:     #e8e8f5;
+  --palette-workshops-700:#304674;  --palette-workshops-100:#dceaf3;
+
+  /* Status — Connect's measured set (ink on tint, never colour alone) */
+  --palette-danger-700: #b1380b;  --palette-danger-100: #fdf3f3;
+  --palette-ok-700:     #2c5b42;  --palette-ok-100:     #f5faf7;
+  --palette-warn-700:   #8a5a00;  --palette-warn-100:   #fffaf0;
+  --palette-info-700:   #1f5e86;  --palette-info-100:   #edf4f9;
+
+  /* Legacy ramps kept for the dark theme and older callers */
+  --palette-navy-900: #10233b;
+  --palette-navy-700: #16283f;
+  --palette-navy-500: #2e4a6b;
+  --palette-navy-100: #d9e2ee;
+  --palette-navy-50:  #eef2f7;
+  --palette-gold-700: #8a6100;   /* Connect's engineering gold, deepened to pass */
+  --palette-gold-100: #f5ead2;
+  --palette-green-800: #086233;   /* union green deepened until its pairs pass AA (refinement Pass 6: #0b7a43 measured 4.26-4.48:1 on its own tints) */
+  --palette-green-700: #0b7a43;
+  --palette-green-600: #0e8a4d;
+  --palette-green-100: #d9efe2;
+  --palette-plum-700: #6d2a52;
+  --palette-plum-100: #f0dcea;
+  --palette-blue-700: #1d4ed8;
+
+  /* Type — the products' faces, self-hosted (fonts.css).
+     Display is a voice, never a neutral sans (CHARACTER.md R4). */
+  --font-display: "Baloo 2", "Montserrat", sans-serif;
+  --font-body: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --font-note: "Caveat", cursive;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-100: 0.8125rem;  /* 13px — labels, chips, captions ONLY; never body copy */
+  --text-200: 0.9375rem;  /* 15px — supporting text, table cells, card meta */
+  --text-300: 1rem;       /* 16px — body floor */
+  --text-400: 1.1875rem;  /* 19px — ledes, panel introductions */
+  --text-450: 1.3125rem;  /* 21px — editorial lede, pull quotes */
+  --text-500: 1.5rem;     /* 24px — card headings, step titles */
+  --text-600: 2rem;       /* 32px — section headings */
+  --text-700: 2.75rem;    /* 44px — page headings */
+  --text-800: clamp(2.5rem, 1.6rem + 4vw, 4rem); /* hero display (Public's h1 scale) */
+  --leading-tight: 1.15;
+  --leading-display: 0.98; /* Baloo 2 / poster headings sit tight */
+  --leading-snug: 1.3;     /* card text, nav, operational lists */
+  --leading-body: 1.55;
+  --leading-relaxed: 1.7;  /* editorial long-form */
+
+  /* Spacing — 8px scale. Use these; off-scale values fail the token check. */
+  --space-0: 0;
+  --space-1: 0.25rem;  /* 4  — inside-component micro gaps only */
+  --space-2: 0.5rem;   /* 8  */
+  --space-3: 1rem;     /* 16 */
+  --space-4: 1.5rem;   /* 24 */
+  --space-5: 2rem;     /* 32 */
+  --space-6: 3rem;     /* 48 */
+  --space-7: 4rem;     /* 64 */
+  --space-8: 6rem;     /* 96 */
+
+  /* Shape — Public's scale: cards 20, panels 32, inputs 8, pills round.
+     "Corners round, soft, never sharp." */
+  --radius-100: 8px;
+  --radius-200: 14px;
+  --radius-300: 20px;
+  --radius-400: 28px;
+  --radius-pill: 999px;
+  --border-100: 1px;
+  --border-200: 2px;
+  --border-300: 3px;
+
+  /* Shadows — warm, charcoal-based, and ledged (CHARACTER.md R3).
+     The hard offset in the ink colour is the family's depth cue;
+     soft shadows accompany it, never replace it. Themes may re-point
+     these three (the SPILL theme ledges in slate). */
+  --shadow-100: 0 2px 0 var(--palette-ink-900), 0 10px 24px -12px rgb(57 55 55 / 0.28); /* card ledge */
+  --shadow-200: 0 2px 0 var(--palette-ink-900), 0 16px 36px -16px rgb(57 55 55 / 0.45); /* raised / menu */
+  --shadow-300: 0 3px 0 var(--palette-ink-900), 0 24px 48px -16px rgb(57 55 55 / 0.4);  /* dialog */
+  --shadow-button: 0 3px 0 var(--palette-ink-900);        /* filled button at rest */
+  --shadow-button-soft: 0 3px 0 var(--palette-khaki-500); /* secondary button at rest */
+  --shadow-button-press: 0 1px 0 var(--palette-ink-900);  /* pressed: sunk by the ledge */
+
+  /* Texture — the paper ground (CHARACTER.md R1). Connect's dot grid:
+     two radial-gradient dot layers over the cream. Never a flat fill. */
+  --texture-page: radial-gradient(rgb(57 55 55 / 0.045) 1px, transparent 1.5px),
+                  radial-gradient(rgb(57 55 55 / 0.03) 1px, transparent 1.5px);
+  --texture-page-size: 7px 7px, 11px 11px;
+  --texture-page-pos: 0 0, 4px 5px;
+
+  /* Motion — small and physical; icon animation is click-only (house rule).
+     The band below is the 10 December 2026 animation adoption
+     (ANIMATION-AUDIT-2026-12-10.md §3, drafts A/B): entrances ease out
+     in the 180–200ms band, exits run ~20% shorter toward the trigger,
+     everyday UI never bounces, and nothing starts from scale(0).
+     --ease-out is the sites' proven curve (Connect and Public agree). */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1); /* moves, not entrances */
+  --motion-enter: 200ms;        /* menu/popover/dialog entrance (180–200 band) */
+  --motion-exit: 160ms;         /* ~20% shorter than --motion-enter */
+  --motion-dropdown: 180ms;     /* dropdown entrance (150–250 band) */
+  --motion-dropdown-exit: 144ms;/* ~20% shorter than --motion-dropdown */
+  --motion-move: 300ms;         /* a thing moving on screen, --ease-in-out */
+  --motion-stagger: 30ms;       /* per row, list entrances */
+  --motion-badge-trail: 50ms;   /* a badge/tag settles after its card */
+  --motion-popover-scale: 0.95; /* popovers/menus start here, never scale(0) */
+  /* HELD for Nicholas's ruling (0.95 vs 0.97, 10 Dec 2026): the dialog
+     start scale is its own token so the ruling is a one-token change.
+     Default 0.95 matches the popover value until he rules. */
+  --motion-dialog-scale: 0.95;
+  --motion-pulse: 280ms;        /* one success pulse (250–300 band) */
+  --motion-shake: 360ms;        /* error shake, beside the remedy text */
+  --motion-height: 250ms;       /* height:auto via interpolate-size, where used */
+  --motion-interpolate-size: allow-keywords;
+  --tooltip-delay-first: 600ms; /* first tooltip waits… */
+  --tooltip-delay-skip: 300ms;  /* …then a 300ms skip window makes the rest snappy */
+  /* Press feedback is HELD for Nicholas: Connect's 1px sink and SPILL's
+     ledge press are ruled site character, so the kit imposes no press
+     transform (no scale(0.97)). This is a neutral hook — a site fills
+     --motion-press-transform with its own treatment, at :root in its
+     theme file, so the reduced-motion collapse below (html:root,
+     higher specificity) always neutralizes it for a visitor who asks
+     for reduced motion. */
+  --motion-press-duration: 150ms;
+  --motion-press-transform: none;
+
+  /* Fluid type — clamp() steps so headings scale smoothly instead of
+     jumping at breakpoints. Additive: existing --text-* steps and every
+     component using them render exactly as before. */
+  --text-fluid-300: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --text-fluid-400: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-fluid-500: clamp(1.5rem, 1.35rem + 0.7vw, 1.875rem);
+  --text-fluid-600: clamp(2rem, 1.7rem + 1.4vw, 2.75rem);
+  --text-fluid-700: clamp(2.75rem, 2.2rem + 2.4vw, 4rem);
+
+  /* Typography foundations (10 December 2026 adoption, Q-1263; patterns
+     in components/type-foundations/). Additive: no existing component
+     consumes these yet, so nothing renders differently. Weights are the
+     faces actually vendored (Montserrat 400/600/700/800 — no 500). */
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-reserve: var(--weight-bold); /* hidden-bold width reserve */
+  /* Irradiation: bright text on a colour reads heavier than dark text
+     of the same weight, so light-on-colour labels step one weight down
+     (700 -> 600, 800 -> 700). Token only until a site previews the look
+     (held adoption look, Q-1267). */
+  --weight-on-colour: var(--weight-semibold);
+  --weight-on-colour-strong: var(--weight-bold);
+  --underline-offset: 0.2em; /* clears descenders (g, y); sites' live
+                                .18em is recorded in the handoff — a site
+                                may override this token to keep .18em */
+  --underline-thickness: max(1px, 0.06em);
+  --type-trim: trim-both;          /* text-box-trim, where supported */
+  --type-trim-edge: cap alphabetic; /* text-box-edge, where supported */
+  --sup-size: 0.75em;   /* superscript size against its line */
+  --sup-shift: -0.55em; /* superscript raise; line-height stays 0 */
+
+  /* OKLCH palette structure (10 December 2026 adoption, Q-1267;
+     patterns in components/colour-foundations/). Each family is an
+     anchor hue/chroma measured from the brand hex it extends, stepped
+     in even perceptual-lightness (OKLCH L) increments — Stevens' power
+     law: brightness is not linear, so the steps are even in L, not in
+     raw light. Chroma tapers toward the lightness extremes so every
+     step stays inside sRGB; hue is held constant down the scale, which
+     is the Abney correction (adding white in sRGB shifts hue; holding
+     H in OKLCH does not). Brand hex identity is untouched: the hex
+     palette above governs, these steps are the structure beside it.
+     Anchors measured from the palette: red #b60000 is
+     oklch(0.487 0.200 29.2), workshops #304674 is
+     oklch(0.399 0.083 263.7), peer #346b4f is oklch(0.482 0.075 159.6),
+     cream/ink neutrals sit near hue 81 at near-zero chroma. */
+  --oklch-action-c: 0.2;   --oklch-action-h: 29.2;
+  --oklch-link-c: 0.083;   --oklch-link-h: 263.7;
+  --oklch-peer-c: 0.075;   --oklch-peer-h: 159.6;
+  --oklch-neutral-c: 0.012; --oklch-neutral-h: 80.7;
+  /* Step ladder (all families): 100 L.95, 200 L.88, 300 L.78, 400 L.66,
+     500 L.54, 600 L.44, 700 L.34; chroma factors .12/.30/.62/.85/1/.92/.68
+     of the family anchor. Measured contrast per step is tabulated in
+     components/colour-foundations/README.md and checked in the gallery
+     journey test against the rendered swatches. */
+  --oklch-action-100: oklch(0.95 calc(var(--oklch-action-c) * 0.12) var(--oklch-action-h));
+  --oklch-action-200: oklch(0.88 calc(var(--oklch-action-c) * 0.3) var(--oklch-action-h));
+  --oklch-action-300: oklch(0.78 calc(var(--oklch-action-c) * 0.62) var(--oklch-action-h));
+  --oklch-action-400: oklch(0.66 calc(var(--oklch-action-c) * 0.85) var(--oklch-action-h));
+  --oklch-action-500: oklch(0.54 var(--oklch-action-c) var(--oklch-action-h));
+  --oklch-action-600: oklch(0.44 calc(var(--oklch-action-c) * 0.92) var(--oklch-action-h));
+  --oklch-action-700: oklch(0.34 calc(var(--oklch-action-c) * 0.68) var(--oklch-action-h));
+  --oklch-link-100: oklch(0.95 calc(var(--oklch-link-c) * 0.12) var(--oklch-link-h));
+  --oklch-link-200: oklch(0.88 calc(var(--oklch-link-c) * 0.3) var(--oklch-link-h));
+  --oklch-link-300: oklch(0.78 calc(var(--oklch-link-c) * 0.62) var(--oklch-link-h));
+  --oklch-link-400: oklch(0.66 calc(var(--oklch-link-c) * 0.85) var(--oklch-link-h));
+  --oklch-link-500: oklch(0.54 var(--oklch-link-c) var(--oklch-link-h));
+  --oklch-link-600: oklch(0.44 calc(var(--oklch-link-c) * 0.92) var(--oklch-link-h));
+  --oklch-link-700: oklch(0.34 calc(var(--oklch-link-c) * 0.68) var(--oklch-link-h));
+  --oklch-peer-100: oklch(0.95 calc(var(--oklch-peer-c) * 0.12) var(--oklch-peer-h));
+  --oklch-peer-200: oklch(0.88 calc(var(--oklch-peer-c) * 0.3) var(--oklch-peer-h));
+  --oklch-peer-300: oklch(0.78 calc(var(--oklch-peer-c) * 0.62) var(--oklch-peer-h));
+  --oklch-peer-400: oklch(0.66 calc(var(--oklch-peer-c) * 0.85) var(--oklch-peer-h));
+  --oklch-peer-500: oklch(0.54 var(--oklch-peer-c) var(--oklch-peer-h));
+  --oklch-peer-600: oklch(0.44 calc(var(--oklch-peer-c) * 0.92) var(--oklch-peer-h));
+  --oklch-peer-700: oklch(0.34 calc(var(--oklch-peer-c) * 0.68) var(--oklch-peer-h));
+  --oklch-neutral-100: oklch(0.95 calc(var(--oklch-neutral-c) * 0.12) var(--oklch-neutral-h));
+  --oklch-neutral-200: oklch(0.88 calc(var(--oklch-neutral-c) * 0.3) var(--oklch-neutral-h));
+  --oklch-neutral-300: oklch(0.78 calc(var(--oklch-neutral-c) * 0.62) var(--oklch-neutral-h));
+  --oklch-neutral-400: oklch(0.66 calc(var(--oklch-neutral-c) * 0.85) var(--oklch-neutral-h));
+  --oklch-neutral-500: oklch(0.54 var(--oklch-neutral-c) var(--oklch-neutral-h));
+  --oklch-neutral-600: oklch(0.44 calc(var(--oklch-neutral-c) * 0.92) var(--oklch-neutral-h));
+  --oklch-neutral-700: oklch(0.34 calc(var(--oklch-neutral-c) * 0.68) var(--oklch-neutral-h));
+
+  /* Matched icon weight: stroke width (on a 24-unit viewBox) stepped
+     with the neighbouring font weight, so an icon beside bold text
+     does not read thin. Connect's fixed stroke 2 beside weights
+     400–800 and Public's hand-stepped 2/2.3/2.6 are the evidence. */
+  --icon-stroke-400: 1.75;
+  --icon-stroke-600: 2;
+  --icon-stroke-700: 2.25;
+  --icon-stroke-800: 2.5;
+  --icon-stroke: var(--icon-stroke-600);
+
+  /* Dynamic viewport: 100vh can hide content under mobile Safari's
+     toolbar; dvh tracks the visible viewport. The vh value is the
+     fallback for engines without dvh (see the @supports block below). */
+  --viewport-height: 100vh;
+  --viewport-height-small: 100vh;
+
+  /* Layout */
+  --measure: 72rem;        /* page content width */
+  --measure-text: 42rem;   /* long-form reading width */
+  --measure-narrow: 34rem; /* centred statements, single-action cards */
+  --breakpoint-mobile: 40rem;
+  --breakpoint-tablet: 64rem;
+}
+
+/* ============ LAYER 2 — SEMANTICS (light, the default theme) ============ */
+:root {
+  --color-bg: var(--palette-cream-50);
+  --color-surface: var(--palette-white);
+  --color-surface-muted: var(--palette-cream-200);
+  --color-text: var(--palette-ink-900);
+  --color-text-muted: var(--palette-ink-500);
+  --color-heading: var(--palette-ink-900);
+  --color-edge: var(--palette-ink-900);       /* the structural ink edge (R2) */
+  --color-border: var(--palette-cream-300);   /* soft internal rules only */
+  --color-border-strong: var(--palette-khaki-500);
+  --color-field-border: var(--palette-field);
+  --color-action: var(--palette-red-700);
+  --color-action-hover: var(--palette-red-900);
+  --color-action-tint: var(--palette-red-100);
+  --color-on-action: var(--palette-white);
+  --color-link: var(--palette-workshops-700); /* Public's link is the workshops navy */
+  --color-focus: var(--palette-red-700);      /* Connect's focus is the house red */
+  --color-error: var(--palette-danger-700);
+  --color-error-bg: var(--palette-danger-100);
+  --color-success: var(--palette-ok-700);
+  --color-success-bg: var(--palette-ok-100);
+  --color-warning: var(--palette-warn-700);
+  --color-warning-bg: var(--palette-warn-100);
+  --color-info: var(--palette-info-700);
+  --color-info-bg: var(--palette-info-100);
+  --color-backdrop: rgb(57 55 55 / 0.46); /* Connect's --backdrop */
+  --color-footer-bg: var(--palette-cream-200);
+  --color-footer-text: var(--palette-ink-900);
+  --color-footer-link: var(--palette-workshops-700);
+
+  /* Composite edges — components draw boundaries with these, so the
+     width and the ink travel together (R2). */
+  --border-card: var(--border-200) solid var(--color-edge);
+  --border-control: var(--border-200) solid var(--color-field-border);
+
+  /* Per-programme accents — deep shade + tint (R7). Colour lives in the
+     full outline and the tint fill, never in a bar (R5). */
+  --accent-1: var(--palette-peer-700);
+  --accent-1-bg: var(--palette-peer-100);
+  --accent-2: var(--palette-workshops-700);
+  --accent-2-bg: var(--palette-workshops-100);
+  --accent-3: var(--palette-craft-700);
+  --accent-3-bg: var(--palette-craft-100);
+
+  --space-section: var(--space-7);
+  --space-card: var(--space-4);
+  --target-min: 44px; /* house rule — exceeds WCAG 2.2 §2.5.8's 24px floor */
+
+  /* Alpha border — ink at 10% blends into whatever surface is behind it,
+     where a solid soft-line colour can look wrong. For internal rules
+     and quiet boundaries only; structural edges stay --color-edge (R2).
+     Additive: no existing component consumes it yet. */
+  --color-border-alpha: color-mix(in srgb, var(--palette-ink-900) 10%, transparent);
+
+  /* Data scales (Q-1267), built on the OKLCH step ladder above.
+     Sequential: one hue, low to high (the link family). Diverging:
+     two hues with a neutral middle, lightness-matched either side of
+     zero so neither arm reads stronger. Scales are absolute — they do
+     not invert in the dark theme, because the value they encode does
+     not invert; label text on a step follows the measured pairings in
+     components/colour-foundations/README.md, and colour never carries
+     the value alone (words/numbers ride with it). */
+  --scale-seq-1: var(--oklch-link-100);
+  --scale-seq-2: var(--oklch-link-200);
+  --scale-seq-3: var(--oklch-link-300);
+  --scale-seq-4: var(--oklch-link-400);
+  --scale-seq-5: var(--oklch-link-500);
+  --scale-seq-6: var(--oklch-link-600);
+  --scale-seq-7: var(--oklch-link-700);
+  --scale-div-neg-3: var(--oklch-action-600);
+  --scale-div-neg-2: var(--oklch-action-500);
+  --scale-div-neg-1: var(--oklch-action-300);
+  --scale-div-0: var(--oklch-neutral-200);
+  --scale-div-pos-1: var(--oklch-link-300);
+  --scale-div-pos-2: var(--oklch-link-500);
+  --scale-div-pos-3: var(--oklch-link-600);
+}
+
+/* Dynamic viewport upgrade: where dvh/svh exist they replace the vh
+   fallback above, so full-height surfaces clear mobile browser chrome
+   instead of hiding under it. Guidance: size full-height surfaces
+   with var(--viewport-height), never a bare 100vh. */
+@supports (height: 100dvh) {
+  :root {
+    --viewport-height: 100dvh;
+    --viewport-height-small: 100svh;
+  }
+}
+
+/* Formula tokens, resolved per element (hence :where(*), so the inputs
+   a component sets on itself are the ones the formula reads):
+   - Concentric radius: an inner corner is the outer radius minus the
+     padding between them. Set --radius-outer and --radius-pad on the
+     inner element (or an ancestor), then border-radius: var(--radius-inner).
+   - OKLCH gradient: colour holds through the middle instead of greying.
+     Set --gradient-from / --gradient-to, then background: var(--gradient-oklch).
+   A direct declaration on every element would beat a value inherited
+   from :root, so a site-wide override goes through the *-override
+   input instead: set --radius-inner-override / --gradient-oklch-override
+   at :root (theme file) and every element's formula reads it. A
+   per-element override still works by setting --radius-inner /
+   --gradient-oklch on that element (any class rule outranks :where(*)).
+   Both are additive; nothing renders differently until a component opts in. */
+:where(*) {
+  --radius-inner: var(--radius-inner-override, max(0px, calc(var(--radius-outer, var(--radius-300)) - var(--radius-pad, var(--space-3)))));
+  --gradient-oklch: var(--gradient-oklch-override, linear-gradient(in oklch, var(--gradient-from, var(--color-action)), var(--gradient-to, var(--accent-2))));
+}
+
+/* ============ LAYER 3 — THEME: dark, only by visitor choice ============ */
+/* html[...] outranks a theme file's :root on purpose: theme files load
+   after tokens.css, and a theme's light tints must not leak into dark. */
+html[data-theme="dark"] {
+  --color-bg: #262423;
+  --color-surface: var(--palette-ink-900);
+  --color-surface-muted: var(--palette-ink-700);
+  --color-text: var(--palette-cream-50);
+  --color-text-muted: var(--palette-cream-300);
+  --color-heading: var(--palette-white);
+  --color-edge: var(--palette-cream-300);
+  --color-border: var(--palette-ink-700);
+  --color-border-strong: var(--palette-cream-300);
+  --color-field-border: var(--palette-cream-300);
+  --color-action-tint: var(--palette-ink-700);
+  --color-link: var(--palette-workshops-100);
+  --color-footer-bg: var(--palette-ink-900);
+  --color-footer-text: var(--palette-cream-50);
+  --color-footer-link: var(--palette-workshops-100);
+  --accent-1-bg: var(--palette-ink-700);
+  --accent-2-bg: var(--palette-ink-700);
+  --accent-3-bg: var(--palette-ink-700);
+  /* status: light text and hue-over-ink backgrounds — the light tints
+     under near-white text are unreadable */
+  --color-focus: color-mix(in srgb, var(--palette-red-700) 55%, var(--palette-cream-50));
+  --color-error: color-mix(in srgb, var(--palette-danger-700) 45%, var(--palette-cream-50));
+  --color-error-bg: color-mix(in srgb, var(--palette-danger-700) 30%, var(--palette-ink-900));
+  --color-success: color-mix(in srgb, var(--palette-ok-700) 45%, var(--palette-cream-50));
+  --color-success-bg: color-mix(in srgb, var(--palette-ok-700) 32%, var(--palette-ink-900));
+  --color-warning: color-mix(in srgb, var(--palette-warn-700) 45%, var(--palette-cream-50));
+  --color-warning-bg: color-mix(in srgb, var(--palette-warn-700) 32%, var(--palette-ink-900));
+  --color-info: color-mix(in srgb, var(--palette-info-700) 45%, var(--palette-cream-50));
+  --color-info-bg: color-mix(in srgb, var(--palette-info-700) 32%, var(--palette-ink-900));
+  --shadow-100: 0 2px 0 rgb(0 0 0 / 0.6), 0 10px 24px -12px rgb(0 0 0 / 0.5);
+  --shadow-200: 0 2px 0 rgb(0 0 0 / 0.6), 0 16px 36px -16px rgb(0 0 0 / 0.6);
+  --shadow-300: 0 3px 0 rgb(0 0 0 / 0.6), 0 24px 48px -16px rgb(0 0 0 / 0.55);
+  --shadow-button: 0 3px 0 rgb(0 0 0 / 0.6);
+  --shadow-button-soft: 0 3px 0 rgb(0 0 0 / 0.45);
+  --shadow-button-press: 0 1px 0 rgb(0 0 0 / 0.6);
+  --color-border-alpha: color-mix(in srgb, var(--palette-cream-50) 14%, transparent);
+}
+
+/* Instant theme switch — switching themes must not fire every transition
+   on the page. KitMotion.switchTheme() (components/motion-overlay) adds
+   this class, applies the theme, forces one reflow, and removes the class
+   on the next frame, so the suppression is scoped to the switch itself:
+   it can never permanently kill reduced-motion or focus transitions.
+   Never leave this class on <html> by hand. */
+html.k-theme-switching *, html.k-theme-switching *::before, html.k-theme-switching *::after {
+  transition: none !important;
+}
+
+/* Reduced motion is complete, not partial: every motion duration and
+   delay collapses to zero — tooltip delays included — start scales
+   become 1, and a site-filled press transform is neutralized, so
+   entrances are instant with no scaling and pulses/shakes/presses do
+   not move. Content and state changes are identical; only the
+   movement is removed. html:root outranks a theme file's :root, so a
+   site's own token fills cannot outvote the visitor's preference. */
+@media (prefers-reduced-motion: reduce) {
+  html:root {
+    --motion-fast: 0ms; --motion-base: 0ms;
+    --motion-enter: 0ms; --motion-exit: 0ms;
+    --motion-dropdown: 0ms; --motion-dropdown-exit: 0ms;
+    --motion-move: 0ms; --motion-stagger: 0ms; --motion-badge-trail: 0ms;
+    --motion-pulse: 0ms; --motion-shake: 0ms; --motion-height: 0ms;
+    --motion-press-duration: 0ms; --motion-press-transform: none;
+    --tooltip-delay-first: 0ms; --tooltip-delay-skip: 0ms;
+    --motion-popover-scale: 1; --motion-dialog-scale: 1;
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "badger-gather-kit-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Playwright harness for the badger-gather-kit gallery. Dev-only tooling; shipped sites have no build step and no dependency on this folder.",
+  "scripts": {
+    "test": "playwright test",
+    "test:update": "playwright test --update-snapshots"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.65.0"
+  }
+}

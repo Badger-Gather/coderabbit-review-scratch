@@ -1,0 +1,28 @@
+/* Theme — Badger Supports Connect-derived identity (added kit 1.2.0).
+   The member intranet's own tokens, as a theme a launch can choose:
+   Connect's house red for action and focus, its charcoal backdrop,
+   its engineering gold as the second accent, and a quiet cream
+   footer — Connect is a working surface, not a poster, so its
+   identity sits in the controls and the counts rather than in big
+   colour fields. Until 1.2.0 a Connect-style launch had no theme of
+   its own at all and borrowed the corporate one (builder proof 2,
+   gap C-1). The family foundation is inherited from tokens.css —
+   a theme changes identity, not character (R9). */
+:root {
+  --color-action: var(--palette-red-700);          /* Connect red */
+  --color-action-hover: var(--palette-red-900);
+  --color-action-tint: var(--palette-red-100);
+  --color-link: var(--palette-workshops-700);
+  --color-focus: var(--palette-red-700);           /* Connect's focus is the house red */
+  --color-backdrop: rgb(57 55 55 / 0.46);          /* Connect's --backdrop */
+  --color-footer-bg: var(--palette-cream-200);
+  --color-footer-text: var(--palette-ink-900);
+  --color-footer-link: var(--palette-workshops-700);
+
+  --accent-1: var(--palette-red-700);              /* Connect */
+  --accent-1-bg: var(--palette-red-100);
+  --accent-2: var(--palette-gold-700);             /* Connect's engineering gold */
+  --accent-2-bg: var(--palette-gold-100);
+  --accent-3: var(--palette-peer-700);
+  --accent-3-bg: var(--palette-peer-100);
+}

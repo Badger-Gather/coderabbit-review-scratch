@@ -1,0 +1,58 @@
+/* Theme — Badger Supports Public-derived identity (added kit 1.2.0;
+   corrected in the kit-gap fix, 8 December 2026).
+   The public website's own tokens, as a theme a launch can choose:
+   Public's cream ground, its brand-red header/footer field, the
+   workshops-navy link, Public's own field border, and colour carried
+   in outlines on plain panels (look E — colour in the outlines, the
+   panels themselves plain). Until 1.2.0 a Public-style launch had to
+   borrow the corporate theme, whose red is the company's, not the
+   product's (builder proof 2, gap P-3).
+
+   What this theme now matches — Public's own docs/DESIGN.md, read
+   8 December 2026 for this fix:
+   - Type: "Montserrat, and nothing else." Baloo 2 and Caveat were
+     retired by Public on 23 October 2026 and are not in its build, so
+     this theme re-points both --font-display and --font-body to
+     Montserrat (headings are Montserrat at its heaviest, uppercase
+     and tight — Public's --font-display is the same family as its
+     --font-body, kept as a name so a heading can be found in the CSS).
+   - Shape: "Flat, as the brand." A button is a flat pill with no
+     shadow, and cards are flat with a 2px line. Public carries no
+     ledge (--ledge survives in Public's own tokens only so a test can
+     detect one), so the ledge shadows inherited from tokens.css are
+     neutralised below.
+   This is a deliberate, recorded departure from the family foundation
+   (CHARACTER.md R3/R4) for this identity only: a theme is an identity,
+   not a tint (R9), and Public's identity retired the display face and
+   the ledge the family foundation still carries for the other themes. */
+:root {
+  --font-display: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --font-body: "Montserrat", "Segoe UI", Arial, sans-serif;
+
+  /* Flat, as the brand: no ledge under cards, panels or buttons. */
+  --shadow-100: none;
+  --shadow-200: none;
+  --shadow-300: none;
+  --shadow-button: none;
+  --shadow-button-soft: none;
+  --shadow-button-press: none;
+
+  --color-bg: var(--palette-cream-100);            /* Public's ground */
+  --color-action: var(--palette-red-700);
+  --color-action-hover: var(--palette-red-900);
+  --color-action-tint: var(--palette-red-100);
+  --color-link: var(--palette-workshops-700);      /* Public's link navy */
+  --color-focus: var(--palette-red-700);
+  --color-field-border: var(--palette-field);      /* Public's field border */
+  --color-footer-bg: var(--palette-red-700);       /* the footer is a full brand-red block */
+  --color-footer-text: var(--palette-cream-50);
+  --color-footer-link: var(--palette-cream-50);
+
+  /* Public's programme pairs, as the card accents */
+  --accent-1: var(--palette-peer-700);
+  --accent-1-bg: var(--palette-peer-100);
+  --accent-2: var(--palette-workshops-700);
+  --accent-2-bg: var(--palette-workshops-100);
+  --accent-3: var(--palette-craft-700);
+  --accent-3-bg: var(--palette-craft-100);
+}

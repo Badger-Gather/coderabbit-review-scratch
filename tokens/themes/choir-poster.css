@@ -1,0 +1,25 @@
+/* Theme — Lakeshore Choir, POSTER direction (design-judgment pass).
+   The concert-poster register of Public's brand voice: Montserrat at its
+   heaviest, uppercase and tight, plum ink on cream, dates set as numerals
+   at display size. Photography, where used, is treated (duotone via the
+   direction's own CSS) rather than collaged. */
+:root {
+  --font-display: "Montserrat", Arial, sans-serif;
+  --font-body: "Montserrat", Arial, sans-serif;
+  --color-heading: var(--palette-plum-700);
+  --color-action: var(--palette-plum-700);
+  --color-action-hover: #571f40;
+  --color-action-tint: var(--palette-plum-100);
+  --color-link: var(--palette-plum-700);
+  --color-focus: var(--palette-plum-700);
+  --color-footer-bg: var(--palette-plum-700);
+  --color-footer-text: var(--palette-cream-50);
+  --color-footer-link: var(--palette-cream-50);
+  --accent-1: var(--palette-plum-700);
+  --accent-1-bg: var(--palette-plum-100);
+  --accent-2: var(--palette-gold-700);
+  --accent-2-bg: var(--palette-gold-100);
+  --accent-3: var(--palette-peer-700);
+  --accent-3-bg: var(--palette-peer-100);
+  --leading-display: 0.95;
+}
