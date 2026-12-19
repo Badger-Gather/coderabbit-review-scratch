@@ -1,0 +1,121 @@
+/* type-foundations — typography patterns (10 December 2026 adoption,
+   Q-1263). Opt-in classes over tokens; no existing component is
+   restyled. Held, deliberately absent: small-caps acronyms and
+   line-clamp hiding member text (Nicholas's ruling pending). */
+
+/* Text-box trim — fonts reserve descender room below the baseline, so
+   a button label centred by padding sits optically high. Where the
+   engine supports it, trim the text box to cap height / alphabetic
+   baseline and the label centres on the glyphs themselves. Fallback
+   is exact: unsupported engines ignore both declarations and keep
+   today's padding arithmetic, pixel for pixel. */
+@supports (text-box-trim: trim-both) {
+  .k-trim {
+    text-box-trim: var(--type-trim);
+    text-box-edge: var(--type-trim-edge);
+  }
+}
+
+/* Underline offset — the default underline is chopped by descenders
+   (g, y, p). The token lifts it clear; thickness rides with it. */
+.k-underline {
+  text-decoration-line: underline;
+  text-underline-offset: var(--underline-offset);
+  text-decoration-thickness: var(--underline-thickness);
+}
+
+/* Reserved bold width — where selection turns a label bold (tabs,
+   wizard rail, nav current state), reserve the bold width up front
+   with a hidden bold copy so the row never shifts. The reserve copy
+   is generated content: it is not read as text and carries no
+   editable string of its own; data-text must mirror the label. */
+.k-reserve-bold { display: inline-block; text-align: center; }
+.k-reserve-bold::after {
+  content: attr(data-text);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: var(--weight-reserve);
+}
+.k-reserve-bold--selected { font-weight: var(--weight-reserve); }
+
+/* Auto hyphenation — narrow columns get huge word gaps. Requires a
+   lang attribute on the element or an ancestor (the browser picks
+   its dictionary from it); without lang this class does nothing
+   useful and must not be applied. Checked against overflow-wrap
+   surfaces at adoption: hyphenation is for prose columns, not for
+   file names, emails, or identifiers (those keep overflow-wrap). */
+.k-hyphenate {
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
+  overflow-wrap: break-word;
+}
+
+/* Superscript spacing — a raised marker must not stretch its line.
+   line-height: 0 takes the marker out of the line box; relative
+   positioning does the raising against the baseline. */
+.k-sup {
+  font-size: var(--sup-size);
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  top: var(--sup-shift);
+}
+
+/* Curly quotes — quotation marks are copy, not code: write “ ” and
+   ’ in the text itself (contract guidance in the README; no silent
+   rewriting of editable text). This class only sets the marks a
+   native <q> element generates, so generated quotes match. */
+.k-quotes { quotes: "“" "”" "‘" "’"; }
+
+/* Middle truncation — for file names, where the extension is the
+   part that must survive: the head ellipsises, the tail (extension
+   included) stays whole. The full name must remain reachable: the
+   pattern requires a title plus visually hidden full text, and
+   the full name must exist in the surrounding record — truncation
+   is a display form, never the only copy. Member names and titles
+   are not truncated by this pattern (held). */
+.k-truncate-middle {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+}
+.k-truncate-middle__head {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.k-truncate-middle__tail { white-space: nowrap; }
+
+/* Visually hidden, still read: carries the full text behind a
+   truncated display form. */
+.k-visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Gallery/demo surfaces. */
+.k-type-demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.k-type-demo section { display: grid; gap: var(--space-2); justify-items: start; min-width: 0; max-width: 100%; }
+.k-type-demo h2 { margin: 0; font-size: var(--text-400); line-height: var(--leading-snug); }
+.k-type-demo p { margin: 0; line-height: var(--leading-body); max-width: min(var(--measure-text), 100%); }
+.k-type-row { display: flex; flex-wrap: nowrap; gap: var(--space-2); align-items: center; max-width: 100%; }
+.k-type-row .k-btn { padding-inline: var(--space-3); white-space: nowrap; }
+.k-type-fluid { font-size: var(--text-fluid-600); line-height: var(--leading-display); font-family: var(--font-display); margin: 0; }
+.k-type-narrow {
+  width: 11rem; max-width: 100%;
+  background: var(--color-surface); border: var(--border-card);
+  border-radius: var(--radius-200); padding: var(--space-3);
+}
+.k-type-file {
+  width: 17rem; max-width: 100%;
+  background: var(--color-surface); border: var(--border-card);
+  border-radius: var(--radius-200); padding: var(--space-3);
+  line-height: var(--leading-snug);
+}
+.k-type-lines { display: grid; gap: var(--space-1); }

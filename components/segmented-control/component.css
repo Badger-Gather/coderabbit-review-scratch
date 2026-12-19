@@ -1,0 +1,23 @@
+/* tabs — segmented control treatment from the products (SPILL portal
+   stage tabs; Connect Events List/Month). */
+/* the products' segmented treatment is a pill group in an ink edge with the
+   selected segment FILLED (SPILL's portal stage tabs) — not an underline */
+.k-tabs [role="tablist"], .k-seg { display: inline-flex; gap: var(--space-1); background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-pill); padding: var(--space-1); }
+.k-tab, .k-seg__btn {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  min-height: var(--target-min); padding: var(--space-2) var(--space-3);
+  font: 700 var(--text-300)/1.2 var(--font-body); color: var(--color-text);
+  background: transparent; border: none; border-radius: var(--radius-pill); cursor: pointer;
+}
+.k-tab:hover, .k-seg__btn:hover { color: var(--color-action); }
+/* Treatment 1 (Nicholas, 4 Dec 2026): the chosen side of a switch fills
+   with the DEEPER shade of the switch's colour — the theme's action-hover
+   token — never the flat action colour, and an icon rides beside the word
+   (the inline-flex above) where the control has icons. */
+.k-tab[aria-selected="true"], .k-seg__btn[aria-pressed="true"] { color: var(--color-on-action); background: var(--color-action-hover); }
+.k-tab:focus-visible, .k-seg__btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.k-tabpanel { padding: var(--space-4) var(--space-2); }
+.k-tabpanel:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+/* repaint variant: the box under the group is repainted on press; it is
+   content, not a tabpanel, so it carries no panel styling or role. */
+.k-seg__box { padding: var(--space-4) var(--space-2); }

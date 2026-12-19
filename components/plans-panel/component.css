@@ -1,0 +1,14 @@
+/* plans-panel — two plans in one panel. The panel is a single
+   contained object (the offer), the entries sit inside it unboxed,
+   and the chosen-emphasis entry carries the action tint with an
+   action outline — colour in the outline and the wash, never a bar
+   (CHARACTER.md R9). Below the entries: the terms line both plans
+   share, then the pricing sentence. Used inside a .k-section. */
+.k-plans__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+.k-plan { border-radius: var(--radius-300); padding: var(--space-4); }
+.k-plan h3 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-2); }
+.k-plan p { line-height: var(--leading-body); margin: 0 0 var(--space-3); }
+.k-plan--ext { background: var(--color-action-tint); border: var(--border-200) solid var(--color-action); }
+.k-plans__terms { margin-top: var(--space-4); color: var(--color-text-muted); }
+.k-plans__pricing { margin-top: var(--space-4); max-width: 52ch; line-height: var(--leading-body); }
+@media (max-width: 40rem) { .k-plans__grid { grid-template-columns: 1fr; } }

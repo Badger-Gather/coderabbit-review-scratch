@@ -1,0 +1,28 @@
+/* safety-exit — a fixed pill at the bottom right of every page, in the
+   action colour so it reads as the site's emergency exit. It sits above
+   page furniture; while a modal dialog is open component.js moves it
+   inside the topmost dialog (the browser's top layer outranks any
+   z-index), where it keeps this same fixed placement in the dialog's
+   corner. Tokens only. */
+.k-safety-exit {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-200) solid var(--color-edge);
+  border-radius: var(--radius-pill);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  box-shadow: var(--shadow-200);
+  font: 700 var(--text-200)/var(--leading-tight) var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.k-safety-exit:hover { background: var(--color-action-hover); color: var(--color-on-action); text-decoration: underline; text-underline-offset: var(--space-1); }
+.k-safety-exit:active { box-shadow: var(--shadow-button-press); }
+.k-safety-exit:focus-visible { outline: var(--border-300) solid var(--color-focus); outline-offset: var(--space-1); }

@@ -1,0 +1,49 @@
+<!-- resource-collection: a searchable, filterable set of things —
+     resources, services, documents, places. The anatomy is Public's
+     Resources directory: a plain-language search prompt, topic chips,
+     a result count, and cards whose facts are chips, not sentences. -->
+<section class="k-section" aria-labelledby="rc-h">
+  <h2 id="rc-h" data-edit-key="rc-title">Find a resource</h2>
+  <form class="k-rc__search" role="search">
+    <label for="rc-q">What are you looking for?</label>
+    <div class="k-rc__searchrow">
+      <input id="rc-q" type="search" name="q" placeholder="Try “housing”, “food”, or a place name">
+      <button class="k-btn" type="submit">Search</button>
+    </div>
+  </form>
+  <div class="k-rc__chips" role="group" aria-label="Filter by topic">
+    <button class="k-rc__chip" type="button" aria-pressed="true">All topics</button>
+    <button class="k-rc__chip" type="button" aria-pressed="false">Housing</button>
+    <button class="k-rc__chip" type="button" aria-pressed="false">Food</button>
+    <button class="k-rc__chip" type="button" aria-pressed="false">Money</button>
+  </div>
+  <p class="k-rc__count" role="status">Showing 3 of 3 resources</p>
+  <div class="k-card-grid">
+    <article class="k-card k-rc__card">
+      <h3><a class="k-link" href="#r1">Resource name</a></h3>
+      <p>One sentence: what this resource does and who it is for.</p>
+      <ul class="k-rc__meta">
+        <li class="k-rc__tag">Housing</li>
+        <li class="k-rc__tag">Free</li>
+        <li class="k-rc__tag">In person</li>
+      </ul>
+    </article>
+    <article class="k-card k-rc__card">
+      <h3><a class="k-link" href="#r2">Second resource</a></h3>
+      <p>One sentence: what this resource does and who it is for.</p>
+      <ul class="k-rc__meta">
+        <li class="k-rc__tag">Food</li>
+        <li class="k-rc__tag">Free</li>
+        <li class="k-rc__tag">Online</li>
+      </ul>
+    </article>
+    <article class="k-card k-rc__card">
+      <h3><a class="k-link" href="#r3">Third resource</a></h3>
+      <p>One sentence: what this resource does and who it is for.</p>
+      <ul class="k-rc__meta">
+        <li class="k-rc__tag">Money</li>
+        <li class="k-rc__tag">Students</li>
+      </ul>
+    </article>
+  </div>
+</section>

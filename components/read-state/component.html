@@ -1,0 +1,18 @@
+<!-- read-state: the three states of a surface that reads data, shown
+     together for the gallery. A real surface renders ONE region and
+     moves it between states with KitReadState.setState(). The failed
+     state is always drawable — never a blank region, never the
+     surface's empty wording. -->
+<div class="k-read-state" data-read-state="loading" role="status" aria-busy="true">
+  <span class="k-read-state__spinner" aria-hidden="true"></span>
+  <p data-edit-key="readstate-loading">Loading…</p>
+</div>
+
+<div class="k-read-state k-read-state--failed" data-read-state="failed" role="alert">
+  <p data-edit-key="readstate-failed">This could not be loaded.</p>
+  <p><button class="k-btn" type="button" data-read-state-retry data-edit-key="readstate-retry">Try again</button></p>
+</div>
+
+<div class="k-read-state k-read-state--loaded" data-read-state="loaded">
+  <p data-edit-key="readstate-loaded-example">Loaded content appears here. This line stands in for the surface's own content, which replaces the loading and failed states when its read lands.</p>
+</div>

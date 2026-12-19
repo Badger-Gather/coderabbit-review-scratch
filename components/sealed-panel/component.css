@@ -1,0 +1,9 @@
+/* sealed-panel — one bordered panel; the lock medallion straddles its
+   top edge, centred. The extra top margin makes room for the half of
+   the seal that sits above the panel. */
+.k-sealed-panel { position: relative; background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-300); box-shadow: var(--shadow-100); padding: var(--space-5) var(--space-4) var(--space-4); margin-top: var(--space-4); }
+.k-sealed-panel h2 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-2); text-align: center; }
+.k-sealed-panel p { line-height: var(--leading-body); }
+.k-sealed-panel__seal { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--color-surface); border: var(--border-card); color: var(--color-action); }
+.k-sealed-panel__seal .k-icon { width: 1.5rem; height: 1.5rem; }
+.k-sealed-panel .k-form { margin-top: var(--space-3); }

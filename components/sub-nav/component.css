@@ -1,0 +1,29 @@
+/* sub-nav — contextual navigation (refinement Pass 2). */
+.k-subnav { max-width: var(--measure); margin: 0 auto var(--space-4); padding: 0 var(--space-3); }
+.k-subnav__list { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; }
+.k-subnav__link {
+  display: inline-flex; align-items: center; min-height: var(--target-min);
+  padding: var(--space-1) var(--space-3); border: var(--border-200) solid var(--color-edge);
+  border-radius: var(--radius-pill); background: var(--color-surface);
+  color: var(--color-text); font-weight: 700; font-size: var(--text-200); text-decoration: none;
+}
+.k-subnav__link:hover { background: var(--color-surface-muted); }
+/* the current place keeps its SECTION's colour where the page sets one
+   (--sec-tone, set from a token — an accent or the action colour), falling
+   back to the action colour: the Treatment 1 exception (Nicholas, 4 Dec
+   2026 — "Needs to be the green" on SPILL's Directory sub-navigation). */
+.k-subnav__link[aria-current="page"] { background: var(--sec-tone, var(--color-action)); color: var(--color-on-action); }
+.k-subnav__link:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+.k-subrail { max-width: var(--measure); margin: 0 auto var(--space-5); padding: 0 var(--space-3); display: grid; grid-template-columns: 15rem 1fr; gap: var(--space-4); align-items: start; }
+.k-subrail__nav { background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-300); box-shadow: var(--shadow-100); padding: var(--space-3); }
+.k-subrail__title { font: 700 var(--text-400)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-2); padding: 0 var(--space-2); }
+.k-subrail__nav ul { list-style: none; margin: 0; padding: 0; }
+.k-subrail__nav a { display: block; padding: var(--space-2); border-radius: var(--radius-200); color: var(--color-text); text-decoration: none; font-weight: 600; font-size: var(--text-200); line-height: var(--leading-snug); }
+.k-subrail__nav a:hover { background: var(--color-surface-muted); }
+.k-subrail__nav a[aria-current="page"] { background: var(--color-action-tint); color: var(--color-heading); }
+.k-subrail__nav a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+@media (max-width: 40rem) {
+  .k-subrail { grid-template-columns: 1fr; }
+  .k-subrail__nav ul { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+}

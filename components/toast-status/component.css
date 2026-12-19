@@ -1,0 +1,15 @@
+/* toast — status notifications. Polite live region; errors persist until
+   dismissed, successes clear themselves. */
+.k-toast-region { position: fixed; bottom: var(--space-3); right: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); z-index: 60; max-width: min(24rem, calc(100vw - var(--space-5))); }
+/* status colour lives in the toast's FULL outline and tint — never in a
+   side bar (Nicholas's no-bars ruling; CHARACTER.md R5) */
+.k-toast {
+  background: var(--color-info-bg); color: var(--color-text);
+  border: var(--border-200) solid var(--color-info);
+  border-radius: var(--radius-300); padding: var(--space-3) var(--space-4); box-shadow: var(--shadow-200);
+  display: flex; gap: var(--space-3); align-items: flex-start;
+}
+.k-toast--success { border-color: var(--color-success); background: var(--color-success-bg); }
+.k-toast--error { border-color: var(--color-error); background: var(--color-error-bg); }
+.k-toast p { margin: 0; line-height: var(--leading-body); }
+.k-toast__close { margin-left: auto; }
