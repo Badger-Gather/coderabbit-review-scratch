@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>process-steps — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/process-steps/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — process-steps</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- process-steps: two shapes of sequence.
+     The path tracker (horizontal): where a person stands in a process —
+     SPILL's Today tracker generalised. States are words, not just
+     colour: Done / Now / Pending.
+     The timeline (vertical): how a thing happens over time — process
+     explanations and histories. -->
+<section class="k-section" aria-labelledby="steps-h">
+  <h2 id="steps-h" data-edit-key="steps-title">How it works</h2>
+  <ol class="k-path">
+    <li class="k-path__step k-path__step--done">
+      <span class="k-path__dot" aria-hidden="true">✓</span>
+      <span class="k-path__name">Tell us what you need</span>
+      <span class="k-path__state">Done</span>
+    </li>
+    <li class="k-path__step k-path__step--now" aria-current="step">
+      <span class="k-path__dot" aria-hidden="true">2</span>
+      <span class="k-path__name">We set up your site</span>
+      <span class="k-path__state">Now</span>
+    </li>
+    <li class="k-path__step">
+      <span class="k-path__dot" aria-hidden="true">3</span>
+      <span class="k-path__name">Your team starts using it</span>
+      <span class="k-path__state">Pending</span>
+    </li>
+    <li class="k-path__step">
+      <span class="k-path__dot" aria-hidden="true">4</span>
+      <span class="k-path__name">We maintain it</span>
+      <span class="k-path__state">Pending</span>
+    </li>
+  </ol>
+  <ol class="k-timeline">
+    <li class="k-timeline__item">
+      <p class="k-timeline__when" data-edit-key="tl-1-when">Week one</p>
+      <h3 data-edit-key="tl-1-title">Setup and configuration</h3>
+      <p data-edit-key="tl-1-body">What happens in this step, who does it, and what it needs from the reader — two sentences at most.</p>
+    </li>
+    <li class="k-timeline__item">
+      <p class="k-timeline__when" data-edit-key="tl-2-when">Week two</p>
+      <h3 data-edit-key="tl-2-title">Review and adjust</h3>
+      <p data-edit-key="tl-2-body">What happens in this step, who does it, and what it needs from the reader — two sentences at most.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- Numbered rows: a process explained to a reader who is not in it. -->
+<section class="k-section--open" aria-labelledby="numsteps-h">
+  <h2 id="numsteps-h" data-edit-key="numsteps-title">How it works, numbered</h2>
+  <ol class="k-numsteps">
+    <li class="k-numsteps__item">
+      <span class="k-numsteps__num" aria-hidden="true">01</span>
+      <div><h3 data-edit-key="numstep-1-title">The first thing happens</h3>
+      <p data-edit-key="numstep-1-body">One line: what happens, and what it needs from the reader.</p></div>
+    </li>
+    <li class="k-numsteps__item">
+      <span class="k-numsteps__num" aria-hidden="true">02</span>
+      <div><h3 data-edit-key="numstep-2-title">Then the second thing</h3>
+      <p data-edit-key="numstep-2-body">One line again. A step that needs a paragraph is two steps.</p></div>
+    </li>
+  </ol>
+</section>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> sequences, in three shapes — the path tracker (a horizontal stepper showing where a person stands: Done / Now / Pending) the timeline (a vertical sequence of dated or ordered steps for processes and histories), and numbered rows (rules and filled number discs, for a process explained to a reader who is not standing in it).</p>
+    <p><strong>States:</strong> done (filled, tick) · now (action colour, ledged) · pending (outline) · mobile: the tracker turns vertical, the timeline is already vertical.</p>
+    <p><strong>Accessibility duties:</strong> state is text ("Done", "Now", "Pending"), never colour alone (WCAG 2.2: 1.4.1); the list is an ordered list so sequence survives without CSS (1.3.1); the current step is programmatically current (4.1.3 pattern via `aria-current`).</p>
+    <p>Full contract: <code>components/process-steps/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

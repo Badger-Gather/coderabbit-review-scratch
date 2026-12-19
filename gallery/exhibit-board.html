@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>exhibit-board — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/shot-frame/component.css">
+<link rel="stylesheet" href="../components/exhibit-board/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — exhibit-board</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- exhibit-board: a sunken board of pinned exhibits. Follows a
+     hero-field: the wrap's negative top margin pulls the board over
+     the field's lower edge. Every exhibit is a shot-frame; no screen
+     shown here repeats one the hero showed. Stand-ins are fixtures. -->
+<div class="k-board-wrap">
+  <div class="k-board">
+    <p class="k-board__note" data-edit-key="board-note">the evidence, pinned ↓</p>
+    <figure class="k-shot k-pin k-pin--l">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Crect width='640' height='480' fill='%23ffffff'/%3E%3Crect x='32' y='28' width='576' height='44' rx='8' fill='%23b60000'/%3E%3Crect x='32' y='92' width='576' height='160' rx='8' fill='%23f0eae0'/%3E%3Crect x='32' y='272' width='576' height='160' rx='8' fill='%23ddeee1'/%3E%3C/svg%3E" alt="Stand-in for a pinned exhibit: a full screen">
+      <figcaption class="k-shot__cap"><span class="k-shot__who" data-edit-key="board-1-who">Product</span> <span class="k-shot__what" data-edit-key="board-1-what">What this screen shows.</span> <span data-edit-key="board-1-status">Demonstration data.</span></figcaption>
+    </figure>
+    <figure class="k-shot k-pin k-pin--r">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Crect width='640' height='480' fill='%23ffffff'/%3E%3Crect x='32' y='28' width='576' height='44' rx='8' fill='%232c6e4e'/%3E%3Crect x='32' y='92' width='576' height='160' rx='8' fill='%23ffffff'/%3E%3Crect x='32' y='272' width='576' height='160' rx='8' fill='%23f0eae0'/%3E%3C/svg%3E" alt="Stand-in for a pinned exhibit: a form screen">
+      <figcaption class="k-shot__cap"><span class="k-shot__who" data-edit-key="board-2-who">Product</span> <span class="k-shot__what" data-edit-key="board-2-what">What this screen shows.</span> <span data-edit-key="board-2-status">Demonstration data.</span></figcaption>
+    </figure>
+    <figure class="k-shot k-pin k-pin--m">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Crect width='640' height='480' fill='%23ffffff'/%3E%3Crect x='32' y='28' width='576' height='44' rx='8' fill='%23304674'/%3E%3Crect x='32' y='92' width='576' height='160' rx='8' fill='%23dceaf3'/%3E%3Crect x='32' y='272' width='576' height='160' rx='8' fill='%23ffffff'/%3E%3C/svg%3E" alt="Stand-in for a pinned exhibit: a third screen">
+      <figcaption class="k-shot__cap"><span class="k-shot__who" data-edit-key="board-3-who">Product</span> <span class="k-shot__what" data-edit-key="board-3-what">What this screen shows.</span> <span data-edit-key="board-3-status">Demonstration data.</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> the evidence movement of a page — a sunken board of pinned exhibits that follows a hero-field, crosses its lower edge, and shows the screens the hero claimed, each one a screen the hero did not show.</p>
+    <p><strong>States:</strong> desktop pulled up over the field · mobile in flow (no pull-up; the note is the hinge) · exhibits stacked in one column.</p>
+    <p><strong>Accessibility duties:</strong> the board is a grouping, not an interactive object — exhibits keep shot-frame's duties (alt text, real captions, product named in words). The note is plain text; its arrow is decorative punctuation inside a text line, never the only wayfinding. Rotations are small and never applied to text the visitor must read at length — captions stay inside their frames, which rotate as objects, as they do in the products' own craft.</p>
+    <p>Full contract: <code>components/exhibit-board/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

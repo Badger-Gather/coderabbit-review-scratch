@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>document-centre — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/programme-panels/component.css">
+<link rel="stylesheet" href="../components/document-centre/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — document-centre</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- document-centre: a signed-in customer's own documents, shown as
+     the documents themselves — grouped panels of document cards, each
+     carrying the document's rendered first page, its title, what it
+     is, and its date and state; invoices as rows with number, period,
+     total, a status pill, a due line, and the pay action. The anatomy
+     is Badger Gather's customer document centre as redesigned on
+     9 December 2026 (grouped panels, cards with a first-page view,
+     invoice rows with status), generalised: the site supplies the
+     documents and invoices (its backend resolves them against the one
+     signed-in customer) and renders them in this markup; the kit
+     fixes the anatomy, the classes, and the states. -->
+<section class="k-section" aria-labelledby="dc-h">
+  <div class="k-dc__head">
+    <h2 id="dc-h"><span data-edit-key="dc-for">Documents for</span> <span>Elmwood Peer Support</span></h2>
+    <p><button class="k-btn k-btn--quiet" type="button" data-edit-key="dc-sign-out">Sign out</button></p>
+  </div>
+
+  <section class="k-panel k-panel--muted k-dc__group" aria-labelledby="dc-g1-h">
+    <h3 id="dc-g1-h" data-edit-key="dc-group-1-title">Subscription documents</h3>
+    <ul class="k-card-grid k-dc__list">
+      <li class="k-card k-dc__card">
+        <a class="k-dc__thumb" href="#doc-1"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 520'%3E%3Crect width='400' height='520' fill='%23ffffff'/%3E%3Crect x='36' y='36' width='328' height='30' fill='%23b60000'/%3E%3Crect x='36' y='92' width='328' height='14' fill='%23393737'/%3E%3Crect x='36' y='126' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='147' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='168' width='240' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='204' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='225' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='246' width='280' height='9' fill='%23c9c2b4'/%3E%3C/svg%3E" alt="First page of Memorandum of Understanding"></a>
+        <h4 class="k-dc__card-title"><a href="#doc-1" data-edit-key="dc-doc-1-title">Memorandum of Understanding</a></h4>
+        <p class="k-dc__card-detail" data-edit-key="dc-doc-1-detail">Your organization's agreement with Badger Gather.</p>
+        <p class="k-dc__card-meta"><span data-edit-key="dc-doc-1-date">4 December 2026</span> · <span data-edit-key="dc-doc-1-state">Sign-ready draft</span></p>
+        <p class="k-dc__card-actions">
+          <a class="k-btn" href="#doc-1" data-edit-key="dc-view">View</a>
+          <a class="k-btn k-btn--quiet" href="#doc-1" download data-edit-key="dc-download">Download</a>
+        </p>
+      </li>
+      <li class="k-card k-dc__card">
+        <a class="k-dc__thumb" href="#doc-2"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 520'%3E%3Crect width='400' height='520' fill='%23ffffff'/%3E%3Crect x='36' y='36' width='328' height='30' fill='%23b60000'/%3E%3Crect x='36' y='92' width='328' height='14' fill='%23393737'/%3E%3Crect x='36' y='126' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='147' width='200' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='190' width='328' height='60' fill='%23f0eae0'/%3E%3Crect x='36' y='272' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='293' width='260' height='9' fill='%23c9c2b4'/%3E%3C/svg%3E" alt="First page of Subscription Confirmation"></a>
+        <h4 class="k-dc__card-title"><a href="#doc-2" data-edit-key="dc-doc-2-title">Subscription Confirmation</a></h4>
+        <p class="k-dc__card-detail" data-edit-key="dc-doc-2-detail">Your selected plan and subscription terms.</p>
+        <p class="k-dc__card-meta"><span data-edit-key="dc-doc-2-date">4 December 2026</span> · <span data-edit-key="dc-doc-2-state">Sign-ready draft</span></p>
+        <p class="k-dc__card-actions">
+          <a class="k-btn" href="#doc-2">View</a>
+          <a class="k-btn k-btn--quiet" href="#doc-2" download>Download</a>
+        </p>
+      </li>
+      <li class="k-card k-dc__card">
+        <a class="k-dc__thumb" href="#doc-3"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 520'%3E%3Crect width='400' height='520' fill='%23ffffff'/%3E%3Crect x='36' y='36' width='260' height='26' fill='%23393737'/%3E%3Crect x='36' y='88' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='109' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='146' width='328' height='110' fill='%23f0eae0'/%3E%3Crect x='36' y='278' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='299' width='220' height='9' fill='%23c9c2b4'/%3E%3C/svg%3E" alt="First page of Quote"></a>
+        <h4 class="k-dc__card-title"><a href="#doc-3" data-edit-key="dc-doc-3-title">Quote</a></h4>
+        <p class="k-dc__card-detail" data-edit-key="dc-doc-3-detail">Your personalized pricing and selected products.</p>
+        <p class="k-dc__card-meta"><span data-edit-key="dc-doc-3-date">4 December 2026</span> · <span data-edit-key="dc-doc-3-state">Approved wording</span></p>
+        <p class="k-dc__card-actions">
+          <a class="k-btn" href="#doc-3">View</a>
+          <a class="k-btn k-btn--quiet" href="#doc-3" download>Download</a>
+        </p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="k-panel k-panel--muted k-dc__group" aria-labelledby="dc-g2-h">
+    <h3 id="dc-g2-h" data-edit-key="dc-group-2-title">Invoices</h3>
+    <p class="k-dc__lede" data-edit-key="dc-invoices-lede">View and download your invoices or share a payment link for an outstanding balance.</p>
+    <ul class="k-dc__invoices">
+      <li class="k-dc__invoice">
+        <a class="k-dc__invoice-thumb" href="#inv-1"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 520'%3E%3Crect width='400' height='520' fill='%23ffffff'/%3E%3Crect x='36' y='36' width='180' height='24' fill='%23b60000'/%3E%3Crect x='36' y='86' width='328' height='12' fill='%23393737'/%3E%3Crect x='36' y='120' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='141' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='184' width='328' height='80' fill='%23f0eae0'/%3E%3C/svg%3E" alt="First page of invoice BG-2027-0001"></a>
+        <div class="k-dc__invoice-main">
+          <p class="k-dc__invoice-line">
+            <span class="k-dc__invoice-number">BG-2027-0001</span>
+            <span class="k-dc__invoice-period">1–31 January 2027</span>
+            <span class="k-dc__invoice-total">$375.00</span>
+            <span class="k-dc__pill k-dc__pill--open" data-edit-key="dc-status-open">Unpaid</span>
+          </p>
+          <p class="k-dc__invoice-due"><span data-edit-key="dc-due">Due</span> 31 January 2027</p>
+          <p class="k-dc__invoice-pay"><a class="k-btn" href="#pay-1" data-edit-key="dc-pay">Pay</a></p>
+        </div>
+        <p class="k-dc__invoice-actions">
+          <a class="k-btn" href="#inv-1">View</a>
+          <a class="k-btn k-btn--quiet" href="#inv-1" download>Download</a>
+        </p>
+      </li>
+      <li class="k-dc__invoice">
+        <a class="k-dc__invoice-thumb" href="#inv-2"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 520'%3E%3Crect width='400' height='520' fill='%23ffffff'/%3E%3Crect x='36' y='36' width='180' height='24' fill='%23b60000'/%3E%3Crect x='36' y='86' width='328' height='12' fill='%23393737'/%3E%3Crect x='36' y='120' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='141' width='328' height='9' fill='%23c9c2b4'/%3E%3Crect x='36' y='184' width='328' height='80' fill='%23f0eae0'/%3E%3C/svg%3E" alt="First page of invoice BG-2026-0012"></a>
+        <div class="k-dc__invoice-main">
+          <p class="k-dc__invoice-line">
+            <span class="k-dc__invoice-number">BG-2026-0012</span>
+            <span class="k-dc__invoice-period">1–31 December 2026</span>
+            <span class="k-dc__invoice-total">$375.00</span>
+            <span class="k-dc__pill k-dc__pill--paid" data-edit-key="dc-status-paid">Paid</span>
+          </p>
+        </div>
+        <p class="k-dc__invoice-actions">
+          <a class="k-btn" href="#inv-2">View</a>
+          <a class="k-btn k-btn--quiet" href="#inv-2" download>Download</a>
+        </p>
+      </li>
+    </ul>
+  </section>
+</section>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> a signed-in customer's own documents, presented as the documents themselves — grouped panels of document cards, each carrying the document's rendered first page, its title, what it is, and its date and state; and invoices as rows with number, period, total, a status pill, a due line, and the pay action. For the surface a customer reaches after sign-in to find their agreement, confirmation, quote, policies, and invoices.</p>
+    <p><strong>States:</strong> groups present or absent (a customer with no invoices gets no Invoices group — never an empty panel) · invoice unpaid (pill, due line, Pay action) · invoice paid (pill only) · a group of one card (keeps its measure) · phone width (rows wrap, a row's actions stay on one line).</p>
+    <p><strong>Accessibility duties:</strong> each group is a labelled region (`aria-labelledby` on its heading); the thumbnail link and the title link name the document (the image's alt names it as the document's first page — WCAG 2.2: 1.1.1); status is stated in words in the pill, never colour alone (1.4.1); View opens the document itself, Download is the secondary action, and both are real links reachable by keyboard (2.1.1).</p>
+    <p>Full contract: <code>components/document-centre/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

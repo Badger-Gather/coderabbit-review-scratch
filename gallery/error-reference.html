@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>error-reference — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/error-reference/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — error-reference</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- error-reference: the last line of an error — the E-number naming
+     the type, and (only where the occurrence was logged) the incident
+     code that finds it. The label is editable text; the reference is
+     generated data, joined by component.js at render time. -->
+<div class="k-error-box" role="alert">
+  <p data-edit-key="error-example-message">That sign-in did not work. Check the email address and try again.</p>
+  <p class="k-error-reference" data-error-reference data-error-number="E101" data-error-incident="4T7A-DYQ2">Reference: E101 · 4T7A-DYQ2</p>
+</div>
+<div class="k-error-box" role="alert">
+  <p data-edit-key="error-example-client-message">This form is not filled in yet. Add the missing lines and send it again.</p>
+  <p class="k-error-reference" data-error-reference data-error-number="E401">Reference: E401</p>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> the two-part error reference as working code — every error message ends with `Reference: E### · XXXX-XXXX`, where the E-number names the type of error and the incident code finds that one occurrence in the logs.</p>
+    <p><strong>States:</strong> full form (E-number + incident) · client-only form (E-number alone).</p>
+    <p><strong>Accessibility duties:</strong> plain text in reading order at the end of the error, part of the announced error text, never conveyed by colour or position alone.</p>
+    <p>Full contract: <code>components/error-reference/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+<script src="../components/error-reference/component.js"></script>
+</body>
+</html>

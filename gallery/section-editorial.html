@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>section-editorial — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/section-editorial/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — section-editorial</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- section-editorial: long-form reading on the paper — the About
+     page, the history, the explanation. Editorial composition
+     (.k-prose), a pull quote, and a fact box that floats beside the
+     text. Open section: no panel. -->
+<section class="k-section--open" aria-labelledby="ed-h">
+  <div class="k-prose">
+    <h2 id="ed-h" data-edit-key="ed-title">The story, told at reading pace</h2>
+    <p data-edit-key="ed-lede">The first paragraph is the lede: it carries the point of the whole section, so a reader who stops here still knows the essential fact.</p>
+    <aside class="k-factbox" aria-label="Key facts">
+      <h3 data-edit-key="ed-facts-title">Key facts</h3>
+      <dl>
+        <div><dt>Founded</dt><dd>2019</dd></div>
+        <div><dt>Members</dt><dd>64 singers</dd></div>
+        <div><dt>Meets</dt><dd>Tuesdays, 7 pm</dd></div>
+      </dl>
+    </aside>
+    <p>Body paragraphs follow at the editorial measure — about sixty-five characters a line — with headings that sit close to the text they introduce. Nothing here is inside a card; the paper and the measure do the work.</p>
+    <blockquote class="k-pullquote">
+      <p>“A short quotation, set large, that earns its size by saying the thing the section is about.”</p>
+      <cite>— The person who said it, their role</cite>
+    </blockquote>
+    <p>A closing paragraph returns to fact: what happens next, who to contact, where the detail lives. Editorial pages end with a door, not a full stop.</p>
+    <p><a class="k-link" href="#next">Where to go next</a></p>
+  </div>
+</section>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> long-form reading pages — About, history, programme stories, explanations — composed as editorial text on the paper: a lede, measured paragraphs, a floating fact box, and a pull quote. This is the layout that keeps a text page from becoming a document pasted into a panel.</p>
+    <p><strong>States:</strong> default · mobile (fact box un-floats and sits above the text).</p>
+    <p><strong>Accessibility duties:</strong> reading measure stays near 65 characters (WCAG 2.2: 1.4.8 is AAA, adopted here as craft); the fact box is an `aside` with a label, and its facts also appear in the text flow where they are load-bearing (1.3.1); quotations use `blockquote` + `cite`.</p>
+    <p>Full contract: <code>components/section-editorial/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

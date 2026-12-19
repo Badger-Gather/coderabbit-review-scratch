@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cta-band — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/programme-panels/component.css">
+<link rel="stylesheet" href="../components/section-shell/component.css">
+<link rel="stylesheet" href="../components/cta-band/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — cta-band</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- cta-band: the page's closing ask, in three registers.
+     Panel: the ordinary close. Deep band: the page's one big ask.
+     Split: the ask beside the reassurance facts (cost, commitment,
+     who to contact) — facts, not adjectives. -->
+<section class="k-section k-cta" aria-labelledby="cta-h">
+  <div class="k-cta__words">
+    <h2 id="cta-h" data-edit-key="cta-title">Ready when you are</h2>
+    <p data-edit-key="cta-body">One sentence: what happens when the reader acts, and what it commits them to — nothing, where that is true.</p>
+  </div>
+  <p class="k-cta__actions"><a class="k-btn" href="#act">Take the action</a></p>
+</section>
+<div class="k-band k-band--deep">
+  <div class="k-band__inner k-cta k-cta--band">
+    <div class="k-cta__words">
+      <h2 data-edit-key="cta-band-title">The one big ask, on a band</h2>
+      <p data-edit-key="cta-band-body">Reserved for the page's main conversion. Everything else closes in a panel.</p>
+    </div>
+    <p class="k-cta__actions"><a class="k-btn" href="#act">Take the action</a></p>
+  </div>
+</div>
+
+<!-- Sunken register: the close in the board's material. -->
+<section class="k-section k-cta k-cta--sunken" aria-labelledby="cta-sunken-h">
+  <div class="k-cta__words">
+    <h2 id="cta-sunken-h" data-edit-key="cta-sunken-title">The close, in the board's material</h2>
+    <p data-edit-key="cta-sunken-body">For pages whose evidence sat on the exhibit-board: the ask ends in the same sunken material.</p>
+  </div>
+  <p class="k-cta__actions"><a class="k-btn" href="#act">Take the action</a></p>
+</section>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> the closing ask of a page — a heading, one sentence about what acting commits the reader to, and the action. Three registers: the panel close (ordinary), the deep band (the page's one main conversion), and the sunken panel (the board's material, for pages whose evidence sat on the exhibit-board).</p>
+    <p><strong>States:</strong> panel · sunken panel · deep band · mobile stacked (action below the words).</p>
+    <p><strong>Accessibility duties:</strong> the action is a real link or button with a label that names the action out of context (WCAG 2.2: 2.4.4); on the deep band the button keeps its ink edge and ledge so it stays visible against the deep ground (1.4.11).</p>
+    <p>Full contract: <code>components/cta-band/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

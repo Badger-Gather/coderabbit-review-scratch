@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>motion-overlay — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/motion-overlay/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — motion-overlay</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- motion-overlay: menu, popover, and dialog surfaces enter from their
+     trigger (scale + fade) and exit back toward it, ~20% shorter.
+     Every user-visible text — aria-labels included — carries a
+     data-edit-key (edit layer). -->
+<div class="k-motion-demo">
+  <button class="k-btn k-btn--secondary" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="motion-menu-example" data-motion-toggle="motion-menu-example" data-edit-key="motion-overlay.menu-trigger">Open menu</button>
+  <button class="k-btn k-btn--secondary" type="button" aria-expanded="false" aria-controls="motion-popover-example" data-motion-toggle="motion-popover-example" data-edit-key="motion-overlay.popover-trigger">Open popover</button>
+  <button class="k-btn k-btn--secondary" type="button" data-motion-open="motion-dialog-example" data-edit-key="motion-overlay.dialog-trigger">Open dialog</button>
+
+  <div class="k-motion-surface k-motion-pop k-motion-pop--menu" id="motion-menu-example" role="menu" aria-label="Example menu" data-edit-key="motion-overlay.menu-label" hidden>
+    <ul class="k-motion-menu">
+      <li><button type="button" role="menuitem" data-motion-close data-edit-key="motion-overlay.menu-item-1">First item</button></li>
+      <li><button type="button" role="menuitem" data-motion-close data-edit-key="motion-overlay.menu-item-2">Second item</button></li>
+      <li><button type="button" role="menuitem" data-motion-close data-edit-key="motion-overlay.menu-item-3">Third item</button></li>
+    </ul>
+  </div>
+
+  <div class="k-motion-surface k-motion-pop" id="motion-popover-example" role="dialog" aria-label="Example popover" data-edit-key="motion-overlay.popover-label" hidden>
+    <p data-edit-key="motion-overlay.popover-text">This popover grew from its trigger and will exit back toward it.</p>
+    <button class="k-btn k-btn--quiet" type="button" data-motion-close data-edit-key="motion-overlay.popover-close">Close popover</button>
+  </div>
+</div>
+
+<dialog class="k-motion-dialog k-motion-pop k-motion-pop--dialog" id="motion-dialog-example" aria-labelledby="motion-dialog-example-h">
+  <h2 id="motion-dialog-example-h" data-edit-key="motion-overlay.dialog-title">Example dialog</h2>
+  <p data-edit-key="motion-overlay.dialog-text">The dialog enters from its trigger. Its start scale is the held token, awaiting a ruling.</p>
+  <p class="k-motion-dialog__actions">
+    <button class="k-btn k-btn--quiet" type="button" data-motion-close data-edit-key="motion-overlay.dialog-close">Close dialog</button>
+  </p>
+</dialog>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> the shared entrance+exit motion for menus, popovers, and dialogs — a surface grows from its trigger (scale + fade, ease-out) and exits back toward the trigger about 20% shorter, so everyday UI stops appearing and vanishing instantly.</p>
+    <p><strong>States:</strong> closed · entering (from the trigger) · open · exiting (toward the trigger, pointer-events off) · reduced-motion: instant, no scale, same states and text.</p>
+    <p><strong>Accessibility duties:</strong> motion is transform/opacity only; reduced-motion form is complete (0ms durations/tooltip delays, scale 1, press neutralized; animations removed). Focus behaviour is unchanged from the surface's own contract — a native `<dialog>` keeps `showModal` containment, its top-layer stacking, and focus return; this primitive changes no dialog stacking behaviour. WCAG 2.2: 2.3.3, 4.1.2.</p>
+    <p>Full contract: <code>components/motion-overlay/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+<script src="../components/motion-overlay/component.js"></script>
+</body>
+</html>

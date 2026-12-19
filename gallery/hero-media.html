@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hero-media — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/hero-media/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — hero-media</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- hero-media: image-led page openings.
+     Variant A (split): words left, a collage of circular-cropped
+     photographs right — Public's homepage hero, generalised. Circular
+     crops are that product's own treatment, chosen per site in its
+     art-direction brief, not a kit default for every site. Every image
+     is a real photograph with alt text; drawn stand-ins are not offered
+     (docs/ANTI-PATTERNS.md AP-09).
+     Variant B (band): a deep band with the display heading set large —
+     for institutional and poster-voice pages.
+     Variant C (shot): words beside one framed screenshot of the real
+     product — the opening for software (AP-10). -->
+<section class="k-hero-media">
+  <div class="k-hero-media__words">
+    <h1 data-edit-key="hero-title">The page's one main heading</h1>
+    <p class="k-hero__lede" data-edit-key="hero-lede">One or two sentences that say what this organisation does and who it serves.</p>
+    <p class="k-hero__actions">
+      <a class="k-btn" href="#start">Primary action</a>
+      <a class="k-btn k-btn--secondary" href="#more">Secondary action</a>
+    </p>
+  </div>
+  <div class="k-hero-media__collage" aria-hidden="false">
+    <img class="k-hero-media__photo k-hero-media__photo--a" src="../assets/media/choir/choir-rehearsal-01.jpg" alt="A choir singing: singers with music folders, the conductor at the front">
+    <img class="k-hero-media__photo k-hero-media__photo--b" src="../assets/media/choir/choir-performance-01.jpg" alt="">
+    <img class="k-hero-media__photo k-hero-media__photo--c" src="../assets/media/choir/section-rehearsal-01.jpg" alt="">
+  </div>
+</section>
+<section class="k-hero-band">
+  <div class="k-hero-band__inner">
+    <h1 data-edit-key="band-title">A heading set as a poster</h1>
+    <p data-edit-key="band-lede">The band hero is for pages whose job is to state one thing plainly — a service, a place, a deadline.</p>
+    <p class="k-hero__actions"><a class="k-btn" href="#start">Primary action</a></p>
+  </div>
+</section>
+<section class="k-hero-media k-hero-media--shot">
+  <div class="k-hero-media__words">
+    <h1 data-edit-key="shot-title">The page's one main heading, beside the product</h1>
+    <p class="k-hero__lede" data-edit-key="shot-lede">For a software product, the interface is the imagery: one framed screenshot of the real thing, captioned with what it shows.</p>
+    <p class="k-hero__actions">
+      <a class="k-btn" href="#start">Primary action</a>
+    </p>
+  </div>
+  <figure class="k-hero-media__frame">
+    <img src="../assets/media/products/connect-member-home-crop.png" alt="The product's home screen, as a signed-in member sees it">
+    <figcaption data-edit-key="shot-caption">What a member sees after signing in. Demonstration data only.</figcaption>
+  </figure>
+</section>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> image-led page openings, in three layouts — the split hero (words beside a collage of circular-cropped photographs; that crop treatment is Public's own, chosen per site, not a universal default), the band hero (a deep full-bleed band carrying one large display heading and one action), and the screenshot hero (words beside one framed screenshot of the real product — the default opening for software, docs/ANTI-PATTERNS.md AP-10). Use hero-panel instead when the opening is text-only or must be contained. No variant carries an eyebrow pill (AP-01); drawn stand-in images are not offered (AP-09) — a hero that has no real image to show should be a typography-led hero-panel, not a decorated one.</p>
+    <p><strong>States:</strong> split · band · mobile stacked (collage below the words, smaller).</p>
+    <p><strong>Accessibility duties:</strong> text never sits on an image (WCAG 2.2: 1.4.3 cannot be verified over photography); the collage must not be the only carrier of information (1.4.1); decorative images are hidden from assistive technology with empty alt text, not omitted alt (1.1.1).</p>
+    <p>Full contract: <code>components/hero-media/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

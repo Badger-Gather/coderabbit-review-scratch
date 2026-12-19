@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sub-nav — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/sub-nav/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — sub-nav</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- sub-nav: contextual navigation inside a section of a site — the
+     second level. Two shapes: the pill row (Connect's unit sub-nav)
+     for a handful of siblings, and the rail (a vertical list in a
+     panel) for a deep section. The current page is filled, and named
+     by aria-current. -->
+<nav class="k-subnav" aria-label="In this section">
+  <ul class="k-subnav__list">
+    <li><a class="k-subnav__link" href="#one" aria-current="page">First page</a></li>
+    <li><a class="k-subnav__link" href="#two">Second page</a></li>
+    <li><a class="k-subnav__link" href="#three">Third page</a></li>
+    <li><a class="k-subnav__link" href="#four">Fourth page</a></li>
+  </ul>
+</nav>
+<div class="k-subrail">
+  <nav class="k-subrail__nav" aria-label="In this section">
+    <h2 class="k-subrail__title">Section name</h2>
+    <ul>
+      <li><a href="#one" aria-current="page">First page</a></li>
+      <li><a href="#two">Second page</a></li>
+      <li><a href="#three">Third page</a></li>
+    </ul>
+  </nav>
+  <div class="k-subrail__main">
+    <p>The page's own content sits beside the rail. On mobile the rail becomes a horizontal scroll row above the content.</p>
+  </div>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> navigation inside one section of a site — the second level a reader needs once a site outgrows its top bar. Two shapes: the pill row for up to about six siblings, and the rail for a deep section with many pages.</p>
+    <p><strong>States:</strong> default · current (filled pill / tinted rail row) · mobile: pills wrap; the rail becomes a wrap row above the content.</p>
+    <p><strong>Accessibility duties:</strong> a labelled `nav` landmark per sub-nav (WCAG 2.2: 2.4.6); consistent identification — the same label in top bar, sub-nav, and page heading (3.2.4, and STYLE-GUIDE N1); targets meet the 44px house rule.</p>
+    <p>Full contract: <code>components/sub-nav/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

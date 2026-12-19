@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>team-directory — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/team-directory/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — team-directory</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- team-directory: the people, as cards — portrait (or initials in a
+     circle, the products' fallback), name, role, one line, and the
+     contact route. Connect's People directory, made public-sized. -->
+<section class="k-section" aria-labelledby="team-h">
+  <h2 id="team-h" data-edit-key="team-title">Who to contact</h2>
+  <div class="k-team">
+    <article class="k-person">
+      <span class="k-person__avatar" aria-hidden="true">AR</span>
+      <h3 data-edit-key="person-1-name">Alex Rivera</h3>
+      <p class="k-person__role" data-edit-key="person-1-role">Director</p>
+      <p data-edit-key="person-1-line">Ask Alex about joining, concerts, and anything you are not sure who to ask.</p>
+      <p><a class="k-link" href="mailto:hello@example.org">Email the Director</a></p>
+    </article>
+    <article class="k-person">
+      <span class="k-person__avatar" aria-hidden="true">JM</span>
+      <h3 data-edit-key="person-2-name">Jordan Meyer</h3>
+      <p class="k-person__role" data-edit-key="person-2-role">Membership Coordinator</p>
+      <p data-edit-key="person-2-line">Ask Jordan about rehearsals, attendance, and dues.</p>
+      <p><a class="k-link" href="mailto:hello@example.org">Email the Membership Coordinator</a></p>
+    </article>
+    <article class="k-person">
+      <span class="k-person__avatar" aria-hidden="true">SK</span>
+      <h3 data-edit-key="person-3-name">Sam Kim</h3>
+      <p class="k-person__role" data-edit-key="person-3-role">Treasurer</p>
+      <p data-edit-key="person-3-line">Ask Sam about payments, receipts, and the budget.</p>
+      <p><a class="k-link" href="mailto:hello@example.org">Email the Treasurer</a></p>
+    </article>
+  </div>
+</section>
+
+<!-- The list form: rows grouped under a heading that names the role, so
+     no row repeats the role as a label. The role's colour is a
+     transparent tint behind the photo only (Treatment 8) — it stops
+     where the photo stops and never reaches the name. -->
+<section class="k-section" aria-labelledby="team-list-h">
+  <h2 id="team-list-h" data-edit-key="team-list-title">Directors</h2>
+  <ul class="k-people-list">
+    <li class="k-person-row k-person-row--accent-1">
+      <span class="k-person-row__photo" aria-hidden="true">AR</span>
+      <div>
+        <h3 data-edit-key="list-person-1-name">Alex Rivera</h3>
+        <p data-edit-key="list-person-1-line">Ask Alex about joining, concerts, and anything you are not sure who to ask.</p>
+      </div>
+      <p class="k-person-row__contact"><a class="k-link" href="mailto:hello@example.org">Email the Director</a></p>
+    </li>
+    <li class="k-person-row k-person-row--accent-2">
+      <span class="k-person-row__photo" aria-hidden="true">JM</span>
+      <div>
+        <h3 data-edit-key="list-person-2-name">Jordan Meyer</h3>
+        <p data-edit-key="list-person-2-line">Ask Jordan about rehearsals, attendance, and dues.</p>
+      </div>
+      <p class="k-person-row__contact"><a class="k-link" href="mailto:hello@example.org">Email the Membership Coordinator</a></p>
+    </li>
+  </ul>
+</section>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> the people a reader may need — leaders, coordinators, contacts — as cards with a portrait or initials, a role, one line saying what to ask them about, and the contact route.</p>
+    <p><strong>States:</strong> default · with portrait · initials fallback.</p>
+    <p><strong>Accessibility duties:</strong> portraits of named people carry alt text with the person's name, or empty alt where the adjacent heading already names them (WCAG 2.2: 1.1.1); the contact link names the role, so it reads out of context (2.4.4).</p>
+    <p>Full contract: <code>components/team-directory/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

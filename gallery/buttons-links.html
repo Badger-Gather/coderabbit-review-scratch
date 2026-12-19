@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>buttons-links — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — buttons-links</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- buttons-links: variants and states -->
+<button class="k-btn" type="button">Primary action</button>
+<button class="k-btn k-btn--secondary" type="button">Secondary action</button>
+<button class="k-btn k-btn--quiet" type="button">Quiet action</button>
+<button class="k-btn" type="button" disabled>Disabled</button>
+<button class="k-btn k-btn--loading" type="button" aria-busy="true">Saving…</button>
+<a class="k-btn" href="#example">Link as button</a>
+<p>Body text with an <a class="k-link" href="#example">inline link</a> inside it.</p>
+
+<!-- On-field variants, shown on a deep field as they are used. -->
+<div style="background: var(--color-action); padding: var(--space-4); border-radius: var(--radius-300); margin-top: var(--space-4)">
+  <button class="k-btn k-btn--cream" type="button">Primary on a field</button>
+  <button class="k-btn k-btn--outline-cream" type="button">Secondary on a field</button>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> the one button and link treatment for every kit site. A plain unstyled link is a fault (L-06); a control whose label hides its job is a fault (L-07 — wizard buttons read "Start Wizard: ‹name›", see wizard-shell).</p>
+    <p><strong>States:</strong> default · hover · `:focus-visible` (3px focus-token outline) · active · disabled (`disabled` attribute, 55% opacity, no pointer action) · loading (`.k-btn--loading` + `aria-busy="true"`, spinner suppressed under reduced motion).</p>
+    <p><strong>Accessibility duties:</strong> minimum target 44px (`--target-min`); focus always visible; loading state announced via `aria-busy`; disabled buttons use the native attribute, never colour alone. WCAG 2.2: 2.4.7, 2.5.8, 1.4.1.</p>
+    <p>Full contract: <code>components/buttons-links/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>
