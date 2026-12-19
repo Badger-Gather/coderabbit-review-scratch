@@ -1,0 +1,42 @@
+{
+  "accessibilityTarget": "WCAG 2.2 AA",
+  "adminFeatures": [],
+  "audience": "Students who want to write to a trained peer supporter, and the coordinators who run the service.",
+  "auth": "none",
+  "components": [
+    "header-nav",
+    "mobile-nav",
+    "footer",
+    "hero-panel",
+    "programme-panels",
+    "segmented-control",
+    "wizard-shell",
+    "empty-state"
+  ],
+  "contactEmail": "hello@badgerspill.example",
+  "deployment": "netlify",
+  "editingTier": 1,
+  "integrations": [],
+  "legalEntity": "Badger SPILL",
+  "name": "Badger SPILL",
+  "navigation": [
+    {
+      "href": "product.html",
+      "label": "How It Works"
+    },
+    {
+      "href": "product.html",
+      "label": "Confidentiality"
+    },
+    {
+      "href": "product.html",
+      "label": "Get Involved"
+    }
+  ],
+  "pages": [
+    "product"
+  ],
+  "purpose": "A product page for Badger SPILL, the confidential written peer-support platform — rendered in the kit's SPILL-derived theme to prove the theme layer carries a real product identity.",
+  "slug": "spill-demo",
+  "theme": "spill"
+}

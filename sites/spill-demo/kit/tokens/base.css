@@ -1,0 +1,16 @@
+/* base — the minimal page reset every kit site loads after tokens.css.
+   Components are written against this; without it the browser's default
+   body margin and content-box sizing show through.
+   The page ground is paper, not a flat fill (CHARACTER.md R1): the cream
+   token carries Connect's dot-grid texture over it. */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image: var(--texture-page);
+  background-size: var(--texture-page-size);
+  background-position: var(--texture-page-pos);
+  font: var(--text-300)/var(--leading-body) var(--font-body);
+}
+img, svg { max-width: 100%; height: auto; }
+main { display: block; }

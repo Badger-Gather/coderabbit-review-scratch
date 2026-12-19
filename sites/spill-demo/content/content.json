@@ -1,0 +1,17 @@
+{
+  "_about": "Tier 1 content source: the single home for this site's editable text. Keys match data-edit-key attributes in the pages. See the kit's editing/ guide.",
+  "values": {
+    "site-name": "Badger SPILL",
+    "product-eyebrow": "Product",
+    "product-title": "Product name",
+    "product-lede": "One sentence: what this product does, verified against the product itself.",
+    "product-features-title": "What it does",
+    "product-features-body": "Feature list drawn from the product as it exists today. Screenshots come from the product's demonstration environment, with demonstration data only.",
+    "product-start-title": "Getting it",
+    "product-start-body": "How an organisation gets this product, in plain terms.",
+    "footer-brand": "Badger SPILL",
+    "footer-line": "A product page for Badger SPILL, the confidential written peer-support platform — rendered in the kit's SPILL-derived theme to prove the theme layer carries a real product identity.",
+    "footer-year": "2026",
+    "footer-entity": "Badger SPILL"
+  }
+}

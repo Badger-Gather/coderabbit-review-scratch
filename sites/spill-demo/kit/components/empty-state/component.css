@@ -1,0 +1,11 @@
+/* empty-state — SPILL's illustrated queue empty state and Connect's
+   designed Events empty state are the models: emptiness is a state
+   that gets designed, not an absence of design. */
+.k-empty {
+  /* SPILL's crisis card draws its boundary dashed in the ink — the kit's
+     empty state borrows the same hand */
+  border: var(--border-200) dashed var(--color-edge); border-radius: var(--radius-300);
+  background: var(--color-surface-muted); padding: var(--space-6) var(--space-4); text-align: center;
+}
+.k-empty h2 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-2); }
+.k-empty p { margin: 0 auto var(--space-3); max-width: var(--measure-text); line-height: var(--leading-body); }

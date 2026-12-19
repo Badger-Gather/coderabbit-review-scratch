@@ -1,0 +1,15 @@
+/* tabs — segmented control treatment from the products (SPILL portal
+   stage tabs; Connect Events List/Month). */
+/* the products' segmented treatment is a pill group in an ink edge with the
+   selected segment FILLED (SPILL's portal stage tabs) — not an underline */
+.k-tabs [role="tablist"] { display: inline-flex; gap: var(--space-1); background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-pill); padding: var(--space-1); }
+.k-tab {
+  min-height: var(--target-min); padding: var(--space-2) var(--space-3);
+  font: 700 var(--text-300)/1.2 var(--font-body); color: var(--color-text);
+  background: transparent; border: none; border-radius: var(--radius-pill); cursor: pointer;
+}
+.k-tab:hover { color: var(--color-action); }
+.k-tab[aria-selected="true"] { color: var(--color-on-action); background: var(--color-action); }
+.k-tab:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.k-tabpanel { padding: var(--space-4) var(--space-2); }
+.k-tabpanel:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
