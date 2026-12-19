@@ -1,0 +1,241 @@
+@import url("fonts.css");
+/* badger-gather-kit — design tokens (character v1.1)
+   Three layers, in order:
+     1. PRIMITIVES  — raw palettes and scales. Named by what they are.
+                      Components must NEVER reference these directly.
+     2. SEMANTICS   — what components consume (--color-text, --space-* …).
+     3. THEME       — light is the default. Dark is an explicit visitor
+                      choice: [data-theme="dark"] on <html>. A site's own
+                      branding lives in its theme file (tokens/themes/),
+                      which re-points the semantic layer (and, per
+                      CHARACTER.md R9, may also re-point the display/body
+                      faces, radius scale, edge width and ledge colour).
+   The values are the products' own — Connect, Public and SPILL, quoted
+   and sourced in CHARACTER.md at the repo root. Rule: a value that fits
+   no category below is a design discussion, not a new token. Enforced
+   (report-only) by check-token-discipline.mjs. */
+
+/* ============ LAYER 1 — PRIMITIVES ============ */
+:root {
+  /* The family palette — Badger red, cream paper, charcoal ink.
+     Connect tokens.css (30 Nov 2026): --red #B60000, --cream #FAF7F2,
+     --charcoal #393737. Public brand v1.0 agrees on red and ink. */
+  --palette-red-700: #b60000;
+  --palette-red-900: #8f0000;
+  --palette-red-100: #fadeda;
+  --palette-cream-50:  #faf7f2;  /* the page ground */
+  --palette-cream-100: #f2ebe1;  /* Public's ground; SPILL's --bg */
+  --palette-cream-200: #f0eae0;  /* sunken / muted surface */
+  --palette-cream-300: #e8e0d4;  /* soft line on cream */
+  --palette-khaki-500: #cdbba2;  /* rule-strong: the ledge under paper notes */
+  --palette-ink-900: #393737;    /* charcoal — text AND structural edge */
+  --palette-ink-700: #4a4644;
+  --palette-ink-500: #5c5755;
+  --palette-field:   #6e6763;    /* Public's field border */
+  --palette-white:   #ffffff;
+  --palette-black:   #000000;
+
+  /* SPILL's slate family (badger-spill base.css, via Public's tokens) */
+  --palette-slate-900: #2a374b;  /* SPILL ink */
+  --palette-slate-500: #778093;  /* SPILL input border */
+  --palette-milk-500:  #7aaac6;  /* SPILL primary */
+  --palette-milk-700:  #336a8c;  /* milk deepened until words pass AA */
+  --palette-milk-100:  #e4eef4;
+  --palette-pink-500:  #e6a0ca;  /* SPILL accent */
+  --palette-pink-50:   #fdf1f6;  /* SPILL crisis tint */
+
+  /* Programme pairs — deep shade + tint (Public's rainbow; Connect's
+     ownership colours agree). Colour is a programme, never decoration. */
+  --palette-peer-700:      #346b4f;  --palette-peer-100:      #ddeee1;
+  --palette-craft-700:     #4f4f7d;  --palette-craft-100:     #e8e8f5;
+  --palette-workshops-700:#304674;  --palette-workshops-100:#dceaf3;
+
+  /* Status — Connect's measured set (ink on tint, never colour alone) */
+  --palette-danger-700: #b1380b;  --palette-danger-100: #fdf3f3;
+  --palette-ok-700:     #2c5b42;  --palette-ok-100:     #f5faf7;
+  --palette-warn-700:   #8a5a00;  --palette-warn-100:   #fffaf0;
+  --palette-info-700:   #1f5e86;  --palette-info-100:   #edf4f9;
+
+  /* Legacy ramps kept for the dark theme and older callers */
+  --palette-navy-900: #10233b;
+  --palette-navy-700: #16283f;
+  --palette-navy-500: #2e4a6b;
+  --palette-navy-100: #d9e2ee;
+  --palette-navy-50:  #eef2f7;
+  --palette-gold-700: #8a6100;   /* Connect's engineering gold, deepened to pass */
+  --palette-gold-100: #f5ead2;
+  --palette-green-700: #0b7a43;
+  --palette-green-600: #0e8a4d;
+  --palette-green-100: #d9efe2;
+  --palette-plum-700: #6d2a52;
+  --palette-plum-100: #f0dcea;
+  --palette-blue-700: #1d4ed8;
+
+  /* Type — the products' faces, self-hosted (fonts.css).
+     Display is a voice, never a neutral sans (CHARACTER.md R4). */
+  --font-display: "Baloo 2", "Montserrat", sans-serif;
+  --font-body: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --font-note: "Caveat", cursive;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-100: 0.8125rem;  /* 13px — labels, chips, captions ONLY; never body copy */
+  --text-200: 0.9375rem;  /* 15px — supporting text, table cells, card meta */
+  --text-300: 1rem;       /* 16px — body floor */
+  --text-400: 1.1875rem;  /* 19px — ledes, panel introductions */
+  --text-450: 1.3125rem;  /* 21px — editorial lede, pull quotes */
+  --text-500: 1.5rem;     /* 24px — card headings, step titles */
+  --text-600: 2rem;       /* 32px — section headings */
+  --text-700: 2.75rem;    /* 44px — page headings */
+  --text-800: clamp(2.5rem, 1.6rem + 4vw, 4rem); /* hero display (Public's h1 scale) */
+  --leading-tight: 1.15;
+  --leading-display: 0.98; /* Baloo 2 / poster headings sit tight */
+  --leading-snug: 1.3;     /* card text, nav, operational lists */
+  --leading-body: 1.55;
+  --leading-relaxed: 1.7;  /* editorial long-form */
+
+  /* Spacing — 8px scale. Use these; off-scale values fail the token check. */
+  --space-0: 0;
+  --space-1: 0.25rem;  /* 4  — inside-component micro gaps only */
+  --space-2: 0.5rem;   /* 8  */
+  --space-3: 1rem;     /* 16 */
+  --space-4: 1.5rem;   /* 24 */
+  --space-5: 2rem;     /* 32 */
+  --space-6: 3rem;     /* 48 */
+  --space-7: 4rem;     /* 64 */
+  --space-8: 6rem;     /* 96 */
+
+  /* Shape — Public's scale: cards 20, panels 32, inputs 8, pills round.
+     "Corners round, soft, never sharp." */
+  --radius-100: 8px;
+  --radius-200: 14px;
+  --radius-300: 20px;
+  --radius-400: 28px;
+  --radius-pill: 999px;
+  --border-100: 1px;
+  --border-200: 2px;
+  --border-300: 3px;
+
+  /* Shadows — warm, charcoal-based, and ledged (CHARACTER.md R3).
+     The hard offset in the ink colour is the family's depth cue;
+     soft shadows accompany it, never replace it. Themes may re-point
+     these three (the SPILL theme ledges in slate). */
+  --shadow-100: 0 2px 0 var(--palette-ink-900), 0 10px 24px -12px rgb(57 55 55 / 0.28); /* card ledge */
+  --shadow-200: 0 2px 0 var(--palette-ink-900), 0 16px 36px -16px rgb(57 55 55 / 0.45); /* raised / menu */
+  --shadow-300: 0 3px 0 var(--palette-ink-900), 0 24px 48px -16px rgb(57 55 55 / 0.4);  /* dialog */
+  --shadow-button: 0 3px 0 var(--palette-ink-900);        /* filled button at rest */
+  --shadow-button-soft: 0 3px 0 var(--palette-khaki-500); /* secondary button at rest */
+  --shadow-button-press: 0 1px 0 var(--palette-ink-900);  /* pressed: sunk by the ledge */
+
+  /* Texture — the paper ground (CHARACTER.md R1). Connect's dot grid:
+     two radial-gradient dot layers over the cream. Never a flat fill. */
+  --texture-page: radial-gradient(rgb(57 55 55 / 0.045) 1px, transparent 1.5px),
+                  radial-gradient(rgb(57 55 55 / 0.03) 1px, transparent 1.5px);
+  --texture-page-size: 7px 7px, 11px 11px;
+  --texture-page-pos: 0 0, 4px 5px;
+
+  /* Motion — small and physical; icon animation is click-only (house rule) */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* Layout */
+  --measure: 72rem;        /* page content width */
+  --measure-text: 42rem;   /* long-form reading width */
+  --measure-narrow: 34rem; /* centred statements, single-action cards */
+  --breakpoint-mobile: 40rem;
+  --breakpoint-tablet: 64rem;
+}
+
+/* ============ LAYER 2 — SEMANTICS (light, the default theme) ============ */
+:root {
+  --color-bg: var(--palette-cream-50);
+  --color-surface: var(--palette-white);
+  --color-surface-muted: var(--palette-cream-200);
+  --color-text: var(--palette-ink-900);
+  --color-text-muted: var(--palette-ink-500);
+  --color-heading: var(--palette-ink-900);
+  --color-edge: var(--palette-ink-900);       /* the structural ink edge (R2) */
+  --color-border: var(--palette-cream-300);   /* soft internal rules only */
+  --color-border-strong: var(--palette-khaki-500);
+  --color-field-border: var(--palette-field);
+  --color-action: var(--palette-red-700);
+  --color-action-hover: var(--palette-red-900);
+  --color-action-tint: var(--palette-red-100);
+  --color-on-action: var(--palette-white);
+  --color-link: var(--palette-workshops-700); /* Public's link is the workshops navy */
+  --color-focus: var(--palette-red-700);      /* Connect's focus is the house red */
+  --color-error: var(--palette-danger-700);
+  --color-error-bg: var(--palette-danger-100);
+  --color-success: var(--palette-ok-700);
+  --color-success-bg: var(--palette-ok-100);
+  --color-warning: var(--palette-warn-700);
+  --color-warning-bg: var(--palette-warn-100);
+  --color-info: var(--palette-info-700);
+  --color-info-bg: var(--palette-info-100);
+  --color-backdrop: rgb(57 55 55 / 0.46); /* Connect's --backdrop */
+  --color-footer-bg: var(--palette-cream-200);
+  --color-footer-text: var(--palette-ink-900);
+  --color-footer-link: var(--palette-workshops-700);
+
+  /* Composite edges — components draw boundaries with these, so the
+     width and the ink travel together (R2). */
+  --border-card: var(--border-200) solid var(--color-edge);
+  --border-control: var(--border-200) solid var(--color-field-border);
+
+  /* Per-programme accents — deep shade + tint (R7). Colour lives in the
+     full outline and the tint fill, never in a bar (R5). */
+  --accent-1: var(--palette-peer-700);
+  --accent-1-bg: var(--palette-peer-100);
+  --accent-2: var(--palette-workshops-700);
+  --accent-2-bg: var(--palette-workshops-100);
+  --accent-3: var(--palette-craft-700);
+  --accent-3-bg: var(--palette-craft-100);
+
+  --space-section: var(--space-7);
+  --space-card: var(--space-4);
+  --target-min: 44px; /* house rule — exceeds WCAG 2.2 §2.5.8's 24px floor */
+}
+
+/* ============ LAYER 3 — THEME: dark, only by visitor choice ============ */
+/* html[...] outranks a theme file's :root on purpose: theme files load
+   after tokens.css, and a theme's light tints must not leak into dark. */
+html[data-theme="dark"] {
+  --color-bg: #262423;
+  --color-surface: var(--palette-ink-900);
+  --color-surface-muted: var(--palette-ink-700);
+  --color-text: var(--palette-cream-50);
+  --color-text-muted: var(--palette-cream-300);
+  --color-heading: var(--palette-white);
+  --color-edge: var(--palette-cream-300);
+  --color-border: var(--palette-ink-700);
+  --color-border-strong: var(--palette-cream-300);
+  --color-field-border: var(--palette-cream-300);
+  --color-action-tint: var(--palette-ink-700);
+  --color-link: var(--palette-workshops-100);
+  --color-footer-bg: var(--palette-ink-900);
+  --color-footer-text: var(--palette-cream-50);
+  --color-footer-link: var(--palette-workshops-100);
+  --accent-1-bg: var(--palette-ink-700);
+  --accent-2-bg: var(--palette-ink-700);
+  --accent-3-bg: var(--palette-ink-700);
+  /* status: light text and hue-over-ink backgrounds — the light tints
+     under near-white text are unreadable */
+  --color-focus: color-mix(in srgb, var(--palette-red-700) 55%, var(--palette-cream-50));
+  --color-error: color-mix(in srgb, var(--palette-danger-700) 45%, var(--palette-cream-50));
+  --color-error-bg: color-mix(in srgb, var(--palette-danger-700) 30%, var(--palette-ink-900));
+  --color-success: color-mix(in srgb, var(--palette-ok-700) 45%, var(--palette-cream-50));
+  --color-success-bg: color-mix(in srgb, var(--palette-ok-700) 32%, var(--palette-ink-900));
+  --color-warning: color-mix(in srgb, var(--palette-warn-700) 45%, var(--palette-cream-50));
+  --color-warning-bg: color-mix(in srgb, var(--palette-warn-700) 32%, var(--palette-ink-900));
+  --color-info: color-mix(in srgb, var(--palette-info-700) 45%, var(--palette-cream-50));
+  --color-info-bg: color-mix(in srgb, var(--palette-info-700) 32%, var(--palette-ink-900));
+  --shadow-100: 0 2px 0 rgb(0 0 0 / 0.6), 0 10px 24px -12px rgb(0 0 0 / 0.5);
+  --shadow-200: 0 2px 0 rgb(0 0 0 / 0.6), 0 16px 36px -16px rgb(0 0 0 / 0.6);
+  --shadow-300: 0 3px 0 rgb(0 0 0 / 0.6), 0 24px 48px -16px rgb(0 0 0 / 0.55);
+  --shadow-button: 0 3px 0 rgb(0 0 0 / 0.6);
+  --shadow-button-soft: 0 3px 0 rgb(0 0 0 / 0.45);
+  --shadow-button-press: 0 1px 0 rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-base: 0ms; }
+}

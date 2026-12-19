@@ -1,0 +1,25 @@
+/* resource-collection — directory pattern (refinement Pass 2).
+   Cards reuse programme-panels' .k-card; this file styles the search,
+   chips, count, and card meta. Filtering behaviour belongs to the site
+   (the pattern is the anatomy; chips are toggle buttons). */
+.k-rc__search label { display: block; font-weight: 700; margin-bottom: var(--space-2); }
+.k-rc__searchrow { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.k-rc__searchrow input {
+  flex: 1 1 16rem; min-height: var(--target-min); padding: var(--space-2) var(--space-3);
+  font: var(--text-300)/var(--leading-snug) var(--font-body); color: var(--color-text);
+  background: var(--color-surface); border: var(--border-control); border-radius: var(--radius-100);
+}
+.k-rc__searchrow input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.k-rc__chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0; }
+.k-rc__chip {
+  min-height: var(--target-min); padding: var(--space-1) var(--space-3);
+  font: 600 var(--text-200)/1.2 var(--font-body); color: var(--color-text);
+  background: var(--color-surface); border: var(--border-200) solid var(--color-edge);
+  border-radius: var(--radius-pill); cursor: pointer;
+}
+.k-rc__chip[aria-pressed="true"] { background: var(--color-action); color: var(--color-on-action); }
+.k-rc__chip:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.k-rc__count { font-size: var(--text-200); color: var(--color-text-muted); margin: 0 0 var(--space-3); }
+.k-rc__card h3 { margin-bottom: var(--space-2); }
+.k-rc__meta { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-2) 0 0; padding: 0; }
+.k-rc__tag { font-size: var(--text-100); font-weight: 600; padding: var(--space-1) var(--space-2); border: var(--border-100) solid var(--color-border-strong); border-radius: var(--radius-pill); background: var(--color-surface); }

@@ -1,0 +1,23 @@
+/* Theme — a student/community organisation identity (refinement
+   Pass 4). Younger and louder than corporate: the green family leads,
+   the poster display voice carries headings, the dot grid stays.
+   Identity is the voice and the density — union pages compose loose,
+   with bands and big type — not a green corporate site (R9). */
+:root {
+  --font-display: "Montserrat", "Avenir Next", "Trebuchet MS", sans-serif;
+  --color-heading: var(--palette-green-700);
+  --color-action: var(--palette-green-700);
+  --color-action-hover: var(--palette-green-700);
+  --color-action-tint: var(--palette-green-100);
+  --color-link: var(--palette-green-700);
+  --color-focus: var(--palette-green-700);
+  --color-footer-bg: var(--palette-green-700);
+  --color-footer-text: var(--palette-cream-50);
+  --color-footer-link: var(--palette-green-100);
+  --accent-1: var(--palette-green-700);
+  --accent-1-bg: var(--palette-green-100);
+  --accent-2: var(--palette-red-700);
+  --accent-2-bg: var(--palette-red-100);
+  --accent-3: var(--palette-workshops-700);
+  --accent-3-bg: var(--palette-workshops-100);
+}
