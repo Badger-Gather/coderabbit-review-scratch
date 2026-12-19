@@ -1,0 +1,31 @@
+/* showcase-tabs — interactive feature showcase (refinement Pass 2).
+   Bigger than segmented-control: panels carry words + a picture, and the
+   tablist is a row of ledged pills. Same ARIA tabs contract. */
+.k-showcase__tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.k-showcase__tab {
+  min-height: var(--target-min); padding: var(--space-2) var(--space-4);
+  font: 700 var(--text-300)/1.2 var(--font-body); color: var(--color-text);
+  background: var(--color-surface); border: var(--border-200) solid var(--color-edge);
+  border-radius: var(--radius-pill); box-shadow: var(--shadow-button-soft); cursor: pointer;
+  transition: background var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.k-showcase__tab:hover { background: var(--color-surface-muted); }
+.k-showcase__tab:active { transform: translateY(2px); box-shadow: var(--shadow-button-press); }
+.k-showcase__tab[aria-selected="true"] { background: var(--color-action); color: var(--color-on-action); box-shadow: var(--shadow-button); }
+.k-showcase__tab:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.k-showcase__panel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); align-items: center; }
+.k-showcase__panel[hidden] { display: none; }
+.k-showcase__words h3 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-3); }
+.k-showcase__words p { line-height: var(--leading-body); max-width: var(--measure-text); }
+.k-showcase__img { display: block; width: 100%; border: var(--border-card); border-radius: var(--radius-300); box-shadow: var(--shadow-100); background: var(--color-surface); }
+@media (max-width: 40rem) { .k-showcase__panel { grid-template-columns: 1fr; } }
+
+/* Product accents: a tab may carry its subject's colour in
+   --tab-accent; the selected tab fills with it instead of the site
+   action colour, so the reader learns the colour with the name. */
+.k-showcase__tab[aria-selected="true"] { background: var(--tab-accent, var(--color-action)); }
+/* Media-first variant: the picture leads, the words follow — for
+   showcases where the screen is the argument (product exhibits). */
+.k-showcase--media-first .k-showcase__panel { grid-template-columns: 1.25fr 0.75fr; }
+.k-showcase--media-first .k-showcase__img { order: -1; }
+@media (max-width: 40rem) { .k-showcase--media-first .k-showcase__panel { grid-template-columns: 1fr; } .k-showcase--media-first .k-showcase__img { order: 0; } }

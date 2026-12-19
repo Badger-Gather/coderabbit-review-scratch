@@ -1,0 +1,30 @@
+<!-- wizard-shell: a guided multi-step flow. The button that starts one
+     reads "Start Wizard: <name>" (house rule, L-07) — never "Start". -->
+<p><button class="k-btn" type="button" data-wizard-open="example-wizard">Start Wizard: Example Flow</button></p>
+
+<div class="k-wizard" id="example-wizard" hidden>
+  <ol class="k-wizard__steps" aria-label="Progress">
+    <li aria-current="step">Describe</li>
+    <li>Details</li>
+    <li>Review</li>
+  </ol>
+
+  <section class="k-wizard__panel" data-step="1" aria-label="Step 1 of 3: Describe">
+    <h2>Describe</h2>
+    <p>First step content. One job per step.</p>
+  </section>
+  <section class="k-wizard__panel" data-step="2" aria-label="Step 2 of 3: Details" hidden>
+    <h2>Details</h2>
+    <p>Second step content.</p>
+  </section>
+  <section class="k-wizard__panel" data-step="3" aria-label="Step 3 of 3: Review" hidden>
+    <h2>Review</h2>
+    <p>Final step: show what will happen, then one confirm action.</p>
+  </section>
+
+  <p class="k-wizard__nav">
+    <button class="k-btn k-btn--quiet" type="button" data-wizard-back disabled>Back</button>
+    <button class="k-btn" type="button" data-wizard-next>Continue</button>
+    <button class="k-btn" type="button" data-wizard-finish hidden>Confirm and finish</button>
+  </p>
+</div>

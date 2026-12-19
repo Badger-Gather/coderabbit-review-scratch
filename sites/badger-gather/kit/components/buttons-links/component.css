@@ -1,0 +1,49 @@
+/* buttons-links — the kit's button and link treatment.
+   A plain, unstyled link is a FAULT (house rule, 3 Dec 2026): every anchor
+   on a kit site gets .k-link or lives inside a component that styles it.
+   Shape is the products' (CHARACTER.md R3, R8): a pill with an ink edge,
+   sitting on the hard ledge; pressing sinks it by the ledge height. */
+.k-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--target-min); padding: var(--space-2) var(--space-4);
+  font: 700 var(--text-300)/1.2 var(--font-body);
+  color: var(--color-on-action); background: var(--color-action);
+  border: var(--border-200) solid var(--color-edge); border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-button);
+  cursor: pointer; text-decoration: none;
+  transition: background var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out), transform var(--motion-fast) var(--ease-out);
+}
+.k-btn:hover { background: var(--color-action-hover); }
+.k-btn:active { transform: translateY(2px); box-shadow: var(--shadow-button-press); }
+.k-btn--secondary { color: var(--color-text); background: var(--color-surface); box-shadow: var(--shadow-button-soft); }
+.k-btn--secondary:hover { background: var(--color-surface-muted); }
+.k-btn--quiet { color: var(--color-text); background: transparent; border-color: var(--color-border); box-shadow: none; }
+.k-btn--quiet:hover { background: var(--color-surface-muted); border-color: var(--color-border-strong); box-shadow: none; }
+.k-btn--quiet:active { transform: none; box-shadow: none; }
+.k-btn[disabled], .k-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.k-btn--loading { pointer-events: none; } /* no opacity: it dropped the label below AA contrast (axe, 3 Dec 2026) — the spinner + aria-busy carry the state */
+.k-btn--loading::before {
+  content: ""; width: 1em; height: 1em; border-radius: 50%;
+  border: 2px solid currentColor; border-top-color: transparent;
+  animation: k-spin 0.8s linear infinite;
+}
+@keyframes k-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .k-btn--loading::before { animation: none; } }
+
+.k-link { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.k-link:hover { text-decoration-thickness: 2px; }
+
+.k-btn:focus-visible, .k-link:focus-visible {
+  outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-100);
+}
+
+/* On-field variants — for buttons sitting on a deep colour field
+   (hero-field, the deep cta band), where the action colour cannot sit
+   on itself. The primary becomes the page's cream, filled, with the
+   deep shade of the action colour as its text; the secondary is an
+   outline in the same cream. Admitted with hero-field (Dec 2026). */
+.k-btn--cream { background: var(--color-bg); color: var(--color-action-hover); box-shadow: var(--shadow-button); }
+.k-btn--cream:hover { background: var(--color-surface); }
+.k-btn--outline-cream { background: transparent; color: var(--color-bg); border-color: var(--color-bg); box-shadow: none; }
+.k-btn--outline-cream:hover { background: color-mix(in srgb, var(--color-bg) 12%, transparent); box-shadow: none; }
+.k-btn--outline-cream:active { transform: none; box-shadow: none; }

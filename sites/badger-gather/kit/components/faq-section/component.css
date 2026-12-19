@@ -1,0 +1,5 @@
+/* faq-section — the accordion's section home (refinement Pass 2).
+   The accordion component supplies the behaviour and its own box; this
+   file pulls that CSS in and styles the section's orientation line. */
+@import url("../accordion/component.css");
+.k-faq__intro { line-height: var(--leading-body); max-width: var(--measure-text); margin: 0 0 var(--space-4); }
