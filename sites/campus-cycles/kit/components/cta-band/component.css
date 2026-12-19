@@ -1,0 +1,8 @@
+/* cta-band — closing calls to action (refinement Pass 2). */
+.k-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.k-cta__words { max-width: var(--measure-text); }
+.k-cta__words h2 { margin-bottom: var(--space-2); }
+.k-cta__words p { line-height: var(--leading-body); margin: 0; }
+.k-cta__actions { margin: 0; }
+.k-cta--band { max-width: var(--measure); margin: 0 auto; }
+.k-band--deep .k-cta__words h2 { color: var(--color-footer-text); }

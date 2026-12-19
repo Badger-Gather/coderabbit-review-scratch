@@ -1,0 +1,4 @@
+{
+  "_about": "Banned-asset list for this site, read by the kit photo gate (gates/check-photos.mjs). Format: \"banned\" is a list of entries, each naming a photograph by \"file\" (its file name), by \"sha256\" (the hex sha256 of its contents), or both, with a \"reason\" and optionally the date \"ruled\" (YYYY-MM-DD). A banned photograph is never used anywhere on this site. Keep this file present even when the list is empty — a missing file switches the banned-asset check off.",
+  "banned": []
+}

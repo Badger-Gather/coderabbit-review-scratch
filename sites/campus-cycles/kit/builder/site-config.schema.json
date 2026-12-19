@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Badger Gather kit — site configuration (facts only, never secrets)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "slug",
+    "purpose",
+    "audience",
+    "theme",
+    "pages",
+    "navigation",
+    "components",
+    "editingTier",
+    "deployment"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legalEntity": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audience": {
+      "type": "string",
+      "minLength": 1
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "corporate",
+        "choir",
+        "spill",
+        "harbour",
+        "union",
+        "none"
+      ]
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "home",
+          "product",
+          "info",
+          "plans",
+          "form",
+          "billing",
+          "legal-centre",
+          "legal-doc",
+          "about",
+          "contact",
+          "404",
+          "admin"
+        ]
+      }
+    },
+    "sectionPages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "title",
+          "sections"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+\\.html$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "announce": {
+            "type": "string"
+          },
+          "sections": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            }
+          }
+        }
+      }
+    },
+    "editorDemo": {
+      "type": "boolean"
+    },
+    "navigation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "href"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "href": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "accordion",
+          "admin-shell",
+          "announcement-bar",
+          "buttons-links",
+          "comparison",
+          "cta-band",
+          "dialog",
+          "empty-state",
+          "event-list",
+          "faq-section",
+          "footer",
+          "gallery-grid",
+          "header-nav",
+          "hero-media",
+          "hero-panel",
+          "mobile-nav",
+          "process-steps",
+          "product-demo",
+          "programme-panels",
+          "resource-collection",
+          "schema-form",
+          "section-editorial",
+          "section-shell",
+          "section-split",
+          "segmented-control",
+          "showcase-tabs",
+          "stats-band",
+          "sub-nav",
+          "team-directory",
+          "toast-status",
+          "wizard-shell"
+        ]
+      }
+    },
+    "editingTier": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ]
+    },
+    "auth": {
+      "type": "string",
+      "enum": [
+        "none",
+        "pattern-reference"
+      ]
+    },
+    "integrations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "adminFeatures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "accessibilityTarget": {
+      "type": "string",
+      "enum": [
+        "WCAG 2.2 AA"
+      ]
+    },
+    "deployment": {
+      "type": "string",
+      "enum": [
+        "netlify"
+      ]
+    },
+    "contactEmail": {
+      "type": "string",
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    }
+  }
+}

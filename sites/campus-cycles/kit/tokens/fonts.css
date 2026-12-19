@@ -1,0 +1,23 @@
+/* fonts — the products' own self-hosted type, vendored (CHARACTER.md R10).
+   No font is fetched from a CDN, matching Connect, Public and SPILL.
+   Montserrat, Baloo 2, Caveat and Atkinson Hyperlegible are open fonts
+   (SIL OFL; Atkinson's licence ships alongside as OFL-atkinson-hyperlegible.txt).
+   Lazy Dog is Badger SPILL's own display face, vendored from its site.
+   tokens.css @imports this file, so every kit page and site gets the faces
+   by linking tokens.css alone. Weights are the ones the products ship. */
+
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/montserrat-400.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/montserrat-600.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/montserrat-700.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/montserrat-800.woff2") format("woff2"); }
+
+@font-face { font-family: "Baloo 2"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/baloo2-400.woff2") format("woff2"); }
+@font-face { font-family: "Baloo 2"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/baloo2-600.woff2") format("woff2"); }
+@font-face { font-family: "Baloo 2"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/baloo2-700.woff2") format("woff2"); }
+
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/caveat-600.woff2") format("woff2"); }
+
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+
+@font-face { font-family: "Lazy Dog"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/lazydog.woff2") format("woff2"); }
