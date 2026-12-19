@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badger Gather — Study 3: The Instrument</title>
+<style>
+@font-face{font-family:"Libre Franklin";src:url("assets/fonts/LibreFranklin.ttf") format("truetype");font-weight:100 1000}
+@font-face{font-family:"IBM Plex Mono";src:url("assets/fonts/IBMPlexMono-Regular.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"IBM Plex Mono";src:url("assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");font-weight:500}
+:root{--ink:#131519;--panel:#1B1E24;--line:#33363C;--sheet:#F2F2EE;--dim:#A9ACB2;--ochre:#D99A26;--ochre-deep:#B57A10;
+--f:"Libre Franklin",sans-serif;--m:"IBM Plex Mono",monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--f);background:var(--ink);color:var(--sheet);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.specbar{border-bottom:1px solid var(--line);font-family:var(--m);font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.specbar .wrap{display:flex;gap:34px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.specbar b{color:var(--sheet);font-weight:500}
+.specbar .r{margin-left:auto;color:var(--ochre)}
+header .wrap{display:flex;align-items:center;gap:14px;padding-top:22px;padding-bottom:22px}
+.wm{font-weight:800;font-size:23px;letter-spacing:-.02em;margin-right:auto}
+nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+nav a{color:var(--sheet);text-decoration:none}
+.btn{display:inline-block;background:var(--sheet);color:var(--ink);font-weight:600;font-size:15px;padding:10px 18px;border-radius:2px;text-decoration:none}
+.btn.ochre{background:var(--ochre);color:var(--ink)}
+.open{padding:58px 0 50px;border-bottom:1px solid var(--line)}
+.open .k{font-family:var(--m);font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ochre);margin-bottom:24px}
+.open h1{font-weight:900;font-size:84px;line-height:.96;letter-spacing:-.01em;text-transform:uppercase;max-width:11em;margin-bottom:24px}
+.open h1 .thin{font-weight:300;color:var(--dim)}
+.open .lede{font-size:19px;line-height:1.6;color:#D9DBDE;max-width:36em;margin-bottom:30px}
+.open .acts{display:flex;gap:14px}
+/* spec entries */
+.spec{display:grid;grid-template-columns:repeat(3,1fr);border-left:1px solid var(--line);margin:0 auto;max-width:1240px}
+.spec article{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 26px 30px;display:flex;flex-direction:column}
+.spec .no{font-family:var(--m);font-size:12px;color:var(--ochre);letter-spacing:.07em;margin-bottom:16px;display:flex;justify-content:space-between}
+.spec .no .st{color:var(--dim)}
+.spec h2{font-weight:800;font-size:27px;letter-spacing:-.015em;margin-bottom:4px}
+.spec .sub{font-family:var(--m);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-bottom:16px}
+.spec figure{margin:0 0 16px;border-bottom:1px solid var(--ochre-deep);padding-bottom:7px}
+.spec figure img{display:block;width:100%;height:170px;object-fit:cover;object-position:top left;filter:saturate(.92)}
+.spec figcaption{font-family:var(--m);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin-top:7px;line-height:1.6}
+.spec p{font-size:15.5px;line-height:1.6;color:#D9DBDE;margin-bottom:14px}
+.spec dl{margin-top:auto;font-family:var(--m);font-size:12px;line-height:2;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+.spec dl b{color:var(--sheet);font-weight:500}
+/* sequence strip */
+.seq{border-bottom:1px solid var(--line)}
+.seq .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding-top:0;padding-bottom:0}
+.seq div{padding:22px 20px 24px 0;border-right:1px solid var(--line)}
+.seq div:last-child{border-right:none;padding-right:0}
+.seq div+div{padding-left:20px}
+.seq .n{font-family:var(--m);font-size:12px;color:var(--ochre);margin-bottom:8px}
+.seq h3{font-weight:700;font-size:16.5px;margin-bottom:5px}
+.seq p{font-size:13.5px;line-height:1.55;color:var(--dim)}
+/* light register block */
+.light{background:#FCFCFA;color:var(--ink)}
+.light .wrap{padding-top:54px;padding-bottom:58px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.light .k{font-family:var(--m);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ochre-deep);margin-bottom:16px}
+.light h2{font-weight:900;font-size:38px;letter-spacing:-.02em;line-height:1.05;margin-bottom:16px}
+.light p{font-size:17px;line-height:1.6;color:#33353B;margin-bottom:14px;max-width:30em}
+.light table{width:100%;border-collapse:collapse;font-size:15.5px}
+.light th{font-family:var(--m);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--graphite,#5B6068);text-align:left;border-bottom:3px double var(--ink);padding-bottom:9px}
+.light td{padding:13px 10px 13px 0;border-bottom:1px solid #D8D9D4;vertical-align:top;line-height:1.5}
+.light td:first-child{font-weight:700;white-space:nowrap}
+.light .btn{background:var(--ink);color:#FCFCFA}
+footer .wrap{padding-top:30px;padding-bottom:38px;display:flex;gap:56px;flex-wrap:wrap}
+footer h4{font-family:var(--m);font-weight:400;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:10px}
+footer ul{list-style:none;font-size:14.5px;line-height:2}
+footer ul a{color:var(--sheet);text-decoration:none}
+footer .legal{flex-basis:100%;font-family:var(--m);font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:14px;line-height:1.7}
+@media(max-width:900px){
+  .spec{grid-template-columns:1fr}
+  .seq .wrap{grid-template-columns:1fr 1fr}
+  .seq div{border-right:none}
+  .light .wrap{grid-template-columns:1fr}
+  .open h1{font-size:46px}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+<div class="specbar"><div class="wrap"><span><b>Badger Gather LLC</b></span><span>Systems register</span><span>Madison, Wisconsin</span><span class="r">3 products · all in production</span></div></div>
+<header><div class="wrap">
+  <svg width="32" height="20" viewBox="0 0 36 22" aria-hidden="true"><rect x="0" y="0" width="36" height="5" fill="#F2F2EE"/><rect x="0" y="8.5" width="26" height="5" fill="#F2F2EE"/><rect x="0" y="17" width="16" height="5" fill="#D99A26"/></svg>
+  <span class="wm">Badger Gather</span>
+  <nav><a href="#">Products</a><a href="#">Plans</a><a href="#">About</a><a href="#">Contact</a></nav>
+  <a class="btn ochre" href="#">Register interest</a>
+</div></header>
+
+<main>
+  <section class="wrap open">
+    <p class="k">Managed systems for organisations with rotating officers</p>
+    <h1>Built to be <span class="thin">handed over,</span> not handed off.</h1>
+    <p class="lede">Three systems — a member intranet, a public website, a written peer-support service — each set up for one organisation's structure and maintained by us, so a change of officers is a non-event.</p>
+    <div class="acts"><a class="btn ochre" href="#">Register interest</a><a class="btn" href="#">Pay an invoice</a></div>
+  </section>
+
+  <section class="spec" aria-label="The products, as specifications">
+    <article>
+      <p class="no"><span>UNIT 01</span><span class="st">STATUS — IN PRODUCTION</span></p>
+      <h2>Connect</h2><p class="sub">Member intranet</p>
+      <figure><img src="../../assets/media/products/connect-people-detail.png" alt="Detail of Connect's member directory"><figcaption>Fig. 1 — The member directory, by role · Demo data</figcaption></figure>
+      <p>Members, announcements, resources, training with recorded completion, and form answers — behind one sign-in, run by your officers.</p>
+      <dl><div><b>Kept:</b> roster · training · forms · records</div><div><b>Run by:</b> your officers, in the admin home</div></dl>
+    </article>
+    <article>
+      <p class="no"><span>UNIT 02</span><span class="st">STATUS — IN PRODUCTION</span></p>
+      <h2>Public</h2><p class="sub">Public website</p>
+      <figure><img src="../../assets/media/products/public-home-hero.png" alt="The top of a Public website homepage"><figcaption>Fig. 2 — A homepage, with this week's sessions · Demo data</figcaption></figure>
+      <p>Pages, forms, resources, and events in public — edited by your officers through the same kind of admin area as Connect.</p>
+      <dl><div><b>Kept:</b> pages · forms · resources · events</div><div><b>Run by:</b> your officers, through the site</div></dl>
+    </article>
+    <article>
+      <p class="no"><span>UNIT 03</span><span class="st">STATUS — IN PRODUCTION</span></p>
+      <h2>SPILL</h2><p class="sub">Written peer support</p>
+      <figure><img src="../../assets/media/products/spill-write.png" alt="A supporter writing a reply in SPILL"><figcaption>Fig. 3 — A reply, written in five tracked steps · Demo data</figcaption></figure>
+      <p>Students write in; trained supporters reply in writing. Screening, a queue with honest states, one reply screen. Peer support — not therapy, not a crisis service.</p>
+      <dl><div><b>Kept:</b> submissions · queue · replies</div><div><b>Run by:</b> your coordinators and supporters</div></dl>
+    </article>
+  </section>
+
+  <section class="seq"><div class="wrap">
+    <div><p class="n">STEP 1</p><h3>Register interest</h3><p>A conversation, not a contract.</p></div>
+    <div><p class="n">STEP 2</p><h3>We talk it through</h3><p>Product, structure, what officers run.</p></div>
+    <div><p class="n">STEP 3</p><h3>Written quote</h3><p>Every price stated before anything is charged.</p></div>
+    <div><p class="n">STEP 4</p><h3>We set it up</h3><p>Your structure, wording, branding, content.</p></div>
+    <div><p class="n">STEP 5</p><h3>We maintain it</h3><p>Updates, fixes, backups — under the monthly fee.</p></div>
+  </div></section>
+
+  <section class="light"><div class="wrap">
+    <div>
+      <p class="k">Terms in brief</p>
+      <h2>Two plans. Every price in writing first.</h2>
+      <p><b>Standard</b> — your product, set up and maintained. <b>Extended</b> — Standard plus the add-ons your organisation chooses; an add-on is work that continues, and only work that continues is priced as one.</p>
+      <p>Pricing is confirmed in a written quote and invoice. Rates are set per organisation, so no figure is published here.</p>
+      <a class="btn" href="#">Register interest</a>
+    </div>
+    <div>
+      <table>
+        <tr><th>Question</th><th>Flexible monthly</th><th>Annual Commitment</th></tr>
+        <tr><td>How long?</td><td>Month to month; cancelling ends the service at the end of the paid month.</td><td>Twelve months.</td></tr>
+        <tr><td>How is it paid?</td><td>Monthly.</td><td>Monthly or yearly — your choice, stated in the quote.</td></tr>
+        <tr><td>Setup fee?</td><td colspan="2">Quoted for your organisation before you commit. It can be waived in your quote.</td></tr>
+        <tr><td>Paying invoices</td><td colspan="2">By card or bank transfer, on the payment provider's secure page. Your invoice number and billing email are all you need.</td></tr>
+      </table>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><h4>Badger Gather LLC</h4><ul><li>Websites and member systems,</li><li>set up and maintained for a monthly fee.</li></ul></div>
+  <div><h4>Site</h4><ul><li><a href="#">Products</a></li><li><a href="#">Plans</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Billing, cancellation, and refunds</a></li></ul></div>
+  <p class="legal">© 2026 Badger Gather LLC. All rights reserved. — Study 3, "The Instrument": a design study; product screens show demonstration data.</p>
+</div></footer>
+</body>
+</html>

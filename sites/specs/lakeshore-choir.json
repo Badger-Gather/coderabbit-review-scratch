@@ -1,0 +1,122 @@
+{
+  "audience": "Neighbours considering joining a choir, and current singers",
+  "components": [
+    "accordion",
+    "announcement-bar",
+    "cta-band",
+    "event-list",
+    "faq-section",
+    "footer",
+    "gallery-grid",
+    "header-nav",
+    "hero-media",
+    "hero-panel",
+    "mobile-nav",
+    "process-steps",
+    "programme-panels",
+    "section-editorial",
+    "section-shell",
+    "section-split",
+    "stats-band",
+    "team-directory",
+    "wizard-shell",
+    "schema-form"
+  ],
+  "contactEmail": "hello@lakeshorechoir.example",
+  "deployment": "netlify",
+  "editingTier": 1,
+  "legalEntity": "Lakeshore Community Choir",
+  "name": "Lakeshore Community Choir",
+  "navigation": [
+    {
+      "href": "index.html",
+      "label": "Home"
+    },
+    {
+      "href": "join.html",
+      "label": "Join"
+    },
+    {
+      "href": "visit.html",
+      "label": "Visit"
+    },
+    {
+      "href": "about.html",
+      "label": "About"
+    },
+    {
+      "href": "contact.html",
+      "label": "Contact"
+    }
+  ],
+  "pages": [
+    "contact",
+    "404"
+  ],
+  "people": [
+    {
+      "email": "hello@lakeshorechoir.example",
+      "line": "Ask Alex about the music, concerts, and anything you are not sure who to ask.",
+      "name": "Alex Rivera",
+      "role": "Director"
+    },
+    {
+      "email": "members@lakeshorechoir.example",
+      "line": "Ask Jordan about joining, rehearsals, attendance, and finding your voice part.",
+      "name": "Jordan Meyer",
+      "role": "Membership Coordinator"
+    },
+    {
+      "email": "hello@lakeshorechoir.example",
+      "line": "Ask Sam about dues, waivers, receipts, and concert tickets.",
+      "name": "Sam Kim",
+      "role": "Treasurer"
+    }
+  ],
+  "purpose": "A community choir in Lakeshore: rehearsals on Tuesdays, three concerts a year, no audition.",
+  "sectionPages": [
+    {
+      "file": "index.html",
+      "sections": [
+        "choir-hero",
+        "choir-stats",
+        "choir-programmes",
+        "choir-events",
+        "choir-gallery",
+        "choir-faq",
+        "choir-cta"
+      ],
+      "title": "Home"
+    },
+    {
+      "announce": "<strong>Demonstration site \u2014 fictional data.</strong> The Lakeshore Community Choir is an invented organization, and its forms do not send anything.",
+      "file": "join.html",
+      "sections": [
+        "choir-join-steps",
+        "choir-join-form",
+        "choir-faq"
+      ],
+      "title": "Join the choir"
+    },
+    {
+      "file": "about.html",
+      "sections": [
+        "choir-about",
+        "choir-people",
+        "choir-gallery"
+      ],
+      "title": "About"
+    },
+    {
+      "file": "visit.html",
+      "sections": [
+        "choir-visit",
+        "choir-events",
+        "choir-cta"
+      ],
+      "title": "Visit"
+    }
+  ],
+  "slug": "lakeshore-choir",
+  "theme": "choir"
+}

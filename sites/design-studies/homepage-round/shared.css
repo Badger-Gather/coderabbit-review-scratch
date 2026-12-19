@@ -1,0 +1,109 @@
+/* homepage-round shared.css — study chrome in the RECOVERED tokens.
+   Every value below resolves to tokens/tokens.css + themes/corporate.css
+   (the character-pass corporate identity). No new palette, no new faces:
+   Badger red #b60000, cream paper #faf7f2 with the dot texture, Baloo 2
+   display, Montserrat body, Caveat notes, ink edges, ledged pills,
+   programme pairs (Connect red / Public peer green / SPILL milk blue). */
+
+/* --- page frame ------------------------------------------------------- */
+.wrap { max-width: var(--measure); margin-inline: auto; padding-inline: var(--space-3); }
+.wrap-wide { max-width: calc(var(--measure) + 16rem); margin-inline: auto; padding-inline: var(--space-3); }
+h1, h2, h3 { font-family: var(--font-display); color: var(--color-heading); }
+.h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); margin: 0 0 var(--space-3); }
+.lede { font-size: var(--text-400); line-height: var(--leading-body); }
+.muted { color: var(--color-text-muted); }
+section { padding-block: var(--space-7); }
+
+/* --- header ------------------------------------------------------------ */
+.hdr { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--palette-cream-50) 88%, transparent); backdrop-filter: blur(10px); border-bottom: var(--border-100) solid var(--color-border-strong); }
+.hdr__in { display: flex; align-items: center; gap: var(--space-5); padding-block: var(--space-2); }
+.brand { font: 700 var(--text-500)/1 var(--font-display); color: var(--color-heading); text-decoration: none; white-space: nowrap; }
+.brand b { color: var(--color-action); font-weight: 700; }
+.hdr nav { display: flex; gap: var(--space-4); margin-left: auto; align-items: center; }
+.hdr nav a { color: var(--color-text); text-decoration: none; font-weight: 600; font-size: var(--text-200); }
+.hdr nav a:hover { color: var(--color-action); }
+.hdr nav a.btn { color: var(--color-on-action); }
+.hdr nav a.btn:hover { color: var(--color-on-action); }
+.hdr .paylink { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 64rem) { .hdr nav a:not(.btn) { display: none; } }
+
+/* --- buttons (the family's ledged pills) -------------------------------- */
+.btn { display: inline-flex; align-items: center; gap: var(--space-2); font: 700 var(--text-200)/1 var(--font-body); padding: 0.85rem 1.4rem; border-radius: var(--radius-pill); border: var(--border-200) solid var(--color-edge); background: var(--color-action); color: var(--color-on-action); text-decoration: none; box-shadow: var(--shadow-button); transition: transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) var(--ease-out); cursor: pointer; }
+.btn:hover { background: var(--color-action-hover); }
+.btn:active { transform: translateY(2px); box-shadow: var(--shadow-button-press); }
+.btn--ghost { background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-button-soft); }
+.btn--ghost:hover { background: var(--color-surface-muted); }
+.btn--cream { background: var(--palette-cream-50); color: var(--palette-red-900); box-shadow: 0 3px 0 rgb(0 0 0 / 0.35); }
+.btn--cream:hover { background: var(--palette-white); }
+.btn--outline-cream { background: transparent; color: var(--palette-cream-50); border-color: var(--palette-cream-50); box-shadow: none; }
+.btn--outline-cream:hover { background: rgb(255 255 255 / 0.12); }
+
+/* --- exhibits: one treatment for product imagery -------------------------
+   White mat, ink edge, hard ledge (the Direction A shot-frame treatment,
+   generalised in the kit). Captions are mono, name the product, say what
+   the screen shows, and say the data is demonstration data. */
+.shot { background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-300); box-shadow: var(--shadow-200); padding: var(--space-2); margin: 0; }
+.shot img { display: block; width: 100%; border-radius: var(--radius-200); }
+.shot figcaption, .cap { font: 600 var(--text-100)/var(--leading-snug) var(--font-mono); color: var(--color-text-muted); padding: var(--space-2) var(--space-1) 0; }
+.cap b { color: var(--cap-accent, var(--color-action)); font-weight: 700; }
+.shot--bare { padding: 0; overflow: hidden; }
+.shot--bare img { border-radius: 0; }
+.circle-img { border-radius: 50%; border: var(--border-300) solid var(--color-edge); box-shadow: var(--shadow-200); object-fit: cover; aspect-ratio: 1; }
+.note { font: 600 var(--text-400)/1.2 var(--font-note); color: var(--color-text-muted); }
+
+/* --- product showcase tabs ---------------------------------------------- */
+.showcase { background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-400); box-shadow: var(--shadow-200); padding: var(--space-4); }
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.tab { font: 700 var(--text-200)/1 var(--font-body); padding: 0.7rem 1.2rem; border-radius: var(--radius-pill); border: var(--border-200) solid var(--color-field-border); background: var(--color-surface); color: var(--color-text); cursor: pointer; transition: all var(--motion-fast) var(--ease-out); }
+.tab[aria-selected="true"] { color: var(--palette-white); border-color: var(--color-edge); box-shadow: var(--shadow-button-soft); }
+.tab[data-product="connect"][aria-selected="true"] { background: var(--palette-red-700); }
+.tab[data-product="public"][aria-selected="true"] { background: var(--palette-peer-700); }
+.tab[data-product="spill"][aria-selected="true"] { background: var(--palette-milk-700); }
+.panel { display: none; grid-template-columns: 1.25fr 0.75fr; gap: var(--space-5); align-items: center; }
+.panel.on { display: grid; }
+.panel h3 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); margin: 0 0 var(--space-2); }
+.panel h3 .who { color: var(--panel-accent); }
+.panel p { line-height: var(--leading-body); margin: 0 0 var(--space-3); max-width: 40ch; }
+.feats { list-style: none; margin: 0 0 var(--space-4); padding: 0; }
+.feats li { padding: var(--space-1) 0 var(--space-1) var(--space-4); position: relative; line-height: var(--leading-snug); }
+.feats li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--panel-accent); }
+.door { font-weight: 700; color: var(--color-link); text-underline-offset: 3px; }
+@media (max-width: 64rem) { .panel { grid-template-columns: 1fr; } }
+
+/* --- steps ---------------------------------------------------------------- */
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--space-3); padding: var(--space-3) 0; border-top: var(--border-100) solid var(--color-border-strong); align-items: baseline; }
+.steps li:first-child { border-top: 0; padding-top: 0; }
+.steps .num { font: 600 var(--text-300)/1 var(--font-mono); color: var(--color-text-muted); }
+.steps h3 { font: 700 var(--text-500)/var(--leading-snug) var(--font-display); margin: 0 0 var(--space-1); }
+.steps p { margin: 0; line-height: var(--leading-body); max-width: var(--measure-text); }
+
+/* --- plans ------------------------------------------------------------------ */
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+.plan { border-radius: var(--radius-300); padding: var(--space-4); }
+.plan h3 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); margin: 0 0 var(--space-2); }
+.plan p { line-height: var(--leading-body); margin: 0 0 var(--space-3); }
+.plan--base { background: var(--color-surface); border: var(--border-card); box-shadow: var(--shadow-100); }
+.plan--ext { background: var(--color-action-tint); border: var(--border-200) solid var(--color-action); box-shadow: var(--shadow-100); }
+@media (max-width: 64rem) { .plans { grid-template-columns: 1fr; } }
+
+/* --- pay strip + closing ask ------------------------------------------------- */
+.pay { border-top: var(--border-200) solid var(--color-border-strong); padding-block: var(--space-5); }
+.pay__row { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: center; justify-content: space-between; }
+.pay h2 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); margin: 0 0 var(--space-1); }
+.pay p { margin: 0; max-width: 52ch; line-height: var(--leading-body); }
+.close { padding-block: var(--space-7); }
+.close__row { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); align-items: center; justify-content: space-between; }
+.close h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); margin: 0 0 var(--space-2); max-width: 24ch; }
+.close p { margin: 0; max-width: 46ch; line-height: var(--leading-body); }
+
+/* --- footer: the brand-red field ---------------------------------------------- */
+.ftr { background: var(--color-footer-bg); color: var(--color-footer-text); padding-block: var(--space-6) var(--space-4); margin-top: var(--space-7); }
+.ftr__grid { display: grid; grid-template-columns: 1.8fr 0.9fr 0.9fr 0.9fr; gap: var(--space-5); }
+.ftr h3 { font: 700 var(--text-400)/var(--leading-tight) var(--font-display); color: var(--palette-cream-50); margin: 0 0 var(--space-2); }
+.ftr p { line-height: var(--leading-body); margin: 0; max-width: 34ch; }
+.ftr ul { list-style: none; margin: 0; padding: 0; }
+.ftr li { margin-bottom: var(--space-2); }
+.ftr a { color: var(--color-footer-link); text-underline-offset: 3px; }
+.ftr__base { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid rgb(250 247 242 / 0.35); font-size: var(--text-200); }
+@media (max-width: 64rem) { .ftr__grid { grid-template-columns: 1fr 1fr; } }

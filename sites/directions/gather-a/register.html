@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register interest — Badger Gather (Direction A)</title>
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../../tokens/base.css">
+<link rel="stylesheet" href="../../../tokens/layout.css">
+<link rel="stylesheet" href="../../../components/buttons-links/component.css">
+<link rel="stylesheet" href="../../../components/header-nav/component.css">
+<link rel="stylesheet" href="../../../components/mobile-nav/component.css">
+<link rel="stylesheet" href="../../../components/footer/component.css">
+<link rel="stylesheet" href="../../../components/schema-form/component.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="../../../tokens/themes/corporate.css">
+</head>
+<body>
+<header class="k-header">
+  <div class="k-header__inner">
+    <a class="k-header__brand" href="index.html"><span data-edit-key="ga-site-name">Badger Gather</span></a>
+    <nav class="k-nav" aria-label="Primary"><ul class="k-nav__list">
+      <li><a class="k-nav__link" href="products.html">Products</a></li>
+      <li><a class="k-nav__link" href="plans.html">Plans</a></li>
+      <li><a class="k-nav__link" href="about.html">About</a></li>
+      <li><a class="k-nav__link" href="contact.html">Contact</a></li>
+    </ul></nav>
+    <a class="k-nav__link ga-paylink" href="pay.html">Pay an invoice</a>
+    <button class="k-mnav__toggle" type="button" aria-expanded="false" aria-controls="k-mnav-panel" data-mnav-toggle><span aria-hidden="true">☰</span> Menu</button>
+    <a class="k-btn k-header__cta" href="register.html" aria-current="page">Register interest</a>
+  </div>
+  <nav class="k-mnav__panel" id="k-mnav-panel" aria-label="Mobile" data-open="false" hidden>
+    <ul>
+      <li><a class="k-mnav__link" href="index.html">Home</a></li>
+      <li><a class="k-mnav__link" href="products.html">Products</a></li>
+      <li><a class="k-mnav__link" href="plans.html">Plans</a></li>
+      <li><a class="k-mnav__link" href="about.html">About</a></li>
+      <li><a class="k-mnav__link" href="contact.html">Contact</a></li>
+      <li><a class="k-mnav__link" href="pay.html">Pay an invoice</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="ga-axis ga-head">
+  <h1 data-edit-key="ga-rg-h1">Register interest</h1>
+  <p class="ga-head__lede" data-edit-key="ga-rg-lede">Tell us about your organization. Registering interest starts a conversation — it is not a contract, and nothing is charged.</p>
+</section>
+
+<section class="k-rail ga-axis" style="padding-top: 0; padding-bottom: var(--space-7);" aria-labelledby="ga-rg-next-h">
+  <div class="k-rail__head">
+    <h2 id="ga-rg-next-h" data-edit-key="ga-rg-next-title">What happens next</h2>
+    <p data-edit-key="ga-rg-next-body">We reply to the email address you give us, with questions about your organization. If there is a fit, a written quote follows — every figure in writing, before you commit to anything.</p>
+  </div>
+  <form class="k-form" id="ga-register-form">
+    <div class="k-field">
+      <label for="f-org">Organization name</label>
+      <input id="f-org" name="org" type="text" autocomplete="organization" required>
+    </div>
+    <div class="k-field">
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="k-field">
+      <label for="f-email">Email address</label>
+      <p class="k-field__hint" id="f-email-hint">We reply to this address.</p>
+      <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-email-hint" required>
+    </div>
+    <div class="k-field">
+      <label for="f-product">Which product are you interested in?</label>
+      <select id="f-product" name="product">
+        <option>Connect — the member intranet</option>
+        <option>Public websites</option>
+        <option>SPILL — written peer support</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+    <div class="k-field">
+      <label for="f-note">About your organization <span class="k-field__optional">(optional)</span></label>
+      <p class="k-field__hint" id="f-note-hint">How many members, and what you use today, if anything.</p>
+      <textarea id="f-note" name="note" rows="4" aria-describedby="f-note-hint"></textarea>
+    </div>
+    <button class="k-btn" type="submit" data-edit-key="ga-rg-submit">Register interest</button>
+    <p data-edit-key="ga-rg-demo" style="margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-200);">Design demonstration: this form does not send. On the live site it delivers to Badger Gather and confirms on this page.</p>
+    <p id="ga-register-done" role="status" hidden data-edit-key="ga-rg-done">Thank you — in the demonstration, this is where your registration is confirmed and a reply is promised to your email address.</p>
+  </form>
+</section>
+</main>
+
+<footer class="k-footer">
+  <div class="k-footer__inner">
+    <div><h2 data-edit-key="ga-footer-brand">Badger Gather LLC</h2><p data-edit-key="ga-footer-line">Websites and member systems for organizations, set up and maintained for a monthly fee.</p></div>
+    <nav aria-label="Site"><h2>Site</h2><ul>
+      <li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="plans.html">Plans</a></li><li><a href="about.html">About</a></li><li><a href="register.html">Register interest</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></nav>
+    <nav aria-label="Products"><h2>Products</h2><ul>
+      <li><a href="connect.html">Connect</a></li><li><a href="public.html">Public websites</a></li><li><a href="spill.html">SPILL</a></li>
+    </ul></nav>
+    <nav aria-label="Legal"><h2>Legal</h2><ul>
+      <li><a href="legal.html">Legal centre</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="billing.html">Billing, cancellation, and refunds</a></li>
+    </ul></nav>
+  </div>
+  <p class="k-footer__legal">© 2026 Badger Gather LLC. All rights reserved. — Direction A, a design demonstration built with the Badger Gather Kit; product screens show demonstration data.</p>
+</footer>
+<script>
+  document.getElementById("ga-register-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    document.getElementById("ga-register-done").hidden = false;
+  });
+</script>
+<script src="../../../components/mobile-nav/component.js"></script>
+</body>
+</html>

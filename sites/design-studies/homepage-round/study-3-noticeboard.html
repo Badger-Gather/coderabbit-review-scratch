@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badger Gather — Study 3: The Noticeboard (homepage composition study)</title>
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../../tokens/base.css">
+<link rel="stylesheet" href="../../../tokens/themes/corporate.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Study 3 — THE NOTICEBOARD. The warmest, most editorial of the three:
+   an open hero whose heading spans the measure, then the products as
+   exhibits pinned to a sunken board — varied sizes, slight rotations,
+   hand notes in Caveat. Below, each product gets its own tint band,
+   so the page's rhythm is colour, paper, colour, paper. */
+.hero { padding-top: var(--space-7); }
+.hero h1 { font: 700 var(--text-800)/var(--leading-display) var(--font-display); letter-spacing: -0.01em; max-width: 16ch; margin: 0 0 var(--space-4); }
+.hero h1 .r { color: var(--color-action); }
+.hero__cols { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--space-6); align-items: end; }
+.hero .lede { max-width: 48ch; margin: 0; }
+.hero__side { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; }
+.hero__side .note { transform: rotate(-2deg); }
+.board-sec { padding-top: var(--space-5); }
+.board { background: var(--palette-cream-200); border: var(--border-200) solid var(--color-border-strong); border-radius: var(--radius-400); padding: var(--space-5); display: grid; grid-template-columns: 1.25fr 0.9fr 0.9fr; gap: var(--space-4); align-items: start; box-shadow: inset 0 2px 12px rgb(57 55 55 / 0.08); }
+.pin { position: relative; }
+.pin::before { content: ""; position: absolute; top: -0.55rem; left: 50%; margin-left: -0.55rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--color-action); border: var(--border-200) solid var(--color-edge); z-index: 3; box-shadow: 0 2px 0 rgb(57 55 55 / 0.3); }
+.pin--l { transform: rotate(-1.1deg); }
+.pin--r { transform: rotate(1.3deg); margin-top: var(--space-5); }
+.pin--m { transform: rotate(-0.6deg); margin-top: var(--space-3); }
+.board .note { display: block; text-align: center; margin-top: var(--space-2); }
+.band-sec { padding-block: 0; }
+.band-row { border-radius: var(--radius-400); border: var(--border-200) solid; padding: var(--space-5); display: grid; grid-template-columns: 0.8fr 1.2fr; gap: var(--space-6); align-items: center; margin-bottom: var(--space-5); }
+.band-row h3 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); margin: 0 0 var(--space-2); }
+.band-row p { line-height: var(--leading-body); margin: 0 0 var(--space-3); max-width: 38ch; }
+.band-row--flip { grid-template-columns: 1.2fr 0.8fr; }
+.band-row--flip .words { order: 2; }
+.band-row--flip figure { order: 1; }
+.band--connect { background: var(--accent-1-bg); border-color: var(--accent-1); }
+.band--public { background: var(--accent-2-bg); border-color: var(--accent-2); }
+.band--spill { background: var(--accent-3-bg); border-color: var(--accent-3); }
+.plans-panel { background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-400); box-shadow: var(--shadow-200); padding: var(--space-5); }
+.plans-panel .plan { border: 0; box-shadow: none; padding: 0; background: transparent; }
+.plans-panel .plan--ext { background: transparent; }
+.plans-panel .plan + .plan { border-left: var(--border-100) solid var(--color-border-strong); padding-left: var(--space-5); }
+@media (max-width: 64rem) {
+  .hero__cols, .band-row, .band-row--flip { grid-template-columns: 1fr; }
+  .band-row--flip .words { order: 1; } .band-row--flip figure { order: 2; }
+  .board { grid-template-columns: 1fr; }
+  .pin--r, .pin--m { margin-top: var(--space-3); }
+  .plans-panel .plan + .plan { border-left: 0; padding-left: 0; border-top: var(--border-100) solid var(--color-border-strong); padding-top: var(--space-4); }
+}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap hdr__in">
+  <a class="brand" href="#">Badger <b>Gather</b></a>
+  <nav>
+    <a href="#products">Products</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="paylink" href="#pay">Pay an invoice</a>
+    <a class="btn" href="#register">Register interest</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HERO — open, warm, the board below does the showing -->
+<section class="hero"><div class="wrap">
+  <h1>Websites and member systems, <span class="r">run for your organization.</span></h1>
+  <div class="hero__cols">
+    <p class="lede">Badger Gather builds three products — a member intranet, public websites, and a written peer-support service — sets each one up for your organization, and maintains it for a monthly fee.</p>
+    <div class="hero__side">
+      <p style="margin:0"><a class="btn" href="#register">Register interest</a> <a class="btn btn--ghost" href="#products">See the products</a></p>
+      <p class="note">three products, each running today ↓</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- THE BOARD — the products as pinned exhibits -->
+<section class="board-sec"><div class="wrap-wide"><div class="board">
+  <div class="pin pin--l">
+    <figure class="shot"><img src="../../../assets/media/products/connect-admin.png" alt="Connect's admin home: the tool cards officers use"><figcaption><b>Connect</b> &nbsp;The admin home. Demonstration data.</figcaption></figure>
+    <span class="note">the member intranet</span>
+  </div>
+  <div class="pin pin--r">
+    <figure class="shot"><img src="../../../assets/media/products/public-home-hero.png" alt="A Public homepage hero with poster type and photographs"><figcaption><b style="--cap-accent:var(--palette-peer-700)">Public websites</b> &nbsp;A homepage. Demonstration data.</figcaption></figure>
+    <span class="note">your public face</span>
+  </div>
+  <div class="pin pin--m">
+    <figure class="shot"><img src="../../../assets/media/products/spill-write.png" alt="A SPILL supporter writing a reply, step three of five"><figcaption><b style="--cap-accent:var(--palette-milk-700)">SPILL</b> &nbsp;Writing a reply. Demonstration data.</figcaption></figure>
+    <span class="note">written peer support</span>
+  </div>
+</div></div></section>
+
+<!-- PRODUCTS — staged exhibits on tint bands -->
+<section class="band-sec" id="products"><div class="wrap">
+  <h2 class="h2">Three products, each one running today</h2>
+
+  <div class="band-row band--connect">
+    <div class="words"><h3><span style="color:var(--accent-1)">Connect</span> — the member intranet</h3>
+    <p>Announcements, resources, training that records completion, and forms — behind one sign-in, with a member directory your officers keep current.</p>
+    <a class="door" href="#">Connect in full →</a></div>
+    <figure class="shot"><img src="../../../assets/media/products/connect-people-detail.png" alt="Detail of Connect's member directory: who to contact, by role"><figcaption><b>Connect</b> &nbsp;The member directory — who to contact, by role. Demonstration data.</figcaption></figure>
+  </div>
+
+  <div class="band-row band-row--flip band--public">
+    <div class="words"><h3><span style="color:var(--accent-2)">Public websites</span> — your public face</h3>
+    <p>Pages, forms, resources, and events, edited by your own officers. This week's sessions sit on the homepage, where the public already looks.</p>
+    <a class="door" href="#">Public websites in full →</a></div>
+    <figure class="shot"><img src="../../../assets/media/products/public-resources.png" alt="A Public resources directory, organised by topic"><figcaption><b style="--cap-accent:var(--palette-peer-700)">Public websites</b> &nbsp;The resources directory. Demonstration data.</figcaption></figure>
+  </div>
+
+  <div class="band-row band--spill">
+    <div class="words"><h3><span style="color:var(--accent-3)">SPILL</span> — written peer support</h3>
+    <p>Students write in; trained supporters reply in writing. Screening, a queue with honest states, and a reply workflow are built for that work. SPILL is peer support — not therapy, and not a crisis service.</p>
+    <a class="door" href="#">SPILL in full →</a></div>
+    <figure class="shot"><img src="../../../assets/media/products/spill-path-detail.png" alt="Detail: the tracked path to becoming a Student Supporter, on a coordinator's Today page"><figcaption><b style="--cap-accent:var(--palette-milk-700)">SPILL</b> &nbsp;The path to becoming a Student Supporter. Demonstration data.</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section style="padding-top:0"><div class="wrap">
+  <h2 class="h2">How it works</h2>
+  <p class="lede" style="max-width:46ch">Five steps. One of them is your decision, made with a price in front of you.</p>
+  <ol class="steps" style="margin-top:var(--space-4)">
+    <li><span class="num">01</span><div><h3>Register interest</h3><p>Tell us about your organization. It starts a conversation; it is not a contract.</p></div></li>
+    <li><span class="num">02</span><div><h3>We talk through your needs</h3><p>Which product, what your structure looks like, and what your officers need to run themselves.</p></div></li>
+    <li><span class="num">03</span><div><h3>You receive a written quote</h3><p>The setup fee, the monthly fee, and any add-ons, stated for your organization. Nothing is charged before you accept it.</p></div></li>
+    <li><span class="num">04</span><div><h3>We set up your site</h3><p>Configured for your structure, your wording, and your branding, with your own content in it. Your team learns the system on your own site.</p></div></li>
+    <li><span class="num">05</span><div><h3>You use it; we maintain it</h3><p>Updates, fixes, and backups are handled under the monthly fee. Your officers edit everyday content themselves, through the site.</p></div></li>
+  </ol>
+</div></section>
+
+<!-- PLANS — one panel, two entries -->
+<section id="plans" style="padding-top:0"><div class="wrap">
+  <div class="plans-panel">
+    <h2 class="h2">Two plans</h2>
+    <div class="plans">
+      <div class="plan"><h3>Standard</h3>
+        <p>The base service: your product, set up for your organization and maintained. Your officers edit content through the site itself.</p>
+        <p class="muted">Offered on Flexible monthly or Annual Commitment terms.</p>
+        <a class="door" href="#register">Register interest in Standard →</a></div>
+      <div class="plan plan--ext"><h3>Extended</h3>
+        <p>Standard, plus the add-ons your organization chooses — the ones that create ongoing work, and only those. Each add-on is named in your written quote.</p>
+        <p class="muted">Offered on Flexible monthly or Annual Commitment terms.</p>
+        <a class="door" href="#register">Register interest in Extended →</a></div>
+    </div>
+    <p style="margin-top:var(--space-4); max-width:52ch">Pricing is confirmed in a written quote and invoice. Rates are set per organization, so no figure is published here.</p>
+  </div>
+</div></section>
+
+<!-- PAY + CLOSE -->
+<div class="wrap"><div class="pay" id="pay"><div class="pay__row">
+  <div><h2>Already a customer?</h2><p>Pay an invoice with its number and the billing email it was sent to. The amount comes from the invoice itself — you never type one.</p></div>
+  <a class="btn btn--ghost" href="#pay">Pay an invoice</a>
+</div></div></div>
+
+<section class="close" id="register"><div class="wrap close__row">
+  <div><h2>Tell us about your organization</h2>
+  <p>Registering interest starts a conversation, not a contract. We reply with questions about your organization, then a written quote if there is a fit.</p></div>
+  <a class="btn" href="#register">Register interest</a>
+</div></section>
+</main>
+
+<footer class="ftr"><div class="wrap">
+  <div class="ftr__grid">
+    <div><h3>Badger Gather LLC</h3><p>Websites and member systems for organizations, set up and maintained for a monthly fee.</p></div>
+    <div><h3>Site</h3><ul><li><a href="#">Home</a></li><li><a href="#products">Products</a></li><li><a href="#plans">Plans</a></li><li><a href="#about">About</a></li><li><a href="#register">Register interest</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h3>Products</h3><ul><li><a href="#products">Connect</a></li><li><a href="#products">Public websites</a></li><li><a href="#products">SPILL</a></li></ul></div>
+    <div><h3>Legal</h3><ul><li><a href="#">Legal centre</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Billing, cancellation, and refunds</a></li></ul></div>
+  </div>
+  <p class="ftr__base">© 2026 Badger Gather LLC. All rights reserved. — A design study built with the Badger Gather Kit; product screens show demonstration data.</p>
+</div></footer>
+</body>
+</html>

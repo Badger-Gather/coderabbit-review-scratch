@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badger Gather — style tiles</title>
+<style>
+@font-face{font-family:"Libre Franklin";src:url("assets/fonts/LibreFranklin.ttf") format("truetype");font-weight:100 1000}
+@font-face{font-family:"IBM Plex Mono";src:url("assets/fonts/IBMPlexMono-Regular.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"IBM Plex Mono";src:url("assets/fonts/IBMPlexMono-Medium.ttf") format("truetype");font-weight:500}
+:root{
+  --sheet:#FCFCFA; --ink:#16181D; --graphite:#5B6068; --rule:#D8D9D4;
+  --ochre:#B57A10; --ochre-deep:#7D5600;
+  --franklin:"Libre Franklin",sans-serif; --mono:"IBM Plex Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--franklin);background:#ECECE8;color:var(--ink)}
+.pagehead{max-width:1180px;margin:0 auto;padding:28px 24px 8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#55534C}
+.tile{max-width:1180px;margin:18px auto 34px;background:var(--sheet);border:1px solid #C9C9C2;padding:56px 64px 48px}
+.tile.dark{background:var(--ink);color:#F2F2EE;border-color:var(--ink)}
+.tilehead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px double var(--ink);padding-bottom:14px;margin-bottom:34px}
+.dark .tilehead{border-color:#F2F2EE}
+.tilehead .t{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.tilehead .n{font-family:var(--mono);font-size:12px;color:var(--ochre-deep)}
+.dark .tilehead .n{color:var(--ochre)}
+.lockup{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.wordmark{font-weight:800;font-size:40px;letter-spacing:-.02em}
+.lockup-note{font-family:var(--mono);font-size:11.5px;color:var(--graphite);text-transform:uppercase;letter-spacing:.08em;margin-bottom:36px}
+.dark .lockup-note{color:#A9ACB2}
+h2.spec{font-weight:900;font-size:52px;line-height:1.02;letter-spacing:-.025em;max-width:12em;margin-bottom:14px}
+p.lede{font-size:18px;line-height:1.55;max-width:34em;color:#26282E;margin-bottom:34px}
+.dark p.lede{color:#D9DBDE}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:36px}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ochre-deep);margin-bottom:12px}
+.dark .label{color:var(--ochre)}
+.type-row{border-top:1px solid var(--rule);padding:10px 0}
+.dark .type-row{border-color:#33363C}
+.type-row .who{font-family:var(--mono);font-size:11px;color:var(--graphite);text-transform:uppercase;letter-spacing:.06em}
+.dark .type-row .who{color:#A9ACB2}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sw{border:1px solid var(--rule);padding:12px}
+.sw .chip{height:44px;margin-bottom:10px;border:1px solid rgba(0,0,0,.08)}
+.sw .nm{font-weight:600;font-size:14px}
+.sw .hx{font-family:var(--mono);font-size:11.5px;color:var(--graphite)}
+.dark .sw{border-color:#33363C}.dark .sw .hx{color:#A9ACB2}
+.btns{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.btn{display:inline-block;font-weight:600;font-size:15.5px;padding:11px 20px;border-radius:2px;text-decoration:none}
+.btn.primary{background:var(--ink);color:var(--sheet)}
+.btn.secondary{border:1.5px solid var(--ink);color:var(--ink)}
+.dark .btn.primary{background:var(--sheet);color:var(--ink)}
+.dark .btn.secondary{border-color:#F2F2EE;color:#F2F2EE}
+a.lnk{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ochre);font-weight:500}
+.dark a.lnk{color:#F2F2EE}
+.plate{border-bottom:1px solid var(--ink);padding-bottom:8px;max-width:520px}
+.plate img{display:block;width:100%;height:230px;object-fit:cover;object-position:top left}
+.plate figcaption{font-family:var(--mono);font-size:11.5px;margin-top:8px;color:var(--graphite);text-transform:uppercase;letter-spacing:.05em}
+.dark .plate{border-color:#F2F2EE}.dark .plate figcaption{color:#A9ACB2}
+.plate figcaption b{color:var(--ochre-deep);font-weight:500}
+.dark .plate figcaption b{color:var(--ochre)}
+.entry{border-top:1px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:86px 1fr;gap:18px}
+.dark .entry{border-color:#F2F2EE}
+.entry .folio{font-family:var(--mono);font-size:12px;color:var(--ochre-deep);text-transform:uppercase;letter-spacing:.06em}
+.dark .entry .folio{color:var(--ochre)}
+.entry h3{font-weight:800;font-size:21px;letter-spacing:-.01em;margin-bottom:6px}
+.entry p{font-size:15.5px;line-height:1.55;color:#33353B;max-width:36em}
+.dark .entry p{color:#C9CBD0}
+sup{color:var(--ochre-deep);font-weight:600}
+.dark sup{color:var(--ochre)}
+@media(max-width:760px){.tile{padding:36px 22px}.grid{grid-template-columns:1fr}h2.spec{font-size:36px}.wordmark{font-size:30px}}
+</style>
+</head>
+<body>
+<p class="pagehead">Badger Gather — identity style tiles · Stage 3, design methodology reversal · December 2026</p>
+
+<!-- TILE A — the register on Sheet -->
+<section class="tile">
+  <div class="tilehead"><span class="t">Tile A — the register, on Sheet</span><span class="n">Identity v1</span></div>
+  <div class="lockup">
+    <svg width="40" height="25" viewBox="0 0 36 22" aria-hidden="true"><rect x="0" y="0" width="36" height="5" fill="#16181D"/><rect x="0" y="8.5" width="26" height="5" fill="#16181D"/><rect x="0" y="17" width="16" height="5" fill="#B57A10"/></svg>
+    <span class="wordmark">Badger Gather</span>
+  </div>
+  <p class="lockup-note">Wordmark — Libre Franklin ExtraBold · gather mark: the fore-edge of a gathered signature</p>
+
+  <h2 class="spec">Software that survives the handover.</h2>
+  <p class="lede">Badger Gather builds and maintains websites and member systems for organisations whose officers change every year. The system stays; the record stays; the next officer opens it and begins.</p>
+
+  <div class="grid">
+    <div>
+      <p class="label">Type — two families</p>
+      <div class="type-row"><span class="who">Display · Franklin 900</span><div style="font-weight:900;font-size:27px;letter-spacing:-.02em">Kept in order, handed on whole</div></div>
+      <div class="type-row"><span class="who">Text · Franklin 400/600</span><div style="font-size:16px;line-height:1.5">Entries, prose, navigation, and buttons are set in Franklin at reading sizes, on a measure of sixty-odd characters.</div></div>
+      <div class="type-row"><span class="who">Record · Plex Mono</span><div style="font-family:var(--mono);font-size:13.5px">§ 02 — THE PRODUCTS · PLATE 1 · DEMONSTRATION DATA</div></div>
+    </div>
+    <div>
+      <p class="label">Colour — Sheet, Ink, one mark of ochre</p>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#FCFCFA"></div><div class="nm">Sheet</div><div class="hx">#FCFCFA · ground</div></div>
+        <div class="sw"><div class="chip" style="background:#16181D"></div><div class="nm">Ink</div><div class="hx">#16181D · text, fields</div></div>
+        <div class="sw"><div class="chip" style="background:#B57A10"></div><div class="nm">Register ochre</div><div class="hx">#B57A10 · marks only</div></div>
+      </div>
+      <p style="font-size:14.5px;line-height:1.55;color:var(--graphite);margin-top:14px">Product colours appear only inside product plates. Company chrome borrows none of them — no Badger red, no cream, no dots, no rounded type.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <p class="label">Actions — rectangles, one filled</p>
+      <div class="btns"><a class="btn primary" href="#">Register interest</a><a class="btn secondary" href="#">Pay an invoice</a></div>
+      <p style="font-size:14.5px;color:var(--graphite)">Links are <a class="lnk" href="#">underlined in ochre</a>. No pills anywhere in company chrome.</p>
+    </div>
+    <div>
+      <p class="label">The plate — evidence, cropped and captioned</p>
+      <figure class="plate">
+        <img src="../../assets/media/products/connect-training-detail.png" alt="Detail of a Connect training module, showing its header panel and step list">
+        <figcaption><b>Plate 1</b> · Connect — a training module, step by step · Demonstration data</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="entry">
+    <span class="folio">§ 02<br>The products</span>
+    <div>
+      <h3>Entries, not sections</h3>
+      <p>Each subject is one numbered entry, ruled above, its folio in the margin. A claim that needs locating carries an annotation<sup>1</sup> tied to a plate — the marginalia of a kept record. <span style="font-family:var(--mono);font-size:12.5px;color:var(--graphite)">¹ Completion is recorded as members finish — visible in Plate 1.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- TILE B — the register on Ink -->
+<section class="tile dark">
+  <div class="tilehead"><span class="t">Tile B — the register, on Ink</span><span class="n">The colophon ground</span></div>
+  <div class="lockup">
+    <svg width="40" height="25" viewBox="0 0 36 22" aria-hidden="true"><rect x="0" y="0" width="36" height="5" fill="#F2F2EE"/><rect x="0" y="8.5" width="26" height="5" fill="#F2F2EE"/><rect x="0" y="17" width="16" height="5" fill="#B57A10"/></svg>
+    <span class="wordmark">Badger Gather</span>
+  </div>
+  <p class="lockup-note">Used at most once per page — the register's back board: terms in brief, or the closing entry</p>
+
+  <h2 class="spec">The terms, in brief.</h2>
+  <p class="lede">Two plans, Standard and Extended. Every price is stated in a written quote before anything is charged; a setup fee, where quoted, can be waived in the quote. Invoices are paid by card or bank transfer on the payment provider's own page.</p>
+
+  <div class="grid">
+    <div>
+      <p class="label">On Ink</p>
+      <div class="type-row"><span class="who">Display · Franklin 900, Sheet</span><div style="font-weight:900;font-size:27px;letter-spacing:-.02em">Kept in order, handed on whole</div></div>
+      <div class="type-row"><span class="who">Record · Plex Mono, ochre folios</span><div style="font-family:var(--mono);font-size:13.5px">§ 05 — TERMS IN BRIEF · FOLIO 12</div></div>
+    </div>
+    <div>
+      <p class="label">Actions on Ink</p>
+      <div class="btns"><a class="btn primary" href="#">Register interest</a><a class="btn secondary" href="#">Read the plans in full</a></div>
+      <p style="font-size:14.5px;color:#A9ACB2">The same rectangles, reversed. Ochre keeps its one job — <a class="lnk" href="#">the record's marks</a> — on either ground.</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <span class="folio">§ 05<br>Terms</span>
+    <div>
+      <h3>One dark field per page</h3>
+      <p>The ink ground is rationed the way containment was not, in the old process: it appears once, for the same job every time, so a visitor learns what it means — <em>this is the binding part</em> — the way a register's back board closes the book.</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>

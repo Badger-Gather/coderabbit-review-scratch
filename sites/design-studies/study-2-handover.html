@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badger Gather — Study 2: The Handover</title>
+<style>
+@font-face{font-family:"Fraunces";src:url("../../tokens/fonts/fraunces-900.ttf") format("truetype");font-weight:900}
+@font-face{font-family:"Fraunces";src:url("../../tokens/fonts/fraunces-500.ttf") format("truetype");font-weight:500}
+@font-face{font-family:"Source Serif";src:url("../../tokens/fonts/source-serif-4-400.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"Source Serif";src:url("../../tokens/fonts/source-serif-4-600.ttf") format("truetype");font-weight:600}
+@font-face{font-family:"Libre Franklin";src:url("assets/fonts/LibreFranklin.ttf") format("truetype");font-weight:100 1000}
+@font-face{font-family:"IBM Plex Mono";src:url("assets/fonts/IBMPlexMono-Regular.ttf") format("truetype");font-weight:400}
+:root{--sheet:#FCFCFA;--ink:#16181D;--graphite:#5B6068;--rule:#D8D9D4;--ochre:#B57A10;--ochre-deep:#7D5600;
+--disp:"Fraunces",serif;--serif:"Source Serif",serif;--sans:"Libre Franklin",sans-serif;--m:"IBM Plex Mono",monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--serif);background:var(--sheet);color:var(--ink);-webkit-font-smoothing:antialiased}
+header{border-bottom:1px solid var(--rule)}
+.hd{max-width:1240px;margin:0 auto;padding:20px 32px;display:flex;align-items:center;gap:14px}
+.hd .wm{font-family:var(--sans);font-weight:800;font-size:22px;letter-spacing:-.02em;margin-right:auto}
+.hd nav{display:flex;gap:26px;font-family:var(--sans);font-size:15px;font-weight:500}
+.hd nav a{color:var(--ink);text-decoration:none}
+.btn{font-family:var(--sans);display:inline-block;background:var(--ink);color:var(--sheet);font-weight:600;font-size:15px;padding:10px 18px;border-radius:2px;text-decoration:none}
+.col{max-width:780px;margin:0 auto;padding:0 32px}
+.wide{max-width:1240px;margin:0 auto;padding:0 32px}
+/* opening essay */
+.open{padding:72px 0 8px;text-align:left}
+.open .dateline{font-family:var(--m);font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ochre-deep);margin-bottom:30px}
+.open h1{font-family:var(--disp);font-weight:900;font-size:64px;line-height:1.04;letter-spacing:-.01em;margin-bottom:28px}
+.open h1 em{font-weight:500;font-style:italic}
+.open p{font-size:21px;line-height:1.62;margin-bottom:22px;color:#232529}
+.open p b{font-weight:600}
+/* year scale */
+.years{max-width:1240px;margin:44px auto 0;padding:0 32px}
+.years .track{border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.years .yr{padding:14px 18px 0 0;border-top:none;position:relative}
+.years .yr::before{content:"";position:absolute;top:-7px;left:0;width:11px;height:11px;background:var(--sheet);border:2px solid var(--ink);border-radius:50%}
+.years .yr.now::before{background:var(--ochre);border-color:var(--ochre-deep)}
+.years .y{font-family:var(--disp);font-weight:900;font-size:30px}
+.years .t{font-size:15.5px;line-height:1.5;color:#3A3C41;margin-top:4px;max-width:15em}
+.years .cap{font-family:var(--m);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--graphite);margin-top:26px}
+/* chapters */
+.chapter{padding:64px 0 8px}
+.chapter .k{font-family:var(--m);font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ochre-deep);margin-bottom:18px}
+.chapter h2{font-family:var(--disp);font-weight:900;font-size:42px;line-height:1.08;margin-bottom:20px}
+.chapter p{font-size:19.5px;line-height:1.62;color:#232529;margin-bottom:20px;max-width:35em}
+.chapter p b{font-weight:600}
+figure.plate{margin:30px 0 8px;border-bottom:1px solid var(--ink);padding-bottom:7px}
+figure.plate img{display:block;width:100%;height:340px;object-fit:cover;object-position:top left}
+figure.plate figcaption{font-family:var(--m);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--graphite);margin-top:7px}
+figure.plate figcaption b{color:var(--ochre-deep);font-weight:500}
+.split{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start}
+.split figure.plate{margin-top:6px}
+.split figure.plate img{height:210px}
+/* terms as a letter */
+.letter{background:#F4F2EC;border:1px solid var(--rule);padding:44px 48px;margin:64px 0}
+.letter .k{font-family:var(--m);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--ochre-deep);margin-bottom:16px}
+.letter h2{font-family:var(--disp);font-weight:900;font-size:32px;margin-bottom:16px}
+.letter p{font-size:18px;line-height:1.6;color:#232529;margin-bottom:14px;max-width:38em}
+.letter p b{font-weight:600}
+/* close */
+.close{padding:20px 0 70px}
+.close h2{font-family:var(--disp);font-weight:900;font-size:44px;line-height:1.06;margin-bottom:18px}
+.close p{font-size:19.5px;line-height:1.6;color:#232529;max-width:33em;margin-bottom:26px}
+.close .pay{border-top:1px solid var(--rule);margin-top:44px;padding-top:22px;font-family:var(--sans);font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.close .pay a{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ochre)}
+footer{border-top:1px solid var(--ink)}
+.ft{max-width:1240px;margin:0 auto;padding:30px 32px 40px;display:flex;gap:60px;flex-wrap:wrap;font-family:var(--sans)}
+.ft h4{font-family:var(--m);font-weight:400;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--graphite);margin-bottom:10px}
+.ft ul{list-style:none;font-size:14.5px;line-height:2}
+.ft ul a{color:var(--ink);text-decoration:none}
+.ft .legal{flex-basis:100%;font-family:var(--m);font-size:11.5px;color:var(--graphite);border-top:1px solid var(--rule);padding-top:14px;line-height:1.7}
+@media(max-width:820px){
+  .hd nav{display:none}
+  .open h1{font-size:40px}
+  .open p{font-size:18.5px}
+  .years .track{grid-template-columns:1fr 1fr;gap:22px}
+  .split{grid-template-columns:1fr}
+  .letter{padding:30px 24px}
+  .close .pay{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <svg width="32" height="20" viewBox="0 0 36 22" aria-hidden="true"><rect x="0" y="0" width="36" height="5" fill="#16181D"/><rect x="0" y="8.5" width="26" height="5" fill="#16181D"/><rect x="0" y="17" width="16" height="5" fill="#B57A10"/></svg>
+  <span class="wm">Badger Gather</span>
+  <nav><a href="#">Products</a><a href="#">Plans</a><a href="#">About</a><a href="#">Contact</a></nav>
+  <a class="btn" href="#">Register interest</a>
+</div></header>
+
+<main>
+  <section class="col open">
+    <p class="dateline">Madison, Wisconsin — at the start of every term</p>
+    <h1>Every year, the officers leave. <em>The system shouldn't.</em></h1>
+    <p>It happens on a schedule nobody chose. The president graduates, the treasurer hands over a drive folder and a password, and the organisation's memory walks out with them — the member list, the training records, the forms, the website nobody else knows how to update.</p>
+    <p>Badger Gather builds the systems those organisations run on — a member intranet, a public website, a written peer-support service — and maintains them, so that <b>what the organisation knows stays with the organisation</b>, whoever holds office this year.</p>
+  </section>
+
+  <section class="years" aria-label="The handover, year by year">
+    <div class="track">
+      <div class="yr"><div class="y">2024</div><p class="t">A treasurer sets up the system for her organisation's structure.</p></div>
+      <div class="yr"><div class="y">2025</div><p class="t">She graduates. Her successor opens the same records, complete.</p></div>
+      <div class="yr"><div class="y">2026</div><p class="t">A third officer adds members, runs training, edits the public site.</p></div>
+      <div class="yr now"><div class="y">2027</div><p class="t">The next handover is already ordinary. Nothing needs rebuilding.</p></div>
+    </div>
+    <p class="cap">The handover, as it runs on Badger Gather systems — the officers change; the register doesn't</p>
+  </section>
+
+  <section class="col chapter">
+    <p class="k">Chapter one — the member system</p>
+    <h2>Connect keeps the organisation's memory</h2>
+    <p>Members, announcements, resources, training that records who has finished it, and the answers to every form your public site collects — gathered in one place, behind one sign-in. Your officers run it themselves, from an admin home built as plain tools rather than a control panel: People, Training &amp; Goals, Hiring, Website Forms.</p>
+    <figure class="plate"><img src="../../assets/media/products/connect-admin.png" alt="Connect's admin home, showing the tool cards officers use"><figcaption><b>Plate 1</b> · Connect — the admin home · Demonstration data</figcaption></figure>
+    <p>When a new officer takes over, there is nothing to inherit by hand. The directory is current, the training history is recorded, and the forms still route themselves.</p>
+  </section>
+
+  <section class="col chapter">
+    <p class="k">Chapter two — the public face</p>
+    <h2>The website the public sees, edited by the people who run it</h2>
+    <div class="split">
+      <div>
+        <p>A Public website carries your pages, forms, resources, and events — including this week's sessions on the homepage, where the public already looks.</p>
+        <p>It is edited through the same kind of admin area as Connect, by your own officers. No update waits on a developer, and no page goes stale because the one person who knew the password has left.</p>
+      </div>
+      <figure class="plate"><img src="../../assets/media/products/public-resources.png" alt="A Public website's resources directory"><figcaption><b>Plate 2</b> · Public — the resources directory · Demo data</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="col chapter">
+    <p class="k">Chapter three — written peer support</p>
+    <h2>SPILL: a service with a workflow, not an inbox</h2>
+    <p>Students write in; trained supporters reply in writing. SPILL gives that work its shape — screening, a queue that shows honest states, and a reply written on one screen in five tracked steps. It is peer support: <b>not therapy, not a medical service, and not a crisis line</b> — and the system never describes it as one.</p>
+    <figure class="plate"><img src="../../assets/media/products/spill-today-crop.png" alt="SPILL's Today page for a supporter"><figcaption><b>Plate 3</b> · SPILL — a supporter's Today page · Demonstration data</figcaption></figure>
+  </section>
+
+  <section class="col">
+    <div class="letter">
+      <p class="k">The terms, as a letter</p>
+      <h2>How working with us runs</h2>
+      <p>You register interest; we talk through what your organisation needs; <b>you receive a written quote</b> — setup fee, monthly fee, any add-ons, stated for your organisation — and nothing is charged before you accept it. We set the system up with your team, on your own content. From then on we maintain it: updates, fixes, and backups, under one of two plans, <b>Standard</b> or <b>Extended</b>, on Flexible monthly terms or an Annual Commitment.</p>
+      <p>Pricing is confirmed in a written quote and invoice. Rates are set per organisation, so no figure is published here — that is deliberate, and it is the same for everyone.</p>
+    </div>
+  </section>
+
+  <section class="col close">
+    <h2>Begin the conversation before the handover, not after it.</h2>
+    <p>Registering interest is not a contract. We reply with questions about your organisation, then a written quote if there is a fit.</p>
+    <a class="btn" href="#">Register interest</a>
+    <div class="pay"><span><b>Already a customer?</b> Pay an invoice with its number and the billing email it was sent to — the amount comes from the invoice itself.</span><a href="#">Pay an invoice</a></div>
+  </section>
+</main>
+
+<footer><div class="ft">
+  <div><h4>Badger Gather LLC</h4><ul><li>Websites and member systems,</li><li>set up and maintained for a monthly fee.</li></ul></div>
+  <div><h4>Site</h4><ul><li><a href="#">Products</a></li><li><a href="#">Plans</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Billing, cancellation, and refunds</a></li></ul></div>
+  <p class="legal">© 2026 Badger Gather LLC. All rights reserved. — Study 2, "The Handover": a design study; product screens show demonstration data.</p>
+</div></footer>
+</body>
+</html>

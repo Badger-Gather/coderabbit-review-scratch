@@ -1,0 +1,153 @@
+/* gather-a site.css — Direction A's page composition, per CONCEPT.md.
+   Site-level composition only: kit components and layout primitives do
+   the component work; this file arranges movements on the page, sets
+   the hero's composed type, and carries the transitions between
+   movements. Tokens only — a theme re-points everything here. */
+
+/* --- the axis -----------------------------------------------------------
+   Everything starts from the same left edge at standard measure.
+   Exhibits break right of the words or wider than the measure,
+   in that order of escalation. Nothing is centred. */
+.ga-axis { max-width: var(--measure); margin-inline: auto; padding-inline: var(--space-3); }
+.ga-wide { max-width: calc(var(--measure) + 16rem); margin-inline: auto; padding-inline: var(--space-3); }
+
+/* --- hero: words on the axis, then the exhibits at wide measure ---------
+   Pass 2 restructure: the side-by-side hero starved the heading (its
+   first composed line wrapped) and put the detail exhibit over the main
+   caption. The words now take the axis at reading measure, and the
+   exhibit stack follows at wide measure — the model the Public movement
+   proved on the same page. */
+.ga-hero { padding-top: var(--space-7); }
+.ga-hero__words { max-width: 46rem; }
+.ga-hero h1 { font: 700 var(--text-700)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-4); letter-spacing: -0.01em; }
+.ga-hero h1 .ga-line { display: block; }
+.ga-hero__lede { font-size: var(--text-400); line-height: var(--leading-body); max-width: 52ch; margin: 0 0 var(--space-5); }
+.ga-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
+.ga-hero__exhibits { margin-top: var(--space-6); }
+/* the hero's stack overhangs the hero's own box, so the first product
+   movement begins inside the hero's visual field — a continuation,
+   not a break (CONCEPT.md, transitions). The overlap sits at the
+   stack's right, clear of the main caption, which reads from the left. */
+.ga-hero .k-shot-stack { margin-bottom: calc(var(--space-7) * -0.55); }
+.ga-hero .k-shot-stack .k-shot--overlap { left: auto; right: calc(var(--space-3) * -1); }
+@media (max-width: 40rem) {
+  .ga-hero { padding-top: var(--space-5); }
+  .ga-hero h1 { font-size: var(--text-600); }
+  .ga-hero .k-shot-stack { margin-bottom: 0; }
+  .ga-hero .k-shot-stack .k-shot--overlap { right: 0; }
+}
+
+/* --- header and footer, composed for this site ---------------------------
+   The brand never wraps; at phone width the pay link moves into the
+   mobile-nav panel, and this site's footer carries four groups where
+   the kit footer's grid carries three. */
+.k-header__brand { white-space: nowrap; }
+@media (max-width: 40rem) { .ga-paylink { display: none; } }
+.k-footer__inner { grid-template-columns: 1.8fr 0.9fr 0.9fr 0.9fr; }
+@media (max-width: 40rem) { .k-footer__inner { grid-template-columns: 1fr; } }
+
+/* --- section headings set directly, not inline --------------------------- */
+.ga-h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-4); }
+
+/* --- the closing ask: an open movement on paper ---------------------------
+   Pass 2: the red band sat directly on the red footer and the two read
+   as one mass. The ask is now stated on the paper, in display type,
+   with the red carried by its button alone; the footer is the site's
+   only red field. */
+.ga-close { padding-block: var(--space-7); border-top: var(--border-200) solid var(--color-border-strong); }
+.ga-close__row { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); align-items: center; justify-content: space-between; }
+.ga-close h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-2); max-width: 24ch; }
+.ga-close p { margin: 0; line-height: var(--leading-body); max-width: 46ch; }
+.ga-close__actions { margin: 0; }
+
+/* --- product movements ---------------------------------------------------
+   One product per movement: its name in its own colour, one sentence,
+   one exhibit, one door. Movements alternate the exhibit's side and
+   width; the words always start on the axis. */
+.ga-move { padding-block: var(--space-6); }
+.ga-move__grid { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: var(--space-6); align-items: center; }
+.ga-move__grid--flip { grid-template-columns: 1.28fr 0.72fr; }
+.ga-move__grid--flip .ga-move__words { order: 2; }
+.ga-move__grid--flip .ga-move__exhibit { order: 1; }
+.ga-move__name { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); margin: 0 0 var(--space-2); }
+.ga-move__name .ga-who { color: var(--move-accent, var(--color-action)); }
+.ga-move p { line-height: var(--leading-body); max-width: 36ch; margin: 0 0 var(--space-3); }
+@media (max-width: 40rem) {
+  .ga-move__grid, .ga-move__grid--flip { grid-template-columns: 1fr; gap: var(--space-4); }
+  .ga-move__grid--flip .ga-move__words { order: 1; }
+  .ga-move__grid--flip .ga-move__exhibit { order: 2; }
+}
+
+/* the section opening that introduces the movements */
+.ga-products-head { padding-top: var(--space-8); }
+.ga-products-head h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0; max-width: 24ch; }
+@media (max-width: 40rem) { .ga-products-head { padding-top: var(--space-6); } }
+
+/* --- process: numbered rules, the page's quiet passage ----------------- */
+.ga-steps { list-style: none; margin: 0; padding: 0; }
+.ga-steps li { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--space-3); padding: var(--space-3) 0; border-top: var(--border-100) solid var(--color-border-strong); align-items: baseline; }
+.ga-steps li:first-child { border-top: 0; padding-top: 0; }
+.ga-steps .ga-num { font: 600 var(--text-300)/1 var(--font-mono); color: var(--color-text-muted); }
+.ga-steps h3 { font: 700 var(--text-500)/var(--leading-snug) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-1); }
+.ga-steps p { margin: 0; line-height: var(--leading-body); max-width: var(--measure-text); }
+@media (max-width: 40rem) { .ga-steps li { grid-template-columns: 1fr; gap: var(--space-1); } .ga-steps .ga-num { display: none; } }
+
+/* --- plans on the homepage: two open entries, no cards ------------------ */
+.ga-plans { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+.ga-plans h3 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-2); }
+.ga-plans p { line-height: var(--leading-body); margin: 0 0 var(--space-3); max-width: 38ch; }
+@media (max-width: 40rem) { .ga-plans { grid-template-columns: 1fr; gap: var(--space-4); } }
+
+/* --- the pay strip: a utility, deliberately plain ----------------------- */
+.ga-pay { border-top: var(--border-200) solid var(--color-border-strong); padding-block: var(--space-5); }
+.ga-pay__row { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: baseline; justify-content: space-between; }
+.ga-pay h2 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-1); }
+.ga-pay p { margin: 0; line-height: var(--leading-body); max-width: 52ch; }
+
+/* --- interior openings: a heading and one sentence, then work ----------- */
+.ga-head { padding-top: var(--space-7); padding-bottom: var(--space-5); }
+.ga-head h1 { font: 700 var(--text-700)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-3); max-width: 22ch; }
+.ga-head h1 .ga-who { color: var(--head-accent, var(--color-action)); }
+.ga-head__lede { font-size: var(--text-400); line-height: var(--leading-body); max-width: var(--measure-text); margin: 0; }
+@media (max-width: 40rem) { .ga-head h1 { font-size: var(--text-600); } }
+
+/* --- fact rows on product and plans pages ------------------------------- */
+.ga-facts { list-style: none; margin: 0; padding: 0; border-top: var(--border-100) solid var(--color-border-strong); }
+.ga-facts li { padding: var(--space-3) 0; border-bottom: var(--border-100) solid var(--color-border-strong); line-height: var(--leading-body); max-width: var(--measure-text); }
+.ga-facts li strong { color: var(--color-heading); }
+
+/* --- the pay page's lookup result --------------------------------------- */
+.ga-result { background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-300); box-shadow: var(--shadow-100); padding: var(--space-4); max-width: var(--measure-narrow); }
+.ga-result dl { margin: 0 0 var(--space-3); }
+.ga-result dl div { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-1) 0; border-top: var(--border-100) solid var(--color-border); }
+.ga-result dl div:first-child { border-top: 0; }
+.ga-result dt { font-weight: 600; }
+.ga-result dd { margin: 0; text-align: right; }
+
+/* --- utilities ------------------------------------------------------------ */
+.ga-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.ga-table { border-collapse: collapse; width: 100%; line-height: var(--leading-body); }
+.ga-table th, .ga-table td { text-align: left; vertical-align: top; padding: var(--space-3); border-top: var(--border-100) solid var(--color-border-strong); }
+.ga-table thead th { font: 700 var(--text-400)/var(--leading-snug) var(--font-display); color: var(--color-heading); border-top: 0; }
+.ga-table tbody th { font-weight: 600; color: var(--color-heading); max-width: 16rem; }
+@media (max-width: 40rem) {
+  .ga-table, .ga-table thead, .ga-table tbody, .ga-table tr, .ga-table th, .ga-table td { display: block; }
+  .ga-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ga-table td { padding-top: 0; border-top: 0; }
+  .ga-table tbody th { padding-bottom: var(--space-1); }
+}
+
+/* --- legal pages: a document index and readable documents --------------- */
+.ga-docnav { list-style: none; margin: 0 0 var(--space-5); padding: 0; border-top: var(--border-100) solid var(--color-border-strong); max-width: var(--measure-text); }
+.ga-docnav li { padding: var(--space-2) 0; border-bottom: var(--border-100) solid var(--color-border-strong); }
+
+/* --- phone header: the toggle is an icon, the action never wraps ---------
+   Pass 2 finding: brand + labelled Menu toggle + Register button exceed
+   a phone's width and the three collide. The toggle keeps its accessible
+   name (the word stays in the markup for assistive tech via the button's
+   text — visually it is the icon alone at this width). */
+.k-header__cta { white-space: nowrap; }
+@media (max-width: 40rem) {
+  .k-mnav__toggle { font-size: 0; padding: var(--space-2); }
+  .k-mnav__toggle span { font-size: var(--text-400); line-height: 1; }
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badger Gather — Study 1: The Marquee (homepage composition study)</title>
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../../tokens/base.css">
+<link rel="stylesheet" href="../../../tokens/themes/corporate.css">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Study 1 — THE MARQUEE. The hero is a staged scene: words left, and a
+   layered stack of real screens right — a main exhibit, Public's photo
+   circles borrowed as a device, SPILL's phone standing in front. The
+   stack overhangs into the showcase, so the page reads as one scene,
+   not stacked blocks. */
+.hero { padding-top: var(--space-6); padding-bottom: 0; position: relative; }
+.hero__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--space-6); align-items: center; }
+.hero h1 { font: 700 var(--text-800)/var(--leading-display) var(--font-display); letter-spacing: -0.01em; margin: 0 0 var(--space-4); }
+.hero h1 .r { color: var(--color-action); }
+.hero .lede { max-width: 46ch; margin: 0 0 var(--space-5); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.scene { position: relative; min-height: 30rem; }
+.scene .main { position: absolute; inset: 0 6% auto 0; transform: rotate(-1.2deg); }
+.scene .circ { position: absolute; width: 11.5rem; left: -1.5rem; bottom: 2.5rem; z-index: 3; }
+.scene .circ2 { position: absolute; width: 8rem; right: 12%; top: -1.2rem; z-index: 3; }
+.scene .phone { position: absolute; width: 8.5rem; right: -0.5rem; bottom: -1.5rem; z-index: 4; border-radius: var(--radius-400); }
+.scene .phone img { border-radius: calc(var(--radius-400) - 10px); }
+.scene .note { position: absolute; left: 9rem; bottom: 0.4rem; transform: rotate(-4deg); z-index: 5; }
+.scene .blob { position: absolute; width: 16rem; height: 16rem; border-radius: 50%; background: var(--color-action-tint); right: -3rem; top: 3rem; z-index: 0; }
+.scene figure, .scene img { position: relative; }
+.showcase-sec { padding-top: var(--space-8); }
+.rail { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-3); list-style: none; margin: var(--space-5) 0 0; padding: 0; counter-reset: step; }
+.rail li { border-top: var(--border-300) solid var(--color-border-strong); padding-top: var(--space-3); }
+.rail .n { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: var(--border-200) solid var(--color-edge); background: var(--color-surface); font: 700 var(--text-300)/1 var(--font-display); box-shadow: var(--shadow-button-soft); margin-bottom: var(--space-2); }
+.rail h3 { font: 700 var(--text-400)/var(--leading-snug) var(--font-display); margin: 0 0 var(--space-1); }
+.rail p { margin: 0; font-size: var(--text-200); line-height: var(--leading-snug); color: var(--color-text-muted); }
+.officers { background: var(--accent-2-bg); border-block: var(--border-200) solid var(--accent-2); }
+.officers__grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: var(--space-6); align-items: center; }
+.officers h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); margin: 0 0 var(--space-3); }
+.officers p { line-height: var(--leading-body); margin: 0 0 var(--space-3); max-width: 42ch; }
+@media (max-width: 64rem) {
+  .hero__grid, .officers__grid { grid-template-columns: 1fr; }
+  .scene { min-height: 0; margin-top: var(--space-5); }
+  .scene .main { position: relative; inset: auto; }
+  .scene .circ { width: 7.5rem; left: auto; right: 8%; bottom: -2rem; }
+  .scene .circ2, .scene .phone, .scene .note { display: none; }
+  .rail { grid-template-columns: 1fr; }
+  .rail li { border-top: var(--border-100) solid var(--color-border-strong); }
+}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap hdr__in">
+  <a class="brand" href="#">Badger <b>Gather</b></a>
+  <nav>
+    <a href="#products">Products</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="paylink" href="#pay">Pay an invoice</a>
+    <a class="btn" href="#register">Register interest</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HERO — a composed scene -->
+<section class="hero"><div class="wrap-wide hero__grid">
+  <div>
+    <h1>Websites and member systems, <span class="r">run for your organization.</span></h1>
+    <p class="lede">Badger Gather builds three products — a member intranet, public websites, and a written peer-support service — sets each one up for your organization, and maintains it for a monthly fee.</p>
+    <p class="hero__actions"><a class="btn" href="#register">Register interest</a> <a class="btn btn--ghost" href="#products">See the products</a></p>
+  </div>
+  <div class="scene" aria-hidden="false">
+    <div class="blob"></div>
+    <figure class="shot main"><img src="../../../assets/media/products/connect-admin.png" alt="Connect's admin home: the tool cards officers use — People, Training and Goals, Hiring, Website Forms"><figcaption><b style="--cap-accent:var(--palette-red-700)">Connect</b> &nbsp;The admin home your officers run. Demonstration data.</figcaption></figure>
+    <img class="circle-img circ2" src="../../../assets/media/products/spill-public-home.png" alt="">
+    <img class="circle-img circ" src="../../../assets/media/products/public-home-hero.png" alt="">
+    <figure class="shot phone"><img src="../../../assets/media/products/spill-today-mobile.png" alt="SPILL's Today page on a phone"></figure>
+    <p class="note">real screens — demonstration data</p>
+  </div>
+</div></section>
+
+<!-- PRODUCTS — the showcase -->
+<section class="showcase-sec" id="products"><div class="wrap">
+  <h2 class="h2">Three products, each one running today</h2>
+  <div class="showcase">
+    <div class="tabs" role="tablist" aria-label="Products">
+      <button class="tab" role="tab" data-product="connect" data-panel="p-connect" aria-selected="true">Connect</button>
+      <button class="tab" role="tab" data-product="public" data-panel="p-public" aria-selected="false">Public websites</button>
+      <button class="tab" role="tab" data-product="spill" data-panel="p-spill" aria-selected="false">SPILL</button>
+    </div>
+    <div class="panel on" id="p-connect" style="--panel-accent:var(--palette-red-700)">
+      <figure class="shot shot--bare"><img src="../../../assets/media/products/connect-admin.png" alt="Connect admin home with tool cards for People, Training and Goals, Hiring and Website Forms"></figure>
+      <div><h3><span class="who">Connect</span> — the member intranet</h3>
+      <p>Announcements, resources, training that records completion, and forms — behind one sign-in, with a member directory your officers keep current.</p>
+      <ul class="feats"><li>One sign-in for every member</li><li>Training that records who finished</li><li>A directory your officers keep current</li></ul>
+      <a class="door" href="#">Connect in full →</a></div>
+    </div>
+    <div class="panel" id="p-public" style="--panel-accent:var(--palette-peer-700)">
+      <figure class="shot shot--bare"><img src="../../../assets/media/products/public-home-hero.png" alt="A Public homepage: the organization's name in poster type, photographs in circles, and a call to get involved"></figure>
+      <div><h3><span class="who">Public websites</span> — your public face</h3>
+      <p>Pages, forms, resources, and events, edited by your own officers. This week's sessions sit on the homepage, where the public already looks.</p>
+      <ul class="feats"><li>Sessions and events on the homepage</li><li>Forms your officers can change</li><li>Edited through the site itself</li></ul>
+      <a class="door" href="#">Public websites in full →</a></div>
+    </div>
+    <div class="panel" id="p-spill" style="--panel-accent:var(--palette-milk-700)">
+      <figure class="shot shot--bare"><img src="../../../assets/media/products/spill-write.png" alt="A SPILL supporter writing a reply, step three of the five-step reply workflow"></figure>
+      <div><h3><span class="who">SPILL</span> — written peer support</h3>
+      <p>Students write in; trained supporters reply in writing. Screening, a queue with honest states, and a reply workflow are built for that work. SPILL is peer support — not therapy, and not a crisis service.</p>
+      <ul class="feats"><li>Screening before anything is assigned</li><li>A queue that says what state work is in</li><li>Replies written, checked, then sent</li></ul>
+      <a class="door" href="#">SPILL in full →</a></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- OFFICERS — a colour field with a detail -->
+<section class="officers"><div class="wrap officers__grid">
+  <div>
+    <h2>Your officers run it. We keep it running.</h2>
+    <p>Everyday content — announcements, pages, forms, the directory — is edited by your own officers through the site itself. Nothing waits on a developer.</p>
+    <p>Updates, fixes, and backups are handled under the monthly fee, so the system survives the handover when your officers change.</p>
+    <a class="btn" href="#register">Register interest</a>
+  </div>
+  <figure class="shot"><img src="../../../assets/media/products/connect-training-detail.png" alt="Detail of a Connect training module: its header panel and step pills"><figcaption><b style="--cap-accent:var(--palette-red-700)">Connect</b> &nbsp;Detail — a training module. Completion is recorded as members finish. Demonstration data.</figcaption></figure>
+</div></section>
+
+<!-- HOW IT WORKS — a rail, not a list -->
+<section><div class="wrap">
+  <h2 class="h2">How it works</h2>
+  <p class="lede" style="max-width:46ch">Five steps. One of them is your decision, made with a price in front of you.</p>
+  <ol class="rail">
+    <li><span class="n">1</span><h3>Register interest</h3><p>Tell us about your organization. It starts a conversation; it is not a contract.</p></li>
+    <li><span class="n">2</span><h3>We talk through your needs</h3><p>Which product, what your structure looks like, and what your officers run themselves.</p></li>
+    <li><span class="n">3</span><h3>You receive a written quote</h3><p>The setup fee, the monthly fee, and any add-ons, stated for your organization. Nothing is charged before you accept it.</p></li>
+    <li><span class="n">4</span><h3>We set up your site</h3><p>Configured for your structure, your wording, your branding — with your own content in it.</p></li>
+    <li><span class="n">5</span><h3>You use it; we maintain it</h3><p>Updates, fixes, and backups handled under the monthly fee.</p></li>
+  </ol>
+</div></section>
+
+<!-- PLANS -->
+<section id="plans" style="padding-top:0"><div class="wrap">
+  <h2 class="h2">Two plans</h2>
+  <div class="plans">
+    <div class="plan plan--base"><h3>Standard</h3>
+      <p>The base service: your product, set up for your organization and maintained. Your officers edit content through the site itself.</p>
+      <p class="muted">Offered on Flexible monthly or Annual Commitment terms.</p>
+      <a class="door" href="#register">Register interest in Standard →</a></div>
+    <div class="plan plan--ext"><h3>Extended</h3>
+      <p>Standard, plus the add-ons your organization chooses — the ones that create ongoing work, and only those. Each add-on is named in your written quote.</p>
+      <p class="muted">Offered on Flexible monthly or Annual Commitment terms.</p>
+      <a class="door" href="#register">Register interest in Extended →</a></div>
+  </div>
+  <p style="margin-top:var(--space-4); max-width:52ch">Pricing is confirmed in a written quote and invoice. Rates are set per organization, so no figure is published here.</p>
+</div></section>
+
+<!-- PAY + CLOSE -->
+<div class="wrap"><div class="pay" id="pay"><div class="pay__row">
+  <div><h2>Already a customer?</h2><p>Pay an invoice with its number and the billing email it was sent to. The amount comes from the invoice itself — you never type one.</p></div>
+  <a class="btn btn--ghost" href="#pay">Pay an invoice</a>
+</div></div></div>
+
+<section class="close" id="register"><div class="wrap close__row">
+  <div><h2>Tell us about your organization</h2>
+  <p>Registering interest starts a conversation, not a contract. We reply with questions about your organization, then a written quote if there is a fit.</p></div>
+  <a class="btn" href="#register">Register interest</a>
+</div></section>
+</main>
+
+<footer class="ftr"><div class="wrap">
+  <div class="ftr__grid">
+    <div><h3>Badger Gather LLC</h3><p>Websites and member systems for organizations, set up and maintained for a monthly fee.</p></div>
+    <div><h3>Site</h3><ul><li><a href="#">Home</a></li><li><a href="#products">Products</a></li><li><a href="#plans">Plans</a></li><li><a href="#about">About</a></li><li><a href="#register">Register interest</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h3>Products</h3><ul><li><a href="#products">Connect</a></li><li><a href="#products">Public websites</a></li><li><a href="#products">SPILL</a></li></ul></div>
+    <div><h3>Legal</h3><ul><li><a href="#">Legal centre</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Billing, cancellation, and refunds</a></li></ul></div>
+  </div>
+  <p class="ftr__base">© 2026 Badger Gather LLC. All rights reserved. — A design study built with the Badger Gather Kit; product screens show demonstration data.</p>
+</div></footer>
+
+<script>
+document.querySelectorAll('.tab').forEach(function (t) {
+  t.addEventListener('click', function () {
+    document.querySelectorAll('.tab').forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('on'); });
+    t.setAttribute('aria-selected', 'true');
+    document.getElementById(t.dataset.panel).classList.add('on');
+  });
+});
+</script>
+</body>
+</html>

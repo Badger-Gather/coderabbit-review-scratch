@@ -1,0 +1,134 @@
+/* Study Final — THE COMBINATION. Study 1's Marquee hero scene set on
+   Study 3's Noticeboard page. Built in the recovered original tokens
+   (tokens/tokens.css + themes/corporate.css via ../shared.css).
+   This file carries only what the two parent studies kept in their own
+   <style> blocks — the hero scene, the board, the plans panel — plus
+   the JOIN: the designed hand-off between the hero and the board. */
+
+/* --- hero: Gather's own red field, the scene calmed ---------------------
+   4 December, Nicholas approved: a colour field of Gather's OWN in the
+   first screen (the measured fault: viewport 1 was 83% empty paper and
+   all its visual mass was borrowed product imagery), and the scene
+   calmed — "things floating in weird angles and directions is
+   overwhelming to look at." So: the field carries the energy; the
+   exhibits sit LEVEL on one shelf baseline inside it, nothing tilted,
+   nothing scattered, the tint blob gone. The field is Badger red
+   (palette-red-700, the company's own colour — the same red as the
+   footer and the action colour), a bordered panel on the wrap-wide
+   axis, NOT Study 2's circle cluster: no badge, no tags, no product
+   hero worn as a circle. What is on the field is the Marquee scene,
+   re-staged: main exhibit level at the top of the scene column, and
+   beneath it a shelf — Public and SPILL exhibits as full framed
+   screens, and the phone — all bottom-aligned on one line. Text on the field is white/cream
+   (measured: cream-50 on red-700 ≈ 6.8:1, white ≈ 7.0:1, red-100
+   ≈ 5.6:1 — all pass AA at these sizes; axe re-run recorded in
+   COMBINED.md). The red pill cannot sit on red, so the actions are
+   solved deliberately: cream-filled primary (red-900 text, dark
+   ledge) and cream-outline secondary — the kit's on-field buttons. */
+.hero { padding-top: var(--space-4); padding-bottom: 0; position: relative; z-index: 2; }
+.field { background: var(--palette-red-700); border: var(--border-300) solid var(--color-edge); border-radius: var(--radius-400); box-shadow: var(--shadow-300); padding: var(--space-6) var(--space-6) var(--space-8); }
+.field__grid { display: grid; grid-template-columns: 0.98fr 1.02fr; gap: var(--space-6); align-items: center; }
+.hero h1 { font: 700 var(--text-800)/var(--leading-display) var(--font-display); font-size: 3.75rem; letter-spacing: -0.01em; margin: 0 0 var(--space-4); color: var(--palette-white); }
+.hero h1 .r { color: var(--palette-red-100); }
+.hero .lede { max-width: 46ch; margin: 0 0 var(--space-5); color: var(--palette-cream-50); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.scene { position: relative; }
+.scene .main { position: relative; }
+/* Shelf exhibits are FULL screens in the shot frame, not circular
+   crops (4 Dec, Nicholas: the circles were "such a small and limited
+   window that it is not useful"). Widths are set so the two exhibits
+   land at near-equal heights on the shelf baseline: Public's hero
+   region (1280×754) at 14.5rem ≈ 8.5rem tall; SPILL's reply screen
+   (1224×895) at 11.75rem ≈ 8.6rem tall. */
+.shelf { display: flex; align-items: flex-end; gap: var(--space-4); margin-top: var(--space-4); }
+.shelf-shot { flex: none; }
+.shelf-shot--public { width: 14.5rem; }
+.shelf-shot--spill { width: 11.75rem; }
+.scene .phone { width: 8.25rem; margin-left: auto; flex: none; border-radius: var(--radius-400); }
+.scene .phone img { border-radius: calc(var(--radius-400) - 10px); }
+.scene .note { color: var(--palette-red-100); margin: var(--space-3) 0 0; }
+
+/* --- THE JOIN ------------------------------------------------------------
+   Field → board, designed, not a hard stop. The board is pulled up
+   over the field's lower edge (-4rem; the field's space-8 bottom
+   padding is the overlap zone, so nothing on the field is covered),
+   and the board's cream-200 — the paper pressed in — lands on the red
+   the way the showcase panel rode Study 2's field edge, except here
+   the whole next movement crosses the seam, not one panel. The seam
+   note now sits at the head of the board itself, in flow: it takes
+   the hero's claim ("run for your organization") and points at the
+   evidence pinned below it. One axis throughout (wrap-wide). */
+.board-sec { padding-top: 0; position: relative; z-index: 3; }
+.board-pull { margin-top: -4rem; }
+.board { background: var(--palette-cream-200); border: var(--border-200) solid var(--color-border-strong); border-radius: var(--radius-400); padding: var(--space-6) var(--space-5) var(--space-5); display: grid; grid-template-columns: 1.02fr 1fr 1fr; gap: var(--space-4); align-items: start; box-shadow: inset 0 2px 12px rgb(57 55 55 / 0.08), var(--shadow-200); }
+.seam-note { grid-column: 1 / -1; transform: rotate(-2deg); margin: 0 0 var(--space-2) var(--space-2); }
+.pin { position: relative; }
+.pin::before { content: ""; position: absolute; top: -0.55rem; left: 50%; margin-left: -0.55rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--color-action); border: var(--border-200) solid var(--color-edge); z-index: 3; box-shadow: 0 2px 0 rgb(57 55 55 / 0.3); }
+.pin--l { transform: rotate(-1.1deg); }
+.pin--r { transform: rotate(1.3deg); margin-top: var(--space-3); }
+.pin--m { transform: rotate(-0.6deg); margin-top: var(--space-3); }
+.board .note { display: block; text-align: center; margin-top: var(--space-2); }
+
+/* --- showcase spacing after the board ------------------------------------ */
+.showcase-sec { padding-top: var(--space-7); }
+
+/* --- THE BOTTOM HALF, designed (4 Dec, Nicholas: "the bottom half
+   feels like it has been forgotten"). The products interleave colour
+   and tint bands down the whole page; this page's measured fault was
+   a 1,674 px run with no image and no colour field. The fix is a
+   rhythm, in the same composition: showcase (white panel on paper)
+   → How on a red-TINT band → Plans panel with the Extended entry
+   tinted → pay strip on paper → closing ask in a sunken panel that
+   echoes the board → red footer. The band is a tint wash (red-100),
+   deliberately WITHOUT Study 2's red border rules: a wash is not a
+   third red mass. The only full red fields on the page are the hero
+   field and the footer — red bookends (see COMBINED.md). */
+.band-how { background: var(--color-action-tint); padding-block: var(--space-6); }
+.how-sec .steps li { padding: var(--space-2) 0; border-top-color: rgb(143 0 0 / 0.22); }
+.how-sec .steps li:first-child { padding-top: 0; }
+/* The steps get a visual treatment, not just numbers in a margin:
+   each number sits in a filled red disc with an ink edge and ledge —
+   the family's button construction, spent on wayfinding. */
+.how-sec .steps .num { background: var(--palette-red-700); color: var(--palette-cream-50); width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; border: var(--border-200) solid var(--color-edge); box-shadow: 0 2px 0 rgb(57 55 55 / 0.3); }
+.how-sec .steps li { align-items: center; }
+#plans { padding-bottom: var(--space-5); }
+.close { padding-block: var(--space-5); }
+/* The closing ask is composed, not stacked: it sits in the board's
+   sunken cream-200 treatment (inset shade, same border), so the page
+   ends in the material it used to present the evidence. */
+.close-panel { background: var(--palette-cream-200); border: var(--border-200) solid var(--color-border-strong); border-radius: var(--radius-400); box-shadow: inset 0 2px 12px rgb(57 55 55 / 0.08); padding: var(--space-5); }
+.close-panel h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); margin: 0 0 var(--space-2); max-width: 24ch; }
+.close-panel p { margin: 0; max-width: 46ch; line-height: var(--leading-body); }
+
+/* --- plans: Study 3's single panel, two entries, composed ---------------
+   The Extended entry carries the red tint inside the panel (the
+   treatment shared.css gives .plan--ext everywhere else) instead of
+   the panel being two plain text columns divided by a rule. */
+.plans-panel { background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-400); box-shadow: var(--shadow-200); padding: var(--space-5); }
+.plans-panel .plan { border: 0; box-shadow: none; padding: var(--space-4); background: transparent; border-radius: var(--radius-300); }
+.plans-panel .plan--ext { background: var(--color-action-tint); border: var(--border-200) solid var(--color-action); }
+.plans-panel .plan + .plan { padding-left: var(--space-4); }
+
+@media (max-width: 64rem) {
+  .hero { padding-top: var(--space-3); }
+  /* Mobile field: composed for the field, not shrunk from desktop —
+     tighter padding, words first, then the exhibit, then the shelf
+     as a level row of the two circles (the phone steps aside; there
+     is no honest room for it at 390 px). */
+  .field { padding: var(--space-4) var(--space-4) var(--space-6); }
+  .field__grid { grid-template-columns: 1fr; }
+  .hero .lede { margin-bottom: var(--space-4); }
+  .hero h1 { font-size: 2.375rem; }
+  .scene { margin-top: var(--space-4); }
+  .shelf { gap: var(--space-3); margin-top: var(--space-3); flex-wrap: wrap; }
+  .shelf-shot { flex: 1 1 8.5rem; width: auto; }
+  .scene .phone { display: none; }
+  /* Mobile join: no pull-up — the seam note at the board's head is
+     the hinge, in flow above the pins. (The overlap join is the
+     desktop treatment.) */
+  .board-pull { margin-top: var(--space-4); }
+  .board { grid-template-columns: 1fr; padding-top: var(--space-5); }
+  .pin--r, .pin--m { margin-top: var(--space-3); }
+  .seam-note { max-width: 22ch; }
+  .plans-panel .plan + .plan { margin-top: var(--space-3); }
+}

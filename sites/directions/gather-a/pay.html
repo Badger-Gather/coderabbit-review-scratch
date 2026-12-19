@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay an invoice — Badger Gather (Direction A)</title>
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../../tokens/base.css">
+<link rel="stylesheet" href="../../../tokens/layout.css">
+<link rel="stylesheet" href="../../../components/buttons-links/component.css">
+<link rel="stylesheet" href="../../../components/header-nav/component.css">
+<link rel="stylesheet" href="../../../components/mobile-nav/component.css">
+<link rel="stylesheet" href="../../../components/footer/component.css">
+<link rel="stylesheet" href="../../../components/schema-form/component.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="../../../tokens/themes/corporate.css">
+</head>
+<body>
+<header class="k-header">
+  <div class="k-header__inner">
+    <a class="k-header__brand" href="index.html"><span data-edit-key="ga-site-name">Badger Gather</span></a>
+    <nav class="k-nav" aria-label="Primary"><ul class="k-nav__list">
+      <li><a class="k-nav__link" href="products.html">Products</a></li>
+      <li><a class="k-nav__link" href="plans.html">Plans</a></li>
+      <li><a class="k-nav__link" href="about.html">About</a></li>
+      <li><a class="k-nav__link" href="contact.html">Contact</a></li>
+    </ul></nav>
+    <a class="k-nav__link" href="pay.html" aria-current="page">Pay an invoice</a>
+    <a class="k-btn k-header__cta" href="register.html">Register interest</a>
+  </div>
+  <nav class="k-mnav__panel" id="k-mnav-panel" aria-label="Mobile" data-open="false" hidden>
+    <ul>
+      <li><a class="k-mnav__link" href="index.html">Home</a></li>
+      <li><a class="k-mnav__link" href="products.html">Products</a></li>
+      <li><a class="k-mnav__link" href="plans.html">Plans</a></li>
+      <li><a class="k-mnav__link" href="about.html">About</a></li>
+      <li><a class="k-mnav__link" href="contact.html">Contact</a></li>
+      <li><a class="k-mnav__link" href="pay.html" aria-current="page">Pay an invoice</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="ga-axis ga-head">
+  <h1 data-edit-key="ga-pay-h1">Pay an invoice</h1>
+  <p class="ga-head__lede" data-edit-key="ga-pay-lede">Enter your invoice number and the billing email the invoice was sent to. This page finds the invoice and shows its amount — you never type an amount, so a payment cannot be mis-keyed.</p>
+</section>
+
+<section class="k-rail ga-axis" style="padding-top: 0; padding-bottom: var(--space-7);" aria-labelledby="ga-pay-how-h">
+  <div class="k-rail__head">
+    <h2 id="ga-pay-how-h" data-edit-key="ga-pay-how-title">How paying works</h2>
+    <p data-edit-key="ga-pay-how-body">Payment itself happens on the payment provider's secure page, by card or bank transfer (ACH). Card details never pass through this website.</p>
+  </div>
+  <div>
+    <form class="k-form" id="ga-pay-form">
+      <div class="k-field">
+        <label for="f-invoice">Invoice number</label>
+        <p class="k-field__hint" id="f-invoice-hint">On your invoice, in the form BG-2026-0001.</p>
+        <input id="f-invoice" name="invoice" type="text" autocomplete="off" aria-describedby="f-invoice-hint" required>
+      </div>
+      <div class="k-field">
+        <label for="f-billing-email">Billing email</label>
+        <p class="k-field__hint" id="f-billing-hint">The address the invoice was sent to.</p>
+        <input id="f-billing-email" name="email" type="email" autocomplete="email" aria-describedby="f-billing-hint" required>
+      </div>
+      <button class="k-btn" type="submit" data-edit-key="ga-pay-find">Find my invoice</button>
+      <p data-edit-key="ga-pay-demo" style="margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-200);">Design demonstration: try BG-2026-0001 for an invoice ready to pay, BG-2026-0002 for one already paid, or any other number to see the not-found state. Nothing here is real, and no payment can be made.</p>
+    </form>
+
+    <div id="ga-pay-found" class="ga-result" role="status" hidden style="margin-top: var(--space-4);">
+      <h3 data-edit-key="ga-pay-found-title" style="font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-3);">Invoice found</h3>
+      <dl>
+        <div><dt>Invoice</dt><dd>BG-2026-0001</dd></div>
+        <div><dt>For</dt><dd>Connect — Standard, January 2026</dd></div>
+        <div><dt>Amount due</dt><dd>$0.00 — demonstration figure</dd></div>
+        <div><dt>Due</dt><dd>On the date printed on the invoice</dd></div>
+      </dl>
+      <p data-edit-key="ga-pay-found-body" style="line-height: var(--leading-body); margin: 0 0 var(--space-3);">Check the amount against your invoice. The button takes you to the payment provider's secure page, where you pay by card or bank transfer.</p>
+      <p style="margin: 0;"><button class="k-btn" type="button" disabled data-edit-key="ga-pay-go">Go to the secure payment page</button></p>
+    </div>
+
+    <div id="ga-pay-paid" class="ga-result" role="status" hidden style="margin-top: var(--space-4);">
+      <h3 data-edit-key="ga-pay-paid-title" style="font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-2);">This invoice is paid</h3>
+      <p data-edit-key="ga-pay-paid-body" style="line-height: var(--leading-body); margin: 0;">Invoice BG-2026-0002 is already paid. Nothing further is due on it. If you believe that is wrong, write to us from the <a class="k-link" href="contact.html">contact page</a> with the invoice number.</p>
+    </div>
+
+    <div id="ga-pay-missing" class="ga-result" role="alert" hidden style="margin-top: var(--space-4);">
+      <h3 data-edit-key="ga-pay-missing-title" style="font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-2);">We could not find that invoice</h3>
+      <p data-edit-key="ga-pay-missing-body" style="line-height: var(--leading-body); margin: 0;">Check the invoice number against your invoice, and use the billing email the invoice was sent to. If it still does not come up, write to us from the <a class="k-link" href="contact.html">contact page</a> with the invoice number — do not send card details by email.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="k-footer">
+  <div class="k-footer__inner">
+    <div><h2 data-edit-key="ga-footer-brand">Badger Gather LLC</h2><p data-edit-key="ga-footer-line">Websites and member systems for organizations, set up and maintained for a monthly fee.</p></div>
+    <nav aria-label="Site"><h2>Site</h2><ul>
+      <li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="plans.html">Plans</a></li><li><a href="about.html">About</a></li><li><a href="register.html">Register interest</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></nav>
+    <nav aria-label="Products"><h2>Products</h2><ul>
+      <li><a href="connect.html">Connect</a></li><li><a href="public.html">Public websites</a></li><li><a href="spill.html">SPILL</a></li>
+    </ul></nav>
+    <nav aria-label="Legal"><h2>Legal</h2><ul>
+      <li><a href="legal.html">Legal centre</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="billing.html">Billing, cancellation, and refunds</a></li>
+    </ul></nav>
+  </div>
+  <p class="k-footer__legal">© 2026 Badger Gather LLC. All rights reserved. — Direction A, a design demonstration built with the Badger Gather Kit; product screens show demonstration data.</p>
+</footer>
+<script>
+  const states = { "BG-2026-0001": "ga-pay-found", "BG-2026-0002": "ga-pay-paid" };
+  document.getElementById("ga-pay-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const n = document.getElementById("f-invoice").value.trim().toUpperCase();
+    for (const id of ["ga-pay-found", "ga-pay-paid", "ga-pay-missing"]) document.getElementById(id).hidden = true;
+    document.getElementById(states[n] || "ga-pay-missing").hidden = false;
+  });
+</script>
+<script src="../../../components/mobile-nav/component.js"></script>
+</body>
+</html>

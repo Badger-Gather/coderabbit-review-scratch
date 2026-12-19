@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badger Gather — member systems, run as a service (Direction C)</title>
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../../tokens/base.css">
+<link rel="stylesheet" href="../../../tokens/layout.css">
+<link rel="stylesheet" href="../../../components/buttons-links/component.css">
+<link rel="stylesheet" href="../../../components/header-nav/component.css">
+<link rel="stylesheet" href="../../../components/mobile-nav/component.css">
+<link rel="stylesheet" href="../../../components/footer/component.css">
+<link rel="stylesheet" href="../../../components/hero-panel/component.css">
+<link rel="stylesheet" href="../../../components/hero-media/component.css">
+<link rel="stylesheet" href="../../../components/product-demo/component.css">
+<link rel="stylesheet" href="../../../components/accordion/component.css">
+<link rel="stylesheet" href="../../../components/faq-section/component.css">
+<link rel="stylesheet" href="../../../components/cta-band/component.css">
+<link rel="stylesheet" href="../../../components/comparison/component.css">
+<link rel="stylesheet" href="../../../components/programme-panels/component.css">
+<link rel="stylesheet" href="../../../components/gallery-grid/component.css">
+<link rel="stylesheet" href="../../../components/event-list/component.css">
+<link rel="stylesheet" href="../../../components/section-shell/component.css">
+<link rel="stylesheet" href="../../../components/section-split/component.css">
+<link rel="stylesheet" href="../../../components/schema-form/component.css">
+<link rel="stylesheet" href="../../../components/process-steps/component.css">
+<link rel="stylesheet" href="../../../components/announcement-bar/component.css">
+<link rel="stylesheet" href="../../../tokens/themes/gather-ops.css">
+<style>
+  .gc-header { background: var(--palette-navy-900); }
+  .gc-header .k-header__brand, .gc-header .k-nav__link { color: #e8eef5; }
+  .gc-hero { background: var(--palette-navy-900); color: #e8eef5; padding: var(--space-6) var(--space-3) var(--space-7); }
+  .gc-hero__inner { max-width: var(--measure); margin: 0 auto; }
+  .gc-hero h1 { font: 800 clamp(2.2rem, 1.5rem + 3.4vw, 3.6rem)/1.02 var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; margin: var(--space-3) 0; max-width: 18ch; }
+  .gc-hero p { max-width: 40rem; line-height: 1.55; font-size: var(--text-400); }
+  .gc-hero .k-btn { background: #e8eef5; color: var(--palette-navy-900); border-color: #e8eef5; box-shadow: 0 2px 0 rgb(0 0 0 / 0.45); }
+  .gc-hero .k-btn--secondary { background: transparent; color: #e8eef5; border-color: #e8eef5; box-shadow: none; }
+  .gc-status { font: 600 var(--text-200)/1.4 var(--font-mono); color: #9fd3a8; letter-spacing: 0.04em; }
+  .gc-main { max-width: var(--measure); margin: 0 auto; padding: 0 var(--space-3); }
+  .gc-table { width: 100%; border-collapse: collapse; font-size: var(--text-300); background: var(--color-surface); }
+  .gc-table th, .gc-table td { text-align: left; padding: var(--space-3); border-bottom: 1px solid var(--color-border); vertical-align: top; line-height: 1.5; }
+  .gc-table thead th { font: 600 var(--text-200)/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); border-bottom: 2px solid var(--color-edge); }
+  .gc-table .st { font: 600 var(--text-200)/1.3 var(--font-mono); color: var(--color-success); white-space: nowrap; }
+  .gc-sec { padding-block: var(--space-6); }
+  .gc-sec h2 { font: 800 var(--text-600)/1.05 var(--font-display); text-transform: uppercase; color: var(--color-heading); margin: 0 0 var(--space-3); }
+  .gc-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-4); }
+  .gc-facts dt { font: 600 var(--text-200)/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); margin-bottom: var(--space-1); }
+  .gc-facts dd { margin: 0; line-height: 1.55; }
+</style>
+</head></head>
+<body>
+<header class="k-header gc-header">
+  <div class="k-header__inner">
+    <a class="k-header__brand" href="index.html"><span data-edit-key="gc-site-name">Badger Gather</span></a>
+    <nav class="k-nav" aria-label="Primary"><ul class="k-nav__list"><li><a class="k-nav__link" href="index.html">Home</a></li><li><a class="k-nav__link" href="billing.html">Billing</a></li><li><a class="k-nav__link" href="#contact">Contact</a></li></ul></nav>
+  </div>
+</header>
+
+<main>
+<section class="gc-hero">
+  <div class="gc-hero__inner">
+    <p class="gc-status" data-edit-key="gc-status">● 3 PRODUCTS IN PRODUCTION — MADISON, WISCONSIN</p>
+    <h1 data-edit-key="gc-hero-title">Member systems, run as a service</h1>
+    <p data-edit-key="gc-hero-lede">Badger Gather sets up and maintains websites and member systems for organizations with no IT department. You register interest; you get a written quote; we run the system. Your officers run the content.</p>
+    <p class="k-hero__actions"><a class="k-btn" href="#contact" data-edit-key="gc-hero-register">Register interest</a> <a class="k-btn k-btn--secondary" href="billing.html" data-edit-key="gc-hero-pay">Pay an invoice</a></p>
+  </div>
+</section>
+<div class="gc-main">
+<section class="gc-sec" aria-labelledby="gc-prod-h">
+  <h2 id="gc-prod-h" data-edit-key="gc-prod-title">Products</h2>
+  <table class="gc-table">
+    <thead><tr><th scope="col">Product</th><th scope="col">What it does</th><th scope="col">Administered by</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-edit-key="gc-r1-n">Connect</th><td data-edit-key="gc-r1-b">Member intranet — announcements, resources, training records, forms, one sign-in.</td><td data-edit-key="gc-r1-a">Your officers, in the browser</td><td class="st" data-edit-key="gc-r1-s">IN PRODUCTION</td></tr>
+      <tr><th scope="row" data-edit-key="gc-r2-n">Public websites</th><td data-edit-key="gc-r2-b">Public pages, forms, resources, and events, on the same editing model as Connect.</td><td data-edit-key="gc-r2-a">Your officers, in the browser</td><td class="st" data-edit-key="gc-r2-s">IN PRODUCTION</td></tr>
+      <tr><th scope="row" data-edit-key="gc-r3-n">SPILL</th><td data-edit-key="gc-r3-b">Confidential written peer support — submission queue, screening, supporter replies. Peer support, not therapy.</td><td data-edit-key="gc-r3-a">Your coordinators, in the browser</td><td class="st" data-edit-key="gc-r3-s">IN PRODUCTION</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="gc-sec" aria-labelledby="gc-terms-h">
+  <h2 id="gc-terms-h" data-edit-key="gc-terms-title">Terms, in plain language</h2>
+  <dl class="gc-facts">
+    <div><dt data-edit-key="gc-t1-t">Pricing</dt><dd data-edit-key="gc-t1-b">Confirmed in a written quote and invoice. Rates are set per organization; no figure is published.</dd></div>
+    <div><dt data-edit-key="gc-t2-t">Setup fee</dt><dd data-edit-key="gc-t2-b">Quoted for your organization before you commit. It can be waived in your quote.</dd></div>
+    <div><dt data-edit-key="gc-t3-t">Plans</dt><dd data-edit-key="gc-t3-b">Standard, or Extended with the add-ons you choose — each named and priced in the quote.</dd></div>
+    <div><dt data-edit-key="gc-t4-t">Commitment</dt><dd data-edit-key="gc-t4-b">Flexible monthly, or an Annual Commitment paid monthly or yearly — your choice.</dd></div>
+    <div><dt data-edit-key="gc-t5-t">Cancellation</dt><dd data-edit-key="gc-t5-b">On Flexible monthly, cancelling ends the service at the end of the paid month. No notice period.</dd></div>
+    <div><dt data-edit-key="gc-t6-t">Invoices</dt><dd data-edit-key="gc-t6-b">Paid online by card or bank transfer (ACH) on the provider's secure page. Institutional clients may be invoiced on Net 30.</dd></div>
+  </dl>
+</section>
+<section class="gc-sec" id="contact" aria-labelledby="gc-cta-h">
+  <h2 id="gc-cta-h" data-edit-key="gc-cta-title">Register interest</h2>
+  <p data-edit-key="gc-cta-body" style="max-width:40rem;line-height:1.55">Tell us the organization's name, what it does, and which product you are asking about. We reply with questions, then a written quote if there is a fit. Registering interest is not a contract.</p>
+  <p><a class="k-btn" href="#contact" data-edit-key="gc-cta-btn">Register interest</a></p>
+</section>
+</div>
+</main>
+<footer class="k-footer">
+  <div class="k-footer__inner">
+    <div><h2 data-edit-key="gc-footer-brand">Badger Gather LLC</h2><p data-edit-key="gc-footer-line">Websites and member systems for organizations, set up and maintained for a monthly fee.</p></div>
+    <nav aria-label="Site"><h2>Site</h2><ul><li><a href="index.html">Home</a></li><li><a href="billing.html">Billing</a></li></ul></nav>
+  </div>
+  <p class="k-footer__legal">© 2026 Badger Gather LLC. Direction C — a design demonstration built with the Badger Gather Kit.</p>
+</footer>
+<script src="../../../components/accordion/component.js"></script>
+</body>
+</html>
