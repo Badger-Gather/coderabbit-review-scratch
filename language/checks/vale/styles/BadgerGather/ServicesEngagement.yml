@@ -1,0 +1,7 @@
+extends: existence
+message: "'%s' is not how the offering is framed — present it as a subscription to use the products (registry service.subscription-framing)."
+level: warning
+ignorecase: true
+tokens:
+  - service engagement
+  - services engagement

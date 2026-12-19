@@ -1,0 +1,13 @@
+extends: existence
+message: "'%s' must never describe SPILL's Student Supporters or its peer support (SENSITIVE.md §5). In other contexts, verify the word is accurate before keeping it."
+level: warning
+ignorecase: true
+tokens:
+  - therapist
+  - therapists
+  - clinician
+  - clinicians
+  - counselor
+  - counselors
+  - counsellor
+  - counsellors

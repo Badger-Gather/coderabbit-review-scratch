@@ -1,0 +1,21 @@
+# Pattern `access.session-expired` — Expired session
+
+- **Purpose:** the user's session ended before they finished. The wording says what happened, what happened to their work — the fact they most need — and the one route back.
+- **Used in:** any authenticated flow interrupted by session expiry; form submissions rejected for an expired session.
+- **Structure:** (1) the fact; (2) the work fact — preserved or lost, stated truthfully either way; (3) the sign-in route, labelled with where it returns to.
+- **Default wording (work preserved):**
+  - Heading: `Your session has ended`
+  - Body: `What you entered is still here. Sign in again to continue.`
+- **Default wording (work not preserved):**
+  - Heading: `Your session has ended`
+  - Body: `What you entered was not saved. Sign in again to start over.`
+- **Variables:** none. A product may name the return destination in the sign-in control's label ("Sign in and return to {{place}}"), with `place` rendered from the screen's own name.
+- **Tone:** per product; no blame — sessions expire by design, and the wording must not make a security control sound like a failure or a fault.
+- **Product examples:** none of the three products has a documented session-expired standard — the audit records loading and session copy as a gap (§1.2). This pattern is **[new]** and fills it.
+- **Alternatives:** the two variants above are the whole pattern; which one renders is a system fact about whether the entry survived, never a copy choice.
+- **Accessibility:** the state is a page (or a dialog that does not trap); focus lands on the heading; the sign-in control is the first action.
+- **Common mistakes:** "You have been logged out for security reasons" with no work fact; silently redirecting to sign-in and losing the entry without a word (the failure this pattern exists to prevent); preserving the entry but not saying so, so the user re-enters everything elsewhere.
+- **Do not use when:** the user signed out deliberately (no message is needed — the sign-in page is the state); the session is valid but the role changed (use `access.permission-restriction`).
+- **Review class:** F.
+- **Editable layer:** layer 1 only.
+- **Approval:** approved with the language system, 3 December 2026.

@@ -1,0 +1,9 @@
+extends: existence
+message: "'%s' is retired for the Badger Gather service — use 'website platform service': the client's officers run the site; Badger Gather builds, maintains, and supports it (registry service.website-platform-service)."
+level: warning
+ignorecase: true
+tokens:
+  - managed website
+  - managed websites
+  - managed service
+  - managed services

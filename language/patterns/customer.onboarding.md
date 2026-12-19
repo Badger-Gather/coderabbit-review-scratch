@@ -1,0 +1,21 @@
+# Pattern `customer.onboarding` — Customer onboarding
+
+- **Purpose:** a new Badger Gather client (or a member joining a product) is being brought from agreement to working system. The wording gives the path as steps with owners — what Badger Gather does, what the client does, in what order.
+- **Used in:** onboarding email sequence and the onboarding page/wizard; the member-facing variant drives product onboarding paths.
+- **Structure:** (1) where things stand, in the first line; (2) the next step, its owner, and what it needs; (3) the step after that, named only; (4) the named contact for the whole process.
+- **Default wording:**
+  - Subject: `Next step for {{organization_name}}: {{next_step_name}}`
+  - Body opening: `Your {{product_name}} instance is at step {{step_number}} of {{step_total}}: {{step_name}}. {{owner_line}} {{needed_line}} Questions about onboarding: {{onboarding_contact}}.`
+  - `owner_line` (ours): `Badger Gather does this step.`
+  - `owner_line` (theirs): `This step is yours.`
+  - `needed_line`: `It needs {{needed_thing}}.` — only where something is needed; otherwise omitted, never padded.
+- **Variables:** `organization_name`, `product_name` (registry cluster 5), `next_step_name`, `step_number`, `step_total`, `step_name`, `needed_thing`, `onboarding_contact` (layer 3), `owner_line` and `needed_line` (composed lines, not raw values — the selected variant text under Structure is what renders).
+- **Tone:** corporate for clients; the member variant follows the product's tone. SPILL's onboarding is the structural model: a path, not a document — the Today page's 6-step tracker (Application → Training → Forms → Connect Account → Practice SPILL → Activation, each Done/Now/Pending) shows the member exactly where they are (audit §1.2).
+- **Product examples:** SPILL's tracker states (Done / Now / Pending) are the approved step-state vocabulary for onboarding paths; a kit onboarding path uses the same three words.
+- **Alternatives:** the member variant replaces the email frame with the in-product tracker; the step facts and owner lines are identical.
+- **Accessibility:** steps are a real ordered list with the current step marked in text ("Now"), never by colour alone; email follows `../EMAIL.md`.
+- **Common mistakes:** a welcome wall of text with the whole process explained up front (the detail belongs to each step, at its step — progressive disclosure, STYLE-GUIDE §3 rule 3); steps with no owner; "We are excited to have you!" (V8; the welcome is the working system, delivered on time); invented history or hand-holding the client did not ask for.
+- **Do not use when:** the engagement has no defined steps yet (a quote-stage conversation is a human email, not a pattern); a single step is being re-sent after a failure (use the step's own message with the failure fact added — `form.submit-failed`'s shape).
+- **Review class:** O.
+- **Editable layer:** layer 1 structure; layer 3 supplies the organisation facts and contact.
+- **Approval:** approved with the language system, 3 December 2026.

@@ -1,0 +1,11 @@
+extends: existence
+message: "'%s' is an absolute security or privacy claim — state the mechanism instead, or remove the claim (SENSITIVE.md H2)."
+level: warning
+ignorecase: true
+tokens:
+  - completely secure
+  - fully anonymous
+  - 100% accessible
+  - no one can access
+  - completely confidential
+  - completely anonymous
