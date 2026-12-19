@@ -1,0 +1,65 @@
+<!-- type-foundations: each typography pattern on a real surface.
+     Every user-visible text carries a data-edit-key (edit layer). -->
+<div class="k-type-demo">
+  <section>
+    <h2 data-edit-key="type-foundations.trim-heading">Text-box trim</h2>
+    <div class="k-type-row">
+      <button class="k-btn k-btn--secondary" type="button"><span data-edit-key="type-foundations.trim-plain">Save changes</span></button>
+      <button class="k-btn k-btn--secondary" type="button"><span class="k-trim" data-edit-key="type-foundations.trim-trimmed">Save changes</span></button>
+    </div>
+    <p data-edit-key="type-foundations.trim-note">The second label is trimmed to cap height where the browser supports it; elsewhere both buttons render exactly as they do today.</p>
+  </section>
+
+  <section>
+    <h2 data-edit-key="type-foundations.reserve-heading">Reserved bold width</h2>
+    <div class="k-type-row" id="type-reserve-example">
+      <button class="k-btn k-btn--secondary" type="button"><span class="k-reserve-bold" data-text="Home" data-edit-key="type-foundations.reserve-1">Home</span></button>
+      <button class="k-btn k-btn--secondary" type="button"><span class="k-reserve-bold k-reserve-bold--selected" data-text="Members" data-edit-key="type-foundations.reserve-2">Members</span></button>
+      <button class="k-btn k-btn--secondary" type="button"><span class="k-reserve-bold" data-text="Reports" data-edit-key="type-foundations.reserve-3">Reports</span></button>
+    </div>
+    <p data-edit-key="type-foundations.reserve-note">The selected label is bold; the row does not move, because every label already reserves its bold width.</p>
+  </section>
+
+  <section>
+    <h2 data-edit-key="type-foundations.underline-heading">Underline offset</h2>
+    <p><a class="k-link k-underline" href="#type-reserve-example" data-edit-key="type-foundations.underline-link">Gypsy moth reporting guidance</a></p>
+    <p data-edit-key="type-foundations.underline-note">The underline clears the descenders in “Gypsy” instead of striking through them.</p>
+  </section>
+
+  <section>
+    <h2 data-edit-key="type-foundations.hyphen-heading">Hyphenation</h2>
+    <div class="k-type-narrow" lang="en">
+      <p class="k-hyphenate" data-edit-key="type-foundations.hyphen-text">Responsibilities for neighbourhood programming and accessibility coordination are documented here.</p>
+    </div>
+    <p data-edit-key="type-foundations.hyphen-note">A narrow column with lang set: the browser splits long words instead of leaving wide gaps.</p>
+  </section>
+
+  <section>
+    <h2 data-edit-key="type-foundations.sup-heading">Superscript spacing</h2>
+    <div class="k-type-lines">
+      <p data-edit-key="type-foundations.sup-1">Membership is open to enrolled students.<sup class="k-sup" data-edit-key="type-foundations.sup-mark-1">1</sup></p>
+      <p data-edit-key="type-foundations.sup-2">Guests may attend two sessions each term.<sup class="k-sup" data-edit-key="type-foundations.sup-mark-2">2</sup></p>
+      <p data-edit-key="type-foundations.sup-3">Records are retained indefinitely.<sup class="k-sup" data-edit-key="type-foundations.sup-mark-3">3</sup></p>
+    </div>
+    <p data-edit-key="type-foundations.sup-note">The raised markers do not stretch their lines; row spacing stays even.</p>
+  </section>
+
+  <section>
+    <h2 data-edit-key="type-foundations.quotes-heading">Curly quotes</h2>
+    <p data-edit-key="type-foundations.quotes-text">She said, <q class="k-quotes">we don’t use straight quotes here</q> — and the apostrophe is curly too.</p>
+  </section>
+
+  <section>
+    <h2 data-edit-key="type-foundations.truncate-heading">Middle truncation</h2>
+    <div class="k-type-file">
+      <span class="k-truncate-middle" id="type-truncate-example" title="spring-2026-programming-budget-final-revised.xlsx" ><span class="k-visually-hidden" data-edit-key="type-foundations.truncate-full">spring-2026-programming-budget-final-revised.xlsx</span><span class="k-truncate-middle__head" aria-hidden="true" data-edit-key="type-foundations.truncate-head">spring-2026-programming-budget-final-revised</span><span class="k-truncate-middle__tail" aria-hidden="true" data-edit-key="type-foundations.truncate-tail">.xlsx</span></span>
+    </div>
+    <p data-edit-key="type-foundations.truncate-note">The extension survives; the full file name stays reachable in the title and as visually hidden text.</p>
+  </section>
+
+  <section>
+    <h2 data-edit-key="type-foundations.fluid-heading">Fluid type</h2>
+    <p class="k-type-fluid" data-edit-key="type-foundations.fluid-text">Headlines scale smoothly</p>
+    <p data-edit-key="type-foundations.fluid-note">The clamp() step already in the tokens, shown at its working size; no breakpoint jump.</p>
+  </section>
+</div>

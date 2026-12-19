@@ -1,0 +1,29 @@
+<!-- form-field: label + control + optional hint + error. The error is tied
+     to the field (aria-describedby) and announced; a summary at the top
+     lists every error with links. Errors name the fix (house rule). -->
+<form class="k-form" novalidate>
+  <div class="k-form__summary" role="alert" hidden>
+    <h2>There is a problem</h2>
+    <ul><li><a class="k-link" href="#f-email">Enter an email address in the form name@example.org</a></li></ul>
+  </div>
+
+  <div class="k-field">
+    <label for="f-name">Full name</label>
+    <input id="f-name" name="name" type="text" autocomplete="name">
+  </div>
+
+  <div class="k-field" data-invalid="true">
+    <label for="f-email">Email address</label>
+    <p class="k-field__hint" id="f-email-hint">We reply to this address.</p>
+    <input id="f-email" name="email" type="email" autocomplete="email"
+           aria-describedby="f-email-hint f-email-error" aria-invalid="true">
+    <p class="k-field__error" id="f-email-error">Enter an email address in the form name@example.org.</p>
+  </div>
+
+  <div class="k-field">
+    <label for="f-note">Anything else <span class="k-field__optional">(optional)</span></label>
+    <textarea id="f-note" name="note" rows="4"></textarea>
+  </div>
+
+  <button class="k-btn" type="submit">Send</button>
+</form>

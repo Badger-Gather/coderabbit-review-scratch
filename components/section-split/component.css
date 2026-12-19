@@ -1,0 +1,11 @@
+/* section-split — alternating text/image rows (refinement Pass 2). */
+.k-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); align-items: center; padding: var(--space-4) 0; }
+.k-split + .k-split { border-top: var(--border-100) solid var(--color-border); }
+.k-split__media img { display: block; width: 100%; border: var(--border-card); border-radius: var(--radius-300); box-shadow: var(--shadow-100); background: var(--color-surface-muted); }
+.k-split__words h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-3); }
+.k-split__words p { line-height: var(--leading-body); max-width: var(--measure-text); }
+.k-split--flip .k-split__media { order: 2; }
+@media (max-width: 40rem) {
+  .k-split { grid-template-columns: 1fr; gap: var(--space-3); }
+  .k-split--flip .k-split__media { order: 0; }
+}

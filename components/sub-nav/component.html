@@ -1,0 +1,26 @@
+<!-- sub-nav: contextual navigation inside a section of a site — the
+     second level. Two shapes: the pill row (Connect's unit sub-nav)
+     for a handful of siblings, and the rail (a vertical list in a
+     panel) for a deep section. The current page is filled, and named
+     by aria-current. -->
+<nav class="k-subnav" aria-label="In this section">
+  <ul class="k-subnav__list">
+    <li><a class="k-subnav__link" href="#one" aria-current="page">First page</a></li>
+    <li><a class="k-subnav__link" href="#two">Second page</a></li>
+    <li><a class="k-subnav__link" href="#three">Third page</a></li>
+    <li><a class="k-subnav__link" href="#four">Fourth page</a></li>
+  </ul>
+</nav>
+<div class="k-subrail">
+  <nav class="k-subrail__nav" aria-label="In this section">
+    <h2 class="k-subrail__title">Section name</h2>
+    <ul>
+      <li><a href="#one" aria-current="page">First page</a></li>
+      <li><a href="#two">Second page</a></li>
+      <li><a href="#three">Third page</a></li>
+    </ul>
+  </nav>
+  <div class="k-subrail__main">
+    <p>The page's own content sits beside the rail. On mobile the rail becomes a horizontal scroll row above the content.</p>
+  </div>
+</div>

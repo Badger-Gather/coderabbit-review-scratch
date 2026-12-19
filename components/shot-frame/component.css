@@ -1,0 +1,41 @@
+/* shot-frame — the kit's one treatment for real product screenshots
+   (Direction A refinement, Dec 2026). A screenshot is an exhibit, not a
+   pretend browser window: no chrome bar, no traffic-light dots. The
+   frame is the products' own panel craft — white mat, ink edge, hard
+   ledge — and the caption is part of the exhibit: the subject's name in
+   its own colour, what the screen shows, and the data's status.
+   One treatment everywhere is the point (similarity is a reading
+   instruction): a visitor learns once how to read an exhibit.
+   Variants change what is exhibited and at what scale — a full screen,
+   a detail crop, a layered pair, a screen with its phone — never the
+   frame. Set the caption's colour with --shot-accent on the figure
+   (a theme token, e.g. style="--shot-accent: var(--accent-1)"). */
+.k-shot { --shot-accent: var(--color-action); margin: 0; background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-300); overflow: hidden; box-shadow: var(--shadow-200); }
+.k-shot img { display: block; width: 100%; height: auto; }
+.k-shot__cap { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); align-items: baseline; padding: var(--space-2) var(--space-3); border-top: var(--border-100) solid var(--color-line); font: 600 var(--text-100)/var(--leading-snug) var(--font-mono); letter-spacing: 0.02em; color: var(--color-text-muted); }
+.k-shot__who { color: var(--shot-accent); font-weight: 700; }
+.k-shot__what { font-weight: 600; }
+
+/* detail — a tight crop of one interface region, shown large. The frame
+   is identical; only the crop differs. */
+.k-shot--detail { border-radius: var(--radius-200); }
+
+/* layered — a second, smaller exhibit overlapping the first. The stack
+   reserves the overhang space so following content is never covered;
+   a site may spend the overhang deliberately (hero into next section)
+   with its own negative margin — that is a composition decision, made
+   in the open, not a default. */
+.k-shot-stack { position: relative; padding-bottom: var(--space-7); }
+.k-shot-stack .k-shot--overlap { position: absolute; left: calc(var(--space-3) * -1); bottom: 0; width: 52%; box-shadow: var(--shadow-300); }
+@media (max-width: 40rem) {
+  .k-shot-stack { padding-bottom: var(--space-6); }
+  .k-shot-stack .k-shot--overlap { left: 0; width: 62%; }
+}
+
+/* pair — a screen beside its phone. The phone takes the same exhibit
+   treatment at a narrower measure; it is not a device mock-up. */
+.k-shot-pair { display: grid; grid-template-columns: 1fr 11.5rem; gap: var(--space-4); align-items: end; }
+.k-shot-pair .k-shot--phone { border-radius: var(--radius-200); }
+@media (max-width: 40rem) {
+  .k-shot-pair { grid-template-columns: 1fr 8.5rem; gap: var(--space-3); }
+}

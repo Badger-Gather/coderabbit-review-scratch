@@ -1,0 +1,6 @@
+/* stats-band — figures with labels (refinement Pass 2). Lives on a band
+   (section-shell) or inside a panel; the band is the usual home. */
+.k-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-4); margin: 0; }
+.k-stats__item { text-align: left; }
+.k-stats__figure { font: 700 var(--text-700)/var(--leading-display) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-1); }
+.k-stats__label { font-size: var(--text-200); line-height: var(--leading-snug); color: var(--color-text); }

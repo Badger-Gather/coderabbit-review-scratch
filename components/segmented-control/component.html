@@ -1,0 +1,32 @@
+<!-- tabs: switch between related panels. Full ARIA tabs pattern;
+     arrow keys move, Tab moves into the active panel. -->
+<div class="k-tabs">
+  <div role="tablist" aria-label="Example tabs">
+    <button class="k-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" type="button">First</button>
+    <button class="k-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" type="button">Second</button>
+    <button class="k-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" type="button">Third</button>
+  </div>
+  <div class="k-tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+    <p>First panel content.</p>
+  </div>
+  <div class="k-tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+    <p>Second panel content.</p>
+  </div>
+  <div class="k-tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+    <p>Third panel content.</p>
+  </div>
+</div>
+
+<!-- repaint variant: a press repaints the whole box and swaps the content
+     under it, so no persistent panel exists for a tab to control.
+     role="group" + aria-pressed (Connect house pattern, CON-07) —
+     no tab roles, no roving tabindex, no aria-controls. -->
+<div class="k-seg-repaint">
+  <div class="k-seg" role="group" aria-label="Example repaint switch" data-seg-repaint>
+    <button class="k-seg__btn" type="button" aria-pressed="true" data-seg-repaint-text="Cards view repainted.">Cards</button>
+    <button class="k-seg__btn" type="button" aria-pressed="false" data-seg-repaint-text="List view repainted.">List</button>
+  </div>
+  <div class="k-seg__box" data-seg-box>
+    <p>Cards view repainted.</p>
+  </div>
+</div>

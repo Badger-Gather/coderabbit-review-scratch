@@ -1,0 +1,15 @@
+# shot-frame
+
+**Purpose:** present a real product screenshot as an exhibit — one drawn frame (white mat, ink edge, hard ledge) and a caption that names the product, states what the screen shows, and states the data's status. The single treatment for product imagery across a site, so a visitor learns once how to read an exhibit and then reads all of them. Admitted in the Direction A refinement (December 2026) because hero-media's screenshot variant and product-demo each carried their own frame — two treatments teaching two lessons — and both drew fake browser chrome (a bar with three dots) that made a real screen read as clip-art.
+
+**Source:** the products' own panel craft (CHARACTER.md §4: ink edge, hard ledge, caption-like provenance lines on Public's directories) and the cohesion finding that similarity is a reading instruction (research/COHESION.md §2). The exhibit idea — the work itself, captioned, as the page's evidence — is DESIGN-REFERENCES.md #10.
+
+**Configuration:** a `<figure class="k-shot">` holding one `<img>` and one `<figcaption class="k-shot__cap">`. The caption's product name takes the product's colour through `--shot-accent`, set on the figure from a theme token (`style="--shot-accent: var(--accent-1)"`). Variants: `.k-shot--detail` (a tight crop shown large; smaller radius), `.k-shot-stack` with a `.k-shot--overlap` second exhibit (layered composition; the stack reserves the overhang space), `.k-shot-pair` (a desktop exhibit beside its phone, `.k-shot--phone`). Crops are made from the real capture and recorded in the site's media record; the full capture stays the record copy.
+
+**States:** single · detail · layered · paired · mobile stacked (the overlap narrows and aligns to the axis; the pair keeps its two columns at a smaller phone measure).
+
+**Accessibility duties:** every exhibit's alt text describes what the screen shows and what a visitor should take from it — the screenshot is content, not decoration (WCAG 2.2: 1.1.1). The caption is real text, never baked into the image. A detail crop's alt names the region it crops. Colour in the caption never carries the product identity alone — the product is named in words in the same caption (1.4.1).
+
+**Content:** the caption is three facts, in this order: whose screen, what it shows, what the data is (`language/STYLE-GUIDE.md` V1 — name the actor and the place). If a screenshot needs a paragraph to be understood, it is the wrong screenshot: choose the screen that shows the task the words are about (research/COHESION.md §5). One product per exhibit — a screen whose content belongs to a different product than the one being presented is a defect, not a caption problem.
+
+**Do not:** add browser chrome, window dots, or a fake URL bar (the exhibit is a picture in a frame, not a pretend window); present a drawn mock-up or an empty state as a demonstration (ANTI-PATTERNS.md AP-10); change the frame per page or per product (variation lives in what is exhibited and at what scale); set text over a screenshot.

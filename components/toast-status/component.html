@@ -1,0 +1,8 @@
+<!-- toast: a transient status message. Success messages must correspond
+     to an operation that actually succeeded (house rule). -->
+<div class="k-toast-region" aria-live="polite" aria-atomic="false"></div>
+
+<p>
+  <button class="k-btn k-btn--secondary" type="button" onclick="kitToast('Saved. Your change is live.', 'success')">Show success toast</button>
+  <button class="k-btn k-btn--quiet" type="button" onclick="kitToast('That did not save. Check your connection and try again.', 'error')">Show error toast</button>
+</p>

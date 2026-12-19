@@ -1,0 +1,2329 @@
+{
+ "_about": "The kit's component registry — the single source of truth for what components exist and what they are. Generated docs, the builder's schema enum, the gallery test list, and fragment validation derive from this file (registry/generate.mjs). Edit the registry and the component README together; the registry check (registry/check-registry.mjs) reports drift between the two and the files on disk. Fields scaffolded from each component's README contract and enriched in the refinement pass, Pass 9 (3 Dec 2026).",
+ "version": 1,
+ "kitVersion": "1.5.0",
+ "components": [
+  {
+   "name": "accordion",
+   "kind": "control",
+   "purpose": "a list of questions with short answers (FAQ), where the questions themselves are the navigation.",
+   "source": "Public's FAQ pattern.",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "question",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "answer",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "collapsed · expanded · hover · `:focus-visible`.",
+   "accessibility": "real `<button>`s with `aria-expanded`/`aria-controls`; panel is a labelled region; answers reachable and readable with JS off only if the page also offers them expanded — the default kit pattern requires JS and says so. WCAG 2.2: 4.1.2, 2.1.1.",
+   "contentGuidance": "",
+   "configuration": "markup only; heading level set by the page (example `h3`). Panels may be open simultaneously.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": true
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": [
+     "accordion — button expands its panel"
+    ]
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/accordion/"
+   }
+  },
+  {
+   "name": "admin-shell",
+   "kind": "shell",
+   "purpose": "the home of an authenticated area — a section rail, a search over every tool, grouped tool cards with one-line descriptions, and settings cards that show their current state. This is the shell the editing experience and any member/admin portal are built in.",
+   "source": "Connect's Admin dashboard (left section rail, grouped tool cards, \"Find in Admin…\" search over ~60 tools — \"search over tools beats a menu tree\", comparative inventory) and its My Account settings card grid (\"every setting is a card with its current state visible\").",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "tool card title",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "tool card description",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "setting state",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · filtered · no results · mobile: rail becomes a wrap row, cards stack.",
+   "accessibility": "rail is a labelled `nav`; the current section carries `aria-current=\"page\"` (WCAG 2.2: 3.2.4 consistent identification); search has a visible label (3.3.2); settings state is text, not toggle position alone (1.4.1).",
+   "contentGuidance": "tool descriptions are one line, written to the discipline the inventory names — \"the tool-card grid depends on short, disciplined descriptions\". Names in the shell are the tools' exact on-screen names everywhere (STYLE-GUIDE N1).",
+   "configuration": "rail sections are the area's real sections; tool cards carry `data-search` words (the synonyms an administrator would type). Settings cards show state as text with a Change link — the change itself is a form or wizard behind the link. The search JS filters cards and groups and shows a composed no-results line. Entries are each their own item with their own outline (AP-19). Menus in the shell carry the area's main sections — a main section is not missing from a menu that lists its siblings (`gates/check-nav-coverage.mjs` reports a gap). A count that signals urgency takes the danger fill with white numbers (tokens.md, count badges).",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": true
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": [
+     "admin-shell — search filters tool cards and shows the no-results line"
+    ]
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/admin-shell/"
+   }
+  },
+  {
+   "name": "announcement-bar",
+   "kind": "chrome",
+   "purpose": "one site-wide notice above the header — a closure, a deadline, an interruption, or the demonstration banner that marks a test site as not real. It states the fact first and the action second, in one or two lines.",
+   "source": "the products' honesty furniture, which the comparative inventory names as part of their composition: Public's \"Prototype for review — not the live site\" banner, SPILL's pink \"Development preview — fictional data\" banner, Connect's first-run notices. The wording standard is `language/patterns/notice.testing-environment.md` and `service.interruption.md`.",
+   "variants": [
+    "default",
+    "demo",
+    "alert"
+   ],
+   "contentSchema": [
+    {
+     "role": "notice text",
+     "required": true,
+     "pattern": "service.interruption",
+     "editable": true
+    },
+    {
+     "role": "demonstration text",
+     "required": false,
+     "pattern": "notice.testing-environment",
+     "editable": true
+    }
+   ],
+   "states": "default (warning tint) · demo (accent tint) · alert (error tint).",
+   "accessibility": "the bar is plain text in reading order, not an interrupting dialog (WCAG 2.2: no `alert` role for standing notices); tint is never the only signal — the first words carry the fact (1.4.1).",
+   "contentGuidance": "fact, then consequence, then action, in that order (STYLE-GUIDE V5). A demonstration banner always says what is not real and what does not happen (no sending, no payment).",
+   "configuration": "one bar per page, chosen in the page template; `--demo` for test/demonstration sites (a Tier/config fact, never an editor's whim), `--alert` for urgent service facts. The bar is a region with a label.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/announcement-bar/"
+   }
+  },
+  {
+   "name": "buttons-links",
+   "kind": "control",
+   "purpose": "the one button and link treatment for every kit site. A plain unstyled link is a fault (L-06); a control whose label hides its job is a fault (L-07 — wizard buttons read \"Start Wizard: ‹name›\", see wizard-shell).",
+   "source": "the products' portal link treatment (Connect/Public/SPILL), consolidated.",
+   "variants": [
+    "primary",
+    "secondary",
+    "quiet",
+    "cream (on a field)",
+    "outline-cream (on a field)",
+    "link"
+   ],
+   "contentSchema": [],
+   "states": "default · hover · `:focus-visible` (3px focus-token outline) · active · disabled (`disabled` attribute, 55% opacity, no pointer action) · loading (`.k-btn--loading` + `aria-busy=\"true\"`, spinner suppressed under reduced motion).",
+   "accessibility": "minimum target 44px (`--target-min`); focus always visible; loading state announced via `aria-busy`; disabled buttons use the native attribute, never colour alone. WCAG 2.2: 2.4.7, 2.5.8, 1.4.1.",
+   "contentGuidance": "",
+   "configuration": "variants via modifier classes — `.k-btn` (primary), `--secondary`, `--quiet`; links via `.k-link`. No other button styles may be introduced on a kit site. Action rows: buttons that belong to one row go in a `.k-actions` row and sit on one line (Nicholas, 3 Dec 2026); `gates/check-button-rows.mjs` renders pages and reports a wrapped row.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/buttons-links/"
+   }
+  },
+  {
+   "name": "comparison",
+   "kind": "section",
+   "purpose": "help a reader choose between two or three options — plans, programmes, ways to join — by their deciding differences. Card form for the summary, a small table for the detail, never a feature matrix as a page's centrepiece.",
+   "source": "written against the failure recorded in the comparative inventory: the rejected Badger Gather directions made a large comparison table the homepage's centrepiece, \"inverting the products' own order\" — the service in use first, terms behind it. The card anatomy follows programme-panels.",
+   "variants": [
+    "cards",
+    "cards + detail table"
+   ],
+   "contentSchema": [
+    {
+     "role": "option name",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "option summary",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "difference list",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · featured option · mobile: cards stack; the table becomes headed blocks (the `thead` is visually hidden but available to assistive technology — check with the axe pass).",
+   "accessibility": "the table is a real table with `scope` headings and a caption (WCAG 2.2: 1.3.1); the featured option is never identified by colour alone — its action button is the primary button (1.4.1).",
+   "contentGuidance": "differences are stated as facts from decided terms only; where a price or term is not decided, the copy says where it is decided (\"confirmed in a written quote and invoice\", DEC-L13) — never a placeholder figure. Each option's summary says who it suits.",
+   "configuration": "two or three `.k-compare__option` cards; mark at most one `--featured` (the one most readers should pick, where that is true). The detail table answers questions in the reader's words as row headings.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/comparison/"
+   }
+  },
+  {
+   "name": "cta-band",
+   "kind": "section",
+   "purpose": "the closing ask of a page — a heading, one sentence about what acting commits the reader to, and the action. Two registers: the panel close (ordinary) and the deep band (the page's one main conversion).",
+   "source": "the products close pages with a door, not a full stop — Public's programme panels each end in their own calls to action; SPILL's pages end in the next step of the workflow. Generalised in refinement Pass 2.",
+   "variants": [
+    "panel",
+    "sunken panel",
+    "deep band"
+   ],
+   "contentSchema": [
+    {
+     "role": "heading",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "commitment sentence",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "action label",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "panel · deep band · mobile stacked (action below the words).",
+   "accessibility": "the action is a real link or button with a label that names the action out of context (WCAG 2.2: 2.4.4); on the deep band the button keeps its ink edge and ledge so it stays visible against the deep ground (1.4.11).",
+   "contentGuidance": "the sentence states the commitment honestly — \"Registering interest does not commit you to anything\" where true; prices and terms appear only as decided (STYLE-GUIDE C3, DEC-L13). The button label is the verb of the action (V6).",
+   "configuration": "`.k-cta` inside a `.k-section` for the panel form; inside `.k-band--deep` for the band form. One CTA per page close; a mid-page CTA is a section's own action button, not this component.",
+   "dependencies": [
+    "section-shell"
+   ],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/cta-band/"
+   }
+  },
+  {
+   "name": "dialog",
+   "kind": "control",
+   "purpose": "a modal confirmation (or short task) that interrupts deliberately — used before consequential, hard-to-reverse actions.",
+   "source": "SPILL's confirm-before-send and Connect's confirmation prompts, on the native `<dialog>` element.",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "dialog title",
+     "required": true,
+     "pattern": "dialog.confirmation",
+     "editable": true
+    },
+    {
+     "role": "consequence text",
+     "required": true,
+     "pattern": "dialog.deletion-warning",
+     "editable": true
+    }
+   ],
+   "states": "closed · open (focus inside, backdrop shown) · closed-by-Escape (= cancel, never confirm).",
+   "accessibility": "`showModal` for focus containment; focus returns to the opener on close; the dialog is labelled by its heading; sticky headers must not obscure it (WCAG 2.4.11). Confirm buttons name the action (\"Remove item\"), never \"OK\"/\"Yes\". WCAG 2.2: 2.4.11, 2.1.2, 4.1.2.",
+   "contentGuidance": "",
+   "configuration": "opener carries `data-dialog-open=\"<id>\"`; the dialog dispatches `k-dialog-confirm` — the page performs the action, the component never does. Drag is an enhancement layered on the native `<dialog>` element, never a replacement for it (recorded 8 December 2026, kit-gap audit Gap 26): a product may add dragging to a native dialog, but the native element and its `showModal` duties stand with or without drag — Connect's draggable custom dialogs are the counter-example, not the model.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": true
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": [
+     "dialog — opens, confirms via event, focus returns to opener"
+    ]
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/dialog/"
+   }
+  },
+  {
+   "name": "empty-state",
+   "kind": "control",
+   "purpose": "the designed view for a list, queue, or page that currently has nothing in it — what this place is, why it is empty, and the one action that fills it.",
+   "source": "SPILL's Case Queue empty state and Connect's Events empty state.",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "cause",
+     "required": true,
+     "pattern": "state.empty-dashboard",
+     "editable": true
+    },
+    {
+     "role": "next step",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "empty (the only state — when content exists, this component is not rendered).",
+   "accessibility": "the empty message is a heading + text in reading order, never an image alone; the action is a real link/button. WCAG 2.2: 1.1.1, 1.3.1.",
+   "contentGuidance": "",
+   "configuration": "copy via `data-edit-key`; the action uses buttons-links. An illustration may be added by the page, above the heading. On product and operational surfaces the empty state renders inside a card, never as bare text on the page ground — and the standing state pages (Access Denied, a page that failed to load, a setup-complete line) follow the same rule (Nicholas, 4 Dec 2026).",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/empty-state/"
+   }
+  },
+  {
+   "name": "event-list",
+   "kind": "section",
+   "purpose": "a schedule grouped by day — rehearsals, sessions, drop-ins, deadlines — where each event is a row carrying its time, name, place, and a status pill that tells the reader what they can do.",
+   "source": "Public's \"Drop In This Week\" (date-grouped schedule with a Today marker, per-event Drop In status pill, presented \"as a designed component, not a table dump\" — comparative inventory). Generalised in refinement Pass 2.",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "day heading",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "event name",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "time",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "place",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "status word",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · today marked · full · mobile wraps (time and status stay visible).",
+   "accessibility": "status is a word, never colour alone (WCAG 2.2: 1.4.1); the day heading groups its list semantically (1.3.1); times are text, written in the site's chosen format with the timezone named where readers may be remote (STYLE-GUIDE V7, decision R-04).",
+   "contentGuidance": "event names are the event's real name; the place names the room, not just the building, where a reader could get lost. A cancelled event stays listed, marked Cancelled — a schedule that silently drops events teaches readers not to trust it.",
+   "configuration": "days are `.k-events__day` groups in date order; statuses are a small closed vocabulary per site (Drop in / Book ahead / Full / Cancelled), each a word in a pill, with `--open`/`--full` tints where the meaning is availability.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/event-list/"
+   }
+  },
+  {
+   "name": "faq-section",
+   "kind": "section",
+   "purpose": "a frequently-asked-questions section — a heading, one line of orientation, and the accordion of questions. The section wrapper exists so FAQ pages are composed, not pasted: the accordion alone is a control, not a section.",
+   "source": "Public's FAQ pattern (the accordion component) given the section treatment every other content type has; the orientation line follows the language system's rule that a section states its job and its exit route.",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "section heading",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "orientation line",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "question",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "answer",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "all closed by default · any number open (the accordion does not force one-at-a-time).",
+   "accessibility": "inherited from accordion — buttons with `aria-expanded`/`aria-controls`, panels as labelled regions (WCAG 2.2: 4.1.2, 2.4.6). Questions are headings, so the section is navigable by heading.",
+   "contentGuidance": "questions are written in the asker's words, answers in the site's (STYLE-GUIDE V1–V3); an answer that needs a process links to the page that holds it rather than summarising it. Every answer is complete on its own — readers land mid-list from search.",
+   "configuration": "questions are accordion items inside the wrapper. Four to ten questions; more than ten means the content belongs in a directory or help pages. The component's JS is the accordion's behaviour with an idempotence guard, so a page may load both components.",
+   "dependencies": [
+    "accordion"
+   ],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": true
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": [
+     "faq-section — accordion behaviour works inside the section wrapper"
+    ]
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/faq-section/"
+   }
+  },
+  {
+   "name": "footer",
+   "kind": "chrome",
+   "purpose": "the site footer — brand line, product links, legal links, and the legal-entity line. Carries the Consistent Help duty: contact/help items appear in the same relative order on every page (WCAG 3.2.6).",
+   "source": "Public's footer structure + the corporate site's decided footer content (legal entity name in the footer only, never in body branding).",
+   "variants": [
+    "funder"
+   ],
+   "contentSchema": [
+    {
+     "role": "organisation line",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "legal line",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "funding statement",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "funder name",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "link hover/focus only — a footer has no interactive states of its own.",
+   "accessibility": "labelled `<nav>` landmarks per column; 44px link rows; focus visible.",
+   "contentGuidance": "",
+   "configuration": "link lists come from `site.config.json` (`navigation`, `legalPages`); brand line, year, and entity are editable keys. Funder variant (Nicholas, 4 Dec 2026): copyright line, a funding sentence naming the funder with both organisations linked, and the funder's logo shown only in the pop-up opened by clicking the funder's name — the logo is never displayed in the footer itself.",
+   "dependencies": [
+    "dialog"
+   ],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/footer/"
+   }
+  },
+  {
+   "name": "gallery-grid",
+   "kind": "section",
+   "purpose": "a set of photographs or illustrations with captions — the visual evidence section of a page. Uniform frames keep a mixed set coherent; captions say what each image shows.",
+   "source": "Public's photography-led pages (photo panels, the Wall of Support's arranged notes) and the kit's imagery approach (`assets/README.md`): images are interface material, framed by the panel system.",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "image",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "caption",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · mobile single column.",
+   "accessibility": "the first image of a set carries descriptive alt text; images whose captions fully describe them take `alt=\"\"` to avoid duplication (WCAG 2.2: 1.1.1); aspect ratio is fixed by CSS so layout does not shift as images load (craft rule, protects CLS).",
+   "contentGuidance": "captions are facts — what, where, when — in the site's voice; a caption never repeats the section heading.",
+   "configuration": "`.k-gallery__item` figures in `.k-gallery`; three to nine items. Images are the site's own photographs or kit illustrations — never hotlinked.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/gallery-grid/"
+   }
+  },
+  {
+   "name": "header-nav",
+   "kind": "chrome",
+   "purpose": "the sticky site header — brand, primary navigation, one call to action.",
+   "source": "consolidated from Connect's top bar, Public's header, and SPILL's portal bar (COMPARATIVE-INVENTORY: all three keep brand left, nav centre/right, one prominent action).",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "brand name",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "nav label",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · link hover · link focus-visible · current page (inset underline in the action colour).",
+   "accessibility": "`<nav aria-label=\"Primary\">`; focus never obscured by the sticky bar (pages get `scroll-margin-top` from this CSS — WCAG 2.4.11); 44px targets; brand image decorative (`alt=\"\"`) with the name as text. Below 40rem the desktop nav hides and mobile-nav takes over.",
+   "contentGuidance": "",
+   "configuration": "nav items are generated from `site.config.json` `navigation` by the builder — never hand-written per page. Current page carries `aria-current=\"page\"`. Brand text is an editable key (`site-name`). One CTA maximum. Menus carry the main sections (Nicholas, 4 Dec 2026): where any menu on the site lists a section's siblings, the main sections are not missing from it; `gates/check-nav-coverage.mjs` reports a gap.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/header-nav/"
+   }
+  },
+  {
+   "name": "hero-media",
+   "kind": "section",
+   "purpose": "image-led page openings, in three layouts — the split hero (words beside a collage of circular-cropped photographs; that crop treatment is Public's own, chosen per site, not a universal default), the band hero (a deep full-bleed band carrying one large display heading and one action), and the screenshot hero (words beside one screenshot of the real product in the kit’s exhibit frame (shot-frame) — the default opening for software, docs/ANTI-PATTERNS.md AP-10). Use hero-panel instead when the opening is text-only or must be contained. No variant carries an eyebrow pill (AP-01); drawn stand-in images are not offered (AP-09) — a hero that has no real image to show should be a typography-led hero-panel, not a decorated one.",
+   "source": "Public's homepage hero (photo-collage circles with programme labels beside the headline) and its brand-red full-bleed band; SPILL's mascot-led opening. Generalised in refinement Pass 2.",
+   "variants": [
+    "split collage",
+    "band",
+    "screenshot"
+   ],
+   "contentSchema": [
+    {
+     "role": "heading",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "lede",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "primary action",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "image + alt text",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "split · band · mobile stacked (collage below the words, smaller).",
+   "accessibility": "text never sits on an image (WCAG 2.2: 1.4.3 cannot be verified over photography); the collage must not be the only carrier of information (1.4.1); decorative images are hidden from assistive technology with empty alt text, not omitted alt (1.1.1).",
+   "contentGuidance": "the heading states what the organisation *does*, in the audience's words (`language/STYLE-GUIDE.md` V5 — the first line carries the point). One primary action; a second only where a real second path exists.",
+   "configuration": "collage images are ordinary `<img>` elements — the first carries the descriptive alt text, the rest are decorative (`alt=\"\"`) unless each shows something distinct. The band hero takes its colours from the footer tokens, so a theme's deep colour is its band colour.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/hero-media/"
+   }
+  },
+  {
+   "name": "hero-panel",
+   "kind": "section",
+   "purpose": "the page opening — the page's single `h1`, a short factual lede, and up to two actions. An optional unboxed kicker line may precede the heading only when it carries real information; the pill eyebrow is an anti-pattern (AP-01).",
+   "source": "consolidated from the products' page openings; text-led by design (the rejected text-wall directions are the counter-example — the hero carries a heading and two sentences, not the page's whole content).",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "heading",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "lede",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "action",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · accent variant. No interactive states of its own.",
+   "accessibility": "exactly one `h1` per page; heading order starts here; lede is body text (never below `--text-300`). WCAG 2.2: 1.3.1, 2.4.6.",
+   "contentGuidance": "",
+   "configuration": "`.k-hero--accent` for a tinted opening band. Actions use buttons-links only.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/hero-panel/"
+   }
+  },
+  {
+   "name": "mobile-nav",
+   "kind": "chrome",
+   "purpose": "primary navigation at mobile widths — a labelled Menu toggle and a full-width panel with the same items as header-nav.",
+   "source": "SPILL portal and Public mobile menus, consolidated; replaces Direction B's ad-hoc toggle from the rejected previews.",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "nav label",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "closed · open (`aria-expanded=\"true\"`, panel visible) · link hover/focus/current.",
+   "accessibility": "real `<button>` with `aria-expanded`/`aria-controls`; Escape closes and returns focus; 44px rows; panel is a labelled `<nav>`. WCAG 2.2: 2.1.2, 2.4.7, 4.1.3 (state exposed programmatically).",
+   "contentGuidance": "",
+   "configuration": "items come from the same `site.config.json` navigation as header-nav (the builder emits both). Visible only ≤40rem.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": true
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": [
+     "mobile-nav — toggle opens the panel, Escape closes it"
+    ]
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/mobile-nav/"
+   }
+  },
+  {
+   "name": "process-steps",
+   "kind": "section",
+   "purpose": "sequences, in two shapes — the path tracker (a horizontal stepper showing where a person stands: Done / Now / Pending) and the timeline (a vertical sequence of dated or ordered steps for processes and histories).",
+   "source": "SPILL's Today path tracker (Application → Activation, with Done/Now/Pending states as words) and its 7-step case wizard rail; Connect's training module player (progress visible two ways). Generalised in refinement Pass 2.",
+   "variants": [
+    "path tracker",
+    "timeline",
+    "numbered rows"
+   ],
+   "contentSchema": [
+    {
+     "role": "step name",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "step state word",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "step body",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "done (filled, tick) · now (action colour, ledged) · pending (outline) · mobile: the tracker turns vertical, the timeline is already vertical.",
+   "accessibility": "state is text (\"Done\", \"Now\", \"Pending\"), never colour alone (WCAG 2.2: 1.4.1); the list is an ordered list so sequence survives without CSS (1.3.1); the current step is programmatically current (4.1.3 pattern via `aria-current`).",
+   "contentGuidance": "step names are short verb phrases in the reader's words; a step the reader does not control is still named by what happens, not by the internal process (STYLE-GUIDE V2 — name the actor where it matters, in the timeline body).",
+   "configuration": "tracker: three to six steps in an `ol.k-path`; the current step carries `aria-current=\"step\"` and the `--now` class. Timeline: any number of `.k-timeline__item`s, each with a when, a title, and at most two sentences.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/process-steps/"
+   }
+  },
+  {
+   "name": "product-demo",
+   "kind": "section",
+   "purpose": "show a product or tool working — a real screenshot in the kit’s exhibit frame (shot-frame), beside a short feature list and one action. The corporate site's product pages and any \"see it working\" section use this instead of describing features in prose.",
+   "source": "the discovery finding that the rejected Badger Gather directions failed partly because they showed no product imagery at all, while every product's own pages lead with the interface. Frame treatment follows the products' panel system (ink edge, radius, ledge).",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "screenshot + alt text",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "caption",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "feature item",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · mobile stacked (frame first).",
+   "accessibility": "the screenshot's alt text describes what the screen shows and does, not its appearance pixel by pixel (WCAG 2.2: 1.1.1); the feature list carries the same information in text, so nothing depends on reading the image (1.4.5).",
+   "contentGuidance": "capabilities are named in the product's own on-screen words (`language/STYLE-GUIDE.md` N1) and verified against the product — never invented for the demo. Demonstration screenshots use demonstration data, and the caption says so.",
+   "configuration": "one screenshot per demo; the caption states what the screenshot shows and whether its data is demonstration data. Feature list: three to five items, each a bold capability name plus one sentence.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/product-demo/"
+   }
+  },
+  {
+   "name": "programme-panels",
+   "kind": "section",
+   "purpose": "the contained blocks pages are assembled from — product/feature cards in a grid, and full-width panels with their own heading. Everything on a kit page sits in a container with a real boundary; content never lies flat on the page background.",
+   "source": "Public's programme panels (look E — colour in the outlines) and its container rule (28–29 Nov 2026: changing the background colour is not a container), consolidated.",
+   "variants": [
+    "card grid",
+    "panel",
+    "contained section"
+   ],
+   "contentSchema": [
+    {
+     "role": "card heading",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "card body",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "card action",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · muted panel · link hover/focus (from buttons-links). Cards are not themselves links — the whole-card-link pattern is not used.",
+   "accessibility": "panel labelled by its heading (`aria-labelledby`); heading levels never skip; accent is decoration, never the only signal. WCAG 2.2: 1.4.1, 1.3.1, 2.4.6.",
+   "contentGuidance": "",
+   "configuration": "cards via `.k-card` in `.k-card-grid`, accent via `.k-card--accent-1|2|3` (outline colour only); panels via `.k-panel`, lower emphasis via `.k-panel--muted`. Copy is edited per site via `data-edit-key`.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/programme-panels/"
+   }
+  },
+  {
+   "name": "resource-collection",
+   "kind": "section",
+   "purpose": "a findable set of things — resources, services, documents, places — presented as search, topic filter chips, a result count, and fact-chipped cards. For any collection a reader arrives at with a need, not a browse.",
+   "source": "Public's Resources directory, captured in the comparative inventory: \"Search field with plain-language prompt, Filters button, topic chips, result count ('Showing 22 of 86 Resources'), cards with topic/cost/location chips\" — and its honesty notice about the list's approval state, which this pattern keeps as the provenance line.",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "search label",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "result count",
+     "required": true,
+     "pattern": "search.no-results",
+     "editable": true
+    },
+    {
+     "role": "card title",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "card fact chips",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · chip pressed · count updates · no results (site renders the empty state).",
+   "accessibility": "the search input has a visible label, never placeholder-only (WCAG 2.2: 3.3.2); chips pair colour with text (1.4.1); result counts are announced via the status role (4.1.3).",
+   "contentGuidance": "the search label asks the reader's question in their words; card facts are chips (topic, cost, place), the sentence says what the thing does and who it is for. Where a list's currency or approval is limited, the page says so (Public's honesty notice is the model).",
+   "configuration": "cards are programme-panels `.k-card`s with a `.k-rc__meta` chip list. Chips are toggle buttons (`aria-pressed`); the count is a live `role=\"status\"` line. Filtering logic belongs to the site; the kit fixes the anatomy and the states (including the no-results state — use the empty-state pattern from `language/patterns/search.no-results.md`).",
+   "dependencies": [
+    "programme-panels"
+   ],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/resource-collection/"
+   }
+  },
+  {
+   "name": "safety-exit",
+   "kind": "chrome",
+   "purpose": "a fixed pill on every page that leaves the site at once for a calmer place — for a reader who needs this site gone from their screen and from their Back history, quickly and without being asked anything first.",
+   "source": "SPILL's Safety Exit (site/assets/js/lib/safety-exit.js, site/shared/safety-exit.mjs, test/safety-exit.test.mjs) and Public's Safety Exit (src/render/layout.mjs, src/client/site.js, test/safety-exit.test.mjs) — both production sites ship it on every page; admitted to the kit 8 December 2026 (kit gap audit: SPILL Gap 10, Public Gap 8).",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "label",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "destination (site setting, not copy)",
+     "required": true,
+     "pattern": null,
+     "editable": false
+    }
+   ],
+   "states": "resting (fixed, bottom right) · hover · `:focus-visible` · inside a modal (relocated, same appearance) · leaving (one-way; a second press while leaving does nothing).",
+   "accessibility": "a real link with a label that names the action out of context; minimum target `--target-min`; focus always visible and never obscured — the pill is fixed and, inside a modal, part of that modal's focus order. The Shift×3 key-press exit is an addition, never the only way out. WCAG 2.2: 2.4.7, 2.5.8, 2.4.11.",
+   "contentGuidance": "the label is short and plain (\"Safety Exit\" on both production sites); the destination is a site setting, never hard-coded, and a use of the pill is never reported, logged, or measured.",
+   "configuration": "one pill per page, placed by the page shell. The label carries `data-edit-key=\"safety-exit-label\"`; the shell renders the Safety Exit destination setting into the link's `href` and `data-safety-exit-destination`, and component.js re-validates it (complete https address exactly as written, otherwise the default `https://www.google.com/`). With JavaScript a press — or Shift three times within a second — opens the destination in a new tab, `location.replace`s this page with it, tries to close this tab, and stands unsaved-changes guards down for that navigation; while a modal dialog is open the pill lives inside the topmost one. Without JavaScript the pill is a plain link to the same destination.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": true
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": [
+     "safety-exit — a press opens the destination in a new tab and replaces this page",
+     "safety-exit — Shift three times leaves; Escape three times does not",
+     "safety-exit — the pill stays reachable inside a modal dialog"
+    ]
+   },
+   "compatibility": {
+    "minKitVersion": "1.2.0",
+    "vendoredAs": "components/safety-exit/"
+   }
+  },
+  {
+   "name": "schema-form",
+   "kind": "control",
+   "purpose": "one labelled control with its hint and error, plus the form-level error summary — the only form pattern on kit sites.",
+   "source": "Public's schema-driven forms (definition in config, errors tied to fields and announced); the error-carries-its-fix house rule (25 Nov 2026).",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "field label",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "hint",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "error text",
+     "required": false,
+     "pattern": "form.validation-required",
+     "editable": true
+    }
+   ],
+   "states": "default · focus · invalid (border + text message) · summary shown/hidden.",
+   "accessibility": "every control has a visible `<label>`; errors announced via the `role=\"alert\"` summary and tied by `aria-describedby`; `aria-invalid` set only when invalid; redundant entry avoided (WCAG 2.2 §3.3.7 — never ask twice for the same fact in one flow). WCAG 2.2: 3.3.1, 3.3.3, 1.3.1, 4.1.3.",
+   "contentGuidance": "",
+   "configuration": "`data-invalid=\"true\"` on `.k-field` marks the error state; error text is referenced by `aria-describedby` together with the hint. Optional fields say \"(optional)\" in the label — never rely on a required marker alone. Hints exist only where a person cannot act correctly without one (helper-text rule: less is more).",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": [
+     "schema-form — error state is tied to its field"
+    ]
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/schema-form/"
+   }
+  },
+  {
+   "name": "section-editorial",
+   "kind": "section",
+   "purpose": "long-form reading pages — About, history, programme stories, explanations — composed as editorial text on the paper: a lede, measured paragraphs, a floating fact box, and a pull quote. This is the layout that keeps a text page from becoming a document pasted into a panel.",
+   "source": "the products' own long pages (Public's programme and history pages; Connect's policy-linked module text) read at their real measure; the composition rules are `docs/COMPOSITION.md` §4 and the `.k-prose` composition in `tokens/base.css` (refinement Passes 2–3).",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "lede",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "body",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "fact box",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "pull quote + attribution",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · mobile (fact box unf floats above the text).",
+   "accessibility": "reading measure stays near 65 characters (WCAG 2.2: 1.4.8 is AAA, adopted here as craft); the fact box is an `aside` with a label, and its facts also appear in the text flow where they are load-bearing (1.3.1); quotations use `blockquote` + `cite`.",
+   "contentGuidance": "the lede carries the point (STYLE-GUIDE V5); every fact in the fact box is verifiable and dated where it can go stale; a quotation is real, attributed, and short. Editorial pages end with a next step.",
+   "configuration": "content sits in `.k-prose`; the fact box (`.k-factbox`) holds at most five short facts as a definition list; the pull quote is optional and used at most once per page.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/section-editorial/"
+   }
+  },
+  {
+   "name": "section-shell",
+   "kind": "section",
+   "purpose": "the page-level containers a composed page is built from — the contained panel (`.k-section`, in programme-panels), the open section on the paper (`.k-section--open`), and the full-bleed band (`.k-band`). Composition chooses among the three deliberately; a page of nothing but panels is a stack of boxes, and a page of nothing but open sections has no focal point.",
+   "source": "Public's page structure — bordered programme panels over a paper ground, with the brand-red header/footer running edge to edge as bands; Connect's dot-grid paper carrying white surfaces. Generalised in refinement Pass 2; the contained-vs-open rule is written in `docs/COMPOSITION.md`.",
+   "variants": [
+    "contained",
+    "open",
+    "band",
+    "band deep"
+   ],
+   "contentSchema": [
+    {
+     "role": "section heading",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · tinted band · deep band · open.",
+   "accessibility": "a band is a visual register change only — heading order and landmarks are unaffected; tinted bands must keep text on the deep shade of the pair (WCAG 2.2: 1.4.3). Bands never carry the page's only copy of information (1.4.1).",
+   "contentGuidance": "section headings follow the language system's heading standard (`language/STYLE-GUIDE.md`): the heading states the section's job; no eyebrow is required, and most sections should not have one.",
+   "configuration": "`.k-band--accent-1|2|3` tints a band with a programme pair; `.k-band--deep` uses the footer colours for a closing band. `.k-flow` / `.k-flow--tight` set the vertical rhythm between sibling sections.",
+   "dependencies": [
+    "programme-panels"
+   ],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/section-shell/"
+   }
+  },
+  {
+   "name": "section-split",
+   "kind": "section",
+   "purpose": "alternating text-and-image rows inside a contained section — the interior-page workhorse for explaining two to four ideas in sequence, each with its own picture and action.",
+   "source": "Public's programme pages (panel with fact rows and photography) and its homepage's alternating programme panels; generalised in refinement Pass 2.",
+   "variants": [
+    "image left",
+    "image right (flip)"
+   ],
+   "contentSchema": [
+    {
+     "role": "row heading",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "row body",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "image + alt text",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · flipped · mobile stacked (image first, either direction).",
+   "accessibility": "one descriptive alt text per meaningful image; repeated decorative images take `alt=\"\"` (WCAG 2.2: 1.1.1). Reading order is words-then-image in the DOM regardless of visual flip (1.3.2) — the flip is CSS order on the media only, and the heading still precedes its image in source.",
+   "contentGuidance": "one idea per row, two or three sentences, one action (`language/STYLE-GUIDE.md` V3). If a row needs a fourth sentence, it needs its own page.",
+   "configuration": "rows are `.k-split`; add `.k-split--flip` to alternate. Media is any `<img>` (photograph or kit illustration); the frame, edge, and ledge come from the component.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/section-split/"
+   }
+  },
+  {
+   "name": "segmented-control",
+   "kind": "control",
+   "purpose": "switch between a small set of related views in place (stage views, List/Month, plan variants) — in two forms, chosen by what a press does: the tabs variant where persistent panels exist, and the repaint variant where a press repaints the content and no panel persists.",
+   "source": "SPILL portal stage tabs and Connect's segmented controls. The tabs variant is the full ARIA tabs pattern; the repaint variant is Connect's house pattern (`.seg`, `role=\"group\"`, `aria-pressed` — CON-07, accessibility audit, 30 November 2026), adopted by the kit 8 December 2026 (kit-gap audit Gap 25).",
+   "variants": [
+    "tabs",
+    "repaint"
+   ],
+   "contentSchema": [
+    {
+     "role": "tab label",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "panel content",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "repainted content",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "tabs variant — selected · unselected · hover · `:focus-visible` · panel hidden/shown. Repaint variant — pressed · unpressed · hover · `:focus-visible` · content repainted.",
+   "accessibility": "tabs variant — arrow-key/Home/End movement, roving tabindex, panels labelled by their tab. Repaint variant — every button stays in the Tab order (no roving tabindex), the group is labelled, and the buttons announce as toggle buttons through `aria-pressed`; no `aria-controls`, tab, or tabpanel roles are used, because they would promise panel behaviour the control does not have. WCAG 2.2: 2.1.1, 4.1.3 (tabs pattern per ARIA Authoring Practices).",
+   "contentGuidance": "",
+   "configuration": "markup only. Tabs variant (panel-backed switches): one `role=\"tablist\"`, tabs wired to panels by `aria-controls`. Three to five tabs; beyond that, use navigation, not tabs. Repaint variant (repaint controls): a container with `role=\"group\"` and an `aria-label` naming the switch, holding one `<button type=\"button\" aria-pressed=\"…\">` per option, marked up as `.k-seg` with `data-seg-repaint`; exactly one button is pressed at a time, and the page repaints its content on press. Use the repaint variant when no persistent panel exists for a tab to control; never mix the two semantics on one control. Treatment 1 (Nicholas, 4 Dec 2026) is the standard form for a view or filter switch, in both variants: one shared pill, an icon beside the word where the control has icons, and the chosen side filled with the deeper shade of the switch's colour (`--color-action-hover`). Scope: switches only — settings-form fields that merely look similar are not switches. Section sub-navigation is the exception (see sub-nav).",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": true
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": [
+     "segmented-control — arrow keys move between tabs",
+     "segmented-control — repaint variant toggles aria-pressed and repaints the box",
+     "aria snapshot — segmented control tablist"
+    ]
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/segmented-control/"
+   }
+  },
+  {
+   "name": "shot-frame",
+   "kind": "section",
+   "purpose": "present a real product screenshot as an exhibit — one drawn frame (white mat, ink edge, hard ledge) and a caption naming the product, what the screen shows, and the data's status. The single treatment for product imagery across a site; variants change what is exhibited and at what scale (full screen, detail crop, layered pair, screen with its phone), never the frame. No browser chrome: the exhibit is a picture in a frame, not a pretend window (ANTI-PATTERNS AP-10).",
+   "source": "the products' panel craft (CHARACTER.md §4) and the cohesion finding that similarity is a reading instruction (research/COHESION.md §2); admitted in the Direction A refinement, Dec 2026, replacing the separate frames hero-media and product-demo each carried.",
+   "variants": [
+    "single",
+    "detail",
+    "layered",
+    "paired with phone"
+   ],
+   "contentSchema": [
+    {
+     "role": "screenshot + alt text",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "caption — product name",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "caption — what the screen shows",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "caption — data status",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "single · detail · layered · paired · mobile stacked (overlap narrows to the axis; pair keeps two columns at a smaller phone measure).",
+   "accessibility": "the screenshot is content: alt text describes what the screen shows and what to take from it (WCAG 2.2: 1.1.1); the caption is real text, never baked into the image; the product is named in words in the caption, so its colour is never the only carrier of identity (1.4.1).",
+   "contentGuidance": "the caption is three facts in order — whose screen, what it shows, what the data is (language/STYLE-GUIDE.md V1). One product per exhibit; a screen whose content belongs to a different product is a defect. If a screenshot needs a paragraph to be understood, it is the wrong screenshot (research/COHESION.md §5).",
+   "configuration": "a figure.k-shot with one img and one figcaption.k-shot__cap; the caption's product colour comes from --shot-accent set on the figure from a theme token. Crops are made from the real capture and recorded in the site's media record; the full capture remains the record copy.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/shot-frame/"
+   }
+  },
+  {
+   "name": "showcase-tabs",
+   "kind": "section",
+   "purpose": "an interactive showcase of three to five features or products, one large panel at a time, switched by ledged pill tabs. The reader explores instead of scrolling past a grid of identical cards.",
+   "source": "Public's tabbed workshop explorer (numbered tabs switching a panel with diagram, checklist, and actions) — \"real interactivity on a marketing page; content depth without page sprawl\" (comparative inventory, 3 Dec 2026).",
+   "variants": [
+    "media-first"
+   ],
+   "contentSchema": [
+    {
+     "role": "tab label",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "panel heading",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "panel body",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "panel image + alt text",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "selected tab filled with the action colour · panels hidden with the `hidden` attribute · keyboard: arrow keys move and activate, Home/End jump.",
+   "accessibility": "full ARIA tabs pattern (WCAG 2.2: 2.1.1, 4.1.3); the panel is focusable so keyboard users can move into it; images carry alt text describing the screen shown (1.1.1).",
+   "contentGuidance": "tab labels are the feature's own name, two or three words; panel headings state the benefit, body text states the fact (`language/STYLE-GUIDE.md` V3, V5). Every panel's claims are verified against the product.",
+   "configuration": "one `.k-showcase` per showcase; tabs and panels pair by `aria-controls`/id. Panels pair words with one picture each. Three to five tabs; more than five is a directory (use resource-collection).",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": true
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": [
+     "showcase-tabs — arrow keys move between feature tabs"
+    ]
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/showcase-tabs/"
+   }
+  },
+  {
+   "name": "stats-band",
+   "kind": "section",
+   "purpose": "three to five numbers that orient a reader fast — size, age, cost, reach — each as a large figure with a plain label, usually on a tinted band.",
+   "source": "the products state operational facts as designed elements rather than prose (Public's schedule counts, Connect's badges and counts, SPILL's queue counts); the band presentation is Public's. Generalised in refinement Pass 2.",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "figure",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "label with basis",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · on deep band (inherits band colours).",
+   "accessibility": "figure and label are a `dd`/`dt` pair in a description list, so the association survives without layout (WCAG 2.2: 1.3.1); figures are text, never images of text (1.4.5).",
+   "contentGuidance": "every figure is a verifiable fact about the organisation itself, current at publication, with its basis in the label where doubt is possible (\"64 singers on the roster\", not \"64 happy singers\"). No invented metrics, no growth claims without a source (STYLE-GUIDE C2 — no claim without its boundary). A figure that is a count signalling urgency follows the count-badge rule in tokens.md — the danger fill with white numbers (Nicholas, 4 Dec 2026); ordinary orientation figures keep the band's treatment.",
+   "configuration": "a `dl.k-stats` inside a `.k-band` (section-shell) or a `.k-section`. Three to five items; figures are short (a number, a year, an amount).",
+   "dependencies": [
+    "section-shell"
+   ],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/stats-band/"
+   }
+  },
+  {
+   "name": "sub-nav",
+   "kind": "shell",
+   "purpose": "navigation inside one section of a site — the second level a reader needs once a site outgrows its top bar. Two shapes: the pill row for up to about six siblings, and the rail for a deep section with many pages.",
+   "source": "Connect's two-level wayfinding (icon top bar + per-unit pill sub-nav, \"IN BADGER SPILL / IN EXECUTIVE\") and its admin section rail; SPILL's filled current-nav item. Generalised in refinement Pass 2 with real links (the inventory flagged Connect's non-anchor nav items as an accessibility risk in the original).",
+   "variants": [
+    "pill row",
+    "rail"
+   ],
+   "contentSchema": [
+    {
+     "role": "section label",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "page label",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · current (filled pill / tinted rail row) · mobile: pills wrap; the rail becomes a wrap row above the content.",
+   "accessibility": "a labelled `nav` landmark per sub-nav (WCAG 2.2: 2.4.6); consistent identification — the same label in top bar, sub-nav, and page heading (3.2.4, and STYLE-GUIDE N1); targets meet the 44px house rule.",
+   "contentGuidance": "labels are the pages' own names, identical everywhere they appear; a section gets a sub-nav only when it has three or more real pages.",
+   "configuration": "pill row: `.k-subnav` above the section's first panel. Rail: `.k-subrail` wraps nav + page content. The current page carries `aria-current=\"page\"` and is filled — state is fill plus the attribute, never colour alone. Every entry is its own pill with its own outline (AP-19) — entries never share one pill outline. Section-colour exception to Treatment 1: the page may set `--sec-tone` from a token (the section's accent) and the current pill fills with the section's own colour, falling back to the action colour (Nicholas, 4 Dec 2026).",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/sub-nav/"
+   }
+  },
+  {
+   "name": "team-directory",
+   "kind": "section",
+   "purpose": "the people a reader may need — leaders, coordinators, contacts — as cards with a portrait or initials, a role, one line saying what to ask them about, and the contact route.",
+   "source": "Connect's People directory (\"search-first directory; a 'Who to Contact' section answers 'who do I ask' before the roster\" — comparative inventory), reduced to public-site size; the initials-in-a-circle fallback is the products' avatar treatment.",
+   "variants": [
+    "cards",
+    "list"
+   ],
+   "contentSchema": [
+    {
+     "role": "person name",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "role",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "who-to-ask line",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "contact route",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default · with portrait · initials fallback.",
+   "accessibility": "portraits of named people carry alt text with the person's name, or empty alt where the adjacent heading already names them (WCAG 2.2: 1.1.1); the contact link names the role, so it reads out of context (2.4.4).",
+   "contentGuidance": "the line under each name answers \"who do I ask about what\" (STYLE-GUIDE V2 — name the actor). Contact routes are role addresses where the site has them; a personal address is published only with that person's agreement (see `language/SENSITIVE.md`).",
+   "configuration": "`.k-person` cards in `.k-team`. The avatar is an `<img class=\"k-person__avatar\">` when a real portrait exists, otherwise a span of initials. Order people by how a reader chooses among them (role), not by seniority theatre. List form: `.k-person-row` rows in `.k-people-list` under a group heading. Treatment 8 (Nicholas, 4 Dec 2026): the role's colour is a transparent tint behind the photo only — never a solid bar, never crossing into or under the name — and a row label that repeats the group heading is dropped. The Cards/List switch is a segmented-control (Treatment 1).",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/team-directory/"
+   }
+  },
+  {
+   "name": "toast-status",
+   "kind": "control",
+   "purpose": "a transient status message confirming an outcome — or reporting a failure with its next step.",
+   "source": "the products' status notifications; the truthful-confirmation rule (a success message only for an operation that actually succeeded — lessons register).",
+   "variants": [
+    "success",
+    "error",
+    "info"
+   ],
+   "contentSchema": [
+    {
+     "role": "status message",
+     "required": true,
+     "pattern": "form.save-confirmation",
+     "editable": true
+    }
+   ],
+   "states": "shown · auto-cleared (success/info, 6s) · persistent until dismissed (error) · dismissed.",
+   "accessibility": "`aria-live=\"polite\"` region; toasts never carry the only copy of essential information; focus is never stolen. WCAG 2.2: 4.1.3, 2.2.1 (errors exempt from the timer by design).",
+   "contentGuidance": "",
+   "configuration": "`kitToast(message, kind)` with kind `success | error | info`. One `.k-toast-region` per page. Permitted implementation detail — the split live region (Connect's technique, recorded 8 December 2026, kit-gap audit Gap 28): an implementation may render the visual toast host `aria-hidden=\"true\"` and carry the announcement in a separate live region, instead of making the visible region itself the live region; the announcement, timing, and persistence duties are unchanged either way — in particular, error toasts persist until dismissed under both shapes.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": true
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": [
+     "toast-status — kitToast renders a dismissible message"
+    ]
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/toast-status/"
+   }
+  },
+  {
+   "name": "wizard-shell",
+   "kind": "control",
+   "purpose": "a guided multi-step flow — progress indicator, one job per step, a review step, and one confirm action at the end.",
+   "source": "the products' settings wizards (SPILL/Connect), including the preview-and-confirm-before-a-consequential-action pattern.",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "step name",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "review summary",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "closed · step n of N (first / middle / review) · Back disabled on step 1 · Continue held by validation · finished (the flow replaces the shell with its confirmation — see toast/dialog patterns).",
+   "accessibility": "progress list carries `aria-current=\"step\"`; each panel is labelled \"Step n of N: name\"; focus moves to the panel heading when the wizard opens; entered data is never discarded by Back. WCAG 2.2: 2.4.6, 3.3.7, 4.1.3.",
+   "contentGuidance": "",
+   "configuration": "steps are `.k-wizard__panel[data-step]`; the flow's own validation sets `data-valid=\"false\"` on the shell to hold Continue. The start control is supplied by the page and must read **\"Start Wizard: ‹name›\"** (L-07). The forward action (Next / Continue / finish) sits flush right in the step footer, whether or not the step carries an extra action on the left (Nicholas, 4 Dec 2026); the rule extends to step-style panels generally.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": true
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": [
+     "wizard-shell — steps advance and the finish button appears on the review step"
+    ]
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/wizard-shell/"
+   }
+  },
+  {
+   "name": "hero-field",
+   "kind": "section",
+   "purpose": "the opening of a page on the company's own colour field — the offer in words beside a scene of real exhibits, level on one shelf baseline, so the first screen is mostly the company's own identity and its work.",
+   "source": "the approved Badger Gather homepage (homepage-round study-final, approved 4 Dec 2026); the measured fault it answers is RATIO-AUDIT.md's: a paper-first opening whose first viewport was 83% empty ground and whose visual mass was all borrowed.",
+   "variants": [
+    "scene",
+    "words only"
+   ],
+   "contentSchema": [
+    {
+     "role": "title (with optional tinted second phrase)",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "lede",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "action labels",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "exhibit images + alt text + captions",
+     "required": false,
+     "pattern": "exhibit-caption",
+     "editable": true
+    },
+    {
+     "role": "scene note (screens' data status)",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "desktop scene · mobile composed (words, exhibit, shelf row; phone steps aside) · followed by exhibit-board (pull-up over the field's bottom padding).",
+   "accessibility": "on-field text is the on-action colour and the action tint, AA against the action colour at these sizes in the corporate theme (measured in the study, ≈7.0:1 and ≈5.6:1 — re-measure per theme); exhibits follow shot-frame's duties (WCAG 2.2: 1.1.1, 1.4.1).",
+   "contentGuidance": "the title is the offer in at most three desktop lines; the lede claims nothing the exhibits do not show; the note states the screens' data status (STYLE-GUIDE V1, V3).",
+   "configuration": "one .k-hero-field per page opening; the scene is shot-frame exhibits — one main, a shelf of two (wide + tall), an optional phone. Actions use the buttons-links on-field variants. Words-only: omit the scene.",
+   "dependencies": [
+    "shot-frame",
+    "buttons-links"
+   ],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/hero-field/"
+   }
+  },
+  {
+   "name": "exhibit-board",
+   "kind": "section",
+   "purpose": "the evidence movement of a page — a sunken board of pinned exhibits that follows a hero-field, crosses its lower edge, and shows the screens the hero claimed, none of them repeated from the hero.",
+   "source": "Study 3 (The Noticeboard) of the Badger Gather homepage round, chosen by Nicholas 3 Dec 2026; the join and the pin-balance rule were designed and measured in study-final (COMBINED.md, RATIO-AUDIT.md).",
+   "variants": [
+    "pulled up (after a hero-field)",
+    "on the paper"
+   ],
+   "contentSchema": [
+    {
+     "role": "board note (the hinge line)",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "exhibit images + alt text + captions",
+     "required": true,
+     "pattern": "exhibit-caption",
+     "editable": true
+    }
+   ],
+   "states": "desktop pulled up over the field · mobile in flow (the note is the hinge) · exhibits stack in one column.",
+   "accessibility": "a grouping, not an interactive object; exhibits keep shot-frame's duties; the note is plain text and never the only wayfinding (WCAG 2.2: 1.1.1, 1.3.1).",
+   "contentGuidance": "the note is one short line in the site's hand that hands the hero's claim to the evidence; it never repeats the showcase heading below. Captions: product, what the screen shows, data status — nothing more.",
+   "configuration": ".k-board-wrap holds one .k-board: the note, then two to four shot-frame exhibits with .k-pin and one rotation modifier each; crops chosen so exhibit heights land within roughly a 1.25 ratio.",
+   "dependencies": [
+    "shot-frame"
+   ],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/exhibit-board/"
+   }
+  },
+  {
+   "name": "plans-panel",
+   "kind": "section",
+   "purpose": "a two-plan offer in one contained panel — the base plan, the extended plan stated as its difference, the shared terms in one line, and the pricing sentence. No figures.",
+   "source": "the approved Badger Gather homepage's plans movement (study-final), from Study 3 of the homepage round.",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "heading",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "plan name + statement (×2)",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "plan action labels (×2)",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "shared terms line",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "pricing sentence",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "two columns · mobile stacked · the emphasis entry tinted in every state.",
+   "accessibility": "emphasis is carried by heading text and position as well as tint, never colour alone; each action link names its plan out of context (WCAG 2.2: 1.4.1, 2.4.4).",
+   "contentGuidance": "the extended entry states only the difference; the terms line prints once; the pricing sentence is the approved one — pricing is confirmed in a written quote and invoice, no figure is published (DEC-L13).",
+   "configuration": "a .k-section holding the heading, a .k-plans__grid of exactly two .k-plan entries (emphasis entry .k-plan--ext), the terms line, and the pricing sentence.",
+   "dependencies": [
+    "programme-panels",
+    "buttons-links"
+   ],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.0.0",
+    "vendoredAs": "components/plans-panel/"
+   }
+  },
+  {
+   "name": "error-reference",
+   "kind": "control",
+   "purpose": "the two-part reference appended to every error message: an E-number naming the kind of error from the append-only registry, and an incident code that finds that one occurrence in the logs.",
+   "source": "the error-reference scheme adopted for all three products on 4 Dec 2026 (ERROR-REFERENCE-ID-RESEARCH-2026-12-04); registry at language/error-reference-registry.json, pattern at language/patterns/error.reference.md.",
+   "variants": [
+    "full (E-number + incident code)",
+    "client-only (E-number alone)"
+   ],
+   "contentSchema": [
+    {
+     "role": "error message",
+     "required": true,
+     "pattern": "error.reference",
+     "editable": true
+    },
+    {
+     "role": "reference label",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "E-number and incident code",
+     "required": true,
+     "pattern": null,
+     "editable": false
+    }
+   ],
+   "states": "server error (both halves, incident minted where the error is logged) · client-only error (E-number alone — no incident exists).",
+   "accessibility": "the reference is plain text in reading order after the message and its remedy, never colour- or icon-coded alone. WCAG 2.2: 1.3.1, 1.4.1.",
+   "contentGuidance": "the ID itself is generated data, never editable copy; only the 'Reference:' label is an editable key. Numbers come from the registry and are never reused or renumbered.",
+   "configuration": "window.KitErrorReference: mint() returns an 8-character Crockford Base32 incident code (7 random characters + a mod-37 check character, redrawn when the check would print as a symbol); validate(code) verifies one; numberFor(machineCode) maps a site's machine codes to registry numbers; renderAll() fills [data-error-reference] elements from their data attributes.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": true
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.2.0",
+    "vendoredAs": "components/error-reference/"
+   }
+  },
+  {
+   "name": "sealed-panel",
+   "kind": "section",
+   "purpose": "a single bordered panel for content that is confidential — a lock medallion straddling the panel's top edge says so before a word is read; the panel carries the site's own confidentiality words and, on a form page, the form itself.",
+   "source": "SPILL's sealed Confidential Concern form (design B, chosen 4 Dec 2026).",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "heading",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "confidentiality line",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "default (the only state).",
+   "accessibility": "the medallion is decorative (aria-hidden) — the confidentiality is stated in the panel's words, never by the icon alone. WCAG 2.2: 1.1.1, 1.3.1.",
+   "contentGuidance": "the kit supplies no confidentiality wording of its own: the words are the site's, carried in its spec or editor. One panel, one box — the seal sits on the panel's edge, never inside a second panel.",
+   "configuration": "markup only; a form composed inside takes the schema-form pattern (the builder's confidential-form template does this). The lock is the sprite's i-lock.",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.2.0",
+    "vendoredAs": "components/sealed-panel/"
+   }
+  },
+  {
+   "name": "read-state",
+   "kind": "control",
+   "purpose": "the one way a surface that reads data says where its read stands — loading, failed, or loaded — in shared wording, so a failed read always draws a designed failed state with its fix inside it, never a blank region and never the surface's empty wording.",
+   "source": "SPILL's shared read-state piece (site/assets/js/lib/read-state.js, 3 December 2026) and its gate (ops/read-state-gate.mjs + test/read-state-gate-browser.test.mjs), admitted under Gap 12 of the kit gap audit of 8 December 2026. SPILL names its third state empty, for its list surfaces; the kit names it loaded, and empty loaded content is the empty-state component's job.",
+   "variants": [
+    "loading",
+    "failed",
+    "loaded"
+   ],
+   "contentSchema": [
+    {
+     "role": "loading text",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "failed text",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "retry label",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "loaded content",
+     "required": true,
+     "pattern": null,
+     "editable": false
+    }
+   ],
+   "states": "loading (read in flight, announced, aria-busy) · failed (shared failed line + Try again button inside the error) · loaded (the surface's own content, no status wording).",
+   "accessibility": "loading is a role=\"status\" region with aria-busy=\"true\"; failed is a role=\"alert\" region whose retry is a real <button>; loaded removes aria-busy; state is never carried by colour or the spinner alone, and the spinner stops under prefers-reduced-motion. WCAG 2.2: 4.1.3, 1.4.1, 2.2.2.",
+   "contentGuidance": "the shared wording is the default on every surface — loading \"Loading…\", failed \"This could not be loaded.\", button \"Try again\" — edited through the site's content source (readstate-loading / readstate-failed / readstate-retry), never rewritten per surface in code.",
+   "configuration": "markup declares a region with data-read-state set to the current state; window.KitReadState.setState(region, state, options) moves it between states — options.onRetry runs the failed state's button, options.content (string or node) is what loaded draws, options.text carries the surface's edited wording. The README's gate note describes how an adopting site proves its surfaces keep their failed state (a static register plus a behavioural failed-read test, on SPILL's gate model).",
+   "dependencies": [],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": true
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": [
+     "read-state — KitReadState draws the loading, failed and loaded states, and the failed state's retry runs"
+    ]
+   },
+   "compatibility": {
+    "minKitVersion": "1.2.0",
+    "vendoredAs": "components/read-state/"
+   }
+  },
+  {
+   "name": "document-centre",
+   "kind": "section",
+   "purpose": "a signed-in customer's own documents, presented as the documents themselves — grouped panels of document cards carrying each document's rendered first page, title, one-line detail, and date and state; invoices as rows with number, period, total, a status pill, a due line, and the pay action. For the surface a customer reaches after sign-in to find their agreement, confirmation, quote, policies, and invoices.",
+   "source": "Badger Gather's customer document centre, as redesigned on 9 December 2026 after the first build shipped as three bare <ul> lists and was rejected as a wall of text. The redesign's proven pattern — grouped panels, cards with a rendered first-page view, invoice rows with status — generalised from the site's documents.css into the kit's k-dc__ namespace.",
+   "variants": [],
+   "contentSchema": [
+    {
+     "role": "customer name heading",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "group title",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "group lede",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "document title",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "document detail",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "document date and state",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "view action",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "download action",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "invoice number, period, and total",
+     "required": true,
+     "pattern": null,
+     "editable": false
+    },
+    {
+     "role": "invoice status",
+     "required": true,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "invoice due line",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    },
+    {
+     "role": "pay action",
+     "required": false,
+     "pattern": null,
+     "editable": true
+    }
+   ],
+   "states": "groups present or absent (no empty panel) · invoice unpaid (pill, due line, Pay action) · invoice paid (pill only) · a group of one card (keeps its measure) · phone width (rows wrap, a row's actions stay on one line).",
+   "accessibility": "each group is a labelled region (aria-labelledby on its heading); the thumbnail link and the title link name the document, and the image's alt names it as the document's first page (WCAG 2.2: 1.1.1); status is stated in words in the pill, never colour alone (1.4.1); View and Download are real links reachable by keyboard (2.1.1).",
+   "contentGuidance": "the card detail is one line saying what the document is, in the customer's terms; the meta is the document's date and its state (draft, approved, signed) — the state is never hidden. A group lede, where a group needs one, is a single line of fact. Invoice facts are the number, the period, and the total; the pay action reads \"Pay\".",
+   "configuration": "the site supplies the content and renders it in this markup, resolved per signed-in customer by its backend; the kit fixes the anatomy and the classes. Panels, cards, and buttons come from programme-panels and buttons-links. The first-page view is the document's own rendered first page, served through the site's token-checked route; the component carries no document and no list of its own. Sign-in and access checks are the site's; this component is the signed-in home only.",
+   "dependencies": [
+    "programme-panels",
+    "buttons-links"
+   ],
+   "files": {
+    "html": true,
+    "css": true,
+    "js": false
+   },
+   "tests": {
+    "axe": true,
+    "baselines": [
+     "desktop",
+     "mobile"
+    ],
+    "journeys": []
+   },
+   "compatibility": {
+    "minKitVersion": "1.3.0",
+    "vendoredAs": "components/document-centre/"
+   }
+  },
+ {
+  "name": "motion-overlay",
+  "kind": "control",
+  "purpose": "the shared entrance+exit motion for menus, popovers, and dialogs \u2014 a surface grows from its trigger and exits back toward it about 20% shorter.",
+  "source": "the 10 December 2026 animation audit, draft A; transform-origin carries Connect's proven setOrigin() behaviour. SPILL is kit-independent and not a consumer.",
+  "variants": [
+   "menu",
+   "popover",
+   "dialog"
+  ],
+  "contentSchema": [
+   {
+    "role": "trigger label",
+    "required": true,
+    "pattern": null,
+    "editable": true
+   },
+   {
+    "role": "surface text",
+    "required": true,
+    "pattern": null,
+    "editable": true
+   }
+  ],
+  "states": "closed \u00b7 entering (from the trigger) \u00b7 open \u00b7 exiting (toward the trigger) \u00b7 reduced-motion: instant, no scale.",
+  "accessibility": "transform/opacity only; reduced-motion form complete (0ms durations, start scales 1, animations removed); a native dialog keeps showModal containment, stacking, and focus return. WCAG 2.2: 2.3.3, 4.1.2.",
+  "contentGuidance": "",
+  "configuration": "k-motion-pop on the surface (--menu / --dialog variants); KitMotion.open/close/toggle or data-motion-toggle/data-motion-open + data-motion-close. Dialog start scale held for Nicholas's ruling (--motion-dialog-scale, default 0.95); press feedback held \u2014 neutral token hook only, no imposed transform. Flag watch in the README.",
+  "dependencies": [
+   "buttons-links"
+  ],
+  "files": {
+   "html": true,
+   "css": true,
+   "js": true
+  },
+  "tests": {
+   "axe": true,
+   "baselines": [
+    "desktop",
+    "mobile"
+   ],
+   "journeys": [
+    "motion-overlay \u2014 menu and popover open from their triggers and close; dialog opens and closes",
+    "motion-overlay \u2014 reduced motion opens instantly with no scale",
+    "motion-overlay \u2014 rapid toggle reopening mid-exit stays open",
+    "motion-overlay \u2014 replacement overlaps the exiting surface, no blank beat",
+    "motion-overlay \u2014 switchTheme restores transitions, even when apply throws",
+    "motion-overlay \u2014 one Escape closes only the topmost surface (dialog over menu)",
+    "motion-overlay \u2014 per-surface exit override is honored; origin measured unscaled on mid-exit reopen",
+    "motion tokens \u2014 reduced-motion collapse covers tooltip delays and press; formula tokens override at :root"
+   ]
+  },
+  "compatibility": {
+   "minKitVersion": "1.5.0",
+   "vendoredAs": "components/motion-overlay/"
+  }
+ },
+ {
+  "name": "motion-feedback",
+  "kind": "control",
+  "purpose": "the shared feedback motion \u2014 one success pulse, an error shake beside its remedy text, 30ms row stagger, and a badge trailing its card by 50ms.",
+  "source": "the 10 December 2026 animation audit, draft B, for Connect and Public to adopt. SPILL is kit-independent and not a consumer.",
+  "variants": [
+   "success-pulse",
+   "error-shake",
+   "stagger",
+   "badge-trail"
+  ],
+  "contentSchema": [
+   {
+    "role": "success text",
+    "required": true,
+    "pattern": "form.save-confirmation",
+    "editable": true
+   },
+   {
+    "role": "error remedy text",
+    "required": true,
+    "pattern": null,
+    "editable": true
+   }
+  ],
+  "states": "at rest \u00b7 pulsing (once) \u00b7 shaking (once) \u00b7 rows settling \u00b7 badge trailing \u00b7 reduced-motion: static, same text.",
+  "accessibility": "the shake sits beside the remedy text and reference number, never instead of them; reduced-motion form complete and static. WCAG 2.2: 2.3.3, 4.1.3.",
+  "contentGuidance": "",
+  "configuration": "k-motion-pulse / k-motion-shake / k-motion-stagger / k-motion-badge-trail classes; KitMotion.pulse/shake/replay or data-motion-pulse/data-motion-shake/data-motion-replay. Flag watch in the README.",
+  "dependencies": [
+   "buttons-links"
+  ],
+  "files": {
+   "html": true,
+   "css": true,
+   "js": true
+  },
+  "tests": {
+   "axe": true,
+   "baselines": [
+    "desktop",
+    "mobile"
+   ],
+   "journeys": [
+    "motion-feedback \u2014 pulse, shake, stagger replay, and badge trail run on demand",
+    "motion-feedback \u2014 retrigger ignores child animationend; replay without an entrance class is a no-op"
+   ]
+  },
+  "compatibility": {
+   "minKitVersion": "1.5.0",
+   "vendoredAs": "components/motion-feedback/"
+  }
+ },
+ {
+  "name": "type-foundations",
+  "kind": "control",
+  "purpose": "the shared typography patterns — text-box trim, reserved bold width, underline offset, hyphenation, superscript spacing, curly quotes, and middle truncation — as opt-in classes over tokens.",
+  "source": "the 10 December 2026 animation/design adoption, Video 3 typography hacks, card Q-1263. SPILL is kit-independent and mirrors at site level (Q-1266).",
+  "variants": [
+   "text-box-trim",
+   "reserved-bold",
+   "underline-offset",
+   "hyphenation",
+   "superscript",
+   "curly-quotes",
+   "middle-truncation"
+  ],
+  "contentSchema": [
+   {
+    "role": "label text",
+    "required": true,
+    "pattern": null,
+    "editable": true
+   },
+   {
+    "role": "file name",
+    "required": false,
+    "pattern": null,
+    "editable": true
+   }
+  ],
+  "states": "at rest; selection weight change with no row shift.",
+  "accessibility": "truncated text reachable in full (title, visually hidden text, surrounding record); hidden bold reserve not announced; hyphenation requires lang and never applies to identifiers. WCAG 2.2: 1.4.10, 4.1.2.",
+  "contentGuidance": "Curly quotes are copy guidance for new/edited text, never a silent rewrite of editable or carried-over wording. Small-caps acronyms and line-clamp hiding member text are held for Nicholas's ruling.",
+  "configuration": "k-trim / k-reserve-bold / k-underline / k-hyphenate / k-sup / k-quotes / k-truncate-middle classes; --underline-offset, --weight-reserve, --sup-size/--sup-shift tokens. Flag watch in the README.",
+  "dependencies": [
+   "buttons-links"
+  ],
+  "files": {
+   "html": true,
+   "css": true,
+   "js": false
+  },
+  "tests": {
+   "axe": true,
+   "baselines": [
+    "desktop",
+    "mobile"
+   ],
+   "journeys": [
+    "type-foundations — reserved bold width holds the row; middle truncation keeps the extension and the full name"
+   ]
+  },
+  "compatibility": {
+   "minKitVersion": "1.5.0",
+   "vendoredAs": "components/type-foundations/"
+  }
+ },
+ {
+  "name": "colour-foundations",
+  "kind": "control",
+  "purpose": "the shared colour foundations — OKLCH palette steps, sequential and diverging data scales, measured contrast pairs, irradiation weight, matched icon weight, dynamic viewport, and multiply blending — as tokens and opt-in classes.",
+  "source": "the 10 December 2026 animation/design adoption, Videos 4-5, card Q-1267; brand hex identity and measured pairings preserved. SPILL is kit-independent and mirrors at site level (Q-1270).",
+  "variants": [
+   "oklch-steps",
+   "sequential-scale",
+   "diverging-scale",
+   "irradiation",
+   "icon-weight",
+   "dynamic-viewport",
+   "multiply"
+  ],
+  "contentSchema": [
+   {
+    "role": "scale label",
+    "required": true,
+    "pattern": null,
+    "editable": true
+   },
+   {
+    "role": "contrast pair label",
+    "required": true,
+    "pattern": null,
+    "editable": true
+   }
+  ],
+  "states": "at rest; data scales absolute across light and visitor-chosen dark.",
+  "accessibility": "contrast measured from relative luminance on the real ground; colour never carries a value alone; multiply on light grounds only. WCAG 2.2: 1.4.3, 1.4.11.",
+  "contentGuidance": "Alpha borders against Public look E and the irradiation adoption look are held for Nicholas's ruling/preview; no Display P3 values while every step is inside sRGB.",
+  "configuration": "--oklch-{family}-{100..700} steps, --scale-seq-*/--scale-div-* scales, k-on-colour / k-icon-match / k-viewport-* / k-blend-multiply classes. Flag watch in the README.",
+  "dependencies": [
+   "buttons-links"
+  ],
+  "files": {
+   "html": true,
+   "css": true,
+   "js": false
+  },
+  "tests": {
+   "axe": true,
+   "baselines": [
+    "desktop",
+    "mobile"
+   ],
+   "journeys": [
+    "colour-foundations — measured contrast pairs re-measure true from the rendered colours"
+   ]
+  },
+  "compatibility": {
+   "minKitVersion": "1.5.0",
+   "vendoredAs": "components/colour-foundations/"
+  }
+ }
+ ]
+}

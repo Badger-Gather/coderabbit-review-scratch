@@ -1,0 +1,39 @@
+/* team-directory — people cards (refinement Pass 2). */
+.k-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-4); }
+.k-person { background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-300); box-shadow: var(--shadow-100); padding: var(--space-card); }
+.k-person__avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3.5rem; height: 3.5rem; border-radius: 50%; margin-bottom: var(--space-3);
+  background: var(--color-action-tint); border: var(--border-200) solid var(--color-edge);
+  font: 700 var(--text-400)/1 var(--font-display); color: var(--color-heading);
+}
+.k-person h3 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-1); }
+.k-person__role { font-weight: 700; font-size: var(--text-200); color: var(--color-action); margin: 0 0 var(--space-2); }
+.k-person p { line-height: var(--leading-body); }
+img.k-person__avatar { object-fit: cover; }
+
+.k-directory__group { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: var(--space-4) 0 var(--space-2); }
+
+/* The list form — one row per person, grouped under a heading that
+   already names the role, so a row carries no role label of its own
+   (a label repeating the group heading is dropped). */
+.k-people-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.k-person-row { display: flex; align-items: center; gap: var(--space-3); background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-300); box-shadow: var(--shadow-100); padding: var(--space-2) var(--space-3); }
+.k-person-row h3 { font: 700 var(--text-400)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0; }
+.k-person-row p { margin: 0; line-height: var(--leading-body); }
+.k-person-row p.k-person-row__contact { margin-left: auto; }
+/* Treatment 8 (Nicholas, 4 Dec 2026): the role's colour is a TRANSPARENT
+   TINT behind the photo only — colour with transparency, the page
+   showing through. It never becomes a solid bar, and it never crosses
+   into or under the person's name: the tint cell is the photo's cell,
+   and it stops where the photo stops. His final wording: "Curves colors
+   bars are not allowed — curves bars are, use color with transparency." */
+.k-person-row__photo {
+  flex: none; width: 3.5rem; height: 3.5rem; border-radius: var(--radius-200);
+  display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+  font: 700 var(--text-400)/1 var(--font-display); color: var(--color-heading);
+}
+.k-person-row--accent-1 .k-person-row__photo { background: color-mix(in srgb, var(--accent-1) 18%, transparent); }
+.k-person-row--accent-2 .k-person-row__photo { background: color-mix(in srgb, var(--accent-2) 18%, transparent); }
+.k-person-row--accent-3 .k-person-row__photo { background: color-mix(in srgb, var(--accent-3) 18%, transparent); }
+.k-person-row__photo img { width: 100%; height: 100%; object-fit: cover; }

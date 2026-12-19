@@ -1,0 +1,25 @@
+/* read-state — the three states of a read, each drawn inside its own
+   bordered panel (a state is never bare text on the page ground, and a
+   failed read is never a blank region). Tokens only. */
+.k-read-state {
+  border: var(--border-200) dashed var(--color-edge); border-radius: var(--radius-300);
+  background: var(--color-surface-muted); padding: var(--space-4);
+  margin-bottom: var(--space-3);
+  display: flex; gap: var(--space-3); align-items: center;
+}
+.k-read-state p { margin: 0; line-height: var(--leading-body); }
+.k-read-state__spinner {
+  flex: none; width: var(--space-4); height: var(--space-4);
+  border: var(--border-200) solid var(--color-border-strong);
+  border-top-color: var(--color-action); border-radius: var(--radius-pill);
+  animation: k-read-state-spin 1s linear infinite;
+}
+@keyframes k-read-state-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .k-read-state__spinner { animation: none; } }
+/* the failed state carries the error treatment in its full outline and
+   tint — never a coloured side bar */
+.k-read-state--failed {
+  border: var(--border-200) solid var(--color-error);
+  background: var(--color-error-bg);
+}
+.k-read-state--loaded { border-style: solid; border-color: var(--color-border); background: var(--color-surface); }
