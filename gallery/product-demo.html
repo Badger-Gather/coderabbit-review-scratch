@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>product-demo — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/product-demo/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — product-demo</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- product-demo: show the product, don't describe it. A framed
+     screenshot (browser chrome drawn in CSS) beside the feature list.
+     The frame is honest: it holds a real screenshot of the thing. -->
+<section class="k-section" aria-labelledby="demo-h">
+  <h2 id="demo-h" data-edit-key="demo-title">See it working</h2>
+  <div class="k-demo">
+    <figure class="k-demo__frame">
+      <img src="../assets/media/products/connect-member-home-crop.png" alt="Screenshot of Connect's member home screen, showing the panels a member sees after signing in">
+      <figcaption data-edit-key="demo-caption">What a member sees after signing in. Demonstration data only.</figcaption>
+    </figure>
+    <div class="k-demo__features">
+      <h3 data-edit-key="demo-features-title">What it does</h3>
+      <ul class="k-demo__list">
+        <li><strong>First capability.</strong> One sentence on what it does for the reader, not how it is built.</li>
+        <li><strong>Second capability.</strong> Named in the words the product itself uses on screen.</li>
+        <li><strong>Third capability.</strong> With its limit stated, where it has one.</li>
+      </ul>
+      <p><a class="k-btn" href="#try">Try the demonstration</a></p>
+    </div>
+  </div>
+</section>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> show a product or tool working — a real screenshot in a drawn browser frame, beside a short feature list and one action. The corporate site's product pages and any "see it working" section use this instead of describing features in prose.</p>
+    <p><strong>States:</strong> default · mobile stacked (frame first).</p>
+    <p><strong>Accessibility duties:</strong> the screenshot's alt text describes what the screen shows and does, not its appearance pixel by pixel (WCAG 2.2: 1.1.1); the feature list carries the same information in text, so nothing depends on reading the image (1.4.5).</p>
+    <p>Full contract: <code>components/product-demo/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

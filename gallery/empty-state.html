@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>empty-state — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/empty-state/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — empty-state</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- empty-state: a designed empty view — what this place is, why it is
+     empty, and the one action that fills it. Never a blank area. -->
+<div class="k-empty">
+  <h2 data-edit-key="empty-title">Nothing here yet</h2>
+  <p data-edit-key="empty-body">Say what will appear here and why it is empty right now, in one sentence.</p>
+  <p><a class="k-btn" href="#add">Add the first one</a></p>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> the designed view for a list, queue, or page that currently has nothing in it — what this place is, why it is empty, and the one action that fills it.</p>
+    <p><strong>States:</strong> empty (the only state — when content exists, this component is not rendered).</p>
+    <p><strong>Accessibility duties:</strong> the empty message is a heading + text in reading order, never an image alone; the action is a real link/button. WCAG 2.2: 1.1.1, 1.3.1.</p>
+    <p>Full contract: <code>components/empty-state/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

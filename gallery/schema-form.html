@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>schema-form — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/schema-form/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — schema-form</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- form-field: label + control + optional hint + error. The error is tied
+     to the field (aria-describedby) and announced; a summary at the top
+     lists every error with links. Errors name the fix (house rule). -->
+<form class="k-form" novalidate>
+  <div class="k-form__summary" role="alert" hidden>
+    <h2>There is a problem</h2>
+    <ul><li><a class="k-link" href="#f-email">Enter an email address in the form name@example.org</a></li></ul>
+  </div>
+
+  <div class="k-field">
+    <label for="f-name">Full name</label>
+    <input id="f-name" name="name" type="text" autocomplete="name">
+  </div>
+
+  <div class="k-field" data-invalid="true">
+    <label for="f-email">Email address</label>
+    <p class="k-field__hint" id="f-email-hint">We reply to this address.</p>
+    <input id="f-email" name="email" type="email" autocomplete="email"
+           aria-describedby="f-email-hint f-email-error" aria-invalid="true">
+    <p class="k-field__error" id="f-email-error">Enter an email address in the form name@example.org.</p>
+  </div>
+
+  <div class="k-field">
+    <label for="f-note">Anything else <span class="k-field__optional">(optional)</span></label>
+    <textarea id="f-note" name="note" rows="4"></textarea>
+  </div>
+
+  <button class="k-btn" type="submit">Send</button>
+</form>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> one labelled control with its hint and error, plus the form-level error summary — the only form pattern on kit sites.</p>
+    <p><strong>States:</strong> default · focus · invalid (border + text message) · summary shown/hidden.</p>
+    <p><strong>Accessibility duties:</strong> every control has a visible `<label>`; errors announced via the `role="alert"` summary and tied by `aria-describedby`; `aria-invalid` set only when invalid; redundant entry avoided (WCAG 2.2 §3.3.7 — never ask twice for the same fact in one flow). WCAG 2.2: 3.3.1, 3.3.3, 1.3.1, 4.1.3.</p>
+    <p>Full contract: <code>components/schema-form/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

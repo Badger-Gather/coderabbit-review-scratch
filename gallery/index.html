@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>component gallery — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>badger-gather-kit — component gallery</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-notes">
+    <h2>Every kit component, in its documented states</h2>
+    <p>One page per component, rendered from the component's real files — this gallery is also the Playwright test fixture. Use the controls above for theme and focus inspection; resize for mobile behaviour.</p>
+  </div>
+  <ul class="g-list">
+      <li><a class="k-link" href="accordion.html">accordion</a><br>a list of questions with short answers (FAQ), where the questions themselves are the navigation.</li>
+      <li><a class="k-link" href="admin-shell.html">admin-shell</a><br>the home of an authenticated area — a section rail, a search over every tool, grouped tool cards with one-line descriptions, and settings cards that show their current state. This is the shell the editing experience and any member/admin portal are built in.</li>
+      <li><a class="k-link" href="announcement-bar.html">announcement-bar</a><br>one site-wide notice above the header — a closure, a deadline, an interruption, or the demonstration banner that marks a test site as not real. It states the fact first and the action second, in one or two lines.</li>
+      <li><a class="k-link" href="buttons-links.html">buttons-links</a><br>the one button and link treatment for every kit site. A plain unstyled link is a fault (L-06); a control whose label hides its job is a fault (L-07 — wizard buttons read "Start Wizard: ‹name›", see wizard-shell).</li>
+      <li><a class="k-link" href="colour-foundations.html">colour-foundations</a><br>the shared colour foundations — an OKLCH palette structure with even lightness steps, sequential and diverging data scales, measured contrast pairings, the irradiation weight rule, matched icon weight, dynamic-viewport sizing, and multiply blending — as tokens and opt-in classes, so Connect and Public adopt one colour system instead of hand-mixing in sRGB per surface.</li>
+      <li><a class="k-link" href="comparison.html">comparison</a><br>help a reader choose between two or three options — plans, programmes, ways to join — by their deciding differences. Card form for the summary, a small table for the detail, never a feature matrix as a page's centrepiece.</li>
+      <li><a class="k-link" href="cta-band.html">cta-band</a><br>the closing ask of a page — a heading, one sentence about what acting commits the reader to, and the action. Three registers: the panel close (ordinary), the deep band (the page's one main conversion), and the sunken panel (the board's material, for pages whose evidence sat on the exhibit-board).</li>
+      <li><a class="k-link" href="dialog.html">dialog</a><br>a modal confirmation (or short task) that interrupts deliberately — used before consequential, hard-to-reverse actions.</li>
+      <li><a class="k-link" href="document-centre.html">document-centre</a><br>a signed-in customer's own documents, presented as the documents themselves — grouped panels of document cards, each carrying the document's rendered first page, its title, what it is, and its date and state; and invoices as rows with number, period, total, a status pill, a due line, and the pay action. For the surface a customer reaches after sign-in to find their agreement, confirmation, quote, policies, and invoices.</li>
+      <li><a class="k-link" href="empty-state.html">empty-state</a><br>the designed view for a list, queue, or page that currently has nothing in it — what this place is, why it is empty, and the one action that fills it.</li>
+      <li><a class="k-link" href="error-reference.html">error-reference</a><br>the two-part error reference as working code — every error message ends with `Reference: E### · XXXX-XXXX`, where the E-number names the type of error and the incident code finds that one occurrence in the logs.</li>
+      <li><a class="k-link" href="event-list.html">event-list</a><br>a schedule grouped by day — rehearsals, sessions, drop-ins, deadlines — where each event is a row carrying its time, name, place, and a status pill that tells the reader what they can do.</li>
+      <li><a class="k-link" href="exhibit-board.html">exhibit-board</a><br>the evidence movement of a page — a sunken board of pinned exhibits that follows a hero-field, crosses its lower edge, and shows the screens the hero claimed, each one a screen the hero did not show.</li>
+      <li><a class="k-link" href="faq-section.html">faq-section</a><br>a frequently-asked-questions section — a heading, one line of orientation, and the accordion of questions. The section wrapper exists so FAQ pages are composed, not pasted: the accordion alone is a control, not a section.</li>
+      <li><a class="k-link" href="footer.html">footer</a><br>the site footer — brand line, product links, legal links, and the legal-entity line. Carries the Consistent Help duty: contact/help items appear in the same relative order on every page (WCAG 3.2.6).</li>
+      <li><a class="k-link" href="gallery-grid.html">gallery-grid</a><br>a set of photographs or illustrations with captions — the visual evidence section of a page. Uniform frames keep a mixed set coherent; captions say what each image shows.</li>
+      <li><a class="k-link" href="header-nav.html">header-nav</a><br>the sticky site header — brand, primary navigation, one call to action.</li>
+      <li><a class="k-link" href="hero-field.html">hero-field</a><br>the opening of a page on the company's own colour field — the offer in words beside a scene of real exhibits, so the first screen is mostly the company's own identity and its work, not empty paper and borrowed imagery.</li>
+      <li><a class="k-link" href="hero-media.html">hero-media</a><br>image-led page openings, in three layouts — the split hero (words beside a collage of circular-cropped photographs; that crop treatment is Public's own, chosen per site, not a universal default), the band hero (a deep full-bleed band carrying one large display heading and one action), and the screenshot hero (words beside one framed screenshot of the real product — the default opening for software, docs/ANTI-PATTERNS.md AP-10). Use hero-panel instead when the opening is text-only or must be contained. No variant carries an eyebrow pill (AP-01); drawn stand-in images are not offered (AP-09) — a hero that has no real image to show should be a typography-led hero-panel, not a decorated one.</li>
+      <li><a class="k-link" href="hero-panel.html">hero-panel</a><br>the page opening — the page's single `h1`, a short factual lede, and up to two actions. An optional unboxed kicker line (`.k-hero__kicker`) may precede the heading only when it carries real information (a date, a status, a jurisdiction); the pill-shaped eyebrow label is an anti-pattern (docs/ANTI-PATTERNS.md AP-01) and is not offered.</li>
+      <li><a class="k-link" href="mobile-nav.html">mobile-nav</a><br>primary navigation at mobile widths — a labelled Menu toggle and a full-width panel with the same items as header-nav.</li>
+      <li><a class="k-link" href="motion-feedback.html">motion-feedback</a><br>the shared feedback motion — one pulse on a success surface, a shake beside an error, rows staggering in at 30ms, and a badge trailing its card by 50ms — so outcomes land visibly instead of changing silently.</li>
+      <li><a class="k-link" href="motion-overlay.html">motion-overlay</a><br>the shared entrance+exit motion for menus, popovers, and dialogs — a surface grows from its trigger (scale + fade, ease-out) and exits back toward the trigger about 20% shorter, so everyday UI stops appearing and vanishing instantly.</li>
+      <li><a class="k-link" href="plans-panel.html">plans-panel</a><br>a two-plan offer in one contained panel — the base plan and the extended plan stated as its difference, the shared terms in one line, and the pricing sentence. No figures.</li>
+      <li><a class="k-link" href="process-steps.html">process-steps</a><br>sequences, in three shapes — the path tracker (a horizontal stepper showing where a person stands: Done / Now / Pending) the timeline (a vertical sequence of dated or ordered steps for processes and histories), and numbered rows (rules and filled number discs, for a process explained to a reader who is not standing in it).</li>
+      <li><a class="k-link" href="product-demo.html">product-demo</a><br>show a product or tool working — a real screenshot in a drawn browser frame, beside a short feature list and one action. The corporate site's product pages and any "see it working" section use this instead of describing features in prose.</li>
+      <li><a class="k-link" href="programme-panels.html">programme-panels</a><br>the contained blocks pages are assembled from — product/feature cards in a grid, and full-width panels with their own heading. Everything on a kit page sits in a container with a real boundary; content never lies flat on the page background.</li>
+      <li><a class="k-link" href="read-state.html">read-state</a><br>the one way a surface that reads data says where its read stands — loading, failed, or loaded — in shared wording, so a failed read always draws a designed failed state with its fix inside it, never a blank region and never the surface's empty wording.</li>
+      <li><a class="k-link" href="resource-collection.html">resource-collection</a><br>a findable set of things — resources, services, documents, places — presented as search, topic filter chips, a result count, and fact-chipped cards. For any collection a reader arrives at with a need, not a browse.</li>
+      <li><a class="k-link" href="safety-exit.html">safety-exit</a><br>a fixed pill on every page that leaves the site at once for a calmer place — for a reader who needs this site gone from their screen and from their Back history, quickly and without being asked anything first.</li>
+      <li><a class="k-link" href="schema-form.html">schema-form</a><br>one labelled control with its hint and error, plus the form-level error summary — the only form pattern on kit sites.</li>
+      <li><a class="k-link" href="sealed-panel.html">sealed-panel</a><br>a panel for content that is confidential — a lock medallion straddling the panel's top edge marks it as sealed before a word is read. A confidential form (SPILL's concern form is the source) is built inside it.</li>
+      <li><a class="k-link" href="section-editorial.html">section-editorial</a><br>long-form reading pages — About, history, programme stories, explanations — composed as editorial text on the paper: a lede, measured paragraphs, a floating fact box, and a pull quote. This is the layout that keeps a text page from becoming a document pasted into a panel.</li>
+      <li><a class="k-link" href="section-shell.html">section-shell</a><br>the page-level containers a composed page is built from — the contained panel (`.k-section`, in programme-panels), the open section on the paper (`.k-section--open`), and the full-bleed band (`.k-band`). Composition chooses among the three deliberately; a page of nothing but panels is a stack of boxes, and a page of nothing but open sections has no focal point.</li>
+      <li><a class="k-link" href="section-split.html">section-split</a><br>alternating text-and-image rows inside a contained section — the interior-page workhorse for explaining two to four ideas in sequence, each with its own picture and action.</li>
+      <li><a class="k-link" href="segmented-control.html">segmented-control</a><br>switch between a small set of related views in place (stage views, List/Month, plan variants) — in two forms, chosen by what a press does: the **tabs variant** where persistent panels exist, and the **repaint variant** where a press repaints the content and no panel persists.</li>
+      <li><a class="k-link" href="shot-frame.html">shot-frame</a><br>present a real product screenshot as an exhibit — one drawn frame (white mat, ink edge, hard ledge) and a caption that names the product, states what the screen shows, and states the data's status. The single treatment for product imagery across a site, so a visitor learns once how to read an exhibit and then reads all of them. Admitted in the Direction A refinement (December 2026) because hero-media's screenshot variant and product-demo each carried their own frame — two treatments teaching two lessons — and both drew fake browser chrome (a bar with three dots) that made a real screen read as clip-art.</li>
+      <li><a class="k-link" href="showcase-tabs.html">showcase-tabs</a><br>an interactive showcase of three to five features or products, one large panel at a time, switched by ledged pill tabs. The reader explores instead of scrolling past a grid of identical cards.</li>
+      <li><a class="k-link" href="stats-band.html">stats-band</a><br>three to five numbers that orient a reader fast — size, age, cost, reach — each as a large figure with a plain label, usually on a tinted band.</li>
+      <li><a class="k-link" href="sub-nav.html">sub-nav</a><br>navigation inside one section of a site — the second level a reader needs once a site outgrows its top bar. Two shapes: the pill row for up to about six siblings, and the rail for a deep section with many pages.</li>
+      <li><a class="k-link" href="team-directory.html">team-directory</a><br>the people a reader may need — leaders, coordinators, contacts — as cards with a portrait or initials, a role, one line saying what to ask them about, and the contact route.</li>
+      <li><a class="k-link" href="toast-status.html">toast-status</a><br>a transient status message confirming an outcome — or reporting a failure with its next step.</li>
+      <li><a class="k-link" href="type-foundations.html">type-foundations</a><br>the shared typography patterns — text-box trim, reserved bold width, underline offset, hyphenation, superscript spacing, curly quotes, middle truncation, and the fluid type steps — as opt-in classes over tokens, so Connect and Public adopt one form instead of re-deriving each hack per surface.</li>
+      <li><a class="k-link" href="wizard-shell.html">wizard-shell</a><br>a guided multi-step flow — progress indicator, one job per step, a review step, and one confirm action at the end.</li>
+      <li><a class="k-link" href="tokens.html">tokens</a><br>The semantic token palette, inspectable visually.</li>
+  </ul>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

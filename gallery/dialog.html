@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dialog — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/dialog/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — dialog</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- dialog: confirmation before a consequential action. Native <dialog>;
+     the confirm button names the action, never "OK" or "Yes". -->
+<p><button class="k-btn k-btn--secondary" type="button" data-dialog-open="confirm-example">Remove example item</button></p>
+
+<dialog class="k-dialog" id="confirm-example" aria-labelledby="confirm-example-h">
+  <h2 id="confirm-example-h">Remove this item?</h2>
+  <p>State the consequence plainly: what is removed, and whether it can be restored.</p>
+  <p class="k-dialog__actions">
+    <button class="k-btn k-btn--quiet" type="button" data-dialog-close>Keep item</button>
+    <button class="k-btn" type="button" data-dialog-confirm>Remove item</button>
+  </p>
+</dialog>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> a modal confirmation (or short task) that interrupts deliberately — used before consequential, hard-to-reverse actions.</p>
+    <p><strong>States:</strong> closed · open (focus inside, backdrop shown) · closed-by-Escape (= cancel, never confirm).</p>
+    <p><strong>Accessibility duties:</strong> `showModal` for focus containment; focus returns to the opener on close; the dialog is labelled by its heading; sticky headers must not obscure it (WCAG 2.4.11). Confirm buttons name the action ("Remove item"), never "OK"/"Yes". WCAG 2.2: 2.4.11, 2.1.2, 4.1.2.</p>
+    <p>Full contract: <code>components/dialog/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+<script src="../components/dialog/component.js"></script>
+</body>
+</html>

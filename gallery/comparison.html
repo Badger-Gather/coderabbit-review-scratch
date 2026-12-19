@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>comparison — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/comparison/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — comparison</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- comparison: two (or three) options side by side, decided by a
+     short difference list — not a feature matrix. The table form is
+     for detail pages; the card form is the summary. -->
+<section class="k-section" aria-labelledby="compare-h">
+  <h2 id="compare-h" data-edit-key="compare-title">Two ways to start</h2>
+  <div class="k-compare">
+    <article class="k-compare__option">
+      <h3 data-edit-key="compare-1-name">Option one</h3>
+      <p class="k-compare__summary" data-edit-key="compare-1-summary">Who this suits, in one sentence.</p>
+      <ul class="k-compare__list">
+        <li>The deciding difference, stated plainly</li>
+        <li>The second difference</li>
+        <li>What it does not include, where that matters</li>
+      </ul>
+      <p><a class="k-btn k-btn--secondary" href="#one">Choose the first</a></p>
+    </article>
+    <article class="k-compare__option k-compare__option--featured">
+      <h3 data-edit-key="compare-2-name">Option two</h3>
+      <p class="k-compare__summary" data-edit-key="compare-2-summary">Who this suits, in one sentence.</p>
+      <ul class="k-compare__list">
+        <li>The deciding difference, stated plainly</li>
+        <li>The second difference</li>
+        <li>What it does not include, where that matters</li>
+      </ul>
+      <p><a class="k-btn" href="#two">Choose the second</a></p>
+    </article>
+  </div>
+  <table class="k-compare__table">
+    <caption>The same options, in detail</caption>
+    <thead><tr><th scope="col">Question</th><th scope="col">Option one</th><th scope="col">Option two</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">How long is the commitment?</th><td data-label="Option one">Month to month</td><td data-label="Option two">Twelve months</td></tr>
+      <tr><th scope="row">How is it paid?</th><td data-label="Option one">Monthly</td><td data-label="Option two">Monthly or yearly, as quoted</td></tr>
+    </tbody>
+  </table>
+</section>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> help a reader choose between two or three options — plans, programmes, ways to join — by their deciding differences. Card form for the summary, a small table for the detail, never a feature matrix as a page's centrepiece.</p>
+    <p><strong>States:</strong> default · featured option · mobile: cards stack; the table becomes headed blocks (the `thead` is visually hidden but available to assistive technology — check with the axe pass). In the mobile layout each value cell names its column from its `data-label`, so a table's cells carry `data-label="<column heading>"` — a cell without one renders unlabelled on mobile, which is a content fault, not a style choice.</p>
+    <p><strong>Accessibility duties:</strong> the table is a real table with `scope` headings and a caption (WCAG 2.2: 1.3.1); the featured option is never identified by colour alone — its action button is the primary button (1.4.1).</p>
+    <p>Full contract: <code>components/comparison/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

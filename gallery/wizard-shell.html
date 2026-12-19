@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wizard-shell — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/wizard-shell/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — wizard-shell</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- wizard-shell: a guided multi-step flow. The button that starts one
+     reads "Start Wizard: <name>" (house rule, L-07) — never "Start". -->
+<p><button class="k-btn" type="button" data-wizard-open="example-wizard">Start Wizard: Example Flow</button></p>
+
+<div class="k-wizard" id="example-wizard" hidden>
+  <ol class="k-wizard__steps" aria-label="Progress">
+    <li aria-current="step">Describe</li>
+    <li>Details</li>
+    <li>Review</li>
+  </ol>
+
+  <section class="k-wizard__panel" data-step="1" aria-label="Step 1 of 3: Describe">
+    <h2>Describe</h2>
+    <p>First step content. One job per step.</p>
+  </section>
+  <section class="k-wizard__panel" data-step="2" aria-label="Step 2 of 3: Details" hidden>
+    <h2>Details</h2>
+    <p>Second step content.</p>
+  </section>
+  <section class="k-wizard__panel" data-step="3" aria-label="Step 3 of 3: Review" hidden>
+    <h2>Review</h2>
+    <p>Final step: show what will happen, then one confirm action.</p>
+  </section>
+
+  <p class="k-wizard__nav">
+    <button class="k-btn k-btn--quiet" type="button" data-wizard-back disabled>Back</button>
+    <button class="k-btn" type="button" data-wizard-next>Continue</button>
+    <button class="k-btn" type="button" data-wizard-finish hidden>Confirm and finish</button>
+  </p>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> a guided multi-step flow — progress indicator, one job per step, a review step, and one confirm action at the end.</p>
+    <p><strong>States:</strong> closed · step n of N (first / middle / review) · Back disabled on step 1 · Continue held by validation · finished (the flow replaces the shell with its confirmation — see toast/dialog patterns).</p>
+    <p><strong>Accessibility duties:</strong> progress list carries `aria-current="step"`; each panel is labelled "Step n of N: name"; focus moves to the panel heading when the wizard opens; entered data is never discarded by Back. WCAG 2.2: 2.4.6, 3.3.7, 4.1.3.</p>
+    <p>Full contract: <code>components/wizard-shell/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+<script src="../components/wizard-shell/component.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plans-panel — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/programme-panels/component.css">
+<link rel="stylesheet" href="../components/plans-panel/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — plans-panel</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- plans-panel: two plans, one panel. The emphasis entry carries the
+     action tint. No figures: pricing is confirmed in a written quote
+     (DEC-L13) — the panel sells the shape of the offer, not a price. -->
+<section class="k-section" aria-labelledby="plans-h">
+  <h2 id="plans-h" data-edit-key="plans-title">Two plans</h2>
+  <div class="k-plans__grid">
+    <div class="k-plan">
+      <h3 data-edit-key="plan-1-name">First plan</h3>
+      <p data-edit-key="plan-1-body">What the base plan is, in one or two sentences: what is set up, what is maintained, who edits.</p>
+      <p><a class="k-link" href="#register" data-edit-key="plan-1-act">Register interest in the first plan</a></p>
+    </div>
+    <div class="k-plan k-plan--ext">
+      <h3 data-edit-key="plan-2-name">Second plan</h3>
+      <p data-edit-key="plan-2-body">The first plan, plus what the reader chooses to add — stated as the difference, not a second sales pitch.</p>
+      <p><a class="k-link" href="#register" data-edit-key="plan-2-act">Register interest in the second plan</a></p>
+    </div>
+  </div>
+  <p class="k-plans__terms" data-edit-key="plans-terms">The terms both plans share, in one line.</p>
+  <p class="k-plans__pricing" data-edit-key="plans-pricing">Pricing is confirmed in a written quote and invoice. Rates are set per organization, so no figure is published here.</p>
+</section>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> a two-plan offer in one contained panel — the base plan and the extended plan stated as its difference, the shared terms in one line, and the pricing sentence. No figures.</p>
+    <p><strong>States:</strong> two columns · mobile stacked · the emphasis entry tinted in every state.</p>
+    <p><strong>Accessibility duties:</strong> the emphasis is carried by the heading text and the entry's position as well as the tint — never by colour alone (WCAG 2.2: 1.4.1). Each entry's action link names its plan out of context (2.4.4).</p>
+    <p>Full contract: <code>components/plans-panel/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>announcement-bar — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/announcement-bar/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — announcement-bar</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- announcement-bar: a notice that sits above the header and cannot
+     be missed — a closure, a deadline, a demonstration banner. One at
+     a time; it states the fact and the action, then gets out of the
+     way. The --demo variant is the products' test banner: it says
+     plainly that nothing here is real. -->
+<div class="k-announce" role="region" aria-label="Announcement">
+  <p><strong>Rehearsal is cancelled on Tuesday 16 December.</strong> The hall is closed for repairs. <a class="k-link" href="#schedule">See the updated schedule</a></p>
+</div>
+<div class="k-announce k-announce--demo" role="region" aria-label="Demonstration notice">
+  <p><strong>Demonstration site — fictional data.</strong> Nothing here is real, and no form on this site sends anything.</p>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> one site-wide notice above the header — a closure, a deadline, an interruption, or the demonstration banner that marks a test site as not real. It states the fact first and the action second, in one or two lines.</p>
+    <p><strong>States:</strong> default (warning tint) · demo (accent tint) · alert (error tint).</p>
+    <p><strong>Accessibility duties:</strong> the bar is plain text in reading order, not an interrupting dialog (WCAG 2.2: no `alert` role for standing notices); tint is never the only signal — the first words carry the fact (1.4.1).</p>
+    <p>Full contract: <code>components/announcement-bar/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

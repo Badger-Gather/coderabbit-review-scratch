@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hero-field — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/shot-frame/component.css">
+<link rel="stylesheet" href="../components/hero-field/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — hero-field</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- hero-field: the page's opening on the company's own colour field.
+     Words on the left; the scene on the right — one main exhibit and a
+     shelf of further exhibits, all level on one baseline. The stand-in
+     images below are fixtures only; on a real site every exhibit is a
+     real screenshot in a shot-frame (ANTI-PATTERNS AP-10). -->
+<section class="k-hero-field" aria-labelledby="field-h">
+  <div class="k-hero-field__panel">
+    <div class="k-hero-field__grid">
+      <div>
+        <h1 class="k-hero-field__title" id="field-h"><span data-edit-key="field-title">The offer, stated plainly,</span> <span class="k-hero-field__title-accent" data-edit-key="field-title-accent">with the work in view.</span></h1>
+        <p class="k-hero-field__lede" data-edit-key="field-lede">One or two sentences: what this organisation does, for whom, and on what terms. Nothing here that the exhibits below do not show.</p>
+        <p class="k-hero-field__actions">
+          <a class="k-btn k-btn--cream" href="#act" data-edit-key="field-act">Take the action</a>
+          <a class="k-btn k-btn--outline-cream" href="#see" data-edit-key="field-see">See the work</a>
+        </p>
+      </div>
+      <div class="k-hero-field__scene">
+        <figure class="k-shot">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23ffffff'/%3E%3Crect x='32' y='28' width='576' height='44' rx='8' fill='%23b60000'/%3E%3Crect x='32' y='92' width='272' height='120' rx='8' fill='%23ddeee1'/%3E%3Crect x='336' y='92' width='272' height='120' rx='8' fill='%23dceaf3'/%3E%3Crect x='32' y='232' width='576' height='120' rx='8' fill='%23e8e8f5'/%3E%3C/svg%3E" alt="Stand-in for the main exhibit: the product's home screen">
+          <figcaption class="k-shot__cap"><span class="k-shot__who" data-edit-key="field-main-who">Product</span> <span class="k-shot__what" data-edit-key="field-main-what">The main screen.</span> <span data-edit-key="field-main-status">Demonstration data.</span></figcaption>
+        </figure>
+        <div class="k-hero-field__shelf">
+          <figure class="k-shot k-hero-field__shot--wide">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 380'%3E%3Crect width='640' height='380' fill='%23ffffff'/%3E%3Crect x='32' y='28' width='576' height='120' rx='8' fill='%232c6e4e'/%3E%3Crect x='32' y='172' width='272' height='160' rx='8' fill='%23f0eae0'/%3E%3Crect x='336' y='172' width='272' height='160' rx='8' fill='%23dceaf3'/%3E%3C/svg%3E" alt="Stand-in for a shelf exhibit: a second product's screen">
+          </figure>
+          <figure class="k-shot k-hero-field__shot--tall">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 360'%3E%3Crect width='480' height='360' fill='%23ffffff'/%3E%3Crect x='28' y='24' width='424' height='64' rx='8' fill='%23304674'/%3E%3Crect x='28' y='112' width='424' height='96' rx='8' fill='%23f0eae0'/%3E%3Crect x='28' y='232' width='424' height='96' rx='8' fill='%23ddeee1'/%3E%3C/svg%3E" alt="Stand-in for a shelf exhibit: a third product's screen">
+          </figure>
+          <figure class="k-shot k-hero-field__phone">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 400'%3E%3Crect width='200' height='400' fill='%23ffffff'/%3E%3Crect x='16' y='20' width='168' height='48' rx='8' fill='%23304674'/%3E%3Crect x='16' y='88' width='168' height='120' rx='8' fill='%23f0eae0'/%3E%3Crect x='16' y='228' width='168' height='120' rx='8' fill='%23ddeee1'/%3E%3C/svg%3E" alt="Stand-in for the phone exhibit: the product on a phone">
+          </figure>
+        </div>
+        <p class="k-hero-field__note" data-edit-key="field-note">real screens — demonstration data</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> the opening of a page on the company's own colour field — the offer in words beside a scene of real exhibits, so the first screen is mostly the company's own identity and its work, not empty paper and borrowed imagery.</p>
+    <p><strong>States:</strong> desktop scene · mobile composed (words, exhibit, shelf row; the phone steps aside) · with exhibit-board following (the board pulls up over the field's bottom padding — the overlap zone is the field's own space-8 bottom padding, so nothing on the field is covered).</p>
+    <p><strong>Accessibility duties:</strong> text on the field is the on-action colour and the tint, both AA against the action colour at these sizes in the corporate theme (measured in the study: ≈7.0:1 and ≈5.6:1 — re-measure when a theme changes the pair). Exhibits follow shot-frame's duties: real alt text, real captions, product named in words.</p>
+    <p>Full contract: <code>components/hero-field/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

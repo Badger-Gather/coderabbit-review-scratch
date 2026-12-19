@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>section-shell — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/programme-panels/component.css">
+<link rel="stylesheet" href="../components/section-shell/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — section-shell</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- section-shell: the page-level containers sections live in.
+     Three deliberate choices (docs/COMPOSITION.md):
+       .k-section        contained panel (from programme-panels)
+       .k-section--open  on the paper, no panel — editorial breathing room
+       .k-band           full-bleed colour band, square edges, for the
+                         one or two moments a page changes register -->
+<section class="k-section--open" aria-labelledby="shell-open-h">
+  <h2 id="shell-open-h">An open section, on the paper</h2>
+  <p>Open sections carry editorial content — an introduction, a story, a
+  set of facts — where a panel would make the page feel like a stack of
+  boxes. The heading and the measure do the organising.</p>
+</section>
+<div class="k-band k-band--accent-2">
+  <div class="k-band__inner">
+    <h2>A band changes the register</h2>
+    <p>Full-bleed, square-edged, one per page at most. Public's header and
+    footer are bands; a band mid-page is a deliberate pause.</p>
+  </div>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> the page-level containers a composed page is built from — the contained panel (`.k-section`, in programme-panels), the open section on the paper (`.k-section--open`), and the full-bleed band (`.k-band`). Composition chooses among the three deliberately; a page of nothing but panels is a stack of boxes, and a page of nothing but open sections has no focal point.</p>
+    <p><strong>States:</strong> default · tinted band · deep band · open.</p>
+    <p><strong>Accessibility duties:</strong> a band is a visual register change only — heading order and landmarks are unaffected; tinted bands must keep text on the deep shade of the pair (WCAG 2.2: 1.4.3). Bands never carry the page's only copy of information (1.4.1).</p>
+    <p>Full contract: <code>components/section-shell/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

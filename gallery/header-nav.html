@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>header-nav — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/header-nav/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — header-nav</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- header-nav: brand, primary nav (from site.config.json navigation), CTA.
+     Mobile navigation is the mobile-nav component, included after this. -->
+<header class="k-header">
+  <div class="k-header__inner">
+    <a class="k-header__brand" href="/">
+      <img src="/assets/logo.svg" alt="" width="32" height="32">
+      <span data-edit-key="site-name">Site Name</span>
+    </a>
+    <nav class="k-nav" aria-label="Primary">
+      <ul class="k-nav__list">
+        <li><a class="k-nav__link" href="/" aria-current="page">Home</a></li>
+        <li><a class="k-nav__link" href="/products/">Products</a></li>
+        <li><a class="k-nav__link" href="/about/">About</a></li>
+        <li><a class="k-nav__link" href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="k-btn k-header__cta" href="/pay/">Pay an invoice</a>
+  </div>
+</header>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> the sticky site header — brand, primary navigation, one call to action.</p>
+    <p><strong>States:</strong> default · link hover · link focus-visible · current page (inset underline in the action colour).</p>
+    <p><strong>Accessibility duties:</strong> `<nav aria-label="Primary">`; focus never obscured by the sticky bar (pages get `scroll-margin-top` from this CSS — WCAG 2.4.11); 44px targets; brand image decorative (`alt=""`) with the name as text. Below 40rem the desktop nav hides and mobile-nav takes over.</p>
+    <p>Full contract: <code>components/header-nav/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

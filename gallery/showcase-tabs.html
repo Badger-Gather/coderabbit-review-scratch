@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>showcase-tabs — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/showcase-tabs/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — showcase-tabs</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- showcase-tabs: an interactive feature showcase. Large panels, one
+     per feature, switched by a pill tablist — Public's tabbed workshop
+     explorer generalised. Each panel pairs words with a picture. -->
+<section class="k-section" aria-labelledby="showcase-h">
+  <h2 id="showcase-h" data-edit-key="showcase-title">Explore what it does</h2>
+  <div class="k-showcase">
+    <div class="k-showcase__tabs" role="tablist" aria-label="Features">
+      <button class="k-showcase__tab" role="tab" id="show-tab-1" aria-controls="show-panel-1" aria-selected="true" type="button">First feature</button>
+      <button class="k-showcase__tab" role="tab" id="show-tab-2" aria-controls="show-panel-2" aria-selected="false" tabindex="-1" type="button">Second feature</button>
+      <button class="k-showcase__tab" role="tab" id="show-tab-3" aria-controls="show-panel-3" aria-selected="false" tabindex="-1" type="button">Third feature</button>
+    </div>
+    <div class="k-showcase__panel" role="tabpanel" id="show-panel-1" aria-labelledby="show-tab-1" tabindex="0">
+      <div class="k-showcase__words">
+        <h3>First feature, stated as a benefit</h3>
+        <p>Two sentences: what the reader can do here, and what happens when they do it.</p>
+        <p><a class="k-link" href="#first">See the first feature in full</a></p>
+      </div>
+      <img class="k-showcase__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23ddeee1'/%3E%3Crect x='60' y='60' width='280' height='180' rx='16' fill='%23fff'/%3E%3Crect x='84' y='88' width='180' height='20' rx='10' fill='%23346b4f'/%3E%3Crect x='84' y='126' width='232' height='14' rx='7' fill='%23393737' opacity='.35'/%3E%3Crect x='84' y='152' width='200' height='14' rx='7' fill='%23393737' opacity='.35'/%3E%3C/svg%3E" alt="The first feature's screen">
+    </div>
+    <div class="k-showcase__panel" role="tabpanel" id="show-panel-2" aria-labelledby="show-tab-2" tabindex="0" hidden>
+      <div class="k-showcase__words">
+        <h3>Second feature, stated as a benefit</h3>
+        <p>Two sentences: what the reader can do here, and what happens when they do it.</p>
+        <p><a class="k-link" href="#second">See the second feature in full</a></p>
+      </div>
+      <img class="k-showcase__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23dceaf3'/%3E%3Crect x='60' y='60' width='280' height='180' rx='16' fill='%23fff'/%3E%3Crect x='84' y='88' width='180' height='20' rx='10' fill='%23304674'/%3E%3Crect x='84' y='126' width='232' height='14' rx='7' fill='%23393737' opacity='.35'/%3E%3C/svg%3E" alt="The second feature's screen">
+    </div>
+    <div class="k-showcase__panel" role="tabpanel" id="show-panel-3" aria-labelledby="show-tab-3" tabindex="0" hidden>
+      <div class="k-showcase__words">
+        <h3>Third feature, stated as a benefit</h3>
+        <p>Two sentences: what the reader can do here, and what happens when they do it.</p>
+        <p><a class="k-link" href="#third">See the third feature in full</a></p>
+      </div>
+      <img class="k-showcase__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e8e8f5'/%3E%3Crect x='60' y='60' width='280' height='180' rx='16' fill='%23fff'/%3E%3Crect x='84' y='88' width='180' height='20' rx='10' fill='%234f4f7d'/%3E%3Crect x='84' y='126' width='232' height='14' rx='7' fill='%23393737' opacity='.35'/%3E%3C/svg%3E" alt="The third feature's screen">
+    </div>
+  </div>
+</section>
+
+<!-- Media-first variant with product accents: the picture leads. -->
+<section class="k-section" aria-labelledby="showcase-mf-h">
+  <h2 id="showcase-mf-h" data-edit-key="showcase-mf-title">The products, media first</h2>
+  <div class="k-showcase k-showcase--media-first">
+    <div class="k-showcase__tabs" role="tablist" aria-label="Products">
+      <button class="k-showcase__tab" role="tab" id="mf-tab-1" aria-controls="mf-panel-1" aria-selected="true" type="button" style="--tab-accent: var(--accent-1)">First product</button>
+      <button class="k-showcase__tab" role="tab" id="mf-tab-2" aria-controls="mf-panel-2" aria-selected="false" tabindex="-1" type="button" style="--tab-accent: var(--accent-2)">Second product</button>
+    </div>
+    <div class="k-showcase__panel" role="tabpanel" id="mf-panel-1" aria-labelledby="mf-tab-1" tabindex="0">
+      <div class="k-showcase__words">
+        <h3>The first product, stated as a benefit</h3>
+        <p>One sentence: what the reader's organisation gets.</p>
+        <p><a class="k-link" href="#first">First product in full</a></p>
+      </div>
+      <img class="k-showcase__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f6e3e3'/%3E%3Crect x='60' y='60' width='280' height='180' rx='16' fill='%23fff'/%3E%3Crect x='84' y='88' width='180' height='20' rx='10' fill='%23b60000'/%3E%3Crect x='84' y='126' width='232' height='14' rx='7' fill='%23393737' opacity='.35'/%3E%3C/svg%3E" alt="The first product's screen">
+    </div>
+    <div class="k-showcase__panel" role="tabpanel" id="mf-panel-2" aria-labelledby="mf-tab-2" tabindex="0" hidden>
+      <div class="k-showcase__words">
+        <h3>The second product, stated as a benefit</h3>
+        <p>One sentence: what the reader's organisation gets.</p>
+        <p><a class="k-link" href="#second">Second product in full</a></p>
+      </div>
+      <img class="k-showcase__img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23ddeee1'/%3E%3Crect x='60' y='60' width='280' height='180' rx='16' fill='%23fff'/%3E%3Crect x='84' y='88' width='180' height='20' rx='10' fill='%232c6e4e'/%3E%3Crect x='84' y='126' width='232' height='14' rx='7' fill='%23393737' opacity='.35'/%3E%3C/svg%3E" alt="The second product's screen">
+    </div>
+  </div>
+</section>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> an interactive showcase of three to five features or products, one large panel at a time, switched by ledged pill tabs. The reader explores instead of scrolling past a grid of identical cards.</p>
+    <p><strong>States:</strong> selected tab filled with the action colour · panels hidden with the `hidden` attribute · keyboard: arrow keys move and activate, Home/End jump.</p>
+    <p><strong>Accessibility duties:</strong> full ARIA tabs pattern (WCAG 2.2: 2.1.1, 4.1.3); the panel is focusable so keyboard users can move into it; images carry alt text describing the screen shown (1.1.1).</p>
+    <p>Full contract: <code>components/showcase-tabs/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+<script src="../components/showcase-tabs/component.js"></script>
+</body>
+</html>

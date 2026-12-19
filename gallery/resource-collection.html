@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>resource-collection — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/programme-panels/component.css">
+<link rel="stylesheet" href="../components/resource-collection/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — resource-collection</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- resource-collection: a searchable, filterable set of things —
+     resources, services, documents, places. The anatomy is Public's
+     Resources directory: a plain-language search prompt, topic chips,
+     a result count, and cards whose facts are chips, not sentences. -->
+<section class="k-section" aria-labelledby="rc-h">
+  <h2 id="rc-h" data-edit-key="rc-title">Find a resource</h2>
+  <form class="k-rc__search" role="search">
+    <label for="rc-q">What are you looking for?</label>
+    <div class="k-rc__searchrow">
+      <input id="rc-q" type="search" name="q" placeholder="Try “housing”, “food”, or a place name">
+      <button class="k-btn" type="submit">Search</button>
+    </div>
+  </form>
+  <div class="k-rc__chips" role="group" aria-label="Filter by topic">
+    <button class="k-rc__chip" type="button" aria-pressed="true">All topics</button>
+    <button class="k-rc__chip" type="button" aria-pressed="false">Housing</button>
+    <button class="k-rc__chip" type="button" aria-pressed="false">Food</button>
+    <button class="k-rc__chip" type="button" aria-pressed="false">Money</button>
+  </div>
+  <p class="k-rc__count" role="status">Showing 3 of 3 resources</p>
+  <div class="k-card-grid">
+    <article class="k-card k-rc__card">
+      <h3><a class="k-link" href="#r1">Resource name</a></h3>
+      <p>One sentence: what this resource does and who it is for.</p>
+      <ul class="k-rc__meta">
+        <li class="k-rc__tag">Housing</li>
+        <li class="k-rc__tag">Free</li>
+        <li class="k-rc__tag">In person</li>
+      </ul>
+    </article>
+    <article class="k-card k-rc__card">
+      <h3><a class="k-link" href="#r2">Second resource</a></h3>
+      <p>One sentence: what this resource does and who it is for.</p>
+      <ul class="k-rc__meta">
+        <li class="k-rc__tag">Food</li>
+        <li class="k-rc__tag">Free</li>
+        <li class="k-rc__tag">Online</li>
+      </ul>
+    </article>
+    <article class="k-card k-rc__card">
+      <h3><a class="k-link" href="#r3">Third resource</a></h3>
+      <p>One sentence: what this resource does and who it is for.</p>
+      <ul class="k-rc__meta">
+        <li class="k-rc__tag">Money</li>
+        <li class="k-rc__tag">Students</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> a findable set of things — resources, services, documents, places — presented as search, topic filter chips, a result count, and fact-chipped cards. For any collection a reader arrives at with a need, not a browse.</p>
+    <p><strong>States:</strong> default · chip pressed · count updates · no results (site renders the empty state).</p>
+    <p><strong>Accessibility duties:</strong> the search input has a visible label, never placeholder-only (WCAG 2.2: 3.3.2); chips pair colour with text (1.4.1); result counts are announced via the status role (4.1.3).</p>
+    <p>Full contract: <code>components/resource-collection/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

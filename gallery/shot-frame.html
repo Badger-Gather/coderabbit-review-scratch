@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shot-frame — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/shot-frame/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — shot-frame</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- shot-frame: the one treatment for real product screenshots.
+     The gallery stand-in image below is a fixture only; on a real site
+     the img is a real screenshot of the product (ANTI-PATTERNS AP-10). -->
+<figure class="k-shot">
+  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23ffffff'/%3E%3Crect x='32' y='28' width='576' height='44' rx='8' fill='%23b60000'/%3E%3Crect x='32' y='92' width='272' height='120' rx='8' fill='%23ddeee1'/%3E%3Crect x='336' y='92' width='272' height='120' rx='8' fill='%23dceaf3'/%3E%3Crect x='32' y='232' width='576' height='120' rx='8' fill='%23e8e8f5'/%3E%3C/svg%3E" alt="Stand-in for a product screenshot: a screen with a header and three panels">
+  <figcaption class="k-shot__cap"><span class="k-shot__who" data-edit-key="shot-1-who">Product name</span> <span class="k-shot__what" data-edit-key="shot-1-what">What this screen shows, in one line.</span> <span data-edit-key="shot-1-status">Demonstration data.</span></figcaption>
+</figure>
+
+<div class="k-shot-stack">
+  <figure class="k-shot">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400'%3E%3Crect width='640' height='400' fill='%23ffffff'/%3E%3Crect x='32' y='28' width='576' height='44' rx='8' fill='%23393737'/%3E%3Crect x='32' y='92' width='576' height='280' rx='8' fill='%23f0eae0'/%3E%3C/svg%3E" alt="Stand-in for a full product screen">
+    <figcaption class="k-shot__cap"><span class="k-shot__who" data-edit-key="shot-2-who">Product name</span> <span class="k-shot__what" data-edit-key="shot-2-what">The main screen, full width of the frame.</span> <span data-edit-key="shot-2-status">Demonstration data.</span></figcaption>
+  </figure>
+  <figure class="k-shot k-shot--detail k-shot--overlap">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23ddeee1'/%3E%3Crect x='24' y='24' width='352' height='60' rx='8' fill='%23ffffff'/%3E%3Ccircle cx='52' cy='130' r='18' fill='%232c6e4e'/%3E%3Ccircle cx='102' cy='130' r='18' fill='%23ffffff'/%3E%3Ccircle cx='152' cy='130' r='18' fill='%23ffffff'/%3E%3C/svg%3E" alt="Stand-in for a detail crop of one region of the same screen">
+    <figcaption class="k-shot__cap"><span class="k-shot__what" data-edit-key="shot-3-what">Detail: one region of the same screen, shown large.</span></figcaption>
+  </figure>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> present a real product screenshot as an exhibit — one drawn frame (white mat, ink edge, hard ledge) and a caption that names the product, states what the screen shows, and states the data's status. The single treatment for product imagery across a site, so a visitor learns once how to read an exhibit and then reads all of them. Admitted in the Direction A refinement (December 2026) because hero-media's screenshot variant and product-demo each carried their own frame — two treatments teaching two lessons — and both drew fake browser chrome (a bar with three dots) that made a real screen read as clip-art.</p>
+    <p><strong>States:</strong> single · detail · layered · paired · mobile stacked (the overlap narrows and aligns to the axis; the pair keeps its two columns at a smaller phone measure).</p>
+    <p><strong>Accessibility duties:</strong> every exhibit's alt text describes what the screen shows and what a visitor should take from it — the screenshot is content, not decoration (WCAG 2.2: 1.1.1). The caption is real text, never baked into the image. A detail crop's alt names the region it crops. Colour in the caption never carries the product identity alone — the product is named in words in the same caption (1.4.1).</p>
+    <p>Full contract: <code>components/shot-frame/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

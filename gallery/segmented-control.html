@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>segmented-control — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/segmented-control/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — segmented-control</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- tabs: switch between related panels. Full ARIA tabs pattern;
+     arrow keys move, Tab moves into the active panel. -->
+<div class="k-tabs">
+  <div role="tablist" aria-label="Example tabs">
+    <button class="k-tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" type="button">First</button>
+    <button class="k-tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" type="button">Second</button>
+    <button class="k-tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" type="button">Third</button>
+  </div>
+  <div class="k-tabpanel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+    <p>First panel content.</p>
+  </div>
+  <div class="k-tabpanel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+    <p>Second panel content.</p>
+  </div>
+  <div class="k-tabpanel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+    <p>Third panel content.</p>
+  </div>
+</div>
+
+<!-- repaint variant: a press repaints the whole box and swaps the content
+     under it, so no persistent panel exists for a tab to control.
+     role="group" + aria-pressed (Connect house pattern, CON-07) —
+     no tab roles, no roving tabindex, no aria-controls. -->
+<div class="k-seg-repaint">
+  <div class="k-seg" role="group" aria-label="Example repaint switch" data-seg-repaint>
+    <button class="k-seg__btn" type="button" aria-pressed="true" data-seg-repaint-text="Cards view repainted.">Cards</button>
+    <button class="k-seg__btn" type="button" aria-pressed="false" data-seg-repaint-text="List view repainted.">List</button>
+  </div>
+  <div class="k-seg__box" data-seg-box>
+    <p>Cards view repainted.</p>
+  </div>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> switch between a small set of related views in place (stage views, List/Month, plan variants) — in two forms, chosen by what a press does: the **tabs variant** where persistent panels exist, and the **repaint variant** where a press repaints the content and no panel persists.</p>
+    <p><strong>States:</strong> tabs variant — selected · unselected · hover · `:focus-visible` · panel hidden/shown. Repaint variant — pressed · unpressed · hover · `:focus-visible` · content repainted.</p>
+    <p><strong>Accessibility duties:</strong> tabs variant — arrow-key/Home/End movement, roving tabindex, panels labelled by their tab. Repaint variant — every button stays in the Tab order (no roving tabindex), the group is labelled, and the buttons announce as toggle buttons through `aria-pressed`; no `aria-controls`, tab, or tabpanel roles are used, because they would promise panel behaviour the control does not have. WCAG 2.2: 2.1.1, 4.1.3 (tabs pattern per ARIA Authoring Practices).</p>
+    <p>Full contract: <code>components/segmented-control/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+<script src="../components/segmented-control/component.js"></script>
+</body>
+</html>

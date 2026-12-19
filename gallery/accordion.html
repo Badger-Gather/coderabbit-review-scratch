@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>accordion — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/accordion/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — accordion</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- accordion: questions and short answers (FAQ pattern). One panel open
+     at a time is NOT enforced — readers may open several. -->
+<div class="k-accordion">
+  <h3 class="k-accordion__item">
+    <button class="k-accordion__btn" type="button" aria-expanded="false" aria-controls="acc-1" id="acc-1-btn">
+      First question
+    </button>
+  </h3>
+  <div class="k-accordion__panel" id="acc-1" role="region" aria-labelledby="acc-1-btn" hidden>
+    <p>First answer — short, factual, and complete on its own.</p>
+  </div>
+  <h3 class="k-accordion__item">
+    <button class="k-accordion__btn" type="button" aria-expanded="false" aria-controls="acc-2" id="acc-2-btn">
+      Second question
+    </button>
+  </h3>
+  <div class="k-accordion__panel" id="acc-2" role="region" aria-labelledby="acc-2-btn" hidden>
+    <p>Second answer.</p>
+  </div>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> a list of questions with short answers (FAQ), where the questions themselves are the navigation.</p>
+    <p><strong>States:</strong> collapsed · expanded · hover · `:focus-visible`.</p>
+    <p><strong>Accessibility duties:</strong> real `<button>`s with `aria-expanded`/`aria-controls`; panel is a labelled region; answers reachable and readable with JS off only if the page also offers them expanded — the default kit pattern requires JS and says so. WCAG 2.2: 4.1.2, 2.1.1.</p>
+    <p>Full contract: <code>components/accordion/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+<script src="../components/accordion/component.js"></script>
+</body>
+</html>

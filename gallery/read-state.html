@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>read-state — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/read-state/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — read-state</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- read-state: the three states of a surface that reads data, shown
+     together for the gallery. A real surface renders ONE region and
+     moves it between states with KitReadState.setState(). The failed
+     state is always drawable — never a blank region, never the
+     surface's empty wording. -->
+<div class="k-read-state" data-read-state="loading" role="status" aria-busy="true">
+  <span class="k-read-state__spinner" aria-hidden="true"></span>
+  <p data-edit-key="readstate-loading">Loading…</p>
+</div>
+
+<div class="k-read-state k-read-state--failed" data-read-state="failed" role="alert">
+  <p data-edit-key="readstate-failed">This could not be loaded.</p>
+  <p><button class="k-btn" type="button" data-read-state-retry data-edit-key="readstate-retry">Try again</button></p>
+</div>
+
+<div class="k-read-state k-read-state--loaded" data-read-state="loaded">
+  <p data-edit-key="readstate-loaded-example">Loaded content appears here. This line stands in for the surface's own content, which replaces the loading and failed states when its read lands.</p>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> the one way a surface that reads data says where its read stands — loading, failed, or loaded — in shared wording, so a failed read always draws a designed failed state with its fix inside it, never a blank region and never the surface's empty wording.</p>
+    <p><strong>States:</strong> loading (the read is in flight; the region announces it and carries `aria-busy`) · failed (the read failed; the shared failed line and a Try again button that re-runs the read — the error carries its fix) · loaded (the read landed; the region draws the surface's content and no status wording of its own).</p>
+    <p><strong>Accessibility duties:</strong> loading is a `role="status"` region with `aria-busy="true"`; failed is a `role="alert"` region whose button is a real `<button>` reachable by keyboard; loaded removes `aria-busy`. State is never carried by colour or the spinner alone — each state has its words or its content. The spinner stops under `prefers-reduced-motion`. WCAG 2.2: 4.1.3, 1.4.1, 2.2.2.</p>
+    <p>Full contract: <code>components/read-state/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+<script src="../components/read-state/component.js"></script>
+</body>
+</html>

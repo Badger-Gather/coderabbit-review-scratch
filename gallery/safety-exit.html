@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>safety-exit — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/safety-exit/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — safety-exit</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- safety-exit: one pill on every page, in the page shell. A plain link
+     to the configured destination, so it leaves with no JavaScript at
+     all; component.js makes a press leave at once (new tab + replace +
+     try to close), keeps it reachable inside modal dialogs, and stands
+     unsaved-changes guards down for that navigation. The href below is
+     the setting's default — a site's shell renders its Safety Exit
+     destination setting here and in data-safety-exit-destination.
+     Nothing about a use of this pill is reported anywhere. -->
+<a class="k-safety-exit" href="https://www.google.com/" rel="noreferrer" data-safety-exit data-safety-exit-destination="https://www.google.com/"><span data-edit-key="safety-exit-label">Safety Exit</span></a>
+
+<!-- Gallery demonstration only (not part of a page shell): a modal
+     dialog, so the pill's keep-on-top behaviour can be exercised — while
+     the dialog is open the pill lives inside it and still leaves. -->
+<p>
+  <button class="k-btn k-btn--secondary" type="button" onclick="document.getElementById('safety-exit-demo-dialog').showModal()">Open example dialog</button>
+</p>
+<dialog class="k-dialog" id="safety-exit-demo-dialog" aria-labelledby="safety-exit-demo-title">
+  <h2 id="safety-exit-demo-title">Example dialog</h2>
+  <p>The Safety Exit pill is inside this dialog while it is open, and a press still leaves at once.</p>
+  <p class="k-dialog__actions">
+    <button class="k-btn k-btn--quiet" type="button" onclick="document.getElementById('safety-exit-demo-dialog').close()">Close dialog</button>
+  </p>
+</dialog>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> a fixed pill on every page that leaves the site at once for a calmer place — for a reader who needs this site gone from their screen and from their Back history, quickly and without being asked anything first.</p>
+    <p><strong>States:</strong> resting (fixed, bottom right) · hover · `:focus-visible` · inside a modal (relocated, same appearance) · leaving (one-way; a second press while leaving does nothing).</p>
+    <p><strong>Accessibility duties:</strong> a real link with a label that names the action out of context; minimum target `--target-min`; focus always visible and never obscured — the pill is fixed and, inside a modal, part of that modal's focus order, so keyboard and screen-reader users can reach it while a dialog is open. WCAG 2.2: 2.4.7, 2.5.8, 2.4.11. The key-press exit is an addition, never the only way out: the pill itself is always present and operable.</p>
+    <p>Full contract: <code>components/safety-exit/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+<script src="../components/safety-exit/component.js"></script>
+</body>
+</html>

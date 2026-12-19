@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stats-band — badger-gather-kit gallery</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" id="g-brand-theme" href="../tokens/themes/corporate.css">
+<link rel="stylesheet" href="../components/buttons-links/component.css">
+<link rel="stylesheet" href="../components/programme-panels/component.css">
+<link rel="stylesheet" href="../components/section-shell/component.css">
+<link rel="stylesheet" href="../components/stats-band/component.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+
+<header class="g-bar">
+  <h1>Gallery — stats-band</h1>
+  <div class="g-controls">
+    <button class="k-btn k-btn--quiet" type="button" data-g-theme aria-pressed="false">Toggle dark</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-focus aria-pressed="false">Show focus</button>
+    <button class="k-btn k-btn--quiet" type="button" data-g-brand aria-pressed="false">Brand: Corporate theme</button>
+    <a class="k-btn k-btn--quiet" href="index.html">All components</a>
+  </div>
+</header>
+<main class="g-main">
+  <div class="g-stage">
+<!-- stats-band: a small set of numbers, stated plainly. Each figure
+     carries its label and, where it could be doubted, its basis. -->
+<div class="k-band k-band--accent-1">
+  <div class="k-band__inner">
+    <dl class="k-stats">
+      <div class="k-stats__item">
+        <dd class="k-stats__figure" data-edit-key="stat-1-figure">64</dd>
+        <dt class="k-stats__label" data-edit-key="stat-1-label">singers on the roster</dt>
+      </div>
+      <div class="k-stats__item">
+        <dd class="k-stats__figure" data-edit-key="stat-2-figure">3</dd>
+        <dt class="k-stats__label" data-edit-key="stat-2-label">concerts a year</dt>
+      </div>
+      <div class="k-stats__item">
+        <dd class="k-stats__figure" data-edit-key="stat-3-figure">2019</dd>
+        <dt class="k-stats__label" data-edit-key="stat-3-label">founded in Lakeshore</dt>
+      </div>
+      <div class="k-stats__item">
+        <dd class="k-stats__figure" data-edit-key="stat-4-figure">$25</dd>
+        <dt class="k-stats__label" data-edit-key="stat-4-label">dues per term, waivable</dt>
+      </div>
+    </dl>
+  </div>
+</div>
+
+  </div>
+  <div class="g-notes">
+    <h2>About this component</h2>
+    <p><strong>Purpose:</strong> three to five numbers that orient a reader fast — size, age, cost, reach — each as a large figure with a plain label, usually on a tinted band.</p>
+    <p><strong>States:</strong> default · on deep band (inherits band colours).</p>
+    <p><strong>Accessibility duties:</strong> figure and label are a `dd`/`dt` pair in a description list, so the association survives without layout (WCAG 2.2: 1.3.1); figures are text, never images of text (1.4.5).</p>
+    <p>Full contract: <code>components/stats-band/README.md</code>. Resize the window to check mobile behaviour; use “Show focus” to see the focus treatment without a keyboard.</p>
+  </div>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>
