@@ -1,0 +1,5 @@
+/* announcement-bar — site-wide notice (refinement Pass 2). */
+.k-announce { background: var(--color-warning-bg); color: var(--color-text); border-bottom: var(--border-200) solid var(--color-edge); padding: var(--space-2) var(--space-3); }
+.k-announce p { max-width: var(--measure); margin: 0 auto; font-size: var(--text-200); line-height: var(--leading-snug); }
+.k-announce--demo { background: var(--accent-3-bg); }
+.k-announce--alert { background: var(--color-error-bg); }

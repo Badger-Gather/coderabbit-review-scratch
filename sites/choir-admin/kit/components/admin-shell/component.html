@@ -1,0 +1,54 @@
+<!-- admin-shell: the working home of an authenticated area — a
+     section rail, a search over the tools, grouped tool cards with
+     one-line descriptions, and settings cards whose state is visible.
+     Connect's admin dashboard, generalised. -->
+<div class="k-admin">
+  <nav class="k-admin__rail" aria-label="Admin sections">
+    <h2 class="k-admin__railtitle">Admin</h2>
+    <ul>
+      <li><a href="#people" aria-current="page">People</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#content">Content</a></li>
+      <li><a href="#system">System</a></li>
+    </ul>
+  </nav>
+  <div class="k-admin__main">
+    <form class="k-admin__search" role="search">
+      <label for="admin-q">Find in Admin</label>
+      <input id="admin-q" type="search" data-admin-search placeholder="Try “dues”, “sections”, or a person's name">
+    </form>
+    <div class="k-admin__group" data-admin-group>
+      <h3>People</h3>
+      <div class="k-admin__cards">
+        <article class="k-admin__card" data-admin-card data-search="members roster people join">
+          <h4><a class="k-link" href="#members">Members</a></h4>
+          <p>The roster: who belongs, and their state.</p>
+        </article>
+        <article class="k-admin__card" data-admin-card data-search="dues payments money treasurer">
+          <h4><a class="k-link" href="#dues">Dues</a></h4>
+          <p>What has been paid, and what is owed.</p>
+        </article>
+        <article class="k-admin__card" data-admin-card data-search="sections pages website edit content">
+          <h4><a class="k-link" href="#sections">Sections</a></h4>
+          <p>The website's sections: add, reorder, hide.</p>
+        </article>
+      </div>
+    </div>
+    <div class="k-admin__group" data-admin-group>
+      <h3>Settings</h3>
+      <div class="k-admin__cards">
+        <article class="k-admin__card k-admin__card--setting" data-admin-card data-search="rehearsal night day time">
+          <h4>Rehearsal night</h4>
+          <p class="k-admin__state">Tuesdays, 7:00 pm</p>
+          <p><a class="k-link" href="#change">Change</a></p>
+        </article>
+        <article class="k-admin__card k-admin__card--setting" data-admin-card data-search="sign ups open join form">
+          <h4>Sign-ups open</h4>
+          <p class="k-admin__state">Open — the join form accepts singers</p>
+          <p><a class="k-link" href="#change">Change</a></p>
+        </article>
+      </div>
+    </div>
+    <p class="k-admin__noresults" data-admin-noresults hidden>No tool matches that search. Try a shorter word, or browse the sections on the left.</p>
+  </div>
+</div>

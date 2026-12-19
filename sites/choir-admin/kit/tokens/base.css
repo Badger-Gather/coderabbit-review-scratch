@@ -1,0 +1,45 @@
+/* base — the minimal page reset every kit site loads after tokens.css.
+   Components are written against this; without it the browser's default
+   body margin and content-box sizing show through.
+   The page ground is paper, not a flat fill (CHARACTER.md R1): the cream
+   token carries Connect's dot-grid texture over it. */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image: var(--texture-page);
+  background-size: var(--texture-page-size);
+  background-position: var(--texture-page-pos);
+  font: var(--text-300)/var(--leading-body) var(--font-body);
+}
+img, svg { max-width: 100%; height: auto; }
+main { display: block; }
+
+/* ============ Type compositions (refinement Pass 3) ============
+   Three named compositions, so a page picks a reading mode instead of
+   re-inventing sizes. Components set their own headings; these classes
+   style long-form and assembled content.
+   - .k-prose             editorial: generous leading, lede first
+                          paragraph, headings tied to the text under them
+   - .k-prose--operational dense working text (admin, directories):
+                          smaller, snugger, lists over paragraphs
+   - .k-type-poster       the Public-derived poster treatment
+                          (Montserrat 800, uppercase, tight) — a theme
+                          or section opts in; never the default voice. */
+.k-prose { max-width: var(--measure-text); line-height: var(--leading-relaxed); }
+.k-prose p { margin: 0 0 var(--space-3); }
+.k-prose > p:first-of-type { font-size: var(--text-400); }
+.k-prose h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: var(--space-5) 0 var(--space-2); }
+.k-prose h3 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: var(--space-4) 0 var(--space-2); }
+.k-prose h2:first-child, .k-prose h3:first-child { margin-top: 0; }
+.k-prose ul, .k-prose ol { margin: 0 0 var(--space-3); padding-left: var(--space-4); }
+.k-prose li { margin-bottom: var(--space-1); }
+.k-prose--operational { max-width: none; line-height: var(--leading-snug); font-size: var(--text-200); }
+.k-prose--operational p { margin: 0 0 var(--space-2); }
+.k-prose--operational > p:first-of-type { font-size: var(--text-200); }
+.k-type-poster { font-family: var(--font-body); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: var(--leading-display); }
+
+/* Mobile type: section headings step down one size; body never does. */
+@media (max-width: 40rem) {
+  :root { --text-600: 1.75rem; --text-700: 2.25rem; }
+}

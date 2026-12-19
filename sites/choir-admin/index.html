@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Lakeshore Community Choir</title>
+<link rel="stylesheet" href="kit/tokens/tokens.css">
+<link rel="stylesheet" href="kit/tokens/base.css">
+<link rel="stylesheet" href="kit/tokens/themes/choir.css">
+<link rel="stylesheet" href="kit/components/admin-shell/component.css">
+<link rel="stylesheet" href="kit/components/announcement-bar/component.css">
+<link rel="stylesheet" href="kit/components/buttons-links/component.css">
+<link rel="stylesheet" href="kit/components/footer/component.css">
+<link rel="stylesheet" href="kit/components/header-nav/component.css">
+<link rel="stylesheet" href="kit/components/hero-panel/component.css">
+<link rel="stylesheet" href="kit/components/mobile-nav/component.css">
+<link rel="stylesheet" href="kit/components/programme-panels/component.css">
+<link rel="stylesheet" href="kit/components/section-shell/component.css">
+</head>
+<body>
+<div class="k-announce k-announce--demo" role="region" aria-label="Demonstration notice">
+  <p><strong data-edit-key="admin-demonstration-fictional-data">Demonstration — fictional data.</strong> This admin portal is a kit demonstration. Nothing here is a real account, and no action on this page changes anything outside your browser.</p>
+</div>
+<header class="k-header">
+  <div class="k-header__inner">
+    <a class="k-header__brand" href="index.html"><span data-edit-key="site-name">Lakeshore Community Choir</span> Admin</a>
+    <nav class="k-nav" aria-label="Primary"><ul class="k-nav__list"><li><a class="k-nav__link" href="index.html">Admin home</a></li><li><a class="k-nav__link" href="../lakeshore-choir/index.html">Public site</a></li><li><a class="k-nav__link" href="../lakeshore-choir/editor.html">Edit the public site</a></li></ul></nav>
+  </div>
+</header>
+<div class="k-mnav">
+  <button class="k-mnav__toggle" type="button" aria-expanded="false" aria-controls="k-mnav-panel" data-mnav-toggle><span data-edit-key="admin-text" aria-hidden="true">☰</span> Menu</button>
+  <nav class="k-mnav__panel" id="k-mnav-panel" aria-label="Mobile" data-open="false" hidden><ul><li><a class="k-mnav__link" href="index.html">Admin home</a></li><li><a class="k-mnav__link" href="../lakeshore-choir/index.html">Public site</a></li><li><a class="k-mnav__link" href="../lakeshore-choir/editor.html">Edit the public site</a></li></ul></nav>
+</div>
+<main>
+  <section class="k-hero">
+    <p data-edit-key="admin-signed-in-as-alex" class="k-hero__eyebrow">Signed in as Alex Rivera, Director (demonstration)</p>
+    <h1 data-edit-key="admin-title">Admin home</h1>
+    <p class="k-hero__lede" data-edit-key="admin-lede">Everything an administrator can do, grouped and searchable. Settings show their current state.</p>
+  </section>
+  <div class="k-admin">
+    <nav class="k-admin__rail" aria-label="Admin sections">
+      <h2 data-edit-key="admin-admin" class="k-admin__railtitle">Admin</h2>
+      <ul>
+        <li><a data-edit-key="admin-people-2" href="#people" aria-current="page">People</a></li>
+        <li><a data-edit-key="admin-events-2" href="#events">Events</a></li>
+        <li><a data-edit-key="admin-website-2" href="#website">Website</a></li>
+        <li><a data-edit-key="admin-system" href="#system">System</a></li>
+      </ul>
+    </nav>
+    <div class="k-admin__main">
+      <form class="k-admin__search" role="search">
+        <label data-edit-key="admin-find-in-admin" for="admin-q">Find in Admin</label>
+        <input id="admin-q" type="search" data-admin-search placeholder="Try “dues”, “sections”, or “schedule”">
+      </form>
+      <div class="k-admin__group" data-admin-group>
+        <h3 data-edit-key="admin-people">People</h3>
+        <div class="k-admin__cards">
+          <article class="k-admin__card" data-admin-card data-search="members roster singers join leave">
+            <h4><a data-edit-key="admin-members" class="k-link" href="#members">Members</a></h4>
+            <p data-edit-key="admin-64-singers-on-the">64 singers on the roster. 3 joined this term.</p>
+          </article>
+          <article class="k-admin__card" data-admin-card data-search="dues payments money owed treasurer">
+            <h4><a data-edit-key="admin-dues" class="k-link" href="#dues">Dues</a></h4>
+            <p data-edit-key="admin-58-of-64-members">58 of 64 members have paid this term's dues.</p>
+          </article>
+          <article class="k-admin__card" data-admin-card data-search="attendance rehearsal register">
+            <h4><a data-edit-key="admin-attendance" class="k-link" href="#attendance">Attendance</a></h4>
+            <p data-edit-key="admin-last-rehearsal-57-of">Last rehearsal: 57 of 64 present.</p>
+          </article>
+        </div>
+      </div>
+      <div class="k-admin__group" data-admin-group>
+        <h3 data-edit-key="admin-events">Events</h3>
+        <div class="k-admin__cards">
+          <article class="k-admin__card" data-admin-card data-search="schedule rehearsals concerts calendar">
+            <h4><a data-edit-key="admin-schedule" class="k-link" href="#schedule">Schedule</a></h4>
+            <p data-edit-key="admin-rehearsals-and-concerts-in">Rehearsals and concerts, in date order.</p>
+          </article>
+          <article class="k-admin__card" data-admin-card data-search="tickets box office sales">
+            <h4><a data-edit-key="admin-tickets" class="k-link" href="#tickets">Tickets</a></h4>
+            <p data-edit-key="admin-winter-concert-212-of">Winter concert: 212 of 300 seats sold.</p>
+          </article>
+        </div>
+      </div>
+      <div class="k-admin__group" data-admin-group>
+        <h3 data-edit-key="admin-website">Website</h3>
+        <div class="k-admin__cards">
+          <article class="k-admin__card" data-admin-card data-search="sections pages edit website content reorder hide">
+            <h4><a data-edit-key="admin-sections" class="k-link" href="../lakeshore-choir/editor.html">Sections</a></h4>
+            <p data-edit-key="admin-add-reorder-hide-and">Add, reorder, hide, and edit the public site's sections — opens the editing demonstration.</p>
+          </article>
+          <article class="k-admin__card k-admin__card--setting" data-admin-card data-search="sign ups open join form">
+            <h4 data-edit-key="admin-signups-open">Sign-ups open</h4>
+            <p data-edit-key="admin-open-the-join-form" class="k-admin__state">Open — the join form accepts singers</p>
+            <p><a data-edit-key="admin-change" class="k-link" href="#change">Change</a></p>
+          </article>
+          <article class="k-admin__card k-admin__card--setting" data-admin-card data-search="rehearsal night day time hall">
+            <h4 data-edit-key="admin-rehearsal-night">Rehearsal night</h4>
+            <p data-edit-key="admin-tuesdays-700-pm-lakeshore" class="k-admin__state">Tuesdays, 7:00 pm, Lakeshore Hall</p>
+            <p><a data-edit-key="admin-change-2" class="k-link" href="#change">Change</a></p>
+          </article>
+        </div>
+      </div>
+      <p data-edit-key="admin-no-tool-matches-that" class="k-admin__noresults" data-admin-noresults hidden>No tool matches that search. Try a shorter word, or browse the sections on the left.</p>
+    </div>
+  </div>
+</main>
+<footer class="k-footer">
+  <div class="k-footer__inner">
+    <div><h2 data-edit-key="footer-brand">Lakeshore Community Choir</h2><p data-edit-key="footer-line">The choir's administration area: members, dues, schedule, and the website's sections.</p></div>
+    <nav aria-label="Site"><h2 data-edit-key="admin-site">Site</h2><ul><li><a href="index.html">Admin home</a></li><li><a href="../lakeshore-choir/index.html">Public site</a></li><li><a href="../lakeshore-choir/editor.html">Edit the public site</a></li></ul></nav>
+    <nav aria-label="Legal"><h2 data-edit-key="admin-legal">Legal</h2><ul>
+      <li><a data-edit-key="admin-terms-of-service" href="legal-doc.html">Terms of Service</a></li>
+      <li><a data-edit-key="admin-privacy-policy" href="legal-doc.html">Privacy Policy</a></li>
+      <li><a data-edit-key="admin-legal-centre" href="legal-centre.html">Legal centre</a></li>
+    </ul></nav>
+  </div>
+  <p class="k-footer__legal">© <span data-edit-key="footer-year">2026</span> <span data-edit-key="footer-entity">Lakeshore Community Choir</span>. All rights reserved.</p>
+</footer>
+<script src="kit/components/admin-shell/component.js"></script>
+<script src="kit/components/mobile-nav/component.js"></script></body>
+</html>

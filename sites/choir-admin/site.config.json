@@ -1,0 +1,37 @@
+{
+  "audience": "The Lakeshore Community Choir's officers and administrators (demonstration)",
+  "components": [
+    "admin-shell",
+    "announcement-bar",
+    "footer",
+    "header-nav",
+    "hero-panel",
+    "mobile-nav"
+  ],
+  "contactEmail": "hello@lakeshorechoir.example",
+  "deployment": "netlify",
+  "editingTier": 1,
+  "legalEntity": "Lakeshore Community Choir",
+  "name": "Lakeshore Community Choir",
+  "navigation": [
+    {
+      "href": "index.html",
+      "label": "Admin home"
+    },
+    {
+      "href": "../lakeshore-choir/index.html",
+      "label": "Public site"
+    },
+    {
+      "href": "../lakeshore-choir/editor.html",
+      "label": "Edit the public site"
+    }
+  ],
+  "pages": [
+    "admin",
+    "404"
+  ],
+  "purpose": "The choir's administration area: members, dues, schedule, and the website's sections.",
+  "slug": "choir-admin",
+  "theme": "choir"
+}

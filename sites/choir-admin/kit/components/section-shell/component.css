@@ -1,0 +1,25 @@
+/* section-shell — page composition primitives (refinement Pass 2).
+   .k-section itself lives in programme-panels; this component adds the
+   two alternatives composition needs so a page is not a stack of
+   identical panels: the open section and the full-bleed band. */
+.k-section--open { max-width: var(--measure); margin: 0 auto var(--space-5); padding: var(--space-4) var(--space-3); }
+.k-section--open > h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-3); }
+.k-section--open p { line-height: var(--leading-body); max-width: var(--measure-text); }
+
+/* band — full-bleed, square edges (Public's bands run edge to edge).
+   A band is a register change, not a container substitute: content
+   inside still sits on the measure. */
+.k-band { margin: 0 0 var(--space-5); padding: var(--space-6) var(--space-3); background: var(--color-surface-muted); }
+.k-band__inner { max-width: var(--measure); margin: 0 auto; }
+.k-band h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-3); }
+.k-band p { line-height: var(--leading-body); max-width: var(--measure-text); }
+.k-band--accent-1 { background: var(--accent-1-bg); }
+.k-band--accent-2 { background: var(--accent-2-bg); }
+.k-band--accent-3 { background: var(--accent-3-bg); }
+.k-band--deep { background: var(--color-footer-bg); color: var(--color-footer-text); }
+.k-band--deep h2 { color: var(--color-footer-text); }
+.k-band--deep .k-link { color: var(--color-footer-link); }
+
+/* rhythm helpers — the space BETWEEN sections is a composition choice */
+.k-flow > * + * { margin-top: var(--space-5); }
+.k-flow--tight > * + * { margin-top: var(--space-4); }
