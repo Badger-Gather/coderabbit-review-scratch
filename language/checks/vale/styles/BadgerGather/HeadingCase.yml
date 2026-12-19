@@ -1,0 +1,14 @@
+extends: capitalization
+message: "Headings, labels, and buttons use sentence case (DEC-L2)."
+level: warning
+scope: heading
+match: $sentence
+exceptions:
+  - Badger Gather
+  - Badger Gather LLC
+  - Student Supporter
+  - Student Supporters
+  - Connect
+  - Public
+  - SPILL
+  - Badger SPILL

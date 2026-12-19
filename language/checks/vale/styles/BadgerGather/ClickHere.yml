@@ -1,0 +1,6 @@
+extends: existence
+message: "'%s' is not link text — the link must describe its destination (STYLE-GUIDE V6, WCAG 2.4.4)."
+level: warning
+ignorecase: true
+tokens:
+  - click here

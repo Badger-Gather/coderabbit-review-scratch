@@ -1,0 +1,12 @@
+extends: existence
+message: "'%s' is a marketing intensifier or empty emphasis — state the fact instead (STYLE-GUIDE V3/V8)."
+level: warning
+ignorecase: true
+tokens:
+  - seamless
+  - seamlessly
+  - effortless
+  - effortlessly
+  - world-class
+  - powerful
+  - successfully

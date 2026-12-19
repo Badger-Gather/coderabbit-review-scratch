@@ -1,0 +1,10 @@
+extends: existence
+message: "'%s' is filler — delete it (STYLE-GUIDE V8)."
+level: warning
+ignorecase: true
+tokens:
+  - please note
+  - in order to
+  - at this time
+  - a quick reminder
+  - just reaching out

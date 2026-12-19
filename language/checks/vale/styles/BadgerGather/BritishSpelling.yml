@@ -1,0 +1,13 @@
+extends: substitution
+message: "Use the en-US spelling '%s' (DEC-L6)."
+level: warning
+ignorecase: true
+swap:
+  organisation: organization
+  organisations: organizations
+  organise: organize
+  organised: organized
+  behaviour: behavior
+  centre: center
+  cancelled: canceled
+  enrolment: enrollment

@@ -1,0 +1,8 @@
+extends: existence
+message: "'%s' names an environment that does not exist — the registry's environments are test, demonstration, and production (DEC-L5)."
+level: warning
+ignorecase: true
+tokens:
+  - staging environment
+  - staging site
+  - staging server

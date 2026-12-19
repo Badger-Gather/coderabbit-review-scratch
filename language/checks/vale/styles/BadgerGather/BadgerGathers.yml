@@ -1,0 +1,6 @@
+extends: existence
+message: "'%s' is not the company's name — use 'Badger Gather' or 'Badger Gather LLC' (registry name.badger-gather)."
+level: warning
+ignorecase: false
+tokens:
+  - Badger Gathers

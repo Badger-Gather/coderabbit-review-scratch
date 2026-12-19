@@ -1,0 +1,6 @@
+extends: existence
+message: "Exclamation marks are not used in interface text (STYLE-GUIDE V8). Enthusiasm is carried by word choice, never by punctuation."
+level: suggestion
+ignorecase: false
+tokens:
+  - '!'
