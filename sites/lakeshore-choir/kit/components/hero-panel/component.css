@@ -1,0 +1,15 @@
+/* hero — page opening block. Text-led; an image, if any, is the page's
+   choice and sits in a section panel, never as background under text. */
+.k-hero { max-width: var(--measure); margin: 0 auto; padding: var(--space-7) var(--space-3) var(--space-6); }
+/* the eyebrow is a chip, as the products draw it: a tinted pill in an ink
+   edge. Sentence case (refinement Pass 3): uppercase labels are reserved
+   for a theme's display voice and for status words, not spent on every
+   section opening. The chip is optional — most sections open with their
+   heading alone. */
+.k-hero__eyebrow { display: inline-block; font: 700 var(--text-200)/1.3 var(--font-body); color: var(--color-text); background: var(--color-action-tint); border: var(--border-200) solid var(--color-edge); border-radius: var(--radius-pill); padding: var(--space-1) var(--space-3); margin: 0 0 var(--space-3); }
+.k-hero h1 { font: 700 var(--text-800)/var(--leading-display) var(--font-display); letter-spacing: -0.01em; color: var(--color-heading); margin: 0 0 var(--space-3); max-width: 22ch; }
+.k-hero__lede { font-size: var(--text-400); line-height: var(--leading-body); color: var(--color-text); max-width: var(--measure-text); margin: 0 0 var(--space-4); }
+.k-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+/* the accent hero is a CONTAINED panel (R6): tint, texture, ink edge, ledge —
+   not a band with a rule under it */
+.k-hero--accent { background-color: var(--accent-1-bg); background-image: var(--texture-page); background-size: var(--texture-page-size); background-position: var(--texture-page-pos); border: var(--border-card); border-radius: var(--radius-400); box-shadow: var(--shadow-100); padding: var(--space-6) var(--space-4); margin-top: var(--space-5); }

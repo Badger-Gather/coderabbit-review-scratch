@@ -1,0 +1,13 @@
+/* team-directory — people cards (refinement Pass 2). */
+.k-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-4); }
+.k-person { background: var(--color-surface); border: var(--border-card); border-radius: var(--radius-300); box-shadow: var(--shadow-100); padding: var(--space-card); }
+.k-person__avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3.5rem; height: 3.5rem; border-radius: 50%; margin-bottom: var(--space-3);
+  background: var(--color-action-tint); border: var(--border-200) solid var(--color-edge);
+  font: 700 var(--text-400)/1 var(--font-display); color: var(--color-heading);
+}
+.k-person h3 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-1); }
+.k-person__role { font-weight: 700; font-size: var(--text-200); color: var(--color-action); margin: 0 0 var(--space-2); }
+.k-person p { line-height: var(--leading-body); }
+img.k-person__avatar { object-fit: cover; }

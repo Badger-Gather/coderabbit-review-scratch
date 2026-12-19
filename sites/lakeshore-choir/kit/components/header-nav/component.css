@@ -1,0 +1,30 @@
+/* header-nav — site header with primary navigation. Sticky; must not
+   obscure keyboard focus (WCAG 2.4.11): pages add scroll-margin-top. */
+.k-header {
+  position: sticky; top: 0; z-index: 40;
+  /* Connect's liquid-glass bar: the paper ground at 72%, blurred */
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: var(--border-100) solid var(--color-border-strong);
+}
+.k-header__inner {
+  max-width: var(--measure); margin: 0 auto; padding: var(--space-2) var(--space-3);
+  display: flex; align-items: center; gap: var(--space-4);
+}
+.k-header__brand { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; color: var(--color-heading); font: 700 var(--text-500)/1.1 var(--font-display); min-height: var(--target-min); }
+.k-header__brand img { width: 32px; height: 32px; }
+.k-nav { margin-left: auto; }
+.k-nav__list { display: flex; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.k-nav__link {
+  display: inline-flex; align-items: center; min-height: var(--target-min);
+  padding: var(--space-1) var(--space-3); color: var(--color-text); text-decoration: none; font-weight: 600;
+  border-radius: var(--radius-pill);
+}
+.k-nav__link:hover { color: var(--color-action); text-decoration: underline; text-underline-offset: 3px; }
+/* the current place is FILLED, as in SPILL's portal nav — not underlined */
+.k-nav__link[aria-current="page"] { color: var(--color-text); background: var(--color-action-tint); box-shadow: inset 0 0 0 var(--border-200) var(--color-edge); }
+.k-nav__link:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.k-header__cta { margin-left: var(--space-2); }
+@media (max-width: 40rem) { .k-nav { display: none; } .k-header__cta { margin-left: auto; } }
+main, [id] { scroll-margin-top: 5rem; }

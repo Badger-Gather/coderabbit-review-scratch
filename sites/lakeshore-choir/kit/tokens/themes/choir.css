@@ -1,0 +1,22 @@
+/* Theme — a client organisation with its own identity, in the family.
+   The Lakeshore choir sings in Public's craft-nights lilac pair; the
+   family foundation (display voice, paper ground, ink edges, ledge)
+   is inherited from tokens.css untouched — a theme changes identity,
+   not character (CHARACTER.md R9). */
+:root {
+  --color-heading: var(--palette-craft-700);
+  --color-action: var(--palette-craft-700);
+  --color-action-hover: var(--palette-craft-700);
+  --color-action-tint: var(--palette-craft-100);
+  --color-link: var(--palette-craft-700);
+  --color-focus: var(--palette-craft-700);
+  --color-footer-bg: var(--palette-craft-700);
+  --color-footer-text: var(--palette-cream-50);
+  --color-footer-link: var(--palette-cream-50);
+  --accent-1: var(--palette-craft-700);
+  --accent-1-bg: var(--palette-craft-100);
+  --accent-2: var(--palette-peer-700);
+  --accent-2-bg: var(--palette-peer-100);
+  --accent-3: var(--palette-workshops-700);
+  --accent-3-bg: var(--palette-workshops-100);
+}

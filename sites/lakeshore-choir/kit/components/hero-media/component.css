@@ -1,0 +1,25 @@
+/* hero-media — image-led openings (refinement Pass 2).
+   Public's homepage leads with photography in circular crops beside the
+   words; SPILL leads with its mascot. Text never sits on an image. */
+.k-hero-media { max-width: var(--measure); margin: 0 auto; padding: var(--space-6) var(--space-3); display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--space-5); align-items: center; }
+/* variant blocks (the editing demonstration switches between them):
+   grid/band display must not defeat the hidden attribute */
+.k-hero-media[hidden], .k-hero-band[hidden] { display: none; }
+.k-hero-media h1 { font: 700 var(--text-800)/var(--leading-display) var(--font-display); letter-spacing: -0.01em; color: var(--color-heading); margin: 0 0 var(--space-3); }
+.k-hero-media__collage { position: relative; min-height: 20rem; }
+.k-hero-media__photo { position: absolute; border-radius: 50%; border: var(--border-200) solid var(--color-edge); box-shadow: var(--shadow-100); object-fit: cover; background: var(--color-surface); }
+.k-hero-media__photo--a { width: 62%; aspect-ratio: 1; left: 0; top: 6%; }
+.k-hero-media__photo--b { width: 44%; aspect-ratio: 1; right: 0; top: 0; }
+.k-hero-media__photo--c { width: 48%; aspect-ratio: 1; right: 8%; bottom: 0; }
+@media (max-width: 40rem) {
+  .k-hero-media { grid-template-columns: 1fr; padding-top: var(--space-5); }
+  .k-hero-media__collage { min-height: 15rem; }
+}
+
+/* band hero — a deep, square-edged opening band (Public's red header
+   band generalised). Display type does the work; one action only. */
+.k-hero-band { background: var(--color-footer-bg); color: var(--color-footer-text); padding: var(--space-7) var(--space-3) var(--space-6); margin-bottom: var(--space-5); }
+.k-hero-band__inner { max-width: var(--measure); margin: 0 auto; }
+.k-hero-band h1 { font: 700 var(--text-800)/var(--leading-display) var(--font-display); margin: 0 0 var(--space-3); max-width: 20ch; color: var(--color-footer-text); }
+.k-hero-band p { font-size: var(--text-400); line-height: var(--leading-body); max-width: var(--measure-text); }
+.k-hero-band .k-link { color: var(--color-footer-link); }

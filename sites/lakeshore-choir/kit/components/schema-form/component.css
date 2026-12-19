@@ -1,0 +1,23 @@
+/* form-field — Public's schema-driven form discipline: errors tied to
+   fields and announced, never colour alone, never a placeholder as label. */
+.k-form { max-width: var(--measure-text); }
+.k-field { margin-bottom: var(--space-4); }
+.k-field label { display: block; font-weight: 600; margin-bottom: var(--space-1); }
+.k-field__optional { font-weight: 400; color: var(--color-text-muted); }
+.k-field__hint { margin: 0 0 var(--space-1); color: var(--color-text-muted); font-size: var(--text-200); }
+.k-field input, .k-field textarea, .k-field select {
+  width: 100%; min-height: var(--target-min); padding: var(--space-2) var(--space-3);
+  font: inherit; color: var(--color-text); background: var(--color-surface);
+  border: var(--border-control); border-radius: var(--radius-200);
+}
+.k-field input:focus-visible, .k-field textarea:focus-visible, .k-field select:focus-visible {
+  outline: 3px solid var(--color-focus); outline-offset: 1px;
+}
+.k-field[data-invalid="true"] input, .k-field[data-invalid="true"] textarea { border-color: var(--color-error); }
+.k-field__error { margin: var(--space-1) 0 0; color: var(--color-error); font-weight: 600; }
+.k-form__summary {
+  border: var(--border-200) solid var(--color-error); background: var(--color-error-bg);
+  border-radius: var(--radius-300); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4);
+}
+.k-form__summary h2 { margin: 0 0 var(--space-2); font-size: var(--text-400); }
+.k-form__summary ul { margin: 0; padding-left: var(--space-4); }

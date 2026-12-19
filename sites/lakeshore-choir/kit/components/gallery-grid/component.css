@@ -1,0 +1,5 @@
+/* gallery-grid — captioned image set (refinement Pass 2). */
+.k-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-4); }
+.k-gallery__item { margin: 0; }
+.k-gallery__item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: var(--border-card); border-radius: var(--radius-300); box-shadow: var(--shadow-100); background: var(--color-surface-muted); }
+.k-gallery__item figcaption { font-size: var(--text-200); line-height: var(--leading-snug); color: var(--color-text-muted); padding-top: var(--space-2); }

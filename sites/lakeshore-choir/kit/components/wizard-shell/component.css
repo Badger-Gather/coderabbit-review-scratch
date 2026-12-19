@@ -1,0 +1,16 @@
+/* wizard-shell — the products' wizard pattern (Connect/SPILL guided
+   settings): one job per step, progress always visible, review before commit. */
+.k-wizard { border: var(--border-card); border-radius: var(--radius-300); background: var(--color-surface); padding: var(--space-4); box-shadow: var(--shadow-100); }
+.k-wizard__steps { display: flex; gap: var(--space-3); list-style: none; margin: 0 0 var(--space-4); padding: 0; counter-reset: wstep; flex-wrap: wrap; }
+.k-wizard__steps li { color: var(--color-text-muted); font-weight: 600; display: inline-flex; align-items: center; gap: var(--space-2); }
+.k-wizard__steps li::before {
+  counter-increment: wstep; content: counter(wstep);
+  width: var(--space-5); height: var(--space-5); border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  border: var(--border-200) solid var(--color-edge); background: var(--color-surface); color: var(--color-text);
+}
+.k-wizard__steps li[aria-current="step"] { color: var(--color-heading); }
+.k-wizard__steps li[aria-current="step"]::before { background: var(--color-action); border-color: var(--color-action); color: var(--color-on-action); }
+.k-wizard__panel h2 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin-top: 0; }
+.k-wizard__nav { display: flex; gap: var(--space-2); margin: var(--space-4) 0 0; flex-wrap: wrap; }

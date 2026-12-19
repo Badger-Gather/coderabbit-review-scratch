@@ -1,0 +1,43 @@
+<!-- event-list: a schedule grouped by day — Public's "Drop In This
+     Week" pattern. Each event is a row: time, name, place, and a
+     status pill that says what the reader can do (Drop in, Book,
+     Full). Today is marked in words. -->
+<section class="k-section" aria-labelledby="events-h">
+  <h2 id="events-h" data-edit-key="events-title">This week</h2>
+  <div class="k-events">
+    <div class="k-events__day">
+      <h3 class="k-events__date"><span class="k-events__dow">Tuesday</span> <span class="k-events__dom">9 December</span> <span class="k-events__today">Today</span></h3>
+      <ul class="k-events__list">
+        <li class="k-events__item">
+          <p class="k-events__time">7:00–8:30 pm</p>
+          <div class="k-events__what">
+            <p class="k-events__name"><a class="k-link" href="#e1">Event name</a></p>
+            <p class="k-events__place">The place, and the room</p>
+          </div>
+          <span class="k-events__status k-events__status--open">Drop in</span>
+        </li>
+        <li class="k-events__item">
+          <p class="k-events__time">8:00–9:00 pm</p>
+          <div class="k-events__what">
+            <p class="k-events__name"><a class="k-link" href="#e2">Second event</a></p>
+            <p class="k-events__place">The place, and the room</p>
+          </div>
+          <span class="k-events__status">Book ahead</span>
+        </li>
+      </ul>
+    </div>
+    <div class="k-events__day">
+      <h3 class="k-events__date"><span class="k-events__dow">Saturday</span> <span class="k-events__dom">13 December</span></h3>
+      <ul class="k-events__list">
+        <li class="k-events__item">
+          <p class="k-events__time">3:00–4:30 pm</p>
+          <div class="k-events__what">
+            <p class="k-events__name"><a class="k-link" href="#e3">Third event</a></p>
+            <p class="k-events__place">The place, and the room</p>
+          </div>
+          <span class="k-events__status k-events__status--full">Full</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

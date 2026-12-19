@@ -1,0 +1,37 @@
+/* product-card — Public's container rule: a real visible boundary
+   (panel edge + border), colour in the outline, never a flat tint alone. */
+.k-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--space-4); }
+.k-card {
+  background: var(--color-surface); border: var(--border-card);
+  border-radius: var(--radius-300); padding: var(--space-card); box-shadow: var(--shadow-100);
+}
+.k-card h3 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-2); }
+.k-card p { margin: 0 0 var(--space-2); line-height: var(--leading-body); }
+/* a programme's colour lives in the card's FULL outline and its tint fill —
+   never in a coloured bar (Nicholas's ruling; CHARACTER.md R5) */
+.k-card--accent-1 { border-color: var(--accent-1); background: var(--accent-1-bg); }
+.k-card--accent-2 { border-color: var(--accent-2); background: var(--accent-2-bg); }
+.k-card--accent-3 { border-color: var(--accent-3); background: var(--accent-3-bg); }
+.k-card--accent-1 h3 { color: var(--accent-1); }
+.k-card--accent-2 h3 { color: var(--accent-2); }
+.k-card--accent-3 h3 { color: var(--accent-3); }
+
+/* panel — the contained section block (Public's container rule: a real
+   visible boundary; a background tint alone is not a container). */
+.k-panel {
+  background: var(--color-surface); border: var(--border-card);
+  border-radius: var(--radius-400); padding: var(--space-5) var(--space-4); box-shadow: var(--shadow-100);
+}
+.k-panel h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-3); }
+.k-panel p { line-height: var(--leading-body); max-width: var(--measure-text); }
+.k-panel--muted { background: var(--color-surface-muted); }
+
+/* section — the page-level container the templates assemble pages from:
+   a panel, centred on the measure, with space between sections. */
+.k-section {
+  max-width: var(--measure); margin: 0 auto var(--space-5);
+  background: var(--color-surface); border: var(--border-card);
+  border-radius: var(--radius-400); padding: var(--space-5) var(--space-4); box-shadow: var(--shadow-100);
+}
+.k-section > h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-3); }
+.k-section--muted { background: var(--color-surface-muted); }

@@ -1,0 +1,21 @@
+<!-- faq-section: the accordion, given a section home — a heading, one
+     line of orientation, and the questions. The accordion component
+     does the expanding; this wrapper does the composing. -->
+<section class="k-section" aria-labelledby="faq-h">
+  <h2 id="faq-h" data-edit-key="faq-title">Questions, answered</h2>
+  <p class="k-faq__intro" data-edit-key="faq-intro">The questions new readers ask most. Anything else, contact us — the route is at the foot of the page.</p>
+  <div class="k-accordion">
+    <h3 class="k-accordion__item">
+      <button class="k-accordion__btn" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">First question, in the asker's words?</button>
+    </h3>
+    <div class="k-accordion__panel" id="faq-1" role="region" aria-labelledby="faq-1-btn" hidden>
+      <p>The answer, in two or three sentences. Facts, limits, and the next step where there is one.</p>
+    </div>
+    <h3 class="k-accordion__item">
+      <button class="k-accordion__btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">Second question, in the asker's words?</button>
+    </h3>
+    <div class="k-accordion__panel" id="faq-2" role="region" aria-labelledby="faq-2-btn" hidden>
+      <p>The answer, in two or three sentences. Facts, limits, and the next step where there is one.</p>
+    </div>
+  </div>
+</section>
