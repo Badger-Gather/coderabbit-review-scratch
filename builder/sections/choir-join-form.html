@@ -1,0 +1,62 @@
+<section class="k-section" aria-labelledby="choir-join-h">
+  <h2 id="choir-join-h" data-edit-key="choir-join-title">Join the choir</h2>
+  <p data-edit-key="choir-join-intro">Three short steps. The form asks for what the choir needs to place you in a section and contact you — nothing else. This is a demonstration form: it does not send anything.</p>
+  <p><button data-edit-key="choir-join-form-start-wizard-join-the" class="k-btn" type="button" data-wizard-open="join-wizard">Start Wizard: Join the Choir</button></p>
+
+  <div class="k-wizard" id="join-wizard" hidden>
+    <ol class="k-wizard__steps" aria-label="Progress">
+      <li data-edit-key="choir-join-form-about-you-2" aria-current="step">About you</li>
+      <li data-edit-key="choir-join-form-your-voice-2">Your voice</li>
+      <li data-edit-key="choir-join-form-review-2">Review</li>
+    </ol>
+
+    <section class="k-wizard__panel" data-step="1" aria-label="Step 1 of 3: About you">
+      <h3 data-edit-key="choir-join-form-about-you">About you</h3>
+      <form class="k-form">
+        <div class="k-field">
+          <label data-edit-key="choir-join-form-full-name" for="j-name">Full name</label>
+          <input id="j-name" name="name" type="text" autocomplete="name">
+        </div>
+        <div class="k-field">
+          <label data-edit-key="choir-join-form-email-address" for="j-email">Email address</label>
+          <p data-edit-key="choir-join-form-jordan-confirms-your-place" class="k-field__hint" id="j-email-hint">Jordan confirms your place by email.</p>
+          <input id="j-email" name="email" type="email" autocomplete="email" aria-describedby="j-email-hint">
+        </div>
+      </form>
+    </section>
+    <section class="k-wizard__panel" data-step="2" aria-label="Step 2 of 3: Your voice" hidden>
+      <h3 data-edit-key="choir-join-form-your-voice">Your voice</h3>
+      <form class="k-form">
+        <div class="k-field">
+          <label data-edit-key="choir-join-form-voice-part" for="j-part">Voice part</label>
+          <select id="j-part" name="part">
+            <option data-edit-key="choir-join-form-not-sure">Not sure</option>
+            <option data-edit-key="choir-join-form-soprano">Soprano</option>
+            <option data-edit-key="choir-join-form-alto">Alto</option>
+            <option data-edit-key="choir-join-form-tenor">Tenor</option>
+            <option data-edit-key="choir-join-form-bass">Bass</option>
+          </select>
+          <p data-edit-key="choir-join-form-not-sure-is-a" class="k-field__hint">"Not sure" is a complete answer — the Director helps you find your section.</p>
+        </div>
+        <div class="k-field">
+          <label for="j-dues">Dues waiver <span data-edit-key="choir-join-form-optional" class="k-field__optional">(optional)</span></label>
+          <select id="j-dues" name="dues">
+            <option data-edit-key="choir-join-form-i-will-pay-the">I will pay the $25 term dues</option>
+            <option data-edit-key="choir-join-form-please-waive-my-dues">Please waive my dues</option>
+          </select>
+          <p data-edit-key="choir-join-form-waivers-are-granted-on" class="k-field__hint">Waivers are granted on asking. No reason is needed and none is recorded.</p>
+        </div>
+      </form>
+    </section>
+    <section class="k-wizard__panel" data-step="3" aria-label="Step 3 of 3: Review" hidden>
+      <h3 data-edit-key="choir-join-form-review">Review</h3>
+      <p data-edit-key="choir-join-form-check-the-two-steps">Check the two steps. On a live site, finishing sends your registration to the Membership Coordinator, who confirms your place by email within a week. On this demonstration site, finishing sends nothing.</p>
+    </section>
+
+    <p class="k-wizard__nav">
+      <button data-edit-key="choir-join-form-back" class="k-btn k-btn--quiet" type="button" data-wizard-back disabled>Back</button>
+      <button data-edit-key="choir-join-form-continue" class="k-btn" type="button" data-wizard-next>Continue</button>
+      <button data-edit-key="choir-join-form-confirm-and-finish" class="k-btn" type="button" data-wizard-finish hidden>Confirm and finish</button>
+    </p>
+  </div>
+</section>

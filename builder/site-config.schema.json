@@ -1,0 +1,393 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Badger Gather kit — site configuration (facts only, never secrets)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "slug",
+    "purpose",
+    "audience",
+    "theme",
+    "pages",
+    "navigation",
+    "components",
+    "editingTier",
+    "deployment"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legalEntity": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audience": {
+      "type": "string",
+      "minLength": 1
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "corporate",
+        "choir",
+        "spill",
+        "public",
+        "connect",
+        "harbour",
+        "union",
+        "none"
+      ]
+    },
+    "brandColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "pageThemes": {
+      "type": "object"
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "home",
+          "product",
+          "info",
+          "plans",
+          "form",
+          "confidential-form",
+          "billing",
+          "legal-centre",
+          "legal-doc",
+          "about",
+          "contact",
+          "404",
+          "admin",
+          "signin",
+          "directory",
+          "events",
+          "member-home"
+        ]
+      }
+    },
+    "images": {
+      "type": "object"
+    },
+    "copy": {
+      "type": "object"
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "role",
+          "line"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "line": {
+            "type": "string",
+            "minLength": 1
+          },
+          "email": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "accent": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3
+            ]
+          },
+          "photo": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "when"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "when": {
+            "type": "string",
+            "minLength": 1
+          },
+          "day": {
+            "type": "string"
+          },
+          "where": {
+            "type": "string"
+          },
+          "line": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "forms": {
+      "type": "object"
+    },
+    "funder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "url"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "logo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "orgName": {
+          "type": "string"
+        },
+        "orgUrl": {
+          "type": "string"
+        }
+      }
+    },
+    "memberHome": {
+      "type": "object"
+    },
+    "adminGroups": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "sectionPages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "title",
+          "sections"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+\\.html$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "announce": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "corporate",
+              "choir",
+              "spill",
+              "public",
+              "connect",
+              "harbour",
+              "union",
+              "none"
+            ]
+          },
+          "sections": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            }
+          }
+        }
+      }
+    },
+    "navigation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "href"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "href": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "accordion",
+          "admin-shell",
+          "announcement-bar",
+          "buttons-links",
+          "colour-foundations",
+          "comparison",
+          "cta-band",
+          "dialog",
+          "document-centre",
+          "empty-state",
+          "error-reference",
+          "event-list",
+          "exhibit-board",
+          "faq-section",
+          "footer",
+          "gallery-grid",
+          "header-nav",
+          "hero-field",
+          "hero-media",
+          "hero-panel",
+          "mobile-nav",
+          "motion-feedback",
+          "motion-overlay",
+          "plans-panel",
+          "process-steps",
+          "product-demo",
+          "programme-panels",
+          "read-state",
+          "resource-collection",
+          "safety-exit",
+          "schema-form",
+          "sealed-panel",
+          "section-editorial",
+          "section-shell",
+          "section-split",
+          "segmented-control",
+          "shot-frame",
+          "showcase-tabs",
+          "stats-band",
+          "sub-nav",
+          "team-directory",
+          "toast-status",
+          "type-foundations",
+          "wizard-shell"
+        ]
+      }
+    },
+    "editingTier": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ]
+    },
+    "auth": {
+      "type": "string",
+      "enum": [
+        "none",
+        "pattern-reference",
+        "signin-page"
+      ]
+    },
+    "integrations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "adminFeatures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "accessibilityTarget": {
+      "type": "string",
+      "enum": [
+        "WCAG 2.2 AA"
+      ]
+    },
+    "deployment": {
+      "type": "string",
+      "enum": [
+        "netlify"
+      ]
+    },
+    "contactEmail": {
+      "type": "string",
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    },
+    "homeCards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "line"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "line": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
