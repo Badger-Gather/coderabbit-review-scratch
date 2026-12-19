@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your documents — Badger Gather</title>
+<link rel="stylesheet" href="kit/tokens/tokens.css">
+<link rel="stylesheet" href="kit/tokens/base.css">
+<link rel="stylesheet" href="kit/tokens/themes/corporate.css">
+<link rel="stylesheet" href="kit/components/accordion/component.css">
+<link rel="stylesheet" href="kit/components/buttons-links/component.css">
+<link rel="stylesheet" href="kit/components/comparison/component.css">
+<link rel="stylesheet" href="kit/components/cta-band/component.css">
+<link rel="stylesheet" href="kit/components/exhibit-board/component.css">
+<link rel="stylesheet" href="kit/components/faq-section/component.css">
+<link rel="stylesheet" href="kit/components/footer/component.css">
+<link rel="stylesheet" href="kit/components/header-nav/component.css">
+<link rel="stylesheet" href="kit/components/hero-field/component.css">
+<link rel="stylesheet" href="kit/components/mobile-nav/component.css">
+<link rel="stylesheet" href="kit/components/plans-panel/component.css">
+<link rel="stylesheet" href="kit/components/process-steps/component.css">
+<link rel="stylesheet" href="kit/components/programme-panels/component.css">
+<link rel="stylesheet" href="kit/components/schema-form/component.css">
+<link rel="stylesheet" href="kit/components/section-editorial/component.css">
+<link rel="stylesheet" href="kit/components/section-shell/component.css">
+<link rel="stylesheet" href="kit/components/shot-frame/component.css">
+<link rel="stylesheet" href="kit/components/showcase-tabs/component.css">
+<link rel="stylesheet" href="kit/components/wizard-shell/component.css">
+</head>
+<body>
+<header class="k-header">
+  <div class="k-header__inner">
+    <a class="k-header__brand" href="index.html"><span data-edit-key="site-name">Badger Gather</span></a>
+    <nav class="k-nav" aria-label="Primary"><ul class="k-nav__list"><li><a class="k-nav__link" href="products.html">Products</a></li><li><a class="k-nav__link" href="plans.html">Plans</a></li><li><a class="k-nav__link" href="about.html">About</a></li><li><a class="k-nav__link" href="contact.html">Contact</a></li><li><a class="k-nav__link" href="billing.html">Pay an invoice</a></li><li><a class="k-nav__link" href="form.html">Register interest</a></li></ul></nav>
+  </div>
+</header>
+<div class="k-mnav">
+  <button class="k-mnav__toggle" type="button" aria-expanded="false" aria-controls="k-mnav-panel" data-mnav-toggle><span data-edit-key="sections-page-text" aria-hidden="true">☰</span> Menu</button>
+  <nav class="k-mnav__panel" id="k-mnav-panel" aria-label="Mobile" data-open="false" hidden><ul><li><a class="k-mnav__link" href="products.html">Products</a></li><li><a class="k-mnav__link" href="plans.html">Plans</a></li><li><a class="k-mnav__link" href="about.html">About</a></li><li><a class="k-mnav__link" href="contact.html">Contact</a></li><li><a class="k-mnav__link" href="billing.html">Pay an invoice</a></li><li><a class="k-mnav__link" href="form.html">Register interest</a></li></ul></nav>
+</div>
+<main>
+<div data-k-section="gather-docs-page">
+<!-- gather-docs-page: the customer document center. A signed-in
+     customer sees and downloads what belongs to their organization:
+     the agreement, the subscription confirmation, the quote, every
+     invoice, and the policies that apply to them. The list and every
+     download come from the backend (documents-access /
+     documents-download), resolved against that one customer — this
+     page holds no document and no list of its own. Sign-in here is
+     the mock verification (customer ID + billing email) until
+     production sign-in is wired; the DOCS_LIVE flag
+     (forms.documents.live in site.config.json) governs the
+     not-live line below. -->
+<section class="k-section" aria-labelledby="gather-docs-page-h">
+  <h1 id="gather-docs-page-h" data-edit-key="gather-docs-page-title">Your documents</h1>
+  <p data-edit-key="gather-docs-page-lede">Everything that belongs to your organization, in one place: your agreement, your subscription confirmation and quote, your invoices, and the policies that apply to your products. Enter your customer ID and the billing email your documents were sent to.</p>
+  <form class="k-form" id="docs-signin-form">
+    <div class="k-field">
+      <label for="d-customer" data-edit-key="gather-docs-page-customer-label">Customer ID</label>
+      <p class="k-field__hint" id="d-customer-hint" data-edit-key="gather-docs-page-customer-hint">On your subscription confirmation, in the form badger-supports.</p>
+      <input id="d-customer" name="customer" type="text" autocomplete="off" aria-describedby="d-customer-hint">
+    </div>
+    <div class="k-field">
+      <label for="d-email" data-edit-key="gather-docs-page-email-label">Billing email</label>
+      <input id="d-email" name="email" type="email" autocomplete="email">
+    </div>
+    <p><button class="k-btn" type="submit" data-edit-key="gather-docs-page-submit">See your documents</button></p>
+  </form>
+  <div id="docs-notfound" tabindex="-1" hidden>
+    <h2 data-edit-key="gather-docs-page-notfound-title">We could not find that customer</h2>
+    <p data-edit-key="gather-docs-page-notfound-body">Check the customer ID and the billing email, and try again. The two are checked together, so either one being wrong gives this message.</p>
+  </div>
+  <p id="docs-error" hidden data-edit-key="gather-docs-page-error">Something went wrong. Try again in a moment.</p>
+  <p id="docs-not-live" data-edit-key="gather-docs-page-not-live">Document access is not live yet. This page runs on demonstration data, and the sign-in is a demonstration.</p>
+  <div hidden id="docs-words">
+    <span data-edit-key="gather-docs-page-download">Download</span>
+    <span data-edit-key="gather-docs-page-pay">Pay</span>
+    <span data-edit-key="gather-docs-page-status-open">Open</span>
+    <span data-edit-key="gather-docs-page-status-paid">Paid</span>
+  </div>
+  <div id="docs-home" hidden>
+    <h2><span data-edit-key="gather-docs-page-for">Documents for</span> <span data-docs-customer></span></h2>
+    <h3 data-edit-key="gather-docs-page-agreement-title">Agreement and quote</h3>
+    <ul data-docs-documents></ul>
+    <h3 data-edit-key="gather-docs-page-invoices-title">Invoices</h3>
+    <ul data-docs-invoices></ul>
+    <h3 data-edit-key="gather-docs-page-policies-title">Policies that apply to you</h3>
+    <ul data-docs-policies></ul>
+    <p><button class="k-btn k-btn--quiet" type="button" id="docs-signout" data-edit-key="gather-docs-page-sign-out">Sign out</button></p>
+  </div>
+</section>
+
+</div></main>
+<footer class="k-footer">
+  <div class="k-footer__inner">
+    <div><h2 data-edit-key="footer-brand">Badger Gather</h2><p data-edit-key="footer-line">Websites and member systems, run by your officers.</p></div>
+    <nav aria-label="Site"><h2 data-edit-key="sections-page-site">Site</h2><ul><li><a href="products.html">Products</a></li><li><a href="plans.html">Plans</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="billing.html">Pay an invoice</a></li><li><a href="form.html">Register interest</a></li></ul></nav>
+    <nav aria-label="Legal"><h2 data-edit-key="sections-page-legal">Legal</h2><ul>
+      <li><a data-edit-key="sections-page-terms-of-service" href="terms.html">Terms of Service</a></li>
+      <li><a data-edit-key="sections-page-privacy-policy" href="privacy.html">Privacy Policy</a></li>
+      <li><a data-edit-key="sections-page-legal-centre" href="legal-centre.html">Legal centre</a></li>
+    </ul></nav>
+  </div>
+  <p class="k-footer__legal">© <span data-edit-key="footer-year">2026</span> <span data-edit-key="footer-entity">Badger Gather LLC</span>. All rights reserved.</p>
+</footer>
+<script src="kit/components/accordion/component.js"></script>
+<script src="kit/components/faq-section/component.js"></script>
+<script src="kit/components/mobile-nav/component.js"></script>
+<script src="kit/components/showcase-tabs/component.js"></script>
+<script src="kit/components/wizard-shell/component.js"></script>
+<script src="documents.js"></script></body>
+</html>

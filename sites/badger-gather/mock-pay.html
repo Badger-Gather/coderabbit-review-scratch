@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock payment page — Badger Gather</title>
+<link rel="stylesheet" href="kit/tokens/tokens.css">
+<link rel="stylesheet" href="kit/tokens/base.css">
+<link rel="stylesheet" href="kit/tokens/themes/corporate.css">
+<link rel="stylesheet" href="kit/components/buttons-links/component.css">
+<link rel="stylesheet" href="kit/components/footer/component.css">
+<link rel="stylesheet" href="kit/components/header-nav/component.css">
+<link rel="stylesheet" href="kit/components/section-shell/component.css">
+</head>
+<body>
+<header class="k-header">
+  <div class="k-header__inner">
+    <a class="k-header__brand" href="index.html"><span data-edit-key="site-name">Badger Gather</span></a>
+  </div>
+</header>
+<main>
+<section class="k-section" aria-labelledby="mock-pay-h">
+  <!-- mock-pay: the stand-in for the payment provider's hosted page,
+       served only while payments run on the mock adapter. It is honest
+       about what it is, carries no card fields, and its one button runs
+       a simulated payment through the real webhook pipeline. When the
+       real adapter is live, payers land on the provider's page instead
+       and this page is never linked. -->
+  <h1 id="mock-pay-h" data-edit-key="mock-pay-title">Mock payment page</h1>
+  <p data-edit-key="mock-pay-notice">This page stands in for the payment provider's secure page. No real payment is taken here, and no card details are asked for.</p>
+  <p id="mock-pay-summary"><span data-edit-key="mock-pay-for">Invoice</span> <span data-mock-number></span> · <span data-mock-customer></span> · <span data-edit-key="mock-pay-total-label">Total due</span> <span data-mock-total></span></p>
+  <p><button class="k-btn" type="button" id="mock-pay-simulate" data-edit-key="mock-pay-simulate">Simulate payment</button></p>
+  <p id="mock-pay-done" tabindex="-1" hidden data-edit-key="mock-pay-done">Payment simulated. This invoice is now recorded as paid — look it up again on the pay page and it will say so.</p>
+  <p id="mock-pay-missing" hidden data-edit-key="mock-pay-missing">That payment link is not valid. Start again from the pay page.</p>
+  <p><a href="billing.html" data-edit-key="mock-pay-back">Back to Pay an invoice</a></p>
+</section>
+</main>
+<footer class="k-footer">
+  <p class="k-footer__legal">© <span data-edit-key="footer-year">2026</span> <span data-edit-key="footer-entity">Badger Gather LLC</span>. All rights reserved.</p>
+</footer>
+<script src="mock-pay.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay an invoice — Badger Gather</title>
+<link rel="stylesheet" href="kit/tokens/tokens.css">
+<link rel="stylesheet" href="kit/tokens/base.css">
+<link rel="stylesheet" href="kit/tokens/themes/corporate.css">
+<link rel="stylesheet" href="kit/components/accordion/component.css">
+<link rel="stylesheet" href="kit/components/buttons-links/component.css">
+<link rel="stylesheet" href="kit/components/comparison/component.css">
+<link rel="stylesheet" href="kit/components/cta-band/component.css">
+<link rel="stylesheet" href="kit/components/exhibit-board/component.css">
+<link rel="stylesheet" href="kit/components/faq-section/component.css">
+<link rel="stylesheet" href="kit/components/footer/component.css">
+<link rel="stylesheet" href="kit/components/header-nav/component.css">
+<link rel="stylesheet" href="kit/components/hero-field/component.css">
+<link rel="stylesheet" href="kit/components/mobile-nav/component.css">
+<link rel="stylesheet" href="kit/components/plans-panel/component.css">
+<link rel="stylesheet" href="kit/components/process-steps/component.css">
+<link rel="stylesheet" href="kit/components/programme-panels/component.css">
+<link rel="stylesheet" href="kit/components/schema-form/component.css">
+<link rel="stylesheet" href="kit/components/section-editorial/component.css">
+<link rel="stylesheet" href="kit/components/section-shell/component.css">
+<link rel="stylesheet" href="kit/components/shot-frame/component.css">
+<link rel="stylesheet" href="kit/components/showcase-tabs/component.css">
+<link rel="stylesheet" href="kit/components/wizard-shell/component.css">
+</head>
+<body>
+<header class="k-header">
+  <div class="k-header__inner">
+    <a class="k-header__brand" href="index.html"><span data-edit-key="site-name">Badger Gather</span></a>
+    <nav class="k-nav" aria-label="Primary"><ul class="k-nav__list"><li><a class="k-nav__link" href="products.html">Products</a></li><li><a class="k-nav__link" href="plans.html">Plans</a></li><li><a class="k-nav__link" href="about.html">About</a></li><li><a class="k-nav__link" href="contact.html">Contact</a></li><li><a class="k-nav__link" href="billing.html">Pay an invoice</a></li><li><a class="k-nav__link" href="form.html">Register interest</a></li></ul></nav>
+  </div>
+</header>
+<div class="k-mnav">
+  <button class="k-mnav__toggle" type="button" aria-expanded="false" aria-controls="k-mnav-panel" data-mnav-toggle><span data-edit-key="sections-page-text" aria-hidden="true">☰</span> Menu</button>
+  <nav class="k-mnav__panel" id="k-mnav-panel" aria-label="Mobile" data-open="false" hidden><ul><li><a class="k-mnav__link" href="products.html">Products</a></li><li><a class="k-mnav__link" href="plans.html">Plans</a></li><li><a class="k-mnav__link" href="about.html">About</a></li><li><a class="k-mnav__link" href="contact.html">Contact</a></li><li><a class="k-mnav__link" href="billing.html">Pay an invoice</a></li><li><a class="k-mnav__link" href="form.html">Register interest</a></li></ul></nav>
+</div>
+<main>
+<div data-k-section="gather-pay-page">
+<!-- gather-pay-page: paying an invoice. Clarity and trust first: what
+     you need, where the amount comes from, where payment happens.
+     There are no card fields on this page and never will be — card
+     numbers never pass through this website. States follow the kit's
+     pay patterns (language/patterns/): locate, verify, hand off to
+     the provider's page; already-paid and not-found stop the flow
+     with a stated reason. -->
+<section class="k-section" aria-labelledby="gather-pay-page-h">
+  <h1 id="gather-pay-page-h" data-edit-key="gather-pay-page-title">Pay an invoice</h1>
+  <p data-edit-key="gather-pay-page-lede">Enter your invoice number and the billing email the invoice was sent to. We show you the invoice — the amount comes from the invoice itself — and payment then happens on the payment provider's secure page.</p>
+  <form class="k-form" id="pay-lookup-form">
+    <div class="k-field">
+      <label for="p-invoice" data-edit-key="gather-pay-page-invoice-label">Invoice number</label>
+      <p class="k-field__hint" id="p-invoice-hint" data-edit-key="gather-pay-page-invoice-hint">On the invoice we sent you, in the form BG-2026-0001.</p>
+      <input id="p-invoice" name="invoice" type="text" autocomplete="off" aria-describedby="p-invoice-hint">
+    </div>
+    <div class="k-field">
+      <label for="p-email" data-edit-key="gather-pay-page-email-label">Billing email</label>
+      <input id="p-email" name="email" type="email" autocomplete="email">
+    </div>
+    <p><button class="k-btn" type="submit" data-edit-key="gather-pay-page-submit">Find invoice</button></p>
+  </form>
+  <div id="pay-found" tabindex="-1" hidden>
+    <h2 data-edit-key="gather-pay-page-found-title">Invoice found</h2>
+    <p><span data-edit-key="gather-pay-page-found-for">Invoice for</span> <span data-pay-customer></span> · <span data-pay-number></span> · <span data-edit-key="gather-pay-page-due-label">Due</span> <span data-pay-due></span></p>
+    <ul data-pay-lines></ul>
+    <p><span data-edit-key="gather-pay-page-total-label">Total due</span>: <span data-pay-total></span></p>
+    <p><a class="k-btn" href="#" data-pay-continue data-edit-key="gather-pay-page-continue">Continue to secure payment</a></p>
+  </div>
+  <div id="pay-paid" tabindex="-1" hidden>
+    <h2 data-edit-key="gather-pay-page-paid-title">This invoice has already been paid</h2>
+    <p data-edit-key="gather-pay-page-paid-body">No payment is due. If you believe this is wrong, contact us at the billing address on the contact page.</p>
+  </div>
+  <div id="pay-notfound" tabindex="-1" hidden>
+    <h2 data-edit-key="gather-pay-page-notfound-title">We could not find that invoice</h2>
+    <p data-edit-key="gather-pay-page-notfound-body">Check the invoice number and the billing email the invoice was sent to, and try again. The two are checked together, so either one being wrong gives this message.</p>
+  </div>
+  <p id="pay-error" hidden data-edit-key="gather-pay-page-error">Something went wrong looking that up. Try again in a moment.</p>
+  <p id="pay-not-live" data-edit-key="gather-pay-page-demo">Payments are not live yet. This page runs on demonstration data, and no payment is taken.</p>
+  <p data-edit-key="gather-pay-page-trust">Card numbers never pass through this website. If an invoice has already been paid, this page says so and stops — an invoice cannot be paid twice.</p>
+  <p><a href="documents.html" data-edit-key="gather-pay-page-documents-link">Your documents — your agreement, invoices, and policies</a></p>
+</section>
+
+</div></main>
+<footer class="k-footer">
+  <div class="k-footer__inner">
+    <div><h2 data-edit-key="footer-brand">Badger Gather</h2><p data-edit-key="footer-line">Websites and member systems, run by your officers.</p></div>
+    <nav aria-label="Site"><h2 data-edit-key="sections-page-site">Site</h2><ul><li><a href="products.html">Products</a></li><li><a href="plans.html">Plans</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="billing.html">Pay an invoice</a></li><li><a href="form.html">Register interest</a></li></ul></nav>
+    <nav aria-label="Legal"><h2 data-edit-key="sections-page-legal">Legal</h2><ul>
+      <li><a data-edit-key="sections-page-terms-of-service" href="terms.html">Terms of Service</a></li>
+      <li><a data-edit-key="sections-page-privacy-policy" href="privacy.html">Privacy Policy</a></li>
+      <li><a data-edit-key="sections-page-legal-centre" href="legal-centre.html">Legal centre</a></li>
+    </ul></nav>
+  </div>
+  <p class="k-footer__legal">© <span data-edit-key="footer-year">2026</span> <span data-edit-key="footer-entity">Badger Gather LLC</span>. All rights reserved.</p>
+</footer>
+<script src="kit/components/accordion/component.js"></script>
+<script src="kit/components/faq-section/component.js"></script>
+<script src="kit/components/mobile-nav/component.js"></script>
+<script src="kit/components/showcase-tabs/component.js"></script>
+<script src="kit/components/wizard-shell/component.js"></script>
+<script src="billing.js"></script></body>
+</html>

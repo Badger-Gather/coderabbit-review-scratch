@@ -1,0 +1,15 @@
+# Netlify configuration for the Badger Gather site. The static site is
+# unchanged; this file adds the function directory for the backend
+# (invoice lookup, webhook, register interest, document center — see
+# BACKEND.md).
+# NOTE: functions only deploy when the deploy carries them — the current
+# API zip deploy does not; BACKEND.md records the deploy-method change
+# required before the backend can go live. Nothing here affects the
+# live site until a deploy is approved and made with functions included.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # The document store's PDFs are read from disk by the download
+  # function; they are not code, so the bundler must be told to carry
+  # them into the function package.
+  included_files = ["netlify/functions/_lib/docstore/**"]

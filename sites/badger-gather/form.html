@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register interest — Badger Gather</title>
+<link rel="stylesheet" href="kit/tokens/tokens.css">
+<link rel="stylesheet" href="kit/tokens/base.css">
+<link rel="stylesheet" href="kit/tokens/themes/corporate.css">
+<link rel="stylesheet" href="kit/components/accordion/component.css">
+<link rel="stylesheet" href="kit/components/buttons-links/component.css">
+<link rel="stylesheet" href="kit/components/comparison/component.css">
+<link rel="stylesheet" href="kit/components/cta-band/component.css">
+<link rel="stylesheet" href="kit/components/exhibit-board/component.css">
+<link rel="stylesheet" href="kit/components/faq-section/component.css">
+<link rel="stylesheet" href="kit/components/footer/component.css">
+<link rel="stylesheet" href="kit/components/header-nav/component.css">
+<link rel="stylesheet" href="kit/components/hero-field/component.css">
+<link rel="stylesheet" href="kit/components/mobile-nav/component.css">
+<link rel="stylesheet" href="kit/components/plans-panel/component.css">
+<link rel="stylesheet" href="kit/components/process-steps/component.css">
+<link rel="stylesheet" href="kit/components/programme-panels/component.css">
+<link rel="stylesheet" href="kit/components/schema-form/component.css">
+<link rel="stylesheet" href="kit/components/section-editorial/component.css">
+<link rel="stylesheet" href="kit/components/section-shell/component.css">
+<link rel="stylesheet" href="kit/components/shot-frame/component.css">
+<link rel="stylesheet" href="kit/components/showcase-tabs/component.css">
+<link rel="stylesheet" href="kit/components/wizard-shell/component.css">
+</head>
+<body>
+<header class="k-header">
+  <div class="k-header__inner">
+    <a class="k-header__brand" href="index.html"><span data-edit-key="site-name">Badger Gather</span></a>
+    <nav class="k-nav" aria-label="Primary"><ul class="k-nav__list"><li><a class="k-nav__link" href="products.html">Products</a></li><li><a class="k-nav__link" href="plans.html">Plans</a></li><li><a class="k-nav__link" href="about.html">About</a></li><li><a class="k-nav__link" href="contact.html">Contact</a></li><li><a class="k-nav__link" href="billing.html">Pay an invoice</a></li><li><a class="k-nav__link" href="form.html">Register interest</a></li></ul></nav>
+  </div>
+</header>
+<div class="k-mnav">
+  <button class="k-mnav__toggle" type="button" aria-expanded="false" aria-controls="k-mnav-panel" data-mnav-toggle><span data-edit-key="sections-page-text" aria-hidden="true">☰</span> Menu</button>
+  <nav class="k-mnav__panel" id="k-mnav-panel" aria-label="Mobile" data-open="false" hidden><ul><li><a class="k-mnav__link" href="products.html">Products</a></li><li><a class="k-mnav__link" href="plans.html">Plans</a></li><li><a class="k-mnav__link" href="about.html">About</a></li><li><a class="k-mnav__link" href="contact.html">Contact</a></li><li><a class="k-mnav__link" href="billing.html">Pay an invoice</a></li><li><a class="k-mnav__link" href="form.html">Register interest</a></li></ul></nav>
+</div>
+<main>
+<div data-k-section="gather-register">
+<!-- gather-register: registering interest, as a three-step wizard —
+     the same pattern the products use for their own multi-step work.
+     A conversation, not a contract; the demonstration note is part of
+     the page, not fine print. -->
+<section class="k-section" aria-labelledby="gather-register-h">
+  <h1 id="gather-register-h" data-edit-key="gather-register-title">Register interest</h1>
+  <p data-edit-key="gather-register-intro">Registering interest starts a conversation, not a contract — we reply with questions, then a written quote if there is a fit.</p>
+  <p id="register-not-live" data-edit-key="gather-register-notlive">Registration is not live yet: in this demonstration, submissions are recorded in a test outbox and no email is sent.</p>
+  <p><button class="k-btn" type="button" data-wizard-open="register-wizard" data-edit-key="gather-register-start">Start Wizard: Register Interest</button></p>
+
+  <div class="k-wizard" id="register-wizard" hidden>
+    <ol class="k-wizard__steps" aria-label="Progress">
+      <li aria-current="step" data-edit-key="gather-register-step-1">Your organization</li>
+      <li data-edit-key="gather-register-step-2">What you need</li>
+      <li data-edit-key="gather-register-step-3">Review</li>
+    </ol>
+
+    <section class="k-wizard__panel" data-step="1" aria-label="Step 1 of 3: Your organization">
+      <h2 data-edit-key="gather-register-s1-title">Your organization</h2>
+      <form class="k-form">
+        <div class="k-field">
+          <label for="r-org" data-edit-key="gather-register-org-label">Organization name</label>
+          <input id="r-org" name="organization" type="text" autocomplete="organization">
+        </div>
+        <div class="k-field">
+          <label for="r-name" data-edit-key="gather-register-name-label">Your name</label>
+          <input id="r-name" name="name" type="text" autocomplete="name">
+        </div>
+        <div class="k-field">
+          <label for="r-email" data-edit-key="gather-register-email-label">Email address</label>
+          <input id="r-email" name="email" type="email" autocomplete="email">
+        </div>
+      </form>
+    </section>
+
+    <section class="k-wizard__panel" data-step="2" aria-label="Step 2 of 3: What you need" hidden>
+      <h2 data-edit-key="gather-register-s2-title">What you need</h2>
+      <form class="k-form">
+        <div class="k-field">
+          <label for="r-product" data-edit-key="gather-register-product-label">Which product?</label>
+          <select id="r-product" name="product">
+            <option data-edit-key="gather-register-product-connect">Connect Intranet — the member intranet</option>
+            <option data-edit-key="gather-register-product-public">A public website</option>
+            <option data-edit-key="gather-register-product-spill">SPILL — written peer support</option>
+            <option data-edit-key="gather-register-product-unsure">Not sure yet</option>
+          </select>
+        </div>
+        <div class="k-field">
+          <label for="r-message" data-edit-key="gather-register-message-label">Anything we should know?</label>
+          <textarea id="r-message" name="message" rows="4"></textarea>
+        </div>
+      </form>
+    </section>
+
+    <section class="k-wizard__panel" data-step="3" aria-label="Step 3 of 3: Review" hidden>
+      <h2 data-edit-key="gather-register-s3-title">Review</h2>
+      <p data-edit-key="gather-register-review">Check your answers, then send. We reply with questions, then a written quote if there is a fit.</p>
+      <p id="register-sent" tabindex="-1" hidden data-edit-key="gather-register-sent">Thank you — your interest is recorded. We will reply by email.</p>
+      <p id="register-error" hidden data-edit-key="gather-register-error">That did not send. Check your answers and try again.</p>
+    </section>
+
+    <p class="k-wizard__nav">
+      <button class="k-btn k-btn--quiet" type="button" data-wizard-back disabled data-edit-key="gather-register-back">Back</button>
+      <button class="k-btn" type="button" data-wizard-next data-edit-key="gather-register-continue">Continue</button>
+      <button class="k-btn" type="button" data-wizard-finish hidden data-edit-key="gather-register-finish">Register interest</button>
+    </p>
+  </div>
+</section>
+
+</div></main>
+<footer class="k-footer">
+  <div class="k-footer__inner">
+    <div><h2 data-edit-key="footer-brand">Badger Gather</h2><p data-edit-key="footer-line">Websites and member systems, run by your officers.</p></div>
+    <nav aria-label="Site"><h2 data-edit-key="sections-page-site">Site</h2><ul><li><a href="products.html">Products</a></li><li><a href="plans.html">Plans</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="billing.html">Pay an invoice</a></li><li><a href="form.html">Register interest</a></li></ul></nav>
+    <nav aria-label="Legal"><h2 data-edit-key="sections-page-legal">Legal</h2><ul>
+      <li><a data-edit-key="sections-page-terms-of-service" href="terms.html">Terms of Service</a></li>
+      <li><a data-edit-key="sections-page-privacy-policy" href="privacy.html">Privacy Policy</a></li>
+      <li><a data-edit-key="sections-page-legal-centre" href="legal-centre.html">Legal centre</a></li>
+    </ul></nav>
+  </div>
+  <p class="k-footer__legal">© <span data-edit-key="footer-year">2026</span> <span data-edit-key="footer-entity">Badger Gather LLC</span>. All rights reserved.</p>
+</footer>
+<script src="kit/components/accordion/component.js"></script>
+<script src="kit/components/faq-section/component.js"></script>
+<script src="kit/components/mobile-nav/component.js"></script>
+<script src="kit/components/showcase-tabs/component.js"></script>
+<script src="kit/components/wizard-shell/component.js"></script>
+<script src="form-submit.js"></script></body>
+</html>

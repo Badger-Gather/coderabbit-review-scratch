@@ -1,0 +1,57 @@
+/* demo-editor — the editing demonstration's own chrome. Deliberately
+   plainer than the kit's components: this is a tool surface, and it
+   must never be mistaken for part of the site being edited. */
+.ed-shell { display: grid; grid-template-columns: 21rem 1fr; align-items: start; }
+.ed-shell--preview { grid-template-columns: 0 1fr; }
+.ed-shell--preview .ed-panel { display: none; }
+.ed-panel {
+  position: sticky; top: 0; max-height: 100vh; overflow: auto;
+  background: var(--color-surface); border-right: var(--border-200) solid var(--color-edge);
+  padding: var(--space-4); font-size: var(--text-200);
+}
+.ed-title { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-3); }
+.ed-h { font: 700 var(--text-300)/var(--leading-tight) var(--font-body); margin: var(--space-4) 0 var(--space-2); }
+.ed-h3 { font: 700 var(--text-200)/var(--leading-tight) var(--font-body); margin: var(--space-3) 0 var(--space-2); }
+.ed-field { margin-bottom: var(--space-3); }
+.ed-field label { display: block; font-weight: 600; margin-bottom: var(--space-1); font-size: var(--text-100); color: var(--color-text-muted); }
+.ed-field input, .ed-field select, .ed-field textarea {
+  width: 100%; min-height: var(--target-min); padding: var(--space-2);
+  font: var(--text-200)/var(--leading-snug) var(--font-body); color: var(--color-text);
+  background: var(--color-surface); border: var(--border-control); border-radius: var(--radius-100);
+}
+.ed-field textarea { min-height: 4.5rem; }
+.ed-row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-2); }
+.ed-row .k-btn { font-size: var(--text-200); padding: var(--space-1) var(--space-3); }
+.ed-list { list-style: none; margin: 0 0 var(--space-3); padding: 0; }
+.ed-listbtn {
+  width: 100%; text-align: left; padding: var(--space-2); margin-bottom: var(--space-1);
+  background: var(--color-surface-muted); border: var(--border-100) solid var(--color-border-strong);
+  border-radius: var(--radius-100); font: 600 var(--text-200)/1.2 var(--font-body); color: var(--color-text); cursor: pointer;
+}
+.ed-listbtn[aria-current="true"] { background: var(--color-action-tint); border-color: var(--color-action); }
+.ed-selname { font-weight: 700; margin: 0 0 var(--space-2); }
+.ed-versions { list-style: none; margin: 0; padding: 0; }
+.ed-versions li { margin-bottom: var(--space-2); font-size: var(--text-200); color: var(--color-text-muted); }
+.ed-note { color: var(--color-text-muted); line-height: var(--leading-snug); }
+.ed-showbtn[hidden] { display: none; } /* .k-btn's display defeats the hidden attribute without this */
+.ed-previewwrap { min-width: 0; }
+.ed-previewbar {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) var(--space-3); background: var(--color-surface-muted);
+  border-bottom: var(--border-100) solid var(--color-border-strong); font-size: var(--text-200);
+}
+.ed-preview [data-k-section] { outline: 1px dashed transparent; }
+.ed-preview [data-k-section]:hover { outline-color: var(--color-border-strong); }
+.ed-preview [data-k-section].ed-current { outline: 2px solid var(--color-action); outline-offset: -2px; }
+.ed-preview [data-k-section][hidden] { display: block; opacity: 0.35; }
+@media (max-width: 60rem) {
+  .ed-shell { grid-template-columns: 1fr; }
+  .ed-panel { position: static; max-height: none; border-right: 0; border-bottom: var(--border-200) solid var(--color-edge); }
+}
+.ed-notetarget { color: var(--color-text-muted); margin: 0 0 var(--space-2); line-height: var(--leading-snug); }
+.ed-notes { list-style: none; margin: 0; padding: 0; }
+.ed-notes li { border: var(--border-100) solid var(--color-border-strong); border-radius: var(--radius-100); padding: var(--space-2); margin-bottom: var(--space-2); background: var(--color-surface); }
+.ed-notes__meta { font-size: var(--text-100); color: var(--color-text-muted); margin: 0 0 var(--space-1); }
+.ed-notes__text { margin: 0 0 var(--space-2); line-height: var(--leading-snug); }
+.ed-notes li[data-done="true"] .ed-notes__text { text-decoration: line-through; color: var(--color-text-muted); }
+.ed-notes__empty { color: var(--color-text-muted); }

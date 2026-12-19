@@ -1,0 +1,210 @@
+{
+  "audience": "Organizations that need a website or member system and have no IT department",
+  "components": [
+    "hero-field",
+    "exhibit-board",
+    "plans-panel",
+    "showcase-tabs",
+    "shot-frame",
+    "process-steps",
+    "cta-band",
+    "section-shell",
+    "section-editorial",
+    "programme-panels",
+    "comparison",
+    "faq-section",
+    "accordion",
+    "wizard-shell",
+    "schema-form",
+    "header-nav",
+    "mobile-nav",
+    "footer"
+  ],
+  "contactEmail": "hello@badgergather.example",
+  "deployment": "netlify",
+  "editingTier": 1,
+  "forms": {
+    "payments": {
+      "live": false,
+      "provider": "stripe",
+      "adapter": "mock",
+      "_note": "PAYMENTS_LIVE flag. While live is false the pay page states that payments are not live yet and the backend serves the mock adapter. The adapter itself is selected server-side by the presence of STRIPE_SECRET_KEY (see BACKEND.md); this flag governs the page's honesty line only. Never put a key or secret here."
+    },
+    "registerInterest": {
+      "live": false,
+      "route": "function-outbox",
+      "emailTransport": "outbox",
+      "_note": "REGISTRATION_LIVE flag. Mock route: the register-interest function records submissions to a test outbox and renders the two templated emails (mailbox notification + enquirer confirmation) to the email outbox fixture. Production transport is a config switch (BACKEND.md)."
+    },
+    "documents": {
+      "live": false,
+      "auth": "mock",
+      "_note": "DOCS_LIVE flag. While live is false the document center states that document access is not live yet and sign-in is the mock verification (customer ID + billing email against the registry in netlify/functions/_lib/customers.mjs). Production sign-in (a real customer account) is a later wiring step (BACKEND.md); this flag governs the page's honesty line only. Never put a key or secret here."
+    }
+  },
+  "legalEntity": "Badger Gather LLC",
+  "name": "Badger Gather",
+  "navigation": [
+    {
+      "href": "products.html",
+      "label": "Products"
+    },
+    {
+      "href": "plans.html",
+      "label": "Plans"
+    },
+    {
+      "href": "about.html",
+      "label": "About"
+    },
+    {
+      "href": "contact.html",
+      "label": "Contact"
+    },
+    {
+      "href": "billing.html",
+      "label": "Pay an invoice"
+    },
+    {
+      "href": "form.html",
+      "label": "Register interest"
+    }
+  ],
+  "pages": [
+    "404"
+  ],
+  "purpose": "Websites and member systems, run by your officers.",
+  "sectionPages": [
+    {
+      "file": "index.html",
+      "sections": [
+        "gather-hero",
+        "gather-board",
+        "gather-products",
+        "gather-how",
+        "gather-plans",
+        "gather-pay",
+        "gather-cta"
+      ],
+      "title": "Home"
+    },
+    {
+      "file": "products.html",
+      "sections": [
+        "gather-products-intro",
+        "gather-product-connect",
+        "gather-product-public",
+        "gather-product-spill",
+        "gather-cta"
+      ],
+      "title": "Products"
+    },
+    {
+      "file": "connect.html",
+      "sections": [
+        "gather-connect-intro",
+        "gather-connect-exhibits",
+        "gather-connect-features",
+        "gather-cta"
+      ],
+      "title": "Connect Intranet — the member intranet"
+    },
+    {
+      "file": "public-websites.html",
+      "sections": [
+        "gather-public-intro",
+        "gather-public-exhibits",
+        "gather-public-features",
+        "gather-cta"
+      ],
+      "title": "Public websites"
+    },
+    {
+      "file": "spill.html",
+      "sections": [
+        "gather-spill-intro",
+        "gather-spill-exhibits",
+        "gather-spill-features",
+        "gather-cta"
+      ],
+      "title": "SPILL — written peer support"
+    },
+    {
+      "file": "plans.html",
+      "sections": [
+        "gather-plans-lead",
+        "gather-terms",
+        "gather-faq",
+        "gather-cta"
+      ],
+      "title": "Plans"
+    },
+    {
+      "file": "about.html",
+      "sections": [
+        "gather-about",
+        "gather-timeline",
+        "gather-cta"
+      ],
+      "title": "About"
+    },
+    {
+      "file": "form.html",
+      "sections": [
+        "gather-register"
+      ],
+      "title": "Register interest"
+    },
+    {
+      "file": "billing.html",
+      "sections": [
+        "gather-pay-page"
+      ],
+      "title": "Pay an invoice"
+    },
+    {
+      "file": "documents.html",
+      "sections": [
+        "gather-docs-page"
+      ],
+      "title": "Your documents"
+    },
+    {
+      "file": "contact.html",
+      "sections": [
+        "gather-contact"
+      ],
+      "title": "Contact"
+    },
+    {
+      "file": "legal-centre.html",
+      "sections": [
+        "gather-legal-index"
+      ],
+      "title": "Legal"
+    },
+    {
+      "file": "terms.html",
+      "sections": [
+        "gather-legal-terms"
+      ],
+      "title": "Terms of Service"
+    },
+    {
+      "file": "privacy.html",
+      "sections": [
+        "gather-legal-privacy"
+      ],
+      "title": "Privacy Policy"
+    },
+    {
+      "file": "billing-terms.html",
+      "sections": [
+        "gather-legal-billing"
+      ],
+      "title": "Billing, cancellation, and refunds"
+    }
+  ],
+  "slug": "badger-gather",
+  "theme": "corporate"
+}
