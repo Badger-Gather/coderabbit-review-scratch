@@ -1,0 +1,51 @@
+/* Theme — Badger SPILL-derived identity (CHARACTER.md §3, R9).
+   A theme with a genuine identity, not the corporate site in blue:
+   Lazy Dog display caps, Atkinson Hyperlegible body at SPILL's own
+   measure, slate ink on SPILL's cream, 3px edges, an 18px card radius,
+   and every ledge drawn in slate. Values are SPILL's own tokens. */
+:root {
+  --font-display: "Lazy Dog", "Atkinson Hyperlegible", sans-serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --text-300: 1.125rem;      /* SPILL sets its body at 18px */
+  --leading-body: 1.45;
+  --leading-display: 1.1;
+  --radius-300: 18px;        /* SPILL's card radius */
+  --radius-400: 24px;        /* SPILL's large panels sit between card and family */
+  --border-card: var(--border-300) solid var(--color-edge);
+  --border-control: var(--border-200) solid var(--palette-slate-500);
+
+  --color-bg: var(--palette-cream-100);            /* SPILL --bg #f2ebe1 */
+  --color-surface-muted: var(--palette-milk-100);
+  --color-text: var(--palette-slate-900);
+  --color-text-muted: #4a5568;                     /* SPILL --muted */
+  --color-heading: var(--palette-slate-900);
+  --color-edge: var(--palette-slate-900);
+  --color-border: #d9d2c7;                         /* SPILL --rule */
+  --color-border-strong: var(--palette-slate-900);
+  --color-field-border: var(--palette-slate-500);
+  --color-action: var(--palette-milk-700);         /* milk, deepened for AA text */
+  --color-action-hover: var(--palette-slate-900);
+  --color-action-tint: var(--palette-milk-100);
+  --color-link: #1f5a80;                           /* SPILL --link */
+  --color-focus: var(--palette-milk-700);
+  --color-error: #a1262b;                          /* SPILL --danger */
+  --color-error-bg: var(--palette-pink-50);
+  --color-footer-bg: var(--palette-cream-100);
+  --color-footer-text: var(--palette-slate-900);
+  --color-footer-link: #1f5a80;
+
+  --accent-1: var(--palette-milk-700);
+  --accent-1-bg: var(--palette-milk-100);
+  --accent-2: #b0528c;                             /* SPILL pink, deepened for text */
+  --accent-2-bg: var(--palette-pink-50);
+  --accent-3: var(--palette-peer-700);
+  --accent-3-bg: var(--palette-peer-100);
+
+  /* the ledge, in slate */
+  --shadow-100: 0 2px 0 var(--palette-slate-900), 0 10px 24px -12px rgb(42 55 75 / 0.3);
+  --shadow-200: 0 2px 0 var(--palette-slate-900), 0 16px 36px -16px rgb(42 55 75 / 0.45);
+  --shadow-300: 0 3px 0 var(--palette-slate-900), 0 24px 48px -16px rgb(42 55 75 / 0.4);
+  --shadow-button: 0 3px 0 var(--palette-slate-900);
+  --shadow-button-soft: 0 3px 0 var(--palette-slate-900);
+  --shadow-button-press: 0 1px 0 var(--palette-slate-900);
+}

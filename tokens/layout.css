@@ -1,0 +1,50 @@
+/* layout.css — page-composition primitives (design-judgment pass, Dec 2026).
+   The registers of docs/COMPOSITION.md v2 as reusable classes, so a page's
+   composition is built from named decisions, not per-page improvisation.
+   Primitives consume semantic tokens only; a theme may re-point the tokens,
+   and a site's own stylesheet may compose these further — but the five
+   registers and the width palette start here.
+
+   Registers: .k-open (editorial, uncontained) · .k-contained (one real
+   object) · .k-band (full-bleed register change) · .k-rail (editorial
+   grid, heading rail + flow) · .k-figfull (media-led, full-width figure).
+   Widths: --measure (standard) · .k-narrow · .k-wide. */
+
+/* --- width + flow ------------------------------------------------------- */
+.k-wrap { max-width: var(--measure); margin-inline: auto; padding-inline: var(--space-3); }
+.k-narrow { max-width: var(--measure-text); }
+.k-wide { max-width: calc(var(--measure) + 16rem); margin-inline: auto; padding-inline: var(--space-3); }
+
+/* --- open register: editorial matter on the ground ---------------------- */
+.k-open { padding-block: var(--space-7); }
+.k-open--tight { padding-block: var(--space-5); }
+.k-open h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-3); max-width: 26ch; }
+.k-open p { max-width: var(--measure-text); line-height: var(--leading-body); }
+
+/* --- rail register: a heading that stays while content flows ------------ */
+.k-rail { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-6); padding-block: var(--space-7); }
+.k-rail__head { position: sticky; top: var(--space-4); align-self: start; }
+.k-rail__head h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0; max-width: 16ch; }
+.k-rail__head p { color: var(--color-text-muted); line-height: var(--leading-body); }
+@media (max-width: 40rem) { .k-rail { grid-template-columns: 1fr; gap: var(--space-3); } .k-rail__head { position: static; } }
+
+/* --- media-led register: the image is the section ----------------------- */
+.k-figfull { margin: 0; }
+.k-figfull img { display: block; width: 100%; height: auto; }
+.k-figfull figcaption { max-width: var(--measure); margin-inline: auto; padding: var(--space-2) var(--space-3) 0; font-size: var(--text-200); color: var(--color-text-muted); }
+
+/* --- the editorial index: parallel things, led by one ------------------ */
+/* For products, programmes, services: a ruled list where each entry is a
+   name, a statement, and a door — the alternative to the feature grid
+   (ANTI-PATTERNS AP-05). The first entry may be given .k-index__item--lead
+   with media, making the hierarchy explicit. */
+.k-index { list-style: none; margin: 0; padding: 0; border-top: var(--border-100) solid var(--color-border-strong); }
+.k-index__item { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: var(--space-4); align-items: baseline; padding: var(--space-4) 0; border-bottom: var(--border-100) solid var(--color-border-strong); }
+.k-index__num { font: 600 var(--text-300)/1 var(--font-mono); color: var(--color-text-muted); }
+.k-index__item h3 { font: 700 var(--text-500)/var(--leading-snug) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-1); }
+.k-index__item p { margin: 0; max-width: var(--measure-text); line-height: var(--leading-body); }
+@media (max-width: 40rem) { .k-index__item { grid-template-columns: 1fr; gap: var(--space-1); } .k-index__num { display: none; } }
+
+/* --- rules and section furniture ---------------------------------------- */
+.k-rule { border: 0; border-top: var(--border-100) solid var(--color-border-strong); margin: 0; }
+.k-dateline { font: 600 var(--text-200)/1.4 var(--font-mono); color: var(--color-text-muted); letter-spacing: 0.02em; }

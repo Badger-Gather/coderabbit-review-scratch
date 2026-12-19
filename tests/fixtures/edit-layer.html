@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-editing="on" data-edit-endpoint="/api/edit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit layer fixture — badger-gather-kit tests</title>
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../tokens/base.css">
+<link rel="stylesheet" href="../../tokens/themes/corporate.css">
+</head>
+<body>
+<main>
+  <section data-k-section="fixture-hero">
+    <h1 data-edit-key="fixture-title">Websites and member systems</h1>
+    <p data-edit-key="fixture-lede">A short paragraph that says what this page is and who it is for, in plain words.</p>
+    <p data-edit-key="fixture-note-line">An optional line an editor may empty.</p>
+    <p data-edit-key="fixture-conflict">Original conflict text</p>
+    <p data-edit-key="fixture-draft">A line whose saves wait in the draft</p>
+  </section>
+</main>
+<script type="application/json" id="kit-edit-fields">
+{
+  "screens": { "home": "Home page" },
+  "fields": {
+    "fixture-title": { "label": "Headline", "screen": "home", "required": true, "vars": ["name"], "default": "Websites and member systems", "version": "v1" },
+    "fixture-lede": { "label": "Intro", "screen": "home", "type": "para", "default": "A short paragraph that says what this page is and who it is for, in plain words.", "version": "v1" },
+    "fixture-note-line": { "label": "Note line", "screen": "home", "default": "An optional line an editor may empty.", "version": "v1" },
+    "fixture-conflict": { "label": "Conflict line", "screen": "home", "default": "Original conflict text", "version": "v1" },
+    "fixture-draft": { "label": "Draft line", "screen": "home", "default": "A line whose saves wait in the draft", "version": "v1" },
+    "fixture-hidden": { "label": "Hidden message", "screen": "home", "default": "A message that is not on the page right now", "value": "A message that is not on the page right now", "version": "v1" }
+  },
+  "tools": [{ "href": "#tools", "label": "Website text" }],
+  "toolsHref": "#tools"
+}
+</script>
+<script src="../../editing/notes/notes.js"></script>
+<script src="../../editing/edit-layer/edit-layer.js"></script>
+</body>
+</html>

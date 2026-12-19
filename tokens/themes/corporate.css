@@ -1,0 +1,25 @@
+/* Theme — Badger Gather corporate identity.
+   The company is a sibling of its three products, not a template: the
+   family foundation (Baloo 2 display, Montserrat body, cream paper,
+   charcoal ink edges, the red ledge) already lives in tokens.css, so
+   this file's work is the corporate signatures on top of it —
+   the brand-red footer (Public's header/footer are brand red), the
+   workshops-navy link, and product accents on the programme tokens:
+   Connect red, Public peer green, SPILL milk blue. */
+:root {
+  --color-action: var(--palette-red-700);
+  --color-action-hover: var(--palette-red-900);
+  --color-action-tint: var(--palette-red-100);
+  --color-link: var(--palette-workshops-700);
+  --color-focus: var(--palette-red-700);
+  --color-footer-bg: var(--palette-red-700);
+  --color-footer-text: var(--palette-cream-50);
+  --color-footer-link: var(--palette-cream-50);
+  /* the three products, as the corporate site's programme pairs */
+  --accent-1: var(--palette-red-700);        /* Connect */
+  --accent-1-bg: var(--palette-red-100);
+  --accent-2: var(--palette-peer-700);       /* Public */
+  --accent-2-bg: var(--palette-peer-100);
+  --accent-3: var(--palette-milk-700);       /* SPILL */
+  --accent-3-bg: var(--palette-milk-100);
+}
