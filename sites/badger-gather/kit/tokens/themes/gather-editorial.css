@@ -1,0 +1,35 @@
+/* Theme — Badger Gather, EDITORIAL direction (design-judgment pass).
+   An institutional, print-led identity: Fraunces display, Source Serif
+   text, no paper texture, no ledge, small radii, red rationed to the
+   wordmark rule and the primary action. The argument is carried by type
+   size, rules, and column structure — the grayscale test is the design. */
+:root {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --texture-page: none;
+  --color-bg: #fdfcf9;
+  --color-heading: #1c1a17;
+  --color-text: #2a2723;
+  --color-text-muted: #6b655c;
+  --color-edge: #1c1a17;
+  --color-border: #e3ded2;
+  --color-border-strong: #1c1a17;
+  --color-action: var(--palette-red-900);
+  --color-action-hover: #6d0000;
+  --color-action-tint: #f3ece2;
+  --color-link: #1c1a17;
+  --color-focus: var(--palette-red-900);
+  --color-footer-bg: #1c1a17;
+  --color-footer-text: #f5f1e8;
+  --color-footer-link: #f5f1e8;
+  --radius-300: 4px;
+  --radius-400: 6px;
+  --shadow-100: none;
+  --shadow-200: 0 16px 36px -16px rgb(28 26 23 / 0.3);
+  --shadow-300: 0 24px 48px -16px rgb(28 26 23 / 0.3);
+  --shadow-button: none;
+  --shadow-button-soft: none;
+  --shadow-button-press: none;
+  --leading-display: 1.04;
+  --leading-body: 1.62;
+}

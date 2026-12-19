@@ -1,0 +1,26 @@
+/* Theme — an institutional information identity (refinement Pass 4).
+   A public institution speaks in the poster composition: Montserrat
+   display, the navy family, square bands, wide measure. Gold is the
+   second voice (Connect's engineering gold). The foundation — paper,
+   ink edges, the ledge — is inherited untouched (CHARACTER.md R9).
+   Identity here is layout and type, not only colour: harbour pages
+   compose with .k-type-poster headings and band heroes. */
+:root {
+  --font-display: "Montserrat", "Avenir Next", "Trebuchet MS", sans-serif;
+  --color-heading: var(--palette-navy-900);
+  --color-action: var(--palette-navy-700);
+  --color-action-hover: var(--palette-navy-900);
+  --color-action-tint: var(--palette-navy-100);
+  --color-link: var(--palette-navy-700);
+  --color-focus: var(--palette-navy-700);
+  --color-footer-bg: var(--palette-navy-900);
+  --color-footer-text: var(--palette-cream-50);
+  --color-footer-link: var(--palette-navy-100);
+  --accent-1: var(--palette-navy-700);
+  --accent-1-bg: var(--palette-navy-100);
+  --accent-2: var(--palette-gold-700);
+  --accent-2-bg: var(--palette-gold-100);
+  --accent-3: var(--palette-slate-900);
+  --accent-3-bg: var(--palette-milk-100);
+  --texture-page: none;
+}

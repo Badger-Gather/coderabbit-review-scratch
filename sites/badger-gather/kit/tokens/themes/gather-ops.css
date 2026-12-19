@@ -1,0 +1,35 @@
+/* Theme — Badger Gather, OPERATIONS direction (design-judgment pass).
+   The console register: navy and slate, dense, data first. Poster-weight
+   Montserrat for headings, Atkinson for text (legibility at density),
+   mono for data and status. Containment appears only around tools.
+   A dark header band carries the navigation; the ground stays light so
+   tables read as instruments, not decoration. */
+:root {
+  --font-display: "Montserrat", Arial, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Montserrat", Arial, sans-serif;
+  --texture-page: none;
+  --color-bg: var(--palette-navy-50);
+  --color-surface: var(--palette-white);
+  --color-surface-muted: var(--palette-navy-100);
+  --color-heading: var(--palette-navy-900);
+  --color-text: #22344d;
+  --color-text-muted: #54677f;
+  --color-edge: var(--palette-navy-900);
+  --color-border: #c9d4e2;
+  --color-border-strong: var(--palette-navy-500);
+  --color-action: var(--palette-navy-700);
+  --color-action-hover: var(--palette-navy-900);
+  --color-action-tint: var(--palette-navy-100);
+  --color-link: var(--palette-info-700);
+  --color-focus: var(--palette-navy-700);
+  --color-footer-bg: var(--palette-navy-900);
+  --color-footer-text: #e8eef5;
+  --color-footer-link: #e8eef5;
+  --radius-300: 10px;
+  --radius-400: 14px;
+  --shadow-100: 0 1px 0 var(--palette-navy-900);
+  --shadow-button: 0 2px 0 var(--palette-navy-900);
+  --shadow-button-soft: 0 2px 0 var(--palette-navy-500);
+  --shadow-button-press: 0 0 0 var(--palette-navy-900);
+  --leading-display: 1.02;
+}
