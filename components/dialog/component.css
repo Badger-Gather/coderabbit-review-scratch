@@ -1,0 +1,11 @@
+/* dialog — native <dialog> element: the browser supplies the top layer,
+   Escape handling, and focus containment. */
+.k-dialog {
+  border: var(--border-card); border-radius: var(--radius-400);
+  background: var(--color-surface); color: var(--color-text);
+  padding: var(--space-5); max-width: 32rem; width: calc(100% - var(--space-5)); box-shadow: var(--shadow-300);
+}
+.k-dialog::backdrop { background: var(--color-backdrop); }
+.k-dialog h2 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-2); }
+.k-dialog__actions { display: flex; gap: var(--space-2); justify-content: flex-end; margin: var(--space-4) 0 0; flex-wrap: wrap; }
+.k-dialog:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }

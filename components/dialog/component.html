@@ -1,0 +1,12 @@
+<!-- dialog: confirmation before a consequential action. Native <dialog>;
+     the confirm button names the action, never "OK" or "Yes". -->
+<p><button class="k-btn k-btn--secondary" type="button" data-dialog-open="confirm-example">Remove example item</button></p>
+
+<dialog class="k-dialog" id="confirm-example" aria-labelledby="confirm-example-h">
+  <h2 id="confirm-example-h">Remove this item?</h2>
+  <p>State the consequence plainly: what is removed, and whether it can be restored.</p>
+  <p class="k-dialog__actions">
+    <button class="k-btn k-btn--quiet" type="button" data-dialog-close>Keep item</button>
+    <button class="k-btn" type="button" data-dialog-confirm>Remove item</button>
+  </p>
+</dialog>

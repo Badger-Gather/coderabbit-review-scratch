@@ -1,0 +1,103 @@
+/* motion-feedback — success pulse, error shake, row stagger, badge trail
+   (10 December 2026 animation adoption, audit draft B). Transform and
+   opacity only. Every form has a complete reduced-motion equivalent:
+   the state change and its text are identical, only movement is removed.
+
+   The shake sits BESIDE error remedy text, never instead of it — the
+   remedy and its reference number are untouched by this primitive.
+   Nothing here plays icon motion; the click-only icon rule stands. */
+
+/* One pulse on the success surface, confirming the outcome landed. */
+.k-motion-pulse { animation: k-motion-pulse var(--motion-pulse) var(--ease-out) 1; }
+@keyframes k-motion-pulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+
+/* Shake on error — the field moves, the remedy text does the talking. */
+.k-motion-shake { animation: k-motion-shake var(--motion-shake) var(--ease-in-out) 1; }
+@keyframes k-motion-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+  90% { transform: translateX(-3px); }
+}
+
+/* Row stagger — rows settle in reading order, 30ms apart. For lists a
+   person reads, never for menus or high-frequency surfaces (those
+   appear together or not at all). Rows past the twelfth arrive with
+   the twelfth, so a long list never queues. */
+.k-motion-stagger > * {
+  animation: k-motion-rise var(--motion-enter) var(--ease-out) both;
+  animation-delay: calc(var(--motion-stagger) * var(--motion-i, 0));
+}
+.k-motion-stagger > :nth-child(2) { --motion-i: 1; }
+.k-motion-stagger > :nth-child(3) { --motion-i: 2; }
+.k-motion-stagger > :nth-child(4) { --motion-i: 3; }
+.k-motion-stagger > :nth-child(5) { --motion-i: 4; }
+.k-motion-stagger > :nth-child(6) { --motion-i: 5; }
+.k-motion-stagger > :nth-child(7) { --motion-i: 6; }
+.k-motion-stagger > :nth-child(8) { --motion-i: 7; }
+.k-motion-stagger > :nth-child(9) { --motion-i: 8; }
+.k-motion-stagger > :nth-child(10) { --motion-i: 9; }
+.k-motion-stagger > :nth-child(11) { --motion-i: 10; }
+.k-motion-stagger > :nth-child(12) { --motion-i: 11; }
+.k-motion-stagger > :nth-child(n + 13) { --motion-i: 11; }
+
+/* Badge trail — the count/tag settles 50ms after its card, so the eye
+   lands on the card first and the detail second. */
+.k-motion-badge-trail {
+  animation: k-motion-rise var(--motion-enter) var(--ease-out) both;
+  animation-delay: var(--motion-badge-trail);
+}
+@keyframes k-motion-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-motion-pulse, .k-motion-shake,
+  .k-motion-stagger > *, .k-motion-badge-trail { animation: none; }
+}
+
+/* Gallery/demo surfaces. A consuming site styles its own success and
+   error surfaces; these render the primitive on real surfaces. */
+.k-motion-feedback-demo { display: grid; gap: var(--space-4); }
+.k-motion-feedback-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.k-motion-success {
+  background: var(--color-success-bg); color: var(--color-text);
+  border: var(--border-200) solid var(--color-success);
+  border-radius: var(--radius-300); padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-100); max-width: 24rem;
+}
+.k-motion-success p { margin: 0; line-height: var(--leading-snug); }
+.k-motion-error {
+  background: var(--color-error-bg); color: var(--color-text);
+  border: var(--border-200) solid var(--color-error);
+  border-radius: var(--radius-300); padding: var(--space-3) var(--space-4);
+  max-width: 24rem;
+}
+.k-motion-error p { margin: 0; line-height: var(--leading-snug); }
+.k-motion-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); max-width: 24rem; }
+.k-motion-list li {
+  background: var(--color-surface); border: var(--border-card);
+  border-radius: var(--radius-200); padding: var(--space-2) var(--space-3);
+  line-height: var(--leading-snug);
+}
+.k-motion-card {
+  position: relative; background: var(--color-surface); color: var(--color-text);
+  border: var(--border-card); border-radius: var(--radius-300);
+  padding: var(--space-3) var(--space-4); box-shadow: var(--shadow-100);
+  max-width: 24rem;
+}
+.k-motion-card p { margin: 0; line-height: var(--leading-snug); }
+.k-motion-badge {
+  display: inline-block; margin-left: var(--space-2);
+  background: var(--color-error); color: var(--color-on-action);
+  border-radius: var(--radius-pill); padding: 0 var(--space-2);
+  font-size: var(--text-100); font-weight: 700; line-height: var(--leading-body);
+  vertical-align: middle;
+}

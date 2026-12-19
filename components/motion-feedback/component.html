@@ -1,0 +1,38 @@
+<!-- motion-feedback: success pulse, error shake beside its remedy text,
+     row stagger, and a badge trailing its card. Every user-visible text
+     carries a data-edit-key (edit layer) — the error reference's
+     "Reference:" label included; the E-number and incident code beside
+     it are generated data, never edited text. -->
+<div class="k-motion-feedback-demo">
+  <div class="k-motion-feedback-row">
+    <div class="k-motion-success" id="motion-success-example">
+      <p data-edit-key="motion-feedback.success-text">Saved. Your change is live.</p>
+    </div>
+    <button class="k-btn k-btn--secondary" type="button" data-motion-pulse="motion-success-example" data-edit-key="motion-feedback.pulse-trigger">Pulse success</button>
+  </div>
+
+  <div class="k-motion-feedback-row">
+    <div class="k-motion-error" id="motion-error-example" role="alert">
+      <p data-edit-key="motion-feedback.error-text">That did not save. Check your connection and try again.</p>
+      <p data-error-reference data-error-number="E501" data-error-incident="7K2Q-9M4D"><span data-edit-key="motion-feedback.error-reference-label">Reference:</span> E501 · 7K2Q-9M4D</p>
+    </div>
+    <button class="k-btn k-btn--secondary" type="button" data-motion-shake="motion-error-example" data-edit-key="motion-feedback.shake-trigger">Shake error</button>
+  </div>
+
+  <div>
+    <ul class="k-motion-list k-motion-stagger" id="motion-stagger-example">
+      <li data-edit-key="motion-feedback.row-1">First row</li>
+      <li data-edit-key="motion-feedback.row-2">Second row</li>
+      <li data-edit-key="motion-feedback.row-3">Third row</li>
+      <li data-edit-key="motion-feedback.row-4">Fourth row</li>
+    </ul>
+    <p><button class="k-btn k-btn--secondary" type="button" data-motion-replay="motion-stagger-example" data-edit-key="motion-feedback.stagger-trigger">Replay stagger</button></p>
+  </div>
+
+  <div class="k-motion-feedback-row">
+    <div class="k-motion-card">
+      <p><span data-edit-key="motion-feedback.card-text">Waiting for review</span><span class="k-motion-badge k-motion-badge-trail" id="motion-badge-example" data-edit-key="motion-feedback.badge-text">3</span></p>
+    </div>
+    <button class="k-btn k-btn--secondary" type="button" data-motion-replay="motion-badge-example" data-edit-key="motion-feedback.badge-trigger">Replay badge trail</button>
+  </div>
+</div>

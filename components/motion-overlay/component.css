@@ -1,0 +1,94 @@
+/* motion-overlay — the shared menu/popover/dialog entrance+exit primitive
+   (10 December 2026 animation adoption, audit draft A). A surface grows
+   from its trigger: scale(var(--motion-popover-scale)) + fade in, exit
+   back toward the trigger ~20% shorter. Transform and opacity only —
+   never left/top/width/height. The exit stays on screen while it runs,
+   so a replacement surface opening at the same moment overlaps it:
+   no blank beat between old and new.
+
+   Opt-in only: adding these classes to a surface is the adoption step.
+   No existing component's rendering changes until a site does that.
+   Icon animation is untouched — this primitive never plays icon motion
+   on scroll, hover, or appearance (click-only rule, 12 Nov 2026). */
+
+.k-motion-pop {
+  /* Per-surface inputs a site may set; defaults are the house tokens. */
+  --_motion-scale: var(--motion-popover-scale);
+  --_motion-in: var(--motion-enter);
+  --_motion-out: var(--motion-exit);
+  transform-origin: var(--motion-origin, top left);
+}
+.k-motion-pop--menu { --_motion-in: var(--motion-dropdown); --_motion-out: var(--motion-dropdown-exit); }
+/* Dialog start scale is HELD for Nicholas's ruling (0.95 vs 0.97);
+   --motion-dialog-scale defaults to 0.95 so the ruling is one token. */
+.k-motion-pop--dialog { --_motion-scale: var(--motion-dialog-scale); }
+
+.k-motion-pop[data-motion-state="entering"] {
+  animation: k-motion-in var(--_motion-in) var(--ease-out) both;
+}
+.k-motion-pop[data-motion-state="exiting"] {
+  animation: k-motion-out var(--_motion-out) var(--ease-out) both;
+  pointer-events: none;
+}
+@keyframes k-motion-in {
+  from { opacity: 0; transform: scale(var(--_motion-scale)); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes k-motion-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(var(--_motion-scale)); }
+}
+
+/* A native <dialog> carrying the primitive fades its backdrop with it.
+   Stacking is the browser's top layer, exactly as before — this
+   primitive changes no dialog stacking behaviour. */
+dialog.k-motion-pop::backdrop {
+  background: var(--color-backdrop);
+  animation: k-motion-backdrop-in var(--_motion-in) var(--ease-out) both;
+}
+dialog.k-motion-pop[data-motion-state="exiting"]::backdrop {
+  animation: k-motion-backdrop-out var(--_motion-out) var(--ease-out) both;
+}
+@keyframes k-motion-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes k-motion-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* Reduced motion: instant, no scale, complete. The tokens already
+   collapse durations to 0ms and scales to 1; this removes the
+   animations outright so no intermediate state can be observed. */
+@media (prefers-reduced-motion: reduce) {
+  .k-motion-pop[data-motion-state="entering"],
+  .k-motion-pop[data-motion-state="exiting"],
+  dialog.k-motion-pop::backdrop,
+  dialog.k-motion-pop[data-motion-state="exiting"]::backdrop { animation: none; }
+}
+
+/* Gallery/demo surfaces for the primitive. A consuming site styles its
+   own menu/popover/dialog; these exist so the fixture renders the
+   primitive on real surfaces, inside their container at any width. */
+.k-motion-demo { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: flex-start; }
+.k-motion-surface {
+  position: absolute; top: calc(100% + var(--space-1)); left: 0; z-index: 40;
+  min-width: min(16rem, calc(100vw - var(--space-5)));
+  background: var(--color-surface); color: var(--color-text);
+  border: var(--border-card); border-radius: var(--radius-300);
+  box-shadow: var(--shadow-200); padding: var(--space-3);
+}
+.k-motion-surface[hidden] { display: none; }
+.k-motion-surface p { margin: 0 0 var(--space-2); line-height: var(--leading-snug); }
+.k-motion-menu { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.k-motion-menu button {
+  display: block; width: 100%; min-height: var(--target-min); text-align: left;
+  background: none; border: 0; border-radius: var(--radius-100);
+  padding: var(--space-1) var(--space-2); color: var(--color-text);
+  font: inherit; cursor: pointer;
+}
+.k-motion-menu button:hover { background: var(--color-surface-muted); }
+.k-motion-menu button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.k-motion-dialog {
+  border: var(--border-card); border-radius: var(--radius-400);
+  background: var(--color-surface); color: var(--color-text);
+  padding: var(--space-5); max-width: 32rem; width: calc(100% - var(--space-5));
+  box-shadow: var(--shadow-300);
+}
+.k-motion-dialog h2 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-2); }
+.k-motion-dialog__actions { display: flex; gap: var(--space-2); justify-content: flex-end; margin: var(--space-4) 0 0; flex-wrap: wrap; }

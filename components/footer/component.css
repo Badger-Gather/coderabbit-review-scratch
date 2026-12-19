@@ -1,0 +1,26 @@
+/* footer — site footer. Consistent Help (WCAG 3.2.6): help/contact items
+   stay in the same relative order on every page — do not reorder per page. */
+/* the footer's colours are theme tokens: Public's footer is a full
+   brand-red block, so a theme may take the footer deep — text and links
+   follow the footer tokens, never the page's */
+.k-footer { background: var(--color-footer-bg); color: var(--color-footer-text); border-top: var(--border-100) solid var(--color-border); margin-top: var(--space-section); }
+.k-footer__inner { max-width: var(--measure); margin: 0 auto; padding: var(--space-6) var(--space-3); display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-5); }
+.k-footer h2 { font-size: var(--text-300); margin: 0 0 var(--space-2); color: var(--color-footer-text); }
+.k-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.k-footer a { color: var(--color-footer-link); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: var(--target-min); }
+.k-footer a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.k-footer__legal { max-width: var(--measure); margin: 0 auto; padding: 0 var(--space-3) var(--space-5); color: var(--color-footer-text); font-size: var(--text-200); }
+/* the funder variant's funding line sits with the legal line; the
+   funder's name is a button (it opens the logo pop-up — the dialog
+   component), styled as the footer's links are styled */
+.k-footer__funding { max-width: var(--measure); margin: 0 auto; padding: 0 var(--space-3) var(--space-5); color: var(--color-footer-text); font-size: var(--text-200); }
+.k-footer__funder { background: none; border: 0; padding: 0; font: inherit; color: var(--color-footer-link); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.k-footer__funder:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+/* The funder pop-up is a dialog on the page's surface, not on the
+   footer's ground: the footer's link colour (near-white on a deep
+   footer) must not follow the link into the white dialog, where it
+   washes out (proof 2, Public funder check). Inside the dialog the
+   page's own text and link colours rule. */
+.k-footer .k-dialog { color: var(--color-text); }
+.k-footer .k-dialog a { color: var(--color-link); }
+@media (max-width: 40rem) { .k-footer__inner { grid-template-columns: 1fr; } }

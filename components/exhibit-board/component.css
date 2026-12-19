@@ -1,0 +1,25 @@
+/* exhibit-board — the evidence, pinned. A sunken board of exhibits
+   (the paper pressed in: muted surface, inset read) that follows a
+   hero-field and pulls up over its lower edge, so the page's second
+   movement crosses the seam instead of starting after a gap. The
+   board's head carries a note in the site's hand that hands the
+   hero's claim to the exhibits below it. Pins are the one craft
+   device: a filled disc on each exhibit's top edge, small rotations —
+   the exhibits vary in height as pinned things do, but the columns
+   are balanced so no pocket of empty board opens (measured fault of
+   the first combination: pin heights at a 1.73 ratio). */
+.k-board-wrap { max-width: calc(var(--measure) + 16rem); margin: -4rem auto 0; padding: 0 var(--space-3); position: relative; z-index: 3; }
+.k-board { background: var(--color-surface-muted); border: var(--border-200) solid var(--color-border-strong); border-radius: var(--radius-400); box-shadow: var(--shadow-200); padding: var(--space-6) var(--space-5) var(--space-5); display: grid; grid-template-columns: 1.02fr 1fr 1fr; gap: var(--space-4); align-items: start; }
+.k-board__note { grid-column: 1 / -1; font: 600 var(--text-400)/1.2 var(--font-note); color: var(--color-text-muted); transform: rotate(-2deg); margin: 0 0 var(--space-2) var(--space-2); }
+.k-pin { position: relative; margin: 0; }
+.k-pin::before { content: ""; position: absolute; top: -0.55rem; left: 50%; margin-left: -0.55rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--color-action); border: var(--border-200) solid var(--color-edge); z-index: 3; box-shadow: var(--shadow-button-soft); }
+.k-pin--l { transform: rotate(-1.1deg); }
+.k-pin--r { transform: rotate(1.3deg); margin-top: var(--space-3); }
+.k-pin--m { transform: rotate(-0.6deg); margin-top: var(--space-3); }
+@media (max-width: 64rem) {
+  /* Mobile: no pull-up — the note at the board's head is the hinge,
+     in flow above the pins. */
+  .k-board-wrap { margin-top: var(--space-4); }
+  .k-board { grid-template-columns: 1fr; padding-top: var(--space-5); }
+  .k-board__note { max-width: 22ch; }
+}

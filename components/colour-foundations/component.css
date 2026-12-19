@@ -1,0 +1,81 @@
+/* colour-foundations — OKLCH palette structure, data scales,
+   irradiation weight, matched icon weight, dynamic viewport, and
+   multiply blending (10 December 2026 adoption, Q-1267). Opt-in
+   classes over tokens; no existing component is restyled, and the
+   alpha-border token from the motion build is not applied anywhere
+   here (held against Public look E). */
+
+/* Irradiation weight rule — bright text on a colour reads heavier
+   than dark text at the same weight, so light-on-colour labels step
+   one weight down. The look is held for Nicholas's preview at
+   adoption; the token and class land now. */
+.k-on-colour { font-weight: var(--weight-on-colour); }
+.k-on-colour--strong { font-weight: var(--weight-on-colour-strong); }
+
+/* Matched icon weight — stroke stepped with the neighbouring font
+   weight (24-unit viewBox). Set the modifier that matches the text
+   beside the icon; the default matches semibold. */
+.k-icon-match svg { stroke-width: var(--icon-stroke); }
+.k-icon-match--400 { --icon-stroke: var(--icon-stroke-400); }
+.k-icon-match--600 { --icon-stroke: var(--icon-stroke-600); }
+.k-icon-match--700 { --icon-stroke: var(--icon-stroke-700); }
+.k-icon-match--800 { --icon-stroke: var(--icon-stroke-800); }
+
+/* Dynamic viewport — full-height surfaces size from the token, which
+   is 100dvh where supported and 100vh as the fallback, so content
+   clears mobile browser chrome instead of hiding under it. Never a
+   bare 100vh in new code. */
+.k-viewport-height { height: var(--viewport-height); }
+.k-viewport-max-height { max-height: var(--viewport-height); }
+.k-viewport-min-height { min-height: var(--viewport-height-small); }
+
+/* Multiply blending — artwork on a white ground (product shots,
+   scans, logos) drops its white into the surface behind it. Light
+   grounds only: multiply can only darken, so on a dark surface the
+   artwork disappears — in the visitor-chosen dark theme the ground
+   under a multiply element must stay a light panel by design. */
+.k-blend-multiply { mix-blend-mode: multiply; }
+
+/* Gallery/demo surfaces. */
+.k-colour-demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.k-colour-demo section { display: grid; gap: var(--space-2); justify-items: start; min-width: 0; max-width: 100%; }
+.k-colour-demo h2 { margin: 0; font-size: var(--text-400); line-height: var(--leading-snug); }
+.k-colour-demo p { margin: 0; line-height: var(--leading-body); max-width: min(var(--measure-text), 100%); }
+.k-colour-scale { display: grid; gap: var(--space-1); width: 100%; max-width: 34rem; }
+.k-colour-step { display: flex; align-items: center; gap: var(--space-3); }
+.k-colour-swatch {
+  flex: 0 0 8rem; height: var(--space-4);
+  border: var(--border-100) solid var(--color-border-strong);
+  border-radius: var(--radius-100);
+}
+.k-colour-step span { font-size: var(--text-200); line-height: var(--leading-snug); }
+.k-colour-pairs { display: flex; flex-wrap: wrap; gap: var(--space-2); max-width: 100%; }
+.k-colour-pair {
+  border: var(--border-card); border-radius: var(--radius-200);
+  padding: var(--space-3) var(--space-4); line-height: var(--leading-snug);
+}
+.k-colour-pair--ink-on-cream { background: var(--color-bg); color: var(--color-text); }
+.k-colour-pair--white-on-action { background: var(--color-action); color: var(--color-on-action); }
+.k-colour-pair--link-on-cream { background: var(--color-bg); color: var(--color-link); font-weight: var(--weight-semibold); }
+.k-colour-pair--cream-on-ink { background: var(--oklch-neutral-700); color: var(--color-bg); }
+.k-colour-pair--white-on-seq { background: var(--scale-seq-6); color: var(--color-on-action); }
+.k-colour-pair--ink-on-seq { background: var(--scale-seq-2); color: var(--color-text); }
+.k-colour-irradiation { display: flex; flex-wrap: wrap; gap: var(--space-2); max-width: 100%; }
+.k-colour-irradiation .k-colour-pair { font-size: var(--text-400); }
+.k-colour-icons { display: grid; gap: var(--space-2); }
+.k-colour-icon-row { display: flex; align-items: center; gap: var(--space-3); line-height: var(--leading-snug); }
+.k-colour-icon-row svg { flex: 0 0 auto; }
+.k-colour-viewport {
+  width: 100%; max-width: 34rem;
+  height: calc(var(--viewport-height) * 0.3);
+  background: var(--color-surface); border: var(--border-card);
+  border-radius: var(--radius-200); padding: var(--space-3);
+  line-height: var(--leading-snug);
+}
+.k-colour-blend-ground {
+  background: var(--oklch-peer-200); border: var(--border-card);
+  border-radius: var(--radius-200); padding: var(--space-4);
+}
+.k-blend-art { display: block; }
+.k-blend-art__paper { fill: var(--color-on-action); } /* the white ground */
+.k-blend-art__disc { fill: var(--color-action); }

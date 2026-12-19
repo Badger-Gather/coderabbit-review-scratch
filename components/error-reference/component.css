@@ -1,0 +1,7 @@
+/* error-reference — furniture, not prose: the reference sits at the end
+   of the error it belongs to, in the error's own box, as plain text in
+   reading order (never colour or position alone). */
+.k-error-box { background: var(--color-error-bg); border: var(--border-card); border-radius: var(--radius-300); padding: var(--space-3); margin-bottom: var(--space-3); }
+.k-error-box p { margin: 0 0 var(--space-2); }
+.k-error-box p:last-child { margin-bottom: 0; }
+.k-error-reference { font-size: var(--text-200); color: var(--color-text-muted); }

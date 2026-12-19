@@ -1,0 +1,14 @@
+/* hero — page opening block. Text-led; an image, if any, is the page's
+   choice and sits in a section panel, never as background under text. */
+.k-hero { max-width: var(--measure); margin: 0 auto; padding: var(--space-7) var(--space-3) var(--space-6); }
+/* the kicker is an unboxed line of real information (a date, a status, a
+   jurisdiction) set in the flow above the heading — never a decorated
+   pill (docs/ANTI-PATTERNS.md AP-01). Most heroes have no kicker at all;
+   the heading opens the page. */
+.k-hero__kicker { font: 600 var(--text-300)/1.4 var(--font-body); color: var(--color-action); margin: 0 0 var(--space-2); }
+.k-hero h1 { font: 700 var(--text-800)/var(--leading-display) var(--font-display); letter-spacing: -0.01em; color: var(--color-heading); margin: 0 0 var(--space-3); max-width: 22ch; }
+.k-hero__lede { font-size: var(--text-400); line-height: var(--leading-body); color: var(--color-text); max-width: var(--measure-text); margin: 0 0 var(--space-4); }
+.k-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+/* the accent hero is a CONTAINED panel (R6): tint, texture, ink edge, ledge —
+   not a band with a rule under it */
+.k-hero--accent { background-color: var(--accent-1-bg); background-image: var(--texture-page); background-size: var(--texture-page-size); background-position: var(--texture-page-pos); border: var(--border-card); border-radius: var(--radius-400); box-shadow: var(--shadow-100); padding: var(--space-6) var(--space-4); margin-top: var(--space-5); }

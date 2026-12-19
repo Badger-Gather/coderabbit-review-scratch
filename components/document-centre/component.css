@@ -1,0 +1,93 @@
+/* document-centre — a signed-in customer's documents as objects, not
+   list items. Groups sit in programme-panels' muted panels; documents
+   are programme-panels cards carrying the document's own first page
+   in the house frame (muted mat, ink edge, hard ledge — the frame
+   shot-frame draws); invoices are rows. Ported from Badger Gather's
+   document centre (documents.css, redesigned 9 December 2026) with
+   its site classes generalised to the k-dc__ namespace. Tokens only;
+   panels, cards, and buttons come from the dependencies. */
+
+/* signed-in head: the customer's name and the way out, on one row */
+.k-dc__head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-3); margin-bottom: var(--space-4);
+}
+.k-dc__head h2 { font: 700 var(--text-600)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0; }
+.k-dc__head p { margin: 0; }
+
+/* groups */
+.k-dc__group { margin-bottom: var(--space-4); }
+.k-dc__group:last-child { margin-bottom: 0; }
+.k-dc__group > h3 { font: 700 var(--text-500)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-3); }
+.k-dc__lede { margin: 0 0 var(--space-3); line-height: var(--leading-body); }
+
+/* document cards — the grid list reset (k-card-grid lays the cards
+   out; the list itself carries no bullets or indent). auto-fill, not
+   the grid's auto-fit: a lone card keeps a card's measure instead of
+   stretching across the row. */
+.k-dc__list { list-style: none; margin: 0; padding: 0; }
+.k-dc__list.k-card-grid { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.k-dc__card { display: flex; flex-direction: column; }
+.k-dc__thumb {
+  display: block; background: var(--color-surface-muted);
+  border: var(--border-card); border-radius: var(--radius-200);
+  padding: var(--space-2); box-shadow: var(--shadow-100);
+  margin-bottom: var(--space-3);
+}
+.k-dc__thumb img {
+  display: block; width: 100%; height: auto;
+  border: var(--border-100) solid var(--color-border-strong); border-radius: var(--radius-100);
+  background: var(--color-surface);
+}
+.k-dc__card-title { font: 700 var(--text-400)/var(--leading-tight) var(--font-display); color: var(--color-heading); margin: 0 0 var(--space-1); }
+.k-dc__card-title a { color: inherit; text-decoration: none; }
+.k-dc__card-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.k-dc__card-detail { margin: 0 0 var(--space-1); line-height: var(--leading-body); }
+.k-dc__card-meta { margin: 0 0 var(--space-3); color: var(--color-text-muted); font-size: var(--text-200); }
+.k-dc__card-actions { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* invoice rows */
+.k-dc__invoices { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.k-dc__invoice {
+  display: flex; gap: var(--space-4); align-items: flex-start;
+  background: var(--color-surface); border: var(--border-card);
+  border-radius: var(--radius-300); padding: var(--space-4); box-shadow: var(--shadow-100);
+}
+.k-dc__invoice-thumb {
+  flex: 0 0 7rem; display: block; background: var(--color-surface-muted);
+  border: var(--border-card); border-radius: var(--radius-200);
+  padding: var(--space-1); box-shadow: var(--shadow-100);
+}
+.k-dc__invoice-thumb img {
+  display: block; width: 100%; height: auto;
+  border: var(--border-100) solid var(--color-border-strong); border-radius: var(--radius-100);
+  background: var(--color-surface);
+}
+.k-dc__invoice-main { flex: 1 1 auto; min-width: 0; }
+.k-dc__invoice-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); margin: 0 0 var(--space-1); }
+.k-dc__invoice-number { font: 700 var(--text-400)/var(--leading-tight) var(--font-display); color: var(--color-heading); }
+.k-dc__invoice-period { color: var(--color-text-muted); }
+.k-dc__invoice-total { font-weight: 700; }
+.k-dc__invoice-due { margin: 0 0 var(--space-2); color: var(--color-text-muted); font-size: var(--text-200); }
+.k-dc__invoice-pay { margin: 0; }
+.k-dc__invoice-actions { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* the status pill — the state in words, never colour alone */
+.k-dc__pill {
+  border: var(--border-100) solid; border-radius: var(--radius-pill);
+  padding: 0 var(--space-2); font-size: var(--text-100); font-weight: 700; white-space: nowrap;
+}
+.k-dc__pill--open { color: var(--color-warning); background: var(--color-warning-bg); border-color: var(--color-warning); }
+.k-dc__pill--paid { color: var(--color-success); background: var(--color-success-bg); border-color: var(--color-success); }
+
+@media (max-width: 40rem) {
+  .k-dc__invoice { flex-wrap: wrap; }
+  .k-dc__invoice-thumb { flex-basis: 5.5rem; }
+  .k-dc__invoice-actions { flex-direction: row; }
+  /* a row's actions stay on one line at phone width too (house rule):
+     the buttons take the smaller measure rather than stacking */
+  .k-dc__card-actions { flex-wrap: nowrap; }
+  .k-dc__card-actions .k-btn, .k-dc__invoice-actions .k-btn {
+    padding: var(--space-1) var(--space-3); font-size: var(--text-200);
+  }
+}

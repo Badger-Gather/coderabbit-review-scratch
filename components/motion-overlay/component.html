@@ -1,0 +1,30 @@
+<!-- motion-overlay: menu, popover, and dialog surfaces enter from their
+     trigger (scale + fade) and exit back toward it, ~20% shorter.
+     Every user-visible text — aria-labels included — carries a
+     data-edit-key (edit layer). -->
+<div class="k-motion-demo">
+  <button class="k-btn k-btn--secondary" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="motion-menu-example" data-motion-toggle="motion-menu-example" data-edit-key="motion-overlay.menu-trigger">Open menu</button>
+  <button class="k-btn k-btn--secondary" type="button" aria-expanded="false" aria-controls="motion-popover-example" data-motion-toggle="motion-popover-example" data-edit-key="motion-overlay.popover-trigger">Open popover</button>
+  <button class="k-btn k-btn--secondary" type="button" data-motion-open="motion-dialog-example" data-edit-key="motion-overlay.dialog-trigger">Open dialog</button>
+
+  <div class="k-motion-surface k-motion-pop k-motion-pop--menu" id="motion-menu-example" role="menu" aria-label="Example menu" data-edit-key="motion-overlay.menu-label" hidden>
+    <ul class="k-motion-menu">
+      <li><button type="button" role="menuitem" data-motion-close data-edit-key="motion-overlay.menu-item-1">First item</button></li>
+      <li><button type="button" role="menuitem" data-motion-close data-edit-key="motion-overlay.menu-item-2">Second item</button></li>
+      <li><button type="button" role="menuitem" data-motion-close data-edit-key="motion-overlay.menu-item-3">Third item</button></li>
+    </ul>
+  </div>
+
+  <div class="k-motion-surface k-motion-pop" id="motion-popover-example" role="dialog" aria-label="Example popover" data-edit-key="motion-overlay.popover-label" hidden>
+    <p data-edit-key="motion-overlay.popover-text">This popover grew from its trigger and will exit back toward it.</p>
+    <button class="k-btn k-btn--quiet" type="button" data-motion-close data-edit-key="motion-overlay.popover-close">Close popover</button>
+  </div>
+</div>
+
+<dialog class="k-motion-dialog k-motion-pop k-motion-pop--dialog" id="motion-dialog-example" aria-labelledby="motion-dialog-example-h">
+  <h2 id="motion-dialog-example-h" data-edit-key="motion-overlay.dialog-title">Example dialog</h2>
+  <p data-edit-key="motion-overlay.dialog-text">The dialog enters from its trigger. Its start scale is the held token, awaiting a ruling.</p>
+  <p class="k-motion-dialog__actions">
+    <button class="k-btn k-btn--quiet" type="button" data-motion-close data-edit-key="motion-overlay.dialog-close">Close dialog</button>
+  </p>
+</dialog>

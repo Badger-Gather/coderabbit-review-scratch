@@ -1,0 +1,46 @@
+<!-- hero-media: image-led page openings.
+     Variant A (split): words left, a collage of circular-cropped
+     photographs right — Public's homepage hero, generalised. Circular
+     crops are that product's own treatment, chosen per site in its
+     art-direction brief, not a kit default for every site. Every image
+     is a real photograph with alt text; drawn stand-ins are not offered
+     (docs/ANTI-PATTERNS.md AP-09).
+     Variant B (band): a deep band with the display heading set large —
+     for institutional and poster-voice pages.
+     Variant C (shot): words beside one framed screenshot of the real
+     product — the opening for software (AP-10). -->
+<section class="k-hero-media">
+  <div class="k-hero-media__words">
+    <h1 data-edit-key="hero-title">The page's one main heading</h1>
+    <p class="k-hero__lede" data-edit-key="hero-lede">One or two sentences that say what this organisation does and who it serves.</p>
+    <p class="k-hero__actions">
+      <a class="k-btn" href="#start">Primary action</a>
+      <a class="k-btn k-btn--secondary" href="#more">Secondary action</a>
+    </p>
+  </div>
+  <div class="k-hero-media__collage" aria-hidden="false">
+    <img class="k-hero-media__photo k-hero-media__photo--a" src="../assets/media/choir/choir-rehearsal-01.jpg" alt="A choir singing: singers with music folders, the conductor at the front">
+    <img class="k-hero-media__photo k-hero-media__photo--b" src="../assets/media/choir/choir-performance-01.jpg" alt="">
+    <img class="k-hero-media__photo k-hero-media__photo--c" src="../assets/media/choir/section-rehearsal-01.jpg" alt="">
+  </div>
+</section>
+<section class="k-hero-band">
+  <div class="k-hero-band__inner">
+    <h1 data-edit-key="band-title">A heading set as a poster</h1>
+    <p data-edit-key="band-lede">The band hero is for pages whose job is to state one thing plainly — a service, a place, a deadline.</p>
+    <p class="k-hero__actions"><a class="k-btn" href="#start">Primary action</a></p>
+  </div>
+</section>
+<section class="k-hero-media k-hero-media--shot">
+  <div class="k-hero-media__words">
+    <h1 data-edit-key="shot-title">The page's one main heading, beside the product</h1>
+    <p class="k-hero__lede" data-edit-key="shot-lede">For a software product, the interface is the imagery: one framed screenshot of the real thing, captioned with what it shows.</p>
+    <p class="k-hero__actions">
+      <a class="k-btn" href="#start">Primary action</a>
+    </p>
+  </div>
+  <figure class="k-hero-media__frame">
+    <img src="../assets/media/products/connect-member-home-crop.png" alt="The product's home screen, as a signed-in member sees it">
+    <figcaption data-edit-key="shot-caption">What a member sees after signing in. Demonstration data only.</figcaption>
+  </figure>
+</section>

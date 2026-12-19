@@ -1,0 +1,16 @@
+/* accordion — Public FAQ pattern. */
+.k-accordion { border: var(--border-card); border-radius: var(--radius-300); background: var(--color-surface); box-shadow: var(--shadow-100); overflow: hidden; }
+.k-accordion__item { margin: 0; }
+.k-accordion__btn {
+  width: 100%; min-height: var(--target-min); text-align: left;
+  padding: var(--space-3) var(--space-4); font: 600 var(--text-400)/1.3 var(--font-display);
+  color: var(--color-heading); background: transparent; border: none; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-3);
+}
+.k-accordion__btn::after { content: "+"; font-size: var(--text-500); color: var(--color-action); }
+.k-accordion__btn[aria-expanded="true"]::after { content: "–"; }
+.k-accordion__btn:hover { color: var(--color-action); }
+.k-accordion__btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+.k-accordion__item + .k-accordion__panel, .k-accordion__item { border-top: var(--border-100) solid var(--color-border); }
+.k-accordion__item:first-child { border-top: none; }
+.k-accordion__panel { padding: 0 var(--space-4) var(--space-4); line-height: var(--leading-body); }

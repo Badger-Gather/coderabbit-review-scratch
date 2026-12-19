@@ -1,0 +1,39 @@
+/* hero-field — the opening of a page on the company's own colour field.
+   The field carries the energy of the first screen; the exhibits sit
+   level on one shelf baseline inside it — nothing tilted, nothing
+   scattered (approved Badger Gather homepage, 4 Dec 2026: the measured
+   fault was a first viewport of empty paper whose only visual mass was
+   borrowed product imagery, and a scene of floating angles Nicholas
+   called overwhelming). The field is the action colour at field scale,
+   bordered like a panel on the wide axis (measure + 16rem). Its bottom
+   padding is the overlap zone: an exhibit-board pulled up over the
+   field's lower edge crosses there without covering anything. */
+.k-hero-field { max-width: calc(var(--measure) + 16rem); margin: 0 auto; padding: var(--space-4) var(--space-3) 0; position: relative; z-index: 2; }
+.k-hero-field__panel { background: var(--color-action); border: var(--border-300) solid var(--color-edge); border-radius: var(--radius-400); box-shadow: var(--shadow-300); padding: var(--space-6) var(--space-6) var(--space-8); }
+.k-hero-field__grid { display: grid; grid-template-columns: 0.98fr 1.02fr; gap: var(--space-6); align-items: center; }
+.k-hero-field__title { font: 700 3.75rem/var(--leading-display) var(--font-display); letter-spacing: -0.01em; color: var(--color-on-action); margin: 0 0 var(--space-4); }
+.k-hero-field__title-accent { color: var(--color-action-tint); }
+.k-hero-field__lede { font-size: var(--text-400); line-height: var(--leading-body); max-width: 46ch; margin: 0 0 var(--space-5); color: var(--color-on-action); }
+.k-hero-field__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
+.k-hero-field__scene { position: relative; }
+.k-hero-field__shelf { display: flex; align-items: flex-end; gap: var(--space-4); margin-top: var(--space-4); }
+.k-hero-field__shelf .k-shot { flex: none; margin: 0; }
+.k-hero-field__shot--wide { width: 14.5rem; }
+.k-hero-field__shot--tall { width: 11.75rem; }
+.k-hero-field__phone { width: 8.25rem; margin-left: auto; flex: none; }
+.k-hero-field__note { font: 600 var(--text-400)/1.2 var(--font-note); color: var(--color-action-tint); margin: var(--space-3) 0 0; }
+@media (max-width: 64rem) {
+  /* Mobile field: composed for the field, not shrunk from desktop —
+     tighter padding, words first, then the exhibit, then the shelf as
+     a level row. The phone steps aside; there is no honest room for
+     it at phone width. */
+  .k-hero-field { padding-top: var(--space-3); }
+  .k-hero-field__panel { padding: var(--space-4) var(--space-4) var(--space-6); }
+  .k-hero-field__grid { grid-template-columns: 1fr; }
+  .k-hero-field__title { font-size: 2.375rem; }
+  .k-hero-field__lede { margin-bottom: var(--space-4); }
+  .k-hero-field__scene { margin-top: var(--space-4); }
+  .k-hero-field__shelf { gap: var(--space-3); margin-top: var(--space-3); flex-wrap: wrap; }
+  .k-hero-field__shelf .k-shot { flex: 1 1 8.5rem; width: auto; }
+  .k-hero-field__phone { display: none; }
+}

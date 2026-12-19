@@ -1,0 +1,20 @@
+<!-- accordion: questions and short answers (FAQ pattern). One panel open
+     at a time is NOT enforced — readers may open several. -->
+<div class="k-accordion">
+  <h3 class="k-accordion__item">
+    <button class="k-accordion__btn" type="button" aria-expanded="false" aria-controls="acc-1" id="acc-1-btn">
+      First question
+    </button>
+  </h3>
+  <div class="k-accordion__panel" id="acc-1" role="region" aria-labelledby="acc-1-btn" hidden>
+    <p>First answer — short, factual, and complete on its own.</p>
+  </div>
+  <h3 class="k-accordion__item">
+    <button class="k-accordion__btn" type="button" aria-expanded="false" aria-controls="acc-2" id="acc-2-btn">
+      Second question
+    </button>
+  </h3>
+  <div class="k-accordion__panel" id="acc-2" role="region" aria-labelledby="acc-2-btn" hidden>
+    <p>Second answer.</p>
+  </div>
+</div>
